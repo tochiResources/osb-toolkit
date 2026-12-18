@@ -10,28 +10,6 @@
 
 namespace osbtk::osb_client {
 
-/// A request to export a beatmap as `.osu` text.
-struct ExportOsuOptions {
-    /// The beatmap to serialize.
-    BeatmapModel beatmap = {};
-};
-
-/// An `.osz` export request.
-struct OszExportOptions {
-    /// The output `.osz` path.
-    std::string output = "";
-    /// The files to pack (they are stored under their base names).
-    std::vector<std::string> files = {};
-};
-
-/// An `.osz` import request.
-struct OszImportOptions {
-    /// The `.osz` path.
-    std::string path = "";
-    /// The directory to extract into.
-    std::string output_dir = "";
-};
-
 /// A binary STL/GLB parsing request.
 struct ParseBytesOptions {
     /// The file bytes.
@@ -46,14 +24,6 @@ struct ParseObjOptions {
     std::optional<ObjParseOptions> parse_options;
     /// The OBJ text.
     std::string text = "";
-};
-
-/// A Douglas-Peucker simplification request.
-struct SimplifyOptions {
-    /// The polyline to simplify.
-    std::vector<sdk::Vector2> points = {};
-    /// The maximum deviation to allow.
-    double tolerance = 0.0;
 };
 
 } // namespace osbtk::osb_client

@@ -3,7 +3,6 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Triangle2dAPI } from '../../../../api/storyboard/Triangle2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
@@ -11,7 +10,6 @@ import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
 import type { Triangle2dInfo } from '../../../../models/storyboard/Triangle2dInfo';
 import type { Triangle2dState } from '../../../../models/storyboard/Triangle2dState';
-import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Object2dStateOptions, Object2dTimeOptions, Triangle2dConfigureOptions } from '../../../options';
 import { isObject2dStateOptions, isObject2dTimeOptions, isTriangle2dConfigureOptions } from '../../../options';
 
@@ -45,9 +43,9 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
     }
 
     /**
-     * Configure the 2d triangle's state and geometry and return its information.
+     * Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d triangle's state and geometry and return its information.
+     * @returns Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Triangle2dConfigureOptions): Promise<Triangle2dInfo> {
         return new Triangle2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Triangle2dAPI['configure']>[0]);
@@ -85,10 +83,15 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's points at a time.
      */
-    async pointsAt(optionsOrTime?: Object2dTimeOptions | number): Promise<PointListResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`pointsAt: unsupported arguments`);
+              })();
         return new Triangle2dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Triangle2dAPI['pointsAt']>[0]);
     }
 
@@ -115,10 +118,15 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(optionsOrTime?: Object2dStateOptions | number): Promise<Triangle2dState> {
-        const options: Object2dStateOptions = isObject2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Triangle2dState> {
+        const options: Object2dStateOptions =
+            args.length === 1 && isObject2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Triangle2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Triangle2dAPI['stateAt']>[0]);
     }
 }

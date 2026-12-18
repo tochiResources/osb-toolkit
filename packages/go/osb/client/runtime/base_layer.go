@@ -145,6 +145,32 @@ func (c *layerBase) CreateSprite(ctx context.Context, options osbClient.CreateSp
 	return newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
 }
 
+// CreateText: Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+//
+// ctx: The request context.
+// options: A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+//
+// returns: The text group, its unit sprites and the layout
+func (c *layerBase) CreateText(ctx context.Context, options osbClient.LayerTextCreateOptions) (*osb.TextGroup, *http.Response, error) {
+	body := osb.NewLayerTextCreateRequest(c.handle, options.Text)
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Style != nil {
+		body.SetStyle(*options.Style)
+	}
+	if options.Unit != nil {
+		body.SetUnit(*options.Unit)
+	}
+	return c.api.CreateText(ctx).LayerTextCreateRequest(*body).Execute()
+}
+
 // Discard: Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 //
 // ctx: The request context.
@@ -186,6 +212,51 @@ func (c *layerBase) Flush(ctx context.Context) (int32, *http.Response, error) {
 		return 0, resp, err
 	}
 	return value.Removed, resp, nil
+}
+
+// GetAnimation: Look up a animation on the layer by index.
+//
+// ctx: The request context.
+// options: Look up a sprite, animation or sample on a layer or group by index.
+//
+// returns: The animation handle
+func (c *layerBase) GetAnimation(ctx context.Context, options osbClient.LayerObjectOptions) (*Animation, *http.Response, error) {
+	body := osb.NewLayerObjectRequest(options.Index, c.handle)
+	handle, resp, err := c.api.GetAnimation(ctx).LayerObjectRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newAnimationFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
+}
+
+// GetSample: Look up a sample on the layer by index.
+//
+// ctx: The request context.
+// options: Look up a sprite, animation or sample on a layer or group by index.
+//
+// returns: The sample handle
+func (c *layerBase) GetSample(ctx context.Context, options osbClient.LayerObjectOptions) (*Sample, *http.Response, error) {
+	body := osb.NewLayerObjectRequest(options.Index, c.handle)
+	handle, resp, err := c.api.GetSample(ctx).LayerObjectRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newSampleFromSession(c.session, handle.Layer, handle.Sample, false), resp, nil
+}
+
+// GetSprite: Look up a sprite (animations excluded) on the layer by index.
+//
+// ctx: The request context.
+// options: Look up a sprite, animation or sample on a layer or group by index.
+//
+// returns: The sprite handle
+func (c *layerBase) GetSprite(ctx context.Context, options osbClient.LayerObjectOptions) (*Sprite, *http.Response, error) {
+	body := osb.NewLayerObjectRequest(options.Index, c.handle)
+	handle, resp, err := c.api.GetSprite(ctx).LayerObjectRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
 }
 
 // Indexes: Return the layer or group's recorded depth indexes with their lowest and highest bounds.

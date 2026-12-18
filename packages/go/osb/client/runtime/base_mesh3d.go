@@ -46,28 +46,19 @@ func (c *mesh3dBase) Closed() bool {
 	return c.session != nil && c.session.Closed()
 }
 
-// Configure: Configure the 3d mesh's state and geometry and return its information.
+// Configure: Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D mesh's state, flags and geometry.
+// options: Set a 3D mesh's static configuration and geometry.
 //
-// returns: Configure the 3d mesh's state and geometry and return its information.
+// returns: Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *mesh3dBase) Configure(ctx context.Context, options osbClient.Mesh3dConfigureOptions) (*osb.Mesh3dInfo, *http.Response, error) {
 	body := osb.NewMesh3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -99,12 +90,6 @@ func (c *mesh3dBase) Configure(ctx context.Context, options osbClient.Mesh3dConf
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
@@ -113,24 +98,6 @@ func (c *mesh3dBase) Configure(ctx context.Context, options osbClient.Mesh3dConf
 	}
 	if options.Points != nil {
 		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	if options.SortIndex != nil {
 		body.SetSortIndex(*options.SortIndex)

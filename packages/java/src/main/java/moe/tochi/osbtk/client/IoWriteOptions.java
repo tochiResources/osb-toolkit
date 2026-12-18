@@ -24,9 +24,9 @@ public final class IoWriteOptions {
     /**
      * Creates options for `IoWriteOptions` with positional values.
      */
-    public IoWriteOptions(List<Integer> content, String path) {
-        java.util.Objects.requireNonNull(content, "content");
+    public IoWriteOptions(String path, List<Integer> content) {
         java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(content, "content");
         this.content = content;
         this.path = path;
     }

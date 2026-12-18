@@ -72,59 +72,31 @@ inline void Object2dBase::color(const Object2dColorOptions& options) {
     detail::call(*library_, "Object2d.color", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object2dBase::color() {
+inline void Object2dBase::color(double time, std::optional<sdk::Color4> color) {
     Object2dColorOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = color;
+    positional_options.end = color;
     Object2dBase::color(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::color(T&& value) {
+inline void Object2dBase::color(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object2dColorOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object2dBase::color(positional_options);
 }
 
-inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object2dColorOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object2dBase::color(positional_options);
-}
-
-inline void Object2dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.color = color;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object2dBase::color(positional_options);
 }
 
@@ -142,59 +114,31 @@ inline void Object2dBase::color_hsb(const Object2dColorOptions& options) {
     detail::call(*library_, "Object2d.colorHsb", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object2dBase::color_hsb() {
+inline void Object2dBase::color_hsb(double time, std::optional<sdk::Color4> color) {
     Object2dColorOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = color;
+    positional_options.end = color;
     Object2dBase::color_hsb(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::color_hsb(T&& value) {
+inline void Object2dBase::color_hsb(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object2dColorOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object2dBase::color_hsb(positional_options);
 }
 
-inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object2dColorOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object2dBase::color_hsb(positional_options);
-}
-
-inline void Object2dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
-    Object2dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.color = color;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object2dBase::color_hsb(positional_options);
 }
 
@@ -216,59 +160,31 @@ inline void Object2dBase::fade(const Object2dFadeOptions& options) {
     detail::call(*library_, "Object2d.fade", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object2dBase::fade() {
+inline void Object2dBase::fade(double time, std::optional<double> fade) {
     Object2dFadeOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = fade;
+    positional_options.end = fade;
     Object2dBase::fade(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object2dBase::fade(T&& value) {
+inline void Object2dBase::fade(double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade) {
     Object2dFadeOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_fade;
+    positional_options.end = end_fade;
     Object2dBase::fade(positional_options);
 }
 
-inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade) {
     Object2dFadeOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object2dBase::fade(positional_options);
-}
-
-inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end, std::optional<double> opacity) {
-    Object2dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.opacity = opacity;
+    positional_options.start = start_fade;
+    positional_options.end = end_fade;
     Object2dBase::fade(positional_options);
 }
 
@@ -300,21 +216,14 @@ inline Json Object2dBase::parent(const ParentOptions& options) {
     return detail::call(*library_, "Object2d.parent", detail::merge_json("{\"child\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json Object2dBase::parent() {
-    ParentOptions positional_options;
-    return Object2dBase::parent(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Scene2dModel>, T>, int>> inline Json Object2dBase::parent(T&& value) {
     ParentOptions positional_options;
     positional_options.scene = std::forward<T>(value);
     return Object2dBase::parent(positional_options);
 }
 
-inline Json Object2dBase::parent(std::optional<Scene2dModel> scene, std::optional<Scene3dModel> scene3d) {
-    ParentOptions positional_options;
+inline Json Object2dBase::parent(std::optional<Scene2dModel> scene, ParentOptions positional_options) {
     positional_options.scene = scene;
-    positional_options.scene3d = scene3d;
     return Object2dBase::parent(positional_options);
 }
 

@@ -23,6 +23,241 @@ inline std::string request_json(const AtlasOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ImageAdjustOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("amount", sdk::detail::number(value.amount));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageBevelCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("highlight", json(value.highlight));
+    add("shadow", json(value.shadow));
+    add("strength", std::to_string(value.strength));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageBevelOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("highlight", json(value.highlight));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    add("shadow", json(value.shadow));
+    add("strength", std::to_string(value.strength));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageColorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", std::to_string(value.a));
+    add("b", std::to_string(value.b));
+    add("g", std::to_string(value.g));
+    add("r", std::to_string(value.r));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageDropShadowCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("blur", std::to_string(value.blur));
+    add("color", json(value.color));
+    add("offsetX", std::to_string(value.offset_x));
+    add("offsetY", std::to_string(value.offset_y));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageDropShadowOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("blur", std::to_string(value.blur));
+    add("color", json(value.color));
+    add("offsetX", std::to_string(value.offset_x));
+    add("offsetY", std::to_string(value.offset_y));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageFilterOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageGlowCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("radius", std::to_string(value.radius));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageGlowOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    add("radius", std::to_string(value.radius));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageGradientMapCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("black", json(value.black));
+    add("white", json(value.white));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageGradientMapOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("black", json(value.black));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    add("white", json(value.white));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageOutlineCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("width", std::to_string(value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageOutlineOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    add("width", std::to_string(value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImagePatternCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("kind", sdk::detail::quote(value.kind));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("size", std::to_string(value.size));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImagePatternOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("kind", sdk::detail::quote(value.kind));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    add("size", std::to_string(value.size));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ImageProcessOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -34,6 +269,22 @@ inline std::string request_json(const ImageProcessOptions& value) {
     add("path", sdk::detail::quote(value.path));
     add("output", sdk::detail::quote(value.output));
     add("options", json(value.options));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ImageResizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.height) add("height", std::to_string(*value.height));
+    add("output", sdk::detail::quote(value.output));
+    add("path", sdk::detail::quote(value.path));
+    if (value.width) add("width", std::to_string(*value.width));
     body += "}";
     return body;
 }

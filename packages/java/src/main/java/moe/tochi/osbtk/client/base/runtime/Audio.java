@@ -97,144 +97,12 @@ public abstract class Audio implements AutoCloseable {
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param magnitudes Number of frequency bins.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param magnitudes Number of frequency bins.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param magnitudes Number of frequency bins.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     * @param stretch Spectrum stretch factor (1.0 by default).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).stretch(stretch).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     *
-     * @param path Path to the audio file.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz.
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param magnitudes Number of frequency bins.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     * @param stretch Spectrum stretch factor (1.0 by default).
-     * @param time Sample time in milliseconds.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult fft(String path, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, Integer magnitudes, Boolean splitChannels, Double stretch, Double time) throws ApiException {
-        return fft(FftOptions.builder().path(path).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).magnitudes(magnitudes).splitChannels(splitChannels).stretch(stretch).time(time).build());
+    public moe.tochi.osbtk.model.FftResult fft(String path, FftOptions.Builder options) throws ApiException {
+        return fft(options.path(path).build());
     }
 
     /**
@@ -304,102 +172,12 @@ public abstract class Audio implements AutoCloseable {
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
      * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The FFT magnitudes
      */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).build());
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     * @param stretch Spectrum stretch factor (1.0 by default).
-     *
-     * @return The FFT magnitudes
-     */
-    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, Integer floatingPointValues, Double frequencyCutoff, Integer lengthMultiplier, String path, Boolean splitChannels, Double stretch) throws ApiException {
-        return getFft(GetFftOptions.builder().time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).floatingPointValues(floatingPointValues).frequencyCutoff(frequencyCutoff).lengthMultiplier(lengthMultiplier).path(path).splitChannels(splitChannels).stretch(stretch).build());
+    public moe.tochi.osbtk.model.FftResult getFft(Double time, Integer magnitudes, Double cutoff, OsbEasing easing, GetFftOptions.Builder options) throws ApiException {
+        return getFft(options.time(time).magnitudes(magnitudes).cutoff(cutoff).easing(easing).build());
     }
 
     /**
@@ -447,12 +225,12 @@ public abstract class Audio implements AutoCloseable {
      * Return the dominant or custom FFT frequency in hertz.
      *
      * @param customFrequency A positive custom frequency override in hertz.
-     * @param path Optional audio path (relative to the mapset root) to inspect.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The FFT frequency in hertz
      */
-    public double getFftFrequency(Double customFrequency, String path) throws ApiException {
-        return getFftFrequency(FftFrequencyOptions.builder().customFrequency(customFrequency).path(path).build());
+    public double getFftFrequency(Double customFrequency, FftFrequencyOptions.Builder options) throws ApiException {
+        return getFftFrequency(options.customFrequency(customFrequency).build());
     }
 
     /**

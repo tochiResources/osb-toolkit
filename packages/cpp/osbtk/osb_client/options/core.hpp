@@ -10,6 +10,34 @@
 
 namespace osbtk::osb_client {
 
+/// Return the center point of a 2D bounding box.
+struct Box2CenterOptions {
+    /// The input box.
+    Box2 value = {};
+};
+
+/// Return whether a point lies inside or on a 2D bounding box.
+struct Box2ContainsOptions {
+    /// The point to test.
+    sdk::Vector2 point = {};
+    /// The input box.
+    Box2 value = {};
+};
+
+/// Build a 2D bounding box from its center and size.
+struct Box2FromCenterSizeOptions {
+    /// The box center.
+    sdk::Vector2 center = {};
+    /// The box width and height.
+    sdk::Vector2 size = {};
+};
+
+/// Return the width and height of a 2D bounding box as a vector.
+struct Box2SizeOptions {
+    /// The input box.
+    Box2 value = {};
+};
+
 /// Return the absolute value.
 struct MathAbsOptions {
     /// The scalar operand.
@@ -42,34 +70,6 @@ struct MathAtanOptions {
     double value = 0.0;
 };
 
-/// Return the center point of a 2D bounding box.
-struct MathBoxCenterOptions {
-    /// The input box.
-    Box2 value = {};
-};
-
-/// Return whether a point lies inside or on a 2D bounding box.
-struct MathBoxContainsOptions {
-    /// The point to test.
-    sdk::Vector2 point = {};
-    /// The input box.
-    Box2 value = {};
-};
-
-/// Build a 2D bounding box from its center and size.
-struct MathBoxFromCenterSizeOptions {
-    /// The box center.
-    sdk::Vector2 center = {};
-    /// The box width and height.
-    sdk::Vector2 size = {};
-};
-
-/// Return the width and height of a 2D bounding box as a vector.
-struct MathBoxSizeOptions {
-    /// The input box.
-    Box2 value = {};
-};
-
 /// Round up to the nearest integer.
 struct MathCeilOptions {
     /// The scalar operand.
@@ -90,60 +90,6 @@ struct MathClampOptions {
     double min = 0.0;
     /// The value to clamp.
     double value = 0.0;
-};
-
-/// Build a color from hue/saturation/brightness/alpha components.
-struct MathColorFromHsbOptions {
-    /// The alpha.
-    double alpha = 0.0;
-    /// The brightness.
-    double brightness = 0.0;
-    /// The hue in turns.
-    double hue = 0.0;
-    /// The saturation.
-    double saturation = 0.0;
-};
-
-/// Build a color from an HSL vector `[h, s, l, a]`.
-struct MathColorFromHslOptions {
-    /// The hue/saturation/lightness/alpha vector.
-    sdk::Vector4 hsl = {};
-};
-
-/// Linearly interpolate between two colors.
-struct MathColorLerpOptions {
-    /// The color at `t = 0`.
-    sdk::Color4 a = {};
-    /// The color at `t = 1`.
-    sdk::Color4 b = {};
-    /// The interpolation factor.
-    double t = 0.0;
-};
-
-/// Multiply a color RGB channels by a factor, preserving alpha.
-struct MathColorMultiplyRgbOptions {
-    /// The input color.
-    sdk::Color4 color = {};
-    /// The RGB multiplier.
-    double factor = 0.0;
-};
-
-/// Return a named color from the OpenTK palette.
-struct MathColorNamedOptions {
-    /// The palette color name.
-    sdk::ColorName name = {};
-};
-
-/// Convert a color to its HSL vector `[h, s, l, a]`.
-struct MathColorToHslOptions {
-    /// The input color.
-    sdk::Color4 color = {};
-};
-
-/// Convert a color to 8-bit RGBA channels.
-struct MathColorToRgba8Options {
-    /// The input color.
-    sdk::Color4 color = {};
 };
 
 /// Return the cosine of an angle in radians.
@@ -220,126 +166,6 @@ struct MathMapRangeOptions {
     double value = 0.0;
 };
 
-/// Compute the determinant of a 4x4 matrix.
-struct MathMatrixDeterminantOptions {
-    /// The input matrix.
-    Matrix4 value = {};
-};
-
-/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-struct MathMatrixFromEulerOptions {
-    /// The X rotation in radians.
-    double x = 0.0;
-    /// The Y rotation in radians.
-    double y = 0.0;
-    /// The Z rotation in radians.
-    double z = 0.0;
-};
-
-/// Convert a quaternion to a rotation matrix.
-struct MathMatrixFromQuaternionOptions {
-    /// The quaternion to convert.
-    Quaternion quaternion = {};
-};
-
-/// Build a right-handed look-at view matrix.
-struct MathMatrixLookAtOptions {
-    /// The eye position.
-    sdk::Vector3 eye = {};
-    /// The look-at target.
-    sdk::Vector3 target = {};
-    /// The up vector.
-    sdk::Vector3 up = {};
-};
-
-/// Multiply two 4x4 matrices.
-struct MathMatrixMultiplyOptions {
-    /// The left matrix.
-    Matrix4 a = {};
-    /// The right matrix.
-    Matrix4 b = {};
-};
-
-/// Build a right-handed orthographic projection matrix.
-struct MathMatrixOrthographicOptions {
-    /// The bottom clip plane.
-    double bottom = 0.0;
-    /// The far clip distance.
-    double far = 0.0;
-    /// The left clip plane.
-    double left = 0.0;
-    /// The near clip distance.
-    double near = 0.0;
-    /// The right clip plane.
-    double right = 0.0;
-    /// The top clip plane.
-    double top = 0.0;
-};
-
-/// Build a right-handed perspective projection matrix.
-struct MathMatrixPerspectiveOptions {
-    /// The aspect ratio (width / height).
-    double aspect = 0.0;
-    /// The far clip distance.
-    double far = 0.0;
-    /// The vertical field of view in radians.
-    double fov_y = 0.0;
-    /// The near clip distance.
-    double near = 0.0;
-};
-
-/// Build a rotation matrix around the X axis (radians).
-struct MathMatrixRotationXOptions {
-    /// The rotation angle in radians.
-    double angle = 0.0;
-};
-
-/// Build a rotation matrix around the Y axis (radians).
-struct MathMatrixRotationYOptions {
-    /// The rotation angle in radians.
-    double angle = 0.0;
-};
-
-/// Build a rotation matrix around the Z axis (radians).
-struct MathMatrixRotationZOptions {
-    /// The rotation angle in radians.
-    double angle = 0.0;
-};
-
-/// Build a scale matrix.
-struct MathMatrixScaleOptions {
-    /// The per-axis scale.
-    sdk::Vector3 scale = {};
-};
-
-/// Project a 3D point through a 4x4 matrix.
-struct MathMatrixTransformPointOptions {
-    /// The transform matrix.
-    Matrix4 matrix = {};
-    /// The point to transform.
-    sdk::Vector3 point = {};
-};
-
-/// Transform a 4D vector by a 4x4 matrix.
-struct MathMatrixTransformVectorOptions {
-    /// The transform matrix.
-    Matrix4 matrix = {};
-    /// The vector to transform.
-    sdk::Vector4 vector = {};
-};
-
-/// Build a translation matrix.
-struct MathMatrixTranslationOptions {
-    /// The translation vector.
-    sdk::Vector3 translation = {};
-};
-
-/// Transpose a 4x4 matrix.
-struct MathMatrixTransposeOptions {
-    /// The matrix to transpose.
-    Matrix4 value = {};
-};
-
 /// Return the larger of two scalars.
 struct MathMaxOptions {
     /// The first scalar operand.
@@ -362,82 +188,6 @@ struct MathPowOptions {
     double a = 0.0;
     /// The exponent.
     double b = 0.0;
-};
-
-/// Return the conjugate of a quaternion.
-struct MathQuaternionConjugateOptions {
-    /// The input quaternion.
-    Quaternion quaternion = {};
-};
-
-/// Compute the dot product of two quaternions.
-struct MathQuaternionDotOptions {
-    /// The first quaternion.
-    Quaternion a = {};
-    /// The second quaternion.
-    Quaternion b = {};
-};
-
-/// Build a quaternion from an axis and an angle (radians).
-struct MathQuaternionFromAxisAngleOptions {
-    /// The rotation angle in radians.
-    double angle = 0.0;
-    /// The rotation axis.
-    sdk::Vector3 axis = {};
-};
-
-/// Build a quaternion from intrinsic XYZ Euler angles (radians).
-struct MathQuaternionFromEulerOptions {
-    /// The X rotation in radians.
-    double x = 0.0;
-    /// The Y rotation in radians.
-    double y = 0.0;
-    /// The Z rotation in radians.
-    double z = 0.0;
-};
-
-/// Return the length of a quaternion.
-struct MathQuaternionLengthOptions {
-    /// The input quaternion.
-    Quaternion quaternion = {};
-};
-
-/// Multiply two quaternions.
-struct MathQuaternionMultiplyOptions {
-    /// The left quaternion.
-    Quaternion a = {};
-    /// The right quaternion.
-    Quaternion b = {};
-};
-
-/// Normalize a quaternion to unit length.
-struct MathQuaternionNormalizeOptions {
-    /// The quaternion to normalize.
-    Quaternion quaternion = {};
-};
-
-/// Rotate a 3D vector by a quaternion.
-struct MathQuaternionRotateVectorOptions {
-    /// The rotation quaternion.
-    Quaternion quaternion = {};
-    /// The vector to rotate.
-    sdk::Vector3 vector = {};
-};
-
-/// Spherically interpolate between two quaternions.
-struct MathQuaternionSlerpOptions {
-    /// The quaternion at `t = 0`.
-    Quaternion a = {};
-    /// The quaternion at `t = 1`.
-    Quaternion b = {};
-    /// The interpolation factor.
-    double t = 0.0;
-};
-
-/// Convert a quaternion to a rotation matrix.
-struct MathQuaternionToMatrixOptions {
-    /// The quaternion to convert.
-    Quaternion quaternion = {};
 };
 
 /// Convert degrees to radians.
@@ -500,8 +250,204 @@ struct MathTruncOptions {
     double value = 0.0;
 };
 
+/// Compute the determinant of a 4x4 matrix.
+struct Matrix4DeterminantOptions {
+    /// The input matrix.
+    Matrix4 value = {};
+};
+
+/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+struct Matrix4FromEulerOptions {
+    /// The X rotation in radians.
+    double x = 0.0;
+    /// The Y rotation in radians.
+    double y = 0.0;
+    /// The Z rotation in radians.
+    double z = 0.0;
+};
+
+/// Convert a quaternion to a rotation matrix.
+struct Matrix4FromQuaternionOptions {
+    /// The quaternion to convert.
+    Quaternion quaternion = {};
+};
+
+/// Build a right-handed look-at view matrix.
+struct Matrix4LookAtOptions {
+    /// The eye position.
+    sdk::Vector3 eye = {};
+    /// The look-at target.
+    sdk::Vector3 target = {};
+    /// The up vector.
+    sdk::Vector3 up = {};
+};
+
+/// Multiply two 4x4 matrices.
+struct Matrix4MultiplyOptions {
+    /// The left matrix.
+    Matrix4 a = {};
+    /// The right matrix.
+    Matrix4 b = {};
+};
+
+/// Build a right-handed orthographic projection matrix.
+struct Matrix4OrthographicOptions {
+    /// The bottom clip plane.
+    double bottom = 0.0;
+    /// The far clip distance.
+    double far = 0.0;
+    /// The left clip plane.
+    double left = 0.0;
+    /// The near clip distance.
+    double near = 0.0;
+    /// The right clip plane.
+    double right = 0.0;
+    /// The top clip plane.
+    double top = 0.0;
+};
+
+/// Build a right-handed perspective projection matrix.
+struct Matrix4PerspectiveOptions {
+    /// The aspect ratio (width / height).
+    double aspect = 0.0;
+    /// The far clip distance.
+    double far = 0.0;
+    /// The vertical field of view in radians.
+    double fov_y = 0.0;
+    /// The near clip distance.
+    double near = 0.0;
+};
+
+/// Build a rotation matrix around the X axis (radians).
+struct Matrix4RotationXOptions {
+    /// The rotation angle in radians.
+    double angle = 0.0;
+};
+
+/// Build a rotation matrix around the Y axis (radians).
+struct Matrix4RotationYOptions {
+    /// The rotation angle in radians.
+    double angle = 0.0;
+};
+
+/// Build a rotation matrix around the Z axis (radians).
+struct Matrix4RotationZOptions {
+    /// The rotation angle in radians.
+    double angle = 0.0;
+};
+
+/// Build a scale matrix.
+struct Matrix4ScaleOptions {
+    /// The per-axis scale.
+    sdk::Vector3 scale = {};
+};
+
+/// Project a 3D point through a 4x4 matrix.
+struct Matrix4TransformPointOptions {
+    /// The transform matrix.
+    Matrix4 matrix = {};
+    /// The point to transform.
+    sdk::Vector3 point = {};
+};
+
+/// Transform a 4D vector by a 4x4 matrix.
+struct Matrix4TransformVectorOptions {
+    /// The transform matrix.
+    Matrix4 matrix = {};
+    /// The vector to transform.
+    sdk::Vector4 vector = {};
+};
+
+/// Build a translation matrix.
+struct Matrix4TranslationOptions {
+    /// The translation vector.
+    sdk::Vector3 translation = {};
+};
+
+/// Transpose a 4x4 matrix.
+struct Matrix4TransposeOptions {
+    /// The matrix to transpose.
+    Matrix4 value = {};
+};
+
+/// Return the conjugate of a quaternion.
+struct QuaternionConjugateOptions {
+    /// The input quaternion.
+    Quaternion quaternion = {};
+};
+
+/// Compute the dot product of two quaternions.
+struct QuaternionDotOptions {
+    /// The first quaternion.
+    Quaternion a = {};
+    /// The second quaternion.
+    Quaternion b = {};
+};
+
+/// Build a quaternion from an axis and an angle (radians).
+struct QuaternionFromAxisAngleOptions {
+    /// The rotation angle in radians.
+    double angle = 0.0;
+    /// The rotation axis.
+    sdk::Vector3 axis = {};
+};
+
+/// Build a quaternion from intrinsic XYZ Euler angles (radians).
+struct QuaternionFromEulerOptions {
+    /// The X rotation in radians.
+    double x = 0.0;
+    /// The Y rotation in radians.
+    double y = 0.0;
+    /// The Z rotation in radians.
+    double z = 0.0;
+};
+
+/// Return the length of a quaternion.
+struct QuaternionLengthOptions {
+    /// The input quaternion.
+    Quaternion quaternion = {};
+};
+
+/// Multiply two quaternions.
+struct QuaternionMultiplyOptions {
+    /// The left quaternion.
+    Quaternion a = {};
+    /// The right quaternion.
+    Quaternion b = {};
+};
+
+/// Normalize a quaternion to unit length.
+struct QuaternionNormalizeOptions {
+    /// The quaternion to normalize.
+    Quaternion quaternion = {};
+};
+
+/// Rotate a 3D vector by a quaternion.
+struct QuaternionRotateVectorOptions {
+    /// The rotation quaternion.
+    Quaternion quaternion = {};
+    /// The vector to rotate.
+    sdk::Vector3 vector = {};
+};
+
+/// Spherically interpolate between two quaternions.
+struct QuaternionSlerpOptions {
+    /// The quaternion at `t = 0`.
+    Quaternion a = {};
+    /// The quaternion at `t = 1`.
+    Quaternion b = {};
+    /// The interpolation factor.
+    double t = 0.0;
+};
+
+/// Convert a quaternion to a rotation matrix.
+struct QuaternionToMatrixOptions {
+    /// The quaternion to convert.
+    Quaternion quaternion = {};
+};
+
 /// Add two 2D vectors.
-struct MathVec2AddOptions {
+struct Vector2AddOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -509,7 +455,7 @@ struct MathVec2AddOptions {
 };
 
 /// Return the distance between two 2D vectors.
-struct MathVec2DistanceOptions {
+struct Vector2DistanceOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -517,7 +463,7 @@ struct MathVec2DistanceOptions {
 };
 
 /// Compute the dot product of two 2D vectors.
-struct MathVec2DotOptions {
+struct Vector2DotOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -525,19 +471,19 @@ struct MathVec2DotOptions {
 };
 
 /// Return the length of a 2D vector.
-struct MathVec2LengthOptions {
+struct Vector2LengthOptions {
     /// The input vector.
     sdk::Vector2 value = {};
 };
 
 /// Return the squared length of a 2D vector.
-struct MathVec2LengthSquaredOptions {
+struct Vector2LengthSquaredOptions {
     /// The input vector.
     sdk::Vector2 value = {};
 };
 
 /// Linearly interpolate between two 2D vectors.
-struct MathVec2LerpOptions {
+struct Vector2LerpOptions {
     /// The vector at `t = 0`.
     sdk::Vector2 a = {};
     /// The vector at `t = 1`.
@@ -547,7 +493,7 @@ struct MathVec2LerpOptions {
 };
 
 /// Return the component-wise maximum of two 2D vectors.
-struct MathVec2MaxOptions {
+struct Vector2MaxOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -555,7 +501,7 @@ struct MathVec2MaxOptions {
 };
 
 /// Return the component-wise minimum of two 2D vectors.
-struct MathVec2MinOptions {
+struct Vector2MinOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -563,7 +509,7 @@ struct MathVec2MinOptions {
 };
 
 /// Multiply two 2D vectors component-wise.
-struct MathVec2MultiplyOptions {
+struct Vector2MultiplyOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -571,25 +517,25 @@ struct MathVec2MultiplyOptions {
 };
 
 /// Negate a 2D vector.
-struct MathVec2NegateOptions {
+struct Vector2NegateOptions {
     /// The vector to negate.
     sdk::Vector2 value = {};
 };
 
 /// Normalize a 2D vector to unit length.
-struct MathVec2NormalizeOptions {
+struct Vector2NormalizeOptions {
     /// The vector to normalize.
     sdk::Vector2 value = {};
 };
 
 /// Return a 2D vector rotated 90 degrees counter-clockwise.
-struct MathVec2PerpendicularOptions {
+struct Vector2PerpendicularOptions {
     /// The input vector.
     sdk::Vector2 value = {};
 };
 
 /// Reflect a 2D vector about a normal.
-struct MathVec2ReflectOptions {
+struct Vector2ReflectOptions {
     /// The reflection normal.
     sdk::Vector2 normal = {};
     /// The vector to reflect.
@@ -597,7 +543,7 @@ struct MathVec2ReflectOptions {
 };
 
 /// Scale a 2D vector by a scalar.
-struct MathVec2ScaleOptions {
+struct Vector2ScaleOptions {
     /// The scale factor.
     double factor = 0.0;
     /// The vector to scale.
@@ -605,7 +551,7 @@ struct MathVec2ScaleOptions {
 };
 
 /// Subtract two 2D vectors.
-struct MathVec2SubtractOptions {
+struct Vector2SubtractOptions {
     /// The first 2D vector.
     sdk::Vector2 a = {};
     /// The second 2D vector.
@@ -613,7 +559,7 @@ struct MathVec2SubtractOptions {
 };
 
 /// Add two 3D vectors.
-struct MathVec3AddOptions {
+struct Vector3AddOptions {
     /// The first 3D vector.
     sdk::Vector3 a = {};
     /// The second 3D vector.
@@ -621,7 +567,7 @@ struct MathVec3AddOptions {
 };
 
 /// Compute the cross product of two 3D vectors.
-struct MathVec3CrossOptions {
+struct Vector3CrossOptions {
     /// The first 3D vector.
     sdk::Vector3 a = {};
     /// The second 3D vector.
@@ -629,7 +575,7 @@ struct MathVec3CrossOptions {
 };
 
 /// Compute the dot product of two 3D vectors.
-struct MathVec3DotOptions {
+struct Vector3DotOptions {
     /// The first 3D vector.
     sdk::Vector3 a = {};
     /// The second 3D vector.
@@ -637,13 +583,13 @@ struct MathVec3DotOptions {
 };
 
 /// Return the length of a 3D vector.
-struct MathVec3LengthOptions {
+struct Vector3LengthOptions {
     /// The input vector.
     sdk::Vector3 value = {};
 };
 
 /// Linearly interpolate between two 3D vectors.
-struct MathVec3LerpOptions {
+struct Vector3LerpOptions {
     /// The vector at `t = 0`.
     sdk::Vector3 a = {};
     /// The vector at `t = 1`.
@@ -653,7 +599,7 @@ struct MathVec3LerpOptions {
 };
 
 /// Multiply two 3D vectors component-wise.
-struct MathVec3MultiplyOptions {
+struct Vector3MultiplyOptions {
     /// The first 3D vector.
     sdk::Vector3 a = {};
     /// The second 3D vector.
@@ -661,19 +607,19 @@ struct MathVec3MultiplyOptions {
 };
 
 /// Negate a 3D vector.
-struct MathVec3NegateOptions {
+struct Vector3NegateOptions {
     /// The vector to negate.
     sdk::Vector3 value = {};
 };
 
 /// Normalize a 3D vector to unit length.
-struct MathVec3NormalizeOptions {
+struct Vector3NormalizeOptions {
     /// The vector to normalize.
     sdk::Vector3 value = {};
 };
 
 /// Scale a 3D vector by a scalar.
-struct MathVec3ScaleOptions {
+struct Vector3ScaleOptions {
     /// The scale factor.
     double factor = 0.0;
     /// The vector to scale.
@@ -681,7 +627,7 @@ struct MathVec3ScaleOptions {
 };
 
 /// Subtract two 3D vectors.
-struct MathVec3SubtractOptions {
+struct Vector3SubtractOptions {
     /// The first 3D vector.
     sdk::Vector3 a = {};
     /// The second 3D vector.
@@ -689,13 +635,13 @@ struct MathVec3SubtractOptions {
 };
 
 /// Return the XY components of a 3D vector.
-struct MathVec3XyOptions {
+struct Vector3XyOptions {
     /// The input vector.
     sdk::Vector3 value = {};
 };
 
 /// Add two 4D vectors.
-struct MathVec4AddOptions {
+struct Vector4AddOptions {
     /// The first 4D vector.
     sdk::Vector4 a = {};
     /// The second 4D vector.
@@ -703,7 +649,7 @@ struct MathVec4AddOptions {
 };
 
 /// Compute the dot product of two 4D vectors.
-struct MathVec4DotOptions {
+struct Vector4DotOptions {
     /// The first 4D vector.
     sdk::Vector4 a = {};
     /// The second 4D vector.
@@ -711,19 +657,19 @@ struct MathVec4DotOptions {
 };
 
 /// Return the length of a 4D vector.
-struct MathVec4LengthOptions {
+struct Vector4LengthOptions {
     /// The input vector.
     sdk::Vector4 value = {};
 };
 
 /// Normalize a 4D vector to unit length.
-struct MathVec4NormalizeOptions {
+struct Vector4NormalizeOptions {
     /// The vector to normalize.
     sdk::Vector4 value = {};
 };
 
 /// Scale a 4D vector by a scalar.
-struct MathVec4ScaleOptions {
+struct Vector4ScaleOptions {
     /// The scale factor.
     double factor = 0.0;
     /// The vector to scale.
@@ -731,7 +677,7 @@ struct MathVec4ScaleOptions {
 };
 
 /// Subtract two 4D vectors.
-struct MathVec4SubtractOptions {
+struct Vector4SubtractOptions {
     /// The first 4D vector.
     sdk::Vector4 a = {};
     /// The second 4D vector.

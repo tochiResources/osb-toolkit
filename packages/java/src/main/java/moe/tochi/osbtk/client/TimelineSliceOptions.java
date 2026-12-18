@@ -30,9 +30,9 @@ public final class TimelineSliceOptions {
     /**
      * Creates options for `TimelineSliceOptions` with positional values.
      */
-    public TimelineSliceOptions(Double start, TimelineTree timeline) {
-        java.util.Objects.requireNonNull(start, "start");
+    public TimelineSliceOptions(TimelineTree timeline, Double start) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(start, "start");
         this.end = null;
         this.start = start;
         this.timeline = timeline;
@@ -41,9 +41,9 @@ public final class TimelineSliceOptions {
     /**
      * Creates options for `TimelineSliceOptions` with positional values.
      */
-    public TimelineSliceOptions(Double start, TimelineTree timeline, Double end) {
-        java.util.Objects.requireNonNull(start, "start");
+    public TimelineSliceOptions(TimelineTree timeline, Double start, Double end) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(start, "start");
         this.end = end;
         this.start = start;
         this.timeline = timeline;

@@ -54,10 +54,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>
     return Mesh3dBase::rotation_flip(positional_options);
 }
 
-inline Json Mesh3dBase::rotation_flip(Object3dState state, std::optional<bool> flip) {
-    Mesh3dRotationFlipOptions positional_options;
+inline Json Mesh3dBase::rotation_flip(Object3dState state, Mesh3dRotationFlipOptions positional_options) {
     positional_options.state = state;
-    positional_options.flip = flip;
     return Mesh3dBase::rotation_flip(positional_options);
 }
 

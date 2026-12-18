@@ -4,7 +4,6 @@
 from importlib import import_module
 
 _EXPORTS = {
-    "ExportSettings": "export_settings",
     "OptimizeOptions": "optimize_options",
     "OptimizeOsuStats": "optimize_osu_stats",
     "OptimizeStats": "optimize_stats",

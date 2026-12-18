@@ -30,9 +30,9 @@ public final class TimelineScaleOptions {
     /**
      * Creates options for `TimelineScaleOptions` with positional values.
      */
-    public TimelineScaleOptions(Double factor, TimelineTree timeline) {
-        java.util.Objects.requireNonNull(factor, "factor");
+    public TimelineScaleOptions(TimelineTree timeline, Double factor) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(factor, "factor");
         this.anchor = null;
         this.factor = factor;
         this.timeline = timeline;
@@ -41,9 +41,9 @@ public final class TimelineScaleOptions {
     /**
      * Creates options for `TimelineScaleOptions` with positional values.
      */
-    public TimelineScaleOptions(Double factor, TimelineTree timeline, Double anchor) {
-        java.util.Objects.requireNonNull(factor, "factor");
+    public TimelineScaleOptions(TimelineTree timeline, Double factor, Double anchor) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(factor, "factor");
         this.anchor = anchor;
         this.factor = factor;
         this.timeline = timeline;

@@ -6,6 +6,12 @@ import {
   Easing,
   Keyframe,
   Math,
+  Vector2 as Vector2Client,
+  Vector3 as Vector3Client,
+  Vector4 as Vector4Client,
+  Matrix4 as Matrix4Client,
+  Quaternion as QuaternionClient,
+  Box2 as Box2Client,
   Origin,
   OsuPlayfield,
   Parsing,
@@ -41,3 +47,15 @@ export const CoreOrigin = Origin;
 export const CoreEasing = Easing;
 export const CoreStoryboardField = StoryboardField;
 export const CoreOsuPlayfield = OsuPlayfield;
+/** The `Vector2` bridge operations (the `Vector2` model keeps the local math helpers). */
+export const CoreVector2 = Vector2Client;
+/** The `Vector3` bridge operations (the `Vector3` model keeps the local math helpers). */
+export const CoreVector3 = Vector3Client;
+/** The `Vector4` bridge operations (the `Vector4` model keeps the local math helpers). */
+export const CoreVector4 = Vector4Client;
+/** The `Matrix4` bridge operations (the `Matrix4` model keeps the local math helpers). */
+export const CoreMatrix4 = Matrix4Client;
+/** The `Quaternion` bridge operations (the `Quaternion` model keeps the local math helpers). */
+export const CoreQuaternion = QuaternionClient;
+/** The `Box2` bridge operations (the `Box2` model keeps the local math helpers). */
+export const CoreBox2 = Box2Client;

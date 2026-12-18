@@ -4,6 +4,10 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "ExportOsbRequest": "export_osb_request",
+    "ExportOsuRequest": "export_osu_request",
+    "ExportOsuResult": "export_osu_result",
+    "ExportStoryboardRequest": "export_storyboard_request",
     "IoListResult": "io_list_result",
     "IoReadResult": "io_read_result",
     "IoTransferRequest": "io_transfer_request",
@@ -11,6 +15,8 @@ _EXPORTS = {
     "IoWriteResult": "io_write_result",
     "IoWriteTextRequest": "io_write_text_request",
     "IoWriteTextResult": "io_write_text_result",
+    "OszExportRequest": "osz_export_request",
+    "OszImportRequest": "osz_import_request",
 }
 
 

@@ -280,7 +280,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
     expect((await Curve.point({ curve, t: 0.5 })).x).toBeCloseTo(50, 6);
     expect((await Curve.sample({ curve, count: 3 })).points).toHaveLength(3);
     expect((await Curve.boundingBox({ curve })).max.x).toBeCloseTo(100, 6);
-    const simplified = await Parsing.simplify({
+    const simplified = await Curve.simplify({
       points: [
         { x: 0, y: 0 },
         { x: 1, y: 0.05 },

@@ -4,8 +4,6 @@
 from importlib import import_module
 
 _EXPORTS = {
-    "ExportOsbRequest": "export_osb_request",
-    "ExportStoryboardRequest": "export_storyboard_request",
     "OptimizeOsuRequest": "optimize_osu_request",
     "OptimizeOsuResult": "optimize_osu_result",
     "OptimizeRequest": "optimize_request",

@@ -30,13 +30,13 @@ class ImageGen(ABC):
 
     @overload
     @classmethod
-    def pack_atlas(cls, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
+    def pack_atlas(cls, paths: List[str], output: str, maxWidth: int) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
-            maxWidth: The maximum atlas width in pixels.
-            output: The atlas output path.
             paths: The frame image paths.
+            output: The atlas output path.
+            maxWidth: The maximum atlas width in pixels.
 
         Returns:
             The packed atlas
@@ -45,14 +45,13 @@ class ImageGen(ABC):
 
     @overload
     @classmethod
-    def pack_atlas(cls, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
+    def pack_atlas(cls, paths: List[str], output: str, maxWidth: int, *, padding: Optional[int] = None) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
-            maxWidth: The maximum atlas width in pixels.
-            output: The atlas output path.
             paths: The frame image paths.
-            padding: The padding between frames in pixels (default `0`).
+            output: The atlas output path.
+            maxWidth: The maximum atlas width in pixels.
 
         Returns:
             The packed atlas
@@ -117,7 +116,7 @@ class ImageGen(ABC):
 
     @overload
     @classmethod
-    def render_shapes(cls, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
+    def render_shapes(cls, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], *, supersample: Optional[int] = None) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
@@ -126,7 +125,6 @@ class ImageGen(ABC):
             shapes: The shapes to draw, in order.
             output: The output file path (its extension selects the format).
             background: The background colour (default transparent).
-            supersample: Render at `n`x and downsample for anti-aliasing (default `1`).
 
         Returns:
             The rendered image's metadata

@@ -1,6 +1,18 @@
+mod layer_text_create_request;
+pub use self::layer_text_create_request::LayerTextCreateRequest;
 mod text_layout_request;
 pub use self::text_layout_request::TextLayoutRequest;
 mod text_layout_result;
 pub use self::text_layout_result::TextLayoutResult;
+mod text_measure_request;
+pub use self::text_measure_request::TextMeasureRequest;
+mod text_render_request;
+pub use self::text_render_request::TextRenderRequest;
 mod text_request;
 pub use self::text_request::TextRequest;
+mod text_style_create_request;
+pub use self::text_style_create_request::TextStyleCreateRequest;
+mod text_units_request;
+pub use self::text_units_request::TextUnitsRequest;
+mod text_units_result;
+pub use self::text_units_result::TextUnitsResult;

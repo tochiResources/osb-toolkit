@@ -85,18 +85,18 @@ public abstract class ControlPoint : IDisposable
     /// Return the control point's effective beats per minute.
     /// </summary>
     /// <returns>The BPM for the control point</returns>
-    public double Bpm() => (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Bpm(new Model.ControlPointValueRequest(BindModel<Model.ControlPoint>(this.RawValue))).Value;
+    public double Bpm() => (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Bpm(new Model.ControlPointValueRequest(controlPoint: BindModel<Model.ControlPoint>(this.RawValue))).Value;
 
     /// <summary>
     /// Return whether the control point is inherited rather than a red timing point.
     /// </summary>
     /// <returns>Whether the control point is inherited</returns>
-    public bool IsInherited() => (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).IsInherited(new Model.ControlPointValueRequest(BindModel<Model.ControlPoint>(this.RawValue))).Value;
+    public bool IsInherited() => (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).IsInherited(new Model.ControlPointValueRequest(controlPoint: BindModel<Model.ControlPoint>(this.RawValue))).Value;
 
     /// <summary>
     /// Update the control point runtime value's fields and return it.
     /// </summary>
     /// <param name="options">A control-point update request.</param>
     /// <returns>Update the control point runtime value's fields and return it.</returns>
-    public ControlPointRuntime Configure(ControlPointConfigureOptions options) => (ControlPointRuntime)CreateValueClient("ControlPoint", (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.ControlPointConfigureRequest(BindModel<Model.ControlPoint>(this.RawValue), options.IsKiai, options.Time, options.Volume)));
+    public ControlPointRuntime Configure(ControlPointConfigureOptions options) => (ControlPointRuntime)CreateValueClient("ControlPoint", (new ControlPointAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.ControlPointConfigureRequest(controlPoint: BindModel<Model.ControlPoint>(this.RawValue), isKiai: options.IsKiai, time: options.Time, volume: options.Volume)));
 }

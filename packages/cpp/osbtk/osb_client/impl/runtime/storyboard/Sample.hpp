@@ -54,11 +54,6 @@ inline std::string SampleBase::write_osb(const SampleWriteOsbOptions& options) {
     return sb_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
 }
 
-inline std::string SampleBase::write_osb() {
-    SampleWriteOsbOptions positional_options;
-    return SampleBase::write_osb(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string SampleBase::write_osb(T&& value) {
     SampleWriteOsbOptions positional_options;
     positional_options.export_settings = std::forward<T>(value);

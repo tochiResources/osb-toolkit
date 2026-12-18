@@ -24,16 +24,16 @@ public:
     static double amplify_bezier(const EasingAmplifyBezierOptions& options);
 
     /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
-    static double amplify_bezier(double t, double x1, double x2, double y1, double y2);
+    static double amplify_bezier(double x1, double y1, double x2, double y2, double t);
 
     /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
-    static double amplify_bezier(double t, double x1, double x2, double y1, double y2, std::optional<double> amount);
+    static double amplify_bezier(double x1, double y1, double x2, double y2, double t, EasingAmplifyBezierOptions positional_options);
 
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     static double amplify_easing(const EasingAmplifyEasingOptions& options);
 
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
-    static double amplify_easing(double amount, std::string easing, double t);
+    static double amplify_easing(std::string easing, double t, double amount);
 
     /// Evaluate a named easing function at a normalized time in 0..1.
     static double apply_easing(const ApplyEasingOptions& options);
@@ -45,7 +45,7 @@ public:
     static double bezier_value(const EasingBezierValueOptions& options);
 
     /// Evaluate a cubic-bezier easing curve at normalized time t.
-    static double bezier_value(double t, double x1, double x2, double y1, double y2);
+    static double bezier_value(double x1, double y1, double x2, double y2, double t);
 
     /// Blend the outputs of two easing functions by an amount in 0..1.
     static double blend_easing(const EasingBlendEasingOptions& options);
@@ -54,7 +54,7 @@ public:
     static double blend_easing(std::string a, std::string b, double t);
 
     /// Blend the outputs of two easing functions by an amount in 0..1.
-    static double blend_easing(std::string a, std::string b, double t, std::optional<double> amount);
+    static double blend_easing(std::string a, std::string b, double t, EasingBlendEasingOptions positional_options);
 
     /// Dispatch a raw easing helper by name.
     static Json call(const HelperOptions& options);
@@ -69,7 +69,7 @@ public:
     static double compose_easing(const EasingComposeEasingOptions& options);
 
     /// Compose two easing functions as outer(inner(t)).
-    static double compose_easing(std::string inner, std::string outer, double t);
+    static double compose_easing(std::string outer, std::string inner, double t);
 
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     static double easing_value(const EasingValueOptions& options);
@@ -105,7 +105,7 @@ public:
     static double repeat_easing(std::string easing, double t);
 
     /// Tile an easing function a number of times across normalized time.
-    static double repeat_easing(std::string easing, double t, std::optional<int> count);
+    static double repeat_easing(std::string easing, double t, EasingRepeatEasingOptions positional_options);
 
     /// Time-reverse an easing function while keeping the endpoints fixed.
     static double reverse_easing(const EasingReverseEasingOptions& options);
@@ -117,10 +117,10 @@ public:
     static Json sample_bezier(const EasingSampleBezierOptions& options);
 
     /// Sample a cubic-bezier easing curve into a list of values.
-    static Json sample_bezier(double x1, double x2, double y1, double y2);
+    static Json sample_bezier(double x1, double y1, double x2, double y2);
 
     /// Sample a cubic-bezier easing curve into a list of values.
-    static Json sample_bezier(double x1, double x2, double y1, double y2, std::optional<int> count);
+    static Json sample_bezier(double x1, double y1, double x2, double y2, EasingSampleBezierOptions positional_options);
 
     /// Sample a named easing function into a list of evenly spaced values.
     static Json sample_easing(const EasingSampleEasingOptions& options);
@@ -129,7 +129,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json sample_easing(T&& value);
 
     /// Sample a named easing function into a list of evenly spaced values.
-    static Json sample_easing(std::string easing, std::optional<int> count);
+    static Json sample_easing(std::string easing, EasingSampleEasingOptions positional_options);
 
     /// Return the stagger offset for an element index and step.
     static double stagger_easing(const EasingStaggerEasingOptions& options);
@@ -141,7 +141,7 @@ public:
     static double stretch_easing(const EasingStretchEasingOptions& options);
 
     /// Evaluate an easing over a subrange by remapping normalized time before applying it.
-    static double stretch_easing(std::string easing, double from, double t, double to);
+    static double stretch_easing(std::string easing, double t, double from, double to);
 
 protected:
     /// The shared stateless native bridge configuration.

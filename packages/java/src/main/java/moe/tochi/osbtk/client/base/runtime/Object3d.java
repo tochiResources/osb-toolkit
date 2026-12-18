@@ -334,66 +334,24 @@ public abstract class Object3d implements AutoCloseable {
 
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
+     *
+     * @param time The command start time in milliseconds.
+     * @param color The color at the start.
      */
-    public void color() throws ApiException {
-        color(Object3dColorOptions.builder().build());
+    public void color(Double time, Color4 color) throws ApiException {
+        color(Object3dColorOptions.builder().startTime(time).endTime(time).start(color).end(color).build());
     }
 
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
-     * @param easing The easing function.
-     */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void color(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
+    public void color(Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        color(Object3dColorOptions.builder().startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -402,9 +360,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -413,9 +373,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -424,126 +386,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void color(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void color(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
-    }
-
-    /**
-     * Apply a color command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    public void color(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        color(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -588,66 +435,24 @@ public abstract class Object3d implements AutoCloseable {
 
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
+     *
+     * @param time The command start time in milliseconds.
+     * @param color The color at the start.
      */
-    public void colorHsb() throws ApiException {
-        colorHsb(Object3dColorOptions.builder().build());
+    public void colorHsb(Double time, Color4 color) throws ApiException {
+        colorHsb(Object3dColorOptions.builder().startTime(time).endTime(time).start(color).end(color).build());
     }
 
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
-     * @param easing The easing function.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).build());
+    public void colorHsb(Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        colorHsb(Object3dColorOptions.builder().startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -656,9 +461,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -667,9 +474,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -678,126 +487,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startColor The color at the start.
+     * @param endColor The color at the end.
      */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
-    }
-
-    /**
-     * Apply a color-HSB command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The color at the start.
-     * @param end The color at the end.
-     * @param color A constant color value.
-     */
-    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) throws ApiException {
-        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).color(color).build());
+    public void colorHsb(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Color4 startColor, Color4 endColor) throws ApiException {
+        colorHsb(Object3dColorOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startColor).end(endColor).build());
     }
 
     /**
@@ -841,11 +535,11 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2D (3D) object's state, flags and children and return its information.
+     * Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D object's initial state and flags.
+     * @param options Set a 3D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
      *
-     * @return Configure the 2D (3D) object's state, flags and children and return its information.
+     * @return Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Object3dInfo configure(Object3dConfigureOptions options) throws ApiException {
         return api.configure(new Object3dConfigureRequest()
@@ -862,66 +556,24 @@ public abstract class Object3d implements AutoCloseable {
 
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
+     *
+     * @param time The command start time in milliseconds.
+     * @param fade The opacity at the start.
      */
-    public void fade() throws ApiException {
-        fade(Object3dFadeOptions.builder().build());
+    public void fade(Double time, Double fade) throws ApiException {
+        fade(Object3dFadeOptions.builder().startTime(time).endTime(time).start(fade).end(fade).build());
     }
 
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
-     * @param easing The easing function.
-     */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     */
-    public void fade(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startFade The opacity at the start.
+     * @param endFade The opacity at the end.
      */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).build());
+    public void fade(Double startTime, Double endTime, Double startFade, Double endFade) throws ApiException {
+        fade(Object3dFadeOptions.builder().startTime(startTime).endTime(endTime).start(startFade).end(endFade).build());
     }
 
     /**
@@ -930,9 +582,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startFade The opacity at the start.
+     * @param endFade The opacity at the end.
      */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startFade, Double endFade) throws ApiException {
+        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startFade).end(endFade).build());
     }
 
     /**
@@ -941,9 +595,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startFade The opacity at the start.
+     * @param endFade The opacity at the end.
      */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startFade, Double endFade) throws ApiException {
+        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startFade).end(endFade).build());
     }
 
     /**
@@ -952,126 +608,11 @@ public abstract class Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startFade The opacity at the start.
+     * @param endFade The opacity at the end.
      */
-    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     */
-    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     */
-    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     * @param opacity A constant opacity value.
-     */
-    public void fade(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     * @param opacity A constant opacity value.
-     */
-    public void fade(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
-    }
-
-    /**
-     * Apply an opacity fade command to the 2D (3D) object and its descendants.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The opacity at the start.
-     * @param end The opacity at the end.
-     * @param opacity A constant opacity value.
-     */
-    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end, Double opacity) throws ApiException {
-        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).opacity(opacity).build());
+    public void fade(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startFade, Double endFade) throws ApiException {
+        fade(Object3dFadeOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startFade).end(endFade).build());
     }
 
     /**
@@ -1172,12 +713,12 @@ public abstract class Object3d implements AutoCloseable {
      * Return the 2D (3D) object's parent in its scene tree, when present.
      *
      * @param scene The root scene, when resolving a scene child parent.
-     * @param scene3d The root 3D scene, when resolving a scene child parent.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    public moe.tochi.osbtk.model.OptionalObject3dResult parent(Scene2d scene, Scene3d scene3d) throws ApiException {
-        return parent(ParentOptions.builder().scene(scene).scene3d(scene3d).build());
+    public moe.tochi.osbtk.model.OptionalObject3dResult parent(Scene2d scene, ParentOptions.Builder options) throws ApiException {
+        return parent(options.scene(scene).build());
     }
 
     /**

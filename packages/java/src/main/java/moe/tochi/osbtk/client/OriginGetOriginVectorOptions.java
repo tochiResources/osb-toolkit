@@ -30,10 +30,10 @@ public final class OriginGetOriginVectorOptions {
     /**
      * Creates options for `OriginGetOriginVectorOptions` with positional values.
      */
-    public OriginGetOriginVectorOptions(Double height, OsbOrigin origin, Double width) {
-        java.util.Objects.requireNonNull(height, "height");
+    public OriginGetOriginVectorOptions(OsbOrigin origin, Double width, Double height) {
         java.util.Objects.requireNonNull(origin, "origin");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.height = height;
         this.origin = origin;
         this.width = width;

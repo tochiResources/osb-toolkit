@@ -29,211 +29,211 @@ public abstract class Camera3d : Node3d
     /// <summary>
     /// Linearize a normalized device depth value through the camera's clip planes.
     /// </summary>
-    /// <param name="Camera">The sampled camera state.</param>
-    /// <param name="Z">The normalized device depth.</param>
+    /// <param name="camera">The sampled camera state.</param>
+    /// <param name="z">The normalized device depth.</param>
     /// <returns>The linearized depth</returns>
-    public double LinearizeZ(Model.Camera3dState Camera, double Z) =>
-        this.LinearizeZ(new Camera3dLinearizeZOptions { Camera = Camera, Z = Z });
+    public double LinearizeZ(Model.Camera3dState camera, double z) =>
+        this.LinearizeZ(new Camera3dLinearizeZOptions { Camera = camera, Z = z });
 
     /// <summary>
     /// Linearize a normalized device depth value through the camera's clip planes.
     /// </summary>
     /// <param name="options">Linearize a normalized device depth value through the camera's clip planes.</param>
     /// <returns>The linearized depth</returns>
-    public double LinearizeZ(Camera3dLinearizeZOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LinearizeZ(new Model.Camera3dLinearizeZRequest(options.Camera, options.Z)).Value;
+    public double LinearizeZ(Camera3dLinearizeZOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LinearizeZ(new Model.Camera3dLinearizeZRequest(camera: options.Camera, z: options.Z)).Value;
 
     /// <summary>
     /// Sample a 3D camera's projection and view state at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>The sampled 3D camera</returns>
-    public Model.Camera3dState StateAt(double Time) =>
-        this.StateAt(new Camera3dStateOptions { Time = Time });
+    public Model.Camera3dState StateAt(double time) =>
+        this.StateAt(new Camera3dStateOptions { Time = time });
 
     /// <summary>
     /// Sample a 3D camera's projection and view state at a time.
     /// </summary>
     /// <param name="options">A request to sample a 3D camera.</param>
     /// <returns>The sampled 3D camera</returns>
-    public Model.Camera3dState StateAt(Camera3dStateOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Camera3dStateRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time));
+    public Model.Camera3dState StateAt(Camera3dStateOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Camera3dStateRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time));
 
     /// <summary>
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
     /// </summary>
-    /// <param name="Camera">The sampled camera state.</param>
-    /// <param name="Point">The world-space point to project.</param>
-    /// <param name="Transform">The world-view-projection transform.</param>
+    /// <param name="camera">The sampled camera state.</param>
+    /// <param name="transform">The world-view-projection transform.</param>
+    /// <param name="point">The world-space point to project.</param>
     /// <returns>The projected screen-space point `(x, y, depth, w)`</returns>
-    public Model.Vector4 ToScreenSpace(Model.Camera3dState Camera, Model.Vector3 Point, Model.Matrix4 Transform) =>
-        this.ToScreenSpace(new Camera3dToScreenSpaceOptions { Camera = Camera, Point = Point, Transform = Transform });
+    public Model.Vector4 ToScreenSpace(Model.Camera3dState camera, Model.Matrix4 transform, Model.Vector3 point) =>
+        this.ToScreenSpace(new Camera3dToScreenSpaceOptions { Camera = camera, Transform = transform, Point = point });
 
     /// <summary>
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
     /// </summary>
     /// <param name="options">Project a 3D point through the camera into screen-space x, y, depth and w.</param>
     /// <returns>The projected screen-space point `(x, y, depth, w)`</returns>
-    public Model.Vector4 ToScreenSpace(Camera3dToScreenSpaceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ToScreenSpace(new Model.Camera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform));
+    public Model.Vector4 ToScreenSpace(Camera3dToScreenSpaceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ToScreenSpace(new Model.Camera3dToScreenSpaceRequest(camera: options.Camera, point: options.Point, transform: options.Transform));
 
     /// <summary>
     /// Sample the 3d camera's anchor at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's anchor at a time.</returns>
-    public Model.Vector3 AnchorAt(double Time) =>
-        this.AnchorAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Vector3 AnchorAt(double time) =>
+        this.AnchorAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's anchor at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's anchor at a time.</returns>
-    public Model.Vector3 AnchorAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 AnchorAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnchorAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's color at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's color at a time.</returns>
-    public Model.Color4 ColorAt(double Time) =>
-        this.ColorAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Color4 ColorAt(double time) =>
+        this.ColorAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's color at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's color at a time.</returns>
-    public Model.Color4 ColorAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Color4 ColorAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ColorAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
-    /// Configure the 3d camera's state and return its information.
+    /// Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     /// </summary>
-    /// <param name="options">Update a 3D camera node's state and flags.</param>
-    /// <returns>Configure the 3d camera's state and return its information.</returns>
-    public Model.Camera3dInfo Configure(Camera3dConfigureOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Camera3dConfigureRequest(options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.Exclude, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.SortIndex, options.Sorter, options.TexturePath, options.ZDepth));
+    /// <param name="options">Set a 3D camera's static configuration.</param>
+    /// <returns>Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
+    public Model.Camera3dInfo Configure(Camera3dConfigureOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Camera3dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object3d>(this.RawValue), origin: options.Origin, pivot: options.Pivot, sortIndex: options.SortIndex, sorter: options.Sorter, zDepth: options.ZDepth));
 
     /// <summary>
     /// Sample depth-of-field opacity and blur for a 3d camera distance.
     /// </summary>
-    /// <param name="Distance">The distance in world units.</param>
+    /// <param name="distance">The distance in world units.</param>
     /// <returns>Sample depth-of-field opacity and blur for a 3d camera distance.</returns>
-    public Model.WorldDofResult DofAt(double Distance) =>
-        this.DofAt(new Camera3dDistanceOptions { Distance = Distance });
+    public Model.WorldDofResult DofAt(double distance) =>
+        this.DofAt(new Camera3dDistanceOptions { Distance = distance });
 
     /// <summary>
     /// Sample depth-of-field opacity and blur for a 3d camera distance.
     /// </summary>
     /// <param name="options">A 3D camera distance query for DOF/LOD sampling.</param>
     /// <returns>Sample depth-of-field opacity and blur for a 3d camera distance.</returns>
-    public Model.WorldDofResult DofAt(Camera3dDistanceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).DofAt(new Model.Camera3dDistanceRequest(BindModel<Model.Camera3d>(this.RawValue), options.Distance));
+    public Model.WorldDofResult DofAt(Camera3dDistanceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).DofAt(new Model.Camera3dDistanceRequest(camera: BindModel<Model.Camera3d>(this.RawValue), distance: options.Distance));
 
     /// <summary>
     /// Return the 3d camera's identity, transform and projection information.
     /// </summary>
     /// <returns>Return the 3d camera's identity, transform and projection information.</returns>
-    public Model.Camera3dInfo Info() => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Camera3dRequest(BindModel<Model.Camera3d>(this.RawValue)));
+    public Model.Camera3dInfo Info() => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Camera3dRequest(camera: BindModel<Model.Camera3d>(this.RawValue)));
 
     /// <summary>
     /// Select the 3d camera LOD level for a distance.
     /// </summary>
-    /// <param name="Distance">The distance in world units.</param>
+    /// <param name="distance">The distance in world units.</param>
     /// <returns>Select the 3d camera LOD level for a distance.</returns>
-    public Model.LodSampleResult LodAt(double Distance) =>
-        this.LodAt(new Camera3dDistanceOptions { Distance = Distance });
+    public Model.LodSampleResult LodAt(double distance) =>
+        this.LodAt(new Camera3dDistanceOptions { Distance = distance });
 
     /// <summary>
     /// Select the 3d camera LOD level for a distance.
     /// </summary>
     /// <param name="options">A 3D camera distance query for DOF/LOD sampling.</param>
     /// <returns>Select the 3d camera LOD level for a distance.</returns>
-    public Model.LodSampleResult LodAt(Camera3dDistanceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LodAt(new Model.Camera3dDistanceRequest(BindModel<Model.Camera3d>(this.RawValue), options.Distance));
+    public Model.LodSampleResult LodAt(Camera3dDistanceOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LodAt(new Model.Camera3dDistanceRequest(camera: BindModel<Model.Camera3d>(this.RawValue), distance: options.Distance));
 
     /// <summary>
     /// Sample the 3d camera's opacity at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's opacity at a time.</returns>
-    public double OpacityAt(double Time) =>
-        this.OpacityAt(new Camera3dTimeOptions { Time = Time });
+    public double OpacityAt(double time) =>
+        this.OpacityAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's opacity at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's opacity at a time.</returns>
-    public double OpacityAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OpacityAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public double OpacityAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).OpacityAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's position at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's position at a time.</returns>
-    public Model.Vector3 PositionAt(double Time) =>
-        this.PositionAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Vector3 PositionAt(double time) =>
+        this.PositionAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's position at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's position at a time.</returns>
-    public Model.Vector3 PositionAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 PositionAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's rotation at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's rotation at a time.</returns>
-    public Model.Vector3 RotationAt(double Time) =>
-        this.RotationAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Vector3 RotationAt(double time) =>
+        this.RotationAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's rotation at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's rotation at a time.</returns>
-    public Model.Vector3 RotationAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 RotationAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RotationAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's world position at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's world position at a time.</returns>
-    public Model.Vector3 WorldPositionAt(double Time) =>
-        this.WorldPositionAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Vector3 WorldPositionAt(double time) =>
+        this.WorldPositionAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's world position at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's world position at a time.</returns>
-    public Model.Vector3 WorldPositionAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldPositionAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 WorldPositionAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldPositionAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's world rotation at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's world rotation at a time.</returns>
-    public Model.Vector3 WorldRotationAt(double Time) =>
-        this.WorldRotationAt(new Camera3dTimeOptions { Time = Time });
+    public Model.Vector3 WorldRotationAt(double time) =>
+        this.WorldRotationAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's world rotation at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's world rotation at a time.</returns>
-    public Model.Vector3 WorldRotationAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldRotationAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public Model.Vector3 WorldRotationAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).WorldRotationAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
     /// Sample the 3d camera's depth at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d camera's depth at a time.</returns>
-    public double ZDepthAt(double Time) =>
-        this.ZDepthAt(new Camera3dTimeOptions { Time = Time });
+    public double ZDepthAt(double time) =>
+        this.ZDepthAt(new Camera3dTimeOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d camera's depth at a time.
     /// </summary>
     /// <param name="options">A 3D camera time request.</param>
     /// <returns>Sample the 3d camera's depth at a time.</returns>
-    public double ZDepthAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ZDepthAt(new Model.Camera3dTimeRequest(BindModel<Model.Camera3d>(this.RawValue), options.Time)).Value;
+    public double ZDepthAt(Camera3dTimeOptions options) => (new Camera3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ZDepthAt(new Model.Camera3dTimeRequest(camera: BindModel<Model.Camera3d>(this.RawValue), time: options.Time)).Value;
 }

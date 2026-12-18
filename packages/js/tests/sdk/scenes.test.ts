@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
   Camera3d,
-  DimensionKind,
   OsbEasing,
   Generator,
   Mesh3d,
@@ -11,6 +10,7 @@ import {
   OsbOrigin,
   Parsing,
   World,
+  World3d,
   client,
 } from '../../src/index';
 describe('@tochii/osb-sdk-js (scenes)', () => {
@@ -33,7 +33,9 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const expectedLinear = (2 * 1) / (10 + 1 - 0.5 * (10 - 1));
       expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
 
-      const extended = await generator.createLine3dEx({
+      const extended = await (
+        await generator.getLayer3d('Foreground')
+      ).createLineEx({
         texturePath: 'sb/body.png',
         edgeSprite: 'sb/edge.png',
         capSprite: 'sb/cap.png',
@@ -193,7 +195,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const splitText = await split.writeOsb();
       expect(splitText.match(/^Sprite,/gm)).toHaveLength(3);
 
-      const exported = await client.optimize.exportOsb({
+      const exported = await client.io.exportOsb({
         text: 'osu file format v14\n\n[Events]\nSprite,Foreground,Centre,"sb/dot.png",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n',
         exportSettings: {
           useFloatForMove: false,
@@ -208,7 +210,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
   });
 
   it('supports worlds, camera selection and timeline mapset/difficulty context', async () => {
-    const created = await new World().create({ name: 'main' });
+    const created = await new World3d().create({ name: 'main' });
     const space = await created.space();
     expect(space.scale).toBeGreaterThanOrEqual(10);
     expect(space.scale).toBeLessThanOrEqual(50);
@@ -262,7 +264,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
 
     const sb = new Generator();
     try {
-      await sb.createWorld({ name: 'live', kind: DimensionKind._2d });
+      await sb.createWorld2d({ name: 'live' });
       const scene2d = await sb.createScene2d();
       expect(scene2d.value.root).toBeDefined();
       await sb.createScene2d();
@@ -282,14 +284,14 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     }
   });
   it('keeps world space covering camera clips and unbounded explicit world sizes', async () => {
-    const huge = await new World().create({
+    const huge = await new World3d().create({
       space: { size: { x: 1_000_000, y: 2_000_000, z: 3_000_000 } },
     });
     const hugeSpace = await huge.space();
     expect(hugeSpace.size).toEqual({ x: 1_000_000, y: 2_000_000, z: 3_000_000 });
     expect(hugeSpace.scale).toBe(20);
 
-    const clamped = await new World().create({ space: { scale: 500 } });
+    const clamped = await new World3d().create({ space: { scale: 500 } });
     expect((await clamped.space()).scale).toBe(50);
 
     const withCamera = await huge.addCamera({

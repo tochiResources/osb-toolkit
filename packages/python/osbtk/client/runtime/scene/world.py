@@ -43,6 +43,12 @@ class World(WorldBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
+        if tag == "Layer2d":
+            from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
+            return Layer2dImpl(self._configuration, value)
+        if tag == "Layer3d":
+            from osbtk.client.runtime.storyboard.layer3d import Layer3dImpl
+            return Layer3dImpl(self._configuration, value)
         if tag == "World":
             return WorldImpl(configuration=self._configuration, value=value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")

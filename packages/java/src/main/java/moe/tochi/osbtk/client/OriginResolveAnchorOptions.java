@@ -36,11 +36,11 @@ public final class OriginResolveAnchorOptions {
     /**
      * Creates options for `OriginResolveAnchorOptions` with positional values.
      */
-    public OriginResolveAnchorOptions(Vector2 anchor, Double height, OsbOrigin origin, Double width) {
-        java.util.Objects.requireNonNull(anchor, "anchor");
-        java.util.Objects.requireNonNull(height, "height");
+    public OriginResolveAnchorOptions(OsbOrigin origin, Vector2 anchor, Double width, Double height) {
         java.util.Objects.requireNonNull(origin, "origin");
+        java.util.Objects.requireNonNull(anchor, "anchor");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.anchor = anchor;
         this.height = height;
         this.origin = origin;

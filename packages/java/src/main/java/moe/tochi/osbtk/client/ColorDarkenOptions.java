@@ -25,9 +25,9 @@ public final class ColorDarkenOptions {
     /**
      * Creates options for `ColorDarkenOptions` with positional values.
      */
-    public ColorDarkenOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorDarkenOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

@@ -24,24 +24,24 @@ export abstract class ImageGen {
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
-     * @param maxWidth The maximum atlas width in pixels.
-     * @param output The atlas output path.
      * @param paths The frame image paths.
+     * @param output The atlas output path.
+     * @param maxWidth The maximum atlas width in pixels.
      *
      * @returns The packed atlas
      */
-    static async packAtlas(maxWidth: number, output: string, paths: string[]): Promise<AtlasResult>;
+    static async packAtlas(paths: string[], output: string, maxWidth: number): Promise<AtlasResult>;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
-     * @param maxWidth The maximum atlas width in pixels.
-     * @param output The atlas output path.
      * @param paths The frame image paths.
-     * @param padding The padding between frames in pixels (default `0`).
+     * @param output The atlas output path.
+     * @param maxWidth The maximum atlas width in pixels.
+     * @param options The remaining options (`padding`).
      *
      * @returns The packed atlas
      */
-    static async packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): Promise<AtlasResult>;
+    static async packAtlas(paths: string[], output: string, maxWidth: number, options?: Omit<AtlasOptions, 'paths' | 'output' | 'maxWidth'>): Promise<AtlasResult>;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -57,10 +57,17 @@ export abstract class ImageGen {
      *
      * @returns The packed atlas
      */
-    static async packAtlas(optionsOrMaxWidth?: AtlasOptions | number, output?: string, paths?: string[], padding?: number | null): Promise<AtlasResult> {
-        const options: AtlasOptions = isAtlasOptions(optionsOrMaxWidth)
-            ? optionsOrMaxWidth
-            : ({ maxWidth: optionsOrMaxWidth, output: output, paths: paths, padding: padding } as AtlasOptions);
+    static async packAtlas(...args: unknown[]): Promise<AtlasResult> {
+        const options: AtlasOptions =
+            args.length === 1 && isAtlasOptions(args[0])
+            ? args[0]
+            : args.length === 3
+            ? ({ paths: args[0], output: args[1], maxWidth: args[2] } as AtlasOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), paths: args[0], output: args[1], maxWidth: args[2] } as AtlasOptions)
+            : (() => {
+                  throw new TypeError(`packAtlas: unsupported arguments`);
+              })();
         return new ImageGenAPI(this.configuration).packAtlas(options);
     }
 
@@ -95,11 +102,11 @@ export abstract class ImageGen {
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
      * @param background The background colour (default transparent).
-     * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
+     * @param options The remaining options (`supersample`).
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): Promise<ImageInfo>;
+    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, options?: Omit<RenderShapesOptions, 'width' | 'height' | 'shapes' | 'output' | 'background'>): Promise<ImageInfo>;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -115,10 +122,19 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null, supersample?: number | null): Promise<ImageInfo> {
-        const options: RenderShapesOptions = isRenderShapesOptions(optionsOrWidth)
-            ? optionsOrWidth
-            : ({ width: optionsOrWidth, height: height, shapes: shapes, output: output, background: background, supersample: supersample } as RenderShapesOptions);
+    static async renderShapes(...args: unknown[]): Promise<ImageInfo> {
+        const options: RenderShapesOptions =
+            args.length === 1 && isRenderShapesOptions(args[0])
+            ? args[0]
+            : args.length === 4
+            ? ({ width: args[0], height: args[1], shapes: args[2], output: args[3] } as RenderShapesOptions)
+            : args.length === 5
+            ? ({ width: args[0], height: args[1], shapes: args[2], output: args[3], background: args[4] } as RenderShapesOptions)
+            : args.length === 6
+            ? ({ ...(args[5] as object | undefined), width: args[0], height: args[1], shapes: args[2], output: args[3], background: args[4] } as RenderShapesOptions)
+            : (() => {
+                  throw new TypeError(`renderShapes: unsupported arguments`);
+              })();
         return new ImageGenAPI(this.configuration).renderShapes(options);
     }
 }

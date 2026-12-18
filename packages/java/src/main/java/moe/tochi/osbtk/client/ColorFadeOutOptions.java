@@ -25,9 +25,9 @@ public final class ColorFadeOutOptions {
     /**
      * Creates options for `ColorFadeOutOptions` with positional values.
      */
-    public ColorFadeOutOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorFadeOutOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

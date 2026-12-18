@@ -40,10 +40,10 @@ public final class CommandApplyEasingOptions {
     /**
      * Creates options for `CommandApplyEasingOptions` with positional values.
      */
-    public CommandApplyEasingOptions(List<StoryboardCommand> commands, EasingValue easing, StoryboardCommandKind kind) {
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, EasingValue easing) {
         java.util.Objects.requireNonNull(commands, "commands");
-        java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(easing, "easing");
         this.commands = commands;
         this.easing = easing;
         this.kind = kind;
@@ -53,10 +53,10 @@ public final class CommandApplyEasingOptions {
     /**
      * Creates options for `CommandApplyEasingOptions` with positional values.
      */
-    public CommandApplyEasingOptions(List<StoryboardCommand> commands, EasingValue easing, StoryboardCommandKind kind, Integer samples) {
+    public CommandApplyEasingOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, EasingValue easing, Integer samples) {
         java.util.Objects.requireNonNull(commands, "commands");
-        java.util.Objects.requireNonNull(easing, "easing");
         java.util.Objects.requireNonNull(kind, "kind");
+        java.util.Objects.requireNonNull(easing, "easing");
         this.commands = commands;
         this.easing = easing;
         this.kind = kind;

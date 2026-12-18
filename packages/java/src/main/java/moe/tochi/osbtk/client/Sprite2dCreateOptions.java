@@ -65,77 +65,77 @@ public final class Sprite2dCreateOptions {
     /**
      * Creates options for `Sprite2dCreateOptions` with positional values.
      */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive) {
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = null;
+        this.frameDelay = null;
+        this.frames = null;
+        this.loopType = null;
+        this.name = null;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin, String name) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = null;
+        this.frameDelay = null;
+        this.frames = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite2dCreateOptions` with positional values.
+     */
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin, String name, Boolean additive) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
         this.frameDelay = null;
         this.frames = null;
         this.loopType = null;
-        this.name = null;
-        this.origin = null;
+        this.name = name;
+        this.origin = origin;
         this.texturePath = texturePath;
     }
 
     /**
      * Creates options for `Sprite2dCreateOptions` with positional values.
      */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive, Double frameDelay) {
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin, String name, Boolean additive, Double frameDelay) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
         this.frameDelay = frameDelay;
         this.frames = null;
         this.loopType = null;
-        this.name = null;
-        this.origin = null;
+        this.name = name;
+        this.origin = origin;
         this.texturePath = texturePath;
     }
 
     /**
      * Creates options for `Sprite2dCreateOptions` with positional values.
      */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive, Double frameDelay, Integer frames) {
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin, String name, Boolean additive, Double frameDelay, Integer frames) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
         this.frameDelay = frameDelay;
         this.frames = frames;
         this.loopType = null;
-        this.name = null;
-        this.origin = null;
-        this.texturePath = texturePath;
-    }
-
-    /**
-     * Creates options for `Sprite2dCreateOptions` with positional values.
-     */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) {
-        java.util.Objects.requireNonNull(texturePath, "texturePath");
-        this.additive = additive;
-        this.frameDelay = frameDelay;
-        this.frames = frames;
-        this.loopType = loopType;
-        this.name = null;
-        this.origin = null;
-        this.texturePath = texturePath;
-    }
-
-    /**
-     * Creates options for `Sprite2dCreateOptions` with positional values.
-     */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) {
-        java.util.Objects.requireNonNull(texturePath, "texturePath");
-        this.additive = additive;
-        this.frameDelay = frameDelay;
-        this.frames = frames;
-        this.loopType = loopType;
         this.name = name;
-        this.origin = null;
+        this.origin = origin;
         this.texturePath = texturePath;
     }
 
     /**
      * Creates options for `Sprite2dCreateOptions` with positional values.
      */
-    public Sprite2dCreateOptions(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, OsbOrigin origin) {
+    public Sprite2dCreateOptions(String texturePath, OsbOrigin origin, String name, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
         this.frameDelay = frameDelay;

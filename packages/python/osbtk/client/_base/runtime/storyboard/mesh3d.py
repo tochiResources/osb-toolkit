@@ -4,7 +4,6 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.mesh3d_api import Mesh3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
-from osbtk.models.color.color4 import Color4
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.api.storyboard.mesh3d_configure_request import Mesh3dConfigureRequest
 from osbtk.models.storyboard.mesh3d_info import Mesh3dInfo
@@ -23,7 +22,6 @@ from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.api.curve.point_list_result import PointListResult
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.core.vector3 import Vector3
-from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Mesh3dConfigureOptions, Mesh3dRotationFlipOptions, Object3dStateOptions, Object3dTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -77,10 +75,10 @@ class Mesh3d(Sprite3dBase, ABC):
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
 
     def configure(self, options: Mesh3dConfigureOptions) -> Mesh3dInfo:
-        """Configure the 3d mesh's state and geometry and return its information.
+        """Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d mesh's state and geometry and return its information.
+            Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Mesh3dAPI(self._configuration).configure(Mesh3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
@@ -204,12 +202,11 @@ class Mesh3d(Sprite3dBase, ABC):
         ...
 
     @overload
-    def rotation_flip(self, state: Object3dState, flip: Optional[bool]) -> Object3dState:
+    def rotation_flip(self, state: Object3dState, *, flip: Optional[bool] = None) -> Object3dState:
         """Flip the rotation of a 3d mesh state.
 
         Args:
             state: The state to update.
-            flip: Whether to negate the rotation.
 
         Returns:
             Flip the rotation of a 3d mesh state.

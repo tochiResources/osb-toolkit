@@ -44,51 +44,35 @@ public final class Node3dVectorCommandOptions {
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions() {
+    public Node3dVectorCommandOptions(Double startTime, Vector3 start) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = null;
         this.end = null;
         this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dVectorCommandOptions` with positional values.
-     */
-    public Node3dVectorCommandOptions(EasingValue easing) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node3dVectorCommandOptions` with positional values.
-     */
-    public Node3dVectorCommandOptions(EasingValue easing, Double startTime) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
+        this.start = start;
         this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime) {
+    public Node3dVectorCommandOptions(Double startTime, Vector3 start, EasingValue easing) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = null;
-        this.endTime = endTime;
-        this.start = null;
+        this.endTime = null;
+        this.start = start;
         this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime, Vector3 start) {
+    public Node3dVectorCommandOptions(Double startTime, Vector3 start, EasingValue easing, Double endTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -99,7 +83,9 @@ public final class Node3dVectorCommandOptions {
     /**
      * Creates options for `Node3dVectorCommandOptions` with positional values.
      */
-    public Node3dVectorCommandOptions(EasingValue easing, Double startTime, Double endTime, Vector3 start, Vector3 end) {
+    public Node3dVectorCommandOptions(Double startTime, Vector3 start, EasingValue easing, Double endTime, Vector3 end) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -196,6 +182,8 @@ public final class Node3dVectorCommandOptions {
          * @return the built options
          */
         public Node3dVectorCommandOptions build() {
+            java.util.Objects.requireNonNull(start, "start");
+            java.util.Objects.requireNonNull(startTime, "startTime");
             return new Node3dVectorCommandOptions(this);
         }
     }

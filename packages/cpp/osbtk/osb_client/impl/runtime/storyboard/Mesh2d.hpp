@@ -54,10 +54,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<Object2dState, T>
     return Mesh2dBase::rotation_flip(positional_options);
 }
 
-inline Json Mesh2dBase::rotation_flip(Object2dState state, std::optional<bool> flip) {
-    Mesh2dRotationFlipOptions positional_options;
+inline Json Mesh2dBase::rotation_flip(Object2dState state, Mesh2dRotationFlipOptions positional_options) {
     positional_options.state = state;
-    positional_options.flip = flip;
     return Mesh2dBase::rotation_flip(positional_options);
 }
 

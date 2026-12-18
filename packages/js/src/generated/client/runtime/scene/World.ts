@@ -8,6 +8,8 @@ import { WorldAPI } from '../../../api/scene/WorldAPI';
 import { World as WorldBase } from '../../base/runtime/scene/World';
 import type { GeneratorOptions } from '../../options';
 import type { World as WorldModel } from '../../../models/scene/World';
+import { Layer2dImpl } from '../storyboard/Layer2d';
+import { Layer3dImpl } from '../storyboard/Layer3d';
 
 /**
  * The osbClient `World` runtime value client.
@@ -49,6 +51,10 @@ export class World extends WorldBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Layer2d':
+                return new Layer2dImpl(this.configuration, value as never);
+            case 'Layer3d':
+                return new Layer3dImpl(this.configuration, value as never);
             case 'World':
                 return new WorldImpl(this.configuration, value as never);
             default:

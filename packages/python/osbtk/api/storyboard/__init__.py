@@ -6,6 +6,8 @@ from osbtk.api.storyboard.animation3d_api import Animation3dAPI
 from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.generator_api import GeneratorAPI
 from osbtk.api.storyboard.group_api import GroupAPI
+from osbtk.api.storyboard.layer2d_api import Layer2dAPI
+from osbtk.api.storyboard.layer3d_api import Layer3dAPI
 from osbtk.api.storyboard.layer_api import LayerAPI
 from osbtk.api.storyboard.line2d_api import Line2dAPI
 from osbtk.api.storyboard.line3d_api import Line3dAPI
@@ -19,5 +21,6 @@ from osbtk.api.storyboard.sample_api import SampleAPI
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.api.storyboard.sprite3d_api import Sprite3dAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
+from osbtk.api.storyboard.storyboard_object_generator_api import StoryboardObjectGeneratorAPI
 from osbtk.api.storyboard.triangle2d_api import Triangle2dAPI
 from osbtk.api.storyboard.triangle3d_api import Triangle3dAPI

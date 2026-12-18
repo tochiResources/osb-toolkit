@@ -32,28 +32,28 @@ public abstract class ImageGen {
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
-     * @param maxWidth The maximum atlas width in pixels.
-     * @param output The atlas output path.
      * @param paths The frame image paths.
+     * @param output The atlas output path.
+     * @param maxWidth The maximum atlas width in pixels.
      *
      * @return The packed atlas
      */
-    public static moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths) throws ApiException {
-        return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).build());
+    public static moe.tochi.osbtk.model.AtlasResult packAtlas(List<String> paths, String output, Integer maxWidth) throws ApiException {
+        return packAtlas(AtlasOptions.builder().paths(paths).output(output).maxWidth(maxWidth).build());
     }
 
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
-     * @param maxWidth The maximum atlas width in pixels.
-     * @param output The atlas output path.
      * @param paths The frame image paths.
-     * @param padding The padding between frames in pixels (default `0`).
+     * @param output The atlas output path.
+     * @param maxWidth The maximum atlas width in pixels.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The packed atlas
      */
-    public static moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths, Integer padding) throws ApiException {
-        return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).padding(padding).build());
+    public static moe.tochi.osbtk.model.AtlasResult packAtlas(List<String> paths, String output, Integer maxWidth, AtlasOptions.Builder options) throws ApiException {
+        return packAtlas(options.paths(paths).output(output).maxWidth(maxWidth).build());
     }
 
     /**
@@ -108,12 +108,12 @@ public abstract class ImageGen {
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
      * @param background The background colour (default transparent).
-     * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The rendered image's metadata
      */
-    public static moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) throws ApiException {
-        return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).background(background).supersample(supersample).build());
+    public static moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, RenderShapesOptions.Builder options) throws ApiException {
+        return renderShapes(options.width(width).height(height).shapes(shapes).output(output).background(background).build());
     }
 
     /**

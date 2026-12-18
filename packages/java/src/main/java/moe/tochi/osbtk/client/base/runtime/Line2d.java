@@ -6,7 +6,6 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line2dAPI;
 import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Line2dConfigureRequest;
 import moe.tochi.osbtk.model.Line2dInfo;
 import moe.tochi.osbtk.model.Line2dState;
@@ -83,35 +82,26 @@ public abstract class Line2d extends Sprite2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d line's state and geometry and return its information.
+     * Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D line's state, flags and geometry.
+     * @param options Set a 2D line's static configuration and geometry.
      *
-     * @return Configure the 2d line's state and geometry and return its information.
+     * @return Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Line2dInfo configure(Line2dConfigureOptions options) throws ApiException {
         return api.configure(new Line2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .end(options.end)
             .exclude(options.exclude)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
             .origin(options.origin)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .start(options.start)
             .texturePath(options.texturePath)
             .thickness(options.thickness));

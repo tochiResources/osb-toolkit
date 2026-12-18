@@ -96,6 +96,243 @@ func (c commandBase) Call(ctx context.Context, options osbClient.HelperOptions) 
 	return value.GetValue(), resp, nil
 }
 
+// CreateAnchor: Build an `anchor` command from start and end anchor offsets.
+//
+// ctx: The request context.
+// options: A request to build a vector command (move, scaleVec, anchor).
+//
+// returns: The new `anchor` command
+func (c commandBase) CreateAnchor(ctx context.Context, options osbClient.CommandVectorCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandVectorCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateAnchor(ctx).CommandVectorCreateRequest(*body).Execute()
+}
+
+// CreateColor: Build a `color` command from start and end RGB colors.
+//
+// ctx: The request context.
+// options: A request to build a color command (color, colorHsb).
+//
+// returns: The new `color` command
+func (c commandBase) CreateColor(ctx context.Context, options osbClient.CommandColorCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandColorCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateColor(ctx).CommandColorCreateRequest(*body).Execute()
+}
+
+// CreateColorHsb: Build a `colorHsb` command from start and end HSB colors.
+//
+// ctx: The request context.
+// options: A request to build a color command (color, colorHsb).
+//
+// returns: The new `colorHsb` command
+func (c commandBase) CreateColorHsb(ctx context.Context, options osbClient.CommandColorCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandColorCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateColorHsb(ctx).CommandColorCreateRequest(*body).Execute()
+}
+
+// CreateCommand: Build a storyboard command of any kind from typed start and end values.
+//
+// ctx: The request context.
+// options: A request to build a command of any kind from typed endpoint values.
+//
+// returns: The new command
+func (c commandBase) CreateCommand(ctx context.Context, options osbClient.CommandCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandCreateRequest(options.Kind, options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateCommand(ctx).CommandCreateRequest(*body).Execute()
+}
+
+// CreateFade: Build a `fade` command from start and end opacities.
+//
+// ctx: The request context.
+// options: A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+//
+// returns: The new `fade` command
+func (c commandBase) CreateFade(ctx context.Context, options osbClient.CommandScalarCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandScalarCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateFade(ctx).CommandScalarCreateRequest(*body).Execute()
+}
+
+// CreateMove: Build a `move` command from start and end positions.
+//
+// ctx: The request context.
+// options: A request to build a vector command (move, scaleVec, anchor).
+//
+// returns: The new `move` command
+func (c commandBase) CreateMove(ctx context.Context, options osbClient.CommandVectorCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandVectorCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateMove(ctx).CommandVectorCreateRequest(*body).Execute()
+}
+
+// CreateMoveX: Build a `moveX` command from start and end X positions.
+//
+// ctx: The request context.
+// options: A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+//
+// returns: The new `moveX` command
+func (c commandBase) CreateMoveX(ctx context.Context, options osbClient.CommandScalarCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandScalarCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateMoveX(ctx).CommandScalarCreateRequest(*body).Execute()
+}
+
+// CreateMoveY: Build a `moveY` command from start and end Y positions.
+//
+// ctx: The request context.
+// options: A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+//
+// returns: The new `moveY` command
+func (c commandBase) CreateMoveY(ctx context.Context, options osbClient.CommandScalarCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandScalarCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateMoveY(ctx).CommandScalarCreateRequest(*body).Execute()
+}
+
+// CreateParameter: Build a `parameter` command (additive, flipH or flipV) over a time range.
+//
+// ctx: The request context.
+// options: A request to build a parameter command (additive, flipH, flipV).
+//
+// returns: The new parameter command
+func (c commandBase) CreateParameter(ctx context.Context, options osbClient.CommandParameterCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandParameterCreateRequest(options.Parameter, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateParameter(ctx).CommandParameterCreateRequest(*body).Execute()
+}
+
+// CreateRotate: Build a `rotate` command from start and end rotations in radians.
+//
+// ctx: The request context.
+// options: A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+//
+// returns: The new `rotate` command
+func (c commandBase) CreateRotate(ctx context.Context, options osbClient.CommandScalarCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandScalarCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateRotate(ctx).CommandScalarCreateRequest(*body).Execute()
+}
+
+// CreateScale: Build a uniform `scale` command from start and end scales.
+//
+// ctx: The request context.
+// options: A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+//
+// returns: The new `scale` command
+func (c commandBase) CreateScale(ctx context.Context, options osbClient.CommandScalarCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandScalarCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateScale(ctx).CommandScalarCreateRequest(*body).Execute()
+}
+
+// CreateScaleVec: Build a `scaleVec` command from start and end per-axis scales.
+//
+// ctx: The request context.
+// options: A request to build a vector command (move, scaleVec, anchor).
+//
+// returns: The new `scaleVec` command
+func (c commandBase) CreateScaleVec(ctx context.Context, options osbClient.CommandVectorCreateOptions) (*osb.StoryboardCommand, *http.Response, error) {
+	body := osb.NewCommandVectorCreateRequest(options.Start, options.StartTime)
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	return c.api().CreateScaleVec(ctx).CommandVectorCreateRequest(*body).Execute()
+}
+
 // DuplicateCommands: Clone a command set several times, shifting each copy by an offset in milliseconds.
 //
 // ctx: The request context.

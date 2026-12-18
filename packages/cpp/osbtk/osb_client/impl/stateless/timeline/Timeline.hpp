@@ -10,18 +10,16 @@ inline Json TimelineBase::add(const TimelineAddOptions& options) {
     return detail::call(configuration(), "Timeline.add", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::add(Channel2d channel, TimelineTree timeline) {
+inline Json TimelineBase::add(TimelineTree timeline, Channel2d channel) {
     TimelineAddOptions positional_options;
-    positional_options.channel = channel;
     positional_options.timeline = timeline;
+    positional_options.channel = channel;
     return TimelineBase::add(positional_options);
 }
 
-inline Json TimelineBase::add(Channel2d channel, TimelineTree timeline, std::optional<double> start) {
-    TimelineAddOptions positional_options;
-    positional_options.channel = channel;
+inline Json TimelineBase::add(TimelineTree timeline, Channel2d channel, TimelineAddOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.start = start;
+    positional_options.channel = channel;
     return TimelineBase::add(positional_options);
 }
 
@@ -102,10 +100,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>,
     return TimelineBase::group(positional_options);
 }
 
-inline Json TimelineBase::group(TimelineTree timeline, std::optional<TimelineTree> child) {
-    TimelineGroupOptions positional_options;
+inline Json TimelineBase::group(TimelineTree timeline, TimelineGroupOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.child = child;
     return TimelineBase::group(positional_options);
 }
 
@@ -113,10 +109,10 @@ inline Json TimelineBase::merge(const TimelineMergeOptions& options) {
     return detail::call(configuration(), "Timeline.merge", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::merge(TimelineTree other, TimelineTree timeline) {
+inline Json TimelineBase::merge(TimelineTree timeline, TimelineTree other) {
     TimelineMergeOptions positional_options;
-    positional_options.other = other;
     positional_options.timeline = timeline;
+    positional_options.other = other;
     return TimelineBase::merge(positional_options);
 }
 
@@ -134,18 +130,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>,
     return TimelineBase::repeat(positional_options);
 }
 
-inline Json TimelineBase::repeat(TimelineTree timeline, std::optional<int> count) {
-    TimelineRepeatOptions positional_options;
+inline Json TimelineBase::repeat(TimelineTree timeline, TimelineRepeatOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.count = count;
-    return TimelineBase::repeat(positional_options);
-}
-
-inline Json TimelineBase::repeat(TimelineTree timeline, std::optional<int> count, std::optional<bool> ping_pong) {
-    TimelineRepeatOptions positional_options;
-    positional_options.timeline = timeline;
-    positional_options.count = count;
-    positional_options.ping_pong = ping_pong;
     return TimelineBase::repeat(positional_options);
 }
 
@@ -159,18 +145,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>,
     return TimelineBase::reverse(positional_options);
 }
 
-inline Json TimelineBase::reverse(TimelineTree timeline, std::optional<double> end) {
-    TimelineReverseOptions positional_options;
+inline Json TimelineBase::reverse(TimelineTree timeline, TimelineReverseOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.end = end;
-    return TimelineBase::reverse(positional_options);
-}
-
-inline Json TimelineBase::reverse(TimelineTree timeline, std::optional<double> end, std::optional<double> start) {
-    TimelineReverseOptions positional_options;
-    positional_options.timeline = timeline;
-    positional_options.end = end;
-    positional_options.start = start;
     return TimelineBase::reverse(positional_options);
 }
 
@@ -178,18 +154,16 @@ inline Json TimelineBase::scale(const TimelineScaleOptions& options) {
     return detail::call(configuration(), "Timeline.scale", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::scale(double factor, TimelineTree timeline) {
+inline Json TimelineBase::scale(TimelineTree timeline, double factor) {
     TimelineScaleOptions positional_options;
-    positional_options.factor = factor;
     positional_options.timeline = timeline;
+    positional_options.factor = factor;
     return TimelineBase::scale(positional_options);
 }
 
-inline Json TimelineBase::scale(double factor, TimelineTree timeline, std::optional<double> anchor) {
-    TimelineScaleOptions positional_options;
-    positional_options.factor = factor;
+inline Json TimelineBase::scale(TimelineTree timeline, double factor, TimelineScaleOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.anchor = anchor;
+    positional_options.factor = factor;
     return TimelineBase::scale(positional_options);
 }
 
@@ -197,10 +171,10 @@ inline Json TimelineBase::shift(const TimelineShiftOptions& options) {
     return detail::call(configuration(), "Timeline.shift", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::shift(double delta, TimelineTree timeline) {
+inline Json TimelineBase::shift(TimelineTree timeline, double delta) {
     TimelineShiftOptions positional_options;
-    positional_options.delta = delta;
     positional_options.timeline = timeline;
+    positional_options.delta = delta;
     return TimelineBase::shift(positional_options);
 }
 
@@ -208,18 +182,16 @@ inline Json TimelineBase::slice(const TimelineSliceOptions& options) {
     return detail::call(configuration(), "Timeline.slice", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::slice(double start, TimelineTree timeline) {
+inline Json TimelineBase::slice(TimelineTree timeline, double start) {
     TimelineSliceOptions positional_options;
-    positional_options.start = start;
     positional_options.timeline = timeline;
+    positional_options.start = start;
     return TimelineBase::slice(positional_options);
 }
 
-inline Json TimelineBase::slice(double start, TimelineTree timeline, std::optional<double> end) {
-    TimelineSliceOptions positional_options;
-    positional_options.start = start;
+inline Json TimelineBase::slice(TimelineTree timeline, double start, TimelineSliceOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.end = end;
+    positional_options.start = start;
     return TimelineBase::slice(positional_options);
 }
 
@@ -227,10 +199,10 @@ inline Json TimelineBase::stagger(const TimelineStaggerOptions& options) {
     return detail::call(configuration(), "Timeline.stagger", request_json(options)).at("value");
 }
 
-inline Json TimelineBase::stagger(double step, TimelineTree timeline) {
+inline Json TimelineBase::stagger(TimelineTree timeline, double step) {
     TimelineStaggerOptions positional_options;
-    positional_options.step = step;
     positional_options.timeline = timeline;
+    positional_options.step = step;
     return TimelineBase::stagger(positional_options);
 }
 

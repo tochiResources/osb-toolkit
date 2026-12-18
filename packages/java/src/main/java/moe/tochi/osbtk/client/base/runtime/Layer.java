@@ -16,12 +16,17 @@ import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.LayerHandle;
+import moe.tochi.osbtk.model.LayerObjectRequest;
+import moe.tochi.osbtk.model.LayerTextCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SpritesResult;
+import moe.tochi.osbtk.model.TextGroup;
+import moe.tochi.osbtk.model.TextStyle;
+import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.CreateAnimationOptions;
 import moe.tochi.osbtk.client.CreateSampleOptions;
@@ -29,6 +34,8 @@ import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.GroupAddIndexOptions;
 import moe.tochi.osbtk.client.GroupChangePositionOptions;
 import moe.tochi.osbtk.client.GroupReverseDepthOptions;
+import moe.tochi.osbtk.client.LayerObjectOptions;
+import moe.tochi.osbtk.client.LayerTextCreateOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -352,6 +359,89 @@ public abstract class Layer implements AutoCloseable {
     }
 
     /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(String text) throws ApiException {
+        return createText(LayerTextCreateOptions.builder().text(text).build());
+    }
+
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position) throws ApiException {
+        return createText(LayerTextCreateOptions.builder().text(text).position(position).build());
+    }
+
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit) throws ApiException {
+        return createText(LayerTextCreateOptions.builder().text(text).position(position).unit(unit).build());
+    }
+
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit, TextStyle style) throws ApiException {
+        return createText(LayerTextCreateOptions.builder().text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit, TextStyle style, LayerTextCreateOptions.Builder options) throws ApiException {
+        return createText(options.text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+     *
+     * @return The text group, its unit sprites and the layout
+     */
+    public moe.tochi.osbtk.model.TextGroup createText(LayerTextCreateOptions options) throws ApiException {
+        return api.createText(new LayerTextCreateRequest()
+            .anchor(options.anchor)
+            .directory(options.directory)
+            .layer(this.handle)
+            .position(options.position)
+            .style(options.style)
+            .text(options.text)
+            .unit(options.unit));
+    }
+
+    /**
      * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      *
      * @return The remaining top-level layer count
@@ -382,6 +472,81 @@ public abstract class Layer implements AutoCloseable {
     public int flush() throws ApiException {
         return api.flush(new GroupRequest()
             .layer(this.handle)).getRemoved();
+    }
+
+    /**
+     * Look up a animation on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @return The animation handle
+     */
+    public moe.tochi.osbtk.client.runtime.Animation getAnimation(Integer index) throws ApiException {
+        return getAnimation(LayerObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a animation on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @return The animation handle
+     */
+    public moe.tochi.osbtk.client.runtime.Animation getAnimation(LayerObjectOptions options) throws ApiException {
+        Handle handle = api.getAnimation(new LayerObjectRequest()
+            .index(options.index)
+            .layer(this.handle));
+        return createAnimationClient(handle.getLayer(), handle.getSprite());
+    }
+
+    /**
+     * Look up a sample on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @return The sample handle
+     */
+    public moe.tochi.osbtk.client.runtime.Sample getSample(Integer index) throws ApiException {
+        return getSample(LayerObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a sample on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @return The sample handle
+     */
+    public moe.tochi.osbtk.client.runtime.Sample getSample(LayerObjectOptions options) throws ApiException {
+        SampleHandle handle = api.getSample(new LayerObjectRequest()
+            .index(options.index)
+            .layer(this.handle));
+        return createSampleClient(handle.getLayer(), handle.getSample());
+    }
+
+    /**
+     * Look up a sprite (animations excluded) on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @return The sprite handle
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite getSprite(Integer index) throws ApiException {
+        return getSprite(LayerObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a sprite (animations excluded) on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @return The sprite handle
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite getSprite(LayerObjectOptions options) throws ApiException {
+        Handle handle = api.getSprite(new LayerObjectRequest()
+            .index(options.index)
+            .layer(this.handle));
+        return createSpriteClient(handle.getLayer(), handle.getSprite());
     }
 
     /**

@@ -22,6 +22,176 @@ struct AtlasOptions {
     std::optional<int> padding;
 };
 
+/// A request to apply one scalar adjustment to an image.
+struct ImageAdjustOptions {
+    /// The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size).
+    double amount = 0.0;
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+};
+
+/// A request to create a bevel effect.
+struct ImageBevelCreateOptions {
+    /// The highlight colour (lit from the top-left).
+    ImageColor highlight = {};
+    /// The shadow colour (away from the light).
+    ImageColor shadow = {};
+    /// The bevel strength in `0..=255`.
+    int strength = 0;
+};
+
+/// A request to bevel an image's alpha edges.
+struct ImageBevelOptions {
+    /// The highlight colour (lit from the top-left).
+    ImageColor highlight = {};
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The shadow colour (away from the light).
+    ImageColor shadow = {};
+    /// The bevel strength in `0..=255`.
+    int strength = 0;
+};
+
+/// A request to create an 8-bit RGBA image color.
+struct ImageColorCreateOptions {
+    /// The alpha channel.
+    int a = 0;
+    /// The blue channel.
+    int b = 0;
+    /// The green channel.
+    int g = 0;
+    /// The red channel.
+    int r = 0;
+};
+
+/// A request to create a drop-shadow effect.
+struct ImageDropShadowCreateOptions {
+    /// The Gaussian blur radius.
+    int blur = 0;
+    /// The shadow colour.
+    ImageColor color = {};
+    /// The horizontal offset in pixels.
+    int offset_x = 0;
+    /// The vertical offset in pixels.
+    int offset_y = 0;
+};
+
+/// A request to draw a drop shadow behind an image.
+struct ImageDropShadowOptions {
+    /// The Gaussian blur radius.
+    int blur = 0;
+    /// The shadow colour.
+    ImageColor color = {};
+    /// The horizontal offset in pixels.
+    int offset_x = 0;
+    /// The vertical offset in pixels.
+    int offset_y = 0;
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+};
+
+/// A request to apply a parameterless filter to an image.
+struct ImageFilterOptions {
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+};
+
+/// A request to create a glow effect.
+struct ImageGlowCreateOptions {
+    /// The glow colour.
+    ImageColor color = {};
+    /// The Gaussian blur radius.
+    int radius = 0;
+};
+
+/// A request to draw a glow behind an image.
+struct ImageGlowOptions {
+    /// The glow colour.
+    ImageColor color = {};
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The Gaussian blur radius.
+    int radius = 0;
+};
+
+/// A request to create a gradient-map effect.
+struct ImageGradientMapCreateOptions {
+    /// The colour mapped to black.
+    ImageColor black = {};
+    /// The colour mapped to white.
+    ImageColor white = {};
+};
+
+/// A request to remap an image's luminance between two colors.
+struct ImageGradientMapOptions {
+    /// The colour mapped to black.
+    ImageColor black = {};
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The colour mapped to white.
+    ImageColor white = {};
+};
+
+/// A request to create an outline effect.
+struct ImageOutlineCreateOptions {
+    /// The outline colour.
+    ImageColor color = {};
+    /// The outline width in pixels.
+    int width = 0;
+};
+
+/// A request to draw an outline behind an image.
+struct ImageOutlineOptions {
+    /// The outline colour.
+    ImageColor color = {};
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The outline width in pixels.
+    int width = 0;
+};
+
+/// A request to create a pattern effect.
+struct ImagePatternCreateOptions {
+    /// The pattern colour.
+    ImageColor color = {};
+    /// The pattern kind.
+    std::string kind = "checker";
+    /// The pattern opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// The cell size in pixels.
+    int size = 0;
+};
+
+/// A request to overlay a repeating pattern on an image.
+struct ImagePatternOptions {
+    /// The pattern colour.
+    ImageColor color = {};
+    /// The pattern kind.
+    std::string kind = "checker";
+    /// The pattern opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The cell size in pixels.
+    int size = 0;
+};
+
 /// An image processing request: read `path`, apply `options`, write `output`.
 struct ImageProcessOptions {
     /// The input file path.
@@ -30,6 +200,18 @@ struct ImageProcessOptions {
     std::string output = "";
     /// The processing options.
     ImageOptions options = {};
+};
+
+/// A request to resize an image (a missing side keeps the aspect ratio).
+struct ImageResizeOptions {
+    /// The target height in pixels.
+    std::optional<int> height;
+    /// The output image path (its extension selects the format).
+    std::string output = "";
+    /// The input image path.
+    std::string path = "";
+    /// The target width in pixels.
+    std::optional<int> width;
 };
 
 /// A shape-rendering request: a canvas, a background and a shape list.

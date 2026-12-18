@@ -17,8 +17,8 @@ export class Media {
   /**
    * Render storyboard text or a model into a video file and return its media metadata.
    */
-  static exportStoryboard(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.exportStoryboard' });
+  static exportStoryboardVideo(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Media.exportStoryboardVideo' });
   }
 
   /**

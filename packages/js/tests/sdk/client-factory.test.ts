@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { IO as GeneratedIO } from '../../src/generated/client/libraries/io/IO';
+import { IO as GeneratedIO } from '../../src/generated/client/libraries/IO';
 import { Configuration } from '../../src/generated/runtime';
 import { createClient, createStoryboard, client, Generator, Helpers, IO } from '../../src/index';
 

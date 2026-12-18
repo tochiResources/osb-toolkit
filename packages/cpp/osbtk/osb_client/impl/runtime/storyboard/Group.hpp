@@ -30,29 +30,14 @@ inline bool GroupBase::clear_all_commands(const GroupClearOptions& options) {
     return sb_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
 }
 
-inline bool GroupBase::clear_all_commands() {
-    GroupClearOptions positional_options;
-    return GroupBase::clear_all_commands(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool GroupBase::clear_all_commands(T&& value) {
     GroupClearOptions positional_options;
     positional_options.clean_cut = std::forward<T>(value);
     return GroupBase::clear_all_commands(positional_options);
 }
 
-inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
-    GroupClearOptions positional_options;
+inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, GroupClearOptions positional_options) {
     positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    return GroupBase::clear_all_commands(positional_options);
-}
-
-inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
-    GroupClearOptions positional_options;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.to_time = to_time;
     return GroupBase::clear_all_commands(positional_options);
 }
 
@@ -66,27 +51,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     return GroupBase::clear_commands(positional_options);
 }
 
-inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut) {
-    GroupClearCommandsOptions positional_options;
+inline bool GroupBase::clear_commands(std::string kind, GroupClearCommandsOptions positional_options) {
     positional_options.kind = kind;
-    positional_options.clean_cut = clean_cut;
-    return GroupBase::clear_commands(positional_options);
-}
-
-inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time) {
-    GroupClearCommandsOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    return GroupBase::clear_commands(positional_options);
-}
-
-inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
-    GroupClearCommandsOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.to_time = to_time;
     return GroupBase::clear_commands(positional_options);
 }
 
@@ -246,6 +212,48 @@ inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     return GroupBase::create_sprite(positional_options);
 }
 
+inline Json GroupBase::create_text(const LayerTextCreateOptions& options) {
+    return sb_->exec("Group.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GroupBase::create_text(T&& value) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return GroupBase::create_text(positional_options);
+}
+
+inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    return GroupBase::create_text(positional_options);
+}
+
+inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    return GroupBase::create_text(positional_options);
+}
+
+inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return GroupBase::create_text(positional_options);
+}
+
+inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return GroupBase::create_text(positional_options);
+}
+
 inline int GroupBase::discard() {
     return static_cast<int>(sb_->exec("Group.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
 }
@@ -258,31 +266,56 @@ inline int GroupBase::flush() {
     return static_cast<int>(sb_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
 }
 
+inline Animation GroupBase::get_animation(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Group.getAnimation", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_animation_client(static_cast<int>(handle.at("layer").number()),
+                                   static_cast<int>(handle.at("sprite").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Animation GroupBase::get_animation(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return GroupBase::get_animation(positional_options);
+}
+
+inline Sample GroupBase::get_sample(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Group.getSample", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sample_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sample").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Sample GroupBase::get_sample(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return GroupBase::get_sample(positional_options);
+}
+
+inline Sprite GroupBase::get_sprite(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Group.getSprite", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Sprite GroupBase::get_sprite(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return GroupBase::get_sprite(positional_options);
+}
+
 inline bool GroupBase::in_screen_bounds(const GroupBoundsOptions& options) {
     return sb_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
 }
 
-inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time) {
+inline bool GroupBase::in_screen_bounds(double time, sdk::Vector2 size) {
     GroupBoundsOptions positional_options;
-    positional_options.size = size;
     positional_options.time = time;
+    positional_options.size = size;
     return GroupBase::in_screen_bounds(positional_options);
 }
 
-inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds) {
-    GroupBoundsOptions positional_options;
-    positional_options.size = size;
+inline bool GroupBase::in_screen_bounds(double time, sdk::Vector2 size, GroupBoundsOptions positional_options) {
     positional_options.time = time;
-    positional_options.bounds = bounds;
-    return GroupBase::in_screen_bounds(positional_options);
-}
-
-inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
-    GroupBoundsOptions positional_options;
     positional_options.size = size;
-    positional_options.time = time;
-    positional_options.bounds = bounds;
-    positional_options.origin_offset = origin_offset;
     return GroupBase::in_screen_bounds(positional_options);
 }
 
@@ -326,98 +359,14 @@ inline sdk::SpriteState GroupBase::set_initial_state(const GroupInitialStateOpti
     return sdk::parse_state(sb_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
 }
 
-inline sdk::SpriteState GroupBase::set_initial_state() {
-    GroupInitialStateOptions positional_options;
-    return GroupBase::set_initial_state(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline sdk::SpriteState GroupBase::set_initial_state(T&& value) {
     GroupInitialStateOptions positional_options;
     positional_options.additive = std::forward<T>(value);
     return GroupBase::set_initial_state(positional_options);
 }
 
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor) {
-    GroupInitialStateOptions positional_options;
+inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, GroupInitialStateOptions positional_options) {
     positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.opacity = opacity;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.opacity = opacity;
-    positional_options.position = position;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.opacity = opacity;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return GroupBase::set_initial_state(positional_options);
-}
-
-inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
-    GroupInitialStateOptions positional_options;
-    positional_options.additive = additive;
-    positional_options.anchor = anchor;
-    positional_options.color = color;
-    positional_options.flip_h = flip_h;
-    positional_options.flip_v = flip_v;
-    positional_options.opacity = opacity;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.scale = scale;
     return GroupBase::set_initial_state(positional_options);
 }
 

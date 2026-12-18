@@ -124,6 +124,12 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
         if ("ControlPoint".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.ControlPoint.createClient(clientConfiguration, value);
         }
+        if ("Layer2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer2d.createClient(clientConfiguration, value);
+        }
+        if ("Layer3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer3d.createClient(clientConfiguration, value);
+        }
         if ("Line2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Line2d.createClient(clientConfiguration, value);
         }
@@ -160,6 +166,15 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
         if ("Sprite3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Sprite3d.createClient(clientConfiguration, value);
         }
+        if ("StoryboardObjectGenerator".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.StoryboardObjectGenerator.createClient(clientConfiguration, value);
+        }
+        if ("StoryboardObjectScene2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.StoryboardObjectScene2d.createClient(clientConfiguration, value);
+        }
+        if ("StoryboardObjectScene3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.StoryboardObjectScene3d.createClient(clientConfiguration, value);
+        }
         if ("Triangle2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Triangle2d.createClient(clientConfiguration, value);
         }
@@ -168,6 +183,12 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
         }
         if ("World".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.World.createClient(clientConfiguration, value);
+        }
+        if ("World2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.World2d.createClient(clientConfiguration, value);
+        }
+        if ("World3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.World3d.createClient(clientConfiguration, value);
         }
         throw new IllegalArgumentException("Unknown runtime value client: " + tag);
     }

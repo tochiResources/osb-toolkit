@@ -273,18 +273,18 @@ class SdkTestsRuntime(unittest.TestCase):
     def test_bakes_a_typed_2d_scene(self) -> None:
         scene2d = Scene2dClient()
         root = scene2d.create_node(None, "root")
-        sprite = scene2d.create_sprite(
+        sprite = scene2d.get_layer2d("Foreground").create_sprite(
             texturePath="sb/dot.png", origin=OsbOrigin.CENTRE
         )
-        line = scene2d.create_line(
+        line = scene2d.get_layer2d("Foreground").create_line(
             "sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT
         )
         self.assertIsNotNone(line.value.line)
-        triangle = scene2d.create_triangle(
+        triangle = scene2d.get_layer2d("Foreground").create_triangle(
             "sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT
         )
         self.assertIsNotNone(triangle.value.triangle)
-        mesh = scene2d.create_mesh(
+        mesh = scene2d.get_layer2d("Foreground").create_mesh(
             texturePath="sb/mesh.png",
             bitmapSize=[100.0, 100.0],
             origin=OsbOrigin.TOPLEFT,

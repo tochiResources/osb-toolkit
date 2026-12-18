@@ -41,11 +41,59 @@ public:
     /// Whether a path exists.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool exists(T&& value);
 
+    /// Re-export .osb storyboard text using the requested writer settings.
+    static std::string export_osb(const ExportOsbOptions& options);
+
+    /// Re-export .osb storyboard text using the requested writer settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string export_osb(T&& value);
+
+    /// Re-export .osb storyboard text using the requested writer settings.
+    static std::string export_osb(std::string text, ExportOsbOptions positional_options);
+
+    /// Serialize a beatmap model back to .osu text.
+    static Json export_osu(const ExportOsuOptions& options);
+
+    /// Serialize a beatmap model back to .osu text.
+    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json export_osu(T&& value);
+
+    /// Pack the listed files into an .osz archive and return its manifest.
+    static Json export_osz(const OszExportOptions& options);
+
+    /// Pack the listed files into an .osz archive and return its manifest.
+    static Json export_osz(std::string output, std::vector<std::string> files);
+
+    /// Export a storyboard model to .osb text using the requested writer settings.
+    static std::string export_storyboard(const ExportStoryboardOptions& options);
+
+    /// Export a storyboard model to .osb text using the requested writer settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static std::string export_storyboard(T&& value);
+
+    /// Export a storyboard model to .osb text using the requested writer settings.
+    static std::string export_storyboard(Storyboard storyboard, ExportStoryboardOptions positional_options);
+
     /// Return the size of a file in bytes.
     static double file_size(const PathOptions& options);
 
     /// Return the size of a file in bytes.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double file_size(T&& value);
+
+    /// Read a .osb storyboard file and parse it into the typed storyboard model.
+    static Json import_osb(const PathOptions& options);
+
+    /// Read a .osb storyboard file and parse it into the typed storyboard model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json import_osb(T&& value);
+
+    /// Read a .osu beatmap file and parse it into the typed beatmap model.
+    static sdk::Beatmap import_osu(const PathOptions& options);
+
+    /// Read a .osu beatmap file and parse it into the typed beatmap model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap import_osu(T&& value);
+
+    /// Extract an .osz archive into a directory and return its manifest.
+    static Json import_osz(const OszImportOptions& options);
+
+    /// Extract an .osz archive into a directory and return its manifest.
+    static Json import_osz(std::string path, std::string output_dir);
 
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     static std::string install_global_host();
@@ -102,13 +150,13 @@ public:
     static Json write(const IoWriteOptions& options);
 
     /// Write bytes to a file and return whether the content was written, the written content and resolved path.
-    static Json write(std::vector<int> content, std::string path);
+    static Json write(std::string path, std::vector<int> content);
 
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     static Json write_string(const IoWriteTextOptions& options);
 
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
-    static Json write_string(std::string content, std::string path);
+    static Json write_string(std::string path, std::string content);
 
 protected:
     /// The shared stateless native bridge configuration.

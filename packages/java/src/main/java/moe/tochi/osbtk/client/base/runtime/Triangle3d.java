@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle3dAPI;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Object3dRequest;
 import moe.tochi.osbtk.model.Object3dStateRequest;
@@ -17,7 +16,6 @@ import moe.tochi.osbtk.model.Triangle3dConfigureRequest;
 import moe.tochi.osbtk.model.Triangle3dInfo;
 import moe.tochi.osbtk.model.Triangle3dState;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.Object3dTimeOptions;
 import moe.tochi.osbtk.client.Triangle3dConfigureOptions;
@@ -85,19 +83,16 @@ public abstract class Triangle3d extends Sprite3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d triangle's state and geometry and return its information.
+     * Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D triangle's state, flags and geometry.
+     * @param options Set a 3D triangle's static configuration and geometry.
      *
-     * @return Configure the 3d triangle's state and geometry and return its information.
+     * @return Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Triangle3dInfo configure(Triangle3dConfigureOptions options) throws ApiException {
         return api.configure(new Triangle3dConfigureRequest()
-            .additive(options.additive)
             .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -106,17 +101,9 @@ public abstract class Triangle3d extends Sprite3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
             .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
             .texturePath(options.texturePath)

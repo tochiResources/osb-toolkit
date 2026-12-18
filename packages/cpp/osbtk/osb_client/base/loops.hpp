@@ -24,7 +24,7 @@ public:
     static Json detect(const LoopDetectOptions& options);
 
     /// Detect a repeating loop period in a channel or sample sequence.
-    static Json detect(double max_period, double min_period, std::vector<LoopSample> samples, double tolerance);
+    static Json detect(std::vector<LoopSample> samples, double min_period, double max_period, double tolerance);
 
 protected:
     /// The shared stateless native bridge configuration.

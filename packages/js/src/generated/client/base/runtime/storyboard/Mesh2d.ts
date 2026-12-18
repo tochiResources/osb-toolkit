@@ -3,7 +3,6 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Mesh2dAPI } from '../../../../api/storyboard/Mesh2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { Mesh2dInfo } from '../../../../models/storyboard/Mesh2dInfo';
 import type { Mesh2dState } from '../../../../models/storyboard/Mesh2dState';
 import type { MeshFace } from '../../../../models/storyboard/MeshFace';
@@ -49,9 +48,9 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
     }
 
     /**
-     * Configure the 2d mesh's state and geometry and return its information.
+     * Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d mesh's state and geometry and return its information.
+     * @returns Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Mesh2dConfigureOptions): Promise<Mesh2dInfo> {
         return new Mesh2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh2dAPI['configure']>[0]);
@@ -80,10 +79,15 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's faces at a time.
      */
-    async facesAt(optionsOrTime?: Object2dTimeOptions | number): Promise<MeshFacesResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async facesAt(...args: unknown[]): Promise<MeshFacesResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`facesAt: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).facesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['facesAt']>[0]);
     }
 
@@ -119,10 +123,15 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's material map at a time.
      */
-    async materialsAt(optionsOrTime?: Object2dTimeOptions | number): Promise<MeshMaterialsResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async materialsAt(...args: unknown[]): Promise<MeshMaterialsResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`materialsAt: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).materialsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['materialsAt']>[0]);
     }
 
@@ -149,10 +158,15 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's points at a time.
      */
-    async pointsAt(optionsOrTime?: Object2dTimeOptions | number): Promise<PointListResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`pointsAt: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['pointsAt']>[0]);
     }
 
@@ -168,11 +182,11 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      * Flip the rotation of a 2d mesh state.
      *
      * @param state The state to update.
-     * @param flip Whether to negate the rotation.
+     * @param options The remaining options (`flip`).
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(state: Object2dState, flip: boolean | null): Promise<Object2dState>;
+    async rotationFlip(state: Object2dState, options?: Omit<Mesh2dRotationFlipOptions, 'state'>): Promise<Object2dState>;
     /**
      * Flip the rotation of a 2d mesh state.
      *
@@ -188,10 +202,17 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(optionsOrState?: Mesh2dRotationFlipOptions | Object2dState, flip?: boolean | null): Promise<Object2dState> {
-        const options: Mesh2dRotationFlipOptions = isMesh2dRotationFlipOptions(optionsOrState)
-            ? optionsOrState
-            : ({ state: optionsOrState, flip: flip } as Mesh2dRotationFlipOptions);
+    async rotationFlip(...args: unknown[]): Promise<Object2dState> {
+        const options: Mesh2dRotationFlipOptions =
+            args.length === 1 && isMesh2dRotationFlipOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ state: args[0] } as Mesh2dRotationFlipOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), state: args[0] } as Mesh2dRotationFlipOptions)
+            : (() => {
+                  throw new TypeError(`rotationFlip: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).rotationFlip(options);
     }
 
@@ -218,10 +239,15 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(optionsOrTime?: Object2dStateOptions | number): Promise<Mesh2dState> {
-        const options: Object2dStateOptions = isObject2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Mesh2dState> {
+        const options: Object2dStateOptions =
+            args.length === 1 && isObject2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Mesh2dAPI['stateAt']>[0]);
     }
 
@@ -248,10 +274,15 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's vertices at a time.
      */
-    async verticesAt(optionsOrTime?: Object2dTimeOptions | number): Promise<PointListResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async verticesAt(...args: unknown[]): Promise<PointListResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`verticesAt: unsupported arguments`);
+              })();
         return new Mesh2dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh2dAPI['verticesAt']>[0]);
     }
 }

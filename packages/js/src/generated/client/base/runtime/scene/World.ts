@@ -1,37 +1,35 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { WorldAPI } from '../../../../api/scene/WorldAPI';
+import { StoryboardObjectGenerator as StoryboardObjectGeneratorBase } from '../storyboard/StoryboardObjectGenerator';
 import type { ActiveItemResult } from '../../../../models/api/timeline/ActiveItemResult';
 import type { BakeOptions } from '../../../../models/scene/BakeOptions';
-import type { DimensionKind } from '../../../../models/scene/DimensionKind';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { Keyframe4 } from '../../../../models/keyframe/Keyframe4';
 import type { LodSampleResult } from '../../../../models/api/media/LodSampleResult';
-import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { SceneCameraValue } from '../../../../models/scene/SceneCameraValue';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
-import type { TransformTimeline3d } from '../../../../models/storyboard/TransformTimeline3d';
 import type { World as WorldModel } from '../../../../models/scene/World';
 import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
-import type { WorldSpace } from '../../../../models/scene/WorldSpace';
 import type { WorldSpaceResult } from '../../../../models/api/scene/WorldSpaceResult';
 import type { World as WorldRuntime } from '../../../runtime/scene/World';
-import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldTimeOptions } from '../../../options';
-import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldCreateOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldTimeOptions } from '../../../options';
+import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldDistanceOptions, WorldGenerateOptions, WorldTimeOptions } from '../../../options';
+import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `World` base client.
  */
-export abstract class World implements Disposable {
+export abstract class World extends StoryboardObjectGeneratorBase implements Disposable {
     /** Creates a new `World` base client. */
     constructor(
-        protected readonly configuration: Configuration,
-        readonly value: WorldModel
-    ) {}
+        configuration: Configuration,
+        value: WorldModel
+    ) {
+        super(configuration, value as never);
+    }
+
+    declare readonly value: WorldModel;
 
     /** Releases this client's native bridge, if it owns one. */
     dispose(): void {
@@ -77,10 +75,17 @@ export abstract class World implements Disposable {
      *
      * @returns The active world camera selection
      */
-    async activeCamera(optionsOrTime?: WorldTimeOptions | number | null): Promise<ActiveItemResult> {
-        const options: WorldTimeOptions = isWorldTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as WorldTimeOptions);
+    async activeCamera(...args: unknown[]): Promise<ActiveItemResult> {
+        const options: WorldTimeOptions =
+            args.length === 1 && isWorldTimeOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldTimeOptions)
+            : args.length === 1
+            ? ({ time: args[0] } as WorldTimeOptions)
+            : (() => {
+                  throw new TypeError(`activeCamera: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).activeCamera({ ...options, world: this.value } as Parameters<WorldAPI['activeCamera']>[0]);
     }
 
@@ -113,10 +118,17 @@ export abstract class World implements Disposable {
      *
      * @returns The active world scene selection
      */
-    async activeScene(optionsOrTime?: WorldTimeOptions | number | null): Promise<ActiveItemResult> {
-        const options: WorldTimeOptions = isWorldTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as WorldTimeOptions);
+    async activeScene(...args: unknown[]): Promise<ActiveItemResult> {
+        const options: WorldTimeOptions =
+            args.length === 1 && isWorldTimeOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldTimeOptions)
+            : args.length === 1
+            ? ({ time: args[0] } as WorldTimeOptions)
+            : (() => {
+                  throw new TypeError(`activeScene: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).activeScene({ ...options, world: this.value } as Parameters<WorldAPI['activeScene']>[0]);
     }
 
@@ -149,10 +161,17 @@ export abstract class World implements Disposable {
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(optionsOrTime?: WorldTimeOptions | number | null): Promise<ActiveItemResult> {
-        const options: WorldTimeOptions = isWorldTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as WorldTimeOptions);
+    async activeTimeline(...args: unknown[]): Promise<ActiveItemResult> {
+        const options: WorldTimeOptions =
+            args.length === 1 && isWorldTimeOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldTimeOptions)
+            : args.length === 1
+            ? ({ time: args[0] } as WorldTimeOptions)
+            : (() => {
+                  throw new TypeError(`activeTimeline: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).activeTimeline({ ...options, world: this.value } as Parameters<WorldAPI['activeTimeline']>[0]);
     }
 
@@ -179,10 +198,15 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the camera added
      */
-    async addCamera(optionsOrCamera?: WorldAddCameraOptions | SceneCameraValue): Promise<WorldRuntime> {
-        const options: WorldAddCameraOptions = isWorldAddCameraOptions(optionsOrCamera)
-            ? optionsOrCamera
-            : ({ camera: optionsOrCamera } as WorldAddCameraOptions);
+    async addCamera(...args: unknown[]): Promise<WorldRuntime> {
+        const options: WorldAddCameraOptions =
+            args.length === 1 && isWorldAddCameraOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ camera: args[0] } as WorldAddCameraOptions)
+            : (() => {
+                  throw new TypeError(`addCamera: unsupported arguments`);
+              })();
         const value = await new WorldAPI(this.configuration).addCamera({ ...options, world: this.value } as Parameters<WorldAPI['addCamera']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
@@ -210,10 +234,15 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the scene added
      */
-    async addScene(optionsOrScene?: WorldAddSceneOptions | Scene): Promise<WorldRuntime> {
-        const options: WorldAddSceneOptions = isWorldAddSceneOptions(optionsOrScene)
-            ? optionsOrScene
-            : ({ scene: optionsOrScene } as WorldAddSceneOptions);
+    async addScene(...args: unknown[]): Promise<WorldRuntime> {
+        const options: WorldAddSceneOptions =
+            args.length === 1 && isWorldAddSceneOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ scene: args[0] } as WorldAddSceneOptions)
+            : (() => {
+                  throw new TypeError(`addScene: unsupported arguments`);
+              })();
         const value = await new WorldAPI(this.configuration).addScene({ ...options, world: this.value } as Parameters<WorldAPI['addScene']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
@@ -241,288 +270,16 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(optionsOrTimeline?: WorldAddTimelineOptions | TimelineContext): Promise<WorldRuntime> {
-        const options: WorldAddTimelineOptions = isWorldAddTimelineOptions(optionsOrTimeline)
-            ? optionsOrTimeline
-            : ({ timeline: optionsOrTimeline } as WorldAddTimelineOptions);
+    async addTimeline(...args: unknown[]): Promise<WorldRuntime> {
+        const options: WorldAddTimelineOptions =
+            args.length === 1 && isWorldAddTimelineOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ timeline: args[0] } as WorldAddTimelineOptions)
+            : (() => {
+                  throw new TypeError(`addTimeline: unsupported arguments`);
+              })();
         const value = await new WorldAPI(this.configuration).addTimeline({ ...options, world: this.value } as Parameters<WorldAPI['addTimeline']>[0]);
-        return this.createValueClient('World', value) as WorldRuntime;
-    }
-
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     * @param timeline The world node's per-field transform timeline applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     * @param timeline The world node's per-field transform timeline applied to elements in the world.
-     * @param zDepth World-root depth-offset keyframes applied to elements in the world.
-     *
-     * @returns The new world value
-     */
-    async create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
-     *
-     * @returns The new world value
-     */
-    async create(options: WorldCreateOptions): Promise<WorldRuntime>;
-    /**
-     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-     *
-     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
-     *
-     * @returns The new world value
-     */
-    async create(optionsOrChildren?: WorldCreateOptions | Node3d[], color?: Keyframe4[], kind?: DimensionKind | null, name?: string | null, opacity?: Keyframe1[], orientation?: Keyframe4[], pivot?: Keyframe3[], position?: Keyframe3[], rotation?: Keyframe3[], rotationX?: Keyframe1[], rotationY?: Keyframe1[], rotationZ?: Keyframe1[], scale?: Keyframe3[], space?: WorldSpace | null, timeline?: TransformTimeline3d | null, zDepth?: Keyframe1[]): Promise<WorldRuntime> {
-        const options: WorldCreateOptions = isWorldCreateOptions(optionsOrChildren)
-            ? optionsOrChildren
-            : ({ children: optionsOrChildren, color: color, kind: kind, name: name, opacity: opacity, orientation: orientation, pivot: pivot, position: position, rotation: rotation, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, space: space, timeline: timeline, zDepth: zDepth } as WorldCreateOptions);
-        const value = await new WorldAPI(this.configuration).create(options);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -549,10 +306,15 @@ export abstract class World implements Disposable {
      *
      * @returns The world-space DOF sample
      */
-    async dofAt(optionsOrDistance?: WorldDistanceOptions | number): Promise<WorldDofResult> {
-        const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
-            ? optionsOrDistance
-            : ({ distance: optionsOrDistance } as WorldDistanceOptions);
+    async dofAt(...args: unknown[]): Promise<WorldDofResult> {
+        const options: WorldDistanceOptions =
+            args.length === 1 && isWorldDistanceOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ distance: args[0] } as WorldDistanceOptions)
+            : (() => {
+                  throw new TypeError(`dofAt: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).dofAt({ ...options, world: this.value } as Parameters<WorldAPI['dofAt']>[0]);
     }
 
@@ -585,10 +347,17 @@ export abstract class World implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generate(optionsOrOptions?: WorldGenerateOptions | BakeOptions): Promise<Storyboard> {
-        const options: WorldGenerateOptions = isWorldGenerateOptions(optionsOrOptions)
-            ? optionsOrOptions
-            : ({ options: optionsOrOptions } as WorldGenerateOptions);
+    async generate(...args: unknown[]): Promise<Storyboard> {
+        const options: WorldGenerateOptions =
+            args.length === 1 && isWorldGenerateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldGenerateOptions)
+            : args.length === 1
+            ? ({ options: args[0] } as WorldGenerateOptions)
+            : (() => {
+                  throw new TypeError(`generate: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).generate({ ...options, world: this.value } as Parameters<WorldAPI['generate']>[0]);
     }
 
@@ -615,10 +384,15 @@ export abstract class World implements Disposable {
      *
      * @returns The selected LOD level and detail scale
      */
-    async lodAt(optionsOrDistance?: WorldDistanceOptions | number): Promise<LodSampleResult> {
-        const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
-            ? optionsOrDistance
-            : ({ distance: optionsOrDistance } as WorldDistanceOptions);
+    async lodAt(...args: unknown[]): Promise<LodSampleResult> {
+        const options: WorldDistanceOptions =
+            args.length === 1 && isWorldDistanceOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ distance: args[0] } as WorldDistanceOptions)
+            : (() => {
+                  throw new TypeError(`lodAt: unsupported arguments`);
+              })();
         return new WorldAPI(this.configuration).lodAt({ ...options, world: this.value } as Parameters<WorldAPI['lodAt']>[0]);
     }
 

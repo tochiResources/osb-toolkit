@@ -12,7 +12,8 @@ from osbtk.models.api.command.command_request import CommandRequest
 from osbtk.models.command.command_request_kind import CommandRequestKind
 from osbtk.models.command.command_value import CommandValue
 from osbtk.models.easing.easing_value import EasingValue
-from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.io.export_settings import ExportSettings
+from osbtk.models.storyboard.handle import Handle
 from osbtk.models.api.storyboard.handle_request import HandleRequest
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.command.parameter_type import ParameterType
@@ -26,6 +27,7 @@ from osbtk.models.storyboard.sprite_info import SpriteInfo
 from osbtk.models.api.storyboard.sprite_initial_state_request import SpriteInitialStateRequest
 from osbtk.models.api.storyboard.sprite_name_request import SpriteNameRequest
 from osbtk.models.storyboard.sprite_state import SpriteState
+from osbtk.models.api.storyboard.sprite_switch_texture_request import SpriteSwitchTextureRequest
 from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
 from osbtk.models.api.storyboard.sprite_write_osb_request import SpriteWriteOsbRequest
 from osbtk.models.api.storyboard.start_loop_group_request import StartLoopGroupRequest
@@ -35,7 +37,7 @@ from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
+from osbtk.client.options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteSwitchTextureOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -113,26 +115,11 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
+    def clear_all_commands(self, cleanCut: Optional[bool], *, fromTime: Optional[float] = None, toTime: Optional[float] = None) -> bool:
         """Remove all commands from the sprite and report whether any were cleared.
 
         Args:
             cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Remove all commands from the sprite and report whether any were cleared.
-
-        Args:
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-            toTime: The range end in milliseconds (unbounded when omitted).
 
         Returns:
             Whether any commands were cleared
@@ -173,41 +160,11 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool]) -> bool:
+    def clear_commands(self, kind: StoryboardCommandKind, *, cleanCut: Optional[bool] = None, fromTime: Optional[float] = None, toTime: Optional[float] = None) -> bool:
         """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
-        """Clear sprite commands matching a kind, time range or selector.
-
-        Args:
-            kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Clear sprite commands matching a kind, time range or selector.
-
-        Args:
-            kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-            toTime: The range end in milliseconds (unbounded when omitted).
 
         Returns:
             Whether any commands were cleared
@@ -365,12 +322,12 @@ class Sprite(Disposable, ABC):
         self._api.end_group(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     @overload
-    def in_screen_bounds(self, size: Vector2, time: float) -> bool:
+    def in_screen_bounds(self, time: float, size: Vector2) -> bool:
         """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
-            size: The sprite's bitmap size in pixels.
             time: The sample time in milliseconds.
+            size: The sprite's bitmap size in pixels.
 
         Returns:
             Whether the sprite's sampled bounds intersect the screen
@@ -378,28 +335,12 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2]) -> bool:
+    def in_screen_bounds(self, time: float, size: Vector2, *, bounds: Optional[Box2] = None, originOffset: Optional[Vector2] = None) -> bool:
         """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
-            size: The sprite's bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
-
-        Returns:
-            Whether the sprite's sampled bounds intersect the screen
-        """
-        ...
-
-    @overload
-    def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2], originOffset: Optional[Vector2]) -> bool:
-        """Check whether the sprite's sampled bounds intersect the screen at a time.
-
-        Args:
             size: The sprite's bitmap size in pixels.
-            time: The sample time in milliseconds.
-            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
-            originOffset: An additional origin offset in texture pixels.
 
         Returns:
             Whether the sprite's sampled bounds intersect the screen
@@ -523,221 +464,11 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4]) -> SpriteInfo:
+    def set_initial_state(self, additive: Optional[bool], *, color: Optional[Color4] = None, commandSplitThreshold: Optional[float] = None, exclude: Optional[bool] = None, flipH: Optional[bool] = None, flipV: Optional[bool] = None, name: Optional[str] = None, opacity: Optional[float] = None, origin: Optional[OsbOrigin] = None, position: Optional[Vector2] = None, rotation: Optional[float] = None, scale: Optional[Vector2] = None, texturePath: Optional[str] = None) -> SpriteInfo:
         """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
-            color: The new initial color.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-            origin: The new anchor origin.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-            origin: The new anchor origin.
-            position: The new initial position.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-            origin: The new anchor origin.
-            position: The new initial position.
-            rotation: The new initial rotation in radians.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-            origin: The new anchor origin.
-            position: The new initial position.
-            rotation: The new initial rotation in radians.
-            scale: The new initial scale.
-
-        Returns:
-            The updated sprite state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], texturePath: Optional[str]) -> SpriteInfo:
-        """Update the sprite's initial texture, origin, position, transform or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            color: The new initial color.
-            commandSplitThreshold: The new command split threshold.
-            exclude: The new excluded flag.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            name: The new sprite name.
-            opacity: The new initial opacity in `0..=1`.
-            origin: The new anchor origin.
-            position: The new initial position.
-            rotation: The new initial rotation in radians.
-            scale: The new initial scale.
-            texturePath: The new texture path.
 
         Returns:
             The updated sprite state
@@ -900,6 +631,54 @@ class Sprite(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
         return self._api.state_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
+
+    @overload
+    def switch_texture(self, time: float, texturePath: str) -> Handle:
+        """Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+
+        Args:
+            time: The switch time in milliseconds.
+            texturePath: The new texture path (relative to the mapset).
+
+        Returns:
+            The handle of the sprite showing the new texture
+        """
+        ...
+
+    @overload
+    def switch_texture(self, time: float, texturePath: str, overlap: Optional[float]) -> Handle:
+        """Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+
+        Args:
+            time: The switch time in milliseconds.
+            texturePath: The new texture path (relative to the mapset).
+            overlap: How long the old sprite keeps drawing after `time`, in milliseconds.
+
+        Returns:
+            The handle of the sprite showing the new texture
+        """
+        ...
+
+    @overload
+    def switch_texture(self, options: SpriteSwitchTextureOptions) -> Handle:
+        """Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+
+        Args:
+            options: A request to switch a sprite to another texture at a time with a hard cut.
+
+        Returns:
+            The handle of the sprite showing the new texture
+        """
+        ...
+
+    def switch_texture(self, *args: object, **kwargs: object) -> Handle:
+        """Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+
+        Returns:
+            The handle of the sprite showing the new texture
+        """
+        options = args[0] if args and isinstance(args[0], SpriteSwitchTextureOptions) else SpriteSwitchTextureOptions(*args, **kwargs)
+        return self._api.switch_texture(SpriteSwitchTextureRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def time_range(self) -> TimeRangeResult:
         """Return the sprite's effective command time span.

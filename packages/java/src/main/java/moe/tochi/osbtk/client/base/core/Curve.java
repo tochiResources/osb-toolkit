@@ -21,6 +21,7 @@ import moe.tochi.osbtk.model.FitRequest;
 import moe.tochi.osbtk.model.FitResult;
 import moe.tochi.osbtk.model.LineIntersectRequest;
 import moe.tochi.osbtk.model.PointListResult;
+import moe.tochi.osbtk.model.SimplifyRequest;
 import moe.tochi.osbtk.model.StrokeRequest;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.ArcOptions;
@@ -33,6 +34,7 @@ import moe.tochi.osbtk.client.CurveSampleOptions;
 import moe.tochi.osbtk.client.EllipseOptions;
 import moe.tochi.osbtk.client.FitOptions;
 import moe.tochi.osbtk.client.LineIntersectOptions;
+import moe.tochi.osbtk.client.SimplifyOptions;
 import moe.tochi.osbtk.client.StrokeOptions;
 import java.util.List;
 import java.util.Map;
@@ -98,14 +100,14 @@ public abstract class Curve {
     /**
      * Combine two closed contours with a boolean polygon operation.
      *
+     * @param subject The subject polygon.
      * @param clip The clip polygon.
      * @param operation The operation to apply.
-     * @param subject The subject polygon.
      *
      * @return The resulting contours
      */
-    public static moe.tochi.osbtk.model.ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
-        return booleanOp(BooleanOptions.builder().clip(clip).operation(operation).subject(subject).build());
+    public static moe.tochi.osbtk.model.ContourListResult booleanOp(List<Vector2> subject, List<Vector2> clip, BooleanOperation operation) throws ApiException {
+        return booleanOp(BooleanOptions.builder().subject(subject).clip(clip).operation(operation).build());
     }
 
     /**
@@ -162,12 +164,12 @@ public abstract class Curve {
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
-     * @param byArcLength Sample by arc length instead of the raw parameter (default `false`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The curvature at `t`
      */
-    public static double curvature(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
-        return curvature(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
+    public static double curvature(CurveSpec curve, Double t, CurvePointOptions.Builder options) throws ApiException {
+        return curvature(options.curve(curve).t(t).build());
     }
 
     /**
@@ -368,12 +370,12 @@ public abstract class Curve {
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
-     * @param byArcLength Sample by arc length instead of the raw parameter (default `false`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The unit normal at `t`
      */
-    public static moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
-        return normal(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
+    public static moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t, CurvePointOptions.Builder options) throws ApiException {
+        return normal(options.curve(curve).t(t).build());
     }
 
     /**
@@ -432,12 +434,12 @@ public abstract class Curve {
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
-     * @param byArcLength Sample by arc length instead of the raw parameter (default `false`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public static moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
-        return point(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
+    public static moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t, CurvePointOptions.Builder options) throws ApiException {
+        return point(options.curve(curve).t(t).build());
     }
 
     /**
@@ -457,26 +459,26 @@ public abstract class Curve {
     /**
      * Sample evenly spaced points along the curve.
      *
-     * @param count The number of points to sample.
      * @param curve The curve.
+     * @param count The number of points to sample.
      *
      * @return `count` points along the curve
      */
-    public static moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve) throws ApiException {
-        return sample(CurveSampleOptions.builder().count(count).curve(curve).build());
+    public static moe.tochi.osbtk.model.PointListResult sample(CurveSpec curve, Integer count) throws ApiException {
+        return sample(CurveSampleOptions.builder().curve(curve).count(count).build());
     }
 
     /**
      * Sample evenly spaced points along the curve.
      *
-     * @param count The number of points to sample.
      * @param curve The curve.
-     * @param byArcLength Sample by arc length instead of the raw parameter (default `false`).
+     * @param count The number of points to sample.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return `count` points along the curve
      */
-    public static moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve, Boolean byArcLength) throws ApiException {
-        return sample(CurveSampleOptions.builder().count(count).curve(curve).byArcLength(byArcLength).build());
+    public static moe.tochi.osbtk.model.PointListResult sample(CurveSpec curve, Integer count, CurveSampleOptions.Builder options) throws ApiException {
+        return sample(options.curve(curve).count(count).build());
     }
 
     /**
@@ -491,6 +493,31 @@ public abstract class Curve {
             .byArcLength(options.byArcLength)
             .count(options.count)
             .curve(options.curve));
+    }
+
+    /**
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     *
+     * @param points The polyline to simplify.
+     * @param tolerance The maximum deviation to allow.
+     *
+     * @return The simplified polyline
+     */
+    public static moe.tochi.osbtk.model.PointListResult simplify(List<Vector2> points, Double tolerance) throws ApiException {
+        return simplify(SimplifyOptions.builder().points(points).tolerance(tolerance).build());
+    }
+
+    /**
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     *
+     * @param options A Douglas-Peucker simplification request.
+     *
+     * @return The simplified polyline
+     */
+    public static moe.tochi.osbtk.model.PointListResult simplify(SimplifyOptions options) throws ApiException {
+        return new CurveAPI(configuration()).simplify(new SimplifyRequest()
+            .points(options.points)
+            .tolerance(options.tolerance));
     }
 
     /**
@@ -510,12 +537,12 @@ public abstract class Curve {
      *
      * @param points The centreline points.
      * @param width The total stroke width.
-     * @param closed Whether the centreline is closed (default `false`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The closed stroke outline
      */
-    public static moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
-        return stroke(StrokeOptions.builder().points(points).width(width).closed(closed).build());
+    public static moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width, StrokeOptions.Builder options) throws ApiException {
+        return stroke(options.points(points).width(width).build());
     }
 
     /**
@@ -549,12 +576,12 @@ public abstract class Curve {
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
-     * @param byArcLength Sample by arc length instead of the raw parameter (default `false`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The unit tangent at `t`
      */
-    public static moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
-        return tangent(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
+    public static moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t, CurvePointOptions.Builder options) throws ApiException {
+        return tangent(options.curve(curve).t(t).build());
     }
 
     /**

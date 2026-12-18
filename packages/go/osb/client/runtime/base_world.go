@@ -9,6 +9,7 @@ import (
 
 // worldBase is the abstract generated base client for World.
 type worldBase struct {
+	storyboardObjectGeneratorBase
 	api         *osb.WorldService
 	value       any
 	session     *osb.ClientSession
@@ -21,7 +22,9 @@ func newWorldBase(api *osb.WorldService, session *osb.ClientSession, owns bool, 
 	if len(values) > 0 {
 		value = values[0]
 	}
-	return &worldBase{api: api, session: session, ownsSession: owns, value: value}
+	return &worldBase{storyboardObjectGeneratorBase: *newStoryboardObjectGeneratorBase(session.API.StoryboardObjectGeneratorAPI, session, false, values...),
+		api: api, session: session, ownsSession: owns, value: value,
+	}
 }
 
 // Close releases this client's native bridge if it owns one.
@@ -124,69 +127,6 @@ func (c *worldBase) AddScene(ctx context.Context, options osbClient.WorldAddScen
 func (c *worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTimelineOptions) (*World, *http.Response, error) {
 	body := osb.NewWorldAddTimelineRequest(options.Timeline, runtimeBindingValue[osb.World](c.value))
 	value, resp, err := c.api.AddTimeline(ctx).WorldAddTimelineRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "World", value).(*World), resp, nil
-}
-
-// Create: Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-//
-// ctx: The request context.
-// options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
-//
-// returns: The new world value
-func (c *worldBase) Create(ctx context.Context, options osbClient.WorldCreateOptions) (*World, *http.Response, error) {
-	body := osb.NewWorldCreateRequest()
-	if options.Children != nil {
-		body.SetChildren(options.Children)
-	}
-	if options.Color != nil {
-		body.SetColor(options.Color)
-	}
-	if options.Kind != nil {
-		body.SetKind(*options.Kind)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Opacity != nil {
-		body.SetOpacity(options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(options.Orientation)
-	}
-	if options.Pivot != nil {
-		body.SetPivot(options.Pivot)
-	}
-	if options.Position != nil {
-		body.SetPosition(options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(options.Scale)
-	}
-	if options.Space != nil {
-		body.SetSpace(*options.Space)
-	}
-	if options.Timeline != nil {
-		body.SetTimeline(*options.Timeline)
-	}
-	if options.ZDepth != nil {
-		body.SetZDepth(options.ZDepth)
-	}
-	value, resp, err := c.api.Create(ctx).WorldCreateRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}

@@ -18,14 +18,17 @@ import type { SpriteCommandsResult } from '../../../../models/api/storyboard/Spr
 import type { SpriteState } from '../../../../models/storyboard/SpriteState';
 import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
+import type { TextGroup } from '../../../../models/text/TextGroup';
+import type { TextStyle } from '../../../../models/text/TextStyle';
+import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Animation } from '../../../runtime/storyboard/Animation';
 import type { Group as GroupRuntime } from '../../../runtime/storyboard/Group';
 import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
-import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions } from '../../../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions } from '../../../options';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
@@ -85,10 +88,15 @@ export abstract class Group implements Disposable {
      *
      * @returns The depth index was recorded on the group
      */
-    async addIndex(optionsOrIndex?: GroupAddIndexOptions | number): Promise<void> {
-        const options: GroupAddIndexOptions = isGroupAddIndexOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex } as GroupAddIndexOptions);
+    async addIndex(...args: unknown[]): Promise<void> {
+        const options: GroupAddIndexOptions =
+            args.length === 1 && isGroupAddIndexOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as GroupAddIndexOptions)
+            : (() => {
+                  throw new TypeError(`addIndex: unsupported arguments`);
+              })();
         await this.api.addIndex({ layer: this.handle, ...options });
     }
 
@@ -115,10 +123,15 @@ export abstract class Group implements Disposable {
      *
      * @returns The group was moved to the requested osu! layer
      */
-    async changePosition(optionsOrOsbLayer?: GroupChangePositionOptions | OsbLayer): Promise<void> {
-        const options: GroupChangePositionOptions = isGroupChangePositionOptions(optionsOrOsbLayer)
-            ? optionsOrOsbLayer
-            : ({ osbLayer: optionsOrOsbLayer } as GroupChangePositionOptions);
+    async changePosition(...args: unknown[]): Promise<void> {
+        const options: GroupChangePositionOptions =
+            args.length === 1 && isGroupChangePositionOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ osbLayer: args[0] } as GroupChangePositionOptions)
+            : (() => {
+                  throw new TypeError(`changePosition: unsupported arguments`);
+              })();
         await this.api.changePosition({ layer: this.handle, ...options });
     }
 
@@ -140,21 +153,11 @@ export abstract class Group implements Disposable {
      * Remove all transform commands from the group and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param options The remaining options (`fromTime`, `toTime`).
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Remove all transform commands from the group and report whether any were cleared.
-     *
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     * @param toTime The range end in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    async clearAllCommands(cleanCut: boolean | null, options?: Omit<GroupClearOptions, 'cleanCut'>): Promise<boolean>;
     /**
      * Remove all transform commands from the group and report whether any were cleared.
      *
@@ -170,10 +173,19 @@ export abstract class Group implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(optionsOrCleanCut?: GroupClearOptions | boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
-        const options: GroupClearOptions = isGroupClearOptions(optionsOrCleanCut)
-            ? optionsOrCleanCut
-            : ({ cleanCut: optionsOrCleanCut, fromTime: fromTime, toTime: toTime } as GroupClearOptions);
+    async clearAllCommands(...args: unknown[]): Promise<boolean> {
+        const options: GroupClearOptions =
+            args.length === 1 && isGroupClearOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GroupClearOptions)
+            : args.length === 1
+            ? ({ cleanCut: args[0] } as GroupClearOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), cleanCut: args[0] } as GroupClearOptions)
+            : (() => {
+                  throw new TypeError(`clearAllCommands: unsupported arguments`);
+              })();
         return (await this.api.clearAllCommands({ layer: this.handle, ...options })).value;
     }
 
@@ -189,32 +201,11 @@ export abstract class Group implements Disposable {
      * Clear group transform commands matching a kind or time range.
      *
      * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param options The remaining options (`cleanCut`, `fromTime`, `toTime`).
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null): Promise<boolean>;
-    /**
-     * Clear group transform commands matching a kind or time range.
-     *
-     * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Clear group transform commands matching a kind or time range.
-     *
-     * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     * @param toTime The range end in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    async clearCommands(kind: StoryboardCommandKind, options?: Omit<GroupClearCommandsOptions, 'kind'>): Promise<boolean>;
     /**
      * Clear group transform commands matching a kind or time range.
      *
@@ -230,10 +221,17 @@ export abstract class Group implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(optionsOrKind?: GroupClearCommandsOptions | StoryboardCommandKind, cleanCut?: boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
-        const options: GroupClearCommandsOptions = isGroupClearCommandsOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, cleanCut: cleanCut, fromTime: fromTime, toTime: toTime } as GroupClearCommandsOptions);
+    async clearCommands(...args: unknown[]): Promise<boolean> {
+        const options: GroupClearCommandsOptions =
+            args.length === 1 && isGroupClearCommandsOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ kind: args[0] } as GroupClearCommandsOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), kind: args[0] } as GroupClearCommandsOptions)
+            : (() => {
+                  throw new TypeError(`clearCommands: unsupported arguments`);
+              })();
         return (await this.api.clearCommands({ layer: this.handle, ...options })).value;
     }
 
@@ -312,10 +310,23 @@ export abstract class Group implements Disposable {
      *
      * @returns The transform command was appended to the group
      */
-    async command(optionsOrKind?: GroupCommandOptions | CommandRequestKind, startTime?: number, endTime?: number, easing?: CommandEasing, start?: CommandValue | null, end?: CommandValue | null, parameter?: ParameterType | null): Promise<void> {
-        const options: GroupCommandOptions = isGroupCommandOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, startTime: startTime, endTime: endTime, easing: easing, start: start, end: end, parameter: parameter } as GroupCommandOptions);
+    async command(...args: unknown[]): Promise<void> {
+        const options: GroupCommandOptions =
+            args.length === 1 && isGroupCommandOptions(args[0])
+            ? args[0]
+            : args.length === 3
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2] } as GroupCommandOptions)
+            : args.length === 4
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3] } as GroupCommandOptions)
+            : args.length === 5
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4] } as GroupCommandOptions)
+            : args.length === 6
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5] } as GroupCommandOptions)
+            : args.length === 7
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5], parameter: args[6] } as GroupCommandOptions)
+            : (() => {
+                  throw new TypeError(`command: unsupported arguments`);
+              })();
         await this.api.command(({ layer: this.handle, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<GroupAPI['command']>[0]);
     }
 
@@ -599,6 +610,91 @@ export abstract class Group implements Disposable {
     }
 
     /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     * @param options The remaining options (`anchor`, `directory`).
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(options: LayerTextCreateOptions): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(...args: unknown[]): Promise<TextGroup> {
+        const options: LayerTextCreateOptions =
+            args.length === 1 && isLayerTextCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as LayerTextCreateOptions)
+            : args.length === 2
+            ? ({ text: args[0], position: args[1] } as LayerTextCreateOptions)
+            : args.length === 3
+            ? ({ text: args[0], position: args[1], unit: args[2] } as LayerTextCreateOptions)
+            : args.length === 4
+            ? ({ text: args[0], position: args[1], unit: args[2], style: args[3] } as LayerTextCreateOptions)
+            : args.length === 5
+            ? ({ ...(args[4] as object | undefined), text: args[0], position: args[1], unit: args[2], style: args[3] } as LayerTextCreateOptions)
+            : (() => {
+                  throw new TypeError(`createText: unsupported arguments`);
+              })();
+        return this.api.createText({ layer: this.handle, ...options });
+    }
+
+    /**
      * Discard the group and its contents from the storyboard, returning the top-level layer count.
      *
      * @returns The remaining top-level layer count
@@ -628,35 +724,132 @@ export abstract class Group implements Disposable {
     }
 
     /**
-     * Check whether the group's sampled bounds intersect the screen at a time.
+     * Look up a animation on the group by index.
      *
-     * @param size The group bitmap size in pixels.
-     * @param time The sample time in milliseconds.
+     * @param index The index among the layer's sprites, animations or samples.
      *
-     * @returns Whether the group's bounds intersect the screen
+     * @returns The animation handle
      */
-    async inScreenBounds(size: Vector2, time: number): Promise<boolean>;
+    async getAnimation(index: number): Promise<Animation>;
+    /**
+     * Look up a animation on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The animation handle
+     */
+    async getAnimation(options: LayerObjectOptions): Promise<Animation>;
+    /**
+     * Look up a animation on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The animation handle
+     */
+    async getAnimation(...args: unknown[]): Promise<Animation> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getAnimation: unsupported arguments`);
+              })();
+        const handle = await this.api.getAnimation({ layer: this.handle, ...options });
+        return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
+    /**
+     * Look up a sample on the group by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @returns The sample handle
+     */
+    async getSample(index: number): Promise<Sample>;
+    /**
+     * Look up a sample on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sample handle
+     */
+    async getSample(options: LayerObjectOptions): Promise<Sample>;
+    /**
+     * Look up a sample on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sample handle
+     */
+    async getSample(...args: unknown[]): Promise<Sample> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getSample: unsupported arguments`);
+              })();
+        const handle = await this.api.getSample({ layer: this.handle, ...options });
+        return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
+    }
+
+    /**
+     * Look up a sprite (animations excluded) on the group by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(index: number): Promise<Sprite>;
+    /**
+     * Look up a sprite (animations excluded) on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(options: LayerObjectOptions): Promise<Sprite>;
+    /**
+     * Look up a sprite (animations excluded) on the group by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(...args: unknown[]): Promise<Sprite> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getSprite: unsupported arguments`);
+              })();
+        const handle = await this.api.getSprite({ layer: this.handle, ...options });
+        return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
     /**
      * Check whether the group's sampled bounds intersect the screen at a time.
      *
-     * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param size The group bitmap size in pixels.
      *
      * @returns Whether the group's bounds intersect the screen
      */
-    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector2): Promise<boolean>;
     /**
      * Check whether the group's sampled bounds intersect the screen at a time.
      *
-     * @param size The group bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
-     * @param originOffset An additional origin offset in texture pixels.
+     * @param size The group bitmap size in pixels.
+     * @param options The remaining options (`bounds`, `originOffset`).
      *
      * @returns Whether the group's bounds intersect the screen
      */
-    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null, originOffset: Vector2 | null): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector2, options?: Omit<GroupBoundsOptions, 'time' | 'size'>): Promise<boolean>;
     /**
      * Check whether the group's sampled bounds intersect the screen at a time.
      *
@@ -672,10 +865,17 @@ export abstract class Group implements Disposable {
      *
      * @returns Whether the group's bounds intersect the screen
      */
-    async inScreenBounds(optionsOrSize?: GroupBoundsOptions | Vector2, time?: number, bounds?: Box2 | null, originOffset?: Vector2 | null): Promise<boolean> {
-        const options: GroupBoundsOptions = isGroupBoundsOptions(optionsOrSize)
-            ? optionsOrSize
-            : ({ size: optionsOrSize, time: time, bounds: bounds, originOffset: originOffset } as GroupBoundsOptions);
+    async inScreenBounds(...args: unknown[]): Promise<boolean> {
+        const options: GroupBoundsOptions =
+            args.length === 1 && isGroupBoundsOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ time: args[0], size: args[1] } as GroupBoundsOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), time: args[0], size: args[1] } as GroupBoundsOptions)
+            : (() => {
+                  throw new TypeError(`inScreenBounds: unsupported arguments`);
+              })();
         return (await this.api.inScreenBounds({ layer: this.handle, ...options })).value;
     }
 
@@ -711,10 +911,15 @@ export abstract class Group implements Disposable {
      *
      * @returns Whether a group command is active
      */
-    async isActive(optionsOrTime?: GroupTimeOptions | number): Promise<boolean> {
-        const options: GroupTimeOptions = isGroupTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as GroupTimeOptions);
+    async isActive(...args: unknown[]): Promise<boolean> {
+        const options: GroupTimeOptions =
+            args.length === 1 && isGroupTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as GroupTimeOptions)
+            : (() => {
+                  throw new TypeError(`isActive: unsupported arguments`);
+              })();
         return (await this.api.isActive({ layer: this.handle, ...options })).value;
     }
 
@@ -759,10 +964,15 @@ export abstract class Group implements Disposable {
      *
      * @returns The group reverse-depth flag was updated
      */
-    async reverseDepth(optionsOrValue?: GroupReverseDepthOptions | boolean): Promise<void> {
-        const options: GroupReverseDepthOptions = isGroupReverseDepthOptions(optionsOrValue)
-            ? optionsOrValue
-            : ({ value: optionsOrValue } as GroupReverseDepthOptions);
+    async reverseDepth(...args: unknown[]): Promise<void> {
+        const options: GroupReverseDepthOptions =
+            args.length === 1 && isGroupReverseDepthOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ value: args[0] } as GroupReverseDepthOptions)
+            : (() => {
+                  throw new TypeError(`reverseDepth: unsupported arguments`);
+              })();
         await this.api.reverseDepth({ layer: this.handle, ...options });
     }
 
@@ -793,102 +1003,11 @@ export abstract class Group implements Disposable {
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
      * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
+     * @param options The remaining options (`anchor`, `color`, `flipH`, `flipV`, `opacity`, `position`, `rotation`, `scale`).
      *
      * @returns The updated group state
      */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param opacity The new initial opacity in `0..=1`.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param position The new initial position.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param position The new initial position.
-     * @param rotation The new initial rotation in radians.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null, rotation: number | null): Promise<SpriteState>;
-    /**
-     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param anchor The new initial origin anchor offset.
-     * @param color The new initial color tint.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param position The new initial position.
-     * @param rotation The new initial rotation in radians.
-     * @param scale The new initial scale.
-     *
-     * @returns The updated group state
-     */
-    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<SpriteState>;
+    async setInitialState(additive: boolean | null, options?: Omit<GroupInitialStateOptions, 'additive'>): Promise<SpriteState>;
     /**
      * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
      *
@@ -904,10 +1023,19 @@ export abstract class Group implements Disposable {
      *
      * @returns The updated group state
      */
-    async setInitialState(optionsOrAdditive?: GroupInitialStateOptions | boolean | null, anchor?: Vector2 | null, color?: Color4 | null, flipH?: boolean | null, flipV?: boolean | null, opacity?: number | null, position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null): Promise<SpriteState> {
-        const options: GroupInitialStateOptions = isGroupInitialStateOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, anchor: anchor, color: color, flipH: flipH, flipV: flipV, opacity: opacity, position: position, rotation: rotation, scale: scale } as GroupInitialStateOptions);
+    async setInitialState(...args: unknown[]): Promise<SpriteState> {
+        const options: GroupInitialStateOptions =
+            args.length === 1 && isGroupInitialStateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GroupInitialStateOptions)
+            : args.length === 1
+            ? ({ additive: args[0] } as GroupInitialStateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), additive: args[0] } as GroupInitialStateOptions)
+            : (() => {
+                  throw new TypeError(`setInitialState: unsupported arguments`);
+              })();
         return this.api.setInitialState({ layer: this.handle, ...options });
     }
 
@@ -943,10 +1071,15 @@ export abstract class Group implements Disposable {
      *
      * @returns The sampled group state
      */
-    async stateAt(optionsOrTime?: GroupTimeOptions | number): Promise<SpriteState> {
-        const options: GroupTimeOptions = isGroupTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as GroupTimeOptions);
+    async stateAt(...args: unknown[]): Promise<SpriteState> {
+        const options: GroupTimeOptions =
+            args.length === 1 && isGroupTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as GroupTimeOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return this.api.stateAt({ layer: this.handle, ...options });
     }
 
@@ -962,15 +1095,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(time: number, value: number): Promise<void>;
+    async moveX(time: number, x: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
@@ -987,15 +1120,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(time: number, value: number): Promise<void>;
+    async moveY(time: number, y: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
@@ -1012,15 +1145,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(time: number, value: number): Promise<void>;
+    async scale(time: number, scale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -1037,15 +1170,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(time: number, value: number): Promise<void>;
+    async scaleX(time: number, scaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -1062,15 +1195,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(time: number, value: number): Promise<void>;
+    async scaleY(time: number, scaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -1087,15 +1220,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(time: number, value: number): Promise<void>;
+    async rotate(time: number, rotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -1112,15 +1245,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(time: number, value: number): Promise<void>;
+    async rotateX(time: number, rotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -1137,15 +1270,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(time: number, value: number): Promise<void>;
+    async rotateY(time: number, rotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -1162,15 +1295,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async fade(startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(time: number, value: number): Promise<void>;
+    async fade(time: number, fade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
@@ -1187,15 +1320,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async move(easing: CommandEasing, startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async move(startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(time: number, value: { x: number; y: number }): Promise<void>;
+    async move(time: number, position: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
@@ -1212,15 +1345,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async scaleVec(startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(time: number, value: { x: number; y: number }): Promise<void>;
+    async scaleVec(time: number, scale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
@@ -1237,15 +1370,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(time: number, value: number): Promise<void>;
+    async anchorX(time: number, anchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
@@ -1263,15 +1396,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(time: number, value: number): Promise<void>;
+    async anchorY(time: number, anchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
@@ -1289,15 +1422,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async anchor(startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(time: number, value: { x: number; y: number }): Promise<void>;
+    async anchor(time: number, anchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
@@ -1314,15 +1447,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
@@ -1339,15 +1472,15 @@ export abstract class Group implements Disposable {
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */

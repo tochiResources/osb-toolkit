@@ -1264,7 +1264,7 @@ public final class osb {
         /** Optimizes an `.osb` storyboard, returning the text and stats. */
         public static OptimizeResult optimizeOsb(String text, OptimizeOptions options)
                 throws ApiException {
-            return moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(options, text);
+            return moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(text, options);
         }
 
         /** Optimizes an `.osb` storyboard with default options. */
@@ -1286,7 +1286,7 @@ public final class osb {
         /** Processes an image (read, apply options, write). */
         public static ImageInfo process(String path, String output, ImageOptions options)
                 throws ApiException {
-            return moe.tochi.osbtk.client.libraries.Image.process(options, output, path);
+            return moe.tochi.osbtk.client.libraries.Image.process(path, output, options);
         }
 
         /** Processes an image with default options. */

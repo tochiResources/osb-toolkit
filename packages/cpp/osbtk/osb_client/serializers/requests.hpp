@@ -17,7 +17,6 @@
 #include "requests/keyframe.hpp"
 #include "requests/loops.hpp"
 #include "requests/media.hpp"
-#include "requests/optimize.hpp"
 #include "requests/orientation.hpp"
 #include "requests/parsing.hpp"
 #include "requests/procedural.hpp"

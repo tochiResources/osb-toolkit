@@ -34,11 +34,11 @@ public final class DifficultyRangeOptions {
     /**
      * Creates options for `DifficultyRangeOptions` with positional values.
      */
-    public DifficultyRangeOptions(Double difficulty, Double max, Double mid, Double min) {
+    public DifficultyRangeOptions(Double difficulty, Double min, Double mid, Double max) {
         java.util.Objects.requireNonNull(difficulty, "difficulty");
-        java.util.Objects.requireNonNull(max, "max");
-        java.util.Objects.requireNonNull(mid, "mid");
         java.util.Objects.requireNonNull(min, "min");
+        java.util.Objects.requireNonNull(mid, "mid");
+        java.util.Objects.requireNonNull(max, "max");
         this.difficulty = difficulty;
         this.max = max;
         this.mid = mid;

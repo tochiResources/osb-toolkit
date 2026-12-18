@@ -233,27 +233,23 @@ public partial class SdkTests
     {
         using var sceneClient = new tochiRes.osbTK.Client.Runtime.Scene2d();
         var rootClient = sceneClient.CreateNode(new Node2dCreateOptions { Name = "root" });
-        var spriteClient = sceneClient.CreateSprite(
-            new Sprite2dCreateOptions { Origin = OsbOrigin.Centre, TexturePath = "sb/dot.png" }
+        var spriteClient = sceneClient.GetLayer2d("Foreground").CreateSprite(new Layer2dSpriteCreateOptions { Origin = OsbOrigin.Centre, TexturePath = "sb/dot.png" }
         );
-        var lineClient = sceneClient.CreateLine(
-            new Line2dCreateOptions
+        var lineClient = sceneClient.GetLayer2d("Foreground").CreateLine(new Layer2dLineCreateOptions
             {
                 TexturePath = "sb/line.png",
                 Origin = OsbOrigin.CentreLeft,
                 BitmapSize = [100, 100],
             }
         );
-        var triangleClient = sceneClient.CreateTriangle(
-            new Triangle2dCreateOptions
+        var triangleClient = sceneClient.GetLayer2d("Foreground").CreateTriangle(new Layer2dTriangleCreateOptions
             {
                 TexturePath = "sb/tri.png",
                 Origin = OsbOrigin.TopLeft,
                 BitmapSize = [100, 100],
             }
         );
-        var meshClient = sceneClient.CreateMesh(
-            new Mesh2dCreateOptions
+        var meshClient = sceneClient.GetLayer2d("Foreground").CreateMesh(new Layer2dMeshCreateOptions
             {
                 TexturePath = "sb/mesh.png",
                 Origin = OsbOrigin.TopLeft,
@@ -319,8 +315,7 @@ public partial class SdkTests
     {
         using var sceneClient = new tochiRes.osbTK.Client.Runtime.Scene3d();
         var nodeClient = sceneClient.CreateNode();
-        var spriteClient = sceneClient.CreateSprite(
-            new Sprite3dCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
+        var spriteClient = sceneClient.GetLayer3d("Foreground").CreateSprite(new Layer3dSpriteCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
         );
         Node3d spriteModel = AsModel<Node3d>(spriteClient.Value);
         Scene3d scene = new(
@@ -354,14 +349,14 @@ public partial class SdkTests
         );
         Assert.Equal(100.0, tochiRes.osbTK.Client.Core.Curve.Length(curve), 6);
         Assert.Equal(50.0, tochiRes.osbTK.Client.Core.Curve.Point(curve, 0.5).X, 6);
-        Assert.Equal(3, tochiRes.osbTK.Client.Core.Curve.Sample(3, curve).Points.Count);
+        Assert.Equal(3, tochiRes.osbTK.Client.Core.Curve.Sample(curve, 3).Points.Count);
         Assert.Equal(100.0, tochiRes.osbTK.Client.Core.Curve.BoundingBox(curve).Max.X, 6);
         Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Curve.Normal(curve, 0.5).X, 6);
         Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Curve.Curvature(curve, 0.5), 6);
         Assert.Equal(10.0, tochiRes.osbTK.Client.Core.Curve.DistanceTo(curve, new Vector2 { X = 50, Y = 10 }), 6);
         Assert.Equal(2, tochiRes.osbTK.Client.Core.Curve.Offset(curve, 5.0).Points.Count);
 
-        PointListResult simplified = tochiRes.osbTK.Client.Core.Parsing.Simplify(
+        PointListResult simplified = tochiRes.osbTK.Client.Core.Curve.Simplify(
             [
                 new Vector2 { X = 0, Y = 0 },
                 new Vector2 { X = 1, Y = 0.05 },

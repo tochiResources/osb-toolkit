@@ -28,6 +28,82 @@ public:
     bool is_client_superset() const override { return true; }
 };
 
+/// The osb_client `World2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class World2d : public detail::World2dBase {
+public:
+    /// Creates a new `World2d` client with an empty value model.
+    explicit World2d(const WorldModel& value = {})
+        : detail::World2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `World2d` client bound to a value model and configuration library.
+    World2d(const WorldModel& value, const Library& library)
+        : detail::World2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `World2d` client from a wire value and configuration library.
+    World2d(const Json& value, const Library& library)
+        : detail::World2dBase(value, &library) {}
+    /// Creates a new `World2d` client using the given configuration library.
+    explicit World2d(const Library& library)
+        : detail::World2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `World3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class World3d : public detail::World3dBase {
+public:
+    /// Creates a new `World3d` client with an empty value model.
+    explicit World3d(const WorldModel& value = {})
+        : detail::World3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `World3d` client bound to a value model and configuration library.
+    World3d(const WorldModel& value, const Library& library)
+        : detail::World3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `World3d` client from a wire value and configuration library.
+    World3d(const Json& value, const Library& library)
+        : detail::World3dBase(value, &library) {}
+    /// Creates a new `World3d` client using the given configuration library.
+    explicit World3d(const Library& library)
+        : detail::World3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `StoryboardObjectScene2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class StoryboardObjectScene2d : public detail::StoryboardObjectScene2dBase {
+public:
+    /// Creates a new `StoryboardObjectScene2d` client with an empty value model.
+    explicit StoryboardObjectScene2d(const Scene2dModel& value = {})
+        : detail::StoryboardObjectScene2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `StoryboardObjectScene2d` client bound to a value model and configuration library.
+    StoryboardObjectScene2d(const Scene2dModel& value, const Library& library)
+        : detail::StoryboardObjectScene2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `StoryboardObjectScene2d` client from a wire value and configuration library.
+    StoryboardObjectScene2d(const Json& value, const Library& library)
+        : detail::StoryboardObjectScene2dBase(value, &library) {}
+    /// Creates a new `StoryboardObjectScene2d` client using the given configuration library.
+    explicit StoryboardObjectScene2d(const Library& library)
+        : detail::StoryboardObjectScene2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `StoryboardObjectScene3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class StoryboardObjectScene3d : public detail::StoryboardObjectScene3dBase {
+public:
+    /// Creates a new `StoryboardObjectScene3d` client with an empty value model.
+    explicit StoryboardObjectScene3d(const Scene3dModel& value = {})
+        : detail::StoryboardObjectScene3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `StoryboardObjectScene3d` client bound to a value model and configuration library.
+    StoryboardObjectScene3d(const Scene3dModel& value, const Library& library)
+        : detail::StoryboardObjectScene3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `StoryboardObjectScene3d` client from a wire value and configuration library.
+    StoryboardObjectScene3d(const Json& value, const Library& library)
+        : detail::StoryboardObjectScene3dBase(value, &library) {}
+    /// Creates a new `StoryboardObjectScene3d` client using the given configuration library.
+    explicit StoryboardObjectScene3d(const Library& library)
+        : detail::StoryboardObjectScene3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
 /// The osb_client `Camera2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
 class Camera2d : public detail::Camera2dBase {
 public:

@@ -80,12 +80,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = null;
         this.crf = null;
         this.end = null;
@@ -104,12 +104,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = null;
         this.end = null;
@@ -128,12 +128,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = null;
@@ -152,12 +152,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;
@@ -176,12 +176,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end, Double fps) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;
@@ -200,12 +200,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;
@@ -224,12 +224,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;
@@ -248,12 +248,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;
@@ -272,12 +272,12 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY, Double start) {
-        java.util.Objects.requireNonNull(height, "height");
-        java.util.Objects.requireNonNull(output, "output");
-        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+    public StoryboardVideoOptions(String text, String resourceDir, String output, Integer width, Integer height, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY, Double start) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(resourceDir, "resourceDir");
+        java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(width, "width");
+        java.util.Objects.requireNonNull(height, "height");
         this.audioPath = audioPath;
         this.crf = crf;
         this.end = end;

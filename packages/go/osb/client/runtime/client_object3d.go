@@ -50,7 +50,7 @@ func NewObject3dWithSession(session *osb.ClientSession, owns bool, values ...any
 // IsObject3d reports whether `value` is a `*Object3d` client.
 func IsObject3d(value any) bool {
 	switch value.(type) {
-	case *Object3d, *Node3d, *Sprite3d, *Line3d, *Triangle3d, *Mesh3d, *Animation3d, *Camera3d, *Scene3d:
+	case *Object3d, *StoryboardObjectScene3d, *Node3d, *Sprite3d, *Line3d, *Triangle3d, *Mesh3d, *Animation3d, *Camera3d, *Scene3d:
 		return true
 	default:
 		return false

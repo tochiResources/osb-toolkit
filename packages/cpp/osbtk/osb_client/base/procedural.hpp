@@ -24,7 +24,7 @@ public:
     static Json generate(const SpriteGenerateOptions& options);
 
     /// Generate procedural sprite resources and return the manifest of written files.
-    static Json generate(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string out_dir, std::string projection, std::string source_path);
+    static Json generate(ProjectionContext context, std::string source_path, std::string out_dir, std::vector<double> anchor, std::string projection, sdk::Vector2 bitmap_size);
 
 protected:
     /// The shared stateless native bridge configuration.

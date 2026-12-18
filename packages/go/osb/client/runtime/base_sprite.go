@@ -308,6 +308,20 @@ func (c *spriteBase) StateAt(ctx context.Context, options osbClient.SpriteTimeOp
 	return c.api.StateAt(ctx).SpriteTimeRequest(*body).Execute()
 }
 
+// SwitchTexture: Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+//
+// ctx: The request context.
+// options: A request to switch a sprite to another texture at a time with a hard cut.
+//
+// returns: The handle of the sprite showing the new texture
+func (c *spriteBase) SwitchTexture(ctx context.Context, options osbClient.SpriteSwitchTextureOptions) (*osb.Handle, *http.Response, error) {
+	body := osb.NewSpriteSwitchTextureRequest(c.layer, c.sprite, options.TexturePath, options.Time)
+	if options.Overlap != nil {
+		body.SetOverlap(*options.Overlap)
+	}
+	return c.api.SwitchTexture(ctx).SpriteSwitchTextureRequest(*body).Execute()
+}
+
 // TimeRange: Return the sprite's effective command time span.
 //
 // ctx: The request context.

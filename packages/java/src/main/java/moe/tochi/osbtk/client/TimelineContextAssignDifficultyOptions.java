@@ -36,9 +36,9 @@ public final class TimelineContextAssignDifficultyOptions {
     /**
      * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
      */
-    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline) {
-        java.util.Objects.requireNonNull(beatmap, "beatmap");
+    public TimelineContextAssignDifficultyOptions(TimelineContext timeline, Beatmap beatmap) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
         this.beatmap = beatmap;
         this.mapset = null;
         this.select = null;
@@ -48,9 +48,9 @@ public final class TimelineContextAssignDifficultyOptions {
     /**
      * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
      */
-    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline, String mapset) {
-        java.util.Objects.requireNonNull(beatmap, "beatmap");
+    public TimelineContextAssignDifficultyOptions(TimelineContext timeline, Beatmap beatmap, String mapset) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
         this.beatmap = beatmap;
         this.mapset = mapset;
         this.select = null;
@@ -60,9 +60,9 @@ public final class TimelineContextAssignDifficultyOptions {
     /**
      * Creates options for `TimelineContextAssignDifficultyOptions` with positional values.
      */
-    public TimelineContextAssignDifficultyOptions(Beatmap beatmap, TimelineContext timeline, String mapset, Boolean select) {
-        java.util.Objects.requireNonNull(beatmap, "beatmap");
+    public TimelineContextAssignDifficultyOptions(TimelineContext timeline, Beatmap beatmap, String mapset, Boolean select) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(beatmap, "beatmap");
         this.beatmap = beatmap;
         this.mapset = mapset;
         this.select = select;

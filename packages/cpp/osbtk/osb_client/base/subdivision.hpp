@@ -24,7 +24,7 @@ public:
     static Json sprite(const SubdivisionOptions& options);
 
     /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-    static Json sprite(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string projection);
+    static Json sprite(ProjectionContext context, std::vector<double> anchor, std::string projection, sdk::Vector2 bitmap_size);
 
 protected:
     /// The shared stateless native bridge configuration.

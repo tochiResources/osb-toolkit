@@ -4,14 +4,12 @@ import { Animation2dAPI } from '../../../../api/storyboard/Animation2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Animation2dInfo } from '../../../../models/storyboard/Animation2dInfo';
 import type { Animation2dState } from '../../../../models/storyboard/Animation2dState';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { IntResult } from '../../../../models/api/core/IntResult';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OptionalStringResult } from '../../../../models/api/core/OptionalStringResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
-import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Animation2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions } from '../../../options';
 import { isAnimation2dConfigureOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
 
@@ -67,10 +65,15 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame index at a time.
      */
-    async animationFrameAt(optionsOrTime?: Object2dTimeOptions | number): Promise<IntResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async animationFrameAt(...args: unknown[]): Promise<IntResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`animationFrameAt: unsupported arguments`);
+              })();
         return new Animation2dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameAt']>[0]);
     }
 
@@ -97,17 +100,22 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(optionsOrTime?: Object2dTimeOptions | number): Promise<OptionalStringResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async animationFrameTexturePathAt(...args: unknown[]): Promise<OptionalStringResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`animationFrameTexturePathAt: unsupported arguments`);
+              })();
         return new Animation2dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation2dAPI['animationFrameTexturePathAt']>[0]);
     }
 
     /**
-     * Configure the 2d animation sprite's state and return its information.
+     * Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d animation sprite's state and return its information.
+     * @returns Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Animation2dConfigureOptions): Promise<Animation2dInfo> {
         return new Animation2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation2dAPI['configure']>[0]);
@@ -145,10 +153,15 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation frame active at a time.
      */
-    async frameAt(optionsOrTime?: Object2dTimeOptions | number): Promise<IntResult> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async frameAt(...args: unknown[]): Promise<IntResult> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`frameAt: unsupported arguments`);
+              })();
         return new Animation2dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation2dAPI['frameAt']>[0]);
     }
 
@@ -193,10 +206,15 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d animation sprite's state at a time.
      */
-    async stateAt(optionsOrTime?: Object2dStateOptions | number): Promise<Animation2dState> {
-        const options: Object2dStateOptions = isObject2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Animation2dState> {
+        const options: Object2dStateOptions =
+            args.length === 1 && isObject2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Animation2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation2dAPI['stateAt']>[0]);
     }
 }

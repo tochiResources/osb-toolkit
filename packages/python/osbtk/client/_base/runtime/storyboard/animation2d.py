@@ -7,7 +7,6 @@ from osbtk.client._base.runtime.storyboard.sprite2d import Sprite2d as Sprite2dB
 from osbtk.models.api.storyboard.animation2d_configure_request import Animation2dConfigureRequest
 from osbtk.models.storyboard.animation2d_info import Animation2dInfo
 from osbtk.models.storyboard.animation2d_state import Animation2dState
-from osbtk.models.color.color4 import Color4
 from osbtk.models.api.core.int_result import IntResult
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.object2d import Object2d
@@ -17,7 +16,6 @@ from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeReques
 from osbtk.models.api.core.optional_string_result import OptionalStringResult
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
-from osbtk.models.core.vector2 import Vector2
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Animation2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -137,10 +135,10 @@ class Animation2d(Sprite2dBase, ABC):
         return Animation2dAPI(self._configuration).animation_frame_texture_path_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     def configure(self, options: Animation2dConfigureOptions) -> Animation2dInfo:
-        """Configure the 2d animation sprite's state and return its information.
+        """Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 2d animation sprite's state and return its information.
+            Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Animation2dAPI(self._configuration).configure(Animation2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 

@@ -61,32 +61,32 @@ public abstract class Easing {
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
-     * @param t The normalized time.
      * @param x1 The cubic-bezier x1 control point.
-     * @param x2 The cubic-bezier x2 control point.
      * @param y1 The cubic-bezier y1 control point.
+     * @param x2 The cubic-bezier x2 control point.
      * @param y2 The cubic-bezier y2 control point.
+     * @param t The normalized time.
      *
      * @return The amplified cubic-bezier easing value at `t`
      */
-    public static double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
-        return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
+    public static double amplifyBezier(Double x1, Double y1, Double x2, Double y2, Double t) throws ApiException {
+        return amplifyBezier(EasingAmplifyBezierOptions.builder().x1(x1).y1(y1).x2(x2).y2(y2).t(t).build());
     }
 
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
-     * @param t The normalized time.
      * @param x1 The cubic-bezier x1 control point.
-     * @param x2 The cubic-bezier x2 control point.
      * @param y1 The cubic-bezier y1 control point.
+     * @param x2 The cubic-bezier x2 control point.
      * @param y2 The cubic-bezier y2 control point.
-     * @param amount The amplification amount (default `2`).
+     * @param t The normalized time.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The amplified cubic-bezier easing value at `t`
      */
-    public static double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2, Double amount) throws ApiException {
-        return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).amount(amount).build());
+    public static double amplifyBezier(Double x1, Double y1, Double x2, Double y2, Double t, EasingAmplifyBezierOptions.Builder options) throws ApiException {
+        return amplifyBezier(options.x1(x1).y1(y1).x2(x2).y2(y2).t(t).build());
     }
 
     /**
@@ -109,14 +109,14 @@ public abstract class Easing {
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
-     * @param amount The amplification amount.
      * @param easing The easing function.
      * @param t The normalized time.
+     * @param amount The amplification amount.
      *
      * @return The amplified easing value
      */
-    public static double amplifyEasing(Double amount, OsbEasing easing, Double t) throws ApiException {
-        return amplifyEasing(EasingAmplifyEasingOptions.builder().amount(amount).easing(easing).t(t).build());
+    public static double amplifyEasing(OsbEasing easing, Double t, Double amount) throws ApiException {
+        return amplifyEasing(EasingAmplifyEasingOptions.builder().easing(easing).t(t).amount(amount).build());
     }
 
     /**
@@ -161,16 +161,16 @@ public abstract class Easing {
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
-     * @param t The normalized time.
      * @param x1 The cubic-bezier x1 control point.
-     * @param x2 The cubic-bezier x2 control point.
      * @param y1 The cubic-bezier y1 control point.
+     * @param x2 The cubic-bezier x2 control point.
      * @param y2 The cubic-bezier y2 control point.
+     * @param t The normalized time.
      *
      * @return The cubic-bezier easing value at `t`
      */
-    public static double bezierValue(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
-        return bezierValue(EasingBezierValueOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
+    public static double bezierValue(Double x1, Double y1, Double x2, Double y2, Double t) throws ApiException {
+        return bezierValue(EasingBezierValueOptions.builder().x1(x1).y1(y1).x2(x2).y2(y2).t(t).build());
     }
 
     /**
@@ -208,12 +208,12 @@ public abstract class Easing {
      * @param a The first easing.
      * @param b The second easing.
      * @param t The normalized time.
-     * @param amount The blend amount (default `0.5`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The blended easing value
      */
-    public static double blendEasing(OsbEasing a, OsbEasing b, Double t, Double amount) throws ApiException {
-        return blendEasing(EasingBlendEasingOptions.builder().a(a).b(b).t(t).amount(amount).build());
+    public static double blendEasing(OsbEasing a, OsbEasing b, Double t, EasingBlendEasingOptions.Builder options) throws ApiException {
+        return blendEasing(options.a(a).b(b).t(t).build());
     }
 
     /**
@@ -270,14 +270,14 @@ public abstract class Easing {
     /**
      * Compose two easing functions as outer(inner(t)).
      *
-     * @param inner The inner easing.
      * @param outer The outer easing.
+     * @param inner The inner easing.
      * @param t The normalized time.
      *
      * @return The composed easing value
      */
-    public static double composeEasing(OsbEasing inner, OsbEasing outer, Double t) throws ApiException {
-        return composeEasing(EasingComposeEasingOptions.builder().inner(inner).outer(outer).t(t).build());
+    public static double composeEasing(OsbEasing outer, OsbEasing inner, Double t) throws ApiException {
+        return composeEasing(EasingComposeEasingOptions.builder().outer(outer).inner(inner).t(t).build());
     }
 
     /**
@@ -446,12 +446,12 @@ public abstract class Easing {
      *
      * @param easing The easing function.
      * @param t The normalized time.
-     * @param count The repeat count (default `2`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The repeated easing value
      */
-    public static double repeatEasing(OsbEasing easing, Double t, Integer count) throws ApiException {
-        return repeatEasing(EasingRepeatEasingOptions.builder().easing(easing).t(t).count(count).build());
+    public static double repeatEasing(OsbEasing easing, Double t, EasingRepeatEasingOptions.Builder options) throws ApiException {
+        return repeatEasing(options.easing(easing).t(t).build());
     }
 
     /**
@@ -497,29 +497,29 @@ public abstract class Easing {
      * Sample a cubic-bezier easing curve into a list of values.
      *
      * @param x1 The cubic-bezier x1 control point.
-     * @param x2 The cubic-bezier x2 control point.
      * @param y1 The cubic-bezier y1 control point.
+     * @param x2 The cubic-bezier x2 control point.
      * @param y2 The cubic-bezier y2 control point.
      *
      * @return The evenly spaced cubic-bezier samples
      */
-    public static List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2) throws ApiException {
-        return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).build());
+    public static List<Double> sampleBezier(Double x1, Double y1, Double x2, Double y2) throws ApiException {
+        return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).y1(y1).x2(x2).y2(y2).build());
     }
 
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
      * @param x1 The cubic-bezier x1 control point.
-     * @param x2 The cubic-bezier x2 control point.
      * @param y1 The cubic-bezier y1 control point.
+     * @param x2 The cubic-bezier x2 control point.
      * @param y2 The cubic-bezier y2 control point.
-     * @param count The sample count (default `8`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The evenly spaced cubic-bezier samples
      */
-    public static List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2, Integer count) throws ApiException {
-        return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).count(count).build());
+    public static List<Double> sampleBezier(Double x1, Double y1, Double x2, Double y2, EasingSampleBezierOptions.Builder options) throws ApiException {
+        return sampleBezier(options.x1(x1).y1(y1).x2(x2).y2(y2).build());
     }
 
     /**
@@ -553,12 +553,12 @@ public abstract class Easing {
      * Sample a named easing function into a list of evenly spaced values.
      *
      * @param easing The easing function.
-     * @param count The sample count (default `8`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The evenly spaced easing samples
      */
-    public static List<Double> sampleEasing(OsbEasing easing, Integer count) throws ApiException {
-        return sampleEasing(EasingSampleEasingOptions.builder().easing(easing).count(count).build());
+    public static List<Double> sampleEasing(OsbEasing easing, EasingSampleEasingOptions.Builder options) throws ApiException {
+        return sampleEasing(options.easing(easing).build());
     }
 
     /**
@@ -603,14 +603,14 @@ public abstract class Easing {
      * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
      * @param easing The easing function.
-     * @param from The remap range start.
      * @param t The normalized time.
+     * @param from The remap range start.
      * @param to The remap range end.
      *
      * @return The eased value over the remapped subrange
      */
-    public static double stretchEasing(OsbEasing easing, Double from, Double t, Double to) throws ApiException {
-        return stretchEasing(EasingStretchEasingOptions.builder().easing(easing).from(from).t(t).to(to).build());
+    public static double stretchEasing(OsbEasing easing, Double t, Double from, Double to) throws ApiException {
+        return stretchEasing(EasingStretchEasingOptions.builder().easing(easing).t(t).from(from).to(to).build());
     }
 
     /**

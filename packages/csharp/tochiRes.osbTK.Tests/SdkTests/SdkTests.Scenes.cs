@@ -159,7 +159,7 @@ public partial class SdkTests
         File.WriteAllText(path, RichOsu);
         try
         {
-            Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsuFile(path);
+            Beatmap beatmap = tochiRes.osbTK.Client.Libraries.IO.ImportOsu(path);
             Assert.Equal(42, beatmap.Id);
             Assert.Equal(5, beatmap.HpDrainRate);
             Assert.Equal(new List<double> { 1000, 2500 }, beatmap.Bookmarks);
@@ -201,7 +201,7 @@ public partial class SdkTests
                 mode: SpriteOrientationLegacy.ModeEnum.Legacy
             )
         );
-        ResolvedSpriteOutput resolved = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(context, orientation);
+        ResolvedSpriteOutput resolved = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(orientation, context);
         Assert.True(double.IsFinite(resolved.Rotation));
         Assert.Equal(1, resolved.Scale.X, 6);
 
@@ -236,7 +236,7 @@ public partial class SdkTests
         Assert.Single(beatmapClient.HitObjects().HitObjects);
         Assert.Equal(2, beatmapClient.ControlPoints().ControlPoints.Count);
         Assert.Single(beatmapClient.TimingPoints().TimingPoints);
-        Assert.True(beatmapClient.TimingTicks(1000, 4, 0).Ticks.Count >= 5);
+        Assert.True(beatmapClient.TimingTicks(0, 1000, 4).Ticks.Count >= 5);
 
         string dir = Path.Combine(Path.GetTempPath(), $"osbtk-mapset-{Guid.NewGuid():N}");
         using Client.Runtime.Generator sb = new();
@@ -250,7 +250,7 @@ public partial class SdkTests
             Assert.Single(sb.HitObjects().HitObjects);
             Assert.Equal(2, sb.ControlPoints().ControlPoints.Count);
             Assert.Single(sb.TimingPoints().TimingPoints);
-            Assert.True(sb.TimingTicks(1000, 4, 0).Ticks.Count >= 5);
+            Assert.True(sb.TimingTicks(0, 1000, 4).Ticks.Count >= 5);
 
             Directory.CreateDirectory(dir);
             File.WriteAllText(Path.Combine(dir, "easy.osu"), RichOsu.Replace("Version:Hard", "Version:Easy"));
@@ -295,8 +295,8 @@ public partial class SdkTests
         Assert.Equal(1.0, cameraClient.OpacityAt(5), 6);
 
         using Client.Runtime.Generator generator = new();
-        var lineClient = generator.CreateLine3dEx(
-            new Line3dExCreateOptions
+        var lineClient = generator.GetLayer3d("Foreground").CreateLineEx(
+            new Layer3dLineExCreateOptions
             {
                 TexturePath = "sb/body.png",
                 EdgeSprite = "sb/edge.png",
@@ -330,7 +330,7 @@ public partial class SdkTests
         Assert.Equal(0.5, objectState.RotationXyz.X, 6);
         Assert.Equal(0.4667, objectState.RotationBefore.X, 3);
         using var meshClient = new tochiRes.osbTK.Client.Runtime.Mesh3d();
-        Object3dState flipped = meshClient.RotationFlip(objectState, true);
+        Object3dState flipped = meshClient.RotationFlip(objectState, new tochiRes.osbTK.Client.Mesh3dRotationFlipOptions { Flip = true });
         Assert.Equal(-0.5, flipped.RotationXyz.X, 6);
     }
 

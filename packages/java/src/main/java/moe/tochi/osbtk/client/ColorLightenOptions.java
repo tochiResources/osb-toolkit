@@ -25,9 +25,9 @@ public final class ColorLightenOptions {
     /**
      * Creates options for `ColorLightenOptions` with positional values.
      */
-    public ColorLightenOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorLightenOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

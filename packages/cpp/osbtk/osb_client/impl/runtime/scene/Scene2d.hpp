@@ -31,82 +31,9 @@ inline Json Scene2dBase::configure(const Scene2dConfigureOptions& options) {
     return detail::call(*library_, "Scene2d.configure", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Animation2d Scene2dBase::create_animation(const Sprite2dCreateOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.createAnimation", request_json(options));
-            return Animation2d(response, *library_);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Animation2d Scene2dBase::create_animation(T&& value) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = std::forward<T>(value);
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    positional_options.name = name;
-    return Scene2dBase::create_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    positional_options.name = name;
-    positional_options.origin = origin;
-    return Scene2dBase::create_animation(positional_options);
-}
-
 inline Camera2d Scene2dBase::create_camera2d(const SceneCameraCreateOptions& options) {
     Json response = detail::call(*library_, "Scene2d.createCamera2d", request_json(options));
             return Camera2d(response, *library_);
-}
-
-inline Camera2d Scene2dBase::create_camera2d() {
-    SceneCameraCreateOptions positional_options;
-    return Scene2dBase::create_camera2d(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera2d Scene2dBase::create_camera2d(T&& value) {
@@ -115,10 +42,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int
     return Scene2dBase::create_camera2d(positional_options);
 }
 
-inline Camera2d Scene2dBase::create_camera2d(std::optional<int> index, std::optional<std::string> name) {
-    SceneCameraCreateOptions positional_options;
+inline Camera2d Scene2dBase::create_camera2d(std::optional<int> index, SceneCameraCreateOptions positional_options) {
     positional_options.index = index;
-    positional_options.name = name;
     return Scene2dBase::create_camera2d(positional_options);
 }
 
@@ -127,115 +52,20 @@ inline Camera3d Scene2dBase::create_camera3d(const SceneCamera3dCreateOptions& o
             return Camera3d(response, *library_);
 }
 
-inline Camera3d Scene2dBase::create_camera3d() {
-    SceneCamera3dCreateOptions positional_options;
-    return Scene2dBase::create_camera3d(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera3d Scene2dBase::create_camera3d(T&& value) {
     SceneCamera3dCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
     return Scene2dBase::create_camera3d(positional_options);
 }
 
-inline Camera3d Scene2dBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind) {
-    SceneCamera3dCreateOptions positional_options;
+inline Camera3d Scene2dBase::create_camera3d(std::optional<int> index, SceneCamera3dCreateOptions positional_options) {
     positional_options.index = index;
-    positional_options.kind = kind;
     return Scene2dBase::create_camera3d(positional_options);
-}
-
-inline Camera3d Scene2dBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name) {
-    SceneCamera3dCreateOptions positional_options;
-    positional_options.index = index;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    return Scene2dBase::create_camera3d(positional_options);
-}
-
-inline Line2d Scene2dBase::create_line(const Line2dCreateOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.createLine", request_json(options));
-            return Line2d(response, *library_);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Line2d Scene2dBase::create_line(T&& value) {
-    Line2dCreateOptions positional_options;
-    positional_options.texture_path = std::forward<T>(value);
-    return Scene2dBase::create_line(positional_options);
-}
-
-inline Line2d Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
-    Line2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    return Scene2dBase::create_line(positional_options);
-}
-
-inline Line2d Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
-    Line2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.origin = origin;
-    return Scene2dBase::create_line(positional_options);
-}
-
-inline Line2d Scene2dBase::create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
-    Line2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.origin = origin;
-    positional_options.name = name;
-    return Scene2dBase::create_line(positional_options);
-}
-
-inline Mesh2d Scene2dBase::create_mesh(const Mesh2dCreateOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.createMesh", request_json(options));
-            return Mesh2d(response, *library_);
-}
-
-inline Mesh2d Scene2dBase::create_mesh() {
-    Mesh2dCreateOptions positional_options;
-    return Scene2dBase::create_mesh(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int>> inline Mesh2d Scene2dBase::create_mesh(T&& value) {
-    Mesh2dCreateOptions positional_options;
-    positional_options.bitmap_size = std::forward<T>(value);
-    return Scene2dBase::create_mesh(positional_options);
-}
-
-inline Mesh2d Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
-    Mesh2dCreateOptions positional_options;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.name = name;
-    return Scene2dBase::create_mesh(positional_options);
-}
-
-inline Mesh2d Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
-    Mesh2dCreateOptions positional_options;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.name = name;
-    positional_options.origin = origin;
-    return Scene2dBase::create_mesh(positional_options);
-}
-
-inline Mesh2d Scene2dBase::create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path) {
-    Mesh2dCreateOptions positional_options;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.name = name;
-    positional_options.origin = origin;
-    positional_options.texture_path = texture_path;
-    return Scene2dBase::create_mesh(positional_options);
 }
 
 inline Node2d Scene2dBase::create_node(const Node2dCreateOptions& options) {
     Json response = detail::call(*library_, "Scene2d.createNode", request_json(options));
             return Node2d(response, *library_);
-}
-
-inline Node2d Scene2dBase::create_node() {
-    Node2dCreateOptions positional_options;
-    return Scene2dBase::create_node(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Node2d Scene2dBase::create_node(T&& value) {
@@ -251,139 +81,8 @@ inline Node2d Scene2dBase::create_node(sdk::OsbLayer layer, std::string name) {
     return Scene2dBase::create_node(positional_options);
 }
 
-inline Sprite2d Scene2dBase::create_sprite(const Sprite2dCreateOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.createSprite", request_json(options));
-            return Sprite2d(response, *library_);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Sprite2d Scene2dBase::create_sprite(T&& value) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = std::forward<T>(value);
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    positional_options.name = name;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
-    Sprite2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.additive = additive;
-    positional_options.frame_delay = frame_delay;
-    positional_options.frames = frames;
-    positional_options.loop_type = loop_type;
-    positional_options.name = name;
-    positional_options.origin = origin;
-    return Scene2dBase::create_sprite(positional_options);
-}
-
-inline Triangle2d Scene2dBase::create_triangle(const Triangle2dCreateOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.createTriangle", request_json(options));
-            return Triangle2d(response, *library_);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Triangle2d Scene2dBase::create_triangle(T&& value) {
-    Triangle2dCreateOptions positional_options;
-    positional_options.texture_path = std::forward<T>(value);
-    return Scene2dBase::create_triangle(positional_options);
-}
-
-inline Triangle2d Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
-    Triangle2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    return Scene2dBase::create_triangle(positional_options);
-}
-
-inline Triangle2d Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
-    Triangle2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.origin = origin;
-    return Scene2dBase::create_triangle(positional_options);
-}
-
-inline Triangle2d Scene2dBase::create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
-    Triangle2dCreateOptions positional_options;
-    positional_options.texture_path = texture_path;
-    positional_options.bitmap_size = bitmap_size;
-    positional_options.origin = origin;
-    positional_options.name = name;
-    return Scene2dBase::create_triangle(positional_options);
-}
-
-inline Animation2d Scene2dBase::get_animation(const RuntimeObjectLookupOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.getAnimation", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-            return Animation2d(response, *library_);
-}
-
-inline Animation2d Scene2dBase::get_animation() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_animation(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Animation2d Scene2dBase::get_animation(T&& value) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = std::forward<T>(value);
-    return Scene2dBase::get_animation(positional_options);
-}
-
-inline Animation2d Scene2dBase::get_animation(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = index;
-    positional_options.name = name;
-    return Scene2dBase::get_animation(positional_options);
-}
-
 inline Json Scene2dBase::get_camera(const SceneCameraLookupOptions& options) {
     return detail::call(*library_, "Scene2d.getCamera", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline Json Scene2dBase::get_camera() {
-    SceneCameraLookupOptions positional_options;
-    return Scene2dBase::get_camera(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json Scene2dBase::get_camera(T&& value) {
@@ -392,10 +91,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int
     return Scene2dBase::get_camera(positional_options);
 }
 
-inline Json Scene2dBase::get_camera(std::optional<int> index, std::optional<std::string> name) {
-    SceneCameraLookupOptions positional_options;
+inline Json Scene2dBase::get_camera(std::optional<int> index, SceneCameraLookupOptions positional_options) {
     positional_options.index = index;
-    positional_options.name = name;
     return Scene2dBase::get_camera(positional_options);
 }
 
@@ -404,21 +101,14 @@ inline Camera2d Scene2dBase::get_camera2d(const SceneCameraLookupOptions& option
             return Camera2d(response, *library_);
 }
 
-inline Camera2d Scene2dBase::get_camera2d() {
-    SceneCameraLookupOptions positional_options;
-    return Scene2dBase::get_camera2d(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera2d Scene2dBase::get_camera2d(T&& value) {
     SceneCameraLookupOptions positional_options;
     positional_options.index = std::forward<T>(value);
     return Scene2dBase::get_camera2d(positional_options);
 }
 
-inline Camera2d Scene2dBase::get_camera2d(std::optional<int> index, std::optional<std::string> name) {
-    SceneCameraLookupOptions positional_options;
+inline Camera2d Scene2dBase::get_camera2d(std::optional<int> index, SceneCameraLookupOptions positional_options) {
     positional_options.index = index;
-    positional_options.name = name;
     return Scene2dBase::get_camera2d(positional_options);
 }
 
@@ -427,78 +117,20 @@ inline Camera3d Scene2dBase::get_camera3d(const SceneCameraLookupOptions& option
             return Camera3d(response, *library_);
 }
 
-inline Camera3d Scene2dBase::get_camera3d() {
-    SceneCameraLookupOptions positional_options;
-    return Scene2dBase::get_camera3d(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera3d Scene2dBase::get_camera3d(T&& value) {
     SceneCameraLookupOptions positional_options;
     positional_options.index = std::forward<T>(value);
     return Scene2dBase::get_camera3d(positional_options);
 }
 
-inline Camera3d Scene2dBase::get_camera3d(std::optional<int> index, std::optional<std::string> name) {
-    SceneCameraLookupOptions positional_options;
+inline Camera3d Scene2dBase::get_camera3d(std::optional<int> index, SceneCameraLookupOptions positional_options) {
     positional_options.index = index;
-    positional_options.name = name;
     return Scene2dBase::get_camera3d(positional_options);
-}
-
-inline Line2d Scene2dBase::get_line(const RuntimeObjectLookupOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.getLine", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-            return Line2d(response, *library_);
-}
-
-inline Line2d Scene2dBase::get_line() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_line(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Line2d Scene2dBase::get_line(T&& value) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = std::forward<T>(value);
-    return Scene2dBase::get_line(positional_options);
-}
-
-inline Line2d Scene2dBase::get_line(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = index;
-    positional_options.name = name;
-    return Scene2dBase::get_line(positional_options);
-}
-
-inline Mesh2d Scene2dBase::get_mesh(const RuntimeObjectLookupOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.getMesh", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-            return Mesh2d(response, *library_);
-}
-
-inline Mesh2d Scene2dBase::get_mesh() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_mesh(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Mesh2d Scene2dBase::get_mesh(T&& value) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = std::forward<T>(value);
-    return Scene2dBase::get_mesh(positional_options);
-}
-
-inline Mesh2d Scene2dBase::get_mesh(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = index;
-    positional_options.name = name;
-    return Scene2dBase::get_mesh(positional_options);
 }
 
 inline Node2d Scene2dBase::get_node(const RuntimeObjectLookupOptions& options) {
     Json response = detail::call(*library_, "Scene2d.getNode", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
             return Node2d(response, *library_);
-}
-
-inline Node2d Scene2dBase::get_node() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_node(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Node2d Scene2dBase::get_node(T&& value) {
@@ -507,57 +139,9 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int
     return Scene2dBase::get_node(positional_options);
 }
 
-inline Node2d Scene2dBase::get_node(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
+inline Node2d Scene2dBase::get_node(std::optional<int> index, RuntimeObjectLookupOptions positional_options) {
     positional_options.index = index;
-    positional_options.name = name;
     return Scene2dBase::get_node(positional_options);
-}
-
-inline Sprite2d Scene2dBase::get_sprite(const RuntimeObjectLookupOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.getSprite", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-            return Sprite2d(response, *library_);
-}
-
-inline Sprite2d Scene2dBase::get_sprite() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_sprite(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Sprite2d Scene2dBase::get_sprite(T&& value) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = std::forward<T>(value);
-    return Scene2dBase::get_sprite(positional_options);
-}
-
-inline Sprite2d Scene2dBase::get_sprite(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = index;
-    positional_options.name = name;
-    return Scene2dBase::get_sprite(positional_options);
-}
-
-inline Triangle2d Scene2dBase::get_triangle(const RuntimeObjectLookupOptions& options) {
-    Json response = detail::call(*library_, "Scene2d.getTriangle", detail::merge_json("{\"scene\":" + detail::encode_json(value_) + "}", request_json(options)));
-            return Triangle2d(response, *library_);
-}
-
-inline Triangle2d Scene2dBase::get_triangle() {
-    RuntimeObjectLookupOptions positional_options;
-    return Scene2dBase::get_triangle(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Triangle2d Scene2dBase::get_triangle(T&& value) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = std::forward<T>(value);
-    return Scene2dBase::get_triangle(positional_options);
-}
-
-inline Triangle2d Scene2dBase::get_triangle(std::optional<int> index, std::optional<std::string> name) {
-    RuntimeObjectLookupOptions positional_options;
-    positional_options.index = index;
-    positional_options.name = name;
-    return Scene2dBase::get_triangle(positional_options);
 }
 
 inline Json Scene2dBase::info() {

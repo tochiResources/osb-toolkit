@@ -36,10 +36,59 @@ export class IO {
   }
 
   /**
+   * Re-export .osb storyboard text using the requested writer settings.
+   */
+  static exportOsb(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.exportOsb' });
+  }
+
+  /**
+   * Serialize a beatmap model back to .osu text.
+   */
+  static exportOsu(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.exportOsu' });
+  }
+
+  /**
+   * Pack the listed files into an .osz archive and return its manifest.
+   */
+  static exportOsz(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.exportOsz' });
+  }
+
+  /**
+   * Export a storyboard model to .osb text using the requested writer settings.
+   */
+  static exportStoryboard(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.exportStoryboard' });
+  }
+
+  /**
    * Return the size of a file in bytes.
    */
   static fileSize(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'IO.fileSize' });
+  }
+
+  /**
+   * Read a .osb storyboard file and parse it into the typed storyboard model.
+   */
+  static importOsb(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.importOsb' });
+  }
+
+  /**
+   * Read a .osu beatmap file and parse it into the typed beatmap model.
+   */
+  static importOsu(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.importOsu' });
+  }
+
+  /**
+   * Extract an .osz archive into a directory and return its manifest.
+   */
+  static importOsz(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'IO.importOsz' });
   }
 
   /**

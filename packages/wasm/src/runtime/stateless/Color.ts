@@ -78,6 +78,20 @@ export class Color {
   }
 
   /**
+   * Build a color from hue/saturation/brightness/alpha components.
+   */
+  static fromHsb(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.fromHsb' });
+  }
+
+  /**
+   * Build a color from an HSL vector `[h, s, l, a]`.
+   */
+  static fromHsl(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.fromHsl' });
+  }
+
+  /**
    * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
    */
   static fromSpace(request: StatelessRequest = {}): Json {
@@ -113,6 +127,13 @@ export class Color {
   }
 
   /**
+   * Linearly interpolate between two colors.
+   */
+  static lerp(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.lerp' });
+  }
+
+  /**
    * Raise a color's HSL lightness by the given amount.
    */
   static lighten(request: StatelessRequest = {}): Json {
@@ -124,6 +145,20 @@ export class Color {
    */
   static mix(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Color.mix' });
+  }
+
+  /**
+   * Multiply a color RGB channels by a factor, preserving alpha.
+   */
+  static multiplyRgb(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.multiplyRgb' });
+  }
+
+  /**
+   * Return a named color from the OpenTK palette.
+   */
+  static named(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.named' });
   }
 
   /**
@@ -208,6 +243,20 @@ export class Color {
    */
   static tint(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Color.tint' });
+  }
+
+  /**
+   * Convert a color to its HSL vector `[h, s, l, a]`.
+   */
+  static toHsl(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.toHsl' });
+  }
+
+  /**
+   * Convert a color to 8-bit RGBA channels.
+   */
+  static toRgba8(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Color.toRgba8' });
   }
 
   /**

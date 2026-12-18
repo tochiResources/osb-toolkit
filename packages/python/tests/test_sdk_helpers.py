@@ -156,7 +156,7 @@ class SdkTestsHelpers(unittest.TestCase):
         effect = Rich()
         try:
             storyboard = effect.generate()
-            result = client.optimize.optimize_storyboard(OptimizeOptions(), storyboard)
+            result = client.optimize.optimize_storyboard(storyboard, OptimizeOptions())
             self.assertIn('"sb/lyric.png"', result.osb)
             self.assertIn("L,400,2", result.osb)
             self.assertIn("T,Passing", result.osb)
@@ -167,7 +167,7 @@ class SdkTestsHelpers(unittest.TestCase):
             self.assertGreaterEqual(client.parsing.parse_osb(result.osb).sprite_count, 2)
 
             flat = client.optimize.optimize_storyboard(
-                OptimizeOptions(flatten_loops=True, flatten_triggers=True), storyboard
+                storyboard, OptimizeOptions(flatten_loops=True, flatten_triggers=True)
             )
             self.assertNotIn("\n L,", flat.osb)
             self.assertNotIn("\n T,", flat.osb)
@@ -176,9 +176,13 @@ class SdkTestsHelpers(unittest.TestCase):
 
             sb = Generator()
             try:
-                sb.import_osb(result.osb)
+                import tempfile
+
+                with tempfile.NamedTemporaryFile("w", suffix=".osb", delete=False) as handle:
+                    handle.write(result.osb)
+                sb.import_osb(handle.name)
                 reimported = sb.storyboard()
-                again = client.optimize.optimize_storyboard(OptimizeOptions(), reimported)
+                again = client.optimize.optimize_storyboard(reimported, OptimizeOptions())
                 self.assertEqual(again.osb, result.osb)
             finally:
                 sb.close()

@@ -26,9 +26,9 @@ public final class OrientationResolveOptions {
     /**
      * Creates options for `OrientationResolveOptions` with positional values.
      */
-    public OrientationResolveOptions(ProjectionContext context, SpriteOrientation orientation) {
-        java.util.Objects.requireNonNull(context, "context");
+    public OrientationResolveOptions(SpriteOrientation orientation, ProjectionContext context) {
         java.util.Objects.requireNonNull(orientation, "orientation");
+        java.util.Objects.requireNonNull(context, "context");
         this.context = context;
         this.orientation = orientation;
     }

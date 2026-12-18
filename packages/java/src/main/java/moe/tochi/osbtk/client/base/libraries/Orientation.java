@@ -29,13 +29,13 @@ public abstract class Orientation {
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
-     * @param context The projected sprite context.
      * @param orientation The orientation algorithm.
+     * @param context The projected sprite context.
      *
      * @return The resolved screen rotation and scale
      */
-    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(ProjectionContext context, SpriteOrientation orientation) throws ApiException {
-        return resolve(OrientationResolveOptions.builder().context(context).orientation(orientation).build());
+    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(SpriteOrientation orientation, ProjectionContext context) throws ApiException {
+        return resolve(OrientationResolveOptions.builder().orientation(orientation).context(context).build());
     }
 
     /**

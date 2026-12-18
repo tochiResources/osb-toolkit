@@ -30,17 +30,17 @@ public abstract class Procedural {
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
-     * @param anchor The sprite anchor in local `0..1` space.
-     * @param bitmapSize The source bitmap size.
      * @param context The projected sprite context.
-     * @param outDir The output directory.
-     * @param projection The subdivision strategy.
      * @param sourcePath The source sprite path.
+     * @param outDir The output directory.
+     * @param anchor The sprite anchor in local `0..1` space.
+     * @param projection The subdivision strategy.
+     * @param bitmapSize The source bitmap size.
      *
      * @return The generated sprite manifest
      */
-    public static moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, String outDir, SpriteProjection projection, String sourcePath) throws ApiException {
-        return generate(SpriteGenerateOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).outDir(outDir).projection(projection).sourcePath(sourcePath).build());
+    public static moe.tochi.osbtk.model.SpriteManifestResult generate(ProjectionContext context, String sourcePath, String outDir, List<Double> anchor, SpriteProjection projection, Vector2 bitmapSize) throws ApiException {
+        return generate(SpriteGenerateOptions.builder().context(context).sourcePath(sourcePath).outDir(outDir).anchor(anchor).projection(projection).bitmapSize(bitmapSize).build());
     }
 
     /**

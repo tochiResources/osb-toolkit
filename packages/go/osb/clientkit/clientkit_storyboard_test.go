@@ -133,7 +133,12 @@ func TestScene2dValueOps(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := osb.OSBORIGIN_CENTRE
-	sprite, _, err := scene2d.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
+	foreground := "Foreground"
+	scene2dLayer, _, err := scene2d.GetLayer2d(ctx, osbClient.LayerHandleOptions{Name: &foreground})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprite, _, err := scene2dLayer.CreateSprite(ctx, osbClient.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      &origin,
 	})

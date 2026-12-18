@@ -96,20 +96,17 @@ public class Scene3d extends moe.tochi.osbtk.client.base.runtime.Scene3d impleme
     /** Wraps a runtime value factory result as its public client. */
     @Override
     protected Object createValueClient(String tag, Object value) {
-        if ("Animation3d".equals(tag)) {
-            return moe.tochi.osbtk.client.runtime.Animation3d.createClient(clientConfiguration, value);
-        }
         if ("Camera2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Camera2d.createClient(clientConfiguration, value);
         }
         if ("Camera3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Camera3d.createClient(clientConfiguration, value);
         }
-        if ("Line3d".equals(tag)) {
-            return moe.tochi.osbtk.client.runtime.Line3d.createClient(clientConfiguration, value);
+        if ("Layer2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer2d.createClient(clientConfiguration, value);
         }
-        if ("Mesh3d".equals(tag)) {
-            return moe.tochi.osbtk.client.runtime.Mesh3d.createClient(clientConfiguration, value);
+        if ("Layer3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer3d.createClient(clientConfiguration, value);
         }
         if ("Node3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
@@ -119,12 +116,6 @@ public class Scene3d extends moe.tochi.osbtk.client.base.runtime.Scene3d impleme
         }
         if ("Scene3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Scene3d.createClient(clientConfiguration, value);
-        }
-        if ("Sprite3d".equals(tag)) {
-            return moe.tochi.osbtk.client.runtime.Sprite3d.createClient(clientConfiguration, value);
-        }
-        if ("Triangle3d".equals(tag)) {
-            return moe.tochi.osbtk.client.runtime.Triangle3d.createClient(clientConfiguration, value);
         }
         throw new IllegalArgumentException("Unknown runtime value client: " + tag);
     }

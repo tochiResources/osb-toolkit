@@ -4,9 +4,15 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "LayerTextCreateRequest": "layer_text_create_request",
     "TextLayoutRequest": "text_layout_request",
     "TextLayoutResult": "text_layout_result",
+    "TextMeasureRequest": "text_measure_request",
+    "TextRenderRequest": "text_render_request",
     "TextRequest": "text_request",
+    "TextStyleCreateRequest": "text_style_create_request",
+    "TextUnitsRequest": "text_units_request",
+    "TextUnitsResult": "text_units_result",
 }
 
 

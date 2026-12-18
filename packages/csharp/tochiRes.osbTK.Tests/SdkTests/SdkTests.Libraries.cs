@@ -47,8 +47,8 @@ public partial class SdkTests
     public void OptimizesStoryboards()
     {
         OptimizeResult result = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsb(
-            new OptimizeOptions(deduplicate: true),
-            "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n"
+            "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n",
+            new OptimizeOptions(deduplicate: true)
         );
         Assert.Equal(1, result.Stats.Deduplicated);
         Assert.Contains("Sprite", result.Osb);

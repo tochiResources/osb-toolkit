@@ -7,6 +7,20 @@
 
 namespace osbtk::osb_client {
 
+inline std::string request_json(const SimplifyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("points", json(value.points));
+    add("tolerance", sdk::detail::number(value.tolerance));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const CurveOptions& value) {
     std::string body = "{";
     bool first = true;

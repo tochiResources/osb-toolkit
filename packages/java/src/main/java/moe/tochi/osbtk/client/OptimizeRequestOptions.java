@@ -31,9 +31,9 @@ public final class OptimizeRequestOptions {
     /**
      * Creates options for `OptimizeRequestOptions` with positional values.
      */
-    public OptimizeRequestOptions(OptimizeOptions options, String text) {
-        java.util.Objects.requireNonNull(options, "options");
+    public OptimizeRequestOptions(String text, OptimizeOptions options) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(options, "options");
         this.exportSettings = null;
         this.options = options;
         this.text = text;
@@ -42,9 +42,9 @@ public final class OptimizeRequestOptions {
     /**
      * Creates options for `OptimizeRequestOptions` with positional values.
      */
-    public OptimizeRequestOptions(OptimizeOptions options, String text, ExportSettings exportSettings) {
-        java.util.Objects.requireNonNull(options, "options");
+    public OptimizeRequestOptions(String text, OptimizeOptions options, ExportSettings exportSettings) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(options, "options");
         this.exportSettings = exportSettings;
         this.options = options;
         this.text = text;

@@ -30,9 +30,9 @@ public final class EasingComposeEasingOptions {
     /**
      * Creates options for `EasingComposeEasingOptions` with positional values.
      */
-    public EasingComposeEasingOptions(OsbEasing inner, OsbEasing outer, Double t) {
-        java.util.Objects.requireNonNull(inner, "inner");
+    public EasingComposeEasingOptions(OsbEasing outer, OsbEasing inner, Double t) {
         java.util.Objects.requireNonNull(outer, "outer");
+        java.util.Objects.requireNonNull(inner, "inner");
         java.util.Objects.requireNonNull(t, "t");
         this.inner = inner;
         this.outer = outer;

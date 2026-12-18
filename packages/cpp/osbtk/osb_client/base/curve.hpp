@@ -33,7 +33,7 @@ public:
     static Json boolean(const BooleanOptions& options);
 
     /// Combine two closed contours with a boolean polygon operation.
-    static Json boolean(std::vector<sdk::Vector2> clip, sdk::BooleanOperation operation, std::vector<sdk::Vector2> subject);
+    static Json boolean(std::vector<sdk::Vector2> subject, std::vector<sdk::Vector2> clip, sdk::BooleanOperation operation);
 
     /// Return the axis-aligned bounding box of a curve or polyline.
     static sdk::Box2 bounding_box(const CurveOptions& options);
@@ -48,7 +48,7 @@ public:
     static double curvature(sdk::CurveSpec curve, double t);
 
     /// Return the signed curvature of the curve at parameter t.
-    static double curvature(sdk::CurveSpec curve, double t, bool by_arc_length);
+    static double curvature(sdk::CurveSpec curve, double t, CurvePointOptions positional_options);
 
     /// Return the shortest distance from a point to the curve.
     static double distance_to(const CurveDistanceOptions& options);
@@ -96,7 +96,7 @@ public:
     static sdk::Vector2 normal(sdk::CurveSpec curve, double t);
 
     /// Return the unit normal vector at parameter t.
-    static sdk::Vector2 normal(sdk::CurveSpec curve, double t, bool by_arc_length);
+    static sdk::Vector2 normal(sdk::CurveSpec curve, double t, CurvePointOptions positional_options);
 
     /// Offset a curve along its normal by a distance.
     static sdk::PointList offset(const CurveOffsetOptions& options);
@@ -111,16 +111,22 @@ public:
     static sdk::Vector2 point(sdk::CurveSpec curve, double t);
 
     /// Evaluate the curve at t parametrically or by arc length.
-    static sdk::Vector2 point(sdk::CurveSpec curve, double t, bool by_arc_length);
+    static sdk::Vector2 point(sdk::CurveSpec curve, double t, CurvePointOptions positional_options);
 
     /// Sample evenly spaced points along the curve.
     static sdk::PointList sample(const CurveSampleOptions& options);
 
     /// Sample evenly spaced points along the curve.
-    static sdk::PointList sample(int count, sdk::CurveSpec curve);
+    static sdk::PointList sample(sdk::CurveSpec curve, int count);
 
     /// Sample evenly spaced points along the curve.
-    static sdk::PointList sample(int count, sdk::CurveSpec curve, bool by_arc_length);
+    static sdk::PointList sample(sdk::CurveSpec curve, int count, CurveSampleOptions positional_options);
+
+    /// Simplify a polyline with Douglas-Peucker tolerance.
+    static sdk::PointList simplify(const SimplifyOptions& options);
+
+    /// Simplify a polyline with Douglas-Peucker tolerance.
+    static sdk::PointList simplify(std::vector<sdk::Vector2> points, double tolerance);
 
     /// Build the closed outline of a stroked polyline with the given width.
     static sdk::PointList stroke(const StrokeOptions& options);
@@ -129,7 +135,7 @@ public:
     static sdk::PointList stroke(std::vector<sdk::Vector2> points, double width);
 
     /// Build the closed outline of a stroked polyline with the given width.
-    static sdk::PointList stroke(std::vector<sdk::Vector2> points, double width, bool closed);
+    static sdk::PointList stroke(std::vector<sdk::Vector2> points, double width, StrokeOptions positional_options);
 
     /// Return the unit tangent vector at parameter t.
     static sdk::Vector2 tangent(const CurvePointOptions& options);
@@ -138,7 +144,7 @@ public:
     static sdk::Vector2 tangent(sdk::CurveSpec curve, double t);
 
     /// Return the unit tangent vector at parameter t.
-    static sdk::Vector2 tangent(sdk::CurveSpec curve, double t, bool by_arc_length);
+    static sdk::Vector2 tangent(sdk::CurveSpec curve, double t, CurvePointOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

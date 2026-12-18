@@ -6,25 +6,10 @@ using tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client;
 
 /// <summary>
-/// Update a 2D animation sprite's state, flags and texture.
+/// Set a 2D animation's static configuration.
 /// </summary>
 public sealed class Animation2dConfigureOptions
 {
-    /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
     /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
@@ -44,16 +29,6 @@ public sealed class Animation2dConfigureOptions
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
-
-    /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
 
     /// <summary>
     /// The osu! layer assignment.
@@ -76,29 +51,9 @@ public sealed class Animation2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -113,49 +68,16 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -163,11 +85,8 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -176,11 +95,8 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -190,65 +106,24 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -256,17 +131,12 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -275,17 +145,12 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -295,169 +160,46 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
-    /// </summary>
-    public Animation2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.TexturePath = TexturePath;
     }
 }
 
 /// <summary>
-/// Update a 3D animation sprite's state, flags and texture.
+/// Set a 3D animation's static configuration.
 /// </summary>
 public sealed class Animation3dConfigureOptions
 {
     /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -495,16 +237,6 @@ public sealed class Animation3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -513,36 +245,6 @@ public sealed class Animation3dConfigureOptions
     /// The local pivot.
     /// </summary>
     public Vector3 Pivot { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
 
     /// <summary>
     /// The child ordering strategy.
@@ -572,62 +274,26 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -635,12 +301,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -649,12 +312,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -664,12 +324,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -680,12 +337,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -697,12 +351,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -715,12 +366,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -728,59 +376,15 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -788,8 +392,6 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -797,12 +399,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -810,181 +409,17 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
-    /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -992,16 +427,8 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -1009,12 +436,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -1022,16 +446,8 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -1040,12 +456,9 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -1053,16 +466,8 @@ public sealed class Animation3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -1192,21 +597,21 @@ public sealed class AtlasOptions
     /// <summary>
     /// Initializes a new instance of AtlasOptions with positional values.
     /// </summary>
-    public AtlasOptions(int MaxWidth, string Output, List<string> Paths)
+    public AtlasOptions(List<string> Paths, string Output, int MaxWidth)
     {
-        this.MaxWidth = MaxWidth;
-        this.Output = Output;
         this.Paths = Paths;
+        this.Output = Output;
+        this.MaxWidth = MaxWidth;
     }
 
     /// <summary>
     /// Initializes a new instance of AtlasOptions with positional values.
     /// </summary>
-    public AtlasOptions(int MaxWidth, string Output, List<string> Paths, int? Padding)
+    public AtlasOptions(List<string> Paths, string Output, int MaxWidth, int? Padding)
     {
-        this.MaxWidth = MaxWidth;
-        this.Output = Output;
         this.Paths = Paths;
+        this.Output = Output;
+        this.MaxWidth = MaxWidth;
         this.Padding = Padding;
     }
 }
@@ -1867,24 +1272,127 @@ public sealed class BooleanOptions
     /// <summary>
     /// Initializes a new instance of BooleanOptions with positional values.
     /// </summary>
-    public BooleanOptions(List<Vector2> Clip, BooleanOperation Operation, List<Vector2> Subject)
+    public BooleanOptions(List<Vector2> Subject, List<Vector2> Clip, BooleanOperation Operation)
     {
+        this.Subject = Subject;
         this.Clip = Clip;
         this.Operation = Operation;
-        this.Subject = Subject;
     }
 }
 
 /// <summary>
-/// Update a 2D camera node's state and flags.
+/// Return the center point of a 2D bounding box.
+/// </summary>
+public sealed class Box2CenterOptions
+{
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Box2CenterOptions.
+    /// </summary>
+    public Box2CenterOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Box2CenterOptions with positional values.
+    /// </summary>
+    public Box2CenterOptions(Box2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return whether a point lies inside or on a 2D bounding box.
+/// </summary>
+public sealed class Box2ContainsOptions
+{
+    /// <summary>
+    /// The point to test.
+    /// </summary>
+    public Vector2 Point { get; set; }
+
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Box2ContainsOptions.
+    /// </summary>
+    public Box2ContainsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Box2ContainsOptions with positional values.
+    /// </summary>
+    public Box2ContainsOptions(Vector2 Point, Box2 Value)
+    {
+        this.Point = Point;
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Build a 2D bounding box from its center and size.
+/// </summary>
+public sealed class Box2FromCenterSizeOptions
+{
+    /// <summary>
+    /// The box center.
+    /// </summary>
+    public Vector2 Center { get; set; }
+
+    /// <summary>
+    /// The box width and height.
+    /// </summary>
+    public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Box2FromCenterSizeOptions.
+    /// </summary>
+    public Box2FromCenterSizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Box2FromCenterSizeOptions with positional values.
+    /// </summary>
+    public Box2FromCenterSizeOptions(Vector2 Center, Vector2 Size)
+    {
+        this.Center = Center;
+        this.Size = Size;
+    }
+}
+
+/// <summary>
+/// Return the width and height of a 2D bounding box as a vector.
+/// </summary>
+public sealed class Box2SizeOptions
+{
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Box2SizeOptions.
+    /// </summary>
+    public Box2SizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Box2SizeOptions with positional values.
+    /// </summary>
+    public Box2SizeOptions(Box2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Set a 2D camera's static configuration.
 /// </summary>
 public sealed class Camera2dConfigureOptions
 {
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
     /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
@@ -1904,16 +1412,6 @@ public sealed class Camera2dConfigureOptions
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
-
-    /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
 
     /// <summary>
     /// The osu! layer assignment.
@@ -1936,29 +1434,9 @@ public sealed class Camera2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions.
@@ -1968,26 +1446,16 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold)
-    {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -1995,9 +1463,8 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -2006,9 +1473,8 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -2018,57 +1484,24 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -2076,15 +1509,12 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -2093,15 +1523,12 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -2111,106 +1538,17 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
-    /// </summary>
-    public Camera2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
     }
 }
 
@@ -2287,7 +1625,7 @@ public sealed class Camera2dTimeOptions
 }
 
 /// <summary>
-/// Update a 3D camera node's state and flags.
+/// Set a 3D camera's static configuration.
 /// </summary>
 public sealed class Camera3dConfigureOptions
 {
@@ -2295,11 +1633,6 @@ public sealed class Camera3dConfigureOptions
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -2337,16 +1670,6 @@ public sealed class Camera3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -2357,36 +1680,6 @@ public sealed class Camera3dConfigureOptions
     public Vector3 Pivot { get; set; }
 
     /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
-
-    /// <summary>
     /// The child ordering strategy.
     /// </summary>
     public SorterType? Sorter { get; set; }
@@ -2395,11 +1688,6 @@ public sealed class Camera3dConfigureOptions
     /// The sort key used by index sorters.
     /// </summary>
     public double? SortIndex { get; set; }
-
-    /// <summary>
-    /// The texture path.
-    /// </summary>
-    public string TexturePath { get; set; }
 
     /// <summary>
     /// The painter's-algorithm depth.
@@ -2422,29 +1710,18 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -2452,10 +1729,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2464,10 +1740,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2477,10 +1752,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2491,10 +1765,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2506,10 +1779,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2522,10 +1794,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2533,53 +1804,15 @@ public sealed class Camera3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2587,8 +1820,6 @@ public sealed class Camera3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -2596,10 +1827,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2607,167 +1837,17 @@ public sealed class Camera3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2775,16 +1855,8 @@ public sealed class Camera3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -2792,10 +1864,9 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -2803,48 +1874,10 @@ public sealed class Camera3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
-        this.TexturePath = TexturePath;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
-    /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-        this.Sorter = Sorter;
-        this.SortIndex = SortIndex;
-        this.TexturePath = TexturePath;
         this.ZDepth = ZDepth;
     }
 }
@@ -3033,11 +2066,11 @@ public sealed class Camera3dToScreenSpaceOptions
     /// <summary>
     /// Initializes a new instance of Camera3dToScreenSpaceOptions with positional values.
     /// </summary>
-    public Camera3dToScreenSpaceOptions(Camera3dState Camera, Vector3 Point, Matrix4 Transform)
+    public Camera3dToScreenSpaceOptions(Camera3dState Camera, Matrix4 Transform, Vector3 Point)
     {
         this.Camera = Camera;
-        this.Point = Point;
         this.Transform = Transform;
+        this.Point = Point;
     }
 }
 
@@ -3474,10 +2507,10 @@ public sealed class ColorDarkenOptions
     /// <summary>
     /// Initializes a new instance of ColorDarkenOptions with positional values.
     /// </summary>
-    public ColorDarkenOptions(double Amount, Color4 Color)
+    public ColorDarkenOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -3504,10 +2537,10 @@ public sealed class ColorDesaturateOptions
     /// <summary>
     /// Initializes a new instance of ColorDesaturateOptions with positional values.
     /// </summary>
-    public ColorDesaturateOptions(double Amount, Color4 Color)
+    public ColorDesaturateOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -3534,10 +2567,10 @@ public sealed class ColorFadeInOptions
     /// <summary>
     /// Initializes a new instance of ColorFadeInOptions with positional values.
     /// </summary>
-    public ColorFadeInOptions(double Amount, Color4 Color)
+    public ColorFadeInOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -3564,10 +2597,10 @@ public sealed class ColorFadeOutOptions
     /// <summary>
     /// Initializes a new instance of ColorFadeOutOptions with positional values.
     /// </summary>
-    public ColorFadeOutOptions(double Amount, Color4 Color)
+    public ColorFadeOutOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -3594,10 +2627,76 @@ public sealed class ColorFadeOptions
     /// <summary>
     /// Initializes a new instance of ColorFadeOptions with positional values.
     /// </summary>
-    public ColorFadeOptions(double Alpha, Color4 Color)
+    public ColorFadeOptions(Color4 Color, double Alpha)
     {
-        this.Alpha = Alpha;
         this.Color = Color;
+        this.Alpha = Alpha;
+    }
+}
+
+/// <summary>
+/// Build a color from hue/saturation/brightness/alpha components.
+/// </summary>
+public sealed class ColorFromHsbOptions
+{
+    /// <summary>
+    /// The alpha.
+    /// </summary>
+    public double Alpha { get; set; }
+
+    /// <summary>
+    /// The brightness.
+    /// </summary>
+    public double Brightness { get; set; }
+
+    /// <summary>
+    /// The hue in turns.
+    /// </summary>
+    public double Hue { get; set; }
+
+    /// <summary>
+    /// The saturation.
+    /// </summary>
+    public double Saturation { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromHsbOptions.
+    /// </summary>
+    public ColorFromHsbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromHsbOptions with positional values.
+    /// </summary>
+    public ColorFromHsbOptions(double Hue, double Saturation, double Brightness, double Alpha)
+    {
+        this.Hue = Hue;
+        this.Saturation = Saturation;
+        this.Brightness = Brightness;
+        this.Alpha = Alpha;
+    }
+}
+
+/// <summary>
+/// Build a color from an HSL vector `[h, s, l, a]`.
+/// </summary>
+public sealed class ColorFromHslOptions
+{
+    /// <summary>
+    /// The hue/saturation/lightness/alpha vector.
+    /// </summary>
+    public Vector4 Hsl { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromHslOptions.
+    /// </summary>
+    public ColorFromHslOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorFromHslOptions with positional values.
+    /// </summary>
+    public ColorFromHslOptions(Vector4 Hsl)
+    {
+        this.Hsl = Hsl;
     }
 }
 
@@ -3853,6 +2952,42 @@ public sealed class ColorInvertOptions
 }
 
 /// <summary>
+/// Linearly interpolate between two colors.
+/// </summary>
+public sealed class ColorLerpOptions
+{
+    /// <summary>
+    /// The color at `t = 0`.
+    /// </summary>
+    public Color4 A { get; set; }
+
+    /// <summary>
+    /// The color at `t = 1`.
+    /// </summary>
+    public Color4 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorLerpOptions.
+    /// </summary>
+    public ColorLerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorLerpOptions with positional values.
+    /// </summary>
+    public ColorLerpOptions(Color4 A, Color4 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
 /// Raise a color's HSL lightness by the given amount.
 /// </summary>
 public sealed class ColorLightenOptions
@@ -3875,10 +3010,10 @@ public sealed class ColorLightenOptions
     /// <summary>
     /// Initializes a new instance of ColorLightenOptions with positional values.
     /// </summary>
-    public ColorLightenOptions(double Amount, Color4 Color)
+    public ColorLightenOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -3940,6 +3075,60 @@ public sealed class ColorMixOptions
         this.Other = Other;
         this.Space = Space;
         this.Weight = Weight;
+    }
+}
+
+/// <summary>
+/// Multiply a color RGB channels by a factor, preserving alpha.
+/// </summary>
+public sealed class ColorMultiplyRgbOptions
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The RGB multiplier.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMultiplyRgbOptions.
+    /// </summary>
+    public ColorMultiplyRgbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorMultiplyRgbOptions with positional values.
+    /// </summary>
+    public ColorMultiplyRgbOptions(Color4 Color, double Factor)
+    {
+        this.Color = Color;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Return a named color from the OpenTK palette.
+/// </summary>
+public sealed class ColorNamedOptions
+{
+    /// <summary>
+    /// The palette color name.
+    /// </summary>
+    public ColorName Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorNamedOptions.
+    /// </summary>
+    public ColorNamedOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorNamedOptions with positional values.
+    /// </summary>
+    public ColorNamedOptions(ColorName Name)
+    {
+        this.Name = Name;
     }
 }
 
@@ -4056,10 +3245,10 @@ public sealed class ColorOpacifyOptions
     /// <summary>
     /// Initializes a new instance of ColorOpacifyOptions with positional values.
     /// </summary>
-    public ColorOpacifyOptions(double Amount, Color4 Color)
+    public ColorOpacifyOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -4288,10 +3477,10 @@ public sealed class ColorSaturateOptions
     /// <summary>
     /// Initializes a new instance of ColorSaturateOptions with positional values.
     /// </summary>
-    public ColorSaturateOptions(double Amount, Color4 Color)
+    public ColorSaturateOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -4544,6 +3733,54 @@ public sealed class ColorTintOptions
 }
 
 /// <summary>
+/// Convert a color to its HSL vector `[h, s, l, a]`.
+/// </summary>
+public sealed class ColorToHslOptions
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToHslOptions.
+    /// </summary>
+    public ColorToHslOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToHslOptions with positional values.
+    /// </summary>
+    public ColorToHslOptions(Color4 Color)
+    {
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// Convert a color to 8-bit RGBA channels.
+/// </summary>
+public sealed class ColorToRgba8Options
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToRgba8Options.
+    /// </summary>
+    public ColorToRgba8Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of ColorToRgba8Options with positional values.
+    /// </summary>
+    public ColorToRgba8Options(Color4 Color)
+    {
+        this.Color = Color;
+    }
+}
+
+/// <summary>
 /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
 /// </summary>
 public sealed class ColorToSpaceOptions
@@ -4604,10 +3841,10 @@ public sealed class ColorTransparentizeOptions
     /// <summary>
     /// Initializes a new instance of ColorTransparentizeOptions with positional values.
     /// </summary>
-    public ColorTransparentizeOptions(double Amount, Color4 Color)
+    public ColorTransparentizeOptions(Color4 Color, double Amount)
     {
-        this.Amount = Amount;
         this.Color = Color;
+        this.Amount = Amount;
     }
 }
 
@@ -4634,10 +3871,10 @@ public sealed class ColorWithAlphaOptions
     /// <summary>
     /// Initializes a new instance of ColorWithAlphaOptions with positional values.
     /// </summary>
-    public ColorWithAlphaOptions(double Alpha, Color4 Color)
+    public ColorWithAlphaOptions(Color4 Color, double Alpha)
     {
-        this.Alpha = Alpha;
         this.Color = Color;
+        this.Alpha = Alpha;
     }
 }
 
@@ -4775,26 +4012,26 @@ public sealed class CommandApplyBezierOptions
     /// <summary>
     /// Initializes a new instance of CommandApplyBezierOptions with positional values.
     /// </summary>
-    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double X2, double Y1, double Y2)
+    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double Y1, double X2, double Y2)
     {
         this.Commands = Commands;
         this.Kind = Kind;
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
     }
 
     /// <summary>
     /// Initializes a new instance of CommandApplyBezierOptions with positional values.
     /// </summary>
-    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double X2, double Y1, double Y2, int? Samples)
+    public CommandApplyBezierOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, double X1, double Y1, double X2, double Y2, int? Samples)
     {
         this.Commands = Commands;
         this.Kind = Kind;
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
         this.Samples = Samples;
     }
@@ -4833,22 +4070,187 @@ public sealed class CommandApplyEasingOptions
     /// <summary>
     /// Initializes a new instance of CommandApplyEasingOptions with positional values.
     /// </summary>
-    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, EasingValue Easing, StoryboardCommandKind Kind)
+    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, EasingValue Easing)
     {
         this.Commands = Commands;
-        this.Easing = Easing;
         this.Kind = Kind;
+        this.Easing = Easing;
     }
 
     /// <summary>
     /// Initializes a new instance of CommandApplyEasingOptions with positional values.
     /// </summary>
-    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, EasingValue Easing, StoryboardCommandKind Kind, int? Samples)
+    public CommandApplyEasingOptions(List<StoryboardCommand> Commands, StoryboardCommandKind Kind, EasingValue Easing, int? Samples)
     {
         this.Commands = Commands;
-        this.Easing = Easing;
         this.Kind = Kind;
+        this.Easing = Easing;
         this.Samples = Samples;
+    }
+}
+
+/// <summary>
+/// A request to build a color command (color, colorHsb).
+/// </summary>
+public sealed class CommandColorCreateOptions
+{
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public EasingValue Easing { get; set; }
+
+    /// <summary>
+    /// The end field of CommandColorCreateRequest.
+    /// </summary>
+    public Color4 End { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds; defaults to `startTime`.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The start field of CommandColorCreateRequest.
+    /// </summary>
+    public Color4 Start { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandColorCreateOptions.
+    /// </summary>
+    public CommandColorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandColorCreateOptions with positional values.
+    /// </summary>
+    public CommandColorCreateOptions(double StartTime, Color4 Start)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandColorCreateOptions with positional values.
+    /// </summary>
+    public CommandColorCreateOptions(double StartTime, Color4 Start, EasingValue Easing)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandColorCreateOptions with positional values.
+    /// </summary>
+    public CommandColorCreateOptions(double StartTime, Color4 Start, EasingValue Easing, Color4 End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandColorCreateOptions with positional values.
+    /// </summary>
+    public CommandColorCreateOptions(double StartTime, Color4 Start, EasingValue Easing, Color4 End, double? EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+        this.EndTime = EndTime;
+    }
+}
+
+/// <summary>
+/// A request to build a command of any kind from typed endpoint values.
+/// </summary>
+public sealed class CommandCreateOptions
+{
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public EasingValue Easing { get; set; }
+
+    /// <summary>
+    /// The value at the end time; defaults to `start`.
+    /// </summary>
+    public CommandValue End { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds; defaults to `startTime`.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The command kind.
+    /// </summary>
+    public StoryboardCommandKind Kind { get; set; }
+
+    /// <summary>
+    /// The value at the start time.
+    /// </summary>
+    public CommandValue Start { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandCreateOptions.
+    /// </summary>
+    public CommandCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandCreateOptions with positional values.
+    /// </summary>
+    public CommandCreateOptions(StoryboardCommandKind Kind, double StartTime, CommandValue Start)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandCreateOptions with positional values.
+    /// </summary>
+    public CommandCreateOptions(StoryboardCommandKind Kind, double StartTime, CommandValue Start, EasingValue Easing)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandCreateOptions with positional values.
+    /// </summary>
+    public CommandCreateOptions(StoryboardCommandKind Kind, double StartTime, CommandValue Start, EasingValue Easing, CommandValue End)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandCreateOptions with positional values.
+    /// </summary>
+    public CommandCreateOptions(StoryboardCommandKind Kind, double StartTime, CommandValue Start, EasingValue Easing, CommandValue End, double? EndTime)
+    {
+        this.Kind = Kind;
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+        this.EndTime = EndTime;
     }
 }
 
@@ -5131,6 +4533,67 @@ public sealed class CommandMergeCommandsOptions
     {
         this.Commands = Commands;
         this.Tolerance = Tolerance;
+    }
+}
+
+/// <summary>
+/// A request to build a parameter command (additive, flipH, flipV).
+/// </summary>
+public sealed class CommandParameterCreateOptions
+{
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public EasingValue Easing { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds; defaults to `startTime`.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The parameter to apply.
+    /// </summary>
+    public ParameterType Parameter { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandParameterCreateOptions.
+    /// </summary>
+    public CommandParameterCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandParameterCreateOptions with positional values.
+    /// </summary>
+    public CommandParameterCreateOptions(double StartTime, ParameterType Parameter)
+    {
+        this.StartTime = StartTime;
+        this.Parameter = Parameter;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandParameterCreateOptions with positional values.
+    /// </summary>
+    public CommandParameterCreateOptions(double StartTime, ParameterType Parameter, EasingValue Easing)
+    {
+        this.StartTime = StartTime;
+        this.Parameter = Parameter;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandParameterCreateOptions with positional values.
+    /// </summary>
+    public CommandParameterCreateOptions(double StartTime, ParameterType Parameter, EasingValue Easing, double? EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Parameter = Parameter;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
     }
 }
 
@@ -5459,11 +4922,89 @@ public sealed class CommandReverseCommandsOptions
     /// <summary>
     /// Initializes a new instance of CommandReverseCommandsOptions with positional values.
     /// </summary>
-    public CommandReverseCommandsOptions(List<StoryboardCommand> Commands, double End, double Start)
+    public CommandReverseCommandsOptions(List<StoryboardCommand> Commands, double Start, double End)
     {
         this.Commands = Commands;
-        this.End = End;
         this.Start = Start;
+        this.End = End;
+    }
+}
+
+/// <summary>
+/// A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+/// </summary>
+public sealed class CommandScalarCreateOptions
+{
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public EasingValue Easing { get; set; }
+
+    /// <summary>
+    /// The end field of CommandScalarCreateRequest.
+    /// </summary>
+    public double? End { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds; defaults to `startTime`.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The start field of CommandScalarCreateRequest.
+    /// </summary>
+    public double Start { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScalarCreateOptions.
+    /// </summary>
+    public CommandScalarCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScalarCreateOptions with positional values.
+    /// </summary>
+    public CommandScalarCreateOptions(double StartTime, double Start)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScalarCreateOptions with positional values.
+    /// </summary>
+    public CommandScalarCreateOptions(double StartTime, double Start, EasingValue Easing)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScalarCreateOptions with positional values.
+    /// </summary>
+    public CommandScalarCreateOptions(double StartTime, double Start, EasingValue Easing, double? End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandScalarCreateOptions with positional values.
+    /// </summary>
+    public CommandScalarCreateOptions(double StartTime, double Start, EasingValue Easing, double? End, double? EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+        this.EndTime = EndTime;
     }
 }
 
@@ -5664,10 +5205,88 @@ public sealed class CommandSplitCommandsOptions
     /// <summary>
     /// Initializes a new instance of CommandSplitCommandsOptions with positional values.
     /// </summary>
-    public CommandSplitCommandsOptions(double At, List<StoryboardCommand> Commands)
+    public CommandSplitCommandsOptions(List<StoryboardCommand> Commands, double At)
     {
-        this.At = At;
         this.Commands = Commands;
+        this.At = At;
+    }
+}
+
+/// <summary>
+/// A request to build a vector command (move, scaleVec, anchor).
+/// </summary>
+public sealed class CommandVectorCreateOptions
+{
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public EasingValue Easing { get; set; }
+
+    /// <summary>
+    /// The end field of CommandVectorCreateRequest.
+    /// </summary>
+    public Vector2 End { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds; defaults to `startTime`.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The start field of CommandVectorCreateRequest.
+    /// </summary>
+    public Vector2 Start { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandVectorCreateOptions.
+    /// </summary>
+    public CommandVectorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandVectorCreateOptions with positional values.
+    /// </summary>
+    public CommandVectorCreateOptions(double StartTime, Vector2 Start)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandVectorCreateOptions with positional values.
+    /// </summary>
+    public CommandVectorCreateOptions(double StartTime, Vector2 Start, EasingValue Easing)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandVectorCreateOptions with positional values.
+    /// </summary>
+    public CommandVectorCreateOptions(double StartTime, Vector2 Start, EasingValue Easing, Vector2 End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandVectorCreateOptions with positional values.
+    /// </summary>
+    public CommandVectorCreateOptions(double StartTime, Vector2 Start, EasingValue Easing, Vector2 End, double? EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.End = End;
+        this.EndTime = EndTime;
     }
 }
 
@@ -5762,7 +5381,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// The sample set.
     /// </summary>
-    public SampleSet SampleSet { get; set; }
+    public SampleSet? SampleSet { get; set; }
 
     /// <summary>
     /// Slider velocity multiplier.
@@ -5855,7 +5474,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// Initializes a new instance of ControlPointCreateOptions with positional values.
     /// </summary>
-    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet SampleSet)
+    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet? SampleSet)
     {
         this.BeatDuration = BeatDuration;
         this.BeatPerMeasure = BeatPerMeasure;
@@ -5869,7 +5488,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// Initializes a new instance of ControlPointCreateOptions with positional values.
     /// </summary>
-    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet SampleSet, double SpeedMultiplier)
+    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet? SampleSet, double SpeedMultiplier)
     {
         this.BeatDuration = BeatDuration;
         this.BeatPerMeasure = BeatPerMeasure;
@@ -5884,7 +5503,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// Initializes a new instance of ControlPointCreateOptions with positional values.
     /// </summary>
-    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet SampleSet, double SpeedMultiplier, double Time)
+    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet? SampleSet, double SpeedMultiplier, double Time)
     {
         this.BeatDuration = BeatDuration;
         this.BeatPerMeasure = BeatPerMeasure;
@@ -5900,7 +5519,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// Initializes a new instance of ControlPointCreateOptions with positional values.
     /// </summary>
-    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet SampleSet, double SpeedMultiplier, double Time, bool TimingChange)
+    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet? SampleSet, double SpeedMultiplier, double Time, bool TimingChange)
     {
         this.BeatDuration = BeatDuration;
         this.BeatPerMeasure = BeatPerMeasure;
@@ -5917,7 +5536,7 @@ public sealed class ControlPointCreateOptions
     /// <summary>
     /// Initializes a new instance of ControlPointCreateOptions with positional values.
     /// </summary>
-    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet SampleSet, double SpeedMultiplier, double Time, bool TimingChange, double Volume)
+    public ControlPointCreateOptions(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, SampleSet? SampleSet, double SpeedMultiplier, double Time, bool TimingChange, double Volume)
     {
         this.BeatDuration = BeatDuration;
         this.BeatPerMeasure = BeatPerMeasure;
@@ -6285,19 +5904,19 @@ public sealed class CurveSampleOptions
     /// <summary>
     /// Initializes a new instance of CurveSampleOptions with positional values.
     /// </summary>
-    public CurveSampleOptions(int Count, CurveSpec Curve)
+    public CurveSampleOptions(CurveSpec Curve, int Count)
     {
-        this.Count = Count;
         this.Curve = Curve;
+        this.Count = Count;
     }
 
     /// <summary>
     /// Initializes a new instance of CurveSampleOptions with positional values.
     /// </summary>
-    public CurveSampleOptions(int Count, CurveSpec Curve, bool? ByArcLength)
+    public CurveSampleOptions(CurveSpec Curve, int Count, bool? ByArcLength)
     {
-        this.Count = Count;
         this.Curve = Curve;
+        this.Count = Count;
         this.ByArcLength = ByArcLength;
     }
 }
@@ -6383,12 +6002,12 @@ public sealed class DifficultyRangeOptions
     /// <summary>
     /// Initializes a new instance of DifficultyRangeOptions with positional values.
     /// </summary>
-    public DifficultyRangeOptions(double Difficulty, double Max, double Mid, double Min)
+    public DifficultyRangeOptions(double Difficulty, double Min, double Mid, double Max)
     {
         this.Difficulty = Difficulty;
-        this.Max = Max;
-        this.Mid = Mid;
         this.Min = Min;
+        this.Mid = Mid;
+        this.Max = Max;
     }
 }
 
@@ -6435,25 +6054,25 @@ public sealed class EasingAmplifyBezierOptions
     /// <summary>
     /// Initializes a new instance of EasingAmplifyBezierOptions with positional values.
     /// </summary>
-    public EasingAmplifyBezierOptions(double T, double X1, double X2, double Y1, double Y2)
+    public EasingAmplifyBezierOptions(double X1, double Y1, double X2, double Y2, double T)
     {
-        this.T = T;
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
+        this.T = T;
     }
 
     /// <summary>
     /// Initializes a new instance of EasingAmplifyBezierOptions with positional values.
     /// </summary>
-    public EasingAmplifyBezierOptions(double T, double X1, double X2, double Y1, double Y2, double? Amount)
+    public EasingAmplifyBezierOptions(double X1, double Y1, double X2, double Y2, double T, double? Amount)
     {
-        this.T = T;
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
+        this.T = T;
         this.Amount = Amount;
     }
 }
@@ -6486,11 +6105,11 @@ public sealed class EasingAmplifyEasingOptions
     /// <summary>
     /// Initializes a new instance of EasingAmplifyEasingOptions with positional values.
     /// </summary>
-    public EasingAmplifyEasingOptions(double Amount, OsbEasing Easing, double T)
+    public EasingAmplifyEasingOptions(OsbEasing Easing, double T, double Amount)
     {
-        this.Amount = Amount;
         this.Easing = Easing;
         this.T = T;
+        this.Amount = Amount;
     }
 }
 
@@ -6532,13 +6151,13 @@ public sealed class EasingBezierValueOptions
     /// <summary>
     /// Initializes a new instance of EasingBezierValueOptions with positional values.
     /// </summary>
-    public EasingBezierValueOptions(double T, double X1, double X2, double Y1, double Y2)
+    public EasingBezierValueOptions(double X1, double Y1, double X2, double Y2, double T)
     {
-        this.T = T;
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
+        this.T = T;
     }
 }
 
@@ -6622,10 +6241,10 @@ public sealed class EasingComposeEasingOptions
     /// <summary>
     /// Initializes a new instance of EasingComposeEasingOptions with positional values.
     /// </summary>
-    public EasingComposeEasingOptions(OsbEasing Inner, OsbEasing Outer, double T)
+    public EasingComposeEasingOptions(OsbEasing Outer, OsbEasing Inner, double T)
     {
-        this.Inner = Inner;
         this.Outer = Outer;
+        this.Inner = Inner;
         this.T = T;
     }
 }
@@ -6833,22 +6452,22 @@ public sealed class EasingSampleBezierOptions
     /// <summary>
     /// Initializes a new instance of EasingSampleBezierOptions with positional values.
     /// </summary>
-    public EasingSampleBezierOptions(double X1, double X2, double Y1, double Y2)
+    public EasingSampleBezierOptions(double X1, double Y1, double X2, double Y2)
     {
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
     }
 
     /// <summary>
     /// Initializes a new instance of EasingSampleBezierOptions with positional values.
     /// </summary>
-    public EasingSampleBezierOptions(double X1, double X2, double Y1, double Y2, int? Count)
+    public EasingSampleBezierOptions(double X1, double Y1, double X2, double Y2, int? Count)
     {
         this.X1 = X1;
-        this.X2 = X2;
         this.Y1 = Y1;
+        this.X2 = X2;
         this.Y2 = Y2;
         this.Count = Count;
     }
@@ -6955,11 +6574,11 @@ public sealed class EasingStretchEasingOptions
     /// <summary>
     /// Initializes a new instance of EasingStretchEasingOptions with positional values.
     /// </summary>
-    public EasingStretchEasingOptions(OsbEasing Easing, double From, double T, double To)
+    public EasingStretchEasingOptions(OsbEasing Easing, double T, double From, double To)
     {
         this.Easing = Easing;
-        this.From = From;
         this.T = T;
+        this.From = From;
         this.To = To;
     }
 }
@@ -8557,29 +8176,29 @@ public sealed class GroupBoundsOptions
     /// <summary>
     /// Initializes a new instance of GroupBoundsOptions with positional values.
     /// </summary>
-    public GroupBoundsOptions(Vector2 Size, double Time)
+    public GroupBoundsOptions(double Time, Vector2 Size)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
     }
 
     /// <summary>
     /// Initializes a new instance of GroupBoundsOptions with positional values.
     /// </summary>
-    public GroupBoundsOptions(Vector2 Size, double Time, Box2 Bounds)
+    public GroupBoundsOptions(double Time, Vector2 Size, Box2 Bounds)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
     }
 
     /// <summary>
     /// Initializes a new instance of GroupBoundsOptions with positional values.
     /// </summary>
-    public GroupBoundsOptions(Vector2 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    public GroupBoundsOptions(double Time, Vector2 Size, Box2 Bounds, Vector2 OriginOffset)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
         this.OriginOffset = OriginOffset;
     }
@@ -9088,6 +8707,606 @@ public sealed class HelperOptions
 }
 
 /// <summary>
+/// A request to apply one scalar adjustment to an image.
+/// </summary>
+public sealed class ImageAdjustOptions
+{
+    /// <summary>
+    /// The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size).
+    /// </summary>
+    public double Amount { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageAdjustOptions.
+    /// </summary>
+    public ImageAdjustOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageAdjustOptions with positional values.
+    /// </summary>
+    public ImageAdjustOptions(string Path, string Output, double Amount)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Amount = Amount;
+    }
+}
+
+/// <summary>
+/// A request to create a bevel effect.
+/// </summary>
+public sealed class ImageBevelCreateOptions
+{
+    /// <summary>
+    /// The highlight colour (lit from the top-left).
+    /// </summary>
+    public ImageColor Highlight { get; set; }
+
+    /// <summary>
+    /// The shadow colour (away from the light).
+    /// </summary>
+    public ImageColor Shadow { get; set; }
+
+    /// <summary>
+    /// The bevel strength in `0..=255`.
+    /// </summary>
+    public int Strength { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageBevelCreateOptions.
+    /// </summary>
+    public ImageBevelCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageBevelCreateOptions with positional values.
+    /// </summary>
+    public ImageBevelCreateOptions(int Strength, ImageColor Highlight, ImageColor Shadow)
+    {
+        this.Strength = Strength;
+        this.Highlight = Highlight;
+        this.Shadow = Shadow;
+    }
+}
+
+/// <summary>
+/// A request to bevel an image's alpha edges.
+/// </summary>
+public sealed class ImageBevelOptions
+{
+    /// <summary>
+    /// The highlight colour (lit from the top-left).
+    /// </summary>
+    public ImageColor Highlight { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The shadow colour (away from the light).
+    /// </summary>
+    public ImageColor Shadow { get; set; }
+
+    /// <summary>
+    /// The bevel strength in `0..=255`.
+    /// </summary>
+    public int Strength { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageBevelOptions.
+    /// </summary>
+    public ImageBevelOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageBevelOptions with positional values.
+    /// </summary>
+    public ImageBevelOptions(string Path, string Output, int Strength, ImageColor Highlight, ImageColor Shadow)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Strength = Strength;
+        this.Highlight = Highlight;
+        this.Shadow = Shadow;
+    }
+}
+
+/// <summary>
+/// A request to create an 8-bit RGBA image color.
+/// </summary>
+public sealed class ImageColorCreateOptions
+{
+    /// <summary>
+    /// The alpha channel.
+    /// </summary>
+    public int A { get; set; }
+
+    /// <summary>
+    /// The blue channel.
+    /// </summary>
+    public int B { get; set; }
+
+    /// <summary>
+    /// The green channel.
+    /// </summary>
+    public int G { get; set; }
+
+    /// <summary>
+    /// The red channel.
+    /// </summary>
+    public int R { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageColorCreateOptions.
+    /// </summary>
+    public ImageColorCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageColorCreateOptions with positional values.
+    /// </summary>
+    public ImageColorCreateOptions(int R, int G, int B, int A)
+    {
+        this.R = R;
+        this.G = G;
+        this.B = B;
+        this.A = A;
+    }
+}
+
+/// <summary>
+/// A request to create a drop-shadow effect.
+/// </summary>
+public sealed class ImageDropShadowCreateOptions
+{
+    /// <summary>
+    /// The Gaussian blur radius.
+    /// </summary>
+    public int Blur { get; set; }
+
+    /// <summary>
+    /// The shadow colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The horizontal offset in pixels.
+    /// </summary>
+    public int OffsetX { get; set; }
+
+    /// <summary>
+    /// The vertical offset in pixels.
+    /// </summary>
+    public int OffsetY { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageDropShadowCreateOptions.
+    /// </summary>
+    public ImageDropShadowCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageDropShadowCreateOptions with positional values.
+    /// </summary>
+    public ImageDropShadowCreateOptions(int OffsetX, int OffsetY, int Blur, ImageColor Color)
+    {
+        this.OffsetX = OffsetX;
+        this.OffsetY = OffsetY;
+        this.Blur = Blur;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to draw a drop shadow behind an image.
+/// </summary>
+public sealed class ImageDropShadowOptions
+{
+    /// <summary>
+    /// The Gaussian blur radius.
+    /// </summary>
+    public int Blur { get; set; }
+
+    /// <summary>
+    /// The shadow colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The horizontal offset in pixels.
+    /// </summary>
+    public int OffsetX { get; set; }
+
+    /// <summary>
+    /// The vertical offset in pixels.
+    /// </summary>
+    public int OffsetY { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageDropShadowOptions.
+    /// </summary>
+    public ImageDropShadowOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageDropShadowOptions with positional values.
+    /// </summary>
+    public ImageDropShadowOptions(string Path, string Output, int OffsetX, int OffsetY, int Blur, ImageColor Color)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.OffsetX = OffsetX;
+        this.OffsetY = OffsetY;
+        this.Blur = Blur;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to apply a parameterless filter to an image.
+/// </summary>
+public sealed class ImageFilterOptions
+{
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageFilterOptions.
+    /// </summary>
+    public ImageFilterOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageFilterOptions with positional values.
+    /// </summary>
+    public ImageFilterOptions(string Path, string Output)
+    {
+        this.Path = Path;
+        this.Output = Output;
+    }
+}
+
+/// <summary>
+/// A request to create a glow effect.
+/// </summary>
+public sealed class ImageGlowCreateOptions
+{
+    /// <summary>
+    /// The glow colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The Gaussian blur radius.
+    /// </summary>
+    public int Radius { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGlowCreateOptions.
+    /// </summary>
+    public ImageGlowCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGlowCreateOptions with positional values.
+    /// </summary>
+    public ImageGlowCreateOptions(int Radius, ImageColor Color)
+    {
+        this.Radius = Radius;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to draw a glow behind an image.
+/// </summary>
+public sealed class ImageGlowOptions
+{
+    /// <summary>
+    /// The glow colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The Gaussian blur radius.
+    /// </summary>
+    public int Radius { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGlowOptions.
+    /// </summary>
+    public ImageGlowOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGlowOptions with positional values.
+    /// </summary>
+    public ImageGlowOptions(string Path, string Output, int Radius, ImageColor Color)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Radius = Radius;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to create a gradient-map effect.
+/// </summary>
+public sealed class ImageGradientMapCreateOptions
+{
+    /// <summary>
+    /// The colour mapped to black.
+    /// </summary>
+    public ImageColor Black { get; set; }
+
+    /// <summary>
+    /// The colour mapped to white.
+    /// </summary>
+    public ImageColor White { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGradientMapCreateOptions.
+    /// </summary>
+    public ImageGradientMapCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGradientMapCreateOptions with positional values.
+    /// </summary>
+    public ImageGradientMapCreateOptions(ImageColor Black, ImageColor White)
+    {
+        this.Black = Black;
+        this.White = White;
+    }
+}
+
+/// <summary>
+/// A request to remap an image's luminance between two colors.
+/// </summary>
+public sealed class ImageGradientMapOptions
+{
+    /// <summary>
+    /// The colour mapped to black.
+    /// </summary>
+    public ImageColor Black { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The colour mapped to white.
+    /// </summary>
+    public ImageColor White { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGradientMapOptions.
+    /// </summary>
+    public ImageGradientMapOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageGradientMapOptions with positional values.
+    /// </summary>
+    public ImageGradientMapOptions(string Path, string Output, ImageColor Black, ImageColor White)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Black = Black;
+        this.White = White;
+    }
+}
+
+/// <summary>
+/// A request to create an outline effect.
+/// </summary>
+public sealed class ImageOutlineCreateOptions
+{
+    /// <summary>
+    /// The outline colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The outline width in pixels.
+    /// </summary>
+    public int Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageOutlineCreateOptions.
+    /// </summary>
+    public ImageOutlineCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageOutlineCreateOptions with positional values.
+    /// </summary>
+    public ImageOutlineCreateOptions(int Width, ImageColor Color)
+    {
+        this.Width = Width;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to draw an outline behind an image.
+/// </summary>
+public sealed class ImageOutlineOptions
+{
+    /// <summary>
+    /// The outline colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The outline width in pixels.
+    /// </summary>
+    public int Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageOutlineOptions.
+    /// </summary>
+    public ImageOutlineOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageOutlineOptions with positional values.
+    /// </summary>
+    public ImageOutlineOptions(string Path, string Output, int Width, ImageColor Color)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Width = Width;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// A request to create a pattern effect.
+/// </summary>
+public sealed class ImagePatternCreateOptions
+{
+    /// <summary>
+    /// The pattern colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The pattern kind.
+    /// </summary>
+    public ImagePatternKind Kind { get; set; }
+
+    /// <summary>
+    /// The pattern opacity in `0.0..=1.0`.
+    /// </summary>
+    public double Opacity { get; set; }
+
+    /// <summary>
+    /// The cell size in pixels.
+    /// </summary>
+    public int Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImagePatternCreateOptions.
+    /// </summary>
+    public ImagePatternCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImagePatternCreateOptions with positional values.
+    /// </summary>
+    public ImagePatternCreateOptions(ImagePatternKind Kind, int Size, ImageColor Color, double Opacity)
+    {
+        this.Kind = Kind;
+        this.Size = Size;
+        this.Color = Color;
+        this.Opacity = Opacity;
+    }
+}
+
+/// <summary>
+/// A request to overlay a repeating pattern on an image.
+/// </summary>
+public sealed class ImagePatternOptions
+{
+    /// <summary>
+    /// The pattern colour.
+    /// </summary>
+    public ImageColor Color { get; set; }
+
+    /// <summary>
+    /// The pattern kind.
+    /// </summary>
+    public ImagePatternKind Kind { get; set; }
+
+    /// <summary>
+    /// The pattern opacity in `0.0..=1.0`.
+    /// </summary>
+    public double Opacity { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The cell size in pixels.
+    /// </summary>
+    public int Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImagePatternOptions.
+    /// </summary>
+    public ImagePatternOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImagePatternOptions with positional values.
+    /// </summary>
+    public ImagePatternOptions(string Path, string Output, ImagePatternKind Kind, int Size, ImageColor Color, double Opacity)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Kind = Kind;
+        this.Size = Size;
+        this.Color = Color;
+        this.Opacity = Opacity;
+    }
+}
+
+/// <summary>
 /// An image processing request: read `path`, apply `options`, write `output`.
 /// </summary>
 public sealed class ImageProcessOptions
@@ -9115,11 +9334,72 @@ public sealed class ImageProcessOptions
     /// <summary>
     /// Initializes a new instance of ImageProcessOptions with positional values.
     /// </summary>
-    public ImageProcessOptions(ImageOptions Options, string Output, string Path)
+    public ImageProcessOptions(string Path, string Output, ImageOptions Options)
     {
-        this.Options = Options;
-        this.Output = Output;
         this.Path = Path;
+        this.Output = Output;
+        this.Options = Options;
+    }
+}
+
+/// <summary>
+/// A request to resize an image (a missing side keeps the aspect ratio).
+/// </summary>
+public sealed class ImageResizeOptions
+{
+    /// <summary>
+    /// The target height in pixels.
+    /// </summary>
+    public int? Height { get; set; }
+
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The input image path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The target width in pixels.
+    /// </summary>
+    public int? Width { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImageResizeOptions.
+    /// </summary>
+    public ImageResizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImageResizeOptions with positional values.
+    /// </summary>
+    public ImageResizeOptions(string Path, string Output)
+    {
+        this.Path = Path;
+        this.Output = Output;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImageResizeOptions with positional values.
+    /// </summary>
+    public ImageResizeOptions(string Path, string Output, int? Width)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Width = Width;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImageResizeOptions with positional values.
+    /// </summary>
+    public ImageResizeOptions(string Path, string Output, int? Width, int? Height)
+    {
+        this.Path = Path;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
     }
 }
 
@@ -9219,10 +9499,10 @@ public sealed class IoWriteOptions
     /// <summary>
     /// Initializes a new instance of IoWriteOptions with positional values.
     /// </summary>
-    public IoWriteOptions(List<int> Content, string Path)
+    public IoWriteOptions(string Path, List<int> Content)
     {
-        this.Content = Content;
         this.Path = Path;
+        this.Content = Content;
     }
 }
 
@@ -9249,10 +9529,10 @@ public sealed class IoWriteTextOptions
     /// <summary>
     /// Initializes a new instance of IoWriteTextOptions with positional values.
     /// </summary>
-    public IoWriteTextOptions(string Content, string Path)
+    public IoWriteTextOptions(string Path, string Content)
     {
-        this.Content = Content;
         this.Path = Path;
+        this.Content = Content;
     }
 }
 
@@ -10814,6 +11094,930 @@ public sealed class KeyframeStaggerOptions
 }
 
 /// <summary>
+/// Create a 2D line on a layer.
+/// </summary>
+public sealed class Layer2dLineCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional line node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The line anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The line texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dLineCreateOptions.
+    /// </summary>
+    public Layer2dLineCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer2dLineCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer2dLineCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer2dLineCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer2dLineCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create a 2D mesh on a layer.
+/// </summary>
+public sealed class Layer2dMeshCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The texture anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The default texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dMeshCreateOptions.
+    /// </summary>
+    public Layer2dMeshCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dMeshCreateOptions with positional values.
+    /// </summary>
+    public Layer2dMeshCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dMeshCreateOptions with positional values.
+    /// </summary>
+    public Layer2dMeshCreateOptions(string TexturePath, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dMeshCreateOptions with positional values.
+    /// </summary>
+    public Layer2dMeshCreateOptions(string TexturePath, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dMeshCreateOptions with positional values.
+    /// </summary>
+    public Layer2dMeshCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.BitmapSize = BitmapSize;
+    }
+}
+
+/// <summary>
+/// Look up a 2D object created on a layer by index or name.
+/// </summary>
+public sealed class Layer2dObjectOptions
+{
+    /// <summary>
+    /// The object index among the layer's objects of the requested kind.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The object name. Objects without a name never match.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dObjectOptions.
+    /// </summary>
+    public Layer2dObjectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dObjectOptions with positional values.
+    /// </summary>
+    public Layer2dObjectOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dObjectOptions with positional values.
+    /// </summary>
+    public Layer2dObjectOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create a 2D sprite or animation on a layer.
+/// </summary>
+public sealed class Layer2dSpriteCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// Optional animation frame delay in milliseconds.
+    /// </summary>
+    public double? FrameDelay { get; set; }
+
+    /// <summary>
+    /// Optional animation frame count.
+    /// </summary>
+    public int? Frames { get; set; }
+
+    /// <summary>
+    /// Optional animation loop mode.
+    /// </summary>
+    public OsbLoopType? LoopType { get; set; }
+
+    /// <summary>
+    /// An optional sprite node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The 2D anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions.
+    /// </summary>
+    public Layer2dSpriteCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LoopType = LoopType;
+    }
+}
+
+/// <summary>
+/// Create a 2D triangle on a layer.
+/// </summary>
+public sealed class Layer2dTriangleCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional triangle node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The triangle anchor origin.
+    /// </summary>
+    public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The triangle texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTriangleCreateOptions.
+    /// </summary>
+    public Layer2dTriangleCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTriangleCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTriangleCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTriangleCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTriangleCreateOptions(string TexturePath, List<double> BitmapSize, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create a 3D line on a layer.
+/// </summary>
+public sealed class Layer3dLineCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional line node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The line anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The line texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineCreateOptions.
+    /// </summary>
+    public Layer3dLineCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create an extended 3D line (edge/cap sprites) on a layer.
+/// </summary>
+public sealed class Layer3dLineExCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// Cap overlap distance.
+    /// </summary>
+    public double? CapOverlap { get; set; }
+
+    /// <summary>
+    /// Optional cap texture path.
+    /// </summary>
+    public string CapSprite { get; set; }
+
+    /// <summary>
+    /// Minimum visible edge height.
+    /// </summary>
+    public double? EdgeOverlap { get; set; }
+
+    /// <summary>
+    /// Optional edge texture path.
+    /// </summary>
+    public string EdgeSprite { get; set; }
+
+    /// <summary>
+    /// Whether the end cap is enabled.
+    /// </summary>
+    public bool? EnableEndCap { get; set; }
+
+    /// <summary>
+    /// Whether the start cap is enabled.
+    /// </summary>
+    public bool? EnableStartCap { get; set; }
+
+    /// <summary>
+    /// Initial end thickness multiplier.
+    /// </summary>
+    public double? EndThickness { get; set; }
+
+    /// <summary>
+    /// Whether caps rotate with the line direction.
+    /// </summary>
+    public bool? OrientedCaps { get; set; }
+
+    /// <summary>
+    /// The line anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// Initial start thickness multiplier.
+    /// </summary>
+    public double? StartThickness { get; set; }
+
+    /// <summary>
+    /// The body texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions.
+    /// </summary>
+    public Layer3dLineExCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dLineExCreateOptions with positional values.
+    /// </summary>
+    public Layer3dLineExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, double? StartThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
+        this.StartThickness = StartThickness;
+    }
+}
+
+/// <summary>
+/// Create a 3D mesh on a layer.
+/// </summary>
+public sealed class Layer3dMeshCreateOptions
+{
+    /// <summary>
+    /// A label for debugging.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dMeshCreateOptions.
+    /// </summary>
+    public Layer3dMeshCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dMeshCreateOptions with positional values.
+    /// </summary>
+    public Layer3dMeshCreateOptions(string Name)
+    {
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Look up a 3D object created on a layer by index or name.
+/// </summary>
+public sealed class Layer3dObjectOptions
+{
+    /// <summary>
+    /// The object index among the layer's objects of the requested kind.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The object name. Objects without a name never match.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dObjectOptions.
+    /// </summary>
+    public Layer3dObjectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dObjectOptions with positional values.
+    /// </summary>
+    public Layer3dObjectOptions(int? Index)
+    {
+        this.Index = Index;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dObjectOptions with positional values.
+    /// </summary>
+    public Layer3dObjectOptions(int? Index, string Name)
+    {
+        this.Index = Index;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Create a 3D sprite or animation on a layer.
+/// </summary>
+public sealed class Layer3dSpriteCreateOptions
+{
+    /// <summary>
+    /// Whether the sprite composites additively.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// Optional animation frame delay in milliseconds.
+    /// </summary>
+    public double? FrameDelay { get; set; }
+
+    /// <summary>
+    /// Optional animation frame count.
+    /// </summary>
+    public int? Frames { get; set; }
+
+    /// <summary>
+    /// Optional animation loop mode.
+    /// </summary>
+    public OsbLoopType? LoopType { get; set; }
+
+    /// <summary>
+    /// An optional sprite node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The 3D anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The sprite texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions.
+    /// </summary>
+    public Layer3dSpriteCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LoopType = LoopType;
+    }
+}
+
+/// <summary>
+/// Create a 3D triangle on a layer.
+/// </summary>
+public sealed class Layer3dTriangleCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional triangle node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The triangle anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// The triangle texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTriangleCreateOptions.
+    /// </summary>
+    public Layer3dTriangleCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTriangleCreateOptions(string TexturePath)
+    {
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTriangleCreateOptions(string TexturePath, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTriangleCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTriangleCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTriangleCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.BitmapSize = BitmapSize;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Resolve or create a layer by name or index.
 /// </summary>
 public sealed class LayerHandleOptions
@@ -10871,29 +12075,144 @@ public sealed class LayerHandleOptions
 }
 
 /// <summary>
-/// Update a 2D line's state, flags and geometry.
+/// Look up a sprite, animation or sample on a layer or group by index.
+/// </summary>
+public sealed class LayerObjectOptions
+{
+    /// <summary>
+    /// The index among the layer's sprites, animations or samples.
+    /// </summary>
+    public int Index { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerObjectOptions.
+    /// </summary>
+    public LayerObjectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerObjectOptions with positional values.
+    /// </summary>
+    public LayerObjectOptions(int Index)
+    {
+        this.Index = Index;
+    }
+}
+
+/// <summary>
+/// A request to create a text as a sprite group on a layer: one sprite per
+/// unit inside a group positioned at `position`, so group commands move the
+/// whole text and sprite commands move single units.
+/// </summary>
+public sealed class LayerTextCreateOptions
+{
+    /// <summary>
+    /// Which point of the text block sits at `position`.
+    /// </summary>
+    public OsbOrigin? Anchor { get; set; }
+
+    /// <summary>
+    /// The unit image folder, relative to the mapset.
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// The group position in storyboard pixels.
+    /// </summary>
+    public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// The style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// How the text is split into sprites.
+    /// </summary>
+    public TextUnit? Unit { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions.
+    /// </summary>
+    public LayerTextCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text, Vector2 Position)
+    {
+        this.Text = Text;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerTextCreateOptions with positional values.
+    /// </summary>
+    public LayerTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor, string Directory)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+        this.Directory = Directory;
+    }
+}
+
+/// <summary>
+/// Set a 2D line's static configuration and geometry.
 /// </summary>
 public sealed class Line2dConfigureOptions
 {
     /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
-    /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
 
     /// <summary>
     /// The command split threshold for `.osb` export.
@@ -10921,16 +12240,6 @@ public sealed class Line2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
-
-    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -10951,29 +12260,9 @@ public sealed class Line2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// The line start channel.
@@ -10998,62 +12287,26 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive)
+    public Line2dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -11061,12 +12314,9 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -11075,12 +12325,9 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -11090,12 +12337,9 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -11106,73 +12350,28 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -11180,19 +12379,14 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -11201,19 +12395,14 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -11223,181 +12412,56 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line2dConfigureOptions with positional values.
-    /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, Channel2d Start)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.End = End;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, Channel2d Start, string TexturePath)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.Start = Start;
         this.TexturePath = TexturePath;
     }
@@ -11405,28 +12469,19 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, Channel2d Start, string TexturePath, Channel2d Thickness)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath, Channel2d Thickness)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.Start = Start;
         this.TexturePath = TexturePath;
         this.Thickness = Thickness;
@@ -11503,15 +12558,10 @@ public sealed class Line2dCreateOptions
 }
 
 /// <summary>
-/// Update a 3D line's state, flags and geometry.
+/// Set a 3D line's static configuration and geometry.
 /// </summary>
 public sealed class Line3dConfigureOptions
 {
-    /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
     /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
@@ -11528,19 +12578,9 @@ public sealed class Line3dConfigureOptions
     public string CapSprite { get; set; }
 
     /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -11608,16 +12648,6 @@ public sealed class Line3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// Whether extended-line caps rotate with the line direction.
     /// </summary>
     public bool? OrientedCaps { get; set; }
@@ -11631,36 +12661,6 @@ public sealed class Line3dConfigureOptions
     /// The local pivot.
     /// </summary>
     public Vector3 Pivot { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
 
     /// <summary>
     /// The child ordering strategy.
@@ -11705,26 +12705,16 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive)
+    public Line3dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
     }
@@ -11732,9 +12722,8 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
@@ -11743,69 +12732,35 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -11813,15 +12768,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11830,15 +12782,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11848,15 +12797,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11867,15 +12813,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11887,15 +12830,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11908,15 +12848,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11930,15 +12867,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11953,15 +12887,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -11977,15 +12908,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12002,15 +12930,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12028,15 +12953,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12055,15 +12977,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12077,80 +12996,18 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12164,8 +13021,6 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
     }
@@ -12173,15 +13028,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12195,8 +13047,6 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -12205,15 +13055,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12227,245 +13074,21 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dConfigureOptions with positional values.
-    /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.End = End;
-        this.EndThickness = EndThickness;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.OrientedCaps = OrientedCaps;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12479,17 +13102,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -12497,15 +13112,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12519,17 +13131,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.Start = Start;
@@ -12538,15 +13142,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12560,17 +13161,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.Start = Start;
@@ -12580,15 +13173,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12602,17 +13192,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.Start = Start;
@@ -12623,15 +13205,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12645,17 +13224,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.Start = Start;
@@ -12667,15 +13238,12 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(bool? Additive, List<double> BitmapSize, double? CapOverlap, string CapSprite, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, bool? OrientedCaps, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.EdgeOverlap = EdgeOverlap;
@@ -12689,17 +13257,9 @@ public sealed class Line3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.Start = Start;
@@ -12760,22 +13320,22 @@ public sealed class Line3dCreateOptions
     /// <summary>
     /// Initializes a new instance of Line3dCreateOptions with positional values.
     /// </summary>
-    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name)
+    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin)
     {
         this.TexturePath = TexturePath;
         this.BitmapSize = BitmapSize;
-        this.Name = Name;
+        this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dCreateOptions with positional values.
     /// </summary>
-    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name, int? Origin)
+    public Line3dCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin, string Name)
     {
         this.TexturePath = TexturePath;
         this.BitmapSize = BitmapSize;
-        this.Name = Name;
         this.Origin = Origin;
+        this.Name = Name;
     }
 }
 
@@ -12860,154 +13420,154 @@ public sealed class Line3dExCreateOptions
     /// <summary>
     /// Initializes a new instance of Line3dExCreateOptions with positional values.
     /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize)
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite)
     {
         this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dExCreateOptions with positional values.
     /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite)
     {
         this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
+        this.CapSprite = CapSprite;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dExCreateOptions with positional values.
     /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin)
     {
         this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
         this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.EndThickness = EndThickness;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.EndThickness = EndThickness;
-        this.OrientedCaps = OrientedCaps;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Line3dExCreateOptions with positional values.
-    /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin)
-    {
-        this.TexturePath = TexturePath;
-        this.BitmapSize = BitmapSize;
-        this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
-        this.EdgeSprite = EdgeSprite;
-        this.EnableEndCap = EnableEndCap;
-        this.EnableStartCap = EnableStartCap;
-        this.EndThickness = EndThickness;
-        this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dExCreateOptions with positional values.
     /// </summary>
-    public Line3dExCreateOptions(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin, double? StartThickness)
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize)
     {
         this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
-        this.CapSprite = CapSprite;
-        this.EdgeOverlap = EdgeOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap)
+    {
+        this.TexturePath = TexturePath;
         this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
+        this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
         this.EnableEndCap = EnableEndCap;
         this.EnableStartCap = EnableStartCap;
         this.EndThickness = EndThickness;
         this.OrientedCaps = OrientedCaps;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dExCreateOptions with positional values.
+    /// </summary>
+    public Line3dExCreateOptions(string TexturePath, string EdgeSprite, string CapSprite, int? Origin, List<double> BitmapSize, double? CapOverlap, double? EdgeOverlap, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, double? StartThickness)
+    {
+        this.TexturePath = TexturePath;
+        this.EdgeSprite = EdgeSprite;
+        this.CapSprite = CapSprite;
         this.Origin = Origin;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.EndThickness = EndThickness;
+        this.OrientedCaps = OrientedCaps;
         this.StartThickness = StartThickness;
     }
 }
@@ -13087,11 +13647,11 @@ public sealed class LoopDetectOptions
     /// <summary>
     /// Initializes a new instance of LoopDetectOptions with positional values.
     /// </summary>
-    public LoopDetectOptions(double MaxPeriod, double MinPeriod, List<LoopSample> Samples, double Tolerance)
+    public LoopDetectOptions(List<LoopSample> Samples, double MinPeriod, double MaxPeriod, double Tolerance)
     {
-        this.MaxPeriod = MaxPeriod;
-        this.MinPeriod = MinPeriod;
         this.Samples = Samples;
+        this.MinPeriod = MinPeriod;
+        this.MaxPeriod = MaxPeriod;
         this.Tolerance = Tolerance;
     }
 }
@@ -13223,114 +13783,6 @@ public sealed class MathAtanOptions
 }
 
 /// <summary>
-/// Return the center point of a 2D bounding box.
-/// </summary>
-public sealed class MathBoxCenterOptions
-{
-    /// <summary>
-    /// The input box.
-    /// </summary>
-    public Box2 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxCenterOptions.
-    /// </summary>
-    public MathBoxCenterOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxCenterOptions with positional values.
-    /// </summary>
-    public MathBoxCenterOptions(Box2 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Return whether a point lies inside or on a 2D bounding box.
-/// </summary>
-public sealed class MathBoxContainsOptions
-{
-    /// <summary>
-    /// The point to test.
-    /// </summary>
-    public Vector2 Point { get; set; }
-
-    /// <summary>
-    /// The input box.
-    /// </summary>
-    public Box2 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxContainsOptions.
-    /// </summary>
-    public MathBoxContainsOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxContainsOptions with positional values.
-    /// </summary>
-    public MathBoxContainsOptions(Vector2 Point, Box2 Value)
-    {
-        this.Point = Point;
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Build a 2D bounding box from its center and size.
-/// </summary>
-public sealed class MathBoxFromCenterSizeOptions
-{
-    /// <summary>
-    /// The box center.
-    /// </summary>
-    public Vector2 Center { get; set; }
-
-    /// <summary>
-    /// The box width and height.
-    /// </summary>
-    public Vector2 Size { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxFromCenterSizeOptions.
-    /// </summary>
-    public MathBoxFromCenterSizeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxFromCenterSizeOptions with positional values.
-    /// </summary>
-    public MathBoxFromCenterSizeOptions(Vector2 Center, Vector2 Size)
-    {
-        this.Center = Center;
-        this.Size = Size;
-    }
-}
-
-/// <summary>
-/// Return the width and height of a 2D bounding box as a vector.
-/// </summary>
-public sealed class MathBoxSizeOptions
-{
-    /// <summary>
-    /// The input box.
-    /// </summary>
-    public Box2 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxSizeOptions.
-    /// </summary>
-    public MathBoxSizeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathBoxSizeOptions with positional values.
-    /// </summary>
-    public MathBoxSizeOptions(Box2 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
 /// Round up to the nearest integer.
 /// </summary>
 public sealed class MathCeilOptions
@@ -13411,210 +13863,6 @@ public sealed class MathClampOptions
         this.Value = Value;
         this.Min = Min;
         this.Max = Max;
-    }
-}
-
-/// <summary>
-/// Build a color from hue/saturation/brightness/alpha components.
-/// </summary>
-public sealed class MathColorFromHsbOptions
-{
-    /// <summary>
-    /// The alpha.
-    /// </summary>
-    public double Alpha { get; set; }
-
-    /// <summary>
-    /// The brightness.
-    /// </summary>
-    public double Brightness { get; set; }
-
-    /// <summary>
-    /// The hue in turns.
-    /// </summary>
-    public double Hue { get; set; }
-
-    /// <summary>
-    /// The saturation.
-    /// </summary>
-    public double Saturation { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorFromHsbOptions.
-    /// </summary>
-    public MathColorFromHsbOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorFromHsbOptions with positional values.
-    /// </summary>
-    public MathColorFromHsbOptions(double Hue, double Saturation, double Brightness, double Alpha)
-    {
-        this.Hue = Hue;
-        this.Saturation = Saturation;
-        this.Brightness = Brightness;
-        this.Alpha = Alpha;
-    }
-}
-
-/// <summary>
-/// Build a color from an HSL vector `[h, s, l, a]`.
-/// </summary>
-public sealed class MathColorFromHslOptions
-{
-    /// <summary>
-    /// The hue/saturation/lightness/alpha vector.
-    /// </summary>
-    public Vector4 Hsl { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorFromHslOptions.
-    /// </summary>
-    public MathColorFromHslOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorFromHslOptions with positional values.
-    /// </summary>
-    public MathColorFromHslOptions(Vector4 Hsl)
-    {
-        this.Hsl = Hsl;
-    }
-}
-
-/// <summary>
-/// Linearly interpolate between two colors.
-/// </summary>
-public sealed class MathColorLerpOptions
-{
-    /// <summary>
-    /// The color at `t = 0`.
-    /// </summary>
-    public Color4 A { get; set; }
-
-    /// <summary>
-    /// The color at `t = 1`.
-    /// </summary>
-    public Color4 B { get; set; }
-
-    /// <summary>
-    /// The interpolation factor.
-    /// </summary>
-    public double T { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorLerpOptions.
-    /// </summary>
-    public MathColorLerpOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorLerpOptions with positional values.
-    /// </summary>
-    public MathColorLerpOptions(Color4 A, Color4 B, double T)
-    {
-        this.A = A;
-        this.B = B;
-        this.T = T;
-    }
-}
-
-/// <summary>
-/// Multiply a color RGB channels by a factor, preserving alpha.
-/// </summary>
-public sealed class MathColorMultiplyRgbOptions
-{
-    /// <summary>
-    /// The input color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
-    /// The RGB multiplier.
-    /// </summary>
-    public double Factor { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorMultiplyRgbOptions.
-    /// </summary>
-    public MathColorMultiplyRgbOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorMultiplyRgbOptions with positional values.
-    /// </summary>
-    public MathColorMultiplyRgbOptions(Color4 Color, double Factor)
-    {
-        this.Color = Color;
-        this.Factor = Factor;
-    }
-}
-
-/// <summary>
-/// Return a named color from the OpenTK palette.
-/// </summary>
-public sealed class MathColorNamedOptions
-{
-    /// <summary>
-    /// The palette color name.
-    /// </summary>
-    public ColorName Name { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorNamedOptions.
-    /// </summary>
-    public MathColorNamedOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorNamedOptions with positional values.
-    /// </summary>
-    public MathColorNamedOptions(ColorName Name)
-    {
-        this.Name = Name;
-    }
-}
-
-/// <summary>
-/// Convert a color to its HSL vector `[h, s, l, a]`.
-/// </summary>
-public sealed class MathColorToHslOptions
-{
-    /// <summary>
-    /// The input color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorToHslOptions.
-    /// </summary>
-    public MathColorToHslOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorToHslOptions with positional values.
-    /// </summary>
-    public MathColorToHslOptions(Color4 Color)
-    {
-        this.Color = Color;
-    }
-}
-
-/// <summary>
-/// Convert a color to 8-bit RGBA channels.
-/// </summary>
-public sealed class MathColorToRgba8Options
-{
-    /// <summary>
-    /// The input color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorToRgba8Options.
-    /// </summary>
-    public MathColorToRgba8Options() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathColorToRgba8Options with positional values.
-    /// </summary>
-    public MathColorToRgba8Options(Color4 Color)
-    {
-        this.Color = Color;
     }
 }
 
@@ -13901,456 +14149,6 @@ public sealed class MathMapRangeOptions
 }
 
 /// <summary>
-/// Compute the determinant of a 4x4 matrix.
-/// </summary>
-public sealed class MathMatrixDeterminantOptions
-{
-    /// <summary>
-    /// The input matrix.
-    /// </summary>
-    public Matrix4 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixDeterminantOptions.
-    /// </summary>
-    public MathMatrixDeterminantOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixDeterminantOptions with positional values.
-    /// </summary>
-    public MathMatrixDeterminantOptions(Matrix4 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-/// </summary>
-public sealed class MathMatrixFromEulerOptions
-{
-    /// <summary>
-    /// The X rotation in radians.
-    /// </summary>
-    public double X { get; set; }
-
-    /// <summary>
-    /// The Y rotation in radians.
-    /// </summary>
-    public double Y { get; set; }
-
-    /// <summary>
-    /// The Z rotation in radians.
-    /// </summary>
-    public double Z { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixFromEulerOptions.
-    /// </summary>
-    public MathMatrixFromEulerOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixFromEulerOptions with positional values.
-    /// </summary>
-    public MathMatrixFromEulerOptions(double X, double Y, double Z)
-    {
-        this.X = X;
-        this.Y = Y;
-        this.Z = Z;
-    }
-}
-
-/// <summary>
-/// Convert a quaternion to a rotation matrix.
-/// </summary>
-public sealed class MathMatrixFromQuaternionOptions
-{
-    /// <summary>
-    /// The quaternion to convert.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixFromQuaternionOptions.
-    /// </summary>
-    public MathMatrixFromQuaternionOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixFromQuaternionOptions with positional values.
-    /// </summary>
-    public MathMatrixFromQuaternionOptions(Quaternion Quaternion)
-    {
-        this.Quaternion = Quaternion;
-    }
-}
-
-/// <summary>
-/// Build a right-handed look-at view matrix.
-/// </summary>
-public sealed class MathMatrixLookAtOptions
-{
-    /// <summary>
-    /// The eye position.
-    /// </summary>
-    public Vector3 Eye { get; set; }
-
-    /// <summary>
-    /// The look-at target.
-    /// </summary>
-    public Vector3 Target { get; set; }
-
-    /// <summary>
-    /// The up vector.
-    /// </summary>
-    public Vector3 Up { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixLookAtOptions.
-    /// </summary>
-    public MathMatrixLookAtOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixLookAtOptions with positional values.
-    /// </summary>
-    public MathMatrixLookAtOptions(Vector3 Eye, Vector3 Target, Vector3 Up)
-    {
-        this.Eye = Eye;
-        this.Target = Target;
-        this.Up = Up;
-    }
-}
-
-/// <summary>
-/// Multiply two 4x4 matrices.
-/// </summary>
-public sealed class MathMatrixMultiplyOptions
-{
-    /// <summary>
-    /// The left matrix.
-    /// </summary>
-    public Matrix4 A { get; set; }
-
-    /// <summary>
-    /// The right matrix.
-    /// </summary>
-    public Matrix4 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixMultiplyOptions.
-    /// </summary>
-    public MathMatrixMultiplyOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixMultiplyOptions with positional values.
-    /// </summary>
-    public MathMatrixMultiplyOptions(Matrix4 A, Matrix4 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Build a right-handed orthographic projection matrix.
-/// </summary>
-public sealed class MathMatrixOrthographicOptions
-{
-    /// <summary>
-    /// The bottom clip plane.
-    /// </summary>
-    public double Bottom { get; set; }
-
-    /// <summary>
-    /// The far clip distance.
-    /// </summary>
-    public double Far { get; set; }
-
-    /// <summary>
-    /// The left clip plane.
-    /// </summary>
-    public double Left { get; set; }
-
-    /// <summary>
-    /// The near clip distance.
-    /// </summary>
-    public double Near { get; set; }
-
-    /// <summary>
-    /// The right clip plane.
-    /// </summary>
-    public double Right { get; set; }
-
-    /// <summary>
-    /// The top clip plane.
-    /// </summary>
-    public double Top { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixOrthographicOptions.
-    /// </summary>
-    public MathMatrixOrthographicOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixOrthographicOptions with positional values.
-    /// </summary>
-    public MathMatrixOrthographicOptions(double Left, double Right, double Bottom, double Top, double Near, double Far)
-    {
-        this.Left = Left;
-        this.Right = Right;
-        this.Bottom = Bottom;
-        this.Top = Top;
-        this.Near = Near;
-        this.Far = Far;
-    }
-}
-
-/// <summary>
-/// Build a right-handed perspective projection matrix.
-/// </summary>
-public sealed class MathMatrixPerspectiveOptions
-{
-    /// <summary>
-    /// The aspect ratio (width / height).
-    /// </summary>
-    public double Aspect { get; set; }
-
-    /// <summary>
-    /// The far clip distance.
-    /// </summary>
-    public double Far { get; set; }
-
-    /// <summary>
-    /// The vertical field of view in radians.
-    /// </summary>
-    public double FovY { get; set; }
-
-    /// <summary>
-    /// The near clip distance.
-    /// </summary>
-    public double Near { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixPerspectiveOptions.
-    /// </summary>
-    public MathMatrixPerspectiveOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixPerspectiveOptions with positional values.
-    /// </summary>
-    public MathMatrixPerspectiveOptions(double FovY, double Aspect, double Near, double Far)
-    {
-        this.FovY = FovY;
-        this.Aspect = Aspect;
-        this.Near = Near;
-        this.Far = Far;
-    }
-}
-
-/// <summary>
-/// Build a rotation matrix around the X axis (radians).
-/// </summary>
-public sealed class MathMatrixRotationXOptions
-{
-    /// <summary>
-    /// The rotation angle in radians.
-    /// </summary>
-    public double Angle { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationXOptions.
-    /// </summary>
-    public MathMatrixRotationXOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationXOptions with positional values.
-    /// </summary>
-    public MathMatrixRotationXOptions(double Angle)
-    {
-        this.Angle = Angle;
-    }
-}
-
-/// <summary>
-/// Build a rotation matrix around the Y axis (radians).
-/// </summary>
-public sealed class MathMatrixRotationYOptions
-{
-    /// <summary>
-    /// The rotation angle in radians.
-    /// </summary>
-    public double Angle { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationYOptions.
-    /// </summary>
-    public MathMatrixRotationYOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationYOptions with positional values.
-    /// </summary>
-    public MathMatrixRotationYOptions(double Angle)
-    {
-        this.Angle = Angle;
-    }
-}
-
-/// <summary>
-/// Build a rotation matrix around the Z axis (radians).
-/// </summary>
-public sealed class MathMatrixRotationZOptions
-{
-    /// <summary>
-    /// The rotation angle in radians.
-    /// </summary>
-    public double Angle { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationZOptions.
-    /// </summary>
-    public MathMatrixRotationZOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixRotationZOptions with positional values.
-    /// </summary>
-    public MathMatrixRotationZOptions(double Angle)
-    {
-        this.Angle = Angle;
-    }
-}
-
-/// <summary>
-/// Build a scale matrix.
-/// </summary>
-public sealed class MathMatrixScaleOptions
-{
-    /// <summary>
-    /// The per-axis scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixScaleOptions.
-    /// </summary>
-    public MathMatrixScaleOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixScaleOptions with positional values.
-    /// </summary>
-    public MathMatrixScaleOptions(Vector3 Scale)
-    {
-        this.Scale = Scale;
-    }
-}
-
-/// <summary>
-/// Project a 3D point through a 4x4 matrix.
-/// </summary>
-public sealed class MathMatrixTransformPointOptions
-{
-    /// <summary>
-    /// The transform matrix.
-    /// </summary>
-    public Matrix4 Matrix { get; set; }
-
-    /// <summary>
-    /// The point to transform.
-    /// </summary>
-    public Vector3 Point { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransformPointOptions.
-    /// </summary>
-    public MathMatrixTransformPointOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransformPointOptions with positional values.
-    /// </summary>
-    public MathMatrixTransformPointOptions(Matrix4 Matrix, Vector3 Point)
-    {
-        this.Matrix = Matrix;
-        this.Point = Point;
-    }
-}
-
-/// <summary>
-/// Transform a 4D vector by a 4x4 matrix.
-/// </summary>
-public sealed class MathMatrixTransformVectorOptions
-{
-    /// <summary>
-    /// The transform matrix.
-    /// </summary>
-    public Matrix4 Matrix { get; set; }
-
-    /// <summary>
-    /// The vector to transform.
-    /// </summary>
-    public Vector4 Vector { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransformVectorOptions.
-    /// </summary>
-    public MathMatrixTransformVectorOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransformVectorOptions with positional values.
-    /// </summary>
-    public MathMatrixTransformVectorOptions(Matrix4 Matrix, Vector4 Vector)
-    {
-        this.Matrix = Matrix;
-        this.Vector = Vector;
-    }
-}
-
-/// <summary>
-/// Build a translation matrix.
-/// </summary>
-public sealed class MathMatrixTranslationOptions
-{
-    /// <summary>
-    /// The translation vector.
-    /// </summary>
-    public Vector3 Translation { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTranslationOptions.
-    /// </summary>
-    public MathMatrixTranslationOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTranslationOptions with positional values.
-    /// </summary>
-    public MathMatrixTranslationOptions(Vector3 Translation)
-    {
-        this.Translation = Translation;
-    }
-}
-
-/// <summary>
-/// Transpose a 4x4 matrix.
-/// </summary>
-public sealed class MathMatrixTransposeOptions
-{
-    /// <summary>
-    /// The matrix to transpose.
-    /// </summary>
-    public Matrix4 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransposeOptions.
-    /// </summary>
-    public MathMatrixTransposeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathMatrixTransposeOptions with positional values.
-    /// </summary>
-    public MathMatrixTransposeOptions(Matrix4 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
 /// Return the larger of two scalars.
 /// </summary>
 public sealed class MathMaxOptions
@@ -14437,294 +14235,6 @@ public sealed class MathPowOptions
     {
         this.A = A;
         this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the conjugate of a quaternion.
-/// </summary>
-public sealed class MathQuaternionConjugateOptions
-{
-    /// <summary>
-    /// The input quaternion.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionConjugateOptions.
-    /// </summary>
-    public MathQuaternionConjugateOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionConjugateOptions with positional values.
-    /// </summary>
-    public MathQuaternionConjugateOptions(Quaternion Quaternion)
-    {
-        this.Quaternion = Quaternion;
-    }
-}
-
-/// <summary>
-/// Compute the dot product of two quaternions.
-/// </summary>
-public sealed class MathQuaternionDotOptions
-{
-    /// <summary>
-    /// The first quaternion.
-    /// </summary>
-    public Quaternion A { get; set; }
-
-    /// <summary>
-    /// The second quaternion.
-    /// </summary>
-    public Quaternion B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionDotOptions.
-    /// </summary>
-    public MathQuaternionDotOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionDotOptions with positional values.
-    /// </summary>
-    public MathQuaternionDotOptions(Quaternion A, Quaternion B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Build a quaternion from an axis and an angle (radians).
-/// </summary>
-public sealed class MathQuaternionFromAxisAngleOptions
-{
-    /// <summary>
-    /// The rotation angle in radians.
-    /// </summary>
-    public double Angle { get; set; }
-
-    /// <summary>
-    /// The rotation axis.
-    /// </summary>
-    public Vector3 Axis { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionFromAxisAngleOptions.
-    /// </summary>
-    public MathQuaternionFromAxisAngleOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionFromAxisAngleOptions with positional values.
-    /// </summary>
-    public MathQuaternionFromAxisAngleOptions(Vector3 Axis, double Angle)
-    {
-        this.Axis = Axis;
-        this.Angle = Angle;
-    }
-}
-
-/// <summary>
-/// Build a quaternion from intrinsic XYZ Euler angles (radians).
-/// </summary>
-public sealed class MathQuaternionFromEulerOptions
-{
-    /// <summary>
-    /// The X rotation in radians.
-    /// </summary>
-    public double X { get; set; }
-
-    /// <summary>
-    /// The Y rotation in radians.
-    /// </summary>
-    public double Y { get; set; }
-
-    /// <summary>
-    /// The Z rotation in radians.
-    /// </summary>
-    public double Z { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionFromEulerOptions.
-    /// </summary>
-    public MathQuaternionFromEulerOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionFromEulerOptions with positional values.
-    /// </summary>
-    public MathQuaternionFromEulerOptions(double X, double Y, double Z)
-    {
-        this.X = X;
-        this.Y = Y;
-        this.Z = Z;
-    }
-}
-
-/// <summary>
-/// Return the length of a quaternion.
-/// </summary>
-public sealed class MathQuaternionLengthOptions
-{
-    /// <summary>
-    /// The input quaternion.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionLengthOptions.
-    /// </summary>
-    public MathQuaternionLengthOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionLengthOptions with positional values.
-    /// </summary>
-    public MathQuaternionLengthOptions(Quaternion Quaternion)
-    {
-        this.Quaternion = Quaternion;
-    }
-}
-
-/// <summary>
-/// Multiply two quaternions.
-/// </summary>
-public sealed class MathQuaternionMultiplyOptions
-{
-    /// <summary>
-    /// The left quaternion.
-    /// </summary>
-    public Quaternion A { get; set; }
-
-    /// <summary>
-    /// The right quaternion.
-    /// </summary>
-    public Quaternion B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionMultiplyOptions.
-    /// </summary>
-    public MathQuaternionMultiplyOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionMultiplyOptions with positional values.
-    /// </summary>
-    public MathQuaternionMultiplyOptions(Quaternion A, Quaternion B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Normalize a quaternion to unit length.
-/// </summary>
-public sealed class MathQuaternionNormalizeOptions
-{
-    /// <summary>
-    /// The quaternion to normalize.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionNormalizeOptions.
-    /// </summary>
-    public MathQuaternionNormalizeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionNormalizeOptions with positional values.
-    /// </summary>
-    public MathQuaternionNormalizeOptions(Quaternion Quaternion)
-    {
-        this.Quaternion = Quaternion;
-    }
-}
-
-/// <summary>
-/// Rotate a 3D vector by a quaternion.
-/// </summary>
-public sealed class MathQuaternionRotateVectorOptions
-{
-    /// <summary>
-    /// The rotation quaternion.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// The vector to rotate.
-    /// </summary>
-    public Vector3 Vector { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionRotateVectorOptions.
-    /// </summary>
-    public MathQuaternionRotateVectorOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionRotateVectorOptions with positional values.
-    /// </summary>
-    public MathQuaternionRotateVectorOptions(Quaternion Quaternion, Vector3 Vector)
-    {
-        this.Quaternion = Quaternion;
-        this.Vector = Vector;
-    }
-}
-
-/// <summary>
-/// Spherically interpolate between two quaternions.
-/// </summary>
-public sealed class MathQuaternionSlerpOptions
-{
-    /// <summary>
-    /// The quaternion at `t = 0`.
-    /// </summary>
-    public Quaternion A { get; set; }
-
-    /// <summary>
-    /// The quaternion at `t = 1`.
-    /// </summary>
-    public Quaternion B { get; set; }
-
-    /// <summary>
-    /// The interpolation factor.
-    /// </summary>
-    public double T { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionSlerpOptions.
-    /// </summary>
-    public MathQuaternionSlerpOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionSlerpOptions with positional values.
-    /// </summary>
-    public MathQuaternionSlerpOptions(Quaternion A, Quaternion B, double T)
-    {
-        this.A = A;
-        this.B = B;
-        this.T = T;
-    }
-}
-
-/// <summary>
-/// Convert a quaternion to a rotation matrix.
-/// </summary>
-public sealed class MathQuaternionToMatrixOptions
-{
-    /// <summary>
-    /// The quaternion to convert.
-    /// </summary>
-    public Quaternion Quaternion { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionToMatrixOptions.
-    /// </summary>
-    public MathQuaternionToMatrixOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathQuaternionToMatrixOptions with positional values.
-    /// </summary>
-    public MathQuaternionToMatrixOptions(Quaternion Quaternion)
-    {
-        this.Quaternion = Quaternion;
     }
 }
 
@@ -14963,263 +14473,149 @@ public sealed class MathTruncOptions
 }
 
 /// <summary>
-/// Add two 2D vectors.
+/// Compute the determinant of a 4x4 matrix.
 /// </summary>
-public sealed class MathVec2AddOptions
+public sealed class Matrix4DeterminantOptions
 {
     /// <summary>
-    /// The first 2D vector.
+    /// The input matrix.
     /// </summary>
-    public Vector2 A { get; set; }
+    public Matrix4 Value { get; set; }
 
     /// <summary>
-    /// The second 2D vector.
+    /// Initializes a new instance of Matrix4DeterminantOptions.
     /// </summary>
-    public Vector2 B { get; set; }
+    public Matrix4DeterminantOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2AddOptions.
+    /// Initializes a new instance of Matrix4DeterminantOptions with positional values.
     /// </summary>
-    public MathVec2AddOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2AddOptions with positional values.
-    /// </summary>
-    public MathVec2AddOptions(Vector2 A, Vector2 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the distance between two 2D vectors.
-/// </summary>
-public sealed class MathVec2DistanceOptions
-{
-    /// <summary>
-    /// The first 2D vector.
-    /// </summary>
-    public Vector2 A { get; set; }
-
-    /// <summary>
-    /// The second 2D vector.
-    /// </summary>
-    public Vector2 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2DistanceOptions.
-    /// </summary>
-    public MathVec2DistanceOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2DistanceOptions with positional values.
-    /// </summary>
-    public MathVec2DistanceOptions(Vector2 A, Vector2 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Compute the dot product of two 2D vectors.
-/// </summary>
-public sealed class MathVec2DotOptions
-{
-    /// <summary>
-    /// The first 2D vector.
-    /// </summary>
-    public Vector2 A { get; set; }
-
-    /// <summary>
-    /// The second 2D vector.
-    /// </summary>
-    public Vector2 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2DotOptions.
-    /// </summary>
-    public MathVec2DotOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2DotOptions with positional values.
-    /// </summary>
-    public MathVec2DotOptions(Vector2 A, Vector2 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the length of a 2D vector.
-/// </summary>
-public sealed class MathVec2LengthOptions
-{
-    /// <summary>
-    /// The input vector.
-    /// </summary>
-    public Vector2 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2LengthOptions.
-    /// </summary>
-    public MathVec2LengthOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2LengthOptions with positional values.
-    /// </summary>
-    public MathVec2LengthOptions(Vector2 Value)
+    public Matrix4DeterminantOptions(Matrix4 Value)
     {
         this.Value = Value;
     }
 }
 
 /// <summary>
-/// Return the squared length of a 2D vector.
+/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 /// </summary>
-public sealed class MathVec2LengthSquaredOptions
+public sealed class Matrix4FromEulerOptions
 {
     /// <summary>
-    /// The input vector.
+    /// The X rotation in radians.
     /// </summary>
-    public Vector2 Value { get; set; }
+    public double X { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2LengthSquaredOptions.
+    /// The Y rotation in radians.
     /// </summary>
-    public MathVec2LengthSquaredOptions() { }
+    public double Y { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2LengthSquaredOptions with positional values.
+    /// The Z rotation in radians.
     /// </summary>
-    public MathVec2LengthSquaredOptions(Vector2 Value)
+    public double Z { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4FromEulerOptions.
+    /// </summary>
+    public Matrix4FromEulerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4FromEulerOptions with positional values.
+    /// </summary>
+    public Matrix4FromEulerOptions(double X, double Y, double Z)
     {
-        this.Value = Value;
+        this.X = X;
+        this.Y = Y;
+        this.Z = Z;
     }
 }
 
 /// <summary>
-/// Linearly interpolate between two 2D vectors.
+/// Convert a quaternion to a rotation matrix.
 /// </summary>
-public sealed class MathVec2LerpOptions
+public sealed class Matrix4FromQuaternionOptions
 {
     /// <summary>
-    /// The vector at `t = 0`.
+    /// The quaternion to convert.
     /// </summary>
-    public Vector2 A { get; set; }
+    public Quaternion Quaternion { get; set; }
 
     /// <summary>
-    /// The vector at `t = 1`.
+    /// Initializes a new instance of Matrix4FromQuaternionOptions.
     /// </summary>
-    public Vector2 B { get; set; }
+    public Matrix4FromQuaternionOptions() { }
 
     /// <summary>
-    /// The interpolation factor.
+    /// Initializes a new instance of Matrix4FromQuaternionOptions with positional values.
     /// </summary>
-    public double T { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2LerpOptions.
-    /// </summary>
-    public MathVec2LerpOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2LerpOptions with positional values.
-    /// </summary>
-    public MathVec2LerpOptions(Vector2 A, Vector2 B, double T)
+    public Matrix4FromQuaternionOptions(Quaternion Quaternion)
     {
-        this.A = A;
-        this.B = B;
-        this.T = T;
+        this.Quaternion = Quaternion;
     }
 }
 
 /// <summary>
-/// Return the component-wise maximum of two 2D vectors.
+/// Build a right-handed look-at view matrix.
 /// </summary>
-public sealed class MathVec2MaxOptions
+public sealed class Matrix4LookAtOptions
 {
     /// <summary>
-    /// The first 2D vector.
+    /// The eye position.
     /// </summary>
-    public Vector2 A { get; set; }
+    public Vector3 Eye { get; set; }
 
     /// <summary>
-    /// The second 2D vector.
+    /// The look-at target.
     /// </summary>
-    public Vector2 B { get; set; }
+    public Vector3 Target { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2MaxOptions.
+    /// The up vector.
     /// </summary>
-    public MathVec2MaxOptions() { }
+    public Vector3 Up { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2MaxOptions with positional values.
+    /// Initializes a new instance of Matrix4LookAtOptions.
     /// </summary>
-    public MathVec2MaxOptions(Vector2 A, Vector2 B)
+    public Matrix4LookAtOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4LookAtOptions with positional values.
+    /// </summary>
+    public Matrix4LookAtOptions(Vector3 Eye, Vector3 Target, Vector3 Up)
     {
-        this.A = A;
-        this.B = B;
+        this.Eye = Eye;
+        this.Target = Target;
+        this.Up = Up;
     }
 }
 
 /// <summary>
-/// Return the component-wise minimum of two 2D vectors.
+/// Multiply two 4x4 matrices.
 /// </summary>
-public sealed class MathVec2MinOptions
+public sealed class Matrix4MultiplyOptions
 {
     /// <summary>
-    /// The first 2D vector.
+    /// The left matrix.
     /// </summary>
-    public Vector2 A { get; set; }
+    public Matrix4 A { get; set; }
 
     /// <summary>
-    /// The second 2D vector.
+    /// The right matrix.
     /// </summary>
-    public Vector2 B { get; set; }
+    public Matrix4 B { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2MinOptions.
+    /// Initializes a new instance of Matrix4MultiplyOptions.
     /// </summary>
-    public MathVec2MinOptions() { }
+    public Matrix4MultiplyOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2MinOptions with positional values.
+    /// Initializes a new instance of Matrix4MultiplyOptions with positional values.
     /// </summary>
-    public MathVec2MinOptions(Vector2 A, Vector2 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Multiply two 2D vectors component-wise.
-/// </summary>
-public sealed class MathVec2MultiplyOptions
-{
-    /// <summary>
-    /// The first 2D vector.
-    /// </summary>
-    public Vector2 A { get; set; }
-
-    /// <summary>
-    /// The second 2D vector.
-    /// </summary>
-    public Vector2 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2MultiplyOptions.
-    /// </summary>
-    public MathVec2MultiplyOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2MultiplyOptions with positional values.
-    /// </summary>
-    public MathVec2MultiplyOptions(Vector2 A, Vector2 B)
+    public Matrix4MultiplyOptions(Matrix4 A, Matrix4 B)
     {
         this.A = A;
         this.B = B;
@@ -15227,671 +14623,314 @@ public sealed class MathVec2MultiplyOptions
 }
 
 /// <summary>
-/// Negate a 2D vector.
+/// Build a right-handed orthographic projection matrix.
 /// </summary>
-public sealed class MathVec2NegateOptions
+public sealed class Matrix4OrthographicOptions
 {
     /// <summary>
-    /// The vector to negate.
+    /// The bottom clip plane.
     /// </summary>
-    public Vector2 Value { get; set; }
+    public double Bottom { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2NegateOptions.
+    /// The far clip distance.
     /// </summary>
-    public MathVec2NegateOptions() { }
+    public double Far { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2NegateOptions with positional values.
+    /// The left clip plane.
     /// </summary>
-    public MathVec2NegateOptions(Vector2 Value)
+    public double Left { get; set; }
+
+    /// <summary>
+    /// The near clip distance.
+    /// </summary>
+    public double Near { get; set; }
+
+    /// <summary>
+    /// The right clip plane.
+    /// </summary>
+    public double Right { get; set; }
+
+    /// <summary>
+    /// The top clip plane.
+    /// </summary>
+    public double Top { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4OrthographicOptions.
+    /// </summary>
+    public Matrix4OrthographicOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4OrthographicOptions with positional values.
+    /// </summary>
+    public Matrix4OrthographicOptions(double Left, double Right, double Bottom, double Top, double Near, double Far)
     {
-        this.Value = Value;
+        this.Left = Left;
+        this.Right = Right;
+        this.Bottom = Bottom;
+        this.Top = Top;
+        this.Near = Near;
+        this.Far = Far;
     }
 }
 
 /// <summary>
-/// Normalize a 2D vector to unit length.
+/// Build a right-handed perspective projection matrix.
 /// </summary>
-public sealed class MathVec2NormalizeOptions
+public sealed class Matrix4PerspectiveOptions
 {
     /// <summary>
-    /// The vector to normalize.
+    /// The aspect ratio (width / height).
     /// </summary>
-    public Vector2 Value { get; set; }
+    public double Aspect { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2NormalizeOptions.
+    /// The far clip distance.
     /// </summary>
-    public MathVec2NormalizeOptions() { }
+    public double Far { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2NormalizeOptions with positional values.
+    /// The vertical field of view in radians.
     /// </summary>
-    public MathVec2NormalizeOptions(Vector2 Value)
+    public double FovY { get; set; }
+
+    /// <summary>
+    /// The near clip distance.
+    /// </summary>
+    public double Near { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4PerspectiveOptions.
+    /// </summary>
+    public Matrix4PerspectiveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4PerspectiveOptions with positional values.
+    /// </summary>
+    public Matrix4PerspectiveOptions(double FovY, double Aspect, double Near, double Far)
     {
-        this.Value = Value;
+        this.FovY = FovY;
+        this.Aspect = Aspect;
+        this.Near = Near;
+        this.Far = Far;
     }
 }
 
 /// <summary>
-/// Return a 2D vector rotated 90 degrees counter-clockwise.
+/// Build a rotation matrix around the X axis (radians).
 /// </summary>
-public sealed class MathVec2PerpendicularOptions
+public sealed class Matrix4RotationXOptions
 {
     /// <summary>
-    /// The input vector.
+    /// The rotation angle in radians.
     /// </summary>
-    public Vector2 Value { get; set; }
+    public double Angle { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2PerpendicularOptions.
+    /// Initializes a new instance of Matrix4RotationXOptions.
     /// </summary>
-    public MathVec2PerpendicularOptions() { }
+    public Matrix4RotationXOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2PerpendicularOptions with positional values.
+    /// Initializes a new instance of Matrix4RotationXOptions with positional values.
     /// </summary>
-    public MathVec2PerpendicularOptions(Vector2 Value)
+    public Matrix4RotationXOptions(double Angle)
     {
-        this.Value = Value;
+        this.Angle = Angle;
     }
 }
 
 /// <summary>
-/// Reflect a 2D vector about a normal.
+/// Build a rotation matrix around the Y axis (radians).
 /// </summary>
-public sealed class MathVec2ReflectOptions
+public sealed class Matrix4RotationYOptions
 {
     /// <summary>
-    /// The reflection normal.
+    /// The rotation angle in radians.
     /// </summary>
-    public Vector2 Normal { get; set; }
+    public double Angle { get; set; }
 
     /// <summary>
-    /// The vector to reflect.
+    /// Initializes a new instance of Matrix4RotationYOptions.
     /// </summary>
-    public Vector2 Vector { get; set; }
+    public Matrix4RotationYOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2ReflectOptions.
+    /// Initializes a new instance of Matrix4RotationYOptions with positional values.
     /// </summary>
-    public MathVec2ReflectOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2ReflectOptions with positional values.
-    /// </summary>
-    public MathVec2ReflectOptions(Vector2 Vector, Vector2 Normal)
+    public Matrix4RotationYOptions(double Angle)
     {
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a rotation matrix around the Z axis (radians).
+/// </summary>
+public sealed class Matrix4RotationZOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4RotationZOptions.
+    /// </summary>
+    public Matrix4RotationZOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4RotationZOptions with positional values.
+    /// </summary>
+    public Matrix4RotationZOptions(double Angle)
+    {
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a scale matrix.
+/// </summary>
+public sealed class Matrix4ScaleOptions
+{
+    /// <summary>
+    /// The per-axis scale.
+    /// </summary>
+    public Vector3 Scale { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4ScaleOptions.
+    /// </summary>
+    public Matrix4ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4ScaleOptions with positional values.
+    /// </summary>
+    public Matrix4ScaleOptions(Vector3 Scale)
+    {
+        this.Scale = Scale;
+    }
+}
+
+/// <summary>
+/// Project a 3D point through a 4x4 matrix.
+/// </summary>
+public sealed class Matrix4TransformPointOptions
+{
+    /// <summary>
+    /// The transform matrix.
+    /// </summary>
+    public Matrix4 Matrix { get; set; }
+
+    /// <summary>
+    /// The point to transform.
+    /// </summary>
+    public Vector3 Point { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4TransformPointOptions.
+    /// </summary>
+    public Matrix4TransformPointOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4TransformPointOptions with positional values.
+    /// </summary>
+    public Matrix4TransformPointOptions(Matrix4 Matrix, Vector3 Point)
+    {
+        this.Matrix = Matrix;
+        this.Point = Point;
+    }
+}
+
+/// <summary>
+/// Transform a 4D vector by a 4x4 matrix.
+/// </summary>
+public sealed class Matrix4TransformVectorOptions
+{
+    /// <summary>
+    /// The transform matrix.
+    /// </summary>
+    public Matrix4 Matrix { get; set; }
+
+    /// <summary>
+    /// The vector to transform.
+    /// </summary>
+    public Vector4 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4TransformVectorOptions.
+    /// </summary>
+    public Matrix4TransformVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Matrix4TransformVectorOptions with positional values.
+    /// </summary>
+    public Matrix4TransformVectorOptions(Matrix4 Matrix, Vector4 Vector)
+    {
+        this.Matrix = Matrix;
         this.Vector = Vector;
-        this.Normal = Normal;
     }
 }
 
 /// <summary>
-/// Scale a 2D vector by a scalar.
+/// Build a translation matrix.
 /// </summary>
-public sealed class MathVec2ScaleOptions
+public sealed class Matrix4TranslationOptions
 {
     /// <summary>
-    /// The scale factor.
+    /// The translation vector.
     /// </summary>
-    public double Factor { get; set; }
+    public Vector3 Translation { get; set; }
 
     /// <summary>
-    /// The vector to scale.
+    /// Initializes a new instance of Matrix4TranslationOptions.
     /// </summary>
-    public Vector2 Value { get; set; }
+    public Matrix4TranslationOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2ScaleOptions.
+    /// Initializes a new instance of Matrix4TranslationOptions with positional values.
     /// </summary>
-    public MathVec2ScaleOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2ScaleOptions with positional values.
-    /// </summary>
-    public MathVec2ScaleOptions(Vector2 Value, double Factor)
+    public Matrix4TranslationOptions(Vector3 Translation)
     {
-        this.Value = Value;
-        this.Factor = Factor;
+        this.Translation = Translation;
     }
 }
 
 /// <summary>
-/// Subtract two 2D vectors.
+/// Transpose a 4x4 matrix.
 /// </summary>
-public sealed class MathVec2SubtractOptions
+public sealed class Matrix4TransposeOptions
 {
     /// <summary>
-    /// The first 2D vector.
+    /// The matrix to transpose.
     /// </summary>
-    public Vector2 A { get; set; }
+    public Matrix4 Value { get; set; }
 
     /// <summary>
-    /// The second 2D vector.
+    /// Initializes a new instance of Matrix4TransposeOptions.
     /// </summary>
-    public Vector2 B { get; set; }
+    public Matrix4TransposeOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathVec2SubtractOptions.
+    /// Initializes a new instance of Matrix4TransposeOptions with positional values.
     /// </summary>
-    public MathVec2SubtractOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec2SubtractOptions with positional values.
-    /// </summary>
-    public MathVec2SubtractOptions(Vector2 A, Vector2 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Add two 3D vectors.
-/// </summary>
-public sealed class MathVec3AddOptions
-{
-    /// <summary>
-    /// The first 3D vector.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The second 3D vector.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3AddOptions.
-    /// </summary>
-    public MathVec3AddOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3AddOptions with positional values.
-    /// </summary>
-    public MathVec3AddOptions(Vector3 A, Vector3 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Compute the cross product of two 3D vectors.
-/// </summary>
-public sealed class MathVec3CrossOptions
-{
-    /// <summary>
-    /// The first 3D vector.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The second 3D vector.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3CrossOptions.
-    /// </summary>
-    public MathVec3CrossOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3CrossOptions with positional values.
-    /// </summary>
-    public MathVec3CrossOptions(Vector3 A, Vector3 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Compute the dot product of two 3D vectors.
-/// </summary>
-public sealed class MathVec3DotOptions
-{
-    /// <summary>
-    /// The first 3D vector.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The second 3D vector.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3DotOptions.
-    /// </summary>
-    public MathVec3DotOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3DotOptions with positional values.
-    /// </summary>
-    public MathVec3DotOptions(Vector3 A, Vector3 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the length of a 3D vector.
-/// </summary>
-public sealed class MathVec3LengthOptions
-{
-    /// <summary>
-    /// The input vector.
-    /// </summary>
-    public Vector3 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3LengthOptions.
-    /// </summary>
-    public MathVec3LengthOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3LengthOptions with positional values.
-    /// </summary>
-    public MathVec3LengthOptions(Vector3 Value)
+    public Matrix4TransposeOptions(Matrix4 Value)
     {
         this.Value = Value;
     }
 }
 
 /// <summary>
-/// Linearly interpolate between two 3D vectors.
-/// </summary>
-public sealed class MathVec3LerpOptions
-{
-    /// <summary>
-    /// The vector at `t = 0`.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The vector at `t = 1`.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// The interpolation factor.
-    /// </summary>
-    public double T { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3LerpOptions.
-    /// </summary>
-    public MathVec3LerpOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3LerpOptions with positional values.
-    /// </summary>
-    public MathVec3LerpOptions(Vector3 A, Vector3 B, double T)
-    {
-        this.A = A;
-        this.B = B;
-        this.T = T;
-    }
-}
-
-/// <summary>
-/// Multiply two 3D vectors component-wise.
-/// </summary>
-public sealed class MathVec3MultiplyOptions
-{
-    /// <summary>
-    /// The first 3D vector.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The second 3D vector.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3MultiplyOptions.
-    /// </summary>
-    public MathVec3MultiplyOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3MultiplyOptions with positional values.
-    /// </summary>
-    public MathVec3MultiplyOptions(Vector3 A, Vector3 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Negate a 3D vector.
-/// </summary>
-public sealed class MathVec3NegateOptions
-{
-    /// <summary>
-    /// The vector to negate.
-    /// </summary>
-    public Vector3 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3NegateOptions.
-    /// </summary>
-    public MathVec3NegateOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3NegateOptions with positional values.
-    /// </summary>
-    public MathVec3NegateOptions(Vector3 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Normalize a 3D vector to unit length.
-/// </summary>
-public sealed class MathVec3NormalizeOptions
-{
-    /// <summary>
-    /// The vector to normalize.
-    /// </summary>
-    public Vector3 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3NormalizeOptions.
-    /// </summary>
-    public MathVec3NormalizeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3NormalizeOptions with positional values.
-    /// </summary>
-    public MathVec3NormalizeOptions(Vector3 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Scale a 3D vector by a scalar.
-/// </summary>
-public sealed class MathVec3ScaleOptions
-{
-    /// <summary>
-    /// The scale factor.
-    /// </summary>
-    public double Factor { get; set; }
-
-    /// <summary>
-    /// The vector to scale.
-    /// </summary>
-    public Vector3 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3ScaleOptions.
-    /// </summary>
-    public MathVec3ScaleOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3ScaleOptions with positional values.
-    /// </summary>
-    public MathVec3ScaleOptions(Vector3 Value, double Factor)
-    {
-        this.Value = Value;
-        this.Factor = Factor;
-    }
-}
-
-/// <summary>
-/// Subtract two 3D vectors.
-/// </summary>
-public sealed class MathVec3SubtractOptions
-{
-    /// <summary>
-    /// The first 3D vector.
-    /// </summary>
-    public Vector3 A { get; set; }
-
-    /// <summary>
-    /// The second 3D vector.
-    /// </summary>
-    public Vector3 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3SubtractOptions.
-    /// </summary>
-    public MathVec3SubtractOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3SubtractOptions with positional values.
-    /// </summary>
-    public MathVec3SubtractOptions(Vector3 A, Vector3 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the XY components of a 3D vector.
-/// </summary>
-public sealed class MathVec3XyOptions
-{
-    /// <summary>
-    /// The input vector.
-    /// </summary>
-    public Vector3 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3XyOptions.
-    /// </summary>
-    public MathVec3XyOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec3XyOptions with positional values.
-    /// </summary>
-    public MathVec3XyOptions(Vector3 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Add two 4D vectors.
-/// </summary>
-public sealed class MathVec4AddOptions
-{
-    /// <summary>
-    /// The first 4D vector.
-    /// </summary>
-    public Vector4 A { get; set; }
-
-    /// <summary>
-    /// The second 4D vector.
-    /// </summary>
-    public Vector4 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4AddOptions.
-    /// </summary>
-    public MathVec4AddOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4AddOptions with positional values.
-    /// </summary>
-    public MathVec4AddOptions(Vector4 A, Vector4 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Compute the dot product of two 4D vectors.
-/// </summary>
-public sealed class MathVec4DotOptions
-{
-    /// <summary>
-    /// The first 4D vector.
-    /// </summary>
-    public Vector4 A { get; set; }
-
-    /// <summary>
-    /// The second 4D vector.
-    /// </summary>
-    public Vector4 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4DotOptions.
-    /// </summary>
-    public MathVec4DotOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4DotOptions with positional values.
-    /// </summary>
-    public MathVec4DotOptions(Vector4 A, Vector4 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Return the length of a 4D vector.
-/// </summary>
-public sealed class MathVec4LengthOptions
-{
-    /// <summary>
-    /// The input vector.
-    /// </summary>
-    public Vector4 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4LengthOptions.
-    /// </summary>
-    public MathVec4LengthOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4LengthOptions with positional values.
-    /// </summary>
-    public MathVec4LengthOptions(Vector4 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Normalize a 4D vector to unit length.
-/// </summary>
-public sealed class MathVec4NormalizeOptions
-{
-    /// <summary>
-    /// The vector to normalize.
-    /// </summary>
-    public Vector4 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4NormalizeOptions.
-    /// </summary>
-    public MathVec4NormalizeOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4NormalizeOptions with positional values.
-    /// </summary>
-    public MathVec4NormalizeOptions(Vector4 Value)
-    {
-        this.Value = Value;
-    }
-}
-
-/// <summary>
-/// Scale a 4D vector by a scalar.
-/// </summary>
-public sealed class MathVec4ScaleOptions
-{
-    /// <summary>
-    /// The scale factor.
-    /// </summary>
-    public double Factor { get; set; }
-
-    /// <summary>
-    /// The vector to scale.
-    /// </summary>
-    public Vector4 Value { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4ScaleOptions.
-    /// </summary>
-    public MathVec4ScaleOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4ScaleOptions with positional values.
-    /// </summary>
-    public MathVec4ScaleOptions(Vector4 Value, double Factor)
-    {
-        this.Value = Value;
-        this.Factor = Factor;
-    }
-}
-
-/// <summary>
-/// Subtract two 4D vectors.
-/// </summary>
-public sealed class MathVec4SubtractOptions
-{
-    /// <summary>
-    /// The first 4D vector.
-    /// </summary>
-    public Vector4 A { get; set; }
-
-    /// <summary>
-    /// The second 4D vector.
-    /// </summary>
-    public Vector4 B { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4SubtractOptions.
-    /// </summary>
-    public MathVec4SubtractOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of MathVec4SubtractOptions with positional values.
-    /// </summary>
-    public MathVec4SubtractOptions(Vector4 A, Vector4 B)
-    {
-        this.A = A;
-        this.B = B;
-    }
-}
-
-/// <summary>
-/// Update a 2D mesh's state, flags and geometry.
+/// Set a 2D mesh's static configuration and geometry.
 /// </summary>
 public sealed class Mesh2dConfigureOptions
 {
     /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
-    /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
 
     /// <summary>
     /// The command split threshold for `.osb` export.
@@ -15919,16 +14958,6 @@ public sealed class Mesh2dConfigureOptions
     public List<MeshFace> Faces { get; set; }
 
     /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
-
-    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -15954,11 +14983,6 @@ public sealed class Mesh2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
@@ -15967,21 +14991,6 @@ public sealed class Mesh2dConfigureOptions
     /// The mesh point channels.
     /// </summary>
     public List<Channel2d> Points { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -16001,62 +15010,26 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive)
+    public Mesh2dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -16064,12 +15037,9 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -16078,12 +15048,9 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -16093,12 +15060,9 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -16109,73 +15073,28 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -16183,19 +15102,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -16204,19 +15118,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -16226,19 +15135,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -16249,74 +15153,38 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
         this.Points = Points;
     }
@@ -16324,144 +15192,42 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
         this.Points = Points;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.TexturePath = TexturePath;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath, List<Vector2> Vertices)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath, List<Vector2> Vertices)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.TexturePath = TexturePath;
         this.Vertices = Vertices;
     }
@@ -16500,39 +15266,39 @@ public sealed class Mesh2dCreateOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dCreateOptions with positional values.
     /// </summary>
-    public Mesh2dCreateOptions(List<double> BitmapSize)
+    public Mesh2dCreateOptions(string TexturePath)
     {
-        this.BitmapSize = BitmapSize;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
-    /// </summary>
-    public Mesh2dCreateOptions(List<double> BitmapSize, string Name)
-    {
-        this.BitmapSize = BitmapSize;
-        this.Name = Name;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
-    /// </summary>
-    public Mesh2dCreateOptions(List<double> BitmapSize, string Name, OsbOrigin? Origin)
-    {
-        this.BitmapSize = BitmapSize;
-        this.Name = Name;
-        this.Origin = Origin;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
-    /// </summary>
-    public Mesh2dCreateOptions(List<double> BitmapSize, string Name, OsbOrigin? Origin, string TexturePath)
-    {
-        this.BitmapSize = BitmapSize;
-        this.Name = Name;
-        this.Origin = Origin;
         this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(string TexturePath, OsbOrigin? Origin)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dCreateOptions with positional values.
+    /// </summary>
+    public Mesh2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, List<double> BitmapSize)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.BitmapSize = BitmapSize;
     }
 }
 
@@ -16575,34 +15341,19 @@ public sealed class Mesh2dRotationFlipOptions
 }
 
 /// <summary>
-/// Update a 3D mesh's state, flags and geometry.
+/// Set a 3D mesh's static configuration and geometry.
 /// </summary>
 public sealed class Mesh3dConfigureOptions
 {
-    /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
     /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -16650,16 +15401,6 @@ public sealed class Mesh3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -16673,36 +15414,6 @@ public sealed class Mesh3dConfigureOptions
     /// The mesh point channels.
     /// </summary>
     public List<List<Keyframe3>> Points { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
 
     /// <summary>
     /// The child ordering strategy.
@@ -16737,76 +15448,37 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive)
+    public Mesh3dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -16814,13 +15486,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16829,13 +15498,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16845,13 +15511,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16862,13 +15525,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16880,13 +15540,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16899,13 +15556,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16919,13 +15573,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16940,13 +15591,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -16956,66 +15604,16 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17025,8 +15623,6 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -17034,13 +15630,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17050,8 +15643,6 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
@@ -17060,13 +15651,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17076,207 +15664,19 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
-    /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Faces = Faces;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Materials = Materials;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17286,17 +15686,9 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -17304,13 +15696,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17320,17 +15709,9 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -17339,13 +15720,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17355,17 +15733,9 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -17375,13 +15745,10 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -17391,17 +15758,9 @@ public sealed class Mesh3dConfigureOptions
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -17496,10 +15855,10 @@ public sealed class Node2dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Node2dAddChildOptions with positional values.
     /// </summary>
-    public Node2dAddChildOptions(Node2dChild Child, Node2d Node)
+    public Node2dAddChildOptions(Node2d Node, Node2dChild Child)
     {
-        this.Child = Child;
         this.Node = Node;
+        this.Child = Child;
     }
 }
 
@@ -17527,10 +15886,10 @@ public sealed class Node2dAddChildrenOptions
     /// <summary>
     /// Initializes a new instance of Node2dAddChildrenOptions with positional values.
     /// </summary>
-    public Node2dAddChildrenOptions(List<Node2dChild> Children, Node2d Node)
+    public Node2dAddChildrenOptions(Node2d Node, List<Node2dChild> Children)
     {
-        this.Children = Children;
         this.Node = Node;
+        this.Children = Children;
     }
 }
 
@@ -17567,29 +15926,29 @@ public sealed class Node2dBoundsOptions
     /// <summary>
     /// Initializes a new instance of Node2dBoundsOptions with positional values.
     /// </summary>
-    public Node2dBoundsOptions(Vector3 Size, double Time)
+    public Node2dBoundsOptions(double Time, Vector3 Size)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dBoundsOptions with positional values.
     /// </summary>
-    public Node2dBoundsOptions(Vector3 Size, double Time, Box2 Bounds)
+    public Node2dBoundsOptions(double Time, Vector3 Size, Box2 Bounds)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dBoundsOptions with positional values.
     /// </summary>
-    public Node2dBoundsOptions(Vector3 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    public Node2dBoundsOptions(double Time, Vector3 Size, Box2 Bounds, Vector2 OriginOffset)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
         this.OriginOffset = OriginOffset;
     }
@@ -17687,7 +16046,7 @@ public sealed class Node2dCommandOptions
     /// <summary>
     /// The command kind.
     /// </summary>
-    public StoryboardCommandKind Kind { get; set; }
+    public StoryboardCommandKind? Kind { get; set; }
 
     /// <summary>
     /// The parameter kind for a parameter command.
@@ -17775,7 +16134,7 @@ public sealed class Node2dCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dCommandOptions with positional values.
     /// </summary>
-    public Node2dCommandOptions(EasingValue Easing, double StartTime, double EndTime, CommandValue Start, CommandValue End, ParameterType? Parameter, StoryboardCommandKind Kind)
+    public Node2dCommandOptions(EasingValue Easing, double StartTime, double EndTime, CommandValue Start, CommandValue End, ParameterType? Parameter, StoryboardCommandKind? Kind)
     {
         this.Easing = Easing;
         this.StartTime = StartTime;
@@ -17788,15 +16147,10 @@ public sealed class Node2dCommandOptions
 }
 
 /// <summary>
-/// Update a 2D node's state and flags.
+/// Set a 2D node's static configuration (the shared object configuration plus its origin).
 /// </summary>
 public sealed class Node2dConfigureOptions
 {
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
     /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
@@ -17816,16 +16170,6 @@ public sealed class Node2dConfigureOptions
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
-
-    /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
 
     /// <summary>
     /// The osu! layer assignment.
@@ -17848,29 +16192,9 @@ public sealed class Node2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions.
@@ -17880,26 +16204,16 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor)
+    public Node2dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold)
-    {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -17907,9 +16221,8 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -17918,9 +16231,8 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -17930,57 +16242,24 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -17988,15 +16267,12 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -18005,15 +16281,12 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -18023,106 +16296,17 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Anchor = Anchor;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dConfigureOptions with positional values.
-    /// </summary>
-    public Node2dConfigureOptions(Vector2 Anchor, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Anchor = Anchor;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
     }
 }
 
@@ -18373,37 +16557,37 @@ public sealed class Node2dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
     /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing)
+    public Node2dParameterCommandOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
-    /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
     /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Node2dParameterCommandOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
+    /// </summary>
+    public Node2dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
     /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter)
+    public Node2dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
     }
@@ -18411,10 +16595,10 @@ public sealed class Node2dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
     /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter, double Start)
+    public Node2dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter, double Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
         this.Start = Start;
@@ -18423,10 +16607,10 @@ public sealed class Node2dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dParameterCommandOptions with positional values.
     /// </summary>
-    public Node2dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter, double Start, double End)
+    public Node2dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter, double Start, double End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
         this.Start = Start;
@@ -18472,50 +16656,42 @@ public sealed class Node2dScalarCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
     /// </summary>
-    public Node2dScalarCommandOptions(EasingValue Easing)
+    public Node2dScalarCommandOptions(double StartTime, double Start)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node2dScalarCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node2dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node2dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime, double Start)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
     /// </summary>
-    public Node2dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime, double Start, double End)
+    public Node2dScalarCommandOptions(double StartTime, double Start, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
+    /// </summary>
+    public Node2dScalarCommandOptions(double StartTime, double Start, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dScalarCommandOptions with positional values.
+    /// </summary>
+    public Node2dScalarCommandOptions(double StartTime, double Start, EasingValue Easing, double EndTime, double End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
         this.End = End;
     }
 }
@@ -18541,6 +16717,44 @@ public sealed class Node2dTimeRangeOptions
     public Node2dTimeRangeOptions(Node2d Node)
     {
         this.Node = Node;
+    }
+}
+
+/// <summary>
+/// A toggle command request (additive, flipH, flipV) for a 2D node.
+/// </summary>
+public sealed class Node2dToggleCommandOptions
+{
+    /// <summary>
+    /// The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+    /// </summary>
+    public double EndTime { get; set; }
+
+    /// <summary>
+    /// The time the toggle starts in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dToggleCommandOptions.
+    /// </summary>
+    public Node2dToggleCommandOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dToggleCommandOptions with positional values.
+    /// </summary>
+    public Node2dToggleCommandOptions(double StartTime)
+    {
+        this.StartTime = StartTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dToggleCommandOptions with positional values.
+    /// </summary>
+    public Node2dToggleCommandOptions(double StartTime, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
     }
 }
 
@@ -18651,50 +16865,42 @@ public sealed class Node2dVectorCommandOptions
     /// <summary>
     /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
     /// </summary>
-    public Node2dVectorCommandOptions(EasingValue Easing)
+    public Node2dVectorCommandOptions(double StartTime, Vector2 Start)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node2dVectorCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node2dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node2dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime, Vector2 Start)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
     /// </summary>
-    public Node2dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime, Vector2 Start, Vector2 End)
+    public Node2dVectorCommandOptions(double StartTime, Vector2 Start, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
+    /// </summary>
+    public Node2dVectorCommandOptions(double StartTime, Vector2 Start, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dVectorCommandOptions with positional values.
+    /// </summary>
+    public Node2dVectorCommandOptions(double StartTime, Vector2 Start, EasingValue Easing, double EndTime, Vector2 End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
         this.End = End;
     }
 }
@@ -18723,10 +16929,10 @@ public sealed class Node3dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Node3dAddChildOptions with positional values.
     /// </summary>
-    public Node3dAddChildOptions(Node3dChild Child, Node3d Node)
+    public Node3dAddChildOptions(Node3d Node, Node3dChild Child)
     {
-        this.Child = Child;
         this.Node = Node;
+        this.Child = Child;
     }
 }
 
@@ -18754,10 +16960,10 @@ public sealed class Node3dAddChildrenOptions
     /// <summary>
     /// Initializes a new instance of Node3dAddChildrenOptions with positional values.
     /// </summary>
-    public Node3dAddChildrenOptions(List<Node3dChild> Children, Node3d Node)
+    public Node3dAddChildrenOptions(Node3d Node, List<Node3dChild> Children)
     {
-        this.Children = Children;
         this.Node = Node;
+        this.Children = Children;
     }
 }
 
@@ -18794,29 +17000,29 @@ public sealed class Node3dBoundsOptions
     /// <summary>
     /// Initializes a new instance of Node3dBoundsOptions with positional values.
     /// </summary>
-    public Node3dBoundsOptions(Vector3 Size, double Time)
+    public Node3dBoundsOptions(double Time, Vector3 Size)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dBoundsOptions with positional values.
     /// </summary>
-    public Node3dBoundsOptions(Vector3 Size, double Time, Box2 Bounds)
+    public Node3dBoundsOptions(double Time, Vector3 Size, Box2 Bounds)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dBoundsOptions with positional values.
     /// </summary>
-    public Node3dBoundsOptions(Vector3 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    public Node3dBoundsOptions(double Time, Vector3 Size, Box2 Bounds, Vector2 OriginOffset)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
         this.OriginOffset = OriginOffset;
     }
@@ -18914,7 +17120,7 @@ public sealed class Node3dCommandOptions
     /// <summary>
     /// The command kind.
     /// </summary>
-    public StoryboardCommandKind Kind { get; set; }
+    public StoryboardCommandKind? Kind { get; set; }
 
     /// <summary>
     /// The parameter kind for a parameter command.
@@ -19002,7 +17208,7 @@ public sealed class Node3dCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dCommandOptions with positional values.
     /// </summary>
-    public Node3dCommandOptions(EasingValue Easing, double StartTime, double EndTime, CommandValue Start, CommandValue End, ParameterType? Parameter, StoryboardCommandKind Kind)
+    public Node3dCommandOptions(EasingValue Easing, double StartTime, double EndTime, CommandValue Start, CommandValue End, ParameterType? Parameter, StoryboardCommandKind? Kind)
     {
         this.Easing = Easing;
         this.StartTime = StartTime;
@@ -19015,7 +17221,7 @@ public sealed class Node3dCommandOptions
 }
 
 /// <summary>
-/// Update a 3D node's state and flags.
+/// Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
 /// </summary>
 public sealed class Node3dConfigureOptions
 {
@@ -19023,11 +17229,6 @@ public sealed class Node3dConfigureOptions
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -19065,16 +17266,6 @@ public sealed class Node3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -19085,36 +17276,6 @@ public sealed class Node3dConfigureOptions
     public Vector3 Pivot { get; set; }
 
     /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
-
-    /// <summary>
     /// The child ordering strategy.
     /// </summary>
     public SorterType? Sorter { get; set; }
@@ -19123,11 +17284,6 @@ public sealed class Node3dConfigureOptions
     /// The sort key used by index sorters.
     /// </summary>
     public double? SortIndex { get; set; }
-
-    /// <summary>
-    /// The texture path.
-    /// </summary>
-    public string TexturePath { get; set; }
 
     /// <summary>
     /// The painter's-algorithm depth.
@@ -19150,29 +17306,18 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -19180,10 +17325,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19192,10 +17336,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19205,10 +17348,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19219,10 +17361,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19234,10 +17375,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19250,10 +17390,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19261,53 +17400,15 @@ public sealed class Node3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19315,8 +17416,6 @@ public sealed class Node3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -19324,10 +17423,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19335,167 +17433,17 @@ public sealed class Node3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19503,16 +17451,8 @@ public sealed class Node3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -19520,10 +17460,9 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -19531,48 +17470,10 @@ public sealed class Node3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
-        this.TexturePath = TexturePath;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dConfigureOptions with positional values.
-    /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
-    {
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-        this.Sorter = Sorter;
-        this.SortIndex = SortIndex;
-        this.TexturePath = TexturePath;
         this.ZDepth = ZDepth;
     }
 }
@@ -19824,37 +17725,37 @@ public sealed class Node3dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
     /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing)
+    public Node3dParameterCommandOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
-    /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
     /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Node3dParameterCommandOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
+    /// </summary>
+    public Node3dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
     /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter)
+    public Node3dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
     }
@@ -19862,10 +17763,10 @@ public sealed class Node3dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
     /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter, double Start)
+    public Node3dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter, double Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
         this.Start = Start;
@@ -19874,10 +17775,10 @@ public sealed class Node3dParameterCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dParameterCommandOptions with positional values.
     /// </summary>
-    public Node3dParameterCommandOptions(EasingValue Easing, double StartTime, double EndTime, ParameterType? Parameter, double Start, double End)
+    public Node3dParameterCommandOptions(double StartTime, EasingValue Easing, double EndTime, ParameterType? Parameter, double Start, double End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Parameter = Parameter;
         this.Start = Start;
@@ -19923,50 +17824,42 @@ public sealed class Node3dScalarCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
     /// </summary>
-    public Node3dScalarCommandOptions(EasingValue Easing)
+    public Node3dScalarCommandOptions(double StartTime, double Start)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node3dScalarCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node3dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
-    /// </summary>
-    public Node3dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime, double Start)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
     /// </summary>
-    public Node3dScalarCommandOptions(EasingValue Easing, double StartTime, double EndTime, double Start, double End)
+    public Node3dScalarCommandOptions(double StartTime, double Start, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
+    /// </summary>
+    public Node3dScalarCommandOptions(double StartTime, double Start, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dScalarCommandOptions with positional values.
+    /// </summary>
+    public Node3dScalarCommandOptions(double StartTime, double Start, EasingValue Easing, double EndTime, double End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
         this.End = End;
     }
 }
@@ -19992,6 +17885,44 @@ public sealed class Node3dTimeRangeOptions
     public Node3dTimeRangeOptions(Node3d Node)
     {
         this.Node = Node;
+    }
+}
+
+/// <summary>
+/// A toggle command request (additive, flipH, flipV) for a 3D node.
+/// </summary>
+public sealed class Node3dToggleCommandOptions
+{
+    /// <summary>
+    /// The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+    /// </summary>
+    public double EndTime { get; set; }
+
+    /// <summary>
+    /// The time the toggle starts in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dToggleCommandOptions.
+    /// </summary>
+    public Node3dToggleCommandOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dToggleCommandOptions with positional values.
+    /// </summary>
+    public Node3dToggleCommandOptions(double StartTime)
+    {
+        this.StartTime = StartTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dToggleCommandOptions with positional values.
+    /// </summary>
+    public Node3dToggleCommandOptions(double StartTime, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.EndTime = EndTime;
     }
 }
 
@@ -20102,50 +18033,42 @@ public sealed class Node3dVectorCommandOptions
     /// <summary>
     /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
     /// </summary>
-    public Node3dVectorCommandOptions(EasingValue Easing)
+    public Node3dVectorCommandOptions(double StartTime, Vector3 Start)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node3dVectorCommandOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node3dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
-    /// </summary>
-    public Node3dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime, Vector3 Start)
-    {
-        this.Easing = Easing;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
     /// </summary>
-    public Node3dVectorCommandOptions(EasingValue Easing, double StartTime, double EndTime, Vector3 Start, Vector3 End)
+    public Node3dVectorCommandOptions(double StartTime, Vector3 Start, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
-        this.EndTime = EndTime;
         this.Start = Start;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
+    /// </summary>
+    public Node3dVectorCommandOptions(double StartTime, Vector3 Start, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dVectorCommandOptions with positional values.
+    /// </summary>
+    public Node3dVectorCommandOptions(double StartTime, Vector3 Start, EasingValue Easing, double EndTime, Vector3 End)
+    {
+        this.StartTime = StartTime;
+        this.Start = Start;
+        this.Easing = Easing;
+        this.EndTime = EndTime;
         this.End = End;
     }
 }
@@ -20310,37 +18233,37 @@ public sealed class Object2dColorOptions
     /// <summary>
     /// Initializes a new instance of Object2dColorOptions with positional values.
     /// </summary>
-    public Object2dColorOptions(EasingValue Easing)
+    public Object2dColorOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Object2dColorOptions with positional values.
-    /// </summary>
-    public Object2dColorOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dColorOptions with positional values.
     /// </summary>
-    public Object2dColorOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Object2dColorOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dColorOptions with positional values.
+    /// </summary>
+    public Object2dColorOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dColorOptions with positional values.
     /// </summary>
-    public Object2dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start)
+    public Object2dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
     }
@@ -20348,10 +18271,10 @@ public sealed class Object2dColorOptions
     /// <summary>
     /// Initializes a new instance of Object2dColorOptions with positional values.
     /// </summary>
-    public Object2dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start, Color4 End)
+    public Object2dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start, Color4 End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20360,10 +18283,10 @@ public sealed class Object2dColorOptions
     /// <summary>
     /// Initializes a new instance of Object2dColorOptions with positional values.
     /// </summary>
-    public Object2dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start, Color4 End, Color4 Color)
+    public Object2dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start, Color4 End, Color4 Color)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20372,7 +18295,9 @@ public sealed class Object2dColorOptions
 }
 
 /// <summary>
-/// Update a 2D object's initial state and flags.
+/// Set a 2D object's static configuration and return its information.
+///
+/// Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 /// </summary>
 public sealed class Object2dConfigureOptions
 {
@@ -20581,37 +18506,37 @@ public sealed class Object2dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object2dFadeOptions with positional values.
     /// </summary>
-    public Object2dFadeOptions(EasingValue Easing)
+    public Object2dFadeOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Object2dFadeOptions with positional values.
-    /// </summary>
-    public Object2dFadeOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dFadeOptions with positional values.
     /// </summary>
-    public Object2dFadeOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Object2dFadeOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dFadeOptions with positional values.
+    /// </summary>
+    public Object2dFadeOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dFadeOptions with positional values.
     /// </summary>
-    public Object2dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start)
+    public Object2dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
     }
@@ -20619,10 +18544,10 @@ public sealed class Object2dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object2dFadeOptions with positional values.
     /// </summary>
-    public Object2dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start, double? End)
+    public Object2dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start, double? End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20631,10 +18556,10 @@ public sealed class Object2dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object2dFadeOptions with positional values.
     /// </summary>
-    public Object2dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start, double? End, double? Opacity)
+    public Object2dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start, double? End, double? Opacity)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20922,37 +18847,37 @@ public sealed class Object3dColorOptions
     /// <summary>
     /// Initializes a new instance of Object3dColorOptions with positional values.
     /// </summary>
-    public Object3dColorOptions(EasingValue Easing)
+    public Object3dColorOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Object3dColorOptions with positional values.
-    /// </summary>
-    public Object3dColorOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dColorOptions with positional values.
     /// </summary>
-    public Object3dColorOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Object3dColorOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dColorOptions with positional values.
+    /// </summary>
+    public Object3dColorOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dColorOptions with positional values.
     /// </summary>
-    public Object3dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start)
+    public Object3dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
     }
@@ -20960,10 +18885,10 @@ public sealed class Object3dColorOptions
     /// <summary>
     /// Initializes a new instance of Object3dColorOptions with positional values.
     /// </summary>
-    public Object3dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start, Color4 End)
+    public Object3dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start, Color4 End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20972,10 +18897,10 @@ public sealed class Object3dColorOptions
     /// <summary>
     /// Initializes a new instance of Object3dColorOptions with positional values.
     /// </summary>
-    public Object3dColorOptions(EasingValue Easing, double StartTime, double EndTime, Color4 Start, Color4 End, Color4 Color)
+    public Object3dColorOptions(double StartTime, EasingValue Easing, double EndTime, Color4 Start, Color4 End, Color4 Color)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -20984,7 +18909,9 @@ public sealed class Object3dColorOptions
 }
 
 /// <summary>
-/// Update a 3D object's initial state and flags.
+/// Set a 3D object's static configuration and return its information.
+///
+/// Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 /// </summary>
 public sealed class Object3dConfigureOptions
 {
@@ -21193,37 +19120,37 @@ public sealed class Object3dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object3dFadeOptions with positional values.
     /// </summary>
-    public Object3dFadeOptions(EasingValue Easing)
+    public Object3dFadeOptions(double StartTime)
     {
-        this.Easing = Easing;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Object3dFadeOptions with positional values.
-    /// </summary>
-    public Object3dFadeOptions(EasingValue Easing, double StartTime)
-    {
-        this.Easing = Easing;
         this.StartTime = StartTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dFadeOptions with positional values.
     /// </summary>
-    public Object3dFadeOptions(EasingValue Easing, double StartTime, double EndTime)
+    public Object3dFadeOptions(double StartTime, EasingValue Easing)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dFadeOptions with positional values.
+    /// </summary>
+    public Object3dFadeOptions(double StartTime, EasingValue Easing, double EndTime)
+    {
+        this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dFadeOptions with positional values.
     /// </summary>
-    public Object3dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start)
+    public Object3dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
     }
@@ -21231,10 +19158,10 @@ public sealed class Object3dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object3dFadeOptions with positional values.
     /// </summary>
-    public Object3dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start, double? End)
+    public Object3dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start, double? End)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -21243,10 +19170,10 @@ public sealed class Object3dFadeOptions
     /// <summary>
     /// Initializes a new instance of Object3dFadeOptions with positional values.
     /// </summary>
-    public Object3dFadeOptions(EasingValue Easing, double StartTime, double EndTime, double? Start, double? End, double? Opacity)
+    public Object3dFadeOptions(double StartTime, EasingValue Easing, double EndTime, double? Start, double? End, double? Opacity)
     {
-        this.Easing = Easing;
         this.StartTime = StartTime;
+        this.Easing = Easing;
         this.EndTime = EndTime;
         this.Start = Start;
         this.End = End;
@@ -21464,19 +19391,19 @@ public sealed class OptimizeRequestOptions
     /// <summary>
     /// Initializes a new instance of OptimizeRequestOptions with positional values.
     /// </summary>
-    public OptimizeRequestOptions(OptimizeOptions Options, string Text)
+    public OptimizeRequestOptions(string Text, OptimizeOptions Options)
     {
-        this.Options = Options;
         this.Text = Text;
+        this.Options = Options;
     }
 
     /// <summary>
     /// Initializes a new instance of OptimizeRequestOptions with positional values.
     /// </summary>
-    public OptimizeRequestOptions(OptimizeOptions Options, string Text, ExportSettings ExportSettings)
+    public OptimizeRequestOptions(string Text, OptimizeOptions Options, ExportSettings ExportSettings)
     {
-        this.Options = Options;
         this.Text = Text;
+        this.Options = Options;
         this.ExportSettings = ExportSettings;
     }
 }
@@ -21509,19 +19436,19 @@ public sealed class OptimizeStoryboardOptions
     /// <summary>
     /// Initializes a new instance of OptimizeStoryboardOptions with positional values.
     /// </summary>
-    public OptimizeStoryboardOptions(OptimizeOptions Options, Storyboard Storyboard)
+    public OptimizeStoryboardOptions(Storyboard Storyboard, OptimizeOptions Options)
     {
-        this.Options = Options;
         this.Storyboard = Storyboard;
+        this.Options = Options;
     }
 
     /// <summary>
     /// Initializes a new instance of OptimizeStoryboardOptions with positional values.
     /// </summary>
-    public OptimizeStoryboardOptions(OptimizeOptions Options, Storyboard Storyboard, ExportSettings ExportSettings)
+    public OptimizeStoryboardOptions(Storyboard Storyboard, OptimizeOptions Options, ExportSettings ExportSettings)
     {
-        this.Options = Options;
         this.Storyboard = Storyboard;
+        this.Options = Options;
         this.ExportSettings = ExportSettings;
     }
 }
@@ -21549,10 +19476,10 @@ public sealed class OrientationResolveOptions
     /// <summary>
     /// Initializes a new instance of OrientationResolveOptions with positional values.
     /// </summary>
-    public OrientationResolveOptions(ProjectionContext Context, SpriteOrientation Orientation)
+    public OrientationResolveOptions(SpriteOrientation Orientation, ProjectionContext Context)
     {
-        this.Context = Context;
         this.Orientation = Orientation;
+        this.Context = Context;
     }
 }
 
@@ -21584,11 +19511,11 @@ public sealed class OriginGetOriginVectorOptions
     /// <summary>
     /// Initializes a new instance of OriginGetOriginVectorOptions with positional values.
     /// </summary>
-    public OriginGetOriginVectorOptions(double Height, OsbOrigin Origin, double Width)
+    public OriginGetOriginVectorOptions(OsbOrigin Origin, double Width, double Height)
     {
-        this.Height = Height;
         this.Origin = Origin;
         this.Width = Width;
+        this.Height = Height;
     }
 }
 
@@ -21625,12 +19552,12 @@ public sealed class OriginInScreenBoundsOptions
     /// <summary>
     /// Initializes a new instance of OriginInScreenBoundsOptions with positional values.
     /// </summary>
-    public OriginInScreenBoundsOptions(Vector2 Origin, Vector2 Position, double Rotation, Vector2 Size)
+    public OriginInScreenBoundsOptions(Vector2 Position, Vector2 Size, double Rotation, Vector2 Origin)
     {
-        this.Origin = Origin;
         this.Position = Position;
-        this.Rotation = Rotation;
         this.Size = Size;
+        this.Rotation = Rotation;
+        this.Origin = Origin;
     }
 }
 
@@ -21667,12 +19594,12 @@ public sealed class OriginResolveAnchor3dOptions
     /// <summary>
     /// Initializes a new instance of OriginResolveAnchor3dOptions with positional values.
     /// </summary>
-    public OriginResolveAnchor3dOptions(Vector3 Anchor, double Height, OsbOrigin Origin, double Width)
+    public OriginResolveAnchor3dOptions(OsbOrigin Origin, Vector3 Anchor, double Width, double Height)
     {
-        this.Anchor = Anchor;
-        this.Height = Height;
         this.Origin = Origin;
+        this.Anchor = Anchor;
         this.Width = Width;
+        this.Height = Height;
     }
 }
 
@@ -21709,12 +19636,12 @@ public sealed class OriginResolveAnchorOptions
     /// <summary>
     /// Initializes a new instance of OriginResolveAnchorOptions with positional values.
     /// </summary>
-    public OriginResolveAnchorOptions(Vector2 Anchor, double Height, OsbOrigin Origin, double Width)
+    public OriginResolveAnchorOptions(OsbOrigin Origin, Vector2 Anchor, double Width, double Height)
     {
-        this.Anchor = Anchor;
-        this.Height = Height;
         this.Origin = Origin;
+        this.Anchor = Anchor;
         this.Width = Width;
+        this.Height = Height;
     }
 }
 
@@ -21741,10 +19668,10 @@ public sealed class OszExportOptions
     /// <summary>
     /// Initializes a new instance of OszExportOptions with positional values.
     /// </summary>
-    public OszExportOptions(List<string> Files, string Output)
+    public OszExportOptions(string Output, List<string> Files)
     {
-        this.Files = Files;
         this.Output = Output;
+        this.Files = Files;
     }
 }
 
@@ -21771,10 +19698,10 @@ public sealed class OszImportOptions
     /// <summary>
     /// Initializes a new instance of OszImportOptions with positional values.
     /// </summary>
-    public OszImportOptions(string OutputDir, string Path)
+    public OszImportOptions(string Path, string OutputDir)
     {
-        this.OutputDir = OutputDir;
         this.Path = Path;
+        this.OutputDir = OutputDir;
     }
 }
 
@@ -21917,6 +19844,294 @@ public sealed class PathOptions
 }
 
 /// <summary>
+/// Return the conjugate of a quaternion.
+/// </summary>
+public sealed class QuaternionConjugateOptions
+{
+    /// <summary>
+    /// The input quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionConjugateOptions.
+    /// </summary>
+    public QuaternionConjugateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionConjugateOptions with positional values.
+    /// </summary>
+    public QuaternionConjugateOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two quaternions.
+/// </summary>
+public sealed class QuaternionDotOptions
+{
+    /// <summary>
+    /// The first quaternion.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The second quaternion.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionDotOptions.
+    /// </summary>
+    public QuaternionDotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionDotOptions with positional values.
+    /// </summary>
+    public QuaternionDotOptions(Quaternion A, Quaternion B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Build a quaternion from an axis and an angle (radians).
+/// </summary>
+public sealed class QuaternionFromAxisAngleOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// The rotation axis.
+    /// </summary>
+    public Vector3 Axis { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionFromAxisAngleOptions.
+    /// </summary>
+    public QuaternionFromAxisAngleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionFromAxisAngleOptions with positional values.
+    /// </summary>
+    public QuaternionFromAxisAngleOptions(Vector3 Axis, double Angle)
+    {
+        this.Axis = Axis;
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a quaternion from intrinsic XYZ Euler angles (radians).
+/// </summary>
+public sealed class QuaternionFromEulerOptions
+{
+    /// <summary>
+    /// The X rotation in radians.
+    /// </summary>
+    public double X { get; set; }
+
+    /// <summary>
+    /// The Y rotation in radians.
+    /// </summary>
+    public double Y { get; set; }
+
+    /// <summary>
+    /// The Z rotation in radians.
+    /// </summary>
+    public double Z { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionFromEulerOptions.
+    /// </summary>
+    public QuaternionFromEulerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionFromEulerOptions with positional values.
+    /// </summary>
+    public QuaternionFromEulerOptions(double X, double Y, double Z)
+    {
+        this.X = X;
+        this.Y = Y;
+        this.Z = Z;
+    }
+}
+
+/// <summary>
+/// Return the length of a quaternion.
+/// </summary>
+public sealed class QuaternionLengthOptions
+{
+    /// <summary>
+    /// The input quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionLengthOptions.
+    /// </summary>
+    public QuaternionLengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionLengthOptions with positional values.
+    /// </summary>
+    public QuaternionLengthOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Multiply two quaternions.
+/// </summary>
+public sealed class QuaternionMultiplyOptions
+{
+    /// <summary>
+    /// The left quaternion.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The right quaternion.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionMultiplyOptions.
+    /// </summary>
+    public QuaternionMultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionMultiplyOptions with positional values.
+    /// </summary>
+    public QuaternionMultiplyOptions(Quaternion A, Quaternion B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Normalize a quaternion to unit length.
+/// </summary>
+public sealed class QuaternionNormalizeOptions
+{
+    /// <summary>
+    /// The quaternion to normalize.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionNormalizeOptions.
+    /// </summary>
+    public QuaternionNormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionNormalizeOptions with positional values.
+    /// </summary>
+    public QuaternionNormalizeOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Rotate a 3D vector by a quaternion.
+/// </summary>
+public sealed class QuaternionRotateVectorOptions
+{
+    /// <summary>
+    /// The rotation quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// The vector to rotate.
+    /// </summary>
+    public Vector3 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionRotateVectorOptions.
+    /// </summary>
+    public QuaternionRotateVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionRotateVectorOptions with positional values.
+    /// </summary>
+    public QuaternionRotateVectorOptions(Quaternion Quaternion, Vector3 Vector)
+    {
+        this.Quaternion = Quaternion;
+        this.Vector = Vector;
+    }
+}
+
+/// <summary>
+/// Spherically interpolate between two quaternions.
+/// </summary>
+public sealed class QuaternionSlerpOptions
+{
+    /// <summary>
+    /// The quaternion at `t = 0`.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The quaternion at `t = 1`.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionSlerpOptions.
+    /// </summary>
+    public QuaternionSlerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionSlerpOptions with positional values.
+    /// </summary>
+    public QuaternionSlerpOptions(Quaternion A, Quaternion B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Convert a quaternion to a rotation matrix.
+/// </summary>
+public sealed class QuaternionToMatrixOptions
+{
+    /// <summary>
+    /// The quaternion to convert.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionToMatrixOptions.
+    /// </summary>
+    public QuaternionToMatrixOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of QuaternionToMatrixOptions with positional values.
+    /// </summary>
+    public QuaternionToMatrixOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
 /// An integer random request (`min..max` with an exclusive upper bound).
 /// </summary>
 public sealed class RandomIntOptions
@@ -21939,10 +20154,10 @@ public sealed class RandomIntOptions
     /// <summary>
     /// Initializes a new instance of RandomIntOptions with positional values.
     /// </summary>
-    public RandomIntOptions(int Max, int Min)
+    public RandomIntOptions(int Min, int Max)
     {
-        this.Max = Max;
         this.Min = Min;
+        this.Max = Max;
     }
 }
 
@@ -21969,10 +20184,10 @@ public sealed class RandomOptions
     /// <summary>
     /// Initializes a new instance of RandomOptions with positional values.
     /// </summary>
-    public RandomOptions(double Max, double Min)
+    public RandomOptions(double Min, double Max)
     {
-        this.Max = Max;
         this.Min = Min;
+        this.Max = Max;
     }
 }
 
@@ -22187,10 +20402,10 @@ public sealed class Scene2dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Scene2dAddChildOptions with positional values.
     /// </summary>
-    public Scene2dAddChildOptions(Node2dChild Child, Scene2d Scene)
+    public Scene2dAddChildOptions(Scene2d Scene, Node2dChild Child)
     {
-        this.Child = Child;
         this.Scene = Scene;
+        this.Child = Child;
     }
 }
 
@@ -22217,10 +20432,10 @@ public sealed class Scene2dAddChildrenOptions
     /// <summary>
     /// Initializes a new instance of Scene2dAddChildrenOptions with positional values.
     /// </summary>
-    public Scene2dAddChildrenOptions(List<Node2dChild> Children, Scene2d Scene)
+    public Scene2dAddChildrenOptions(Scene2d Scene, List<Node2dChild> Children)
     {
-        this.Children = Children;
         this.Scene = Scene;
+        this.Children = Children;
     }
 }
 
@@ -22249,7 +20464,7 @@ public sealed class Scene2dAddTimelineOptions
 }
 
 /// <summary>
-/// Update a 2D scene's state and flags.
+/// Set a 2D scene's static configuration and return its information.
 /// </summary>
 public sealed class Scene2dConfigureOptions
 {
@@ -22525,10 +20740,10 @@ public sealed class Scene3dAddChildOptions
     /// <summary>
     /// Initializes a new instance of Scene3dAddChildOptions with positional values.
     /// </summary>
-    public Scene3dAddChildOptions(Node3dChild Child, Scene3d Scene)
+    public Scene3dAddChildOptions(Scene3d Scene, Node3dChild Child)
     {
-        this.Child = Child;
         this.Scene = Scene;
+        this.Child = Child;
     }
 }
 
@@ -22555,10 +20770,10 @@ public sealed class Scene3dAddChildrenOptions
     /// <summary>
     /// Initializes a new instance of Scene3dAddChildrenOptions with positional values.
     /// </summary>
-    public Scene3dAddChildrenOptions(List<Node3dChild> Children, Scene3d Scene)
+    public Scene3dAddChildrenOptions(Scene3d Scene, List<Node3dChild> Children)
     {
-        this.Children = Children;
         this.Scene = Scene;
+        this.Children = Children;
     }
 }
 
@@ -22587,7 +20802,7 @@ public sealed class Scene3dAddTimelineOptions
 }
 
 /// <summary>
-/// Update a 3D scene's state and flags.
+/// Set a 3D scene's static configuration and return its information.
 /// </summary>
 public sealed class Scene3dConfigureOptions
 {
@@ -23092,25 +21307,10 @@ public sealed class SimplifyOptions
 }
 
 /// <summary>
-/// Update a 2D sprite's state, flags and texture.
+/// Set a 2D sprite's static configuration (the node configuration plus its texture).
 /// </summary>
 public sealed class Sprite2dConfigureOptions
 {
-    /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
     /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
@@ -23130,16 +21330,6 @@ public sealed class Sprite2dConfigureOptions
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
-
-    /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
 
     /// <summary>
     /// The osu! layer assignment.
@@ -23162,29 +21352,9 @@ public sealed class Sprite2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -23199,49 +21369,16 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -23249,11 +21386,8 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -23262,11 +21396,8 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -23276,65 +21407,24 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -23342,17 +21432,12 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -23361,17 +21446,12 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -23381,141 +21461,33 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite2dConfigureOptions(bool? Additive, Vector2 Anchor, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.TexturePath = TexturePath;
     }
 }
@@ -23576,97 +21548,82 @@ public sealed class Sprite2dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dCreateOptions with positional values.
     /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive)
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin)
     {
         this.TexturePath = TexturePath;
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
-    /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
-    /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
-    /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
-    /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType, string Name)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-        this.Name = Name;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
-    /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType, string Name, OsbOrigin? Origin)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-        this.Name = Name;
         this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LoopType = LoopType;
     }
 }
 
 /// <summary>
-/// Update a 3D sprite's state, flags and texture.
+/// Set a 3D sprite's static configuration (the node configuration plus its texture).
 /// </summary>
 public sealed class Sprite3dConfigureOptions
 {
     /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -23704,16 +21661,6 @@ public sealed class Sprite3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -23722,36 +21669,6 @@ public sealed class Sprite3dConfigureOptions
     /// The local pivot.
     /// </summary>
     public Vector3 Pivot { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
 
     /// <summary>
     /// The child ordering strategy.
@@ -23781,62 +21698,26 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -23844,12 +21725,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23858,12 +21736,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23873,12 +21748,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23889,12 +21761,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23906,12 +21775,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23924,12 +21790,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23937,59 +21800,15 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -23997,8 +21816,6 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -24006,12 +21823,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -24019,181 +21833,17 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
-    /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.Additive = Additive;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -24201,16 +21851,8 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -24218,12 +21860,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -24231,16 +21870,8 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -24249,12 +21880,9 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(bool? Additive, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
-        this.Additive = Additive;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -24262,16 +21890,8 @@ public sealed class Sprite3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -24335,70 +21955,70 @@ public sealed class Sprite3dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dCreateOptions with positional values.
     /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive)
+    public Sprite3dCreateOptions(string TexturePath, int? Origin)
     {
         this.TexturePath = TexturePath;
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
-    /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
-    /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
-    /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
-    /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType, string Name)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-        this.Name = Name;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
-    /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType, string Name, int? Origin)
-    {
-        this.TexturePath = TexturePath;
-        this.Additive = Additive;
-        this.FrameDelay = FrameDelay;
-        this.Frames = Frames;
-        this.LoopType = LoopType;
-        this.Name = Name;
         this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LoopType = LoopType;
     }
 }
 
@@ -24435,29 +22055,29 @@ public sealed class SpriteBoundsOptions
     /// <summary>
     /// Initializes a new instance of SpriteBoundsOptions with positional values.
     /// </summary>
-    public SpriteBoundsOptions(Vector2 Size, double Time)
+    public SpriteBoundsOptions(double Time, Vector2 Size)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
     }
 
     /// <summary>
     /// Initializes a new instance of SpriteBoundsOptions with positional values.
     /// </summary>
-    public SpriteBoundsOptions(Vector2 Size, double Time, Box2 Bounds)
+    public SpriteBoundsOptions(double Time, Vector2 Size, Box2 Bounds)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
     }
 
     /// <summary>
     /// Initializes a new instance of SpriteBoundsOptions with positional values.
     /// </summary>
-    public SpriteBoundsOptions(Vector2 Size, double Time, Box2 Bounds, Vector2 OriginOffset)
+    public SpriteBoundsOptions(double Time, Vector2 Size, Box2 Bounds, Vector2 OriginOffset)
     {
-        this.Size = Size;
         this.Time = Time;
+        this.Size = Size;
         this.Bounds = Bounds;
         this.OriginOffset = OriginOffset;
     }
@@ -24652,14 +22272,14 @@ public sealed class SpriteGenerateOptions
     /// <summary>
     /// Initializes a new instance of SpriteGenerateOptions with positional values.
     /// </summary>
-    public SpriteGenerateOptions(List<double> Anchor, Vector2 BitmapSize, ProjectionContext Context, string OutDir, SpriteProjection Projection, string SourcePath)
+    public SpriteGenerateOptions(ProjectionContext Context, string SourcePath, string OutDir, List<double> Anchor, SpriteProjection Projection, Vector2 BitmapSize)
     {
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
         this.Context = Context;
-        this.OutDir = OutDir;
-        this.Projection = Projection;
         this.SourcePath = SourcePath;
+        this.OutDir = OutDir;
+        this.Anchor = Anchor;
+        this.Projection = Projection;
+        this.BitmapSize = BitmapSize;
     }
 }
 
@@ -24946,6 +22566,51 @@ public sealed class SpriteNameOptions
 }
 
 /// <summary>
+/// A request to switch a sprite to another texture at a time with a hard cut.
+/// </summary>
+public sealed class SpriteSwitchTextureOptions
+{
+    /// <summary>
+    /// How long the old sprite keeps drawing after `time`, in milliseconds.
+    /// </summary>
+    public double Overlap { get; set; }
+
+    /// <summary>
+    /// The new texture path (relative to the mapset).
+    /// </summary>
+    public string TexturePath { get; set; }
+
+    /// <summary>
+    /// The switch time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteSwitchTextureOptions.
+    /// </summary>
+    public SpriteSwitchTextureOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteSwitchTextureOptions with positional values.
+    /// </summary>
+    public SpriteSwitchTextureOptions(double Time, string TexturePath)
+    {
+        this.Time = Time;
+        this.TexturePath = TexturePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteSwitchTextureOptions with positional values.
+    /// </summary>
+    public SpriteSwitchTextureOptions(double Time, string TexturePath, double Overlap)
+    {
+        this.Time = Time;
+        this.TexturePath = TexturePath;
+        this.Overlap = Overlap;
+    }
+}
+
+/// <summary>
 /// A sprite handle pair plus a sample time.
 /// </summary>
 public sealed class SpriteTimeOptions
@@ -25143,38 +22808,38 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
     }
@@ -25182,13 +22847,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25197,13 +22862,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25213,13 +22878,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25230,13 +22895,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25248,13 +22913,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25267,13 +22932,13 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
     {
-        this.Height = Height;
-        this.Output = Output;
-        this.ResourceDir = ResourceDir;
         this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
         this.Width = Width;
+        this.Height = Height;
         this.AudioPath = AudioPath;
         this.Crf = Crf;
         this.End = End;
@@ -25363,12 +23028,12 @@ public sealed class SubdivisionOptions
     /// <summary>
     /// Initializes a new instance of SubdivisionOptions with positional values.
     /// </summary>
-    public SubdivisionOptions(List<double> Anchor, Vector2 BitmapSize, ProjectionContext Context, SpriteProjection Projection)
+    public SubdivisionOptions(ProjectionContext Context, List<double> Anchor, SpriteProjection Projection, Vector2 BitmapSize)
     {
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
         this.Context = Context;
+        this.Anchor = Anchor;
         this.Projection = Projection;
+        this.BitmapSize = BitmapSize;
     }
 }
 
@@ -25400,20 +23065,103 @@ public sealed class TextLayoutOptions
     /// <summary>
     /// Initializes a new instance of TextLayoutOptions with positional values.
     /// </summary>
-    public TextLayoutOptions(GlyphAtlas Atlas, string Text)
+    public TextLayoutOptions(string Text, GlyphAtlas Atlas)
     {
-        this.Atlas = Atlas;
         this.Text = Text;
+        this.Atlas = Atlas;
     }
 
     /// <summary>
     /// Initializes a new instance of TextLayoutOptions with positional values.
     /// </summary>
-    public TextLayoutOptions(GlyphAtlas Atlas, string Text, TextOptions LayoutOptions)
+    public TextLayoutOptions(string Text, GlyphAtlas Atlas, TextOptions LayoutOptions)
     {
-        this.Atlas = Atlas;
         this.Text = Text;
+        this.Atlas = Atlas;
         this.LayoutOptions = LayoutOptions;
+    }
+}
+
+/// <summary>
+/// A request to measure a text without rendering it.
+/// </summary>
+public sealed class TextMeasureOptions
+{
+    /// <summary>
+    /// The style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextMeasureOptions.
+    /// </summary>
+    public TextMeasureOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextMeasureOptions with positional values.
+    /// </summary>
+    public TextMeasureOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextMeasureOptions with positional values.
+    /// </summary>
+    public TextMeasureOptions(string Text, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Style = Style;
+    }
+}
+
+/// <summary>
+/// A request to render a whole text into one image.
+/// </summary>
+public sealed class TextRenderOptions
+{
+    /// <summary>
+    /// The output image path (its extension selects the format).
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextRenderOptions.
+    /// </summary>
+    public TextRenderOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextRenderOptions with positional values.
+    /// </summary>
+    public TextRenderOptions(string Text, string Output)
+    {
+        this.Text = Text;
+        this.Output = Output;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextRenderOptions with positional values.
+    /// </summary>
+    public TextRenderOptions(string Text, string Output, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Output = Output;
+        this.Style = Style;
     }
 }
 
@@ -25438,6 +23186,330 @@ public sealed class TextRequestOptions
     public TextRequestOptions(string Text)
     {
         this.Text = Text;
+    }
+}
+
+/// <summary>
+/// A request to create a text style with defaults filled in.
+/// </summary>
+public sealed class TextStyleCreateOptions
+{
+    /// <summary>
+    /// How lines align inside the block.
+    /// </summary>
+    public TextAlign? Align { get; set; }
+
+    /// <summary>
+    /// The fill color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The reading direction.
+    /// </summary>
+    public TextDirection? Direction { get; set; }
+
+    /// <summary>
+    /// Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
+    /// </summary>
+    public ImageOptions Effects { get; set; }
+
+    /// <summary>
+    /// The font.
+    /// </summary>
+    public TextFont Font { get; set; }
+
+    /// <summary>
+    /// Extra space between characters in pixels (tracking).
+    /// </summary>
+    public double LetterSpacing { get; set; }
+
+    /// <summary>
+    /// The line height as a multiple of the font's natural line height.
+    /// </summary>
+    public double LineHeight { get; set; }
+
+    /// <summary>
+    /// Wrap horizontal lines longer than this many pixels at word boundaries.
+    /// </summary>
+    public double? MaxWidth { get; set; }
+
+    /// <summary>
+    /// Transparent pixels around each rendered image, leaving room for effects.
+    /// </summary>
+    public int Padding { get; set; }
+
+    /// <summary>
+    /// The font size in pixels (the em height).
+    /// </summary>
+    public double Size { get; set; }
+
+    /// <summary>
+    /// Extra space added to whitespace characters in pixels.
+    /// </summary>
+    public double WordSpacing { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions.
+    /// </summary>
+    public TextStyleCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size)
+    {
+        this.Size = Size;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color)
+    {
+        this.Size = Size;
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.LetterSpacing = LetterSpacing;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.LetterSpacing = LetterSpacing;
+        this.LineHeight = LineHeight;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.LetterSpacing = LetterSpacing;
+        this.LineHeight = LineHeight;
+        this.MaxWidth = MaxWidth;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.LetterSpacing = LetterSpacing;
+        this.LineHeight = LineHeight;
+        this.MaxWidth = MaxWidth;
+        this.Padding = Padding;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextStyleCreateOptions with positional values.
+    /// </summary>
+    public TextStyleCreateOptions(double Size, Color4 Color, TextFont Font, TextAlign? Align, TextDirection? Direction, ImageOptions Effects, double LetterSpacing, double LineHeight, double? MaxWidth, int Padding, double WordSpacing)
+    {
+        this.Size = Size;
+        this.Color = Color;
+        this.Font = Font;
+        this.Align = Align;
+        this.Direction = Direction;
+        this.Effects = Effects;
+        this.LetterSpacing = LetterSpacing;
+        this.LineHeight = LineHeight;
+        this.MaxWidth = MaxWidth;
+        this.Padding = Padding;
+        this.WordSpacing = WordSpacing;
+    }
+}
+
+/// <summary>
+/// A request to render each unit of a text into its own cached image.
+/// </summary>
+public sealed class TextUnitsOptions
+{
+    /// <summary>
+    /// Reuse an existing image with the same content hash instead of re-rendering it.
+    /// </summary>
+    public bool Cache { get; set; }
+
+    /// <summary>
+    /// Delete images in `directory` with `prefix` that this text no longer uses.
+    /// </summary>
+    public bool Cleanup { get; set; }
+
+    /// <summary>
+    /// The output folder for the unit images.
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// The file name prefix of the unit images.
+    /// </summary>
+    public string Prefix { get; set; }
+
+    /// <summary>
+    /// The style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// How the text is split.
+    /// </summary>
+    public TextUnit? Unit { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions.
+    /// </summary>
+    public TextUnitsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory, TextUnit? Unit)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+        this.Unit = Unit;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory, TextUnit? Unit, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+        this.Unit = Unit;
+        this.Style = Style;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory, TextUnit? Unit, TextStyle Style, bool Cache)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Cache = Cache;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory, TextUnit? Unit, TextStyle Style, bool Cache, bool Cleanup)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Cache = Cache;
+        this.Cleanup = Cleanup;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of TextUnitsOptions with positional values.
+    /// </summary>
+    public TextUnitsOptions(string Text, string Directory, TextUnit? Unit, TextStyle Style, bool Cache, bool Cleanup, string Prefix)
+    {
+        this.Text = Text;
+        this.Directory = Directory;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Cache = Cache;
+        this.Cleanup = Cleanup;
+        this.Prefix = Prefix;
     }
 }
 
@@ -25493,19 +23565,19 @@ public sealed class TimelineAddOptions
     /// <summary>
     /// Initializes a new instance of TimelineAddOptions with positional values.
     /// </summary>
-    public TimelineAddOptions(Channel2d Channel, TimelineTree Timeline)
+    public TimelineAddOptions(TimelineTree Timeline, Channel2d Channel)
     {
-        this.Channel = Channel;
         this.Timeline = Timeline;
+        this.Channel = Channel;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineAddOptions with positional values.
     /// </summary>
-    public TimelineAddOptions(Channel2d Channel, TimelineTree Timeline, double? Start)
+    public TimelineAddOptions(TimelineTree Timeline, Channel2d Channel, double? Start)
     {
-        this.Channel = Channel;
         this.Timeline = Timeline;
+        this.Channel = Channel;
         this.Start = Start;
     }
 }
@@ -25605,10 +23677,10 @@ public sealed class TimelineContextAddSceneOptions
     /// <summary>
     /// Initializes a new instance of TimelineContextAddSceneOptions with positional values.
     /// </summary>
-    public TimelineContextAddSceneOptions(Scene Scene, TimelineContext Timeline)
+    public TimelineContextAddSceneOptions(TimelineContext Timeline, Scene Scene)
     {
-        this.Scene = Scene;
         this.Timeline = Timeline;
+        this.Scene = Scene;
     }
 }
 
@@ -25645,29 +23717,29 @@ public sealed class TimelineContextAssignDifficultyOptions
     /// <summary>
     /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
     /// </summary>
-    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline)
+    public TimelineContextAssignDifficultyOptions(TimelineContext Timeline, Beatmap Beatmap)
     {
-        this.Beatmap = Beatmap;
         this.Timeline = Timeline;
+        this.Beatmap = Beatmap;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
     /// </summary>
-    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline, string Mapset)
+    public TimelineContextAssignDifficultyOptions(TimelineContext Timeline, Beatmap Beatmap, string Mapset)
     {
-        this.Beatmap = Beatmap;
         this.Timeline = Timeline;
+        this.Beatmap = Beatmap;
         this.Mapset = Mapset;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineContextAssignDifficultyOptions with positional values.
     /// </summary>
-    public TimelineContextAssignDifficultyOptions(Beatmap Beatmap, TimelineContext Timeline, string Mapset, bool? Select)
+    public TimelineContextAssignDifficultyOptions(TimelineContext Timeline, Beatmap Beatmap, string Mapset, bool? Select)
     {
-        this.Beatmap = Beatmap;
         this.Timeline = Timeline;
+        this.Beatmap = Beatmap;
         this.Mapset = Mapset;
         this.Select = Select;
     }
@@ -25701,19 +23773,19 @@ public sealed class TimelineContextAssignMapsetOptions
     /// <summary>
     /// Initializes a new instance of TimelineContextAssignMapsetOptions with positional values.
     /// </summary>
-    public TimelineContextAssignMapsetOptions(Mapset Mapset, TimelineContext Timeline)
+    public TimelineContextAssignMapsetOptions(TimelineContext Timeline, Mapset Mapset)
     {
-        this.Mapset = Mapset;
         this.Timeline = Timeline;
+        this.Mapset = Mapset;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineContextAssignMapsetOptions with positional values.
     /// </summary>
-    public TimelineContextAssignMapsetOptions(Mapset Mapset, TimelineContext Timeline, bool? Select)
+    public TimelineContextAssignMapsetOptions(TimelineContext Timeline, Mapset Mapset, bool? Select)
     {
-        this.Mapset = Mapset;
         this.Timeline = Timeline;
+        this.Mapset = Mapset;
         this.Select = Select;
     }
 }
@@ -25839,19 +23911,19 @@ public sealed class TimelineContextSelectDifficultyOptions
     /// <summary>
     /// Initializes a new instance of TimelineContextSelectDifficultyOptions with positional values.
     /// </summary>
-    public TimelineContextSelectDifficultyOptions(string Difficulty, TimelineContext Timeline)
+    public TimelineContextSelectDifficultyOptions(TimelineContext Timeline, string Difficulty)
     {
-        this.Difficulty = Difficulty;
         this.Timeline = Timeline;
+        this.Difficulty = Difficulty;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineContextSelectDifficultyOptions with positional values.
     /// </summary>
-    public TimelineContextSelectDifficultyOptions(string Difficulty, TimelineContext Timeline, string Mapset)
+    public TimelineContextSelectDifficultyOptions(TimelineContext Timeline, string Difficulty, string Mapset)
     {
-        this.Difficulty = Difficulty;
         this.Timeline = Timeline;
+        this.Difficulty = Difficulty;
         this.Mapset = Mapset;
     }
 }
@@ -25879,10 +23951,10 @@ public sealed class TimelineContextSelectMapsetOptions
     /// <summary>
     /// Initializes a new instance of TimelineContextSelectMapsetOptions with positional values.
     /// </summary>
-    public TimelineContextSelectMapsetOptions(string Name, TimelineContext Timeline)
+    public TimelineContextSelectMapsetOptions(TimelineContext Timeline, string Name)
     {
-        this.Name = Name;
         this.Timeline = Timeline;
+        this.Name = Name;
     }
 }
 
@@ -26033,10 +24105,10 @@ public sealed class TimelineMergeOptions
     /// <summary>
     /// Initializes a new instance of TimelineMergeOptions with positional values.
     /// </summary>
-    public TimelineMergeOptions(TimelineTree Other, TimelineTree Timeline)
+    public TimelineMergeOptions(TimelineTree Timeline, TimelineTree Other)
     {
-        this.Other = Other;
         this.Timeline = Timeline;
+        this.Other = Other;
     }
 }
 
@@ -26174,19 +24246,19 @@ public sealed class TimelineScaleOptions
     /// <summary>
     /// Initializes a new instance of TimelineScaleOptions with positional values.
     /// </summary>
-    public TimelineScaleOptions(double Factor, TimelineTree Timeline)
+    public TimelineScaleOptions(TimelineTree Timeline, double Factor)
     {
-        this.Factor = Factor;
         this.Timeline = Timeline;
+        this.Factor = Factor;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineScaleOptions with positional values.
     /// </summary>
-    public TimelineScaleOptions(double Factor, TimelineTree Timeline, double? Anchor)
+    public TimelineScaleOptions(TimelineTree Timeline, double Factor, double? Anchor)
     {
-        this.Factor = Factor;
         this.Timeline = Timeline;
+        this.Factor = Factor;
         this.Anchor = Anchor;
     }
 }
@@ -26214,10 +24286,10 @@ public sealed class TimelineShiftOptions
     /// <summary>
     /// Initializes a new instance of TimelineShiftOptions with positional values.
     /// </summary>
-    public TimelineShiftOptions(double Delta, TimelineTree Timeline)
+    public TimelineShiftOptions(TimelineTree Timeline, double Delta)
     {
-        this.Delta = Delta;
         this.Timeline = Timeline;
+        this.Delta = Delta;
     }
 }
 
@@ -26249,19 +24321,19 @@ public sealed class TimelineSliceOptions
     /// <summary>
     /// Initializes a new instance of TimelineSliceOptions with positional values.
     /// </summary>
-    public TimelineSliceOptions(double Start, TimelineTree Timeline)
+    public TimelineSliceOptions(TimelineTree Timeline, double Start)
     {
-        this.Start = Start;
         this.Timeline = Timeline;
+        this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of TimelineSliceOptions with positional values.
     /// </summary>
-    public TimelineSliceOptions(double Start, TimelineTree Timeline, double? End)
+    public TimelineSliceOptions(TimelineTree Timeline, double Start, double? End)
     {
-        this.Start = Start;
         this.Timeline = Timeline;
+        this.Start = Start;
         this.End = End;
     }
 }
@@ -26289,10 +24361,10 @@ public sealed class TimelineStaggerOptions
     /// <summary>
     /// Initializes a new instance of TimelineStaggerOptions with positional values.
     /// </summary>
-    public TimelineStaggerOptions(double Step, TimelineTree Timeline)
+    public TimelineStaggerOptions(TimelineTree Timeline, double Step)
     {
-        this.Step = Step;
         this.Timeline = Timeline;
+        this.Step = Step;
     }
 }
 
@@ -26348,11 +24420,11 @@ public sealed class TimingTickOptions
     /// <summary>
     /// Initializes a new instance of TimingTickOptions with positional values.
     /// </summary>
-    public TimingTickOptions(double EndTime, int SnapDivisor, double StartTime)
+    public TimingTickOptions(double StartTime, double EndTime, int SnapDivisor)
     {
+        this.StartTime = StartTime;
         this.EndTime = EndTime;
         this.SnapDivisor = SnapDivisor;
-        this.StartTime = StartTime;
     }
 }
 
@@ -26384,38 +24456,23 @@ public sealed class TimingTickSpanOptions
     /// <summary>
     /// Initializes a new instance of TimingTickSpanOptions with positional values.
     /// </summary>
-    public TimingTickSpanOptions(double EndTime, int SnapDivisor, double StartTime)
+    public TimingTickSpanOptions(double StartTime, double EndTime, int SnapDivisor)
     {
+        this.StartTime = StartTime;
         this.EndTime = EndTime;
         this.SnapDivisor = SnapDivisor;
-        this.StartTime = StartTime;
     }
 }
 
 /// <summary>
-/// Update a 2D triangle's state, flags and geometry.
+/// Set a 2D triangle's static configuration and geometry.
 /// </summary>
 public sealed class Triangle2dConfigureOptions
 {
     /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The initial anchor offset.
-    /// </summary>
-    public Vector2 Anchor { get; set; }
-
-    /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
-
-    /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
 
     /// <summary>
     /// The command split threshold for `.osb` export.
@@ -26438,16 +24495,6 @@ public sealed class Triangle2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
-    /// Whether the object starts horizontally flipped.
-    /// </summary>
-    public bool? FlipH { get; set; }
-
-    /// <summary>
-    /// Whether the object starts vertically flipped.
-    /// </summary>
-    public bool? FlipV { get; set; }
-
-    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -26468,11 +24515,6 @@ public sealed class Triangle2dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
@@ -26481,21 +24523,6 @@ public sealed class Triangle2dConfigureOptions
     /// The triangle point channels.
     /// </summary>
     public List<Channel2d> Points { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector2 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation in radians.
-    /// </summary>
-    public double? Rotation { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector2 Scale { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -26510,62 +24537,26 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive)
+    public Triangle2dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
     }
@@ -26573,12 +24564,9 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -26587,12 +24575,9 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
@@ -26602,69 +24587,26 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -26672,18 +24614,13 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -26692,18 +24629,13 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -26713,68 +24645,34 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
         this.Points = Points;
     }
@@ -26782,106 +24680,19 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
     {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
         this.Origin = Origin;
         this.Points = Points;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation, Vector2 Scale)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle2dConfigureOptions(bool? Additive, Vector2 Anchor, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, bool? FlipH, bool? FlipV, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, OsbOrigin? Origin, List<Channel2d> Points, Vector2 Position, double? Rotation, Vector2 Scale, string TexturePath)
-    {
-        this.Additive = Additive;
-        this.Anchor = Anchor;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.FlipH = FlipH;
-        this.FlipV = FlipV;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Origin = Origin;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.Scale = Scale;
         this.TexturePath = TexturePath;
     }
 }
@@ -26956,34 +24767,19 @@ public sealed class Triangle2dCreateOptions
 }
 
 /// <summary>
-/// Update a 3D triangle's state, flags and geometry.
+/// Set a 3D triangle's static configuration and geometry.
 /// </summary>
 public sealed class Triangle3dConfigureOptions
 {
-    /// <summary>
-    /// Whether the sprite starts additive.
-    /// </summary>
-    public bool? Additive { get; set; }
-
     /// <summary>
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The initial tint color.
-    /// </summary>
-    public Color4 Color { get; set; }
-
-    /// <summary>
     /// The command split threshold for `.osb` export.
     /// </summary>
     public double? CommandSplitThreshold { get; set; }
-
-    /// <summary>
-    /// The object dimensions.
-    /// </summary>
-    public Vector3 Dimensions { get; set; }
 
     /// <summary>
     /// Whether depth-of-field processing is disabled.
@@ -27021,16 +24817,6 @@ public sealed class Triangle3dConfigureOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The initial opacity in `0..=1`.
-    /// </summary>
-    public double? Opacity { get; set; }
-
-    /// <summary>
-    /// The orientation quaternion.
-    /// </summary>
-    public Vector4 Orientation { get; set; }
-
-    /// <summary>
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
@@ -27044,36 +24830,6 @@ public sealed class Triangle3dConfigureOptions
     /// The triangle point channels.
     /// </summary>
     public List<List<Keyframe3>> Points { get; set; }
-
-    /// <summary>
-    /// The initial position.
-    /// </summary>
-    public Vector3 Position { get; set; }
-
-    /// <summary>
-    /// The initial rotation.
-    /// </summary>
-    public Vector3 Rotation { get; set; }
-
-    /// <summary>
-    /// The independent X rotation.
-    /// </summary>
-    public double? RotationX { get; set; }
-
-    /// <summary>
-    /// The independent Y rotation.
-    /// </summary>
-    public double? RotationY { get; set; }
-
-    /// <summary>
-    /// The independent Z rotation.
-    /// </summary>
-    public double? RotationZ { get; set; }
-
-    /// <summary>
-    /// The initial scale.
-    /// </summary>
-    public Vector3 Scale { get; set; }
 
     /// <summary>
     /// The child ordering strategy.
@@ -27103,76 +24859,37 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive)
+    public Triangle3dConfigureOptions(List<double> BitmapSize)
     {
-        this.Additive = Additive;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize)
-    {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
     }
@@ -27180,13 +24897,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27195,13 +24909,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27211,13 +24922,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27228,13 +24936,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27246,13 +24951,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27265,13 +24967,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27279,62 +24978,16 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27342,8 +24995,6 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
     }
@@ -27351,13 +25002,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27365,8 +25013,6 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
@@ -27375,13 +25021,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27389,195 +25032,19 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
-    /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter)
-    {
-        this.Additive = Additive;
-        this.BitmapSize = BitmapSize;
-        this.Color = Color;
-        this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
-        this.DofDisabled = DofDisabled;
-        this.DofLevel = DofLevel;
-        this.Exclude = Exclude;
-        this.Layer = Layer;
-        this.LodDisabled = LodDisabled;
-        this.LodLevel = LodLevel;
-        this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
-        this.Origin = Origin;
-        this.Pivot = Pivot;
-        this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27585,17 +25052,9 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
     }
@@ -27603,13 +25062,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27617,17 +25073,9 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -27636,13 +25084,10 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(bool? Additive, List<double> BitmapSize, Color4 Color, double? CommandSplitThreshold, Vector3 Dimensions, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? Opacity, Vector4 Orientation, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, Vector3 Position, Vector3 Rotation, double? RotationX, double? RotationY, double? RotationZ, Vector3 Scale, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
-        this.Additive = Additive;
         this.BitmapSize = BitmapSize;
-        this.Color = Color;
         this.CommandSplitThreshold = CommandSplitThreshold;
-        this.Dimensions = Dimensions;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
@@ -27650,17 +25095,9 @@ public sealed class Triangle3dConfigureOptions
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
-        this.Opacity = Opacity;
-        this.Orientation = Orientation;
         this.Origin = Origin;
         this.Pivot = Pivot;
         this.Points = Points;
-        this.Position = Position;
-        this.Rotation = Rotation;
-        this.RotationX = RotationX;
-        this.RotationY = RotationY;
-        this.RotationZ = RotationZ;
-        this.Scale = Scale;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
         this.TexturePath = TexturePath;
@@ -27718,22 +25155,928 @@ public sealed class Triangle3dCreateOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dCreateOptions with positional values.
     /// </summary>
-    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name)
+    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin)
     {
         this.TexturePath = TexturePath;
         this.BitmapSize = BitmapSize;
-        this.Name = Name;
+        this.Origin = Origin;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dCreateOptions with positional values.
     /// </summary>
-    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, string Name, int? Origin)
+    public Triangle3dCreateOptions(string TexturePath, List<double> BitmapSize, int? Origin, string Name)
     {
         this.TexturePath = TexturePath;
         this.BitmapSize = BitmapSize;
-        this.Name = Name;
         this.Origin = Origin;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
+/// Add two 2D vectors.
+/// </summary>
+public sealed class Vector2AddOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2AddOptions.
+    /// </summary>
+    public Vector2AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2AddOptions with positional values.
+    /// </summary>
+    public Vector2AddOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the distance between two 2D vectors.
+/// </summary>
+public sealed class Vector2DistanceOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2DistanceOptions.
+    /// </summary>
+    public Vector2DistanceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2DistanceOptions with positional values.
+    /// </summary>
+    public Vector2DistanceOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 2D vectors.
+/// </summary>
+public sealed class Vector2DotOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2DotOptions.
+    /// </summary>
+    public Vector2DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2DotOptions with positional values.
+    /// </summary>
+    public Vector2DotOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 2D vector.
+/// </summary>
+public sealed class Vector2LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LengthOptions.
+    /// </summary>
+    public Vector2LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LengthOptions with positional values.
+    /// </summary>
+    public Vector2LengthOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the squared length of a 2D vector.
+/// </summary>
+public sealed class Vector2LengthSquaredOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LengthSquaredOptions.
+    /// </summary>
+    public Vector2LengthSquaredOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LengthSquaredOptions with positional values.
+    /// </summary>
+    public Vector2LengthSquaredOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two 2D vectors.
+/// </summary>
+public sealed class Vector2LerpOptions
+{
+    /// <summary>
+    /// The vector at `t = 0`.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The vector at `t = 1`.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LerpOptions.
+    /// </summary>
+    public Vector2LerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2LerpOptions with positional values.
+    /// </summary>
+    public Vector2LerpOptions(Vector2 A, Vector2 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Return the component-wise maximum of two 2D vectors.
+/// </summary>
+public sealed class Vector2MaxOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MaxOptions.
+    /// </summary>
+    public Vector2MaxOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MaxOptions with positional values.
+    /// </summary>
+    public Vector2MaxOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the component-wise minimum of two 2D vectors.
+/// </summary>
+public sealed class Vector2MinOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MinOptions.
+    /// </summary>
+    public Vector2MinOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MinOptions with positional values.
+    /// </summary>
+    public Vector2MinOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Multiply two 2D vectors component-wise.
+/// </summary>
+public sealed class Vector2MultiplyOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MultiplyOptions.
+    /// </summary>
+    public Vector2MultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2MultiplyOptions with positional values.
+    /// </summary>
+    public Vector2MultiplyOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Negate a 2D vector.
+/// </summary>
+public sealed class Vector2NegateOptions
+{
+    /// <summary>
+    /// The vector to negate.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2NegateOptions.
+    /// </summary>
+    public Vector2NegateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2NegateOptions with positional values.
+    /// </summary>
+    public Vector2NegateOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 2D vector to unit length.
+/// </summary>
+public sealed class Vector2NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2NormalizeOptions.
+    /// </summary>
+    public Vector2NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2NormalizeOptions with positional values.
+    /// </summary>
+    public Vector2NormalizeOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return a 2D vector rotated 90 degrees counter-clockwise.
+/// </summary>
+public sealed class Vector2PerpendicularOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2PerpendicularOptions.
+    /// </summary>
+    public Vector2PerpendicularOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2PerpendicularOptions with positional values.
+    /// </summary>
+    public Vector2PerpendicularOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Reflect a 2D vector about a normal.
+/// </summary>
+public sealed class Vector2ReflectOptions
+{
+    /// <summary>
+    /// The reflection normal.
+    /// </summary>
+    public Vector2 Normal { get; set; }
+
+    /// <summary>
+    /// The vector to reflect.
+    /// </summary>
+    public Vector2 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2ReflectOptions.
+    /// </summary>
+    public Vector2ReflectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2ReflectOptions with positional values.
+    /// </summary>
+    public Vector2ReflectOptions(Vector2 Vector, Vector2 Normal)
+    {
+        this.Vector = Vector;
+        this.Normal = Normal;
+    }
+}
+
+/// <summary>
+/// Scale a 2D vector by a scalar.
+/// </summary>
+public sealed class Vector2ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2ScaleOptions.
+    /// </summary>
+    public Vector2ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2ScaleOptions with positional values.
+    /// </summary>
+    public Vector2ScaleOptions(Vector2 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 2D vectors.
+/// </summary>
+public sealed class Vector2SubtractOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2SubtractOptions.
+    /// </summary>
+    public Vector2SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector2SubtractOptions with positional values.
+    /// </summary>
+    public Vector2SubtractOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Add two 3D vectors.
+/// </summary>
+public sealed class Vector3AddOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3AddOptions.
+    /// </summary>
+    public Vector3AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3AddOptions with positional values.
+    /// </summary>
+    public Vector3AddOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the cross product of two 3D vectors.
+/// </summary>
+public sealed class Vector3CrossOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3CrossOptions.
+    /// </summary>
+    public Vector3CrossOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3CrossOptions with positional values.
+    /// </summary>
+    public Vector3CrossOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 3D vectors.
+/// </summary>
+public sealed class Vector3DotOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3DotOptions.
+    /// </summary>
+    public Vector3DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3DotOptions with positional values.
+    /// </summary>
+    public Vector3DotOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 3D vector.
+/// </summary>
+public sealed class Vector3LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3LengthOptions.
+    /// </summary>
+    public Vector3LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3LengthOptions with positional values.
+    /// </summary>
+    public Vector3LengthOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two 3D vectors.
+/// </summary>
+public sealed class Vector3LerpOptions
+{
+    /// <summary>
+    /// The vector at `t = 0`.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The vector at `t = 1`.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3LerpOptions.
+    /// </summary>
+    public Vector3LerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3LerpOptions with positional values.
+    /// </summary>
+    public Vector3LerpOptions(Vector3 A, Vector3 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Multiply two 3D vectors component-wise.
+/// </summary>
+public sealed class Vector3MultiplyOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3MultiplyOptions.
+    /// </summary>
+    public Vector3MultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3MultiplyOptions with positional values.
+    /// </summary>
+    public Vector3MultiplyOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Negate a 3D vector.
+/// </summary>
+public sealed class Vector3NegateOptions
+{
+    /// <summary>
+    /// The vector to negate.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3NegateOptions.
+    /// </summary>
+    public Vector3NegateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3NegateOptions with positional values.
+    /// </summary>
+    public Vector3NegateOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 3D vector to unit length.
+/// </summary>
+public sealed class Vector3NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3NormalizeOptions.
+    /// </summary>
+    public Vector3NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3NormalizeOptions with positional values.
+    /// </summary>
+    public Vector3NormalizeOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Scale a 3D vector by a scalar.
+/// </summary>
+public sealed class Vector3ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3ScaleOptions.
+    /// </summary>
+    public Vector3ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3ScaleOptions with positional values.
+    /// </summary>
+    public Vector3ScaleOptions(Vector3 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 3D vectors.
+/// </summary>
+public sealed class Vector3SubtractOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3SubtractOptions.
+    /// </summary>
+    public Vector3SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3SubtractOptions with positional values.
+    /// </summary>
+    public Vector3SubtractOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the XY components of a 3D vector.
+/// </summary>
+public sealed class Vector3XyOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3XyOptions.
+    /// </summary>
+    public Vector3XyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector3XyOptions with positional values.
+    /// </summary>
+    public Vector3XyOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Add two 4D vectors.
+/// </summary>
+public sealed class Vector4AddOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4AddOptions.
+    /// </summary>
+    public Vector4AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4AddOptions with positional values.
+    /// </summary>
+    public Vector4AddOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 4D vectors.
+/// </summary>
+public sealed class Vector4DotOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4DotOptions.
+    /// </summary>
+    public Vector4DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4DotOptions with positional values.
+    /// </summary>
+    public Vector4DotOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 4D vector.
+/// </summary>
+public sealed class Vector4LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4LengthOptions.
+    /// </summary>
+    public Vector4LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4LengthOptions with positional values.
+    /// </summary>
+    public Vector4LengthOptions(Vector4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 4D vector to unit length.
+/// </summary>
+public sealed class Vector4NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4NormalizeOptions.
+    /// </summary>
+    public Vector4NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4NormalizeOptions with positional values.
+    /// </summary>
+    public Vector4NormalizeOptions(Vector4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Scale a 4D vector by a scalar.
+/// </summary>
+public sealed class Vector4ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4ScaleOptions.
+    /// </summary>
+    public Vector4ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4ScaleOptions with positional values.
+    /// </summary>
+    public Vector4ScaleOptions(Vector4 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 4D vectors.
+/// </summary>
+public sealed class Vector4SubtractOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4SubtractOptions.
+    /// </summary>
+    public Vector4SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Vector4SubtractOptions with positional values.
+    /// </summary>
+    public Vector4SubtractOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
     }
 }
 
@@ -27825,11 +26168,6 @@ public sealed class WorldCreateOptions
     public List<Keyframe4> Color { get; set; }
 
     /// <summary>
-    /// Optionally create an initial empty scene of this dimension in the world.
-    /// </summary>
-    public DimensionKind? Kind { get; set; }
-
-    /// <summary>
     /// An optional label for the world.
     /// </summary>
     public string Name { get; set; }
@@ -27919,32 +26257,20 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of WorldCreateOptions with positional values.
-    /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name)
-    {
-        this.Children = Children;
-        this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
     }
@@ -27952,11 +26278,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -27965,11 +26290,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -27979,11 +26303,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -27994,11 +26317,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28010,11 +26332,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28027,11 +26348,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28045,11 +26365,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28064,11 +26383,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28084,11 +26402,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28105,11 +26422,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;
@@ -28127,11 +26443,10 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline, List<Keyframe1> ZDepth)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, string Name, List<Keyframe1> Opacity, List<Keyframe4> Orientation, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline, List<Keyframe1> ZDepth)
     {
         this.Children = Children;
         this.Color = Color;
-        this.Kind = Kind;
         this.Name = Name;
         this.Opacity = Opacity;
         this.Orientation = Orientation;

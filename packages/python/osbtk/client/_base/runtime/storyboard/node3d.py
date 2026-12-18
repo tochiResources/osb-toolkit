@@ -21,6 +21,7 @@ from osbtk.models.api.storyboard.node3d_parameter_command_request import Node3dP
 from osbtk.models.api.storyboard.node3d_request import Node3dRequest
 from osbtk.models.api.storyboard.node3d_scalar_command_request import Node3dScalarCommandRequest
 from osbtk.models.storyboard.node3d_state import Node3dState
+from osbtk.models.api.storyboard.node3d_toggle_command_request import Node3dToggleCommandRequest
 from osbtk.models.api.storyboard.node3d_trigger_request import Node3dTriggerRequest
 from osbtk.models.api.storyboard.node3d_vector_command_request import Node3dVectorCommandRequest
 from osbtk.models.storyboard.object3d import Object3d
@@ -37,7 +38,7 @@ from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
+from osbtk.client.options import Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dToggleCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -89,125 +90,67 @@ class Node3d(Object3dBase, ABC):
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
 
     @overload
-    def additive(self) -> None:
-        """Append an additive-blend parameter command to the 3d node.
+    def additive(self, time: float) -> None:
+        """Toggle additive blending on to the 3d node.
+
+        Args:
+            time: The time the toggle starts in milliseconds.
 
         Returns:
-            Append an additive-blend parameter command to the 3d node.
+            Toggle additive blending on to the 3d node.
         """
         ...
 
     @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
+    def additive(self, startTime: float, endTime: float) -> None:
+        """Toggle additive blending on to the 3d node.
 
         Args:
-            easing: The easing function.
+            startTime: The time the toggle starts in milliseconds.
+            endTime: The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
 
         Returns:
-            Append an additive-blend parameter command to the 3d node.
+            Toggle additive blending on to the 3d node.
         """
         ...
 
     @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
+    def additive(self, options: Node3dToggleCommandOptions) -> None:
+        """Toggle additive blending on to the 3d node.
 
         Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
+            options: A toggle command request (additive, flipH, flipV) for a 3D node.
 
         Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-            end: The ending scalar amount.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def additive(self, options: Node3dParameterCommandOptions) -> None:
-        """Append an additive-blend parameter command to the 3d node.
-
-        Args:
-            options: A parameter command request for a 3D node.
-
-        Returns:
-            Append an additive-blend parameter command to the 3d node.
+            Toggle additive blending on to the 3d node.
         """
         ...
 
     def additive(self, *args: object, **kwargs: object) -> None:
-        """Append an additive-blend parameter command to the 3d node.
+        """Toggle additive blending on to the 3d node.
 
         Returns:
-            Append an additive-blend parameter command to the 3d node.
+            Toggle additive blending on to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dParameterCommandOptions) else Node3dParameterCommandOptions(*args, **kwargs)
-        Node3dAPI(self._configuration).additive(Node3dParameterCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+        if len(args) == 1 and isinstance(args[0], Node3dToggleCommandOptions):
+            options = args[0]
+        elif len(args) == 1:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[0])
+        elif len(args) == 2:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[1])
+        elif not args:
+            options = Node3dToggleCommandOptions(**kwargs)
+        else:
+            raise TypeError("additive: unsupported arguments")
+        Node3dAPI(self._configuration).additive(Node3dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def anchor(self) -> None:
+    def anchor(self, time: float, anchor: Vector3) -> None:
         """Append an anchor command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            anchor: The starting vector value.
 
         Returns:
             Append an anchor command to the 3d node.
@@ -215,24 +158,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def anchor(self, startTime: float, endTime: float, startAnchor: Vector3, endAnchor: Vector3) -> None:
         """Append an anchor command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startAnchor: The starting vector value.
+            endAnchor: The ending vector value.
 
         Returns:
             Append an anchor command to the 3d node.
@@ -240,44 +173,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def anchor(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startAnchor: Vector3, endAnchor: Vector3) -> None:
         """Append an anchor command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append an anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
-        """Append an anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-            end: The ending vector value.
+            startAnchor: The starting vector value.
+            endAnchor: The ending vector value.
 
         Returns:
             Append an anchor command to the 3d node.
@@ -302,12 +206,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append an anchor command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dVectorCommandOptions) else Node3dVectorCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dVectorCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dVectorCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dVectorCommandOptions(**kwargs)
+        else:
+            raise TypeError("anchor: unsupported arguments")
         Node3dAPI(self._configuration).anchor(Node3dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def anchor_x(self) -> None:
+    def anchor_x(self, time: float, anchorX: float) -> None:
         """Append an X-axis anchor command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            anchorX: The starting scalar value.
 
         Returns:
             Append an X-axis anchor command to the 3d node.
@@ -315,24 +234,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def anchor_x(self, startTime: float, endTime: float, startAnchorX: float, endAnchorX: float) -> None:
         """Append an X-axis anchor command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startAnchorX: The starting scalar value.
+            endAnchorX: The ending scalar value.
 
         Returns:
             Append an X-axis anchor command to the 3d node.
@@ -340,44 +249,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def anchor_x(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startAnchorX: float, endAnchorX: float) -> None:
         """Append an X-axis anchor command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append an X-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startAnchorX: The starting scalar value.
+            endAnchorX: The ending scalar value.
 
         Returns:
             Append an X-axis anchor command to the 3d node.
@@ -402,12 +282,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append an X-axis anchor command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("anchor_x: unsupported arguments")
         Node3dAPI(self._configuration).anchor_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def anchor_y(self) -> None:
+    def anchor_y(self, time: float, anchorY: float) -> None:
         """Append a Y-axis anchor command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            anchorY: The starting scalar value.
 
         Returns:
             Append a Y-axis anchor command to the 3d node.
@@ -415,24 +310,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def anchor_y(self, startTime: float, endTime: float, startAnchorY: float, endAnchorY: float) -> None:
         """Append a Y-axis anchor command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startAnchorY: The starting scalar value.
+            endAnchorY: The ending scalar value.
 
         Returns:
             Append a Y-axis anchor command to the 3d node.
@@ -440,44 +325,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def anchor_y(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startAnchorY: float, endAnchorY: float) -> None:
         """Append a Y-axis anchor command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Y-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startAnchorY: The starting scalar value.
+            endAnchorY: The ending scalar value.
 
         Returns:
             Append a Y-axis anchor command to the 3d node.
@@ -502,12 +358,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Y-axis anchor command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("anchor_y: unsupported arguments")
         Node3dAPI(self._configuration).anchor_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def anchor_z(self) -> None:
+    def anchor_z(self, time: float, anchorZ: float) -> None:
         """Append a Z-axis anchor command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            anchorZ: The starting scalar value.
 
         Returns:
             Append a Z-axis anchor command to the 3d node.
@@ -515,24 +386,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def anchor_z(self, startTime: float, endTime: float, startAnchorZ: float, endAnchorZ: float) -> None:
         """Append a Z-axis anchor command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startAnchorZ: The starting scalar value.
+            endAnchorZ: The ending scalar value.
 
         Returns:
             Append a Z-axis anchor command to the 3d node.
@@ -540,44 +401,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def anchor_z(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startAnchorZ: float, endAnchorZ: float) -> None:
         """Append a Z-axis anchor command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis anchor command to the 3d node.
-        """
-        ...
-
-    @overload
-    def anchor_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Z-axis anchor command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startAnchorZ: The starting scalar value.
+            endAnchorZ: The ending scalar value.
 
         Returns:
             Append a Z-axis anchor command to the 3d node.
@@ -602,7 +434,18 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Z-axis anchor command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("anchor_z: unsupported arguments")
         Node3dAPI(self._configuration).anchor_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
@@ -627,41 +470,11 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
+    def clear_all_commands(self, cleanCut: Optional[bool], *, fromTime: Optional[float] = None, kind: Optional[StoryboardCommandKind] = None, toTime: Optional[float] = None) -> bool:
         """Remove all commands from the 3d node.
 
         Args:
             cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-
-        Returns:
-            Remove all commands from the 3d node.
-        """
-        ...
-
-    @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], kind: Optional[StoryboardCommandKind]) -> bool:
-        """Remove all commands from the 3d node.
-
-        Args:
-            cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-            kind: The optional command kind to clear.
-
-        Returns:
-            Remove all commands from the 3d node.
-        """
-        ...
-
-    @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], kind: Optional[StoryboardCommandKind], toTime: Optional[float]) -> bool:
-        """Remove all commands from the 3d node.
-
-        Args:
-            cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-            kind: The optional command kind to clear.
-            toTime: The range end in milliseconds.
 
         Returns:
             Remove all commands from the 3d node.
@@ -711,41 +524,11 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def clear_commands(self, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
+    def clear_commands(self, cleanCut: Optional[bool], *, fromTime: Optional[float] = None, kind: Optional[StoryboardCommandKind] = None, toTime: Optional[float] = None) -> bool:
         """Clear matching commands from the 3d node.
 
         Args:
             cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-
-        Returns:
-            Clear matching commands from the 3d node.
-        """
-        ...
-
-    @overload
-    def clear_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], kind: Optional[StoryboardCommandKind]) -> bool:
-        """Clear matching commands from the 3d node.
-
-        Args:
-            cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-            kind: The optional command kind to clear.
-
-        Returns:
-            Clear matching commands from the 3d node.
-        """
-        ...
-
-    @overload
-    def clear_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], kind: Optional[StoryboardCommandKind], toTime: Optional[float]) -> bool:
-        """Clear matching commands from the 3d node.
-
-        Args:
-            cleanCut: Whether overlapping commands are trimmed.
-            fromTime: The range start in milliseconds.
-            kind: The optional command kind to clear.
-            toTime: The range end in milliseconds.
 
         Returns:
             Clear matching commands from the 3d node.
@@ -929,10 +712,10 @@ class Node3d(Object3dBase, ABC):
         return Node3dAPI(self._configuration).commands(Node3dRequest(object=self._bind_value(Object3d, self._value)))
 
     def configure(self, options: Node3dConfigureOptions) -> Node3dInfo:
-        """Configure the 3d node's state and flags and return its information.
+        """Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d node's state and flags and return its information.
+            Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Node3dAPI(self._configuration).configure(Node3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
@@ -978,260 +761,122 @@ class Node3d(Object3dBase, ABC):
         Node3dAPI(self._configuration).end_group(Node3dRequest(object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def flip_h(self) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
+    def flip_h(self, time: float) -> None:
+        """Toggle horizontal flipping on to the 3d node.
+
+        Args:
+            time: The time the toggle starts in milliseconds.
 
         Returns:
-            Append a horizontal-flip parameter command to the 3d node.
+            Toggle horizontal flipping on to the 3d node.
         """
         ...
 
     @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
+    def flip_h(self, startTime: float, endTime: float) -> None:
+        """Toggle horizontal flipping on to the 3d node.
 
         Args:
-            easing: The easing function.
+            startTime: The time the toggle starts in milliseconds.
+            endTime: The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
 
         Returns:
-            Append a horizontal-flip parameter command to the 3d node.
+            Toggle horizontal flipping on to the 3d node.
         """
         ...
 
     @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
+    def flip_h(self, options: Node3dToggleCommandOptions) -> None:
+        """Toggle horizontal flipping on to the 3d node.
 
         Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
+            options: A toggle command request (additive, flipH, flipV) for a 3D node.
 
         Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-            end: The ending scalar amount.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_h(self, options: Node3dParameterCommandOptions) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
-
-        Args:
-            options: A parameter command request for a 3D node.
-
-        Returns:
-            Append a horizontal-flip parameter command to the 3d node.
+            Toggle horizontal flipping on to the 3d node.
         """
         ...
 
     def flip_h(self, *args: object, **kwargs: object) -> None:
-        """Append a horizontal-flip parameter command to the 3d node.
+        """Toggle horizontal flipping on to the 3d node.
 
         Returns:
-            Append a horizontal-flip parameter command to the 3d node.
+            Toggle horizontal flipping on to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dParameterCommandOptions) else Node3dParameterCommandOptions(*args, **kwargs)
-        Node3dAPI(self._configuration).flip_h(Node3dParameterCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+        if len(args) == 1 and isinstance(args[0], Node3dToggleCommandOptions):
+            options = args[0]
+        elif len(args) == 1:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[0])
+        elif len(args) == 2:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[1])
+        elif not args:
+            options = Node3dToggleCommandOptions(**kwargs)
+        else:
+            raise TypeError("flip_h: unsupported arguments")
+        Node3dAPI(self._configuration).flip_h(Node3dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def flip_v(self) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
+    def flip_v(self, time: float) -> None:
+        """Toggle vertical flipping on to the 3d node.
+
+        Args:
+            time: The time the toggle starts in milliseconds.
 
         Returns:
-            Append a vertical-flip parameter command to the 3d node.
+            Toggle vertical flipping on to the 3d node.
         """
         ...
 
     @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
+    def flip_v(self, startTime: float, endTime: float) -> None:
+        """Toggle vertical flipping on to the 3d node.
 
         Args:
-            easing: The easing function.
+            startTime: The time the toggle starts in milliseconds.
+            endTime: The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
 
         Returns:
-            Append a vertical-flip parameter command to the 3d node.
+            Toggle vertical flipping on to the 3d node.
         """
         ...
 
     @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
+    def flip_v(self, options: Node3dToggleCommandOptions) -> None:
+        """Toggle vertical flipping on to the 3d node.
 
         Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
+            options: A toggle command request (additive, flipH, flipV) for a 3D node.
 
         Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-            end: The ending scalar amount.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def flip_v(self, options: Node3dParameterCommandOptions) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
-
-        Args:
-            options: A parameter command request for a 3D node.
-
-        Returns:
-            Append a vertical-flip parameter command to the 3d node.
+            Toggle vertical flipping on to the 3d node.
         """
         ...
 
     def flip_v(self, *args: object, **kwargs: object) -> None:
-        """Append a vertical-flip parameter command to the 3d node.
+        """Toggle vertical flipping on to the 3d node.
 
         Returns:
-            Append a vertical-flip parameter command to the 3d node.
+            Toggle vertical flipping on to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dParameterCommandOptions) else Node3dParameterCommandOptions(*args, **kwargs)
-        Node3dAPI(self._configuration).flip_v(Node3dParameterCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
+        if len(args) == 1 and isinstance(args[0], Node3dToggleCommandOptions):
+            options = args[0]
+        elif len(args) == 1:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[0])
+        elif len(args) == 2:
+            options = Node3dToggleCommandOptions(startTime=args[0], endTime=args[1])
+        elif not args:
+            options = Node3dToggleCommandOptions(**kwargs)
+        else:
+            raise TypeError("flip_v: unsupported arguments")
+        Node3dAPI(self._configuration).flip_v(Node3dToggleCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def in_screen_bounds(self, size: Vector3, time: float) -> bool:
+    def in_screen_bounds(self, time: float, size: Vector3) -> bool:
         """Check whether the 3d node's sampled bounds intersect the screen.
 
         Args:
-            size: The sprite size including depth.
             time: The sample time in milliseconds.
-
-        Returns:
-            Check whether the 3d node's sampled bounds intersect the screen.
-        """
-        ...
-
-    @overload
-    def in_screen_bounds(self, size: Vector3, time: float, bounds: Optional[Box2]) -> bool:
-        """Check whether the 3d node's sampled bounds intersect the screen.
-
-        Args:
             size: The sprite size including depth.
-            time: The sample time in milliseconds.
-            bounds: A custom bounds rectangle.
 
         Returns:
             Check whether the 3d node's sampled bounds intersect the screen.
@@ -1239,14 +884,12 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def in_screen_bounds(self, size: Vector3, time: float, bounds: Optional[Box2], originOffset: Optional[Vector2]) -> bool:
+    def in_screen_bounds(self, time: float, size: Vector3, *, bounds: Optional[Box2] = None, originOffset: Optional[Vector2] = None) -> bool:
         """Check whether the 3d node's sampled bounds intersect the screen.
 
         Args:
-            size: The sprite size including depth.
             time: The sample time in milliseconds.
-            bounds: A custom bounds rectangle.
-            originOffset: An additional origin offset.
+            size: The sprite size including depth.
 
         Returns:
             Check whether the 3d node's sampled bounds intersect the screen.
@@ -1283,8 +926,12 @@ class Node3d(Object3dBase, ABC):
         return Node3dAPI(self._configuration).info(Object3dRequest(object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def move(self) -> None:
+    def move(self, time: float, position: Vector3) -> None:
         """Append a move command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            position: The starting vector value.
 
         Returns:
             Append a move command to the 3d node.
@@ -1292,24 +939,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def move(self, startTime: float, endTime: float, startPosition: Vector3, endPosition: Vector3) -> None:
         """Append a move command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startPosition: The starting vector value.
+            endPosition: The ending vector value.
 
         Returns:
             Append a move command to the 3d node.
@@ -1317,44 +954,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def move(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startPosition: Vector3, endPosition: Vector3) -> None:
         """Append a move command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append a move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
-        """Append a move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-            end: The ending vector value.
+            startPosition: The starting vector value.
+            endPosition: The ending vector value.
 
         Returns:
             Append a move command to the 3d node.
@@ -1379,12 +987,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a move command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dVectorCommandOptions) else Node3dVectorCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dVectorCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dVectorCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dVectorCommandOptions(**kwargs)
+        else:
+            raise TypeError("move: unsupported arguments")
         Node3dAPI(self._configuration).move(Node3dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def move_x(self) -> None:
+    def move_x(self, time: float, x: float) -> None:
         """Append a horizontal move command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            x: The starting scalar value.
 
         Returns:
             Append a horizontal move command to the 3d node.
@@ -1392,24 +1015,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def move_x(self, startTime: float, endTime: float, startX: float, endX: float) -> None:
         """Append a horizontal move command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startX: The starting scalar value.
+            endX: The ending scalar value.
 
         Returns:
             Append a horizontal move command to the 3d node.
@@ -1417,44 +1030,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def move_x(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startX: float, endX: float) -> None:
         """Append a horizontal move command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a horizontal move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a horizontal move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startX: The starting scalar value.
+            endX: The ending scalar value.
 
         Returns:
             Append a horizontal move command to the 3d node.
@@ -1479,12 +1063,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a horizontal move command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("move_x: unsupported arguments")
         Node3dAPI(self._configuration).move_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def move_y(self) -> None:
+    def move_y(self, time: float, y: float) -> None:
         """Append a vertical move command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            y: The starting scalar value.
 
         Returns:
             Append a vertical move command to the 3d node.
@@ -1492,24 +1091,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def move_y(self, startTime: float, endTime: float, startY: float, endY: float) -> None:
         """Append a vertical move command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startY: The starting scalar value.
+            endY: The ending scalar value.
 
         Returns:
             Append a vertical move command to the 3d node.
@@ -1517,44 +1106,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def move_y(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startY: float, endY: float) -> None:
         """Append a vertical move command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a vertical move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a vertical move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startY: The starting scalar value.
+            endY: The ending scalar value.
 
         Returns:
             Append a vertical move command to the 3d node.
@@ -1579,12 +1139,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a vertical move command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("move_y: unsupported arguments")
         Node3dAPI(self._configuration).move_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def move_z(self) -> None:
+    def move_z(self, time: float, z: float) -> None:
         """Append a Z-axis move command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            z: The starting scalar value.
 
         Returns:
             Append a Z-axis move command to the 3d node.
@@ -1592,24 +1167,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def move_z(self, startTime: float, endTime: float, startZ: float, endZ: float) -> None:
         """Append a Z-axis move command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startZ: The starting scalar value.
+            endZ: The ending scalar value.
 
         Returns:
             Append a Z-axis move command to the 3d node.
@@ -1617,44 +1182,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def move_z(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startZ: float, endZ: float) -> None:
         """Append a Z-axis move command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis move command to the 3d node.
-        """
-        ...
-
-    @overload
-    def move_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Z-axis move command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startZ: The starting scalar value.
+            endZ: The ending scalar value.
 
         Returns:
             Append a Z-axis move command to the 3d node.
@@ -1679,7 +1215,18 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Z-axis move command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("move_z: unsupported arguments")
         Node3dAPI(self._configuration).move_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
@@ -1833,8 +1380,12 @@ class Node3d(Object3dBase, ABC):
         return Node3dAPI(self._configuration).orientation_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
 
     @overload
-    def parameter(self) -> None:
+    def parameter(self, time: float, parameter: ParameterType) -> None:
         """Append a parameter command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            parameter: The parameter kind.
 
         Returns:
             Append a parameter command to the 3d node.
@@ -1842,50 +1393,10 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def parameter(self, startTime: float, endTime: float, parameter: ParameterType) -> None:
         """Append a parameter command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
             parameter: The parameter kind.
@@ -1896,7 +1407,7 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float]) -> None:
+    def parameter(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, parameter: ParameterType) -> None:
         """Append a parameter command to the 3d node.
 
         Args:
@@ -1904,24 +1415,6 @@ class Node3d(Object3dBase, ABC):
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
             parameter: The parameter kind.
-            start: The starting scalar amount.
-
-        Returns:
-            Append a parameter command to the 3d node.
-        """
-        ...
-
-    @overload
-    def parameter(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], parameter: Optional[ParameterType], start: Optional[float], end: Optional[float]) -> None:
-        """Append a parameter command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            parameter: The parameter kind.
-            start: The starting scalar amount.
-            end: The ending scalar amount.
 
         Returns:
             Append a parameter command to the 3d node.
@@ -1946,12 +1439,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a parameter command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dParameterCommandOptions) else Node3dParameterCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dParameterCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dParameterCommandOptions(startTime=args[0], endTime=args[0], parameter=args[1])
+        elif len(args) == 3:
+            options = Node3dParameterCommandOptions(startTime=args[0], endTime=args[1], parameter=args[2])
+        elif len(args) == 4:
+            options = Node3dParameterCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], parameter=args[3])
+        elif not args:
+            options = Node3dParameterCommandOptions(**kwargs)
+        else:
+            raise TypeError("parameter: unsupported arguments")
         Node3dAPI(self._configuration).parameter(Node3dParameterCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def rotate(self) -> None:
+    def rotate(self, time: float, rotation: float) -> None:
         """Append a rotation command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            rotation: The starting scalar value.
 
         Returns:
             Append a rotation command to the 3d node.
@@ -1959,24 +1467,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def rotate(self, startTime: float, endTime: float, startRotation: float, endRotation: float) -> None:
         """Append a rotation command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startRotation: The starting scalar value.
+            endRotation: The ending scalar value.
 
         Returns:
             Append a rotation command to the 3d node.
@@ -1984,44 +1482,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def rotate(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startRotation: float, endRotation: float) -> None:
         """Append a rotation command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startRotation: The starting scalar value.
+            endRotation: The ending scalar value.
 
         Returns:
             Append a rotation command to the 3d node.
@@ -2046,12 +1515,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a rotation command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("rotate: unsupported arguments")
         Node3dAPI(self._configuration).rotate(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def rotate_x(self) -> None:
+    def rotate_x(self, time: float, rotationX: float) -> None:
         """Append an X-axis rotation command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            rotationX: The starting scalar value.
 
         Returns:
             Append an X-axis rotation command to the 3d node.
@@ -2059,24 +1543,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def rotate_x(self, startTime: float, endTime: float, startRotationX: float, endRotationX: float) -> None:
         """Append an X-axis rotation command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startRotationX: The starting scalar value.
+            endRotationX: The ending scalar value.
 
         Returns:
             Append an X-axis rotation command to the 3d node.
@@ -2084,44 +1558,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def rotate_x(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startRotationX: float, endRotationX: float) -> None:
         """Append an X-axis rotation command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append an X-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startRotationX: The starting scalar value.
+            endRotationX: The ending scalar value.
 
         Returns:
             Append an X-axis rotation command to the 3d node.
@@ -2146,12 +1591,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append an X-axis rotation command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("rotate_x: unsupported arguments")
         Node3dAPI(self._configuration).rotate_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def rotate_y(self) -> None:
+    def rotate_y(self, time: float, rotationY: float) -> None:
         """Append a Y-axis rotation command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            rotationY: The starting scalar value.
 
         Returns:
             Append a Y-axis rotation command to the 3d node.
@@ -2159,24 +1619,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def rotate_y(self, startTime: float, endTime: float, startRotationY: float, endRotationY: float) -> None:
         """Append a Y-axis rotation command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startRotationY: The starting scalar value.
+            endRotationY: The ending scalar value.
 
         Returns:
             Append a Y-axis rotation command to the 3d node.
@@ -2184,44 +1634,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def rotate_y(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startRotationY: float, endRotationY: float) -> None:
         """Append a Y-axis rotation command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Y-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startRotationY: The starting scalar value.
+            endRotationY: The ending scalar value.
 
         Returns:
             Append a Y-axis rotation command to the 3d node.
@@ -2246,12 +1667,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Y-axis rotation command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("rotate_y: unsupported arguments")
         Node3dAPI(self._configuration).rotate_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def rotate_z(self) -> None:
+    def rotate_z(self, time: float, rotationZ: float) -> None:
         """Append a Z-axis rotation command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            rotationZ: The starting scalar value.
 
         Returns:
             Append a Z-axis rotation command to the 3d node.
@@ -2259,24 +1695,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def rotate_z(self, startTime: float, endTime: float, startRotationZ: float, endRotationZ: float) -> None:
         """Append a Z-axis rotation command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startRotationZ: The starting scalar value.
+            endRotationZ: The ending scalar value.
 
         Returns:
             Append a Z-axis rotation command to the 3d node.
@@ -2284,44 +1710,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def rotate_z(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startRotationZ: float, endRotationZ: float) -> None:
         """Append a Z-axis rotation command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis rotation command to the 3d node.
-        """
-        ...
-
-    @overload
-    def rotate_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Z-axis rotation command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startRotationZ: The starting scalar value.
+            endRotationZ: The ending scalar value.
 
         Returns:
             Append a Z-axis rotation command to the 3d node.
@@ -2346,12 +1743,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Z-axis rotation command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("rotate_z: unsupported arguments")
         Node3dAPI(self._configuration).rotate_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def scale(self) -> None:
+    def scale(self, time: float, scale: float) -> None:
         """Append a uniform scale command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            scale: The starting scalar value.
 
         Returns:
             Append a uniform scale command to the 3d node.
@@ -2359,24 +1771,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def scale(self, startTime: float, endTime: float, startScale: float, endScale: float) -> None:
         """Append a uniform scale command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startScale: The starting scalar value.
+            endScale: The ending scalar value.
 
         Returns:
             Append a uniform scale command to the 3d node.
@@ -2384,44 +1786,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def scale(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startScale: float, endScale: float) -> None:
         """Append a uniform scale command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a uniform scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a uniform scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startScale: The starting scalar value.
+            endScale: The ending scalar value.
 
         Returns:
             Append a uniform scale command to the 3d node.
@@ -2446,12 +1819,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a uniform scale command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("scale: unsupported arguments")
         Node3dAPI(self._configuration).scale(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def scale_vec(self) -> None:
+    def scale_vec(self, time: float, scale: Vector3) -> None:
         """Append a per-axis scale command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            scale: The starting vector value.
 
         Returns:
             Append a per-axis scale command to the 3d node.
@@ -2459,24 +1847,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def scale_vec(self, startTime: float, endTime: float, startScale: Vector3, endScale: Vector3) -> None:
         """Append a per-axis scale command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startScale: The starting vector value.
+            endScale: The ending vector value.
 
         Returns:
             Append a per-axis scale command to the 3d node.
@@ -2484,44 +1862,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def scale_vec(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startScale: Vector3, endScale: Vector3) -> None:
         """Append a per-axis scale command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-
-        Returns:
-            Append a per-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_vec(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector3], end: Optional[Vector3]) -> None:
-        """Append a per-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting vector value.
-            end: The ending vector value.
+            startScale: The starting vector value.
+            endScale: The ending vector value.
 
         Returns:
             Append a per-axis scale command to the 3d node.
@@ -2546,12 +1895,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a per-axis scale command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dVectorCommandOptions) else Node3dVectorCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dVectorCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dVectorCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dVectorCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dVectorCommandOptions(**kwargs)
+        else:
+            raise TypeError("scale_vec: unsupported arguments")
         Node3dAPI(self._configuration).scale_vec(Node3dVectorCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def scale_x(self) -> None:
+    def scale_x(self, time: float, scaleX: float) -> None:
         """Append an X-axis scale command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            scaleX: The starting scalar value.
 
         Returns:
             Append an X-axis scale command to the 3d node.
@@ -2559,24 +1923,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def scale_x(self, startTime: float, endTime: float, startScaleX: float, endScaleX: float) -> None:
         """Append an X-axis scale command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startScaleX: The starting scalar value.
+            endScaleX: The ending scalar value.
 
         Returns:
             Append an X-axis scale command to the 3d node.
@@ -2584,44 +1938,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def scale_x(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startScaleX: float, endScaleX: float) -> None:
         """Append an X-axis scale command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append an X-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_x(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append an X-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startScaleX: The starting scalar value.
+            endScaleX: The ending scalar value.
 
         Returns:
             Append an X-axis scale command to the 3d node.
@@ -2646,12 +1971,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append an X-axis scale command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("scale_x: unsupported arguments")
         Node3dAPI(self._configuration).scale_x(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def scale_y(self) -> None:
+    def scale_y(self, time: float, scaleY: float) -> None:
         """Append a Y-axis scale command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            scaleY: The starting scalar value.
 
         Returns:
             Append a Y-axis scale command to the 3d node.
@@ -2659,24 +1999,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def scale_y(self, startTime: float, endTime: float, startScaleY: float, endScaleY: float) -> None:
         """Append a Y-axis scale command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startScaleY: The starting scalar value.
+            endScaleY: The ending scalar value.
 
         Returns:
             Append a Y-axis scale command to the 3d node.
@@ -2684,44 +2014,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def scale_y(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startScaleY: float, endScaleY: float) -> None:
         """Append a Y-axis scale command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Y-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_y(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Y-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startScaleY: The starting scalar value.
+            endScaleY: The ending scalar value.
 
         Returns:
             Append a Y-axis scale command to the 3d node.
@@ -2746,12 +2047,27 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Y-axis scale command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("scale_y: unsupported arguments")
         Node3dAPI(self._configuration).scale_y(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
-    def scale_z(self) -> None:
+    def scale_z(self, time: float, scaleZ: float) -> None:
         """Append a Z-axis scale command to the 3d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            scaleZ: The starting scalar value.
 
         Returns:
             Append a Z-axis scale command to the 3d node.
@@ -2759,24 +2075,14 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def scale_z(self, startTime: float, endTime: float, startScaleZ: float, endScaleZ: float) -> None:
         """Append a Z-axis scale command to the 3d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startScaleZ: The starting scalar value.
+            endScaleZ: The ending scalar value.
 
         Returns:
             Append a Z-axis scale command to the 3d node.
@@ -2784,44 +2090,15 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def scale_z(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startScaleZ: float, endScaleZ: float) -> None:
         """Append a Z-axis scale command to the 3d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-
-        Returns:
-            Append a Z-axis scale command to the 3d node.
-        """
-        ...
-
-    @overload
-    def scale_z(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Append a Z-axis scale command to the 3d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting scalar value.
-            end: The ending scalar value.
+            startScaleZ: The starting scalar value.
+            endScaleZ: The ending scalar value.
 
         Returns:
             Append a Z-axis scale command to the 3d node.
@@ -2846,7 +2123,18 @@ class Node3d(Object3dBase, ABC):
         Returns:
             Append a Z-axis scale command to the 3d node.
         """
-        options = args[0] if args and isinstance(args[0], Node3dScalarCommandOptions) else Node3dScalarCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node3dScalarCommandOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node3dScalarCommandOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node3dScalarCommandOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node3dScalarCommandOptions(**kwargs)
+        else:
+            raise TypeError("scale_z: unsupported arguments")
         Node3dAPI(self._configuration).scale_z(Node3dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     @overload
@@ -2913,12 +2201,11 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def start_loop_group(self, count: Optional[float], startTime: Optional[float]) -> None:
+    def start_loop_group(self, count: Optional[float], *, startTime: Optional[float] = None) -> None:
         """Start a loop command group on the 3d node.
 
         Args:
             count: The number of iterations.
-            startTime: The loop start time in milliseconds.
 
         Returns:
             Start a loop command group on the 3d node.
@@ -2968,41 +2255,11 @@ class Node3d(Object3dBase, ABC):
         ...
 
     @overload
-    def start_trigger_group(self, endTime: Optional[float], group: Optional[int]) -> None:
+    def start_trigger_group(self, endTime: Optional[float], *, group: Optional[int] = None, name: Optional[str] = None, startTime: Optional[float] = None) -> None:
         """Start a trigger command group on the 3d node.
 
         Args:
             endTime: The trigger end time in milliseconds.
-            group: The trigger group index.
-
-        Returns:
-            Start a trigger command group on the 3d node.
-        """
-        ...
-
-    @overload
-    def start_trigger_group(self, endTime: Optional[float], group: Optional[int], name: Optional[str]) -> None:
-        """Start a trigger command group on the 3d node.
-
-        Args:
-            endTime: The trigger end time in milliseconds.
-            group: The trigger group index.
-            name: The trigger name.
-
-        Returns:
-            Start a trigger command group on the 3d node.
-        """
-        ...
-
-    @overload
-    def start_trigger_group(self, endTime: Optional[float], group: Optional[int], name: Optional[str], startTime: Optional[float]) -> None:
-        """Start a trigger command group on the 3d node.
-
-        Args:
-            endTime: The trigger end time in milliseconds.
-            group: The trigger group index.
-            name: The trigger name.
-            startTime: The trigger start time in milliseconds.
 
         Returns:
             Start a trigger command group on the 3d node.

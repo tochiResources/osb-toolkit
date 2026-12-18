@@ -29,85 +29,85 @@ public abstract class Animation2d : Sprite2d
     /// <summary>
     /// Return the 2d animation's active frame index at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 2d animation's active frame index at a time.</returns>
-    public Model.IntResult AnimationFrameAt(double Time) =>
-        this.AnimationFrameAt(new Object2dTimeOptions { Time = Time });
+    public Model.IntResult AnimationFrameAt(double time) =>
+        this.AnimationFrameAt(new Object2dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 2d animation's active frame index at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 2D object.</param>
     /// <returns>Return the 2d animation's active frame index at a time.</returns>
-    public Model.IntResult AnimationFrameAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time));
+    public Model.IntResult AnimationFrameAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time));
 
     /// <summary>
     /// Return the 2d animation's active frame texture path at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 2d animation's active frame texture path at a time.</returns>
-    public Model.OptionalStringResult AnimationFrameTexturePathAt(double Time) =>
-        this.AnimationFrameTexturePathAt(new Object2dTimeOptions { Time = Time });
+    public Model.OptionalStringResult AnimationFrameTexturePathAt(double time) =>
+        this.AnimationFrameTexturePathAt(new Object2dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 2d animation's active frame texture path at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 2D object.</param>
     /// <returns>Return the 2d animation's active frame texture path at a time.</returns>
-    public Model.OptionalStringResult AnimationFrameTexturePathAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameTexturePathAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time));
+    public Model.OptionalStringResult AnimationFrameTexturePathAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameTexturePathAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time));
 
     /// <summary>
-    /// Configure the 2d animation sprite's state and return its information.
+    /// Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     /// </summary>
-    /// <param name="options">Update a 2D animation sprite's state, flags and texture.</param>
-    /// <returns>Configure the 2d animation sprite's state and return its information.</returns>
-    public Model.Animation2dInfo Configure(Animation2dConfigureOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Animation2dConfigureRequest(options.Additive, options.Anchor, options.Color, options.CommandSplitThreshold, options.DofDisabled, options.DofLevel, options.Exclude, options.FlipH, options.FlipV, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object2d>(this.RawValue), options.Opacity, options.Origin, options.Position, options.Rotation, options.Scale, options.TexturePath));
+    /// <param name="options">Set a 2D animation's static configuration.</param>
+    /// <returns>Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
+    public Model.Animation2dInfo Configure(Animation2dConfigureOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Animation2dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object2d>(this.RawValue), origin: options.Origin, texturePath: options.TexturePath));
 
     /// <summary>
     /// Return the effective end time of the 2d animation sprite.
     /// </summary>
     /// <returns>Return the effective end time of the 2d animation sprite.</returns>
-    public double EndTime() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).EndTime(new Model.Object2dRequest(BindModel<Model.Object2d>(this.RawValue))).Value;
+    public double EndTime() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).EndTime(new Model.Object2dRequest(varObject: BindModel<Model.Object2d>(this.RawValue))).Value;
 
     /// <summary>
     /// Return the 2d animation frame active at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 2d animation frame active at a time.</returns>
-    public Model.IntResult FrameAt(double Time) =>
-        this.FrameAt(new Object2dTimeOptions { Time = Time });
+    public Model.IntResult FrameAt(double time) =>
+        this.FrameAt(new Object2dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 2d animation frame active at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 2D object.</param>
     /// <returns>Return the 2d animation frame active at a time.</returns>
-    public Model.IntResult FrameAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FrameAt(new Model.Object2dTimeRequest(BindModel<Model.Object2d>(this.RawValue), options.Time));
+    public Model.IntResult FrameAt(Object2dTimeOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FrameAt(new Model.Object2dTimeRequest(varObject: BindModel<Model.Object2d>(this.RawValue), time: options.Time));
 
     /// <summary>
     /// Return the 2d animation sprite's identity, animation and frame information.
     /// </summary>
     /// <returns>Return the 2d animation sprite's identity, animation and frame information.</returns>
-    public new Model.Animation2dInfo Info() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Object2dRequest(BindModel<Model.Object2d>(this.RawValue)));
+    public new Model.Animation2dInfo Info() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Object2dRequest(varObject: BindModel<Model.Object2d>(this.RawValue)));
 
     /// <summary>
     /// Return one 2d animation loop duration in milliseconds.
     /// </summary>
     /// <returns>Return one 2d animation loop duration in milliseconds.</returns>
-    public double LoopDuration() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LoopDuration(new Model.Object2dRequest(BindModel<Model.Object2d>(this.RawValue))).Value;
+    public double LoopDuration() => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LoopDuration(new Model.Object2dRequest(varObject: BindModel<Model.Object2d>(this.RawValue))).Value;
 
     /// <summary>
     /// Sample the 2d animation sprite's state at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 2d animation sprite's state at a time.</returns>
-    public new Model.Animation2dState StateAt(double Time) =>
-        this.StateAt(new Object2dStateOptions { Time = Time });
+    public new Model.Animation2dState StateAt(double time) =>
+        this.StateAt(new Object2dStateOptions { Time = time });
 
     /// <summary>
     /// Sample the 2d animation sprite's state at a time.
     /// </summary>
     /// <param name="options">A request to sample a 2D node.</param>
     /// <returns>Sample the 2d animation sprite's state at a time.</returns>
-    public new Model.Animation2dState StateAt(Object2dStateOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Object2dStateRequest(BindModel<Model.Node2d>(this.RawValue), options.Time));
+    public new Model.Animation2dState StateAt(Object2dStateOptions options) => (new Animation2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Object2dStateRequest(node: BindModel<Model.Node2d>(this.RawValue), time: options.Time));
 }

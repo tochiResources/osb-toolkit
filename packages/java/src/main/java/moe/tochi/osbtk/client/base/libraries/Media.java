@@ -85,12 +85,12 @@ public abstract class Media {
      * @param fps The frame rate.
      * @param codec The video codec (default `libx264`).
      * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param pixelFormat The output pixel format (default `yuv420p`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The encoded video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, PixelFormat pixelFormat) throws ApiException {
-        return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).pixelFormat(pixelFormat).build());
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, EncodeVideoOptions.Builder options) throws ApiException {
+        return encodeVideo(options.inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).build());
     }
 
     /**
@@ -113,172 +113,32 @@ public abstract class Media {
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
      * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output video path.
      * @param width The output width in pixels.
+     * @param height The output height in pixels.
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).build());
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardVideo(String text, String resourceDir, String output, Integer width, Integer height) throws ApiException {
+        return exportStoryboardVideo(StoryboardVideoOptions.builder().text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
     }
 
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
      * @param text The `.osb` storyboard text.
+     * @param resourceDir The directory textures are resolved against.
+     * @param output The output video path.
      * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
+     * @param height The output height in pixels.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     * @param fps The frame rate (default `60`).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     * @param fps The frame rate (default `60`).
-     * @param pixelFormat The output pixel format (default `yuv420p`).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     * @param fps The frame rate (default `60`).
-     * @param pixelFormat The output pixel format (default `yuv420p`).
-     * @param resolutionX The storyboard playfield width (default `640`).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     * @param fps The frame rate (default `60`).
-     * @param pixelFormat The output pixel format (default `yuv420p`).
-     * @param resolutionX The storyboard playfield width (default `640`).
-     * @param resolutionY The storyboard playfield height (default `480`).
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).build());
-    }
-
-    /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     *
-     * @param height The output height in pixels.
-     * @param output The output video path.
-     * @param resourceDir The directory textures are resolved against.
-     * @param text The `.osb` storyboard text.
-     * @param width The output width in pixels.
-     * @param audioPath An optional audio track to mux.
-     * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param end The end time in seconds (defaults to the storyboard's duration).
-     * @param fps The frame rate (default `60`).
-     * @param pixelFormat The output pixel format (default `yuv420p`).
-     * @param resolutionX The storyboard playfield width (default `640`).
-     * @param resolutionY The storyboard playfield height (default `480`).
-     * @param start The start time in seconds.
-     *
-     * @return The exported video's metadata
-     */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
-        return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).start(start).build());
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardVideo(String text, String resourceDir, String output, Integer width, Integer height, StoryboardVideoOptions.Builder options) throws ApiException {
+        return exportStoryboardVideo(options.text(text).resourceDir(resourceDir).output(output).width(width).height(height).build());
     }
 
     /**
@@ -288,8 +148,8 @@ public abstract class Media {
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(StoryboardVideoOptions options) throws ApiException {
-        return new MediaAPI(configuration()).exportStoryboard(new StoryboardVideoRequest()
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboardVideo(StoryboardVideoOptions options) throws ApiException {
+        return new MediaAPI(configuration()).exportStoryboardVideo(new StoryboardVideoRequest()
             .audioPath(options.audioPath)
             .crf(options.crf)
             .end(options.end)
@@ -343,111 +203,12 @@ public abstract class Media {
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The extracted frame count
      */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
-     * @param pixelFormat The output pixel format (default `png` for frames).
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
-     * @param pixelFormat The output pixel format (default `png` for frames).
-     * @param start The start time in seconds.
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).build());
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     *
-     * @param input The input media path.
-     * @param outputDir The directory to write frames into.
-     * @param count The maximum number of frames to extract.
-     * @param end The end time in seconds (exclusive).
-     * @param fps The sampling rate (frames per second); defaults to the source rate.
-     * @param height Scale frames to this height.
-     * @param pixelFormat The output pixel format (default `png` for frames).
-     * @param start The start time in seconds.
-     * @param width Scale frames to this width.
-     *
-     * @return The extracted frame count
-     */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start, Integer width) throws ApiException {
-        return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).width(width).build());
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, ExtractFramesOptions.Builder options) throws ApiException {
+        return extractFrames(options.input(input).outputDir(outputDir).build());
     }
 
     /**

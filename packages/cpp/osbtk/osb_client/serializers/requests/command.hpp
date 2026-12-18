@@ -59,6 +59,41 @@ inline std::string request_json(const CommandApplyEasingOptions& value) {
     return body;
 }
 
+inline std::string request_json(const CommandColorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::easing_value_json(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    add("start", json(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CommandCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::easing_value_json(*value.easing));
+    if (value.end) add("end", sdk::command_value_json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    add("kind", sdk::detail::quote(value.kind));
+    add("start", sdk::command_value_json(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const CommandDuplicateCommandsOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -135,6 +170,22 @@ inline std::string request_json(const CommandMergeCommandsOptions& value) {
     return body;
 }
 
+inline std::string request_json(const CommandParameterCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::easing_value_json(*value.easing));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    add("parameter", sdk::detail::quote(value.parameter));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const CommandQuantizeCommandsOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -193,6 +244,23 @@ inline std::string request_json(const CommandReverseCommandsOptions& value) {
     add("commands", json(value.commands));
     add("end", sdk::detail::number(value.end));
     add("start", sdk::detail::number(value.start));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CommandScalarCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::easing_value_json(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    add("start", sdk::detail::number(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
     body += "}";
     return body;
 }
@@ -266,6 +334,23 @@ inline std::string request_json(const CommandSplitCommandsOptions& value) {
     };
     add("at", sdk::detail::number(value.at));
     add("commands", json(value.commands));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CommandVectorCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::easing_value_json(*value.easing));
+    if (value.end) add("end", detail::vec(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    add("start", detail::vec(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
     body += "}";
     return body;
 }

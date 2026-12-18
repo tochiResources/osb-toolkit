@@ -1,0 +1,744 @@
+package moe.tochi.osbtk.client.base.runtime;
+
+import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
+import moe.tochi.osbtk.api.Layer3dAPI;
+import moe.tochi.osbtk.model.Layer3dLineCreateRequest;
+import moe.tochi.osbtk.model.Layer3dLineExCreateRequest;
+import moe.tochi.osbtk.model.Layer3dMeshCreateRequest;
+import moe.tochi.osbtk.model.Layer3dObjectRequest;
+import moe.tochi.osbtk.model.Layer3dSpriteCreateRequest;
+import moe.tochi.osbtk.model.Layer3dTriangleCreateRequest;
+import moe.tochi.osbtk.model.OsbLoopType;
+import moe.tochi.osbtk.client.Layer3dLineCreateOptions;
+import moe.tochi.osbtk.client.Layer3dLineExCreateOptions;
+import moe.tochi.osbtk.client.Layer3dMeshCreateOptions;
+import moe.tochi.osbtk.client.Layer3dObjectOptions;
+import moe.tochi.osbtk.client.Layer3dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Layer3dTriangleCreateOptions;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The abstract OsbClient `Layer3d` base client.
+ */
+public abstract class Layer3d implements AutoCloseable {
+    /** The bound runtime value model. */
+    protected Object value;
+
+    private final Layer3dAPI api;
+
+    /**
+     * Creates a Layer3d base client.
+     *
+     * @param configuration the client configuration
+     * @param api the Layer3d API
+     * @param value the bound runtime value model
+     */
+    protected Layer3d(ApiClient configuration, Layer3dAPI api, Object value) {
+        this.clientConfiguration = configuration;
+        this.api = api;
+        this.value = value;
+    }
+    private ClientLease clientLease;
+    private boolean clientClosed;
+
+    /**
+     * The API client used to construct child clients.
+     */
+    protected ApiClient clientConfiguration;
+
+    /**
+     * Registers the bridge session owned by this client.
+     *
+     * @param lease the client lease
+     */
+    protected void initializeClient(ClientLease lease) {
+        this.clientLease = lease;
+        this.clientConfiguration = lease.apiClient();
+    }
+
+    /**
+     * Whether this client has been closed.
+     *
+     * @return true when closed
+     */
+    public boolean isClosed() {
+        return clientClosed;
+    }
+
+    /**
+     * Releases the native bridge session owned by this client.
+     */
+    @Override
+    public void close() {
+        if (clientClosed) {
+            return;
+        }
+        clientClosed = true;
+        if (clientLease != null) {
+            clientLease.close();
+        }
+    }
+
+    /** Wraps a runtime value factory result as its public client. */
+    protected Object createValueClient(String tag, Object value) {
+        return value;
+    }
+
+    /** Wraps a scene camera lookup result as its public client. */
+    protected Object cameraValueClient(Object value) {
+        return value;
+    }
+
+    /** Coerces the bound runtime value model to a generated request property model. */
+    protected static <T> T bindValue(Class<T> model, Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (model.isInstance(value)) {
+            return model.cast(value);
+        }
+        com.google.gson.Gson gson = moe.tochi.osbtk.JSON.getGson();
+        com.google.gson.JsonObject source = gson.toJsonTree(value).getAsJsonObject();
+        com.google.gson.JsonObject merged;
+        try {
+            java.lang.reflect.Field field = model.getField("openapiFields");
+            @SuppressWarnings("unchecked")
+            java.util.Set<String> allowed = (java.util.Set<String>) field.get(null);
+            merged = gson.toJsonTree(model.getDeclaredConstructor().newInstance()).getAsJsonObject();
+            for (java.util.Map.Entry<String, com.google.gson.JsonElement> entry : source.entrySet()) {
+                if (allowed.contains(entry.getKey()) && !entry.getValue().isJsonNull()) {
+                    merged.add(entry.getKey(), entry.getValue());
+                }
+            }
+        } catch (Exception error) {
+            throw new IllegalStateException("Cannot bind runtime value to " + model.getName(), error);
+        }
+        return gson.fromJson(merged, model);
+    }
+
+    /**
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 3D animation on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(String texturePath) throws ApiException {
+        return createAnimation(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @return Create a 3D animation on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(String texturePath, Integer origin) throws ApiException {
+        return createAnimation(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 3D animation on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(String texturePath, Integer origin, String name) throws ApiException {
+        return createAnimation(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     * @param name An optional sprite node name for generator lookups.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Create a 3D animation on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(String texturePath, Integer origin, String name, Layer3dSpriteCreateOptions.Builder options) throws ApiException {
+        return createAnimation(options.texturePath(texturePath).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create a 3D sprite or animation on a layer.
+     *
+     * @return Create a 3D animation on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(Layer3dSpriteCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.createAnimation(new Layer3dSpriteCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return Create a 3D line on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine(String texturePath) throws ApiException {
+        return createLine(Layer3dLineCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 3D line on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine(Layer3dLineCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return Create a 3D line on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createLine(Layer3dLineCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin id (`0..8`).
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return Create a 3D line on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine(String texturePath, List<Double> bitmapSize, Integer origin, String name) throws ApiException {
+        return createLine(Layer3dLineCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create a 3D line on a layer.
+     *
+     * @return Create a 3D line on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine(Layer3dLineCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.createLine(new Layer3dLineCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The body texture path.
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(String texturePath) throws ApiException {
+        return createLineEx(Layer3dLineExCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The body texture path.
+     * @param edgeSprite Optional edge texture path.
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(String texturePath, String edgeSprite) throws ApiException {
+        return createLineEx(Layer3dLineExCreateOptions.builder().texturePath(texturePath).edgeSprite(edgeSprite).build());
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The body texture path.
+     * @param edgeSprite Optional edge texture path.
+     * @param capSprite Optional cap texture path.
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(String texturePath, String edgeSprite, String capSprite) throws ApiException {
+        return createLineEx(Layer3dLineExCreateOptions.builder().texturePath(texturePath).edgeSprite(edgeSprite).capSprite(capSprite).build());
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The body texture path.
+     * @param edgeSprite Optional edge texture path.
+     * @param capSprite Optional cap texture path.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(String texturePath, String edgeSprite, String capSprite, Integer origin) throws ApiException {
+        return createLineEx(Layer3dLineExCreateOptions.builder().texturePath(texturePath).edgeSprite(edgeSprite).capSprite(capSprite).origin(origin).build());
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The body texture path.
+     * @param edgeSprite Optional edge texture path.
+     * @param capSprite Optional cap texture path.
+     * @param origin The line anchor origin id (`0..8`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(String texturePath, String edgeSprite, String capSprite, Integer origin, Layer3dLineExCreateOptions.Builder options) throws ApiException {
+        return createLineEx(options.texturePath(texturePath).edgeSprite(edgeSprite).capSprite(capSprite).origin(origin).build());
+    }
+
+    /**
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create an extended 3D line (edge/cap sprites) on a layer.
+     *
+     * @return Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLineEx(Layer3dLineExCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.createLineEx(new Layer3dLineExCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .capOverlap(options.capOverlap)
+            .capSprite(options.capSprite)
+            .edgeOverlap(options.edgeOverlap)
+            .edgeSprite(options.edgeSprite)
+            .enableEndCap(options.enableEndCap)
+            .enableStartCap(options.enableStartCap)
+            .endThickness(options.endThickness)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .orientedCaps(options.orientedCaps)
+            .origin(options.origin)
+            .startThickness(options.startThickness)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D mesh on the layer; the layer is assigned from this layer.
+     *
+     * @return Create a 3D mesh on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh() throws ApiException {
+        return createMesh(Layer3dMeshCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a 3D mesh on the layer; the layer is assigned from this layer.
+     *
+     * @param name A label for debugging.
+     *
+     * @return Create a 3D mesh on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh(String name) throws ApiException {
+        return createMesh(Layer3dMeshCreateOptions.builder().name(name).build());
+    }
+
+    /**
+     * Create a 3D mesh on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create a 3D mesh on a layer.
+     *
+     * @return Create a 3D mesh on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh(Layer3dMeshCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh3d) createValueClient("Mesh3d", api.createMesh(new Layer3dMeshCreateRequest()
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+
+    /**
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 3D sprite on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(String texturePath) throws ApiException {
+        return createSprite(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @return Create a 3D sprite on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(String texturePath, Integer origin) throws ApiException {
+        return createSprite(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 3D sprite on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(String texturePath, Integer origin, String name) throws ApiException {
+        return createSprite(Layer3dSpriteCreateOptions.builder().texturePath(texturePath).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The sprite texture path.
+     * @param origin The 3D anchor origin id (`0..8`).
+     * @param name An optional sprite node name for generator lookups.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Create a 3D sprite on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(String texturePath, Integer origin, String name, Layer3dSpriteCreateOptions.Builder options) throws ApiException {
+        return createSprite(options.texturePath(texturePath).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create a 3D sprite or animation on a layer.
+     *
+     * @return Create a 3D sprite on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(Layer3dSpriteCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.createSprite(new Layer3dSpriteCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return Create a 3D triangle on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle(String texturePath) throws ApiException {
+        return createTriangle(Layer3dTriangleCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 3D triangle on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle(Layer3dTriangleCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @return Create a 3D triangle on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
+        return createTriangle(Layer3dTriangleCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin id (`0..8`).
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return Create a 3D triangle on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle(String texturePath, List<Double> bitmapSize, Integer origin, String name) throws ApiException {
+        return createTriangle(Layer3dTriangleCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     *
+     * @param options Create a 3D triangle on a layer.
+     *
+     * @return Create a 3D triangle on the layer; the layer is assigned from this layer.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle(Layer3dTriangleCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle3d) createValueClient("Triangle3d", api.createTriangle(new Layer3dTriangleCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Look up a 3D animation created on the layer by index or name.
+     *
+     * @return Look up a 3D animation created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation() throws ApiException {
+        return getAnimation(Layer3dObjectOptions.builder().build());
+    }
+
+    /**
+     * Look up a 3D animation created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     *
+     * @return Look up a 3D animation created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation(Integer index) throws ApiException {
+        return getAnimation(Layer3dObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a 3D animation created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Look up a 3D animation created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation(Integer index, Layer3dObjectOptions.Builder options) throws ApiException {
+        return getAnimation(options.index(index).build());
+    }
+
+    /**
+     * Look up a 3D animation created on the layer by index or name.
+     *
+     * @param options Look up a 3D object created on a layer by index or name.
+     *
+     * @return Look up a 3D animation created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation(Layer3dObjectOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.getAnimation(new Layer3dObjectRequest()
+            .index(options.index)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+
+    /**
+     * Look up a 3D line created on the layer by index or name.
+     *
+     * @return Look up a 3D line created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine() throws ApiException {
+        return getLine(Layer3dObjectOptions.builder().build());
+    }
+
+    /**
+     * Look up a 3D line created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     *
+     * @return Look up a 3D line created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine(Integer index) throws ApiException {
+        return getLine(Layer3dObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a 3D line created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Look up a 3D line created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine(Integer index, Layer3dObjectOptions.Builder options) throws ApiException {
+        return getLine(options.index(index).build());
+    }
+
+    /**
+     * Look up a 3D line created on the layer by index or name.
+     *
+     * @param options Look up a 3D object created on a layer by index or name.
+     *
+     * @return Look up a 3D line created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine(Layer3dObjectOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.getLine(new Layer3dObjectRequest()
+            .index(options.index)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+
+    /**
+     * Look up a 3D mesh created on the layer by index or name.
+     *
+     * @return Look up a 3D mesh created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh() throws ApiException {
+        return getMesh(Layer3dObjectOptions.builder().build());
+    }
+
+    /**
+     * Look up a 3D mesh created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     *
+     * @return Look up a 3D mesh created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh(Integer index) throws ApiException {
+        return getMesh(Layer3dObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a 3D mesh created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Look up a 3D mesh created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh(Integer index, Layer3dObjectOptions.Builder options) throws ApiException {
+        return getMesh(options.index(index).build());
+    }
+
+    /**
+     * Look up a 3D mesh created on the layer by index or name.
+     *
+     * @param options Look up a 3D object created on a layer by index or name.
+     *
+     * @return Look up a 3D mesh created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh(Layer3dObjectOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh3d) createValueClient("Mesh3d", api.getMesh(new Layer3dObjectRequest()
+            .index(options.index)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+
+    /**
+     * Look up a 3D sprite created on the layer by index or name.
+     *
+     * @return Look up a 3D sprite created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite() throws ApiException {
+        return getSprite(Layer3dObjectOptions.builder().build());
+    }
+
+    /**
+     * Look up a 3D sprite created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     *
+     * @return Look up a 3D sprite created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite(Integer index) throws ApiException {
+        return getSprite(Layer3dObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a 3D sprite created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Look up a 3D sprite created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite(Integer index, Layer3dObjectOptions.Builder options) throws ApiException {
+        return getSprite(options.index(index).build());
+    }
+
+    /**
+     * Look up a 3D sprite created on the layer by index or name.
+     *
+     * @param options Look up a 3D object created on a layer by index or name.
+     *
+     * @return Look up a 3D sprite created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite(Layer3dObjectOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.getSprite(new Layer3dObjectRequest()
+            .index(options.index)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+
+    /**
+     * Look up a 3D triangle created on the layer by index or name.
+     *
+     * @return Look up a 3D triangle created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle() throws ApiException {
+        return getTriangle(Layer3dObjectOptions.builder().build());
+    }
+
+    /**
+     * Look up a 3D triangle created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     *
+     * @return Look up a 3D triangle created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle(Integer index) throws ApiException {
+        return getTriangle(Layer3dObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Look up a 3D triangle created on the layer by index or name.
+     *
+     * @param index The object index among the layer's objects of the requested kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Look up a 3D triangle created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle(Integer index, Layer3dObjectOptions.Builder options) throws ApiException {
+        return getTriangle(options.index(index).build());
+    }
+
+    /**
+     * Look up a 3D triangle created on the layer by index or name.
+     *
+     * @param options Look up a 3D object created on a layer by index or name.
+     *
+     * @return Look up a 3D triangle created on the layer by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle(Layer3dObjectOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle3d) createValueClient("Triangle3d", api.getTriangle(new Layer3dObjectRequest()
+            .index(options.index)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)));
+    }
+}

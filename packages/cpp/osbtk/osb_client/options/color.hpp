@@ -112,6 +112,24 @@ struct ColorFadeOutOptions {
     sdk::Color4 color = {};
 };
 
+/// Build a color from hue/saturation/brightness/alpha components.
+struct ColorFromHsbOptions {
+    /// The alpha.
+    double alpha = 0.0;
+    /// The brightness.
+    double brightness = 0.0;
+    /// The hue in turns.
+    double hue = 0.0;
+    /// The saturation.
+    double saturation = 0.0;
+};
+
+/// Build a color from an HSL vector `[h, s, l, a]`.
+struct ColorFromHslOptions {
+    /// The hue/saturation/lightness/alpha vector.
+    sdk::Vector4 hsl = {};
+};
+
 /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 struct ColorFromSpaceOptions {
     /// The color space (default `rgb`).
@@ -160,6 +178,16 @@ struct ColorInvertOptions {
     sdk::Color4 color = {};
 };
 
+/// Linearly interpolate between two colors.
+struct ColorLerpOptions {
+    /// The color at `t = 0`.
+    sdk::Color4 a = {};
+    /// The color at `t = 1`.
+    sdk::Color4 b = {};
+    /// The interpolation factor.
+    double t = 0.0;
+};
+
 /// Raise a color's HSL lightness by the given amount.
 struct ColorLightenOptions {
     /// The operation amount.
@@ -178,6 +206,20 @@ struct ColorMixOptions {
     std::optional<sdk::ColorSpace> space;
     /// The mixing weight (default `0.5`).
     std::optional<double> weight;
+};
+
+/// Multiply a color RGB channels by a factor, preserving alpha.
+struct ColorMultiplyRgbOptions {
+    /// The input color.
+    sdk::Color4 color = {};
+    /// The RGB multiplier.
+    double factor = 0.0;
+};
+
+/// Return a named color from the OpenTK palette.
+struct ColorNamedOptions {
+    /// The palette color name.
+    sdk::ColorName name = {};
 };
 
 /// Offset every keyframe in a color channel by a per-component delta.
@@ -302,6 +344,18 @@ struct ColorTintOptions {
     std::optional<sdk::ColorSpace> space;
     /// The tint weight (default `0.5`).
     std::optional<double> weight;
+};
+
+/// Convert a color to its HSL vector `[h, s, l, a]`.
+struct ColorToHslOptions {
+    /// The input color.
+    sdk::Color4 color = {};
+};
+
+/// Convert a color to 8-bit RGBA channels.
+struct ColorToRgba8Options {
+    /// The input color.
+    sdk::Color4 color = {};
 };
 
 /// Convert a color to an (x, y, z, w) tuple in the chosen color space.

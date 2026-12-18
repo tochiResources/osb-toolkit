@@ -35,10 +35,10 @@ public final class EasingStretchEasingOptions {
     /**
      * Creates options for `EasingStretchEasingOptions` with positional values.
      */
-    public EasingStretchEasingOptions(OsbEasing easing, Double from, Double t, Double to) {
+    public EasingStretchEasingOptions(OsbEasing easing, Double t, Double from, Double to) {
         java.util.Objects.requireNonNull(easing, "easing");
-        java.util.Objects.requireNonNull(from, "from");
         java.util.Objects.requireNonNull(t, "t");
+        java.util.Objects.requireNonNull(from, "from");
         java.util.Objects.requireNonNull(to, "to");
         this.easing = easing;
         this.from = from;

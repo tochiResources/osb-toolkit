@@ -70,10 +70,15 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The active animation frame
      */
-    async frameAt(optionsOrTime?: SpriteTimeOptions | number): Promise<FrameIndexResult> {
-        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as SpriteTimeOptions);
+    async frameAt(...args: unknown[]): Promise<FrameIndexResult> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`frameAt: unsupported arguments`);
+              })();
         return this.animationApi.frameAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -118,10 +123,15 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The sampled animation sprite state
      */
-    async stateAt(optionsOrTime?: SpriteTimeOptions | number): Promise<AnimationState> {
-        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as SpriteTimeOptions);
+    async stateAt(...args: unknown[]): Promise<AnimationState> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return this.animationApi.stateAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -148,10 +158,15 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The frame-numbered texture path at the time
      */
-    async texturePathAt(optionsOrTime?: SpriteTimeOptions | number): Promise<string> {
-        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as SpriteTimeOptions);
+    async texturePathAt(...args: unknown[]): Promise<string> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`texturePathAt: unsupported arguments`);
+              })();
         return (await this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 }

@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh3dAPI;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Mesh3dConfigureRequest;
 import moe.tochi.osbtk.model.Mesh3dInfo;
@@ -22,7 +21,6 @@ import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Mesh3dConfigureOptions;
 import moe.tochi.osbtk.client.Mesh3dRotationFlipOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
@@ -91,19 +89,16 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d mesh's state and geometry and return its information.
+     * Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D mesh's state, flags and geometry.
+     * @param options Set a 3D mesh's static configuration and geometry.
      *
-     * @return Configure the 3d mesh's state and geometry and return its information.
+     * @return Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Mesh3dInfo configure(Mesh3dConfigureOptions options) throws ApiException {
         return api.configure(new Mesh3dConfigureRequest()
-            .additive(options.additive)
             .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -114,17 +109,9 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
             .materials(options.materials)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
             .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
             .texturePath(options.texturePath)
@@ -229,12 +216,12 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
      * Flip the rotation of a 3d mesh state.
      *
      * @param state The state to update.
-     * @param flip Whether to negate the rotation.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Flip the rotation of a 3d mesh state.
      */
-    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state, Boolean flip) throws ApiException {
-        return rotationFlip(Mesh3dRotationFlipOptions.builder().state(state).flip(flip).build());
+    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state, Mesh3dRotationFlipOptions.Builder options) throws ApiException {
+        return rotationFlip(options.state(state).build());
     }
 
     /**

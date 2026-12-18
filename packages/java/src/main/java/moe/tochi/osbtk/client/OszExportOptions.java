@@ -24,9 +24,9 @@ public final class OszExportOptions {
     /**
      * Creates options for `OszExportOptions` with positional values.
      */
-    public OszExportOptions(List<String> files, String output) {
-        java.util.Objects.requireNonNull(files, "files");
+    public OszExportOptions(String output, List<String> files) {
         java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(files, "files");
         this.files = files;
         this.output = output;
     }

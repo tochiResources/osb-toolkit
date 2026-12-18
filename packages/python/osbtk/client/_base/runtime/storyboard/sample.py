@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sample_api import SampleAPI
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.api.storyboard.sample_exclude_request import SampleExcludeRequest
 from osbtk.models.api.storyboard.sample_handle_request import SampleHandleRequest
 from osbtk.models.storyboard.sample_info import SampleInfo

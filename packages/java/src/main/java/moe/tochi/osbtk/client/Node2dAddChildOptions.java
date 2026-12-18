@@ -29,9 +29,9 @@ public final class Node2dAddChildOptions {
     /**
      * Creates options for `Node2dAddChildOptions` with positional values.
      */
-    public Node2dAddChildOptions(Node2dChild child, Node2d node) {
-        java.util.Objects.requireNonNull(child, "child");
+    public Node2dAddChildOptions(Node2d node, Node2dChild child) {
         java.util.Objects.requireNonNull(node, "node");
+        java.util.Objects.requireNonNull(child, "child");
         this.child = child;
         this.node = node;
     }

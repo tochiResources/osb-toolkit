@@ -67,6 +67,64 @@ func (c iOBase) Exists(ctx context.Context, options osbClient.PathOptions) (bool
 	return value.Value, resp, nil
 }
 
+// ExportOsb: Re-export .osb storyboard text using the requested writer settings.
+//
+// ctx: The request context.
+// options: A direct `.osb` export request from raw text.
+//
+// returns: The exported `.osb` text
+func (c iOBase) ExportOsb(ctx context.Context, options osbClient.ExportOsbOptions) (string, *http.Response, error) {
+	body := osb.NewExportOsbRequest(options.Text)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
+	value, resp, err := c.api().ExportOsb(ctx).ExportOsbRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ExportOsu: Serialize a beatmap model back to .osu text.
+//
+// ctx: The request context.
+// options: A request to export a beatmap as `.osu` text.
+//
+// returns: The serialized .osu text
+func (c iOBase) ExportOsu(ctx context.Context, options osbClient.ExportOsuOptions) (*osb.ExportOsuResult, *http.Response, error) {
+	body := osb.NewExportOsuRequest(options.Beatmap)
+	return c.api().ExportOsu(ctx).ExportOsuRequest(*body).Execute()
+}
+
+// ExportOsz: Pack the listed files into an .osz archive and return its manifest.
+//
+// ctx: The request context.
+// options: An `.osz` export request.
+//
+// returns: The written archive manifest
+func (c iOBase) ExportOsz(ctx context.Context, options osbClient.OszExportOptions) (*osb.OszManifest, *http.Response, error) {
+	body := osb.NewOszExportRequest(options.Files, options.Output)
+	return c.api().ExportOsz(ctx).OszExportRequest(*body).Execute()
+}
+
+// ExportStoryboard: Export a storyboard model to .osb text using the requested writer settings.
+//
+// ctx: The request context.
+// options: A direct `.osb` export request from a storyboard model.
+//
+// returns: The exported `.osb` text
+func (c iOBase) ExportStoryboard(ctx context.Context, options osbClient.ExportStoryboardOptions) (string, *http.Response, error) {
+	body := osb.NewExportStoryboardRequest(options.Storyboard)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
+	value, resp, err := c.api().ExportStoryboard(ctx).ExportStoryboardRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // FileSize: Return the size of a file in bytes.
 //
 // ctx: The request context.
@@ -80,6 +138,39 @@ func (c iOBase) FileSize(ctx context.Context, options osbClient.PathOptions) (fl
 		return 0, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// ImportOsb: Read a .osb storyboard file and parse it into the typed storyboard model.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The parsed storyboard
+func (c iOBase) ImportOsb(ctx context.Context, options osbClient.PathOptions) (*osb.Storyboard, *http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	return c.api().ImportOsb(ctx).PathRequest(*body).Execute()
+}
+
+// ImportOsu: Read a .osu beatmap file and parse it into the typed beatmap model.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The parsed beatmap
+func (c iOBase) ImportOsu(ctx context.Context, options osbClient.PathOptions) (*osb.Beatmap, *http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	return c.api().ImportOsu(ctx).PathRequest(*body).Execute()
+}
+
+// ImportOsz: Extract an .osz archive into a directory and return its manifest.
+//
+// ctx: The request context.
+// options: An `.osz` import request.
+//
+// returns: The extracted archive manifest
+func (c iOBase) ImportOsz(ctx context.Context, options osbClient.OszImportOptions) (*osb.OszManifest, *http.Response, error) {
+	body := osb.NewOszImportRequest(options.OutputDir, options.Path)
+	return c.api().ImportOsz(ctx).OszImportRequest(*body).Execute()
 }
 
 // InstallGlobalHost: Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.

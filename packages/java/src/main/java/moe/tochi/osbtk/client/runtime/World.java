@@ -96,6 +96,12 @@ public class World extends moe.tochi.osbtk.client.base.runtime.World implements 
     /** Wraps a runtime value factory result as its public client. */
     @Override
     protected Object createValueClient(String tag, Object value) {
+        if ("Layer2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer2d.createClient(clientConfiguration, value);
+        }
+        if ("Layer3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Layer3d.createClient(clientConfiguration, value);
+        }
         if ("World".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.World.createClient(clientConfiguration, value);
         }

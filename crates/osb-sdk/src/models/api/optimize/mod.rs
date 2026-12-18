@@ -1,7 +1,3 @@
-mod export_osb_request;
-pub use self::export_osb_request::ExportOsbRequest;
-mod export_storyboard_request;
-pub use self::export_storyboard_request::ExportStoryboardRequest;
 mod optimize_osu_request;
 pub use self::optimize_osu_request::OptimizeOsuRequest;
 mod optimize_osu_result;

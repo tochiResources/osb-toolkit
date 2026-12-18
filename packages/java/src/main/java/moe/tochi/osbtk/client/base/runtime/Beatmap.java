@@ -207,14 +207,14 @@ public abstract class Beatmap implements AutoCloseable {
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param difficulty The difficulty setting value in `0..=10`.
-     * @param max The output value at difficulty `10`.
-     * @param mid The output value at difficulty `5`.
      * @param min The output value at difficulty `0`.
+     * @param mid The output value at difficulty `5`.
+     * @param max The output value at difficulty `10`.
      *
      * @return The scaled difficulty value
      */
-    public double difficultyRange(Double difficulty, Double max, Double mid, Double min) throws ApiException {
-        return difficultyRange(DifficultyRangeOptions.builder().difficulty(difficulty).max(max).mid(mid).min(min).build());
+    public double difficultyRange(Double difficulty, Double min, Double mid, Double max) throws ApiException {
+        return difficultyRange(DifficultyRangeOptions.builder().difficulty(difficulty).min(min).mid(mid).max(max).build());
     }
 
     /**
@@ -299,14 +299,14 @@ public abstract class Beatmap implements AutoCloseable {
     /**
      * Generate snap ticks across a time range using the beatmap's timing points.
      *
+     * @param startTime The range start time in milliseconds.
      * @param endTime The range end time in milliseconds.
      * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
-     * @param startTime The range start time in milliseconds.
      *
      * @return The timing ticks in the requested range
      */
-    public moe.tochi.osbtk.model.TimingTicksResult timingTicks(Double endTime, Integer snapDivisor, Double startTime) throws ApiException {
-        return timingTicks(TimingTickOptions.builder().endTime(endTime).snapDivisor(snapDivisor).startTime(startTime).build());
+    public moe.tochi.osbtk.model.TimingTicksResult timingTicks(Double startTime, Double endTime, Integer snapDivisor) throws ApiException {
+        return timingTicks(TimingTickOptions.builder().startTime(startTime).endTime(endTime).snapDivisor(snapDivisor).build());
     }
 
     /**

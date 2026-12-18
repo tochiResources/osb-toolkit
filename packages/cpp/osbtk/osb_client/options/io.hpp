@@ -10,6 +10,28 @@
 
 namespace osbtk::osb_client {
 
+/// A direct `.osb` export request from raw text.
+struct ExportOsbOptions {
+    /// Optional writer/export settings.
+    std::optional<ExportSettings> export_settings;
+    /// The `.osb` storyboard text to re-export.
+    std::string text = "";
+};
+
+/// A request to export a beatmap as `.osu` text.
+struct ExportOsuOptions {
+    /// The beatmap to serialize.
+    BeatmapModel beatmap = {};
+};
+
+/// A direct `.osb` export request from a storyboard model.
+struct ExportStoryboardOptions {
+    /// Optional writer/export settings.
+    std::optional<ExportSettings> export_settings;
+    /// The storyboard model to export.
+    Storyboard storyboard = {};
+};
+
 /// A request to copy or rename a path.
 struct IoTransferOptions {
     /// The source path.
@@ -32,6 +54,22 @@ struct IoWriteTextOptions {
     std::string content = "";
     /// The destination file path.
     std::string path = "";
+};
+
+/// An `.osz` export request.
+struct OszExportOptions {
+    /// The output `.osz` path.
+    std::string output = "";
+    /// The files to pack (they are stored under their base names).
+    std::vector<std::string> files = {};
+};
+
+/// An `.osz` import request.
+struct OszImportOptions {
+    /// The `.osz` path.
+    std::string path = "";
+    /// The directory to extract into.
+    std::string output_dir = "";
 };
 
 /// A request carrying a single file path.

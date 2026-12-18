@@ -198,9 +198,9 @@ impl Runtime {
         self.call(json!({ "op": "Generator.storyboard" }))
     }
 
-    /// Imports a `.osb` storyboard (`ImportOsb`).
-    pub fn import_osb(&mut self, text: &str) -> Result<ImportOsbResult, Error> {
-        self.call(json!({ "op": "Generator.importOsb", "text": text }))
+    /// Imports a `.osb` storyboard file (`ImportOsb`).
+    pub fn import_osb(&mut self, path: &str) -> Result<ImportOsbResult, Error> {
+        self.call(json!({ "op": "Generator.importOsb", "path": path }))
     }
 
     /// Loads a `.osu` beatmap into the runtime.

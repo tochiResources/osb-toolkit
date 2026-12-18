@@ -7,7 +7,7 @@ import {
 } from '../generated/bridge';
 import { Generator as GeneratorBase } from '../generated/client/base/runtime/storyboard/Generator';
 import type { GeneratorOptions, StoryboardOptions } from '../generated/client/options';
-import { Audio, AudioImpl } from '../generated/client/runtime/audio/Audio';
+import { Audio, AudioImpl } from '../generated/client/runtime/Audio';
 import { Generator } from '../generated/client/runtime/storyboard/Generator';
 import { Group, GroupImpl } from '../generated/client/runtime/storyboard/Group';
 import { Layer, LayerImpl } from '../generated/client/runtime/storyboard/Layer';

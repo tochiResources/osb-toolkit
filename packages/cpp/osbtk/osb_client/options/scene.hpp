@@ -10,10 +10,8 @@
 
 namespace osbtk::osb_client {
 
-/// Update a 2D camera node's state and flags.
+/// Set a 2D camera's static configuration.
 struct Camera2dConfigureOptions {
-    /// The initial anchor offset.
-    std::optional<sdk::Vector2> anchor;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -22,10 +20,6 @@ struct Camera2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// Whether the object starts horizontally flipped.
-    std::optional<bool> flip_h;
-    /// Whether the object starts vertically flipped.
-    std::optional<bool> flip_v;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -34,16 +28,8 @@ struct Camera2dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The initial opacity in `0..=1`.
-    std::optional<double> opacity;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The initial position.
-    std::optional<sdk::Vector2> position;
-    /// The initial rotation in radians.
-    std::optional<double> rotation;
-    /// The initial scale.
-    std::optional<sdk::Vector2> scale;
 };
 
 /// A 2D camera distance query for DOF/LOD sampling.
@@ -64,12 +50,10 @@ struct Camera2dTimeOptions {
     double time = 0.0;
 };
 
-/// Update a 3D camera node's state and flags.
+/// Set a 3D camera's static configuration.
 struct Camera3dConfigureOptions {
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
-    /// The object dimensions.
-    std::optional<sdk::Vector3> dimensions;
     /// Whether depth-of-field processing is disabled.
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
@@ -84,32 +68,14 @@ struct Camera3dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The initial opacity in `0..=1`.
-    std::optional<double> opacity;
-    /// The orientation quaternion.
-    std::optional<sdk::Vector4> orientation;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
-    /// The initial position.
-    std::optional<sdk::Vector3> position;
-    /// The initial rotation.
-    std::optional<sdk::Vector3> rotation;
-    /// The independent X rotation.
-    std::optional<double> rotation_x;
-    /// The independent Y rotation.
-    std::optional<double> rotation_y;
-    /// The independent Z rotation.
-    std::optional<double> rotation_z;
-    /// The initial scale.
-    std::optional<sdk::Vector3> scale;
     /// The child ordering strategy.
     std::optional<std::string> sorter;
     /// The sort key used by index sorters.
     std::optional<double> sort_index;
-    /// The texture path.
-    std::optional<std::string> texture_path;
     /// The painter's-algorithm depth.
     std::optional<double> z_depth;
 };
@@ -150,48 +116,6 @@ struct Camera3dToScreenSpaceOptions {
     Matrix4 transform = {};
 };
 
-/// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-struct Line2dCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// An optional line node name for generator lookups.
-    std::optional<std::string> name;
-    /// The line anchor origin.
-    std::optional<sdk::OsbOrigin> origin;
-    /// The line texture path.
-    std::string texture_path = "";
-};
-
-/// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-struct Line3dCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// An optional line node name for generator lookups.
-    std::optional<std::string> name;
-    /// The line anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The line texture path.
-    std::string texture_path = "";
-};
-
-/// Create a 2D mesh node with optional texture, origin and bitmap size.
-struct Mesh2dCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The texture anchor origin.
-    std::optional<sdk::OsbOrigin> origin;
-    /// The default texture path.
-    std::optional<std::string> texture_path;
-};
-
-/// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-struct Mesh3dCreateOptions {
-    /// A label for debugging.
-    std::optional<std::string> name;
-};
-
 /// Create an empty 2D group node with an optional name and layer.
 struct Node2dCreateOptions {
     /// The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -222,7 +146,7 @@ struct Scene2dAddTimelineOptions {
     TimelineContextModel timeline = {};
 };
 
-/// Update a 2D scene's state and flags.
+/// Set a 2D scene's static configuration and return its information.
 struct Scene2dConfigureOptions {
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
@@ -254,7 +178,7 @@ struct Scene3dAddTimelineOptions {
     TimelineContextModel timeline = {};
 };
 
-/// Update a 3D scene's state and flags.
+/// Set a 3D scene's static configuration and return its information.
 struct Scene3dConfigureOptions {
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
@@ -306,66 +230,6 @@ struct SceneCameraLookupOptions {
     std::optional<std::string> name;
 };
 
-/// Create a 2D sprite node value.
-struct Sprite2dCreateOptions {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// Optional animation frame delay in milliseconds.
-    std::optional<double> frame_delay;
-    /// Optional animation frame count.
-    std::optional<int> frames;
-    /// Optional animation loop mode.
-    std::optional<sdk::OsbLoopType> loop_type;
-    /// An optional sprite node name for generator lookups.
-    std::optional<std::string> name;
-    /// The 2D anchor origin.
-    std::optional<sdk::OsbOrigin> origin;
-    /// The sprite texture path.
-    std::string texture_path = "";
-};
-
-/// Create a 3D sprite node value.
-struct Sprite3dCreateOptions {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// Optional animation frame delay in milliseconds.
-    std::optional<double> frame_delay;
-    /// Optional animation frame count.
-    std::optional<int> frames;
-    /// Optional animation loop mode.
-    std::optional<sdk::OsbLoopType> loop_type;
-    /// An optional sprite node name for generator lookups.
-    std::optional<std::string> name;
-    /// The 3D anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The sprite texture path.
-    std::string texture_path = "";
-};
-
-/// Create a 2D triangle node with optional texture, origin and bitmap size.
-struct Triangle2dCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// An optional triangle node name for generator lookups.
-    std::optional<std::string> name;
-    /// The triangle anchor origin.
-    std::optional<sdk::OsbOrigin> origin;
-    /// The triangle texture path.
-    std::string texture_path = "";
-};
-
-/// Create a 3D triangle node with optional texture, origin and bitmap size.
-struct Triangle3dCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// An optional triangle node name for generator lookups.
-    std::optional<std::string> name;
-    /// The triangle anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The triangle texture path.
-    std::string texture_path = "";
-};
-
 /// Wire request for `World.addCamera` with its payload fields.
 struct WorldAddCameraOptions {
     /// The camera to add.
@@ -382,42 +246,6 @@ struct WorldAddSceneOptions {
 struct WorldAddTimelineOptions {
     /// The timeline to add.
     TimelineContextModel timeline = {};
-};
-
-/// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
-struct WorldCreateOptions {
-    /// Top-level nodes hosted by the world; they inherit the world node transform.
-    std::optional<std::vector<Node3dModel>> children;
-    /// World-root tint keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe4>> color;
-    /// Optionally create an initial empty scene of this dimension in the world.
-    std::optional<std::string> kind;
-    /// An optional label for the world.
-    std::optional<std::string> name;
-    /// World-root opacity keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe1>> opacity;
-    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    std::optional<std::vector<Keyframe4>> orientation;
-    /// World-root pivot keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe3>> pivot;
-    /// World-root position keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe3>> position;
-    /// World-root Euler rotation keyframes in radians applied to elements in the world.
-    std::optional<std::vector<Keyframe3>> rotation;
-    /// World-root X-axis rotation keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe1>> rotation_x;
-    /// World-root Y-axis rotation keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe1>> rotation_y;
-    /// World-root Z-axis rotation keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe1>> rotation_z;
-    /// World-root scale keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe3>> scale;
-    /// The world space configuration.
-    std::optional<WorldSpace> space;
-    /// The world node's per-field transform timeline applied to elements in the world.
-    std::optional<TransformTimeline3d> timeline;
-    /// World-root depth-offset keyframes applied to elements in the world.
-    std::optional<std::vector<Keyframe1>> z_depth;
 };
 
 /// A world distance query (LOD/DOF).

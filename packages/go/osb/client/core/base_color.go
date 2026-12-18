@@ -225,6 +225,38 @@ func (c colorBase) FadeOut(ctx context.Context, options osbClient.ColorFadeOutOp
 	return &result, resp, nil
 }
 
+// FromHsb: Build a color from hue/saturation/brightness/alpha components.
+//
+// ctx: The request context.
+// options: Build a color from hue/saturation/brightness/alpha components.
+//
+// returns: Build a color from hue/saturation/brightness/alpha components.
+func (c colorBase) FromHsb(ctx context.Context, options osbClient.ColorFromHsbOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewColorFromHsbRequest(options.Alpha, options.Brightness, options.Hue, options.Saturation)
+	value, resp, err := c.api().FromHsb(ctx).ColorFromHsbRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// FromHsl: Build a color from an HSL vector `[h, s, l, a]`.
+//
+// ctx: The request context.
+// options: Build a color from an HSL vector `[h, s, l, a]`.
+//
+// returns: Build a color from an HSL vector `[h, s, l, a]`.
+func (c colorBase) FromHsl(ctx context.Context, options osbClient.ColorFromHslOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewColorFromHslRequest(options.Hsl)
+	value, resp, err := c.api().FromHsl(ctx).ColorFromHslRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
 // FromSpace: Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 //
 // ctx: The request context.
@@ -329,6 +361,22 @@ func (c colorBase) Invert(ctx context.Context, options osbClient.ColorInvertOpti
 	return &result, resp, nil
 }
 
+// Lerp: Linearly interpolate between two colors.
+//
+// ctx: The request context.
+// options: Linearly interpolate between two colors.
+//
+// returns: Linearly interpolate between two colors.
+func (c colorBase) Lerp(ctx context.Context, options osbClient.ColorLerpOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewColorLerpRequest(options.A, options.B, options.T)
+	value, resp, err := c.api().Lerp(ctx).ColorLerpRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
 // Lighten: Raise a color's HSL lightness by the given amount.
 //
 // ctx: The request context.
@@ -360,6 +408,38 @@ func (c colorBase) Mix(ctx context.Context, options osbClient.ColorMixOptions) (
 		body.SetWeight(*options.Weight)
 	}
 	value, resp, err := c.api().Mix(ctx).ColorMixRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// MultiplyRgb: Multiply a color RGB channels by a factor, preserving alpha.
+//
+// ctx: The request context.
+// options: Multiply a color RGB channels by a factor, preserving alpha.
+//
+// returns: Multiply a color RGB channels by a factor, preserving alpha.
+func (c colorBase) MultiplyRgb(ctx context.Context, options osbClient.ColorMultiplyRgbOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewColorMultiplyRgbRequest(options.Color, options.Factor)
+	value, resp, err := c.api().MultiplyRgb(ctx).ColorMultiplyRgbRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// Named: Return a named color from the OpenTK palette.
+//
+// ctx: The request context.
+// options: Return a named color from the OpenTK palette.
+//
+// returns: Return a named color from the OpenTK palette.
+func (c colorBase) Named(ctx context.Context, options osbClient.ColorNamedOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewColorNamedRequest(options.Name)
+	value, resp, err := c.api().Named(ctx).ColorNamedRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -603,6 +683,38 @@ func (c colorBase) Tint(ctx context.Context, options osbClient.ColorTintOptions)
 		body.SetWeight(*options.Weight)
 	}
 	value, resp, err := c.api().Tint(ctx).ColorTintRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// ToHsl: Convert a color to its HSL vector `[h, s, l, a]`.
+//
+// ctx: The request context.
+// options: Convert a color to its HSL vector `[h, s, l, a]`.
+//
+// returns: Convert a color to its HSL vector `[h, s, l, a]`.
+func (c colorBase) ToHsl(ctx context.Context, options osbClient.ColorToHslOptions) (*osb.Vector4, *http.Response, error) {
+	body := osb.NewColorToHslRequest(options.Color)
+	value, resp, err := c.api().ToHsl(ctx).ColorToHslRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// ToRgba8: Convert a color to 8-bit RGBA channels.
+//
+// ctx: The request context.
+// options: Convert a color to 8-bit RGBA channels.
+//
+// returns: Convert a color to 8-bit RGBA channels.
+func (c colorBase) ToRgba8(ctx context.Context, options osbClient.ColorToRgba8Options) (*osb.RgbaColor, *http.Response, error) {
+	body := osb.NewColorToRgba8Request(options.Color)
+	value, resp, err := c.api().ToRgba8(ctx).ColorToRgba8Request(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}

@@ -2,33 +2,27 @@ import type { Configuration } from '../../../../runtime';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Scene3dAPI } from '../../../../api/scene/Scene3dAPI';
-import { Object3d as Object3dBase } from '../storyboard/Object3d';
+import { StoryboardObjectScene3d as StoryboardObjectScene3dBase } from './StoryboardObjectScene3d';
 import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { Scene3d as Scene3dModel } from '../../../../models/scene/Scene3d';
 import type { Scene3dInfo } from '../../../../models/scene/Scene3dInfo';
 import type { Scene3dState } from '../../../../models/scene/Scene3dState';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Animation3d } from '../../../runtime/storyboard/Animation3d';
 import type { Camera2d } from '../../../runtime/scene/Camera2d';
 import type { Camera3d } from '../../../runtime/scene/Camera3d';
-import type { Line3d } from '../../../runtime/storyboard/Line3d';
-import type { Mesh3d } from '../../../runtime/storyboard/Mesh3d';
 import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Scene3d as Scene3dRuntime } from '../../../runtime/scene/Scene3d';
-import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
-import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
-import type { Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../../options';
-import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dConfigureOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../../options';
+import type { Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions } from '../../../options';
+import { isNode3dCreateOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dConfigureOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Scene3d` base client.
  */
-export abstract class Scene3d extends Object3dBase implements Disposable {
+export abstract class Scene3d extends StoryboardObjectScene3dBase implements Disposable {
     /** Creates a new `Scene3d` base client. */
     constructor(
         configuration: Configuration,
@@ -77,10 +71,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(optionsOrTimeline?: Scene3dAddTimelineOptions | TimelineContext): Promise<Scene3dRuntime> {
-        const options: Scene3dAddTimelineOptions = isScene3dAddTimelineOptions(optionsOrTimeline)
-            ? optionsOrTimeline
-            : ({ timeline: optionsOrTimeline } as Scene3dAddTimelineOptions);
+    async addTimeline(...args: unknown[]): Promise<Scene3dRuntime> {
+        const options: Scene3dAddTimelineOptions =
+            args.length === 1 && isScene3dAddTimelineOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ timeline: args[0] } as Scene3dAddTimelineOptions)
+            : (() => {
+                  throw new TypeError(`addTimeline: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene3dAPI['addTimeline']>[0]);
         return this.createValueClient('Scene3d', value) as Scene3dRuntime;
     }
@@ -108,120 +107,25 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's color at a time.
      */
-    async colorAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Color4> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async colorAt(...args: unknown[]): Promise<Color4> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`colorAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['colorAt']>[0])).value;
     }
 
     /**
-     * Configure the 3d scene's state and return its information.
+     * Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 3d scene's state and return its information.
+     * @returns Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Scene3dConfigureOptions): Promise<Scene3dInfo> {
         return new Scene3dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene3dAPI['configure']>[0]);
-    }
-
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 3D anchor origin id (`0..8`).
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(options: Sprite3dCreateOptions): Promise<Animation3d>;
-    /**
-     * Create an animation object in the 3d scene.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create an animation object in the 3d scene.
-     */
-    async createAnimation(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: number | null): Promise<Animation3d> {
-        const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite3dCreateOptions);
-        const value = await new Scene3dAPI(this.configuration).createAnimation(options);
-        return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
     /**
@@ -242,11 +146,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Create a 2D camera value for the 3d scene.
      *
      * @param index An optional camera selection index.
-     * @param name An optional camera name.
+     * @param options The remaining options (`name`).
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
+    async createCamera2d(index: number | null, options?: Omit<SceneCameraCreateOptions, 'index'>): Promise<Camera2d>;
     /**
      * Create a 2D camera value for the 3d scene.
      *
@@ -262,10 +166,19 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(optionsOrIndex?: SceneCameraCreateOptions | number | null, name?: string | null): Promise<Camera2d> {
-        const options: SceneCameraCreateOptions = isSceneCameraCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraCreateOptions);
+    async createCamera2d(...args: unknown[]): Promise<Camera2d> {
+        const options: SceneCameraCreateOptions =
+            args.length === 1 && isSceneCameraCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera2d: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
@@ -288,21 +201,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Create a 3D camera value for the 3d scene.
      *
      * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
+     * @param options The remaining options (`kind`, `name`).
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null): Promise<Camera3d>;
-    /**
-     * Create a 3D camera value for the 3d scene.
-     *
-     * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
-     * @param name An optional camera name.
-     *
-     * @returns Create a 3D camera value for the 3d scene.
-     */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Promise<Camera3d>;
+    async createCamera3d(index: number | null, options?: Omit<SceneCamera3dCreateOptions, 'index'>): Promise<Camera3d>;
     /**
      * Create a 3D camera value for the 3d scene.
      *
@@ -318,110 +221,21 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(optionsOrIndex?: SceneCamera3dCreateOptions | number | null, kind?: Camera3dKind | null, name?: string | null): Promise<Camera3d> {
-        const options: SceneCamera3dCreateOptions = isSceneCamera3dCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, kind: kind, name: name } as SceneCamera3dCreateOptions);
+    async createCamera3d(...args: unknown[]): Promise<Camera3d> {
+        const options: SceneCamera3dCreateOptions =
+            args.length === 1 && isSceneCamera3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCamera3dCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCamera3dCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCamera3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera3d: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
-    }
-
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param texturePath The line texture path.
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(texturePath: string): Promise<Line3d>;
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Line3d>;
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Line3d>;
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     * @param origin The line anchor origin id (`0..8`).
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Line3d>;
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(options: Line3dCreateOptions): Promise<Line3d>;
-    /**
-     * Create a line object in the 3d scene.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a line object in the 3d scene.
-     */
-    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Line3d> {
-        const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
-        const value = await new Scene3dAPI(this.configuration).createLine(options);
-        return this.createValueClient('Line3d', value) as Line3d;
-    }
-
-    /**
-     * Create a mesh object in the 3d scene.
-     *
-     * @returns Create a mesh object in the 3d scene.
-     */
-    async createMesh(): Promise<Mesh3d>;
-    /**
-     * Create a mesh object in the 3d scene.
-     *
-     * @param name A label for debugging.
-     *
-     * @returns Create a mesh object in the 3d scene.
-     */
-    async createMesh(name: string | null): Promise<Mesh3d>;
-    /**
-     * Create a mesh object in the 3d scene.
-     *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
-     *
-     * @returns Create a mesh object in the 3d scene.
-     */
-    async createMesh(options: Mesh3dCreateOptions): Promise<Mesh3d>;
-    /**
-     * Create a mesh object in the 3d scene.
-     *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
-     *
-     * @returns Create a mesh object in the 3d scene.
-     */
-    async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Mesh3d> {
-        const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as Mesh3dCreateOptions);
-        const value = await new Scene3dAPI(this.configuration).createMesh(options);
-        return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
     /**
@@ -462,10 +276,19 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node3d> {
-        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+    async createNode(...args: unknown[]): Promise<Node3d> {
+        const options: Node3dCreateOptions =
+            args.length === 1 && isNode3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node3dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createNode: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -475,213 +298,6 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
             return options as unknown as Parameters<Scene3dAPI['createNode']>[0];
         })());
         return this.createValueClient('Node3d', value) as Node3d;
-    }
-
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 3D anchor origin id (`0..8`).
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(options: Sprite3dCreateOptions): Promise<Sprite3d>;
-    /**
-     * Create a sprite object in the 3d scene.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a sprite object in the 3d scene.
-     */
-    async createSprite(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: number | null): Promise<Sprite3d> {
-        const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite3dCreateOptions);
-        const value = await new Scene3dAPI(this.configuration).createSprite(options);
-        return this.createValueClient('Sprite3d', value) as Sprite3d;
-    }
-
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(texturePath: string): Promise<Triangle3d>;
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Triangle3d>;
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Triangle3d>;
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     * @param origin The triangle anchor origin id (`0..8`).
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Triangle3d>;
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(options: Triangle3dCreateOptions): Promise<Triangle3d>;
-    /**
-     * Create a triangle object in the 3d scene.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a triangle object in the 3d scene.
-     */
-    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Triangle3d> {
-        const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
-        const value = await new Scene3dAPI(this.configuration).createTriangle(options);
-        return this.createValueClient('Triangle3d', value) as Triangle3d;
-    }
-
-    /**
-     * Find an animation node in the 3d scene by index or name.
-     *
-     * @returns Find an animation node in the 3d scene by index or name.
-     */
-    async getAnimation(): Promise<Animation3d>;
-    /**
-     * Find an animation node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find an animation node in the 3d scene by index or name.
-     */
-    async getAnimation(index: number | null): Promise<Animation3d>;
-    /**
-     * Find an animation node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find an animation node in the 3d scene by index or name.
-     */
-    async getAnimation(index: number | null, name: string | null): Promise<Animation3d>;
-    /**
-     * Find an animation node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find an animation node in the 3d scene by index or name.
-     */
-    async getAnimation(options: RuntimeObjectLookupOptions): Promise<Animation3d>;
-    /**
-     * Find an animation node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find an animation node in the 3d scene by index or name.
-     */
-    async getAnimation(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Animation3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene3dAPI(this.configuration).getAnimation({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getAnimation']>[0]);
-        return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
     /**
@@ -702,11 +318,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Find a camera attached to the 3d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(index: number | null, name: string | null): Promise<Camera2d | Camera3d>;
+    async getCamera(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d | Camera3d>;
     /**
      * Find a camera attached to the 3d scene by index or name.
      *
@@ -722,10 +338,19 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera2d | Camera3d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera(...args: unknown[]): Promise<Camera2d | Camera3d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).getCamera({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera']>[0]) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as Camera2d)
@@ -750,11 +375,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Find a 2D camera attached to the 3d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
+    async getCamera2d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d>;
     /**
      * Find a 2D camera attached to the 3d scene by index or name.
      *
@@ -770,10 +395,19 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera2d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera2d(...args: unknown[]): Promise<Camera2d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera2d: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).getCamera2d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera2d']>[0]);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
@@ -796,11 +430,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Find a 3D camera attached to the 3d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(index: number | null, name: string | null): Promise<Camera3d>;
+    async getCamera3d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera3d>;
     /**
      * Find a 3D camera attached to the 3d scene by index or name.
      *
@@ -816,104 +450,21 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera3d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera3d(...args: unknown[]): Promise<Camera3d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera3d: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).getCamera3d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera3d']>[0]);
         return this.createValueClient('Camera3d', value) as Camera3d;
-    }
-
-    /**
-     * Find a line node in the 3d scene by index or name.
-     *
-     * @returns Find a line node in the 3d scene by index or name.
-     */
-    async getLine(): Promise<Line3d>;
-    /**
-     * Find a line node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a line node in the 3d scene by index or name.
-     */
-    async getLine(index: number | null): Promise<Line3d>;
-    /**
-     * Find a line node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a line node in the 3d scene by index or name.
-     */
-    async getLine(index: number | null, name: string | null): Promise<Line3d>;
-    /**
-     * Find a line node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a line node in the 3d scene by index or name.
-     */
-    async getLine(options: RuntimeObjectLookupOptions): Promise<Line3d>;
-    /**
-     * Find a line node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a line node in the 3d scene by index or name.
-     */
-    async getLine(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Line3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene3dAPI(this.configuration).getLine({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getLine']>[0]);
-        return this.createValueClient('Line3d', value) as Line3d;
-    }
-
-    /**
-     * Find a mesh node in the 3d scene by index or name.
-     *
-     * @returns Find a mesh node in the 3d scene by index or name.
-     */
-    async getMesh(): Promise<Mesh3d>;
-    /**
-     * Find a mesh node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a mesh node in the 3d scene by index or name.
-     */
-    async getMesh(index: number | null): Promise<Mesh3d>;
-    /**
-     * Find a mesh node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a mesh node in the 3d scene by index or name.
-     */
-    async getMesh(index: number | null, name: string | null): Promise<Mesh3d>;
-    /**
-     * Find a mesh node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a mesh node in the 3d scene by index or name.
-     */
-    async getMesh(options: RuntimeObjectLookupOptions): Promise<Mesh3d>;
-    /**
-     * Find a mesh node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a mesh node in the 3d scene by index or name.
-     */
-    async getMesh(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Mesh3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene3dAPI(this.configuration).getMesh({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getMesh']>[0]);
-        return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
     /**
@@ -934,11 +485,11 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      * Find a node in the 3d scene by index or name.
      *
      * @param index The object index to look up.
-     * @param name The object name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(index: number | null, name: string | null): Promise<Node3d>;
+    async getNode(index: number | null, options?: Omit<RuntimeObjectLookupOptions, 'index'>): Promise<Node3d>;
     /**
      * Find a node in the 3d scene by index or name.
      *
@@ -954,104 +505,21 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Node3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
+    async getNode(...args: unknown[]): Promise<Node3d> {
+        const options: RuntimeObjectLookupOptions =
+            args.length === 1 && isRuntimeObjectLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as RuntimeObjectLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as RuntimeObjectLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as RuntimeObjectLookupOptions)
+            : (() => {
+                  throw new TypeError(`getNode: unsupported arguments`);
+              })();
         const value = await new Scene3dAPI(this.configuration).getNode({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getNode']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
-    }
-
-    /**
-     * Find a sprite node in the 3d scene by index or name.
-     *
-     * @returns Find a sprite node in the 3d scene by index or name.
-     */
-    async getSprite(): Promise<Sprite3d>;
-    /**
-     * Find a sprite node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a sprite node in the 3d scene by index or name.
-     */
-    async getSprite(index: number | null): Promise<Sprite3d>;
-    /**
-     * Find a sprite node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a sprite node in the 3d scene by index or name.
-     */
-    async getSprite(index: number | null, name: string | null): Promise<Sprite3d>;
-    /**
-     * Find a sprite node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a sprite node in the 3d scene by index or name.
-     */
-    async getSprite(options: RuntimeObjectLookupOptions): Promise<Sprite3d>;
-    /**
-     * Find a sprite node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a sprite node in the 3d scene by index or name.
-     */
-    async getSprite(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Sprite3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene3dAPI(this.configuration).getSprite({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getSprite']>[0]);
-        return this.createValueClient('Sprite3d', value) as Sprite3d;
-    }
-
-    /**
-     * Find a triangle node in the 3d scene by index or name.
-     *
-     * @returns Find a triangle node in the 3d scene by index or name.
-     */
-    async getTriangle(): Promise<Triangle3d>;
-    /**
-     * Find a triangle node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a triangle node in the 3d scene by index or name.
-     */
-    async getTriangle(index: number | null): Promise<Triangle3d>;
-    /**
-     * Find a triangle node in the 3d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a triangle node in the 3d scene by index or name.
-     */
-    async getTriangle(index: number | null, name: string | null): Promise<Triangle3d>;
-    /**
-     * Find a triangle node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a triangle node in the 3d scene by index or name.
-     */
-    async getTriangle(options: RuntimeObjectLookupOptions): Promise<Triangle3d>;
-    /**
-     * Find a triangle node in the 3d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a triangle node in the 3d scene by index or name.
-     */
-    async getTriangle(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Triangle3d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene3dAPI(this.configuration).getTriangle({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getTriangle']>[0]);
-        return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 
     /**
@@ -1086,10 +554,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's opacity at a time.
      */
-    async opacityAt(optionsOrTime?: Scene3dStateOptions | number): Promise<number> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async opacityAt(...args: unknown[]): Promise<number> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`opacityAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['opacityAt']>[0])).value;
     }
 
@@ -1116,10 +589,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's position at a time.
      */
-    async positionAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async positionAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`positionAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['positionAt']>[0])).value;
     }
 
@@ -1146,10 +624,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async rotationAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`rotationAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['rotationAt']>[0])).value;
     }
 
@@ -1176,10 +659,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's scale at a time.
      */
-    async scaleAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async scaleAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`scaleAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['scaleAt']>[0])).value;
     }
 
@@ -1206,10 +694,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's state at a time.
      */
-    async stateAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Scene3dState> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Scene3dState> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Scene3dAPI(this.configuration).stateAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['stateAt']>[0]);
     }
 
@@ -1236,10 +729,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world color at a time.
      */
-    async worldColorAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Color4> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async worldColorAt(...args: unknown[]): Promise<Color4> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldColorAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldColorAt']>[0])).value;
     }
 
@@ -1266,10 +764,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world opacity at a time.
      */
-    async worldOpacityAt(optionsOrTime?: Scene3dStateOptions | number): Promise<number> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async worldOpacityAt(...args: unknown[]): Promise<number> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldOpacityAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldOpacityAt']>[0])).value;
     }
 
@@ -1296,10 +799,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world position at a time.
      */
-    async worldPositionAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async worldPositionAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldPositionAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldPositionAt']>[0])).value;
     }
 
@@ -1326,10 +834,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async worldRotationAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldRotationAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldRotationAt']>[0])).value;
     }
 
@@ -1356,10 +869,15 @@ export abstract class Scene3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d scene's world scale at a time.
      */
-    async worldScaleAt(optionsOrTime?: Scene3dStateOptions | number): Promise<Vector3> {
-        const options: Scene3dStateOptions = isScene3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene3dStateOptions);
+    async worldScaleAt(...args: unknown[]): Promise<Vector3> {
+        const options: Scene3dStateOptions =
+            args.length === 1 && isScene3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene3dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldScaleAt: unsupported arguments`);
+              })();
         return (await new Scene3dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldScaleAt']>[0])).value;
     }
 }

@@ -407,8 +407,9 @@ fn builds_a_2d_scene_with_value_ops() {
         .as_ref()
         .map(|value| value.is_none())
         .unwrap_or(true));
-    let sprite = scene
-        .create_sprite(Sprite2dCreateOptions {
+    let layer = scene.get_layer2d("Foreground").unwrap();
+    let sprite = layer
+        .create_sprite(Layer2dSpriteCreateOptions {
             texture_path: "sb/dot.png".to_string(),
             additive: None,
             name: None,
@@ -419,8 +420,8 @@ fn builds_a_2d_scene_with_value_ops() {
         })
         .unwrap();
     assert!(sprite.value().sprite.is_some());
-    let line = scene
-        .create_line(Line2dCreateOptions {
+    let line = layer
+        .create_line(Layer2dLineCreateOptions {
             texture_path: "sb/line.png".to_string(),
             bitmap_size: Some(vec![100.0, 100.0]),
             origin: Some(models::OsbOrigin::CentreLeft),
@@ -428,8 +429,8 @@ fn builds_a_2d_scene_with_value_ops() {
         })
         .unwrap();
     assert!(line.value().line.is_some());
-    let triangle = scene
-        .create_triangle(Triangle2dCreateOptions {
+    let triangle = layer
+        .create_triangle(Layer2dTriangleCreateOptions {
             texture_path: "sb/tri.png".to_string(),
             bitmap_size: Some(vec![100.0, 100.0]),
             origin: Some(models::OsbOrigin::TopLeft),
@@ -437,8 +438,8 @@ fn builds_a_2d_scene_with_value_ops() {
         })
         .unwrap();
     assert!(triangle.value().triangle.is_some());
-    let mesh = scene
-        .create_mesh(Mesh2dCreateOptions {
+    let mesh = layer
+        .create_mesh(Layer2dMeshCreateOptions {
             bitmap_size: Some(vec![100.0, 100.0]),
             name: Some("mesh".to_string()),
             origin: Some(models::OsbOrigin::TopLeft),

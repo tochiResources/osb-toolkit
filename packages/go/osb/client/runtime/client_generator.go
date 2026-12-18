@@ -105,6 +105,10 @@ func newRuntimeValueClient(session *osb.ClientSession, tag string, value any) an
 		return newCamera3dFromSession(session, false, value)
 	case "ControlPoint":
 		return newControlPointFromSession(session, false, value)
+	case "Layer2d":
+		return newLayer2dFromSession(session, false, value)
+	case "Layer3d":
+		return newLayer3dFromSession(session, false, value)
 	case "Line2d":
 		return newLine2dFromSession(session, false, value)
 	case "Line3d":
@@ -129,12 +133,22 @@ func newRuntimeValueClient(session *osb.ClientSession, tag string, value any) an
 		return newSprite2dFromSession(session, false, value)
 	case "Sprite3d":
 		return newSprite3dFromSession(session, false, value)
+	case "StoryboardObjectGenerator":
+		return newStoryboardObjectGeneratorFromSession(session, false, value)
+	case "StoryboardObjectScene2d":
+		return newStoryboardObjectScene2dFromSession(session, false, value)
+	case "StoryboardObjectScene3d":
+		return newStoryboardObjectScene3dFromSession(session, false, value)
 	case "Triangle2d":
 		return newTriangle2dFromSession(session, false, value)
 	case "Triangle3d":
 		return newTriangle3dFromSession(session, false, value)
 	case "World":
 		return newWorldFromSession(session, false, value)
+	case "World2d":
+		return newWorld2dFromSession(session, false, value)
+	case "World3d":
+		return newWorld3dFromSession(session, false, value)
 	default:
 		return nil
 	}

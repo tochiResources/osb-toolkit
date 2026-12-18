@@ -20,24 +20,6 @@ class ParsingBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~ParsingBase() = 0;
-    /// Serialize a beatmap model back to .osu text.
-    static Json export_osu(const ExportOsuOptions& options);
-
-    /// Serialize a beatmap model back to .osu text.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json export_osu(T&& value);
-
-    /// Pack the listed files into an .osz archive and return its manifest.
-    static Json export_osz(const OszExportOptions& options);
-
-    /// Pack the listed files into an .osz archive and return its manifest.
-    static Json export_osz(std::vector<std::string> files, std::string output);
-
-    /// Extract an .osz archive into a directory and return its manifest.
-    static Json import_osz(const OszImportOptions& options);
-
-    /// Extract an .osz archive into a directory and return its manifest.
-    static Json import_osz(std::string output_dir, std::string path);
-
     /// Parse a glTF binary or text mesh into a 3D mesh node.
     static Json parse_gltf(const ParseBytesOptions& options);
 
@@ -45,7 +27,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_gltf(T&& value);
 
     /// Parse a glTF binary or text mesh into a 3D mesh node.
-    static Json parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
+    static Json parse_gltf(std::vector<int> bytes, ParseBytesOptions positional_options);
 
     /// Parse Wavefront OBJ text into a 3D mesh node.
     static Json parse_obj(const ParseObjOptions& options);
@@ -54,7 +36,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_obj(T&& value);
 
     /// Parse Wavefront OBJ text into a 3D mesh node.
-    static Json parse_obj(std::string text, std::optional<ObjParseOptions> parse_options);
+    static Json parse_obj(std::string text, ParseObjOptions positional_options);
 
     /// Parse .osb storyboard text into a sprite-count summary.
     static Json parse_osb(const TextRequestOptions& options);
@@ -68,12 +50,6 @@ public:
     /// Parse .osu beatmap text into the typed beatmap model.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap parse_osu(T&& value);
 
-    /// Parse a .osu beatmap file into the typed beatmap model.
-    static sdk::Beatmap parse_osu_file(const PathOptions& options);
-
-    /// Parse a .osu beatmap file into the typed beatmap model.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap parse_osu_file(T&& value);
-
     /// Parse binary or text STL mesh data into a 3D mesh node.
     static Json parse_stl(const ParseBytesOptions& options);
 
@@ -81,13 +57,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_stl(T&& value);
 
     /// Parse binary or text STL mesh data into a 3D mesh node.
-    static Json parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
-
-    /// Simplify a polyline with Douglas-Peucker tolerance.
-    static sdk::PointList simplify(const SimplifyOptions& options);
-
-    /// Simplify a polyline with Douglas-Peucker tolerance.
-    static sdk::PointList simplify(std::vector<sdk::Vector2> points, double tolerance);
+    static Json parse_stl(std::vector<int> bytes, ParseBytesOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

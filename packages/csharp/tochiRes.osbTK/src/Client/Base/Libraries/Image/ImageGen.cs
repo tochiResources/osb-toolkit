@@ -23,71 +23,83 @@ public abstract class ImageGen
     /// <summary>
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
-    /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
-    /// <param name="Output">The atlas output path.</param>
-    /// <param name="Paths">The frame image paths.</param>
+    /// <param name="paths">The frame image paths.</param>
+    /// <param name="output">The atlas output path.</param>
+    /// <param name="maxWidth">The maximum atlas width in pixels.</param>
     /// <returns>The packed atlas</returns>
-    public static Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths) =>
-        PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
+    public static Model.AtlasResult PackAtlas(List<string> paths, string output, int maxWidth) =>
+        PackAtlas(new AtlasOptions { Paths = paths, Output = output, MaxWidth = maxWidth });
 
     /// <summary>
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
-    /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
-    /// <param name="Output">The atlas output path.</param>
-    /// <param name="Paths">The frame image paths.</param>
-    /// <param name="Padding">The padding between frames in pixels (default `0`).</param>
+    /// <param name="paths">The frame image paths.</param>
+    /// <param name="output">The atlas output path.</param>
+    /// <param name="maxWidth">The maximum atlas width in pixels.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The packed atlas</returns>
-    public static Model.AtlasResult PackAtlas(int MaxWidth, string Output, List<string> Paths, int? Padding) =>
-        PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
+    public static Model.AtlasResult PackAtlas(List<string> paths, string output, int maxWidth, AtlasOptions options)
+    {
+        options.Paths = paths;
+        options.Output = output;
+        options.MaxWidth = maxWidth;
+        return PackAtlas(options);
+    }
 
     /// <summary>
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
     /// <param name="options">A sprite-atlas packing request.</param>
     /// <returns>The packed atlas</returns>
-    public static Model.AtlasResult PackAtlas(AtlasOptions options) => Api.PackAtlas(new Model.AtlasRequest(options.MaxWidth, options.Output, options.Padding, options.Paths));
+    public static Model.AtlasResult PackAtlas(AtlasOptions options) => Api.PackAtlas(new Model.AtlasRequest(maxWidth: options.MaxWidth, output: options.Output, padding: options.Padding, paths: options.Paths));
 
     /// <summary>
     /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
-    /// <param name="Width">The canvas width in pixels.</param>
-    /// <param name="Height">The canvas height in pixels.</param>
-    /// <param name="Shapes">The shapes to draw, in order.</param>
-    /// <param name="Output">The output file path (its extension selects the format).</param>
+    /// <param name="width">The canvas width in pixels.</param>
+    /// <param name="height">The canvas height in pixels.</param>
+    /// <param name="shapes">The shapes to draw, in order.</param>
+    /// <param name="output">The output file path (its extension selects the format).</param>
     /// <returns>The rendered image's metadata</returns>
-    public static Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
+    public static Model.ImageInfo RenderShapes(int width, int height, List<Model.Shape> shapes, string output) =>
+        RenderShapes(new RenderShapesOptions { Width = width, Height = height, Shapes = shapes, Output = output });
 
     /// <summary>
     /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
-    /// <param name="Width">The canvas width in pixels.</param>
-    /// <param name="Height">The canvas height in pixels.</param>
-    /// <param name="Shapes">The shapes to draw, in order.</param>
-    /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The background colour (default transparent).</param>
+    /// <param name="width">The canvas width in pixels.</param>
+    /// <param name="height">The canvas height in pixels.</param>
+    /// <param name="shapes">The shapes to draw, in order.</param>
+    /// <param name="output">The output file path (its extension selects the format).</param>
+    /// <param name="background">The background colour (default transparent).</param>
     /// <returns>The rendered image's metadata</returns>
-    public static Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
+    public static Model.ImageInfo RenderShapes(int width, int height, List<Model.Shape> shapes, string output, Model.RgbaColor background) =>
+        RenderShapes(new RenderShapesOptions { Width = width, Height = height, Shapes = shapes, Output = output, Background = background });
 
     /// <summary>
     /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
-    /// <param name="Width">The canvas width in pixels.</param>
-    /// <param name="Height">The canvas height in pixels.</param>
-    /// <param name="Shapes">The shapes to draw, in order.</param>
-    /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The background colour (default transparent).</param>
-    /// <param name="Supersample">Render at `n`x and downsample for anti-aliasing (default `1`).</param>
+    /// <param name="width">The canvas width in pixels.</param>
+    /// <param name="height">The canvas height in pixels.</param>
+    /// <param name="shapes">The shapes to draw, in order.</param>
+    /// <param name="output">The output file path (its extension selects the format).</param>
+    /// <param name="background">The background colour (default transparent).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The rendered image's metadata</returns>
-    public static Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background, int? Supersample) =>
-        RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
+    public static Model.ImageInfo RenderShapes(int width, int height, List<Model.Shape> shapes, string output, Model.RgbaColor background, RenderShapesOptions options)
+    {
+        options.Width = width;
+        options.Height = height;
+        options.Shapes = shapes;
+        options.Output = output;
+        options.Background = background;
+        return RenderShapes(options);
+    }
 
     /// <summary>
     /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
     /// <param name="options">A shape-rendering request: a canvas, a background and a shape list.</param>
     /// <returns>The rendered image's metadata</returns>
-    public static Model.ImageInfo RenderShapes(RenderShapesOptions options) => Api.RenderShapes(new Model.RenderShapesRequest(options.Background, options.Height, options.Output, options.Shapes, options.Supersample, options.Width));
+    public static Model.ImageInfo RenderShapes(RenderShapesOptions options) => Api.RenderShapes(new Model.RenderShapesRequest(background: options.Background, height: options.Height, output: options.Output, shapes: options.Shapes, supersample: options.Supersample, width: options.Width));
 }

@@ -32,13 +32,13 @@ impl Client {
 
     /// Serializes a beatmap back to `.osu` text.
     pub fn export_osu(beatmap: Beatmap) -> Result<ExportOsuResult, Error> {
-        call(json!({ "op": "Parsing.exportOsu", "beatmap": beatmap }))
+        call(json!({ "op": "IO.exportOsu", "beatmap": beatmap }))
     }
 
     /// Extracts an `.osz` archive.
     pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, Error> {
         call(json!({
-            "op": "Parsing.importOsz",
+            "op": "IO.importOsz",
             "path": path,
             "outputDir": output_dir,
         }))
@@ -46,7 +46,7 @@ impl Client {
 
     /// Packs files into an `.osz` archive.
     pub fn export_osz(output: &str, files: Vec<String>) -> Result<OszManifest, Error> {
-        call(json!({ "op": "Parsing.exportOsz", "output": output, "files": files }))
+        call(json!({ "op": "IO.exportOsz", "output": output, "files": files }))
     }
 
     /// Applies an easing function to a normalized time in `0..1`.
@@ -307,7 +307,7 @@ impl Client {
 
     /// Simplifies a polyline with the Douglas-Peucker algorithm.
     pub fn simplify(points: Vec<Vector2>, tolerance: f64) -> Result<PointListResult, Error> {
-        call(json!({ "op": "Parsing.simplify", "points": points, "tolerance": tolerance }))
+        call(json!({ "op": "Curve.simplify", "points": points, "tolerance": tolerance }))
     }
 
     /// The unit normal at `t`.
@@ -492,7 +492,7 @@ impl Client {
     /// Renders a storyboard to a video.
     pub fn export_storyboard_video(request: StoryboardVideoRequest) -> Result<MediaInfo, Error> {
         let mut value = serde_json::to_value(request)?;
-        value["op"] = json!("Media.exportStoryboard");
+        value["op"] = json!("Media.exportStoryboardVideo");
         call(value)
     }
 

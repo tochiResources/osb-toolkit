@@ -36,6 +36,90 @@ export class Command {
   }
 
   /**
+   * Build an `anchor` command from start and end anchor offsets.
+   */
+  static createAnchor(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createAnchor' });
+  }
+
+  /**
+   * Build a `color` command from start and end RGB colors.
+   */
+  static createColor(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createColor' });
+  }
+
+  /**
+   * Build a `colorHsb` command from start and end HSB colors.
+   */
+  static createColorHsb(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createColorHsb' });
+  }
+
+  /**
+   * Build a storyboard command of any kind from typed start and end values.
+   */
+  static createCommand(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createCommand' });
+  }
+
+  /**
+   * Build a `fade` command from start and end opacities.
+   */
+  static createFade(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createFade' });
+  }
+
+  /**
+   * Build a `move` command from start and end positions.
+   */
+  static createMove(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createMove' });
+  }
+
+  /**
+   * Build a `moveX` command from start and end X positions.
+   */
+  static createMoveX(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createMoveX' });
+  }
+
+  /**
+   * Build a `moveY` command from start and end Y positions.
+   */
+  static createMoveY(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createMoveY' });
+  }
+
+  /**
+   * Build a `parameter` command (additive, flipH or flipV) over a time range.
+   */
+  static createParameter(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createParameter' });
+  }
+
+  /**
+   * Build a `rotate` command from start and end rotations in radians.
+   */
+  static createRotate(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createRotate' });
+  }
+
+  /**
+   * Build a uniform `scale` command from start and end scales.
+   */
+  static createScale(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createScale' });
+  }
+
+  /**
+   * Build a `scaleVec` command from start and end per-axis scales.
+   */
+  static createScaleVec(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Command.createScaleVec' });
+  }
+
+  /**
    * Clone a command set several times, shifting each copy by an offset in milliseconds.
    */
   static duplicateCommands(request: StatelessRequest = {}): Json {

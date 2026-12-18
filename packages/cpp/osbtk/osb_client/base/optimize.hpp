@@ -20,24 +20,6 @@ class OptimizeBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~OptimizeBase() = 0;
-    /// Re-export .osb storyboard text using the requested writer settings.
-    static std::string export_osb(const ExportOsbOptions& options);
-
-    /// Re-export .osb storyboard text using the requested writer settings.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string export_osb(T&& value);
-
-    /// Re-export .osb storyboard text using the requested writer settings.
-    static std::string export_osb(std::string text, std::optional<ExportSettings> export_settings);
-
-    /// Export a storyboard model to .osb text using the requested writer settings.
-    static std::string export_storyboard(const ExportStoryboardOptions& options);
-
-    /// Export a storyboard model to .osb text using the requested writer settings.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static std::string export_storyboard(T&& value);
-
-    /// Export a storyboard model to .osb text using the requested writer settings.
-    static std::string export_storyboard(Storyboard storyboard, std::optional<ExportSettings> export_settings);
-
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
     static Json optimize_osb(const OptimizeRequestOptions& options);
 
@@ -51,7 +33,10 @@ public:
     static Json optimize_storyboard(const OptimizeStoryboardOptions& options);
 
     /// Optimize a storyboard model and return the rewritten .osb text with statistics.
-    static Json optimize_storyboard(std::string options, std::string storyboard);
+    static Json optimize_storyboard(std::string storyboard, std::string options);
+
+    /// Optimize a storyboard model and return the rewritten .osb text with statistics.
+    static Json optimize_storyboard(std::string storyboard, std::string options, OptimizeStoryboardOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

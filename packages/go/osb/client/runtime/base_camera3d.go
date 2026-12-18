@@ -115,19 +115,16 @@ func (c *camera3dBase) ColorAt(ctx context.Context, options osbClient.Camera3dTi
 	return &result, resp, nil
 }
 
-// Configure: Configure the 3d camera's state and return its information.
+// Configure: Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D camera node's state and flags.
+// options: Set a 3D camera's static configuration.
 //
-// returns: Configure the 3d camera's state and return its information.
+// returns: Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3dConfigureOptions) (*osb.Camera3dInfo, *http.Response, error) {
 	body := osb.NewCamera3dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -153,44 +150,17 @@ func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3d
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
 	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
 	if options.SortIndex != nil {
 		body.SetSortIndex(*options.SortIndex)
 	}
 	if options.Sorter != nil {
 		body.SetSorter(*options.Sorter)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
 	}
 	if options.ZDepth != nil {
 		body.SetZDepth(*options.ZDepth)

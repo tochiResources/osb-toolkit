@@ -27,11 +27,11 @@ inline sdk::Vector2 OriginBase::get_origin_vector(const OriginGetOriginVectorOpt
     return sdk::parse_vec2(detail::call(configuration(), "Origin.getOriginVector", request_json(options)).at("value"));
 }
 
-inline sdk::Vector2 OriginBase::get_origin_vector(double height, sdk::OsbOrigin origin, double width) {
+inline sdk::Vector2 OriginBase::get_origin_vector(sdk::OsbOrigin origin, double width, double height) {
     OriginGetOriginVectorOptions positional_options;
-    positional_options.height = height;
     positional_options.origin = origin;
     positional_options.width = width;
+    positional_options.height = height;
     return OriginBase::get_origin_vector(positional_options);
 }
 
@@ -39,12 +39,12 @@ inline bool OriginBase::in_screen_bounds(const OriginInScreenBoundsOptions& opti
     return detail::call(configuration(), "Origin.inScreenBounds", request_json(options)).at("value").boolean();
 }
 
-inline bool OriginBase::in_screen_bounds(sdk::Vector2 origin, sdk::Vector2 position, double rotation, sdk::Vector2 size) {
+inline bool OriginBase::in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size, double rotation, sdk::Vector2 origin) {
     OriginInScreenBoundsOptions positional_options;
-    positional_options.origin = origin;
     positional_options.position = position;
-    positional_options.rotation = rotation;
     positional_options.size = size;
+    positional_options.rotation = rotation;
+    positional_options.origin = origin;
     return OriginBase::in_screen_bounds(positional_options);
 }
 
@@ -52,12 +52,12 @@ inline sdk::Vector2 OriginBase::resolve_anchor(const OriginResolveAnchorOptions&
     return sdk::parse_vec2(detail::call(configuration(), "Origin.resolveAnchor", request_json(options)).at("value"));
 }
 
-inline sdk::Vector2 OriginBase::resolve_anchor(sdk::Vector2 anchor, double height, sdk::OsbOrigin origin, double width) {
+inline sdk::Vector2 OriginBase::resolve_anchor(sdk::OsbOrigin origin, sdk::Vector2 anchor, double width, double height) {
     OriginResolveAnchorOptions positional_options;
-    positional_options.anchor = anchor;
-    positional_options.height = height;
     positional_options.origin = origin;
+    positional_options.anchor = anchor;
     positional_options.width = width;
+    positional_options.height = height;
     return OriginBase::resolve_anchor(positional_options);
 }
 
@@ -65,12 +65,12 @@ inline Json OriginBase::resolve_anchor3d(const OriginResolveAnchor3dOptions& opt
     return detail::call(configuration(), "Origin.resolveAnchor3d", request_json(options)).at("value");
 }
 
-inline Json OriginBase::resolve_anchor3d(sdk::Vector3 anchor, double height, sdk::OsbOrigin origin, double width) {
+inline Json OriginBase::resolve_anchor3d(sdk::OsbOrigin origin, sdk::Vector3 anchor, double width, double height) {
     OriginResolveAnchor3dOptions positional_options;
-    positional_options.anchor = anchor;
-    positional_options.height = height;
     positional_options.origin = origin;
+    positional_options.anchor = anchor;
     positional_options.width = width;
+    positional_options.height = height;
     return OriginBase::resolve_anchor3d(positional_options);
 }
 

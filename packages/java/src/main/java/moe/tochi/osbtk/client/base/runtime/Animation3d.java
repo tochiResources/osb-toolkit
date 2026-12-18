@@ -8,7 +8,6 @@ import moe.tochi.osbtk.api.Animation3dAPI;
 import moe.tochi.osbtk.model.Animation3dConfigureRequest;
 import moe.tochi.osbtk.model.Animation3dInfo;
 import moe.tochi.osbtk.model.Animation3dState;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Object3dRequest;
 import moe.tochi.osbtk.model.Object3dStateRequest;
@@ -17,7 +16,6 @@ import moe.tochi.osbtk.model.OptionalStringResult;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Animation3dConfigureOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.Object3dTimeOptions;
@@ -133,18 +131,15 @@ public abstract class Animation3d extends Sprite3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d animation sprite's state and return its information.
+     * Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D animation sprite's state, flags and texture.
+     * @param options Set a 3D animation's static configuration.
      *
-     * @return Configure the 3d animation sprite's state and return its information.
+     * @return Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Animation3dInfo configure(Animation3dConfigureOptions options) throws ApiException {
         return api.configure(new Animation3dConfigureRequest()
-            .additive(options.additive)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -153,16 +148,8 @@ public abstract class Animation3d extends Sprite3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
             .texturePath(options.texturePath)

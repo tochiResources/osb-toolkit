@@ -148,6 +148,35 @@ inline std::string request_json(const ColorFadeOutOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ColorFromHsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("alpha", sdk::detail::number(value.alpha));
+    add("brightness", sdk::detail::number(value.brightness));
+    add("hue", sdk::detail::number(value.hue));
+    add("saturation", sdk::detail::number(value.saturation));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorFromHslOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("hsl", json(value.hsl));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ColorFromSpaceOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -222,6 +251,21 @@ inline std::string request_json(const ColorInvertOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ColorLerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ColorLightenOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -248,6 +292,33 @@ inline std::string request_json(const ColorMixOptions& value) {
     add("other", json(value.other));
     if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorMultiplyRgbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("factor", sdk::detail::number(value.factor));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorNamedOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(sdk::to_string(value.name)));
     body += "}";
     return body;
 }
@@ -430,6 +501,32 @@ inline std::string request_json(const ColorTintOptions& value) {
     add("color", json(value.color));
     if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorToHslOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorToRgba8Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
     body += "}";
     return body;
 }

@@ -21,6 +21,7 @@ import moe.tochi.osbtk.model.Node3dParameterCommandRequest;
 import moe.tochi.osbtk.model.Node3dRequest;
 import moe.tochi.osbtk.model.Node3dScalarCommandRequest;
 import moe.tochi.osbtk.model.Node3dState;
+import moe.tochi.osbtk.model.Node3dToggleCommandRequest;
 import moe.tochi.osbtk.model.Node3dTriggerRequest;
 import moe.tochi.osbtk.model.Node3dVectorCommandRequest;
 import moe.tochi.osbtk.model.Object3dRequest;
@@ -44,6 +45,7 @@ import moe.tochi.osbtk.client.Node3dNameOptions;
 import moe.tochi.osbtk.client.Node3dOrientationOptions;
 import moe.tochi.osbtk.client.Node3dParameterCommandOptions;
 import moe.tochi.osbtk.client.Node3dScalarCommandOptions;
+import moe.tochi.osbtk.client.Node3dToggleCommandOptions;
 import moe.tochi.osbtk.client.Node3dTriggerOptions;
 import moe.tochi.osbtk.client.Node3dVectorCommandOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
@@ -112,297 +114,56 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
+     *
+     * @param time The time the toggle starts in milliseconds.
      */
-    public void additive() throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().build());
+    public void additive(Double time) throws ApiException {
+        additive(Node3dToggleCommandOptions.builder().startTime(time).endTime(time).build());
     }
 
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).build());
+    public void additive(Double startTime, Double endTime) throws ApiException {
+        additive(Node3dToggleCommandOptions.builder().startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        additive(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     */
-    public void additive(Node3dParameterCommandOptions options) throws ApiException {
-        api.additive(new Node3dParameterCommandRequest()
-            .easing(options.easing)
-            .end(options.end)
+    public void additive(Node3dToggleCommandOptions options) throws ApiException {
+        api.additive(new Node3dToggleCommandRequest()
             .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .parameter(options.parameter)
-            .start(options.start)
             .startTime(options.startTime));
     }
 
     /**
      * Append an anchor command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param anchor The starting vector value.
      */
-    public void anchor() throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().build());
+    public void anchor(Double time, Vector3 anchor) throws ApiException {
+        anchor(Node3dVectorCommandOptions.builder().startTime(time).endTime(time).start(anchor).end(anchor).build());
     }
 
     /**
      * Append an anchor command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void anchor(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchor(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      */
-    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void anchor(Double startTime, Double endTime, Vector3 startAnchor, Vector3 endAnchor) throws ApiException {
+        anchor(Node3dVectorCommandOptions.builder().startTime(startTime).endTime(endTime).start(startAnchor).end(endAnchor).build());
     }
 
     /**
@@ -411,9 +172,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      */
-    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 startAnchor, Vector3 endAnchor) throws ApiException {
+        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchor).end(endAnchor).build());
     }
 
     /**
@@ -422,9 +185,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      */
-    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 startAnchor, Vector3 endAnchor) throws ApiException {
+        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchor).end(endAnchor).build());
     }
 
     /**
@@ -433,84 +198,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      */
-    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void anchor(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 startAnchor, Vector3 endAnchor) throws ApiException {
+        anchor(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchor).end(endAnchor).build());
     }
 
     /**
@@ -530,66 +222,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append an X-axis anchor command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param anchorX The starting scalar value.
      */
-    public void anchorX() throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().build());
+    public void anchorX(Double time, Double anchorX) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(anchorX).end(anchorX).build());
     }
 
     /**
      * Append an X-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      */
-    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void anchorX(Double startTime, Double endTime, Double startAnchorX, Double endAnchorX) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startAnchorX).end(endAnchorX).build());
     }
 
     /**
@@ -598,9 +248,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      */
-    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startAnchorX, Double endAnchorX) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorX).end(endAnchorX).build());
     }
 
     /**
@@ -609,9 +261,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      */
-    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startAnchorX, Double endAnchorX) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorX).end(endAnchorX).build());
     }
 
     /**
@@ -620,84 +274,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      */
-    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void anchorX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startAnchorX, Double endAnchorX) throws ApiException {
+        anchorX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorX).end(endAnchorX).build());
     }
 
     /**
@@ -717,66 +298,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Y-axis anchor command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param anchorY The starting scalar value.
      */
-    public void anchorY() throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().build());
+    public void anchorY(Double time, Double anchorY) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(anchorY).end(anchorY).build());
     }
 
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      */
-    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void anchorY(Double startTime, Double endTime, Double startAnchorY, Double endAnchorY) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startAnchorY).end(endAnchorY).build());
     }
 
     /**
@@ -785,9 +324,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      */
-    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startAnchorY, Double endAnchorY) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorY).end(endAnchorY).build());
     }
 
     /**
@@ -796,9 +337,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      */
-    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startAnchorY, Double endAnchorY) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorY).end(endAnchorY).build());
     }
 
     /**
@@ -807,84 +350,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      */
-    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void anchorY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startAnchorY, Double endAnchorY) throws ApiException {
+        anchorY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorY).end(endAnchorY).build());
     }
 
     /**
@@ -904,66 +374,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Z-axis anchor command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param anchorZ The starting scalar value.
      */
-    public void anchorZ() throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().build());
+    public void anchorZ(Double time, Double anchorZ) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(anchorZ).end(anchorZ).build());
     }
 
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      */
-    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void anchorZ(Double startTime, Double endTime, Double startAnchorZ, Double endAnchorZ) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startAnchorZ).end(endAnchorZ).build());
     }
 
     /**
@@ -972,9 +400,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      */
-    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startAnchorZ, Double endAnchorZ) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorZ).end(endAnchorZ).build());
     }
 
     /**
@@ -983,9 +413,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      */
-    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startAnchorZ, Double endAnchorZ) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorZ).end(endAnchorZ).build());
     }
 
     /**
@@ -994,84 +426,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      */
-    public void anchorZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void anchorZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void anchorZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startAnchorZ, Double endAnchorZ) throws ApiException {
+        anchorZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startAnchorZ).end(endAnchorZ).build());
     }
 
     /**
@@ -1113,39 +472,12 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * Remove all commands from the 3d node.
      *
      * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Remove all commands from the 3d node.
      */
-    public boolean clearAllCommands(Boolean cleanCut, Double fromTime) throws ApiException {
-        return clearAllCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).build());
-    }
-
-    /**
-     * Remove all commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     *
-     * @return Remove all commands from the 3d node.
-     */
-    public boolean clearAllCommands(Boolean cleanCut, Double fromTime, StoryboardCommandKind kind) throws ApiException {
-        return clearAllCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).kind(kind).build());
-    }
-
-    /**
-     * Remove all commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     * @param toTime The range end in milliseconds.
-     *
-     * @return Remove all commands from the 3d node.
-     */
-    public boolean clearAllCommands(Boolean cleanCut, Double fromTime, StoryboardCommandKind kind, Double toTime) throws ApiException {
-        return clearAllCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).kind(kind).toTime(toTime).build());
+    public boolean clearAllCommands(Boolean cleanCut, Node3dClearOptions.Builder options) throws ApiException {
+        return clearAllCommands(options.cleanCut(cleanCut).build());
     }
 
     /**
@@ -1188,39 +520,12 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * Clear matching commands from the 3d node.
      *
      * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Clear matching commands from the 3d node.
      */
-    public boolean clearCommands(Boolean cleanCut, Double fromTime) throws ApiException {
-        return clearCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).build());
-    }
-
-    /**
-     * Clear matching commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     *
-     * @return Clear matching commands from the 3d node.
-     */
-    public boolean clearCommands(Boolean cleanCut, Double fromTime, StoryboardCommandKind kind) throws ApiException {
-        return clearCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).kind(kind).build());
-    }
-
-    /**
-     * Clear matching commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     * @param toTime The range end in milliseconds.
-     *
-     * @return Clear matching commands from the 3d node.
-     */
-    public boolean clearCommands(Boolean cleanCut, Double fromTime, StoryboardCommandKind kind, Double toTime) throws ApiException {
-        return clearCommands(Node3dClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).kind(kind).toTime(toTime).build());
+    public boolean clearCommands(Boolean cleanCut, Node3dClearOptions.Builder options) throws ApiException {
+        return clearCommands(options.cleanCut(cleanCut).build());
     }
 
     /**
@@ -1536,16 +841,15 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d node's state and flags and return its information.
+     * Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D node's state and flags.
+     * @param options Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
      *
-     * @return Configure the 3d node's state and flags and return its information.
+     * @return Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Node3dInfo configure(Node3dConfigureOptions options) throws ApiException {
         return api.configure(new Node3dConfigureRequest()
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -1554,19 +858,10 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
-            .texturePath(options.texturePath)
             .zDepth(options.zDepth));
     }
 
@@ -1603,502 +898,90 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     }
 
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
+     *
+     * @param time The time the toggle starts in milliseconds.
      */
-    public void flipH() throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().build());
+    public void flipH(Double time) throws ApiException {
+        flipH(Node3dToggleCommandOptions.builder().startTime(time).endTime(time).build());
     }
 
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).build());
+    public void flipH(Double startTime, Double endTime) throws ApiException {
+        flipH(Node3dToggleCommandOptions.builder().startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipH(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipH(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     */
-    public void flipH(Node3dParameterCommandOptions options) throws ApiException {
-        api.flipH(new Node3dParameterCommandRequest()
-            .easing(options.easing)
-            .end(options.end)
+    public void flipH(Node3dToggleCommandOptions options) throws ApiException {
+        api.flipH(new Node3dToggleCommandRequest()
             .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .parameter(options.parameter)
-            .start(options.start)
             .startTime(options.startTime));
     }
 
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
+     *
+     * @param time The time the toggle starts in milliseconds.
      */
-    public void flipV() throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().build());
+    public void flipV(Double time) throws ApiException {
+        flipV(Node3dToggleCommandOptions.builder().startTime(time).endTime(time).build());
     }
 
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).build());
+    public void flipV(Double startTime, Double endTime) throws ApiException {
+        flipV(Node3dToggleCommandOptions.builder().startTime(startTime).endTime(endTime).build());
     }
 
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void flipV(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        flipV(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     */
-    public void flipV(Node3dParameterCommandOptions options) throws ApiException {
-        api.flipV(new Node3dParameterCommandRequest()
-            .easing(options.easing)
-            .end(options.end)
+    public void flipV(Node3dToggleCommandOptions options) throws ApiException {
+        api.flipV(new Node3dToggleCommandRequest()
             .endTime(options.endTime)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .parameter(options.parameter)
-            .start(options.start)
             .startTime(options.startTime));
     }
 
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
-     * @param size The sprite size including depth.
      * @param time The sample time in milliseconds.
+     * @param size The sprite size including depth.
      *
      * @return Check whether the 3d node's sampled bounds intersect the screen.
      */
-    public boolean inScreenBounds(Vector3 size, Double time) throws ApiException {
-        return inScreenBounds(Node3dBoundsOptions.builder().size(size).time(time).build());
+    public boolean inScreenBounds(Double time, Vector3 size) throws ApiException {
+        return inScreenBounds(Node3dBoundsOptions.builder().time(time).size(size).build());
     }
 
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
-     * @param size The sprite size including depth.
      * @param time The sample time in milliseconds.
-     * @param bounds A custom bounds rectangle.
+     * @param size The sprite size including depth.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Check whether the 3d node's sampled bounds intersect the screen.
      */
-    public boolean inScreenBounds(Vector3 size, Double time, Box2 bounds) throws ApiException {
-        return inScreenBounds(Node3dBoundsOptions.builder().size(size).time(time).bounds(bounds).build());
-    }
-
-    /**
-     * Check whether the 3d node's sampled bounds intersect the screen.
-     *
-     * @param size The sprite size including depth.
-     * @param time The sample time in milliseconds.
-     * @param bounds A custom bounds rectangle.
-     * @param originOffset An additional origin offset.
-     *
-     * @return Check whether the 3d node's sampled bounds intersect the screen.
-     */
-    public boolean inScreenBounds(Vector3 size, Double time, Box2 bounds, Vector2 originOffset) throws ApiException {
-        return inScreenBounds(Node3dBoundsOptions.builder().size(size).time(time).bounds(bounds).originOffset(originOffset).build());
+    public boolean inScreenBounds(Double time, Vector3 size, Node3dBoundsOptions.Builder options) throws ApiException {
+        return inScreenBounds(options.time(time).size(size).build());
     }
 
     /**
@@ -2129,66 +1012,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a move command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param position The starting vector value.
      */
-    public void move() throws ApiException {
-        move(Node3dVectorCommandOptions.builder().build());
+    public void move(Double time, Vector3 position) throws ApiException {
+        move(Node3dVectorCommandOptions.builder().startTime(time).endTime(time).start(position).end(position).build());
     }
 
     /**
      * Append a move command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void move(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void move(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      */
-    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void move(Double startTime, Double endTime, Vector3 startPosition, Vector3 endPosition) throws ApiException {
+        move(Node3dVectorCommandOptions.builder().startTime(startTime).endTime(endTime).start(startPosition).end(endPosition).build());
     }
 
     /**
@@ -2197,9 +1038,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      */
-    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 startPosition, Vector3 endPosition) throws ApiException {
+        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startPosition).end(endPosition).build());
     }
 
     /**
@@ -2208,9 +1051,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      */
-    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 startPosition, Vector3 endPosition) throws ApiException {
+        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startPosition).end(endPosition).build());
     }
 
     /**
@@ -2219,84 +1064,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      */
-    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void move(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void move(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void move(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 startPosition, Vector3 endPosition) throws ApiException {
+        move(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startPosition).end(endPosition).build());
     }
 
     /**
@@ -2316,66 +1088,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a horizontal move command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param x The starting scalar value.
      */
-    public void moveX() throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().build());
+    public void moveX(Double time, Double x) throws ApiException {
+        moveX(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(x).end(x).build());
     }
 
     /**
      * Append a horizontal move command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void moveX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      */
-    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void moveX(Double startTime, Double endTime, Double startX, Double endX) throws ApiException {
+        moveX(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startX).end(endX).build());
     }
 
     /**
@@ -2384,9 +1114,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      */
-    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startX, Double endX) throws ApiException {
+        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startX).end(endX).build());
     }
 
     /**
@@ -2395,9 +1127,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      */
-    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startX, Double endX) throws ApiException {
+        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startX).end(endX).build());
     }
 
     /**
@@ -2406,84 +1140,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      */
-    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void moveX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startX, Double endX) throws ApiException {
+        moveX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startX).end(endX).build());
     }
 
     /**
@@ -2503,66 +1164,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a vertical move command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param y The starting scalar value.
      */
-    public void moveY() throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().build());
+    public void moveY(Double time, Double y) throws ApiException {
+        moveY(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(y).end(y).build());
     }
 
     /**
      * Append a vertical move command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void moveY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      */
-    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void moveY(Double startTime, Double endTime, Double startY, Double endY) throws ApiException {
+        moveY(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startY).end(endY).build());
     }
 
     /**
@@ -2571,9 +1190,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      */
-    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startY, Double endY) throws ApiException {
+        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startY).end(endY).build());
     }
 
     /**
@@ -2582,9 +1203,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      */
-    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startY, Double endY) throws ApiException {
+        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startY).end(endY).build());
     }
 
     /**
@@ -2593,84 +1216,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      */
-    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void moveY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startY, Double endY) throws ApiException {
+        moveY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startY).end(endY).build());
     }
 
     /**
@@ -2690,66 +1240,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Z-axis move command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param z The starting scalar value.
      */
-    public void moveZ() throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().build());
+    public void moveZ(Double time, Double z) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(z).end(z).build());
     }
 
     /**
      * Append a Z-axis move command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void moveZ(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      */
-    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void moveZ(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void moveZ(Double startTime, Double endTime, Double startZ, Double endZ) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startZ).end(endZ).build());
     }
 
     /**
@@ -2758,9 +1266,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      */
-    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startZ, Double endZ) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startZ).end(endZ).build());
     }
 
     /**
@@ -2769,9 +1279,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      */
-    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startZ, Double endZ) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startZ).end(endZ).build());
     }
 
     /**
@@ -2780,84 +1292,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      */
-    public void moveZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void moveZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void moveZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startZ, Double endZ) throws ApiException {
+        moveZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startZ).end(endZ).build());
     }
 
     /**
@@ -3131,99 +1570,23 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a parameter command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param parameter The parameter kind.
      */
-    public void parameter() throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().build());
+    public void parameter(Double time, ParameterType parameter) throws ApiException {
+        parameter(Node3dParameterCommandOptions.builder().startTime(time).endTime(time).parameter(parameter).build());
     }
 
     /**
      * Append a parameter command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void parameter(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void parameter(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
      */
-    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void parameter(Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        parameter(Node3dParameterCommandOptions.builder().startTime(startTime).endTime(endTime).parameter(parameter).build());
     }
 
     /**
@@ -3265,87 +1628,6 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
     /**
      * Append a parameter command to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     */
-    public void parameter(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) throws ApiException {
-        parameter(Node3dParameterCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).parameter(parameter).start(start).end(end).build());
-    }
-
-    /**
-     * Append a parameter command to the 3d node.
-     *
      * @param options A parameter command request for a 3D node.
      */
     public void parameter(Node3dParameterCommandOptions options) throws ApiException {
@@ -3361,66 +1643,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a rotation command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param rotation The starting scalar value.
      */
-    public void rotate() throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().build());
+    public void rotate(Double time, Double rotation) throws ApiException {
+        rotate(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(rotation).end(rotation).build());
     }
 
     /**
      * Append a rotation command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void rotate(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotate(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      */
-    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void rotate(Double startTime, Double endTime, Double startRotation, Double endRotation) throws ApiException {
+        rotate(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startRotation).end(endRotation).build());
     }
 
     /**
@@ -3429,9 +1669,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      */
-    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startRotation, Double endRotation) throws ApiException {
+        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotation).end(endRotation).build());
     }
 
     /**
@@ -3440,9 +1682,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      */
-    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startRotation, Double endRotation) throws ApiException {
+        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotation).end(endRotation).build());
     }
 
     /**
@@ -3451,84 +1695,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      */
-    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void rotate(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startRotation, Double endRotation) throws ApiException {
+        rotate(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotation).end(endRotation).build());
     }
 
     /**
@@ -3548,66 +1719,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append an X-axis rotation command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param rotationX The starting scalar value.
      */
-    public void rotateX() throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().build());
+    public void rotateX(Double time, Double rotationX) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(rotationX).end(rotationX).build());
     }
 
     /**
      * Append an X-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      */
-    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void rotateX(Double startTime, Double endTime, Double startRotationX, Double endRotationX) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startRotationX).end(endRotationX).build());
     }
 
     /**
@@ -3616,9 +1745,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      */
-    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startRotationX, Double endRotationX) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationX).end(endRotationX).build());
     }
 
     /**
@@ -3627,9 +1758,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      */
-    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startRotationX, Double endRotationX) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationX).end(endRotationX).build());
     }
 
     /**
@@ -3638,84 +1771,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      */
-    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void rotateX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startRotationX, Double endRotationX) throws ApiException {
+        rotateX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationX).end(endRotationX).build());
     }
 
     /**
@@ -3735,66 +1795,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Y-axis rotation command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param rotationY The starting scalar value.
      */
-    public void rotateY() throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().build());
+    public void rotateY(Double time, Double rotationY) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(rotationY).end(rotationY).build());
     }
 
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      */
-    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void rotateY(Double startTime, Double endTime, Double startRotationY, Double endRotationY) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startRotationY).end(endRotationY).build());
     }
 
     /**
@@ -3803,9 +1821,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      */
-    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startRotationY, Double endRotationY) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationY).end(endRotationY).build());
     }
 
     /**
@@ -3814,9 +1834,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      */
-    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startRotationY, Double endRotationY) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationY).end(endRotationY).build());
     }
 
     /**
@@ -3825,84 +1847,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      */
-    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void rotateY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startRotationY, Double endRotationY) throws ApiException {
+        rotateY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationY).end(endRotationY).build());
     }
 
     /**
@@ -3922,66 +1871,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Z-axis rotation command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param rotationZ The starting scalar value.
      */
-    public void rotateZ() throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().build());
+    public void rotateZ(Double time, Double rotationZ) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(rotationZ).end(rotationZ).build());
     }
 
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      */
-    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void rotateZ(Double startTime, Double endTime, Double startRotationZ, Double endRotationZ) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startRotationZ).end(endRotationZ).build());
     }
 
     /**
@@ -3990,9 +1897,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      */
-    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startRotationZ, Double endRotationZ) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationZ).end(endRotationZ).build());
     }
 
     /**
@@ -4001,9 +1910,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      */
-    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startRotationZ, Double endRotationZ) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationZ).end(endRotationZ).build());
     }
 
     /**
@@ -4012,84 +1923,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      */
-    public void rotateZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void rotateZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void rotateZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startRotationZ, Double endRotationZ) throws ApiException {
+        rotateZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startRotationZ).end(endRotationZ).build());
     }
 
     /**
@@ -4109,66 +1947,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a uniform scale command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param scale The starting scalar value.
      */
-    public void scale() throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().build());
+    public void scale(Double time, Double scale) throws ApiException {
+        scale(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(scale).end(scale).build());
     }
 
     /**
      * Append a uniform scale command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void scale(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scale(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      */
-    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void scale(Double startTime, Double endTime, Double startScale, Double endScale) throws ApiException {
+        scale(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4177,9 +1973,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      */
-    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startScale, Double endScale) throws ApiException {
+        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4188,9 +1986,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      */
-    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startScale, Double endScale) throws ApiException {
+        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4199,84 +1999,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      */
-    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void scale(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startScale, Double endScale) throws ApiException {
+        scale(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4296,66 +2023,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a per-axis scale command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param scale The starting vector value.
      */
-    public void scaleVec() throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().build());
+    public void scaleVec(Double time, Vector3 scale) throws ApiException {
+        scaleVec(Node3dVectorCommandOptions.builder().startTime(time).endTime(time).start(scale).end(scale).build());
     }
 
     /**
      * Append a per-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      */
-    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void scaleVec(Double startTime, Double endTime, Vector3 startScale, Vector3 endScale) throws ApiException {
+        scaleVec(Node3dVectorCommandOptions.builder().startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4364,9 +2049,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      */
-    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 startScale, Vector3 endScale) throws ApiException {
+        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4375,9 +2062,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      */
-    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 startScale, Vector3 endScale) throws ApiException {
+        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4386,84 +2075,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      */
-    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     */
-    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 start, Vector3 end) throws ApiException {
-        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void scaleVec(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector3 startScale, Vector3 endScale) throws ApiException {
+        scaleVec(Node3dVectorCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScale).end(endScale).build());
     }
 
     /**
@@ -4483,66 +2099,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append an X-axis scale command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param scaleX The starting scalar value.
      */
-    public void scaleX() throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().build());
+    public void scaleX(Double time, Double scaleX) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(scaleX).end(scaleX).build());
     }
 
     /**
      * Append an X-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleX(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      */
-    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void scaleX(Double startTime, Double endTime, Double startScaleX, Double endScaleX) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startScaleX).end(endScaleX).build());
     }
 
     /**
@@ -4551,9 +2125,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      */
-    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startScaleX, Double endScaleX) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleX).end(endScaleX).build());
     }
 
     /**
@@ -4562,9 +2138,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      */
-    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startScaleX, Double endScaleX) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleX).end(endScaleX).build());
     }
 
     /**
@@ -4573,84 +2151,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      */
-    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void scaleX(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startScaleX, Double endScaleX) throws ApiException {
+        scaleX(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleX).end(endScaleX).build());
     }
 
     /**
@@ -4670,66 +2175,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Y-axis scale command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param scaleY The starting scalar value.
      */
-    public void scaleY() throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().build());
+    public void scaleY(Double time, Double scaleY) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(scaleY).end(scaleY).build());
     }
 
     /**
      * Append a Y-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleY(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      */
-    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void scaleY(Double startTime, Double endTime, Double startScaleY, Double endScaleY) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startScaleY).end(endScaleY).build());
     }
 
     /**
@@ -4738,9 +2201,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      */
-    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startScaleY, Double endScaleY) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleY).end(endScaleY).build());
     }
 
     /**
@@ -4749,9 +2214,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      */
-    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startScaleY, Double endScaleY) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleY).end(endScaleY).build());
     }
 
     /**
@@ -4760,84 +2227,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      */
-    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void scaleY(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startScaleY, Double endScaleY) throws ApiException {
+        scaleY(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleY).end(endScaleY).build());
     }
 
     /**
@@ -4857,66 +2251,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a Z-axis scale command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param scaleZ The starting scalar value.
      */
-    public void scaleZ() throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().build());
+    public void scaleZ(Double time, Double scaleZ) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().startTime(time).endTime(time).start(scaleZ).end(scaleZ).build());
     }
 
     /**
      * Append a Z-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      */
-    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).build());
+    public void scaleZ(Double startTime, Double endTime, Double startScaleZ, Double endScaleZ) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().startTime(startTime).endTime(endTime).start(startScaleZ).end(endScaleZ).build());
     }
 
     /**
@@ -4925,9 +2277,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      */
-    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double startScaleZ, Double endScaleZ) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleZ).end(endScaleZ).build());
     }
 
     /**
@@ -4936,9 +2290,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      */
-    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double startScaleZ, Double endScaleZ) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleZ).end(endScaleZ).build());
     }
 
     /**
@@ -4947,84 +2303,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      */
-    public void scaleZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     */
-    public void scaleZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
+    public void scaleZ(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Double startScaleZ, Double endScaleZ) throws ApiException {
+        scaleZ(Node3dScalarCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startScaleZ).end(endScaleZ).build());
     }
 
     /**
@@ -5089,10 +2372,10 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * Start a loop command group on the 3d node.
      *
      * @param count The number of iterations.
-     * @param startTime The loop start time in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void startLoopGroup(Double count, Double startTime) throws ApiException {
-        startLoopGroup(Node3dLoopOptions.builder().count(count).startTime(startTime).build());
+    public void startLoopGroup(Double count, Node3dLoopOptions.Builder options) throws ApiException {
+        startLoopGroup(options.count(count).build());
     }
 
     /**
@@ -5127,33 +2410,10 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * Start a trigger command group on the 3d node.
      *
      * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void startTriggerGroup(Double endTime, Integer group) throws ApiException {
-        startTriggerGroup(Node3dTriggerOptions.builder().endTime(endTime).group(group).build());
-    }
-
-    /**
-     * Start a trigger command group on the 3d node.
-     *
-     * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
-     * @param name The trigger name.
-     */
-    public void startTriggerGroup(Double endTime, Integer group, String name) throws ApiException {
-        startTriggerGroup(Node3dTriggerOptions.builder().endTime(endTime).group(group).name(name).build());
-    }
-
-    /**
-     * Start a trigger command group on the 3d node.
-     *
-     * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
-     * @param name The trigger name.
-     * @param startTime The trigger start time in milliseconds.
-     */
-    public void startTriggerGroup(Double endTime, Integer group, String name, Double startTime) throws ApiException {
-        startTriggerGroup(Node3dTriggerOptions.builder().endTime(endTime).group(group).name(name).startTime(startTime).build());
+    public void startTriggerGroup(Double endTime, Node3dTriggerOptions.Builder options) throws ApiException {
+        startTriggerGroup(options.endTime(endTime).build());
     }
 
     /**

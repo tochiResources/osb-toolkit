@@ -7,12 +7,8 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Color4;
-import moe.tochi.osbtk.model.Line2dCreateRequest;
-import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.OsbLoopType;
-import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.RuntimeObjectLookupRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene2dConfigureRequest;
@@ -24,12 +20,8 @@ import moe.tochi.osbtk.model.SceneCamera3dCreateRequest;
 import moe.tochi.osbtk.model.SceneCameraCreateRequest;
 import moe.tochi.osbtk.model.SceneCameraLookupRequest;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.Sprite2dCreateRequest;
 import moe.tochi.osbtk.model.TimelineContext;
-import moe.tochi.osbtk.model.Triangle2dCreateRequest;
 import moe.tochi.osbtk.model.Vector2;
-import moe.tochi.osbtk.client.Line2dCreateOptions;
-import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Node2dCreateOptions;
 import moe.tochi.osbtk.client.RuntimeObjectLookupOptions;
 import moe.tochi.osbtk.client.Scene2dAddTimelineOptions;
@@ -38,15 +30,13 @@ import moe.tochi.osbtk.client.Scene2dStateOptions;
 import moe.tochi.osbtk.client.SceneCamera3dCreateOptions;
 import moe.tochi.osbtk.client.SceneCameraCreateOptions;
 import moe.tochi.osbtk.client.SceneCameraLookupOptions;
-import moe.tochi.osbtk.client.Sprite2dCreateOptions;
-import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 import java.util.Map;
 
 /**
  * The abstract OsbClient `Scene2d` base client.
  */
-public abstract class Scene2d extends Object2d implements AutoCloseable {
+public abstract class Scene2d extends StoryboardObjectScene2d implements AutoCloseable {
     private final Scene2dAPI api;
 
     /**
@@ -57,7 +47,7 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * @param value the bound runtime value model
      */
     protected Scene2d(ApiClient configuration, Scene2dAPI api, Object value) {
-        super(configuration, new moe.tochi.osbtk.api.Object2dAPI(configuration), value);
+        super(configuration, new moe.tochi.osbtk.api.StoryboardObjectScene2dAPI(configuration), value);
         this.clientConfiguration = configuration;
         this.api = api;
         this.value = value;
@@ -152,11 +142,11 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d scene's state and return its information.
+     * Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D scene's state and flags.
+     * @param options Set a 2D scene's static configuration and return its information.
      *
-     * @return Configure the 2d scene's state and return its information.
+     * @return Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Scene2dInfo configure(Scene2dConfigureOptions options) throws ApiException {
         return api.configure(new Scene2dConfigureRequest()
@@ -169,122 +159,6 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value)));
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, OsbOrigin origin) throws ApiException {
-        return createAnimation(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @return Create an animation object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation(Sprite2dCreateOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Animation2d) createValueClient("Animation2d", api.createAnimation(new Sprite2dCreateRequest()
-            .additive(options.additive)
-            .frameDelay(options.frameDelay)
-            .frames(options.frames)
-            .loopType(options.loopType)
-            .name(options.name)
-            .origin(options.origin)
-            .texturePath(options.texturePath)));
     }
 
     /**
@@ -311,12 +185,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Create a 2D camera value for the 2d scene.
      *
      * @param index An optional camera selection index.
-     * @param name An optional camera name.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Create a 2D camera value for the 2d scene.
      */
-    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d(Long index, String name) throws ApiException {
-        return createCamera2d(SceneCameraCreateOptions.builder().index(index).name(name).build());
+    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d(Long index, SceneCameraCreateOptions.Builder options) throws ApiException {
+        return createCamera2d(options.index(index).build());
     }
 
     /**
@@ -356,25 +230,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Create a 3D camera value for the 2d scene.
      *
      * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Create a 3D camera value for the 2d scene.
      */
-    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index, Camera3dKind kind) throws ApiException {
-        return createCamera3d(SceneCamera3dCreateOptions.builder().index(index).kind(kind).build());
-    }
-
-    /**
-     * Create a 3D camera value for the 2d scene.
-     *
-     * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
-     * @param name An optional camera name.
-     *
-     * @return Create a 3D camera value for the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index, Camera3dKind kind, String name) throws ApiException {
-        return createCamera3d(SceneCamera3dCreateOptions.builder().index(index).kind(kind).name(name).build());
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index, SceneCamera3dCreateOptions.Builder options) throws ApiException {
+        return createCamera3d(options.index(index).build());
     }
 
     /**
@@ -389,145 +250,6 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
             .index(options.index)
             .kind(options.kind)
             .name(options.name)));
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     *
-     * @return Create a line object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d createLine(String texturePath) throws ApiException {
-        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @return Create a line object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
-        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     *
-     * @return Create a line object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d createLine(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
-        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @return Create a line object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d createLine(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
-        return createLine(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @return Create a line object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d createLine(Line2dCreateOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Line2d) createValueClient("Line2d", api.createLine(new Line2dCreateRequest()
-            .bitmapSize(options.bitmapSize)
-            .name(options.name)
-            .origin(options.origin)
-            .texturePath(options.texturePath)));
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh() throws ApiException {
-        return createMesh(Mesh2dCreateOptions.builder().build());
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh(List<Double> bitmapSize) throws ApiException {
-        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).build());
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh(List<Double> bitmapSize, String name) throws ApiException {
-        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).build());
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
-        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).build());
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     * @param texturePath The default texture path.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
-        return createMesh(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
-     *
-     * @return Create a mesh object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh(Mesh2dCreateOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Mesh2d) createValueClient("Mesh2d", api.createMesh(new Mesh2dCreateRequest()
-            .bitmapSize(options.bitmapSize)
-            .name(options.name)
-            .origin(options.origin)
-            .texturePath(options.texturePath)));
     }
 
     /**
@@ -577,234 +299,6 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
     }
 
     /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, OsbOrigin origin) throws ApiException {
-        return createSprite(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @return Create a sprite object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite(Sprite2dCreateOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Sprite2d) createValueClient("Sprite2d", api.createSprite(new Sprite2dCreateRequest()
-            .additive(options.additive)
-            .frameDelay(options.frameDelay)
-            .frames(options.frames)
-            .loopType(options.loopType)
-            .name(options.name)
-            .origin(options.origin)
-            .texturePath(options.texturePath)));
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @return Create a triangle object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle(String texturePath) throws ApiException {
-        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @return Create a triangle object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
-        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     *
-     * @return Create a triangle object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
-        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @return Create a triangle object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
-        return createTriangle(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
-     *
-     * @return Create a triangle object in the 2d scene.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle(Triangle2dCreateOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Triangle2d) createValueClient("Triangle2d", api.createTriangle(new Triangle2dCreateRequest()
-            .bitmapSize(options.bitmapSize)
-            .name(options.name)
-            .origin(options.origin)
-            .texturePath(options.texturePath)));
-    }
-
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @return Find an animation node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation() throws ApiException {
-        return getAnimation(RuntimeObjectLookupOptions.builder().build());
-    }
-
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @return Find an animation node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation(Integer index) throws ApiException {
-        return getAnimation(RuntimeObjectLookupOptions.builder().index(index).build());
-    }
-
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @return Find an animation node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation(Integer index, String name) throws ApiException {
-        return getAnimation(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
-    }
-
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @return Find an animation node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation(RuntimeObjectLookupOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Animation2d) createValueClient("Animation2d", api.getAnimation(new RuntimeObjectLookupRequest()
-            .index(options.index)
-            .name(options.name)
-            .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
-            .scene3d(null)));
-    }
-
-    /**
      * Find a camera attached to the 2d scene by index or name.
      *
      * @return Find a camera attached to the 2d scene by index or name.
@@ -828,12 +322,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Find a camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Find a camera attached to the 2d scene by index or name.
      */
-    public Object getCamera(Integer index, String name) throws ApiException {
-        return getCamera(SceneCameraLookupOptions.builder().index(index).name(name).build());
+    public Object getCamera(Integer index, SceneCameraLookupOptions.Builder options) throws ApiException {
+        return getCamera(options.index(index).build());
     }
 
     /**
@@ -875,12 +369,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Find a 2D camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Find a 2D camera attached to the 2d scene by index or name.
      */
-    public moe.tochi.osbtk.client.runtime.Camera2d getCamera2d(Integer index, String name) throws ApiException {
-        return getCamera2d(SceneCameraLookupOptions.builder().index(index).name(name).build());
+    public moe.tochi.osbtk.client.runtime.Camera2d getCamera2d(Integer index, SceneCameraLookupOptions.Builder options) throws ApiException {
+        return getCamera2d(options.index(index).build());
     }
 
     /**
@@ -922,12 +416,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Find a 3D camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Find a 3D camera attached to the 2d scene by index or name.
      */
-    public moe.tochi.osbtk.client.runtime.Camera3d getCamera3d(Integer index, String name) throws ApiException {
-        return getCamera3d(SceneCameraLookupOptions.builder().index(index).name(name).build());
+    public moe.tochi.osbtk.client.runtime.Camera3d getCamera3d(Integer index, SceneCameraLookupOptions.Builder options) throws ApiException {
+        return getCamera3d(options.index(index).build());
     }
 
     /**
@@ -939,100 +433,6 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.client.runtime.Camera3d getCamera3d(SceneCameraLookupOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.getCamera3d(new SceneCameraLookupRequest()
-            .index(options.index)
-            .name(options.name)
-            .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
-            .scene3d(null)));
-    }
-
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @return Find a line node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d getLine() throws ApiException {
-        return getLine(RuntimeObjectLookupOptions.builder().build());
-    }
-
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @return Find a line node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d getLine(Integer index) throws ApiException {
-        return getLine(RuntimeObjectLookupOptions.builder().index(index).build());
-    }
-
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @return Find a line node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d getLine(Integer index, String name) throws ApiException {
-        return getLine(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
-    }
-
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @return Find a line node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Line2d getLine(RuntimeObjectLookupOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Line2d) createValueClient("Line2d", api.getLine(new RuntimeObjectLookupRequest()
-            .index(options.index)
-            .name(options.name)
-            .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
-            .scene3d(null)));
-    }
-
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @return Find a mesh node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh() throws ApiException {
-        return getMesh(RuntimeObjectLookupOptions.builder().build());
-    }
-
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @return Find a mesh node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh(Integer index) throws ApiException {
-        return getMesh(RuntimeObjectLookupOptions.builder().index(index).build());
-    }
-
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @return Find a mesh node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh(Integer index, String name) throws ApiException {
-        return getMesh(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
-    }
-
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @return Find a mesh node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh(RuntimeObjectLookupOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Mesh2d) createValueClient("Mesh2d", api.getMesh(new RuntimeObjectLookupRequest()
             .index(options.index)
             .name(options.name)
             .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
@@ -1063,12 +463,12 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      * Find a node in the 2d scene by index or name.
      *
      * @param index The object index to look up.
-     * @param name The object name to look up.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Find a node in the 2d scene by index or name.
      */
-    public moe.tochi.osbtk.client.runtime.Node2d getNode(Integer index, String name) throws ApiException {
-        return getNode(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
+    public moe.tochi.osbtk.client.runtime.Node2d getNode(Integer index, RuntimeObjectLookupOptions.Builder options) throws ApiException {
+        return getNode(options.index(index).build());
     }
 
     /**
@@ -1080,100 +480,6 @@ public abstract class Scene2d extends Object2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.client.runtime.Node2d getNode(RuntimeObjectLookupOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.getNode(new RuntimeObjectLookupRequest()
-            .index(options.index)
-            .name(options.name)
-            .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
-            .scene3d(null)));
-    }
-
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @return Find a sprite node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite() throws ApiException {
-        return getSprite(RuntimeObjectLookupOptions.builder().build());
-    }
-
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @return Find a sprite node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite(Integer index) throws ApiException {
-        return getSprite(RuntimeObjectLookupOptions.builder().index(index).build());
-    }
-
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @return Find a sprite node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite(Integer index, String name) throws ApiException {
-        return getSprite(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
-    }
-
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @return Find a sprite node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite(RuntimeObjectLookupOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Sprite2d) createValueClient("Sprite2d", api.getSprite(new RuntimeObjectLookupRequest()
-            .index(options.index)
-            .name(options.name)
-            .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))
-            .scene3d(null)));
-    }
-
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @return Find a triangle node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle() throws ApiException {
-        return getTriangle(RuntimeObjectLookupOptions.builder().build());
-    }
-
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @return Find a triangle node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle(Integer index) throws ApiException {
-        return getTriangle(RuntimeObjectLookupOptions.builder().index(index).build());
-    }
-
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @return Find a triangle node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle(Integer index, String name) throws ApiException {
-        return getTriangle(RuntimeObjectLookupOptions.builder().index(index).name(name).build());
-    }
-
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @return Find a triangle node in the 2d scene by index or name.
-     */
-    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle(RuntimeObjectLookupOptions options) throws ApiException {
-        return (moe.tochi.osbtk.client.runtime.Triangle2d) createValueClient("Triangle2d", api.getTriangle(new RuntimeObjectLookupRequest()
             .index(options.index)
             .name(options.name)
             .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value))

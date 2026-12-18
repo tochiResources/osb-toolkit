@@ -29,85 +29,85 @@ public abstract class Animation3d : Sprite3d
     /// <summary>
     /// Return the 3d animation's active frame index at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 3d animation's active frame index at a time.</returns>
-    public Model.IntResult AnimationFrameAt(double Time) =>
-        this.AnimationFrameAt(new Object3dTimeOptions { Time = Time });
+    public Model.IntResult AnimationFrameAt(double time) =>
+        this.AnimationFrameAt(new Object3dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 3d animation's active frame index at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 3D object.</param>
     /// <returns>Return the 3d animation's active frame index at a time.</returns>
-    public Model.IntResult AnimationFrameAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time));
+    public Model.IntResult AnimationFrameAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time));
 
     /// <summary>
     /// Return the 3d animation's active frame texture path at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 3d animation's active frame texture path at a time.</returns>
-    public Model.OptionalStringResult AnimationFrameTexturePathAt(double Time) =>
-        this.AnimationFrameTexturePathAt(new Object3dTimeOptions { Time = Time });
+    public Model.OptionalStringResult AnimationFrameTexturePathAt(double time) =>
+        this.AnimationFrameTexturePathAt(new Object3dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 3d animation's active frame texture path at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 3D object.</param>
     /// <returns>Return the 3d animation's active frame texture path at a time.</returns>
-    public Model.OptionalStringResult AnimationFrameTexturePathAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameTexturePathAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time));
+    public Model.OptionalStringResult AnimationFrameTexturePathAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AnimationFrameTexturePathAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time));
 
     /// <summary>
-    /// Configure the 3d animation sprite's state and return its information.
+    /// Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     /// </summary>
-    /// <param name="options">Update a 3D animation sprite's state, flags and texture.</param>
-    /// <returns>Configure the 3d animation sprite's state and return its information.</returns>
-    public Model.Animation3dInfo Configure(Animation3dConfigureOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Animation3dConfigureRequest(options.Additive, options.Color, options.CommandSplitThreshold, options.Dimensions, options.DofDisabled, options.DofLevel, options.Exclude, options.Layer, options.LodDisabled, options.LodLevel, options.Name, BindModel<Model.Object3d>(this.RawValue), options.Opacity, options.Orientation, options.Origin, options.Pivot, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.SortIndex, options.Sorter, options.TexturePath, options.ZDepth));
+    /// <param name="options">Set a 3D animation's static configuration.</param>
+    /// <returns>Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
+    public Model.Animation3dInfo Configure(Animation3dConfigureOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Animation3dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object3d>(this.RawValue), origin: options.Origin, pivot: options.Pivot, sortIndex: options.SortIndex, sorter: options.Sorter, texturePath: options.TexturePath, zDepth: options.ZDepth));
 
     /// <summary>
     /// Return the effective end time of the 3d animation sprite.
     /// </summary>
     /// <returns>Return the effective end time of the 3d animation sprite.</returns>
-    public double EndTime() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).EndTime(new Model.Object3dRequest(BindModel<Model.Object3d>(this.RawValue))).Value;
+    public double EndTime() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).EndTime(new Model.Object3dRequest(varObject: BindModel<Model.Object3d>(this.RawValue))).Value;
 
     /// <summary>
     /// Return the 3d animation frame active at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Return the 3d animation frame active at a time.</returns>
-    public Model.IntResult FrameAt(double Time) =>
-        this.FrameAt(new Object3dTimeOptions { Time = Time });
+    public Model.IntResult FrameAt(double time) =>
+        this.FrameAt(new Object3dTimeOptions { Time = time });
 
     /// <summary>
     /// Return the 3d animation frame active at a time.
     /// </summary>
     /// <param name="options">An active-state query for a 3D object.</param>
     /// <returns>Return the 3d animation frame active at a time.</returns>
-    public Model.IntResult FrameAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FrameAt(new Model.Object3dTimeRequest(BindModel<Model.Object3d>(this.RawValue), options.Time));
+    public Model.IntResult FrameAt(Object3dTimeOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).FrameAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time));
 
     /// <summary>
     /// Return the 3d animation sprite's identity, animation and frame information.
     /// </summary>
     /// <returns>Return the 3d animation sprite's identity, animation and frame information.</returns>
-    public new Model.Animation3dInfo Info() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Object3dRequest(BindModel<Model.Object3d>(this.RawValue)));
+    public new Model.Animation3dInfo Info() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Info(new Model.Object3dRequest(varObject: BindModel<Model.Object3d>(this.RawValue)));
 
     /// <summary>
     /// Return one 3d animation loop duration in milliseconds.
     /// </summary>
     /// <returns>Return one 3d animation loop duration in milliseconds.</returns>
-    public double LoopDuration() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LoopDuration(new Model.Object3dRequest(BindModel<Model.Object3d>(this.RawValue))).Value;
+    public double LoopDuration() => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LoopDuration(new Model.Object3dRequest(varObject: BindModel<Model.Object3d>(this.RawValue))).Value;
 
     /// <summary>
     /// Sample the 3d animation sprite's state at a time.
     /// </summary>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>Sample the 3d animation sprite's state at a time.</returns>
-    public new Model.Animation3dState StateAt(double Time) =>
-        this.StateAt(new Object3dStateOptions { Time = Time });
+    public new Model.Animation3dState StateAt(double time) =>
+        this.StateAt(new Object3dStateOptions { Time = time });
 
     /// <summary>
     /// Sample the 3d animation sprite's state at a time.
     /// </summary>
     /// <param name="options">A request to sample a 3D node.</param>
     /// <returns>Sample the 3d animation sprite's state at a time.</returns>
-    public new Model.Animation3dState StateAt(Object3dStateOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Object3dStateRequest(BindModel<Model.Node3d>(this.RawValue), options.Time));
+    public new Model.Animation3dState StateAt(Object3dStateOptions options) => (new Animation3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Object3dStateRequest(node: BindModel<Model.Node3d>(this.RawValue), time: options.Time));
 }

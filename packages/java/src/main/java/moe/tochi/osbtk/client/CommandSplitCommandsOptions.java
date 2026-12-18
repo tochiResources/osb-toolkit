@@ -25,9 +25,9 @@ public final class CommandSplitCommandsOptions {
     /**
      * Creates options for `CommandSplitCommandsOptions` with positional values.
      */
-    public CommandSplitCommandsOptions(Double at, List<StoryboardCommand> commands) {
-        java.util.Objects.requireNonNull(at, "at");
+    public CommandSplitCommandsOptions(List<StoryboardCommand> commands, Double at) {
         java.util.Objects.requireNonNull(commands, "commands");
+        java.util.Objects.requireNonNull(at, "at");
         this.at = at;
         this.commands = commands;
     }

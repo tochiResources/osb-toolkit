@@ -39,14 +39,15 @@ describe('generated OpenAPI documentation', () => {
     const groupOperations = operations.filter(operation =>
       operation.operationId.startsWith('Group.')
     );
-    expect(groupOperations).toHaveLength(25);
+    expect(groupOperations).toHaveLength(29);
   });
 
   it('keeps sprite/node factories on their natural classes', () => {
     const ids = new Set(operations.map(operation => operation.operationId));
     for (const allowed of [
-      'Scene2d.createSprite',
-      'Scene3d.createSprite',
+      'Layer2d.createSprite',
+      'Layer3d.createSprite',
+      'Layer3d.createLineEx',
       'Layer.createSprite',
       'Layer.createAnimation',
       'Group.createSprite',
@@ -67,6 +68,11 @@ describe('generated OpenAPI documentation', () => {
       'Generator.getLine',
       'Generator.getTriangle',
       'Generator.getMesh',
+      'Generator.createSprite2d',
+      'Generator.createLine3dEx',
+      'Scene2d.createSprite',
+      'Scene3d.createMesh',
+      'World.create',
     ]) {
       expect(ids.has(removed), `${removed} should not be available`).toBe(false);
     }

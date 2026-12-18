@@ -31,9 +31,9 @@ public final class TimelineContextAssignMapsetOptions {
     /**
      * Creates options for `TimelineContextAssignMapsetOptions` with positional values.
      */
-    public TimelineContextAssignMapsetOptions(Mapset mapset, TimelineContext timeline) {
-        java.util.Objects.requireNonNull(mapset, "mapset");
+    public TimelineContextAssignMapsetOptions(TimelineContext timeline, Mapset mapset) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(mapset, "mapset");
         this.mapset = mapset;
         this.select = null;
         this.timeline = timeline;
@@ -42,9 +42,9 @@ public final class TimelineContextAssignMapsetOptions {
     /**
      * Creates options for `TimelineContextAssignMapsetOptions` with positional values.
      */
-    public TimelineContextAssignMapsetOptions(Mapset mapset, TimelineContext timeline, Boolean select) {
-        java.util.Objects.requireNonNull(mapset, "mapset");
+    public TimelineContextAssignMapsetOptions(TimelineContext timeline, Mapset mapset, Boolean select) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(mapset, "mapset");
         this.mapset = mapset;
         this.select = select;
         this.timeline = timeline;

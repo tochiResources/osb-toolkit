@@ -5,9 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OptimizeAPI;
-import moe.tochi.osbtk.model.ExportOsbRequest;
 import moe.tochi.osbtk.model.ExportSettings;
-import moe.tochi.osbtk.model.ExportStoryboardRequest;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeOsuRequest;
 import moe.tochi.osbtk.model.OptimizeOsuResult;
@@ -15,8 +13,6 @@ import moe.tochi.osbtk.model.OptimizeRequest;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.OptimizeStoryboardRequest;
 import moe.tochi.osbtk.model.Storyboard;
-import moe.tochi.osbtk.client.ExportOsbOptions;
-import moe.tochi.osbtk.client.ExportStoryboardOptions;
 import moe.tochi.osbtk.client.OptimizeOsuOptions;
 import moe.tochi.osbtk.client.OptimizeRequestOptions;
 import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
@@ -37,100 +33,28 @@ public abstract class Optimize {
     }
 
     /**
-     * Re-export .osb storyboard text using the requested writer settings.
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
-     * @param text The `.osb` storyboard text to re-export.
+     * @param text The `.osb` storyboard text.
+     * @param options The optimization options.
      *
-     * @return The exported `.osb` text
+     * @return The optimized `.osb` text and stats
      */
-    public static String exportOsb(String text) throws ApiException {
-        return exportOsb(ExportOsbOptions.builder().text(text).build());
-    }
-
-    /**
-     * Re-export .osb storyboard text using the requested writer settings.
-     *
-     * @param text The `.osb` storyboard text to re-export.
-     * @param exportSettings Optional writer/export settings.
-     *
-     * @return The exported `.osb` text
-     */
-    public static String exportOsb(String text, ExportSettings exportSettings) throws ApiException {
-        return exportOsb(ExportOsbOptions.builder().text(text).exportSettings(exportSettings).build());
-    }
-
-    /**
-     * Re-export .osb storyboard text using the requested writer settings.
-     *
-     * @param options A direct `.osb` export request from raw text.
-     *
-     * @return The exported `.osb` text
-     */
-    public static String exportOsb(ExportOsbOptions options) throws ApiException {
-        return new OptimizeAPI(configuration()).exportOsb(new ExportOsbRequest()
-            .exportSettings(options.exportSettings)
-            .text(options.text)).getValue();
-    }
-
-    /**
-     * Export a storyboard model to .osb text using the requested writer settings.
-     *
-     * @param storyboard The storyboard model to export.
-     *
-     * @return The exported `.osb` text
-     */
-    public static String exportStoryboard(Storyboard storyboard) throws ApiException {
-        return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).build());
-    }
-
-    /**
-     * Export a storyboard model to .osb text using the requested writer settings.
-     *
-     * @param storyboard The storyboard model to export.
-     * @param exportSettings Optional writer/export settings.
-     *
-     * @return The exported `.osb` text
-     */
-    public static String exportStoryboard(Storyboard storyboard, ExportSettings exportSettings) throws ApiException {
-        return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).exportSettings(exportSettings).build());
-    }
-
-    /**
-     * Export a storyboard model to .osb text using the requested writer settings.
-     *
-     * @param options A direct `.osb` export request from a storyboard model.
-     *
-     * @return The exported `.osb` text
-     */
-    public static String exportStoryboard(ExportStoryboardOptions options) throws ApiException {
-        return new OptimizeAPI(configuration()).exportStoryboard(new ExportStoryboardRequest()
-            .exportSettings(options.exportSettings)
-            .storyboard(options.storyboard)).getValue();
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(String text, OptimizeOptions options) throws ApiException {
+        return optimizeOsb(OptimizeRequestOptions.builder().text(text).options(options).build());
     }
 
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
-     * @param options The optimization options.
      * @param text The `.osb` storyboard text.
+     * @param options The optimization options.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The optimized `.osb` text and stats
      */
-    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options, String text) throws ApiException {
-        return optimizeOsb(OptimizeRequestOptions.builder().options(options).text(text).build());
-    }
-
-    /**
-     * Optimize .osb storyboard text and return the rewritten text with statistics.
-     *
-     * @param options The optimization options.
-     * @param text The `.osb` storyboard text.
-     * @param exportSettings Optional writer/export settings for the optimized `.osb` text.
-     *
-     * @return The optimized `.osb` text and stats
-     */
-    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options, String text, ExportSettings exportSettings) throws ApiException {
-        return optimizeOsb(OptimizeRequestOptions.builder().options(options).text(text).exportSettings(exportSettings).build());
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(String text, OptimizeOptions options, OptimizeRequestOptions.Builder moreOptions) throws ApiException {
+        return optimizeOsb(moreOptions.text(text).options(options).build());
     }
 
     /**
@@ -173,26 +97,26 @@ public abstract class Optimize {
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
-     * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
+     * @param options The optimization options.
      *
      * @return The optimized `.osb` text and stats
      */
-    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptions options, Storyboard storyboard) throws ApiException {
-        return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).build());
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(Storyboard storyboard, OptimizeOptions options) throws ApiException {
+        return optimizeStoryboard(OptimizeStoryboardOptions.builder().storyboard(storyboard).options(options).build());
     }
 
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
-     * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param exportSettings Optional writer/export settings for the optimized `.osb` text.
+     * @param options The optimization options.
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The optimized `.osb` text and stats
      */
-    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptions options, Storyboard storyboard, ExportSettings exportSettings) throws ApiException {
-        return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).exportSettings(exportSettings).build());
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(Storyboard storyboard, OptimizeOptions options, OptimizeStoryboardOptions.Builder moreOptions) throws ApiException {
+        return optimizeStoryboard(moreOptions.storyboard(storyboard).options(options).build());
     }
 
     /**

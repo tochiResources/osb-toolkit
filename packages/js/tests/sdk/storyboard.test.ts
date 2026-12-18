@@ -1,3 +1,7 @@
+import { writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -7,6 +11,7 @@ import {
   OsbLoopType,
   OsbOrigin,
   client,
+  IO,
   Parsing,
   type StoryboardCommand,
 } from '../../src/index';
@@ -111,7 +116,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           layer.sprites.map((_, spriteIndex) => spriteIndex)
         );
       }
-      const result = await client.optimize.optimizeStoryboard({}, storyboard);
+      const result = await client.optimize.optimizeStoryboard(storyboard, {});
       expect(result.osb).toContain('"sb/hello.png"');
       expect(result.osb).toContain('L,');
       expect(result.osb).toContain('T,Passing');
@@ -122,10 +127,11 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       const parsed = await Parsing.parseOsb({ text: result.osb });
       expect(parsed.spriteCount).toBe(10);
 
-      const flat = await client.optimize.optimizeStoryboard(
-        { flattenLoops: true, flattenTriggers: true, sortSprites: true },
-        storyboard
-      );
+      const flat = await client.optimize.optimizeStoryboard(storyboard, {
+        flattenLoops: true,
+        flattenTriggers: true,
+        sortSprites: true,
+      });
       expect(flat.osb).not.toMatch(/^\s*L,/m);
       expect(flat.osb).not.toMatch(/^\s*T,/m);
       expect(flat.stats.loopsFlattened).toBeGreaterThan(0);
@@ -133,9 +139,11 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
       const sb = new Generator();
       try {
-        await sb.importOsb(result.osb);
+        const osbPath = join(tmpdir(), `osbtk-import-${process.pid}.osb`);
+        writeFileSync(osbPath, result.osb);
+        await sb.importOsb(osbPath);
         const reimported = await sb.storyboard();
-        const again = await client.optimize.optimizeStoryboard({}, reimported);
+        const again = await client.optimize.optimizeStoryboard(reimported, {});
         expect(again.osb).toBe(result.osb);
       } finally {
         sb.dispose();
@@ -254,7 +262,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     expect(beatmap.timingPoints[0]?.volume).toBe(60);
     expect(beatmap.hitObjects[0]?.endPosition).toBeDefined();
     expect(beatmap.hitObjects[0]?.slider?.travelCount).toBe(2);
-    const exported = await Parsing.exportOsu({ beatmap });
+    const exported = await IO.exportOsu({ beatmap });
     expect(exported.text).toContain('osu file format v13');
     expect(exported.text).toContain('1000,500,4,2,0,60,1,8');
     expect(exported.text).toContain('5000,-50,4,2,0,60,0,8');

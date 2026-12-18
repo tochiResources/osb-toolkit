@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Sprite2dAPI;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.ExportSettings;
@@ -20,7 +19,6 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Sprite2dConfigureRequest;
 import moe.tochi.osbtk.model.Sprite2dInfo;
 import moe.tochi.osbtk.model.Sprite2dState;
-import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.Object2dAdditiveOptions;
 import moe.tochi.osbtk.client.Object2dStateOptions;
 import moe.tochi.osbtk.client.Object2dTimeOptions;
@@ -261,33 +259,24 @@ public abstract class Sprite2d extends Node2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d sprite's state and flags and return its information.
+     * Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D sprite's state, flags and texture.
+     * @param options Set a 2D sprite's static configuration (the node configuration plus its texture).
      *
-     * @return Configure the 2d sprite's state and flags and return its information.
+     * @return Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Sprite2dInfo configure(Sprite2dConfigureOptions options) throws ApiException {
         return api.configure(new Sprite2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
             .origin(options.origin)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .texturePath(options.texturePath));
     }
 

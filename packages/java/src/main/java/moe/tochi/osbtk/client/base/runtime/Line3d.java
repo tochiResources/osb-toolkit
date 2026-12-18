@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line3dAPI;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Line3dConfigureRequest;
@@ -17,7 +16,6 @@ import moe.tochi.osbtk.model.Object3dTimeRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Line3dConfigureOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.Object3dTimeOptions;
@@ -85,21 +83,18 @@ public abstract class Line3d extends Sprite3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d line's state and geometry and return its information.
+     * Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D line's state, flags and geometry.
+     * @param options Set a 3D line's static configuration and geometry.
      *
-     * @return Configure the 3d line's state and geometry and return its information.
+     * @return Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Line3dInfo configure(Line3dConfigureOptions options) throws ApiException {
         return api.configure(new Line3dConfigureRequest()
-            .additive(options.additive)
             .bitmapSize(options.bitmapSize)
             .capOverlap(options.capOverlap)
             .capSprite(options.capSprite)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .edgeOverlap(options.edgeOverlap)
@@ -114,17 +109,9 @@ public abstract class Line3d extends Sprite3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .orientedCaps(options.orientedCaps)
             .origin(options.origin)
             .pivot(options.pivot)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
             .start(options.start)

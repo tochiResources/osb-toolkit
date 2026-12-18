@@ -106,6 +106,13 @@ export class Curve {
   }
 
   /**
+   * Simplify a polyline with Douglas-Peucker tolerance.
+   */
+  static simplify(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Curve.simplify' });
+  }
+
+  /**
    * Build the closed outline of a stroked polyline with the given width.
    */
   static stroke(request: StatelessRequest = {}): Json {

@@ -20,23 +20,71 @@ class TextBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~TextBase() = 0;
+    /// Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+    static Json create_style(const TextStyleCreateOptions& options);
+
+    /// Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json create_style(T&& value);
+
+    /// Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+    static Json create_style(std::optional<double> size, std::optional<sdk::Color4> color);
+
+    /// Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+    static Json create_style(std::optional<double> size, std::optional<sdk::Color4> color, std::optional<TextFont> font);
+
+    /// Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+    static Json create_style(std::optional<double> size, std::optional<sdk::Color4> color, std::optional<TextFont> font, TextStyleCreateOptions positional_options);
+
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     static Json layout(const TextLayoutOptions& options);
 
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    static Json layout(GlyphAtlas atlas, std::string text);
+    static Json layout(std::string text, GlyphAtlas atlas);
 
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
-    static Json layout(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options);
+    static Json layout(std::string text, GlyphAtlas atlas, TextLayoutOptions positional_options);
+
+    /// Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
+    static Json measure(const TextMeasureOptions& options);
+
+    /// Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json measure(T&& value);
+
+    /// Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
+    static Json measure(std::string text, std::optional<TextStyle> style);
 
     /// Create a 3D text node ready to add to a scene from laid-out glyphs.
     static Json plane(const TextLayoutOptions& options);
 
     /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    static Json plane(GlyphAtlas atlas, std::string text);
+    static Json plane(std::string text, GlyphAtlas atlas);
 
     /// Create a 3D text node ready to add to a scene from laid-out glyphs.
-    static Json plane(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options);
+    static Json plane(std::string text, GlyphAtlas atlas, TextLayoutOptions positional_options);
+
+    /// Render a whole text into one image with a font, style and image effects.
+    static Json render(const TextRenderOptions& options);
+
+    /// Render a whole text into one image with a font, style and image effects.
+    static Json render(std::string text, std::string output);
+
+    /// Render a whole text into one image with a font, style and image effects.
+    static Json render(std::string text, std::string output, std::optional<TextStyle> style);
+
+    /// Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+    static Json render_units(const TextUnitsOptions& options);
+
+    /// Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+    static Json render_units(std::string text, std::string directory);
+
+    /// Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+    static Json render_units(std::string text, std::string directory, std::optional<std::string> unit);
+
+    /// Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+    static Json render_units(std::string text, std::string directory, std::optional<std::string> unit, std::optional<TextStyle> style);
+
+    /// Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+    static Json render_units(std::string text, std::string directory, std::optional<std::string> unit, std::optional<TextStyle> style, TextUnitsOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

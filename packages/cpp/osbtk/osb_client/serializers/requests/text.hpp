@@ -22,4 +22,75 @@ inline std::string request_json(const TextLayoutOptions& value) {
     return body;
 }
 
+inline std::string request_json(const TextMeasureOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.style) add("style", json(*value.style));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TextRenderOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("output", sdk::detail::quote(value.output));
+    if (value.style) add("style", json(*value.style));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TextStyleCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.align) add("align", sdk::detail::quote(*value.align));
+    if (value.color) add("color", json(*value.color));
+    if (value.direction) add("direction", sdk::detail::quote(*value.direction));
+    if (value.effects) add("effects", json(*value.effects));
+    if (value.font) add("font", json(*value.font));
+    if (value.letter_spacing) add("letterSpacing", sdk::detail::number(*value.letter_spacing));
+    if (value.line_height) add("lineHeight", sdk::detail::number(*value.line_height));
+    if (value.max_width) add("maxWidth", sdk::detail::number(*value.max_width));
+    if (value.padding) add("padding", std::to_string(*value.padding));
+    if (value.size) add("size", sdk::detail::number(*value.size));
+    if (value.word_spacing) add("wordSpacing", sdk::detail::number(*value.word_spacing));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TextUnitsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cache) add("cache", (*value.cache ? "true" : "false"));
+    if (value.cleanup) add("cleanup", (*value.cleanup ? "true" : "false"));
+    add("directory", sdk::detail::quote(value.directory));
+    if (value.prefix) add("prefix", sdk::detail::quote(*value.prefix));
+    if (value.style) add("style", json(*value.style));
+    add("text", sdk::detail::quote(value.text));
+    if (value.unit) add("unit", sdk::detail::quote(*value.unit));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

@@ -71,6 +71,10 @@ public class World : WorldBase, IDisposable
     {
         switch (tag)
         {
+            case "Layer2d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
+            case "Layer3d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer3d.CreateClient(ClientConfiguration, value);
             case "World":
                 return World.CreateClient(ClientConfiguration, value);
             default:

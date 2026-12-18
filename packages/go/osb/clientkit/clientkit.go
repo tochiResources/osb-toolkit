@@ -24,6 +24,8 @@ type Client struct {
 
 	// Engine is the Engine OsbClient.
 	Engine *core.Engine
+	// Box2 is the Box2 OsbClient.
+	Box2 *core.Box2
 	// Color is the Color OsbClient.
 	Color *core.Color
 	// Command is the Command OsbClient.
@@ -36,16 +38,26 @@ type Client struct {
 	Keyframe *core.Keyframe
 	// Math is the Math OsbClient.
 	Math *core.Math
+	// Matrix4 is the Matrix4 OsbClient.
+	Matrix4 *core.Matrix4
 	// Origin is the Origin OsbClient.
 	Origin *core.Origin
 	// OsuPlayfield is the OsuPlayfield OsbClient.
 	OsuPlayfield *core.OsuPlayfield
 	// Parsing is the Parsing OsbClient.
 	Parsing *core.Parsing
+	// Quaternion is the Quaternion OsbClient.
+	Quaternion *core.Quaternion
 	// StoryboardField is the StoryboardField OsbClient.
 	StoryboardField *core.StoryboardField
 	// Timeline is the Timeline OsbClient.
 	Timeline *core.Timeline
+	// Vector2 is the Vector2 OsbClient.
+	Vector2 *core.Vector2
+	// Vector3 is the Vector3 OsbClient.
+	Vector3 *core.Vector3
+	// Vector4 is the Vector4 OsbClient.
+	Vector4 *core.Vector4
 
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
@@ -81,17 +93,23 @@ func New() (*Client, error) {
 	return &Client{
 		API:             session.API,
 		Engine:          new(core.Engine),
+		Box2:            new(core.Box2),
 		Color:           new(core.Color),
 		Command:         new(core.Command),
 		Curve:           new(core.Curve),
 		Easing:          new(core.Easing),
 		Keyframe:        new(core.Keyframe),
 		Math:            new(core.Math),
+		Matrix4:         new(core.Matrix4),
 		Origin:          new(core.Origin),
 		OsuPlayfield:    new(core.OsuPlayfield),
 		Parsing:         new(core.Parsing),
+		Quaternion:      new(core.Quaternion),
 		StoryboardField: new(core.StoryboardField),
 		Timeline:        new(core.Timeline),
+		Vector2:         new(core.Vector2),
+		Vector3:         new(core.Vector3),
+		Vector4:         new(core.Vector4),
 		Diagnostics:     new(libraries.Diagnostics),
 		Helpers:         new(libraries.Helpers),
 		IO:              new(libraries.IO),

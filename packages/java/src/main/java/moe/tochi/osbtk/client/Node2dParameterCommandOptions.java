@@ -49,31 +49,21 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions() {
+    public Node2dParameterCommandOptions(Double startTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = null;
         this.end = null;
         this.endTime = null;
         this.parameter = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(EasingValue easing) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.parameter = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node2dParameterCommandOptions` with positional values.
-     */
-    public Node2dParameterCommandOptions(EasingValue easing, Double startTime) {
+    public Node2dParameterCommandOptions(Double startTime, EasingValue easing) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -85,7 +75,8 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime) {
+    public Node2dParameterCommandOptions(Double startTime, EasingValue easing, Double endTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -97,7 +88,8 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter) {
+    public Node2dParameterCommandOptions(Double startTime, EasingValue easing, Double endTime, ParameterType parameter) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -109,7 +101,8 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter, Double start) {
+    public Node2dParameterCommandOptions(Double startTime, EasingValue easing, Double endTime, ParameterType parameter, Double start) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -121,7 +114,8 @@ public final class Node2dParameterCommandOptions {
     /**
      * Creates options for `Node2dParameterCommandOptions` with positional values.
      */
-    public Node2dParameterCommandOptions(EasingValue easing, Double startTime, Double endTime, ParameterType parameter, Double start, Double end) {
+    public Node2dParameterCommandOptions(Double startTime, EasingValue easing, Double endTime, ParameterType parameter, Double start, Double end) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -228,6 +222,7 @@ public final class Node2dParameterCommandOptions {
          * @return the built options
          */
         public Node2dParameterCommandOptions build() {
+            java.util.Objects.requireNonNull(startTime, "startTime");
             return new Node2dParameterCommandOptions(this);
         }
     }

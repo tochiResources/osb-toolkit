@@ -1,5 +1,5 @@
 import type { StoryboardCommand } from '../../generated';
-import { Helpers as GeneratedHelpers } from '../../generated/client/libraries/core/Helpers';
+import { Helpers as GeneratedHelpers } from '../../generated/client/libraries/Helpers';
 import { callHelper } from './call';
 import { ColorHelpers } from './color';
 import { CommandHelpers } from './command';

@@ -1,23 +1,17 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Update a 3D line's state, flags and geometry.
+ * Set a 3D line's static configuration and geometry.
  */
 public final class Line3dConfigureOptions {
-    /**
-     * Whether the sprite starts additive.
-     */
-    public final Boolean additive;
     /**
      * The texture size used for scale conversion.
      */
@@ -31,17 +25,9 @@ public final class Line3dConfigureOptions {
      */
     public final String capSprite;
     /**
-     * The initial tint color.
-     */
-    public final Color4 color;
-    /**
      * The command split threshold for `.osb` export.
      */
     public final Double commandSplitThreshold;
-    /**
-     * The object dimensions.
-     */
-    public final Vector3 dimensions;
     /**
      * Whether depth-of-field processing is disabled.
      */
@@ -95,14 +81,6 @@ public final class Line3dConfigureOptions {
      */
     public final String name;
     /**
-     * The initial opacity in `0..=1`.
-     */
-    public final Double opacity;
-    /**
-     * The orientation quaternion.
-     */
-    public final Vector4 orientation;
-    /**
      * Whether extended-line caps rotate with the line direction.
      */
     public final Boolean orientedCaps;
@@ -114,30 +92,6 @@ public final class Line3dConfigureOptions {
      * The local pivot.
      */
     public final Vector3 pivot;
-    /**
-     * The initial position.
-     */
-    public final Vector3 position;
-    /**
-     * The initial rotation.
-     */
-    public final Vector3 rotation;
-    /**
-     * The independent X rotation.
-     */
-    public final Double rotationX;
-    /**
-     * The independent Y rotation.
-     */
-    public final Double rotationY;
-    /**
-     * The independent Z rotation.
-     */
-    public final Double rotationZ;
-    /**
-     * The initial scale.
-     */
-    public final Vector3 scale;
     /**
      * The child ordering strategy.
      */
@@ -168,13 +122,10 @@ public final class Line3dConfigureOptions {
     public final Double zDepth;
 
     private Line3dConfigureOptions(Builder builder) {
-        this.additive = builder.additive;
         this.bitmapSize = builder.bitmapSize;
         this.capOverlap = builder.capOverlap;
         this.capSprite = builder.capSprite;
-        this.color = builder.color;
         this.commandSplitThreshold = builder.commandSplitThreshold;
-        this.dimensions = builder.dimensions;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.edgeOverlap = builder.edgeOverlap;
@@ -188,17 +139,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
-        this.opacity = builder.opacity;
-        this.orientation = builder.orientation;
         this.orientedCaps = builder.orientedCaps;
         this.origin = builder.origin;
         this.pivot = builder.pivot;
-        this.position = builder.position;
-        this.rotation = builder.rotation;
-        this.rotationX = builder.rotationX;
-        this.rotationY = builder.rotationY;
-        this.rotationZ = builder.rotationZ;
-        this.scale = builder.scale;
         this.sorter = builder.sorter;
         this.sortIndex = builder.sortIndex;
         this.start = builder.start;
@@ -212,13 +155,10 @@ public final class Line3dConfigureOptions {
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
     public Line3dConfigureOptions() {
-        this.additive = null;
         this.bitmapSize = null;
         this.capOverlap = null;
         this.capSprite = null;
-        this.color = null;
         this.commandSplitThreshold = null;
-        this.dimensions = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -232,17 +172,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -255,58 +187,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive) {
-        this.additive = additive;
-        this.bitmapSize = null;
-        this.capOverlap = null;
-        this.capSprite = null;
-        this.color = null;
-        this.commandSplitThreshold = null;
-        this.dimensions = null;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.edgeOverlap = null;
-        this.edgeSprite = null;
-        this.enableEndCap = null;
-        this.enableStartCap = null;
-        this.end = null;
-        this.endThickness = null;
-        this.exclude = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.orientation = null;
-        this.orientedCaps = null;
-        this.origin = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = null;
         this.capSprite = null;
-        this.color = null;
         this.commandSplitThreshold = null;
-        this.dimensions = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -320,17 +205,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -343,14 +220,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = null;
-        this.color = null;
         this.commandSplitThreshold = null;
-        this.dimensions = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -364,17 +238,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -387,14 +253,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = null;
         this.commandSplitThreshold = null;
-        this.dimensions = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -408,17 +271,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -431,14 +286,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = null;
-        this.dimensions = null;
+        this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -452,17 +304,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -475,102 +319,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = null;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.edgeOverlap = null;
-        this.edgeSprite = null;
-        this.enableEndCap = null;
-        this.enableStartCap = null;
-        this.end = null;
-        this.endThickness = null;
-        this.exclude = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.orientation = null;
-        this.orientedCaps = null;
-        this.origin = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.edgeOverlap = null;
-        this.edgeSprite = null;
-        this.enableEndCap = null;
-        this.enableStartCap = null;
-        this.end = null;
-        this.endThickness = null;
-        this.exclude = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.orientation = null;
-        this.orientedCaps = null;
-        this.origin = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.edgeOverlap = null;
@@ -584,17 +337,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -607,14 +352,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = null;
@@ -628,17 +370,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -651,14 +385,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -672,17 +403,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -695,14 +418,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -716,17 +436,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -739,14 +451,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -760,17 +469,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -783,14 +484,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -804,17 +502,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -827,14 +517,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -848,17 +535,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -871,14 +550,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -892,17 +568,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -915,14 +583,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -936,17 +601,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -959,14 +616,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -980,17 +634,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1003,14 +649,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1024,17 +667,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1047,14 +682,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1068,17 +700,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1091,14 +715,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1112,17 +733,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = null;
-        this.orientation = null;
         this.orientedCaps = null;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1135,14 +748,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1156,105 +766,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = null;
-        this.orientedCaps = null;
-        this.origin = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = null;
-        this.origin = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = null;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1267,14 +781,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1288,17 +799,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1311,14 +814,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1332,17 +832,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
         this.sorter = null;
         this.sortIndex = null;
         this.start = null;
@@ -1355,14 +847,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1376,281 +865,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = null;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.start = null;
-        this.startThickness = null;
-        this.texturePath = null;
-        this.thickness = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Line3dConfigureOptions` with positional values.
-     */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter) {
-        this.additive = additive;
-        this.bitmapSize = bitmapSize;
-        this.capOverlap = capOverlap;
-        this.capSprite = capSprite;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.edgeOverlap = edgeOverlap;
-        this.edgeSprite = edgeSprite;
-        this.enableEndCap = enableEndCap;
-        this.enableStartCap = enableStartCap;
-        this.end = end;
-        this.endThickness = endThickness;
-        this.exclude = exclude;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
-        this.orientedCaps = orientedCaps;
-        this.origin = origin;
-        this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = null;
         this.start = null;
@@ -1663,14 +880,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1684,17 +898,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = null;
@@ -1707,14 +913,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1728,17 +931,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = start;
@@ -1751,14 +946,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1772,17 +964,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = start;
@@ -1795,14 +979,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1816,17 +997,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = start;
@@ -1839,14 +1012,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1860,17 +1030,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = start;
@@ -1883,14 +1045,11 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(Boolean additive, List<Double> bitmapSize, Double capOverlap, String capSprite, Color4 color, Double commandSplitThreshold, Vector3 dimensions, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, Vector4 orientation, Boolean orientedCaps, Integer origin, Vector3 pivot, Vector3 position, Vector3 rotation, Double rotationX, Double rotationY, Double rotationZ, Vector3 scale, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
-        this.additive = additive;
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
-        this.color = color;
         this.commandSplitThreshold = commandSplitThreshold;
-        this.dimensions = dimensions;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.edgeOverlap = edgeOverlap;
@@ -1904,17 +1063,9 @@ public final class Line3dConfigureOptions {
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.orientation = orientation;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
         this.pivot = pivot;
-        this.position = position;
-        this.rotation = rotation;
-        this.rotationX = rotationX;
-        this.rotationY = rotationY;
-        this.rotationZ = rotationZ;
-        this.scale = scale;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
         this.start = start;
@@ -1937,13 +1088,10 @@ public final class Line3dConfigureOptions {
      * Builder for {@link Line3dConfigureOptions}.
      */
     public static final class Builder {
-        private Boolean additive;
         private List<Double> bitmapSize;
         private Double capOverlap;
         private String capSprite;
-        private Color4 color;
         private Double commandSplitThreshold;
-        private Vector3 dimensions;
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Double edgeOverlap;
@@ -1957,17 +1105,9 @@ public final class Line3dConfigureOptions {
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
-        private Double opacity;
-        private Vector4 orientation;
         private Boolean orientedCaps;
         private Integer origin;
         private Vector3 pivot;
-        private Vector3 position;
-        private Vector3 rotation;
-        private Double rotationX;
-        private Double rotationY;
-        private Double rotationZ;
-        private Vector3 scale;
         private SorterType sorter;
         private Double sortIndex;
         private List<Keyframe3> start;
@@ -1975,14 +1115,6 @@ public final class Line3dConfigureOptions {
         private String texturePath;
         private List<Keyframe1> thickness;
         private Double zDepth;
-
-        /**
-         * Whether the sprite starts additive.
-         */
-        public Builder additive(Boolean value) {
-            this.additive = value;
-            return this;
-        }
 
         /**
          * The texture size used for scale conversion.
@@ -2009,26 +1141,10 @@ public final class Line3dConfigureOptions {
         }
 
         /**
-         * The initial tint color.
-         */
-        public Builder color(Color4 value) {
-            this.color = value;
-            return this;
-        }
-
-        /**
          * The command split threshold for `.osb` export.
          */
         public Builder commandSplitThreshold(Double value) {
             this.commandSplitThreshold = value;
-            return this;
-        }
-
-        /**
-         * The object dimensions.
-         */
-        public Builder dimensions(Vector3 value) {
-            this.dimensions = value;
             return this;
         }
 
@@ -2137,22 +1253,6 @@ public final class Line3dConfigureOptions {
         }
 
         /**
-         * The initial opacity in `0..=1`.
-         */
-        public Builder opacity(Double value) {
-            this.opacity = value;
-            return this;
-        }
-
-        /**
-         * The orientation quaternion.
-         */
-        public Builder orientation(Vector4 value) {
-            this.orientation = value;
-            return this;
-        }
-
-        /**
          * Whether extended-line caps rotate with the line direction.
          */
         public Builder orientedCaps(Boolean value) {
@@ -2173,54 +1273,6 @@ public final class Line3dConfigureOptions {
          */
         public Builder pivot(Vector3 value) {
             this.pivot = value;
-            return this;
-        }
-
-        /**
-         * The initial position.
-         */
-        public Builder position(Vector3 value) {
-            this.position = value;
-            return this;
-        }
-
-        /**
-         * The initial rotation.
-         */
-        public Builder rotation(Vector3 value) {
-            this.rotation = value;
-            return this;
-        }
-
-        /**
-         * The independent X rotation.
-         */
-        public Builder rotationX(Double value) {
-            this.rotationX = value;
-            return this;
-        }
-
-        /**
-         * The independent Y rotation.
-         */
-        public Builder rotationY(Double value) {
-            this.rotationY = value;
-            return this;
-        }
-
-        /**
-         * The independent Z rotation.
-         */
-        public Builder rotationZ(Double value) {
-            this.rotationZ = value;
-            return this;
-        }
-
-        /**
-         * The initial scale.
-         */
-        public Builder scale(Vector3 value) {
-            this.scale = value;
             return this;
         }
 

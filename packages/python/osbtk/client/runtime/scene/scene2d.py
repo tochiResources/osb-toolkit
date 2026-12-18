@@ -43,21 +43,18 @@ class Scene2d(Scene2dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
-        if tag == "Animation2d":
-            from osbtk.client.runtime.storyboard.animation2d import Animation2dImpl
-            return Animation2dImpl(self._configuration, value)
         if tag == "Camera2d":
             from osbtk.client.runtime.scene.camera2d import Camera2dImpl
             return Camera2dImpl(self._configuration, value)
         if tag == "Camera3d":
             from osbtk.client.runtime.scene.camera3d import Camera3dImpl
             return Camera3dImpl(self._configuration, value)
-        if tag == "Line2d":
-            from osbtk.client.runtime.storyboard.line2d import Line2dImpl
-            return Line2dImpl(self._configuration, value)
-        if tag == "Mesh2d":
-            from osbtk.client.runtime.storyboard.mesh2d import Mesh2dImpl
-            return Mesh2dImpl(self._configuration, value)
+        if tag == "Layer2d":
+            from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
+            return Layer2dImpl(self._configuration, value)
+        if tag == "Layer3d":
+            from osbtk.client.runtime.storyboard.layer3d import Layer3dImpl
+            return Layer3dImpl(self._configuration, value)
         if tag == "Node2d":
             from osbtk.client.runtime.storyboard.node2d import Node2dImpl
             return Node2dImpl(self._configuration, value)
@@ -66,12 +63,6 @@ class Scene2d(Scene2dBase):
             return Object2dImpl(self._configuration, value)
         if tag == "Scene2d":
             return Scene2dImpl(configuration=self._configuration, value=value)
-        if tag == "Sprite2d":
-            from osbtk.client.runtime.storyboard.sprite2d import Sprite2dImpl
-            return Sprite2dImpl(self._configuration, value)
-        if tag == "Triangle2d":
-            from osbtk.client.runtime.storyboard.triangle2d import Triangle2dImpl
-            return Triangle2dImpl(self._configuration, value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")
 
 

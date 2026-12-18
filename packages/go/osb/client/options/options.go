@@ -4,14 +4,8 @@ import (
 	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
 )
 
-// Update a 2D animation sprite's state, flags and texture.
+// Set a 2D animation's static configuration.
 type Animation2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -20,10 +14,6 @@ type Animation2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -32,30 +22,16 @@ type Animation2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 	// The sprite texture path.
 	TexturePath *string
 }
 
-// Update a 3D animation sprite's state, flags and texture.
+// Set a 3D animation's static configuration.
 type Animation3dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -70,26 +46,10 @@ type Animation3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
@@ -145,8 +105,8 @@ type AtlasOptions struct {
 }
 
 // NewAtlasOptions creates AtlasOptions with its required fields populated.
-func NewAtlasOptions(maxWidth int32, output string, paths []string) AtlasOptions {
-	return AtlasOptions{MaxWidth: maxWidth, Output: output, Paths: paths}
+func NewAtlasOptions(paths []string, output string, maxWidth int32) AtlasOptions {
+	return AtlasOptions{Paths: paths, Output: output, MaxWidth: maxWidth}
 }
 
 // A beatmap update request.
@@ -242,14 +202,60 @@ type BooleanOptions struct {
 }
 
 // NewBooleanOptions creates BooleanOptions with its required fields populated.
-func NewBooleanOptions(clip []osb.Vector2, operation osb.BooleanOperation, subject []osb.Vector2) BooleanOptions {
-	return BooleanOptions{Clip: clip, Operation: operation, Subject: subject}
+func NewBooleanOptions(subject []osb.Vector2, clip []osb.Vector2, operation osb.BooleanOperation) BooleanOptions {
+	return BooleanOptions{Subject: subject, Clip: clip, Operation: operation}
 }
 
-// Update a 2D camera node's state and flags.
+// Return the center point of a 2D bounding box.
+type Box2CenterOptions struct {
+	// The input box.
+	Value osb.Box2
+}
+
+// NewBox2CenterOptions creates Box2CenterOptions with its required fields populated.
+func NewBox2CenterOptions(value osb.Box2) Box2CenterOptions {
+	return Box2CenterOptions{Value: value}
+}
+
+// Return whether a point lies inside or on a 2D bounding box.
+type Box2ContainsOptions struct {
+	// The point to test.
+	Point osb.Vector2
+	// The input box.
+	Value osb.Box2
+}
+
+// NewBox2ContainsOptions creates Box2ContainsOptions with its required fields populated.
+func NewBox2ContainsOptions(point osb.Vector2, value osb.Box2) Box2ContainsOptions {
+	return Box2ContainsOptions{Point: point, Value: value}
+}
+
+// Build a 2D bounding box from its center and size.
+type Box2FromCenterSizeOptions struct {
+	// The box center.
+	Center osb.Vector2
+	// The box width and height.
+	Size osb.Vector2
+}
+
+// NewBox2FromCenterSizeOptions creates Box2FromCenterSizeOptions with its required fields populated.
+func NewBox2FromCenterSizeOptions(center osb.Vector2, size osb.Vector2) Box2FromCenterSizeOptions {
+	return Box2FromCenterSizeOptions{Center: center, Size: size}
+}
+
+// Return the width and height of a 2D bounding box as a vector.
+type Box2SizeOptions struct {
+	// The input box.
+	Value osb.Box2
+}
+
+// NewBox2SizeOptions creates Box2SizeOptions with its required fields populated.
+func NewBox2SizeOptions(value osb.Box2) Box2SizeOptions {
+	return Box2SizeOptions{Value: value}
+}
+
+// Set a 2D camera's static configuration.
 type Camera2dConfigureOptions struct {
-	// The initial anchor offset.
-	Anchor *osb.Vector2
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -258,10 +264,6 @@ type Camera2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -270,16 +272,8 @@ type Camera2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 }
 
 // A 2D camera distance query for DOF/LOD sampling.
@@ -315,12 +309,10 @@ func NewCamera2dTimeOptions(time float64) Camera2dTimeOptions {
 	return Camera2dTimeOptions{Time: time}
 }
 
-// Update a 3D camera node's state and flags.
+// Set a 3D camera's static configuration.
 type Camera3dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -335,32 +327,14 @@ type Camera3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
 	SortIndex *float64
-	// The texture path.
-	TexturePath *string
 	// The painter's-algorithm depth.
 	ZDepth *float64
 }
@@ -441,8 +415,8 @@ type Camera3dToScreenSpaceOptions struct {
 }
 
 // NewCamera3dToScreenSpaceOptions creates Camera3dToScreenSpaceOptions with its required fields populated.
-func NewCamera3dToScreenSpaceOptions(camera osb.Camera3dState, point osb.Vector3, transform osb.Matrix4) Camera3dToScreenSpaceOptions {
-	return Camera3dToScreenSpaceOptions{Camera: camera, Point: point, Transform: transform}
+func NewCamera3dToScreenSpaceOptions(camera osb.Camera3dState, transform osb.Matrix4, point osb.Vector3) Camera3dToScreenSpaceOptions {
+	return Camera3dToScreenSpaceOptions{Camera: camera, Transform: transform, Point: point}
 }
 
 // Rotate a color's HSL hue by the given angle in degrees.
@@ -536,8 +510,8 @@ type ColorDarkenOptions struct {
 }
 
 // NewColorDarkenOptions creates ColorDarkenOptions with its required fields populated.
-func NewColorDarkenOptions(amount float64, color osb.Color4) ColorDarkenOptions {
-	return ColorDarkenOptions{Amount: amount, Color: color}
+func NewColorDarkenOptions(color osb.Color4, amount float64) ColorDarkenOptions {
+	return ColorDarkenOptions{Color: color, Amount: amount}
 }
 
 // Reduce a color's HSL saturation by the given amount.
@@ -549,8 +523,8 @@ type ColorDesaturateOptions struct {
 }
 
 // NewColorDesaturateOptions creates ColorDesaturateOptions with its required fields populated.
-func NewColorDesaturateOptions(amount float64, color osb.Color4) ColorDesaturateOptions {
-	return ColorDesaturateOptions{Amount: amount, Color: color}
+func NewColorDesaturateOptions(color osb.Color4, amount float64) ColorDesaturateOptions {
+	return ColorDesaturateOptions{Color: color, Amount: amount}
 }
 
 // Raise a color's alpha channel by the given amount.
@@ -562,8 +536,8 @@ type ColorFadeInOptions struct {
 }
 
 // NewColorFadeInOptions creates ColorFadeInOptions with its required fields populated.
-func NewColorFadeInOptions(amount float64, color osb.Color4) ColorFadeInOptions {
-	return ColorFadeInOptions{Amount: amount, Color: color}
+func NewColorFadeInOptions(color osb.Color4, amount float64) ColorFadeInOptions {
+	return ColorFadeInOptions{Color: color, Amount: amount}
 }
 
 // Lower a color's alpha channel by the given amount.
@@ -575,8 +549,8 @@ type ColorFadeOutOptions struct {
 }
 
 // NewColorFadeOutOptions creates ColorFadeOutOptions with its required fields populated.
-func NewColorFadeOutOptions(amount float64, color osb.Color4) ColorFadeOutOptions {
-	return ColorFadeOutOptions{Amount: amount, Color: color}
+func NewColorFadeOutOptions(color osb.Color4, amount float64) ColorFadeOutOptions {
+	return ColorFadeOutOptions{Color: color, Amount: amount}
 }
 
 // Set a color's alpha channel to the given alpha value.
@@ -588,8 +562,36 @@ type ColorFadeOptions struct {
 }
 
 // NewColorFadeOptions creates ColorFadeOptions with its required fields populated.
-func NewColorFadeOptions(alpha float64, color osb.Color4) ColorFadeOptions {
-	return ColorFadeOptions{Alpha: alpha, Color: color}
+func NewColorFadeOptions(color osb.Color4, alpha float64) ColorFadeOptions {
+	return ColorFadeOptions{Color: color, Alpha: alpha}
+}
+
+// Build a color from hue/saturation/brightness/alpha components.
+type ColorFromHsbOptions struct {
+	// The alpha.
+	Alpha float64
+	// The brightness.
+	Brightness float64
+	// The hue in turns.
+	Hue float64
+	// The saturation.
+	Saturation float64
+}
+
+// NewColorFromHsbOptions creates ColorFromHsbOptions with its required fields populated.
+func NewColorFromHsbOptions(hue float64, saturation float64, brightness float64, alpha float64) ColorFromHsbOptions {
+	return ColorFromHsbOptions{Hue: hue, Saturation: saturation, Brightness: brightness, Alpha: alpha}
+}
+
+// Build a color from an HSL vector `[h, s, l, a]`.
+type ColorFromHslOptions struct {
+	// The hue/saturation/lightness/alpha vector.
+	Hsl osb.Vector4
+}
+
+// NewColorFromHslOptions creates ColorFromHslOptions with its required fields populated.
+func NewColorFromHslOptions(hsl osb.Vector4) ColorFromHslOptions {
+	return ColorFromHslOptions{Hsl: hsl}
 }
 
 // Convert an (x, y, z, w) tuple from the chosen color space back to a color.
@@ -665,6 +667,21 @@ func NewColorInvertOptions(color osb.Color4) ColorInvertOptions {
 	return ColorInvertOptions{Color: color}
 }
 
+// Linearly interpolate between two colors.
+type ColorLerpOptions struct {
+	// The color at `t = 0`.
+	A osb.Color4
+	// The color at `t = 1`.
+	B osb.Color4
+	// The interpolation factor.
+	T float64
+}
+
+// NewColorLerpOptions creates ColorLerpOptions with its required fields populated.
+func NewColorLerpOptions(a osb.Color4, b osb.Color4, t float64) ColorLerpOptions {
+	return ColorLerpOptions{A: a, B: b, T: t}
+}
+
 // Raise a color's HSL lightness by the given amount.
 type ColorLightenOptions struct {
 	// The operation amount.
@@ -674,8 +691,8 @@ type ColorLightenOptions struct {
 }
 
 // NewColorLightenOptions creates ColorLightenOptions with its required fields populated.
-func NewColorLightenOptions(amount float64, color osb.Color4) ColorLightenOptions {
-	return ColorLightenOptions{Amount: amount, Color: color}
+func NewColorLightenOptions(color osb.Color4, amount float64) ColorLightenOptions {
+	return ColorLightenOptions{Color: color, Amount: amount}
 }
 
 // Blend two colors using a weighted mix that accounts for alpha.
@@ -693,6 +710,30 @@ type ColorMixOptions struct {
 // NewColorMixOptions creates ColorMixOptions with its required fields populated.
 func NewColorMixOptions(color osb.Color4, other osb.Color4) ColorMixOptions {
 	return ColorMixOptions{Color: color, Other: other}
+}
+
+// Multiply a color RGB channels by a factor, preserving alpha.
+type ColorMultiplyRgbOptions struct {
+	// The input color.
+	Color osb.Color4
+	// The RGB multiplier.
+	Factor float64
+}
+
+// NewColorMultiplyRgbOptions creates ColorMultiplyRgbOptions with its required fields populated.
+func NewColorMultiplyRgbOptions(color osb.Color4, factor float64) ColorMultiplyRgbOptions {
+	return ColorMultiplyRgbOptions{Color: color, Factor: factor}
+}
+
+// Return a named color from the OpenTK palette.
+type ColorNamedOptions struct {
+	// The palette color name.
+	Name osb.ColorName
+}
+
+// NewColorNamedOptions creates ColorNamedOptions with its required fields populated.
+func NewColorNamedOptions(name osb.ColorName) ColorNamedOptions {
+	return ColorNamedOptions{Name: name}
 }
 
 // Offset every keyframe in a color channel by a per-component delta.
@@ -734,8 +775,8 @@ type ColorOpacifyOptions struct {
 }
 
 // NewColorOpacifyOptions creates ColorOpacifyOptions with its required fields populated.
-func NewColorOpacifyOptions(amount float64, color osb.Color4) ColorOpacifyOptions {
-	return ColorOpacifyOptions{Amount: amount, Color: color}
+func NewColorOpacifyOptions(color osb.Color4, amount float64) ColorOpacifyOptions {
+	return ColorOpacifyOptions{Color: color, Amount: amount}
 }
 
 // Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -798,8 +839,8 @@ type ColorSaturateOptions struct {
 }
 
 // NewColorSaturateOptions creates ColorSaturateOptions with its required fields populated.
-func NewColorSaturateOptions(amount float64, color osb.Color4) ColorSaturateOptions {
-	return ColorSaturateOptions{Amount: amount, Color: color}
+func NewColorSaturateOptions(color osb.Color4, amount float64) ColorSaturateOptions {
+	return ColorSaturateOptions{Color: color, Amount: amount}
 }
 
 // Multiply every keyframe of a color channel by a per-component factor.
@@ -879,6 +920,28 @@ func NewColorTintOptions(color osb.Color4) ColorTintOptions {
 	return ColorTintOptions{Color: color}
 }
 
+// Convert a color to its HSL vector `[h, s, l, a]`.
+type ColorToHslOptions struct {
+	// The input color.
+	Color osb.Color4
+}
+
+// NewColorToHslOptions creates ColorToHslOptions with its required fields populated.
+func NewColorToHslOptions(color osb.Color4) ColorToHslOptions {
+	return ColorToHslOptions{Color: color}
+}
+
+// Convert a color to 8-bit RGBA channels.
+type ColorToRgba8Options struct {
+	// The input color.
+	Color osb.Color4
+}
+
+// NewColorToRgba8Options creates ColorToRgba8Options with its required fields populated.
+func NewColorToRgba8Options(color osb.Color4) ColorToRgba8Options {
+	return ColorToRgba8Options{Color: color}
+}
+
 // Convert a color to an (x, y, z, w) tuple in the chosen color space.
 type ColorToSpaceOptions struct {
 	// The input color.
@@ -901,8 +964,8 @@ type ColorTransparentizeOptions struct {
 }
 
 // NewColorTransparentizeOptions creates ColorTransparentizeOptions with its required fields populated.
-func NewColorTransparentizeOptions(amount float64, color osb.Color4) ColorTransparentizeOptions {
-	return ColorTransparentizeOptions{Amount: amount, Color: color}
+func NewColorTransparentizeOptions(color osb.Color4, amount float64) ColorTransparentizeOptions {
+	return ColorTransparentizeOptions{Color: color, Amount: amount}
 }
 
 // Return a color with its alpha channel set to the given value.
@@ -914,8 +977,8 @@ type ColorWithAlphaOptions struct {
 }
 
 // NewColorWithAlphaOptions creates ColorWithAlphaOptions with its required fields populated.
-func NewColorWithAlphaOptions(alpha float64, color osb.Color4) ColorWithAlphaOptions {
-	return ColorWithAlphaOptions{Alpha: alpha, Color: color}
+func NewColorWithAlphaOptions(color osb.Color4, alpha float64) ColorWithAlphaOptions {
+	return ColorWithAlphaOptions{Color: color, Alpha: alpha}
 }
 
 // Snap command times to a beat grid and quantize scalar values to a step.
@@ -956,8 +1019,8 @@ type CommandApplyBezierOptions struct {
 }
 
 // NewCommandApplyBezierOptions creates CommandApplyBezierOptions with its required fields populated.
-func NewCommandApplyBezierOptions(commands []osb.StoryboardCommand, kind osb.StoryboardCommandKind, x1 float64, x2 float64, y1 float64, y2 float64) CommandApplyBezierOptions {
-	return CommandApplyBezierOptions{Commands: commands, Kind: kind, X1: x1, X2: x2, Y1: y1, Y2: y2}
+func NewCommandApplyBezierOptions(commands []osb.StoryboardCommand, kind osb.StoryboardCommandKind, x1 float64, y1 float64, x2 float64, y2 float64) CommandApplyBezierOptions {
+	return CommandApplyBezierOptions{Commands: commands, Kind: kind, X1: x1, Y1: y1, X2: x2, Y2: y2}
 }
 
 // Re-ease command spans using the requested easing function.
@@ -973,8 +1036,48 @@ type CommandApplyEasingOptions struct {
 }
 
 // NewCommandApplyEasingOptions creates CommandApplyEasingOptions with its required fields populated.
-func NewCommandApplyEasingOptions(commands []osb.StoryboardCommand, easing osb.EasingValue, kind osb.StoryboardCommandKind) CommandApplyEasingOptions {
-	return CommandApplyEasingOptions{Commands: commands, Easing: easing, Kind: kind}
+func NewCommandApplyEasingOptions(commands []osb.StoryboardCommand, kind osb.StoryboardCommandKind, easing osb.EasingValue) CommandApplyEasingOptions {
+	return CommandApplyEasingOptions{Commands: commands, Kind: kind, Easing: easing}
+}
+
+// A request to build a color command (color, colorHsb).
+type CommandColorCreateOptions struct {
+	// The easing function.
+	Easing *osb.EasingValue
+	// The end field of CommandColorCreateRequest.
+	End *osb.Color4
+	// The command end time in milliseconds; defaults to `startTime`.
+	EndTime *float64
+	// The start field of CommandColorCreateRequest.
+	Start osb.Color4
+	// The command start time in milliseconds.
+	StartTime float64
+}
+
+// NewCommandColorCreateOptions creates CommandColorCreateOptions with its required fields populated.
+func NewCommandColorCreateOptions(startTime float64, start osb.Color4) CommandColorCreateOptions {
+	return CommandColorCreateOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
+}
+
+// A request to build a command of any kind from typed endpoint values.
+type CommandCreateOptions struct {
+	// The easing function.
+	Easing *osb.EasingValue
+	// The value at the end time; defaults to `start`.
+	End *osb.CommandValue
+	// The command end time in milliseconds; defaults to `startTime`.
+	EndTime *float64
+	// The command kind.
+	Kind osb.StoryboardCommandKind
+	// The value at the start time.
+	Start osb.CommandValue
+	// The command start time in milliseconds.
+	StartTime float64
+}
+
+// NewCommandCreateOptions creates CommandCreateOptions with its required fields populated.
+func NewCommandCreateOptions(kind osb.StoryboardCommandKind, startTime float64, start osb.CommandValue) CommandCreateOptions {
+	return CommandCreateOptions{Kind: kind, StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Clone a command set several times, shifting each copy by an offset in milliseconds.
@@ -1052,6 +1155,23 @@ type CommandMergeCommandsOptions struct {
 // NewCommandMergeCommandsOptions creates CommandMergeCommandsOptions with its required fields populated.
 func NewCommandMergeCommandsOptions(commands []osb.StoryboardCommand) CommandMergeCommandsOptions {
 	return CommandMergeCommandsOptions{Commands: commands}
+}
+
+// A request to build a parameter command (additive, flipH, flipV).
+type CommandParameterCreateOptions struct {
+	// The easing function.
+	Easing *osb.EasingValue
+	// The command end time in milliseconds; defaults to `startTime`.
+	EndTime *float64
+	// The parameter to apply.
+	Parameter osb.ParameterType
+	// The command start time in milliseconds.
+	StartTime float64
+}
+
+// NewCommandParameterCreateOptions creates CommandParameterCreateOptions with its required fields populated.
+func NewCommandParameterCreateOptions(startTime float64, parameter osb.ParameterType) CommandParameterCreateOptions {
+	return CommandParameterCreateOptions{StartTime: startTime, Parameter: parameter, EndTime: &startTime}
 }
 
 // Round command times and scalar values to the requested steps.
@@ -1137,8 +1257,27 @@ type CommandReverseCommandsOptions struct {
 }
 
 // NewCommandReverseCommandsOptions creates CommandReverseCommandsOptions with its required fields populated.
-func NewCommandReverseCommandsOptions(commands []osb.StoryboardCommand, end float64, start float64) CommandReverseCommandsOptions {
-	return CommandReverseCommandsOptions{Commands: commands, End: end, Start: start}
+func NewCommandReverseCommandsOptions(commands []osb.StoryboardCommand, start float64, end float64) CommandReverseCommandsOptions {
+	return CommandReverseCommandsOptions{Commands: commands, Start: start, End: end}
+}
+
+// A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+type CommandScalarCreateOptions struct {
+	// The easing function.
+	Easing *osb.EasingValue
+	// The end field of CommandScalarCreateRequest.
+	End *float64
+	// The command end time in milliseconds; defaults to `startTime`.
+	EndTime *float64
+	// The start field of CommandScalarCreateRequest.
+	Start float64
+	// The command start time in milliseconds.
+	StartTime float64
+}
+
+// NewCommandScalarCreateOptions creates CommandScalarCreateOptions with its required fields populated.
+func NewCommandScalarCreateOptions(startTime float64, start float64) CommandScalarCreateOptions {
+	return CommandScalarCreateOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Scale command times about an anchor by a factor.
@@ -1208,8 +1347,27 @@ type CommandSplitCommandsOptions struct {
 }
 
 // NewCommandSplitCommandsOptions creates CommandSplitCommandsOptions with its required fields populated.
-func NewCommandSplitCommandsOptions(at float64, commands []osb.StoryboardCommand) CommandSplitCommandsOptions {
-	return CommandSplitCommandsOptions{At: at, Commands: commands}
+func NewCommandSplitCommandsOptions(commands []osb.StoryboardCommand, at float64) CommandSplitCommandsOptions {
+	return CommandSplitCommandsOptions{Commands: commands, At: at}
+}
+
+// A request to build a vector command (move, scaleVec, anchor).
+type CommandVectorCreateOptions struct {
+	// The easing function.
+	Easing *osb.EasingValue
+	// The end field of CommandVectorCreateRequest.
+	End *osb.Vector2
+	// The command end time in milliseconds; defaults to `startTime`.
+	EndTime *float64
+	// The start field of CommandVectorCreateRequest.
+	Start osb.Vector2
+	// The command start time in milliseconds.
+	StartTime float64
+}
+
+// NewCommandVectorCreateOptions creates CommandVectorCreateOptions with its required fields populated.
+func NewCommandVectorCreateOptions(startTime float64, start osb.Vector2) CommandVectorCreateOptions {
+	return CommandVectorCreateOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // A control-point update request.
@@ -1368,8 +1526,8 @@ type CurveSampleOptions struct {
 }
 
 // NewCurveSampleOptions creates CurveSampleOptions with its required fields populated.
-func NewCurveSampleOptions(count int32, curve osb.CurveSpec) CurveSampleOptions {
-	return CurveSampleOptions{Count: count, Curve: curve}
+func NewCurveSampleOptions(curve osb.CurveSpec, count int32) CurveSampleOptions {
+	return CurveSampleOptions{Curve: curve, Count: count}
 }
 
 // A diagnostics request for the beatmap model.
@@ -1407,8 +1565,8 @@ type DifficultyRangeOptions struct {
 }
 
 // NewDifficultyRangeOptions creates DifficultyRangeOptions with its required fields populated.
-func NewDifficultyRangeOptions(difficulty float64, max float64, mid float64, min float64) DifficultyRangeOptions {
-	return DifficultyRangeOptions{Difficulty: difficulty, Max: max, Mid: mid, Min: min}
+func NewDifficultyRangeOptions(difficulty float64, min float64, mid float64, max float64) DifficultyRangeOptions {
+	return DifficultyRangeOptions{Difficulty: difficulty, Min: min, Mid: mid, Max: max}
 }
 
 // Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
@@ -1428,8 +1586,8 @@ type EasingAmplifyBezierOptions struct {
 }
 
 // NewEasingAmplifyBezierOptions creates EasingAmplifyBezierOptions with its required fields populated.
-func NewEasingAmplifyBezierOptions(t float64, x1 float64, x2 float64, y1 float64, y2 float64) EasingAmplifyBezierOptions {
-	return EasingAmplifyBezierOptions{T: t, X1: x1, X2: x2, Y1: y1, Y2: y2}
+func NewEasingAmplifyBezierOptions(x1 float64, y1 float64, x2 float64, y2 float64, t float64) EasingAmplifyBezierOptions {
+	return EasingAmplifyBezierOptions{X1: x1, Y1: y1, X2: x2, Y2: y2, T: t}
 }
 
 // Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
@@ -1443,8 +1601,8 @@ type EasingAmplifyEasingOptions struct {
 }
 
 // NewEasingAmplifyEasingOptions creates EasingAmplifyEasingOptions with its required fields populated.
-func NewEasingAmplifyEasingOptions(amount float64, easing osb.OsbEasing, t float64) EasingAmplifyEasingOptions {
-	return EasingAmplifyEasingOptions{Amount: amount, Easing: easing, T: t}
+func NewEasingAmplifyEasingOptions(easing osb.OsbEasing, t float64, amount float64) EasingAmplifyEasingOptions {
+	return EasingAmplifyEasingOptions{Easing: easing, T: t, Amount: amount}
 }
 
 // Evaluate a cubic-bezier easing curve at normalized time t.
@@ -1462,8 +1620,8 @@ type EasingBezierValueOptions struct {
 }
 
 // NewEasingBezierValueOptions creates EasingBezierValueOptions with its required fields populated.
-func NewEasingBezierValueOptions(t float64, x1 float64, x2 float64, y1 float64, y2 float64) EasingBezierValueOptions {
-	return EasingBezierValueOptions{T: t, X1: x1, X2: x2, Y1: y1, Y2: y2}
+func NewEasingBezierValueOptions(x1 float64, y1 float64, x2 float64, y2 float64, t float64) EasingBezierValueOptions {
+	return EasingBezierValueOptions{X1: x1, Y1: y1, X2: x2, Y2: y2, T: t}
 }
 
 // Blend the outputs of two easing functions by an amount in 0..1.
@@ -1494,8 +1652,8 @@ type EasingComposeEasingOptions struct {
 }
 
 // NewEasingComposeEasingOptions creates EasingComposeEasingOptions with its required fields populated.
-func NewEasingComposeEasingOptions(inner osb.OsbEasing, outer osb.OsbEasing, t float64) EasingComposeEasingOptions {
-	return EasingComposeEasingOptions{Inner: inner, Outer: outer, T: t}
+func NewEasingComposeEasingOptions(outer osb.OsbEasing, inner osb.OsbEasing, t float64) EasingComposeEasingOptions {
+	return EasingComposeEasingOptions{Outer: outer, Inner: inner, T: t}
 }
 
 // Mirror an easing about t = 0.5 while keeping the endpoints fixed.
@@ -1580,8 +1738,8 @@ type EasingSampleBezierOptions struct {
 }
 
 // NewEasingSampleBezierOptions creates EasingSampleBezierOptions with its required fields populated.
-func NewEasingSampleBezierOptions(x1 float64, x2 float64, y1 float64, y2 float64) EasingSampleBezierOptions {
-	return EasingSampleBezierOptions{X1: x1, X2: x2, Y1: y1, Y2: y2}
+func NewEasingSampleBezierOptions(x1 float64, y1 float64, x2 float64, y2 float64) EasingSampleBezierOptions {
+	return EasingSampleBezierOptions{X1: x1, Y1: y1, X2: x2, Y2: y2}
 }
 
 // Sample a named easing function into a list of evenly spaced values.
@@ -1623,8 +1781,8 @@ type EasingStretchEasingOptions struct {
 }
 
 // NewEasingStretchEasingOptions creates EasingStretchEasingOptions with its required fields populated.
-func NewEasingStretchEasingOptions(easing osb.OsbEasing, from float64, t float64, to float64) EasingStretchEasingOptions {
-	return EasingStretchEasingOptions{Easing: easing, From: from, T: t, To: to}
+func NewEasingStretchEasingOptions(easing osb.OsbEasing, t float64, from float64, to float64) EasingStretchEasingOptions {
+	return EasingStretchEasingOptions{Easing: easing, T: t, From: from, To: to}
 }
 
 // A named-or-custom easing evaluation request.
@@ -2000,8 +2158,8 @@ type GroupBoundsOptions struct {
 }
 
 // NewGroupBoundsOptions creates GroupBoundsOptions with its required fields populated.
-func NewGroupBoundsOptions(size osb.Vector2, time float64) GroupBoundsOptions {
-	return GroupBoundsOptions{Size: size, Time: time}
+func NewGroupBoundsOptions(time float64, size osb.Vector2) GroupBoundsOptions {
+	return GroupBoundsOptions{Time: time, Size: size}
 }
 
 // Move a group to another osu! layer (`ChangePosition`).
@@ -2122,6 +2280,251 @@ func NewHelperOptions(name string) HelperOptions {
 	return HelperOptions{Name: name}
 }
 
+// A request to apply one scalar adjustment to an image.
+type ImageAdjustOptions struct {
+	// The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size).
+	Amount float64
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+}
+
+// NewImageAdjustOptions creates ImageAdjustOptions with its required fields populated.
+func NewImageAdjustOptions(path string, output string, amount float64) ImageAdjustOptions {
+	return ImageAdjustOptions{Path: path, Output: output, Amount: amount}
+}
+
+// A request to create a bevel effect.
+type ImageBevelCreateOptions struct {
+	// The highlight colour (lit from the top-left).
+	Highlight osb.ImageColor
+	// The shadow colour (away from the light).
+	Shadow osb.ImageColor
+	// The bevel strength in `0..=255`.
+	Strength int32
+}
+
+// NewImageBevelCreateOptions creates ImageBevelCreateOptions with its required fields populated.
+func NewImageBevelCreateOptions(strength int32, highlight osb.ImageColor, shadow osb.ImageColor) ImageBevelCreateOptions {
+	return ImageBevelCreateOptions{Strength: strength, Highlight: highlight, Shadow: shadow}
+}
+
+// A request to bevel an image's alpha edges.
+type ImageBevelOptions struct {
+	// The highlight colour (lit from the top-left).
+	Highlight osb.ImageColor
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The shadow colour (away from the light).
+	Shadow osb.ImageColor
+	// The bevel strength in `0..=255`.
+	Strength int32
+}
+
+// NewImageBevelOptions creates ImageBevelOptions with its required fields populated.
+func NewImageBevelOptions(path string, output string, strength int32, highlight osb.ImageColor, shadow osb.ImageColor) ImageBevelOptions {
+	return ImageBevelOptions{Path: path, Output: output, Strength: strength, Highlight: highlight, Shadow: shadow}
+}
+
+// A request to create an 8-bit RGBA image color.
+type ImageColorCreateOptions struct {
+	// The alpha channel.
+	A int32
+	// The blue channel.
+	B int32
+	// The green channel.
+	G int32
+	// The red channel.
+	R int32
+}
+
+// NewImageColorCreateOptions creates ImageColorCreateOptions with its required fields populated.
+func NewImageColorCreateOptions(r int32, g int32, b int32, a int32) ImageColorCreateOptions {
+	return ImageColorCreateOptions{R: r, G: g, B: b, A: a}
+}
+
+// A request to create a drop-shadow effect.
+type ImageDropShadowCreateOptions struct {
+	// The Gaussian blur radius.
+	Blur int32
+	// The shadow colour.
+	Color osb.ImageColor
+	// The horizontal offset in pixels.
+	OffsetX int32
+	// The vertical offset in pixels.
+	OffsetY int32
+}
+
+// NewImageDropShadowCreateOptions creates ImageDropShadowCreateOptions with its required fields populated.
+func NewImageDropShadowCreateOptions(offsetX int32, offsetY int32, blur int32, color osb.ImageColor) ImageDropShadowCreateOptions {
+	return ImageDropShadowCreateOptions{OffsetX: offsetX, OffsetY: offsetY, Blur: blur, Color: color}
+}
+
+// A request to draw a drop shadow behind an image.
+type ImageDropShadowOptions struct {
+	// The Gaussian blur radius.
+	Blur int32
+	// The shadow colour.
+	Color osb.ImageColor
+	// The horizontal offset in pixels.
+	OffsetX int32
+	// The vertical offset in pixels.
+	OffsetY int32
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+}
+
+// NewImageDropShadowOptions creates ImageDropShadowOptions with its required fields populated.
+func NewImageDropShadowOptions(path string, output string, offsetX int32, offsetY int32, blur int32, color osb.ImageColor) ImageDropShadowOptions {
+	return ImageDropShadowOptions{Path: path, Output: output, OffsetX: offsetX, OffsetY: offsetY, Blur: blur, Color: color}
+}
+
+// A request to apply a parameterless filter to an image.
+type ImageFilterOptions struct {
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+}
+
+// NewImageFilterOptions creates ImageFilterOptions with its required fields populated.
+func NewImageFilterOptions(path string, output string) ImageFilterOptions {
+	return ImageFilterOptions{Path: path, Output: output}
+}
+
+// A request to create a glow effect.
+type ImageGlowCreateOptions struct {
+	// The glow colour.
+	Color osb.ImageColor
+	// The Gaussian blur radius.
+	Radius int32
+}
+
+// NewImageGlowCreateOptions creates ImageGlowCreateOptions with its required fields populated.
+func NewImageGlowCreateOptions(radius int32, color osb.ImageColor) ImageGlowCreateOptions {
+	return ImageGlowCreateOptions{Radius: radius, Color: color}
+}
+
+// A request to draw a glow behind an image.
+type ImageGlowOptions struct {
+	// The glow colour.
+	Color osb.ImageColor
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The Gaussian blur radius.
+	Radius int32
+}
+
+// NewImageGlowOptions creates ImageGlowOptions with its required fields populated.
+func NewImageGlowOptions(path string, output string, radius int32, color osb.ImageColor) ImageGlowOptions {
+	return ImageGlowOptions{Path: path, Output: output, Radius: radius, Color: color}
+}
+
+// A request to create a gradient-map effect.
+type ImageGradientMapCreateOptions struct {
+	// The colour mapped to black.
+	Black osb.ImageColor
+	// The colour mapped to white.
+	White osb.ImageColor
+}
+
+// NewImageGradientMapCreateOptions creates ImageGradientMapCreateOptions with its required fields populated.
+func NewImageGradientMapCreateOptions(black osb.ImageColor, white osb.ImageColor) ImageGradientMapCreateOptions {
+	return ImageGradientMapCreateOptions{Black: black, White: white}
+}
+
+// A request to remap an image's luminance between two colors.
+type ImageGradientMapOptions struct {
+	// The colour mapped to black.
+	Black osb.ImageColor
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The colour mapped to white.
+	White osb.ImageColor
+}
+
+// NewImageGradientMapOptions creates ImageGradientMapOptions with its required fields populated.
+func NewImageGradientMapOptions(path string, output string, black osb.ImageColor, white osb.ImageColor) ImageGradientMapOptions {
+	return ImageGradientMapOptions{Path: path, Output: output, Black: black, White: white}
+}
+
+// A request to create an outline effect.
+type ImageOutlineCreateOptions struct {
+	// The outline colour.
+	Color osb.ImageColor
+	// The outline width in pixels.
+	Width int32
+}
+
+// NewImageOutlineCreateOptions creates ImageOutlineCreateOptions with its required fields populated.
+func NewImageOutlineCreateOptions(width int32, color osb.ImageColor) ImageOutlineCreateOptions {
+	return ImageOutlineCreateOptions{Width: width, Color: color}
+}
+
+// A request to draw an outline behind an image.
+type ImageOutlineOptions struct {
+	// The outline colour.
+	Color osb.ImageColor
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The outline width in pixels.
+	Width int32
+}
+
+// NewImageOutlineOptions creates ImageOutlineOptions with its required fields populated.
+func NewImageOutlineOptions(path string, output string, width int32, color osb.ImageColor) ImageOutlineOptions {
+	return ImageOutlineOptions{Path: path, Output: output, Width: width, Color: color}
+}
+
+// A request to create a pattern effect.
+type ImagePatternCreateOptions struct {
+	// The pattern colour.
+	Color osb.ImageColor
+	// The pattern kind.
+	Kind osb.ImagePatternKind
+	// The pattern opacity in `0.0..=1.0`.
+	Opacity float64
+	// The cell size in pixels.
+	Size int32
+}
+
+// NewImagePatternCreateOptions creates ImagePatternCreateOptions with its required fields populated.
+func NewImagePatternCreateOptions(kind osb.ImagePatternKind, size int32, color osb.ImageColor, opacity float64) ImagePatternCreateOptions {
+	return ImagePatternCreateOptions{Kind: kind, Size: size, Color: color, Opacity: opacity}
+}
+
+// A request to overlay a repeating pattern on an image.
+type ImagePatternOptions struct {
+	// The pattern colour.
+	Color osb.ImageColor
+	// The pattern kind.
+	Kind osb.ImagePatternKind
+	// The pattern opacity in `0.0..=1.0`.
+	Opacity float64
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The cell size in pixels.
+	Size int32
+}
+
+// NewImagePatternOptions creates ImagePatternOptions with its required fields populated.
+func NewImagePatternOptions(path string, output string, kind osb.ImagePatternKind, size int32, color osb.ImageColor, opacity float64) ImagePatternOptions {
+	return ImagePatternOptions{Path: path, Output: output, Kind: kind, Size: size, Color: color, Opacity: opacity}
+}
+
 // An image processing request: read `path`, apply `options`, write `output`.
 type ImageProcessOptions struct {
 	// The processing options.
@@ -2133,8 +2536,25 @@ type ImageProcessOptions struct {
 }
 
 // NewImageProcessOptions creates ImageProcessOptions with its required fields populated.
-func NewImageProcessOptions(options osb.ImageOptions, output string, path string) ImageProcessOptions {
-	return ImageProcessOptions{Options: options, Output: output, Path: path}
+func NewImageProcessOptions(path string, output string, options osb.ImageOptions) ImageProcessOptions {
+	return ImageProcessOptions{Path: path, Output: output, Options: options}
+}
+
+// A request to resize an image (a missing side keeps the aspect ratio).
+type ImageResizeOptions struct {
+	// The target height in pixels.
+	Height *int32
+	// The output image path (its extension selects the format).
+	Output string
+	// The input image path.
+	Path string
+	// The target width in pixels.
+	Width *int32
+}
+
+// NewImageResizeOptions creates ImageResizeOptions with its required fields populated.
+func NewImageResizeOptions(path string, output string) ImageResizeOptions {
+	return ImageResizeOptions{Path: path, Output: output}
 }
 
 // Whether a rotated sprite's bounding box intersects the widescreen
@@ -2177,8 +2597,8 @@ type IoWriteOptions struct {
 }
 
 // NewIoWriteOptions creates IoWriteOptions with its required fields populated.
-func NewIoWriteOptions(content []int32, path string) IoWriteOptions {
-	return IoWriteOptions{Content: content, Path: path}
+func NewIoWriteOptions(path string, content []int32) IoWriteOptions {
+	return IoWriteOptions{Path: path, Content: content}
 }
 
 // A request to write UTF-8 text to a file.
@@ -2190,8 +2610,8 @@ type IoWriteTextOptions struct {
 }
 
 // NewIoWriteTextOptions creates IoWriteTextOptions with its required fields populated.
-func NewIoWriteTextOptions(content string, path string) IoWriteTextOptions {
-	return IoWriteTextOptions{Content: content, Path: path}
+func NewIoWriteTextOptions(path string, content string) IoWriteTextOptions {
+	return IoWriteTextOptions{Path: path, Content: content}
 }
 
 // Snap keyframe times to a beat grid with optional offset and subdivision.
@@ -2462,6 +2882,187 @@ func NewKeyframeStaggerOptions(index int32, step float64) KeyframeStaggerOptions
 	return KeyframeStaggerOptions{Index: index, Step: step}
 }
 
+// Create a 2D line on a layer.
+type Layer2dLineCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// An optional line node name for generator lookups.
+	Name *string
+	// The line anchor origin.
+	Origin *osb.OsbOrigin
+	// The line texture path.
+	TexturePath string
+}
+
+// NewLayer2dLineCreateOptions creates Layer2dLineCreateOptions with its required fields populated.
+func NewLayer2dLineCreateOptions(texturePath string) Layer2dLineCreateOptions {
+	return Layer2dLineCreateOptions{TexturePath: texturePath}
+}
+
+// Create a 2D mesh on a layer.
+type Layer2dMeshCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// A label for debugging.
+	Name *string
+	// The texture anchor origin.
+	Origin *osb.OsbOrigin
+	// The default texture path.
+	TexturePath *string
+}
+
+// Look up a 2D object created on a layer by index or name.
+type Layer2dObjectOptions struct {
+	// The object index among the layer's objects of the requested kind.
+	Index *int32
+	// The object name. Objects without a name never match.
+	Name *string
+}
+
+// Create a 2D sprite or animation on a layer.
+type Layer2dSpriteCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// Optional animation frame delay in milliseconds.
+	FrameDelay *float64
+	// Optional animation frame count.
+	Frames *int32
+	// Optional animation loop mode.
+	LoopType *osb.OsbLoopType
+	// An optional sprite node name for generator lookups.
+	Name *string
+	// The 2D anchor origin.
+	Origin *osb.OsbOrigin
+	// The sprite texture path.
+	TexturePath string
+}
+
+// NewLayer2dSpriteCreateOptions creates Layer2dSpriteCreateOptions with its required fields populated.
+func NewLayer2dSpriteCreateOptions(texturePath string) Layer2dSpriteCreateOptions {
+	return Layer2dSpriteCreateOptions{TexturePath: texturePath}
+}
+
+// Create a 2D triangle on a layer.
+type Layer2dTriangleCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// An optional triangle node name for generator lookups.
+	Name *string
+	// The triangle anchor origin.
+	Origin *osb.OsbOrigin
+	// The triangle texture path.
+	TexturePath string
+}
+
+// NewLayer2dTriangleCreateOptions creates Layer2dTriangleCreateOptions with its required fields populated.
+func NewLayer2dTriangleCreateOptions(texturePath string) Layer2dTriangleCreateOptions {
+	return Layer2dTriangleCreateOptions{TexturePath: texturePath}
+}
+
+// Create a 3D line on a layer.
+type Layer3dLineCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// An optional line node name for generator lookups.
+	Name *string
+	// The line anchor origin id (`0..8`).
+	Origin *int32
+	// The line texture path.
+	TexturePath string
+}
+
+// NewLayer3dLineCreateOptions creates Layer3dLineCreateOptions with its required fields populated.
+func NewLayer3dLineCreateOptions(texturePath string) Layer3dLineCreateOptions {
+	return Layer3dLineCreateOptions{TexturePath: texturePath}
+}
+
+// Create an extended 3D line (edge/cap sprites) on a layer.
+type Layer3dLineExCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// Cap overlap distance.
+	CapOverlap *float64
+	// Optional cap texture path.
+	CapSprite *string
+	// Minimum visible edge height.
+	EdgeOverlap *float64
+	// Optional edge texture path.
+	EdgeSprite *string
+	// Whether the end cap is enabled.
+	EnableEndCap *bool
+	// Whether the start cap is enabled.
+	EnableStartCap *bool
+	// Initial end thickness multiplier.
+	EndThickness *float64
+	// Whether caps rotate with the line direction.
+	OrientedCaps *bool
+	// The line anchor origin id (`0..8`).
+	Origin *int32
+	// Initial start thickness multiplier.
+	StartThickness *float64
+	// The body texture path.
+	TexturePath string
+}
+
+// NewLayer3dLineExCreateOptions creates Layer3dLineExCreateOptions with its required fields populated.
+func NewLayer3dLineExCreateOptions(texturePath string) Layer3dLineExCreateOptions {
+	return Layer3dLineExCreateOptions{TexturePath: texturePath}
+}
+
+// Create a 3D mesh on a layer.
+type Layer3dMeshCreateOptions struct {
+	// A label for debugging.
+	Name *string
+}
+
+// Look up a 3D object created on a layer by index or name.
+type Layer3dObjectOptions struct {
+	// The object index among the layer's objects of the requested kind.
+	Index *int32
+	// The object name. Objects without a name never match.
+	Name *string
+}
+
+// Create a 3D sprite or animation on a layer.
+type Layer3dSpriteCreateOptions struct {
+	// Whether the sprite composites additively.
+	Additive *bool
+	// Optional animation frame delay in milliseconds.
+	FrameDelay *float64
+	// Optional animation frame count.
+	Frames *int32
+	// Optional animation loop mode.
+	LoopType *osb.OsbLoopType
+	// An optional sprite node name for generator lookups.
+	Name *string
+	// The 3D anchor origin id (`0..8`).
+	Origin *int32
+	// The sprite texture path.
+	TexturePath string
+}
+
+// NewLayer3dSpriteCreateOptions creates Layer3dSpriteCreateOptions with its required fields populated.
+func NewLayer3dSpriteCreateOptions(texturePath string) Layer3dSpriteCreateOptions {
+	return Layer3dSpriteCreateOptions{TexturePath: texturePath}
+}
+
+// Create a 3D triangle on a layer.
+type Layer3dTriangleCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// An optional triangle node name for generator lookups.
+	Name *string
+	// The triangle anchor origin id (`0..8`).
+	Origin *int32
+	// The triangle texture path.
+	TexturePath string
+}
+
+// NewLayer3dTriangleCreateOptions creates Layer3dTriangleCreateOptions with its required fields populated.
+func NewLayer3dTriangleCreateOptions(texturePath string) Layer3dTriangleCreateOptions {
+	return Layer3dTriangleCreateOptions{TexturePath: texturePath}
+}
+
 // Resolve or create a layer by name or index.
 type LayerHandleOptions struct {
 	// The layer index to look up, optionally constrained by `osbLayer`.
@@ -2476,16 +3077,44 @@ type LayerHandleOptions struct {
 	OsbLayer *osb.OsbLayer
 }
 
-// Update a 2D line's state, flags and geometry.
+// Look up a sprite, animation or sample on a layer or group by index.
+type LayerObjectOptions struct {
+	// The index among the layer's sprites, animations or samples.
+	Index int32
+}
+
+// NewLayerObjectOptions creates LayerObjectOptions with its required fields populated.
+func NewLayerObjectOptions(index int32) LayerObjectOptions {
+	return LayerObjectOptions{Index: index}
+}
+
+// A request to create a text as a sprite group on a layer: one sprite per
+// unit inside a group positioned at `position`, so group commands move the
+// whole text and sprite commands move single units.
+type LayerTextCreateOptions struct {
+	// Which point of the text block sits at `position`.
+	Anchor *osb.OsbOrigin
+	// The unit image folder, relative to the mapset.
+	Directory *string
+	// The group position in storyboard pixels.
+	Position *osb.Vector2
+	// The style.
+	Style *osb.TextStyle
+	// The text.
+	Text string
+	// How the text is split into sprites.
+	Unit *osb.TextUnit
+}
+
+// NewLayerTextCreateOptions creates LayerTextCreateOptions with its required fields populated.
+func NewLayerTextCreateOptions(text string) LayerTextCreateOptions {
+	return LayerTextCreateOptions{Text: text}
+}
+
+// Set a 2D line's static configuration and geometry.
 type Line2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -2496,10 +3125,6 @@ type Line2dConfigureOptions struct {
 	End *osb.Channel2d
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -2508,16 +3133,8 @@ type Line2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 	// The line start channel.
 	Start *osb.Channel2d
 	// The sprite texture path.
@@ -2543,22 +3160,16 @@ func NewLine2dCreateOptions(texturePath string) Line2dCreateOptions {
 	return Line2dCreateOptions{TexturePath: texturePath}
 }
 
-// Update a 3D line's state, flags and geometry.
+// Set a 3D line's static configuration and geometry.
 type Line3dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The extended-line cap overlap.
 	CapOverlap *float64
 	// The optional extended-line cap sprite.
 	CapSprite *string
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -2585,28 +3196,12 @@ type Line3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// Whether extended-line caps rotate with the line direction.
 	OrientedCaps *bool
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
@@ -2703,8 +3298,8 @@ type LoopDetectOptions struct {
 }
 
 // NewLoopDetectOptions creates LoopDetectOptions with its required fields populated.
-func NewLoopDetectOptions(maxPeriod float64, minPeriod float64, samples []osb.LoopSample, tolerance float64) LoopDetectOptions {
-	return LoopDetectOptions{MaxPeriod: maxPeriod, MinPeriod: minPeriod, Samples: samples, Tolerance: tolerance}
+func NewLoopDetectOptions(samples []osb.LoopSample, minPeriod float64, maxPeriod float64, tolerance float64) LoopDetectOptions {
+	return LoopDetectOptions{Samples: samples, MinPeriod: minPeriod, MaxPeriod: maxPeriod, Tolerance: tolerance}
 }
 
 // Return the absolute value.
@@ -2764,54 +3359,6 @@ func NewMathAtanOptions(value float64) MathAtanOptions {
 	return MathAtanOptions{Value: value}
 }
 
-// Return the center point of a 2D bounding box.
-type MathBoxCenterOptions struct {
-	// The input box.
-	Value osb.Box2
-}
-
-// NewMathBoxCenterOptions creates MathBoxCenterOptions with its required fields populated.
-func NewMathBoxCenterOptions(value osb.Box2) MathBoxCenterOptions {
-	return MathBoxCenterOptions{Value: value}
-}
-
-// Return whether a point lies inside or on a 2D bounding box.
-type MathBoxContainsOptions struct {
-	// The point to test.
-	Point osb.Vector2
-	// The input box.
-	Value osb.Box2
-}
-
-// NewMathBoxContainsOptions creates MathBoxContainsOptions with its required fields populated.
-func NewMathBoxContainsOptions(point osb.Vector2, value osb.Box2) MathBoxContainsOptions {
-	return MathBoxContainsOptions{Point: point, Value: value}
-}
-
-// Build a 2D bounding box from its center and size.
-type MathBoxFromCenterSizeOptions struct {
-	// The box center.
-	Center osb.Vector2
-	// The box width and height.
-	Size osb.Vector2
-}
-
-// NewMathBoxFromCenterSizeOptions creates MathBoxFromCenterSizeOptions with its required fields populated.
-func NewMathBoxFromCenterSizeOptions(center osb.Vector2, size osb.Vector2) MathBoxFromCenterSizeOptions {
-	return MathBoxFromCenterSizeOptions{Center: center, Size: size}
-}
-
-// Return the width and height of a 2D bounding box as a vector.
-type MathBoxSizeOptions struct {
-	// The input box.
-	Value osb.Box2
-}
-
-// NewMathBoxSizeOptions creates MathBoxSizeOptions with its required fields populated.
-func NewMathBoxSizeOptions(value osb.Box2) MathBoxSizeOptions {
-	return MathBoxSizeOptions{Value: value}
-}
-
 // Round up to the nearest integer.
 type MathCeilOptions struct {
 	// The scalar operand.
@@ -2847,95 +3394,6 @@ type MathClampOptions struct {
 // NewMathClampOptions creates MathClampOptions with its required fields populated.
 func NewMathClampOptions(value float64, min float64, max float64) MathClampOptions {
 	return MathClampOptions{Value: value, Min: min, Max: max}
-}
-
-// Build a color from hue/saturation/brightness/alpha components.
-type MathColorFromHsbOptions struct {
-	// The alpha.
-	Alpha float64
-	// The brightness.
-	Brightness float64
-	// The hue in turns.
-	Hue float64
-	// The saturation.
-	Saturation float64
-}
-
-// NewMathColorFromHsbOptions creates MathColorFromHsbOptions with its required fields populated.
-func NewMathColorFromHsbOptions(hue float64, saturation float64, brightness float64, alpha float64) MathColorFromHsbOptions {
-	return MathColorFromHsbOptions{Hue: hue, Saturation: saturation, Brightness: brightness, Alpha: alpha}
-}
-
-// Build a color from an HSL vector `[h, s, l, a]`.
-type MathColorFromHslOptions struct {
-	// The hue/saturation/lightness/alpha vector.
-	Hsl osb.Vector4
-}
-
-// NewMathColorFromHslOptions creates MathColorFromHslOptions with its required fields populated.
-func NewMathColorFromHslOptions(hsl osb.Vector4) MathColorFromHslOptions {
-	return MathColorFromHslOptions{Hsl: hsl}
-}
-
-// Linearly interpolate between two colors.
-type MathColorLerpOptions struct {
-	// The color at `t = 0`.
-	A osb.Color4
-	// The color at `t = 1`.
-	B osb.Color4
-	// The interpolation factor.
-	T float64
-}
-
-// NewMathColorLerpOptions creates MathColorLerpOptions with its required fields populated.
-func NewMathColorLerpOptions(a osb.Color4, b osb.Color4, t float64) MathColorLerpOptions {
-	return MathColorLerpOptions{A: a, B: b, T: t}
-}
-
-// Multiply a color RGB channels by a factor, preserving alpha.
-type MathColorMultiplyRgbOptions struct {
-	// The input color.
-	Color osb.Color4
-	// The RGB multiplier.
-	Factor float64
-}
-
-// NewMathColorMultiplyRgbOptions creates MathColorMultiplyRgbOptions with its required fields populated.
-func NewMathColorMultiplyRgbOptions(color osb.Color4, factor float64) MathColorMultiplyRgbOptions {
-	return MathColorMultiplyRgbOptions{Color: color, Factor: factor}
-}
-
-// Return a named color from the OpenTK palette.
-type MathColorNamedOptions struct {
-	// The palette color name.
-	Name osb.ColorName
-}
-
-// NewMathColorNamedOptions creates MathColorNamedOptions with its required fields populated.
-func NewMathColorNamedOptions(name osb.ColorName) MathColorNamedOptions {
-	return MathColorNamedOptions{Name: name}
-}
-
-// Convert a color to its HSL vector `[h, s, l, a]`.
-type MathColorToHslOptions struct {
-	// The input color.
-	Color osb.Color4
-}
-
-// NewMathColorToHslOptions creates MathColorToHslOptions with its required fields populated.
-func NewMathColorToHslOptions(color osb.Color4) MathColorToHslOptions {
-	return MathColorToHslOptions{Color: color}
-}
-
-// Convert a color to 8-bit RGBA channels.
-type MathColorToRgba8Options struct {
-	// The input color.
-	Color osb.Color4
-}
-
-// NewMathColorToRgba8Options creates MathColorToRgba8Options with its required fields populated.
-func NewMathColorToRgba8Options(color osb.Color4) MathColorToRgba8Options {
-	return MathColorToRgba8Options{Color: color}
 }
 
 // Return the cosine of an angle in radians.
@@ -3062,201 +3520,6 @@ func NewMathMapRangeOptions(value float64, inMin float64, inMax float64, outMin 
 	return MathMapRangeOptions{Value: value, InMin: inMin, InMax: inMax, OutMin: outMin, OutMax: outMax}
 }
 
-// Compute the determinant of a 4x4 matrix.
-type MathMatrixDeterminantOptions struct {
-	// The input matrix.
-	Value osb.Matrix4
-}
-
-// NewMathMatrixDeterminantOptions creates MathMatrixDeterminantOptions with its required fields populated.
-func NewMathMatrixDeterminantOptions(value osb.Matrix4) MathMatrixDeterminantOptions {
-	return MathMatrixDeterminantOptions{Value: value}
-}
-
-// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-type MathMatrixFromEulerOptions struct {
-	// The X rotation in radians.
-	X float64
-	// The Y rotation in radians.
-	Y float64
-	// The Z rotation in radians.
-	Z float64
-}
-
-// NewMathMatrixFromEulerOptions creates MathMatrixFromEulerOptions with its required fields populated.
-func NewMathMatrixFromEulerOptions(x float64, y float64, z float64) MathMatrixFromEulerOptions {
-	return MathMatrixFromEulerOptions{X: x, Y: y, Z: z}
-}
-
-// Convert a quaternion to a rotation matrix.
-type MathMatrixFromQuaternionOptions struct {
-	// The quaternion to convert.
-	Quaternion osb.Quaternion
-}
-
-// NewMathMatrixFromQuaternionOptions creates MathMatrixFromQuaternionOptions with its required fields populated.
-func NewMathMatrixFromQuaternionOptions(quaternion osb.Quaternion) MathMatrixFromQuaternionOptions {
-	return MathMatrixFromQuaternionOptions{Quaternion: quaternion}
-}
-
-// Build a right-handed look-at view matrix.
-type MathMatrixLookAtOptions struct {
-	// The eye position.
-	Eye osb.Vector3
-	// The look-at target.
-	Target osb.Vector3
-	// The up vector.
-	Up osb.Vector3
-}
-
-// NewMathMatrixLookAtOptions creates MathMatrixLookAtOptions with its required fields populated.
-func NewMathMatrixLookAtOptions(eye osb.Vector3, target osb.Vector3, up osb.Vector3) MathMatrixLookAtOptions {
-	return MathMatrixLookAtOptions{Eye: eye, Target: target, Up: up}
-}
-
-// Multiply two 4x4 matrices.
-type MathMatrixMultiplyOptions struct {
-	// The left matrix.
-	A osb.Matrix4
-	// The right matrix.
-	B osb.Matrix4
-}
-
-// NewMathMatrixMultiplyOptions creates MathMatrixMultiplyOptions with its required fields populated.
-func NewMathMatrixMultiplyOptions(a osb.Matrix4, b osb.Matrix4) MathMatrixMultiplyOptions {
-	return MathMatrixMultiplyOptions{A: a, B: b}
-}
-
-// Build a right-handed orthographic projection matrix.
-type MathMatrixOrthographicOptions struct {
-	// The bottom clip plane.
-	Bottom float64
-	// The far clip distance.
-	Far float64
-	// The left clip plane.
-	Left float64
-	// The near clip distance.
-	Near float64
-	// The right clip plane.
-	Right float64
-	// The top clip plane.
-	Top float64
-}
-
-// NewMathMatrixOrthographicOptions creates MathMatrixOrthographicOptions with its required fields populated.
-func NewMathMatrixOrthographicOptions(left float64, right float64, bottom float64, top float64, near float64, far float64) MathMatrixOrthographicOptions {
-	return MathMatrixOrthographicOptions{Left: left, Right: right, Bottom: bottom, Top: top, Near: near, Far: far}
-}
-
-// Build a right-handed perspective projection matrix.
-type MathMatrixPerspectiveOptions struct {
-	// The aspect ratio (width / height).
-	Aspect float64
-	// The far clip distance.
-	Far float64
-	// The vertical field of view in radians.
-	FovY float64
-	// The near clip distance.
-	Near float64
-}
-
-// NewMathMatrixPerspectiveOptions creates MathMatrixPerspectiveOptions with its required fields populated.
-func NewMathMatrixPerspectiveOptions(fovY float64, aspect float64, near float64, far float64) MathMatrixPerspectiveOptions {
-	return MathMatrixPerspectiveOptions{FovY: fovY, Aspect: aspect, Near: near, Far: far}
-}
-
-// Build a rotation matrix around the X axis (radians).
-type MathMatrixRotationXOptions struct {
-	// The rotation angle in radians.
-	Angle float64
-}
-
-// NewMathMatrixRotationXOptions creates MathMatrixRotationXOptions with its required fields populated.
-func NewMathMatrixRotationXOptions(angle float64) MathMatrixRotationXOptions {
-	return MathMatrixRotationXOptions{Angle: angle}
-}
-
-// Build a rotation matrix around the Y axis (radians).
-type MathMatrixRotationYOptions struct {
-	// The rotation angle in radians.
-	Angle float64
-}
-
-// NewMathMatrixRotationYOptions creates MathMatrixRotationYOptions with its required fields populated.
-func NewMathMatrixRotationYOptions(angle float64) MathMatrixRotationYOptions {
-	return MathMatrixRotationYOptions{Angle: angle}
-}
-
-// Build a rotation matrix around the Z axis (radians).
-type MathMatrixRotationZOptions struct {
-	// The rotation angle in radians.
-	Angle float64
-}
-
-// NewMathMatrixRotationZOptions creates MathMatrixRotationZOptions with its required fields populated.
-func NewMathMatrixRotationZOptions(angle float64) MathMatrixRotationZOptions {
-	return MathMatrixRotationZOptions{Angle: angle}
-}
-
-// Build a scale matrix.
-type MathMatrixScaleOptions struct {
-	// The per-axis scale.
-	Scale osb.Vector3
-}
-
-// NewMathMatrixScaleOptions creates MathMatrixScaleOptions with its required fields populated.
-func NewMathMatrixScaleOptions(scale osb.Vector3) MathMatrixScaleOptions {
-	return MathMatrixScaleOptions{Scale: scale}
-}
-
-// Project a 3D point through a 4x4 matrix.
-type MathMatrixTransformPointOptions struct {
-	// The transform matrix.
-	Matrix osb.Matrix4
-	// The point to transform.
-	Point osb.Vector3
-}
-
-// NewMathMatrixTransformPointOptions creates MathMatrixTransformPointOptions with its required fields populated.
-func NewMathMatrixTransformPointOptions(matrix osb.Matrix4, point osb.Vector3) MathMatrixTransformPointOptions {
-	return MathMatrixTransformPointOptions{Matrix: matrix, Point: point}
-}
-
-// Transform a 4D vector by a 4x4 matrix.
-type MathMatrixTransformVectorOptions struct {
-	// The transform matrix.
-	Matrix osb.Matrix4
-	// The vector to transform.
-	Vector osb.Vector4
-}
-
-// NewMathMatrixTransformVectorOptions creates MathMatrixTransformVectorOptions with its required fields populated.
-func NewMathMatrixTransformVectorOptions(matrix osb.Matrix4, vector osb.Vector4) MathMatrixTransformVectorOptions {
-	return MathMatrixTransformVectorOptions{Matrix: matrix, Vector: vector}
-}
-
-// Build a translation matrix.
-type MathMatrixTranslationOptions struct {
-	// The translation vector.
-	Translation osb.Vector3
-}
-
-// NewMathMatrixTranslationOptions creates MathMatrixTranslationOptions with its required fields populated.
-func NewMathMatrixTranslationOptions(translation osb.Vector3) MathMatrixTranslationOptions {
-	return MathMatrixTranslationOptions{Translation: translation}
-}
-
-// Transpose a 4x4 matrix.
-type MathMatrixTransposeOptions struct {
-	// The matrix to transpose.
-	Value osb.Matrix4
-}
-
-// NewMathMatrixTransposeOptions creates MathMatrixTransposeOptions with its required fields populated.
-func NewMathMatrixTransposeOptions(value osb.Matrix4) MathMatrixTransposeOptions {
-	return MathMatrixTransposeOptions{Value: value}
-}
-
 // Return the larger of two scalars.
 type MathMaxOptions struct {
 	// The first scalar operand.
@@ -3294,132 +3557,6 @@ type MathPowOptions struct {
 // NewMathPowOptions creates MathPowOptions with its required fields populated.
 func NewMathPowOptions(a float64, b float64) MathPowOptions {
 	return MathPowOptions{A: a, B: b}
-}
-
-// Return the conjugate of a quaternion.
-type MathQuaternionConjugateOptions struct {
-	// The input quaternion.
-	Quaternion osb.Quaternion
-}
-
-// NewMathQuaternionConjugateOptions creates MathQuaternionConjugateOptions with its required fields populated.
-func NewMathQuaternionConjugateOptions(quaternion osb.Quaternion) MathQuaternionConjugateOptions {
-	return MathQuaternionConjugateOptions{Quaternion: quaternion}
-}
-
-// Compute the dot product of two quaternions.
-type MathQuaternionDotOptions struct {
-	// The first quaternion.
-	A osb.Quaternion
-	// The second quaternion.
-	B osb.Quaternion
-}
-
-// NewMathQuaternionDotOptions creates MathQuaternionDotOptions with its required fields populated.
-func NewMathQuaternionDotOptions(a osb.Quaternion, b osb.Quaternion) MathQuaternionDotOptions {
-	return MathQuaternionDotOptions{A: a, B: b}
-}
-
-// Build a quaternion from an axis and an angle (radians).
-type MathQuaternionFromAxisAngleOptions struct {
-	// The rotation angle in radians.
-	Angle float64
-	// The rotation axis.
-	Axis osb.Vector3
-}
-
-// NewMathQuaternionFromAxisAngleOptions creates MathQuaternionFromAxisAngleOptions with its required fields populated.
-func NewMathQuaternionFromAxisAngleOptions(axis osb.Vector3, angle float64) MathQuaternionFromAxisAngleOptions {
-	return MathQuaternionFromAxisAngleOptions{Axis: axis, Angle: angle}
-}
-
-// Build a quaternion from intrinsic XYZ Euler angles (radians).
-type MathQuaternionFromEulerOptions struct {
-	// The X rotation in radians.
-	X float64
-	// The Y rotation in radians.
-	Y float64
-	// The Z rotation in radians.
-	Z float64
-}
-
-// NewMathQuaternionFromEulerOptions creates MathQuaternionFromEulerOptions with its required fields populated.
-func NewMathQuaternionFromEulerOptions(x float64, y float64, z float64) MathQuaternionFromEulerOptions {
-	return MathQuaternionFromEulerOptions{X: x, Y: y, Z: z}
-}
-
-// Return the length of a quaternion.
-type MathQuaternionLengthOptions struct {
-	// The input quaternion.
-	Quaternion osb.Quaternion
-}
-
-// NewMathQuaternionLengthOptions creates MathQuaternionLengthOptions with its required fields populated.
-func NewMathQuaternionLengthOptions(quaternion osb.Quaternion) MathQuaternionLengthOptions {
-	return MathQuaternionLengthOptions{Quaternion: quaternion}
-}
-
-// Multiply two quaternions.
-type MathQuaternionMultiplyOptions struct {
-	// The left quaternion.
-	A osb.Quaternion
-	// The right quaternion.
-	B osb.Quaternion
-}
-
-// NewMathQuaternionMultiplyOptions creates MathQuaternionMultiplyOptions with its required fields populated.
-func NewMathQuaternionMultiplyOptions(a osb.Quaternion, b osb.Quaternion) MathQuaternionMultiplyOptions {
-	return MathQuaternionMultiplyOptions{A: a, B: b}
-}
-
-// Normalize a quaternion to unit length.
-type MathQuaternionNormalizeOptions struct {
-	// The quaternion to normalize.
-	Quaternion osb.Quaternion
-}
-
-// NewMathQuaternionNormalizeOptions creates MathQuaternionNormalizeOptions with its required fields populated.
-func NewMathQuaternionNormalizeOptions(quaternion osb.Quaternion) MathQuaternionNormalizeOptions {
-	return MathQuaternionNormalizeOptions{Quaternion: quaternion}
-}
-
-// Rotate a 3D vector by a quaternion.
-type MathQuaternionRotateVectorOptions struct {
-	// The rotation quaternion.
-	Quaternion osb.Quaternion
-	// The vector to rotate.
-	Vector osb.Vector3
-}
-
-// NewMathQuaternionRotateVectorOptions creates MathQuaternionRotateVectorOptions with its required fields populated.
-func NewMathQuaternionRotateVectorOptions(quaternion osb.Quaternion, vector osb.Vector3) MathQuaternionRotateVectorOptions {
-	return MathQuaternionRotateVectorOptions{Quaternion: quaternion, Vector: vector}
-}
-
-// Spherically interpolate between two quaternions.
-type MathQuaternionSlerpOptions struct {
-	// The quaternion at `t = 0`.
-	A osb.Quaternion
-	// The quaternion at `t = 1`.
-	B osb.Quaternion
-	// The interpolation factor.
-	T float64
-}
-
-// NewMathQuaternionSlerpOptions creates MathQuaternionSlerpOptions with its required fields populated.
-func NewMathQuaternionSlerpOptions(a osb.Quaternion, b osb.Quaternion, t float64) MathQuaternionSlerpOptions {
-	return MathQuaternionSlerpOptions{A: a, B: b, T: t}
-}
-
-// Convert a quaternion to a rotation matrix.
-type MathQuaternionToMatrixOptions struct {
-	// The quaternion to convert.
-	Quaternion osb.Quaternion
-}
-
-// NewMathQuaternionToMatrixOptions creates MathQuaternionToMatrixOptions with its required fields populated.
-func NewMathQuaternionToMatrixOptions(quaternion osb.Quaternion) MathQuaternionToMatrixOptions {
-	return MathQuaternionToMatrixOptions{Quaternion: quaternion}
 }
 
 // Convert degrees to radians.
@@ -3527,414 +3664,205 @@ func NewMathTruncOptions(value float64) MathTruncOptions {
 	return MathTruncOptions{Value: value}
 }
 
-// Add two 2D vectors.
-type MathVec2AddOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Compute the determinant of a 4x4 matrix.
+type Matrix4DeterminantOptions struct {
+	// The input matrix.
+	Value osb.Matrix4
 }
 
-// NewMathVec2AddOptions creates MathVec2AddOptions with its required fields populated.
-func NewMathVec2AddOptions(a osb.Vector2, b osb.Vector2) MathVec2AddOptions {
-	return MathVec2AddOptions{A: a, B: b}
+// NewMatrix4DeterminantOptions creates Matrix4DeterminantOptions with its required fields populated.
+func NewMatrix4DeterminantOptions(value osb.Matrix4) Matrix4DeterminantOptions {
+	return Matrix4DeterminantOptions{Value: value}
 }
 
-// Return the distance between two 2D vectors.
-type MathVec2DistanceOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+type Matrix4FromEulerOptions struct {
+	// The X rotation in radians.
+	X float64
+	// The Y rotation in radians.
+	Y float64
+	// The Z rotation in radians.
+	Z float64
 }
 
-// NewMathVec2DistanceOptions creates MathVec2DistanceOptions with its required fields populated.
-func NewMathVec2DistanceOptions(a osb.Vector2, b osb.Vector2) MathVec2DistanceOptions {
-	return MathVec2DistanceOptions{A: a, B: b}
+// NewMatrix4FromEulerOptions creates Matrix4FromEulerOptions with its required fields populated.
+func NewMatrix4FromEulerOptions(x float64, y float64, z float64) Matrix4FromEulerOptions {
+	return Matrix4FromEulerOptions{X: x, Y: y, Z: z}
 }
 
-// Compute the dot product of two 2D vectors.
-type MathVec2DotOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Convert a quaternion to a rotation matrix.
+type Matrix4FromQuaternionOptions struct {
+	// The quaternion to convert.
+	Quaternion osb.Quaternion
 }
 
-// NewMathVec2DotOptions creates MathVec2DotOptions with its required fields populated.
-func NewMathVec2DotOptions(a osb.Vector2, b osb.Vector2) MathVec2DotOptions {
-	return MathVec2DotOptions{A: a, B: b}
+// NewMatrix4FromQuaternionOptions creates Matrix4FromQuaternionOptions with its required fields populated.
+func NewMatrix4FromQuaternionOptions(quaternion osb.Quaternion) Matrix4FromQuaternionOptions {
+	return Matrix4FromQuaternionOptions{Quaternion: quaternion}
 }
 
-// Return the length of a 2D vector.
-type MathVec2LengthOptions struct {
-	// The input vector.
-	Value osb.Vector2
+// Build a right-handed look-at view matrix.
+type Matrix4LookAtOptions struct {
+	// The eye position.
+	Eye osb.Vector3
+	// The look-at target.
+	Target osb.Vector3
+	// The up vector.
+	Up osb.Vector3
 }
 
-// NewMathVec2LengthOptions creates MathVec2LengthOptions with its required fields populated.
-func NewMathVec2LengthOptions(value osb.Vector2) MathVec2LengthOptions {
-	return MathVec2LengthOptions{Value: value}
+// NewMatrix4LookAtOptions creates Matrix4LookAtOptions with its required fields populated.
+func NewMatrix4LookAtOptions(eye osb.Vector3, target osb.Vector3, up osb.Vector3) Matrix4LookAtOptions {
+	return Matrix4LookAtOptions{Eye: eye, Target: target, Up: up}
 }
 
-// Return the squared length of a 2D vector.
-type MathVec2LengthSquaredOptions struct {
-	// The input vector.
-	Value osb.Vector2
+// Multiply two 4x4 matrices.
+type Matrix4MultiplyOptions struct {
+	// The left matrix.
+	A osb.Matrix4
+	// The right matrix.
+	B osb.Matrix4
 }
 
-// NewMathVec2LengthSquaredOptions creates MathVec2LengthSquaredOptions with its required fields populated.
-func NewMathVec2LengthSquaredOptions(value osb.Vector2) MathVec2LengthSquaredOptions {
-	return MathVec2LengthSquaredOptions{Value: value}
+// NewMatrix4MultiplyOptions creates Matrix4MultiplyOptions with its required fields populated.
+func NewMatrix4MultiplyOptions(a osb.Matrix4, b osb.Matrix4) Matrix4MultiplyOptions {
+	return Matrix4MultiplyOptions{A: a, B: b}
 }
 
-// Linearly interpolate between two 2D vectors.
-type MathVec2LerpOptions struct {
-	// The vector at `t = 0`.
-	A osb.Vector2
-	// The vector at `t = 1`.
-	B osb.Vector2
-	// The interpolation factor.
-	T float64
+// Build a right-handed orthographic projection matrix.
+type Matrix4OrthographicOptions struct {
+	// The bottom clip plane.
+	Bottom float64
+	// The far clip distance.
+	Far float64
+	// The left clip plane.
+	Left float64
+	// The near clip distance.
+	Near float64
+	// The right clip plane.
+	Right float64
+	// The top clip plane.
+	Top float64
 }
 
-// NewMathVec2LerpOptions creates MathVec2LerpOptions with its required fields populated.
-func NewMathVec2LerpOptions(a osb.Vector2, b osb.Vector2, t float64) MathVec2LerpOptions {
-	return MathVec2LerpOptions{A: a, B: b, T: t}
+// NewMatrix4OrthographicOptions creates Matrix4OrthographicOptions with its required fields populated.
+func NewMatrix4OrthographicOptions(left float64, right float64, bottom float64, top float64, near float64, far float64) Matrix4OrthographicOptions {
+	return Matrix4OrthographicOptions{Left: left, Right: right, Bottom: bottom, Top: top, Near: near, Far: far}
 }
 
-// Return the component-wise maximum of two 2D vectors.
-type MathVec2MaxOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Build a right-handed perspective projection matrix.
+type Matrix4PerspectiveOptions struct {
+	// The aspect ratio (width / height).
+	Aspect float64
+	// The far clip distance.
+	Far float64
+	// The vertical field of view in radians.
+	FovY float64
+	// The near clip distance.
+	Near float64
 }
 
-// NewMathVec2MaxOptions creates MathVec2MaxOptions with its required fields populated.
-func NewMathVec2MaxOptions(a osb.Vector2, b osb.Vector2) MathVec2MaxOptions {
-	return MathVec2MaxOptions{A: a, B: b}
+// NewMatrix4PerspectiveOptions creates Matrix4PerspectiveOptions with its required fields populated.
+func NewMatrix4PerspectiveOptions(fovY float64, aspect float64, near float64, far float64) Matrix4PerspectiveOptions {
+	return Matrix4PerspectiveOptions{FovY: fovY, Aspect: aspect, Near: near, Far: far}
 }
 
-// Return the component-wise minimum of two 2D vectors.
-type MathVec2MinOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Build a rotation matrix around the X axis (radians).
+type Matrix4RotationXOptions struct {
+	// The rotation angle in radians.
+	Angle float64
 }
 
-// NewMathVec2MinOptions creates MathVec2MinOptions with its required fields populated.
-func NewMathVec2MinOptions(a osb.Vector2, b osb.Vector2) MathVec2MinOptions {
-	return MathVec2MinOptions{A: a, B: b}
+// NewMatrix4RotationXOptions creates Matrix4RotationXOptions with its required fields populated.
+func NewMatrix4RotationXOptions(angle float64) Matrix4RotationXOptions {
+	return Matrix4RotationXOptions{Angle: angle}
 }
 
-// Multiply two 2D vectors component-wise.
-type MathVec2MultiplyOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Build a rotation matrix around the Y axis (radians).
+type Matrix4RotationYOptions struct {
+	// The rotation angle in radians.
+	Angle float64
 }
 
-// NewMathVec2MultiplyOptions creates MathVec2MultiplyOptions with its required fields populated.
-func NewMathVec2MultiplyOptions(a osb.Vector2, b osb.Vector2) MathVec2MultiplyOptions {
-	return MathVec2MultiplyOptions{A: a, B: b}
+// NewMatrix4RotationYOptions creates Matrix4RotationYOptions with its required fields populated.
+func NewMatrix4RotationYOptions(angle float64) Matrix4RotationYOptions {
+	return Matrix4RotationYOptions{Angle: angle}
 }
 
-// Negate a 2D vector.
-type MathVec2NegateOptions struct {
-	// The vector to negate.
-	Value osb.Vector2
+// Build a rotation matrix around the Z axis (radians).
+type Matrix4RotationZOptions struct {
+	// The rotation angle in radians.
+	Angle float64
 }
 
-// NewMathVec2NegateOptions creates MathVec2NegateOptions with its required fields populated.
-func NewMathVec2NegateOptions(value osb.Vector2) MathVec2NegateOptions {
-	return MathVec2NegateOptions{Value: value}
+// NewMatrix4RotationZOptions creates Matrix4RotationZOptions with its required fields populated.
+func NewMatrix4RotationZOptions(angle float64) Matrix4RotationZOptions {
+	return Matrix4RotationZOptions{Angle: angle}
 }
 
-// Normalize a 2D vector to unit length.
-type MathVec2NormalizeOptions struct {
-	// The vector to normalize.
-	Value osb.Vector2
+// Build a scale matrix.
+type Matrix4ScaleOptions struct {
+	// The per-axis scale.
+	Scale osb.Vector3
 }
 
-// NewMathVec2NormalizeOptions creates MathVec2NormalizeOptions with its required fields populated.
-func NewMathVec2NormalizeOptions(value osb.Vector2) MathVec2NormalizeOptions {
-	return MathVec2NormalizeOptions{Value: value}
+// NewMatrix4ScaleOptions creates Matrix4ScaleOptions with its required fields populated.
+func NewMatrix4ScaleOptions(scale osb.Vector3) Matrix4ScaleOptions {
+	return Matrix4ScaleOptions{Scale: scale}
 }
 
-// Return a 2D vector rotated 90 degrees counter-clockwise.
-type MathVec2PerpendicularOptions struct {
-	// The input vector.
-	Value osb.Vector2
+// Project a 3D point through a 4x4 matrix.
+type Matrix4TransformPointOptions struct {
+	// The transform matrix.
+	Matrix osb.Matrix4
+	// The point to transform.
+	Point osb.Vector3
 }
 
-// NewMathVec2PerpendicularOptions creates MathVec2PerpendicularOptions with its required fields populated.
-func NewMathVec2PerpendicularOptions(value osb.Vector2) MathVec2PerpendicularOptions {
-	return MathVec2PerpendicularOptions{Value: value}
+// NewMatrix4TransformPointOptions creates Matrix4TransformPointOptions with its required fields populated.
+func NewMatrix4TransformPointOptions(matrix osb.Matrix4, point osb.Vector3) Matrix4TransformPointOptions {
+	return Matrix4TransformPointOptions{Matrix: matrix, Point: point}
 }
 
-// Reflect a 2D vector about a normal.
-type MathVec2ReflectOptions struct {
-	// The reflection normal.
-	Normal osb.Vector2
-	// The vector to reflect.
-	Vector osb.Vector2
+// Transform a 4D vector by a 4x4 matrix.
+type Matrix4TransformVectorOptions struct {
+	// The transform matrix.
+	Matrix osb.Matrix4
+	// The vector to transform.
+	Vector osb.Vector4
 }
 
-// NewMathVec2ReflectOptions creates MathVec2ReflectOptions with its required fields populated.
-func NewMathVec2ReflectOptions(vector osb.Vector2, normal osb.Vector2) MathVec2ReflectOptions {
-	return MathVec2ReflectOptions{Vector: vector, Normal: normal}
+// NewMatrix4TransformVectorOptions creates Matrix4TransformVectorOptions with its required fields populated.
+func NewMatrix4TransformVectorOptions(matrix osb.Matrix4, vector osb.Vector4) Matrix4TransformVectorOptions {
+	return Matrix4TransformVectorOptions{Matrix: matrix, Vector: vector}
 }
 
-// Scale a 2D vector by a scalar.
-type MathVec2ScaleOptions struct {
-	// The scale factor.
-	Factor float64
-	// The vector to scale.
-	Value osb.Vector2
+// Build a translation matrix.
+type Matrix4TranslationOptions struct {
+	// The translation vector.
+	Translation osb.Vector3
 }
 
-// NewMathVec2ScaleOptions creates MathVec2ScaleOptions with its required fields populated.
-func NewMathVec2ScaleOptions(value osb.Vector2, factor float64) MathVec2ScaleOptions {
-	return MathVec2ScaleOptions{Value: value, Factor: factor}
+// NewMatrix4TranslationOptions creates Matrix4TranslationOptions with its required fields populated.
+func NewMatrix4TranslationOptions(translation osb.Vector3) Matrix4TranslationOptions {
+	return Matrix4TranslationOptions{Translation: translation}
 }
 
-// Subtract two 2D vectors.
-type MathVec2SubtractOptions struct {
-	// The first 2D vector.
-	A osb.Vector2
-	// The second 2D vector.
-	B osb.Vector2
+// Transpose a 4x4 matrix.
+type Matrix4TransposeOptions struct {
+	// The matrix to transpose.
+	Value osb.Matrix4
 }
 
-// NewMathVec2SubtractOptions creates MathVec2SubtractOptions with its required fields populated.
-func NewMathVec2SubtractOptions(a osb.Vector2, b osb.Vector2) MathVec2SubtractOptions {
-	return MathVec2SubtractOptions{A: a, B: b}
+// NewMatrix4TransposeOptions creates Matrix4TransposeOptions with its required fields populated.
+func NewMatrix4TransposeOptions(value osb.Matrix4) Matrix4TransposeOptions {
+	return Matrix4TransposeOptions{Value: value}
 }
 
-// Add two 3D vectors.
-type MathVec3AddOptions struct {
-	// The first 3D vector.
-	A osb.Vector3
-	// The second 3D vector.
-	B osb.Vector3
-}
-
-// NewMathVec3AddOptions creates MathVec3AddOptions with its required fields populated.
-func NewMathVec3AddOptions(a osb.Vector3, b osb.Vector3) MathVec3AddOptions {
-	return MathVec3AddOptions{A: a, B: b}
-}
-
-// Compute the cross product of two 3D vectors.
-type MathVec3CrossOptions struct {
-	// The first 3D vector.
-	A osb.Vector3
-	// The second 3D vector.
-	B osb.Vector3
-}
-
-// NewMathVec3CrossOptions creates MathVec3CrossOptions with its required fields populated.
-func NewMathVec3CrossOptions(a osb.Vector3, b osb.Vector3) MathVec3CrossOptions {
-	return MathVec3CrossOptions{A: a, B: b}
-}
-
-// Compute the dot product of two 3D vectors.
-type MathVec3DotOptions struct {
-	// The first 3D vector.
-	A osb.Vector3
-	// The second 3D vector.
-	B osb.Vector3
-}
-
-// NewMathVec3DotOptions creates MathVec3DotOptions with its required fields populated.
-func NewMathVec3DotOptions(a osb.Vector3, b osb.Vector3) MathVec3DotOptions {
-	return MathVec3DotOptions{A: a, B: b}
-}
-
-// Return the length of a 3D vector.
-type MathVec3LengthOptions struct {
-	// The input vector.
-	Value osb.Vector3
-}
-
-// NewMathVec3LengthOptions creates MathVec3LengthOptions with its required fields populated.
-func NewMathVec3LengthOptions(value osb.Vector3) MathVec3LengthOptions {
-	return MathVec3LengthOptions{Value: value}
-}
-
-// Linearly interpolate between two 3D vectors.
-type MathVec3LerpOptions struct {
-	// The vector at `t = 0`.
-	A osb.Vector3
-	// The vector at `t = 1`.
-	B osb.Vector3
-	// The interpolation factor.
-	T float64
-}
-
-// NewMathVec3LerpOptions creates MathVec3LerpOptions with its required fields populated.
-func NewMathVec3LerpOptions(a osb.Vector3, b osb.Vector3, t float64) MathVec3LerpOptions {
-	return MathVec3LerpOptions{A: a, B: b, T: t}
-}
-
-// Multiply two 3D vectors component-wise.
-type MathVec3MultiplyOptions struct {
-	// The first 3D vector.
-	A osb.Vector3
-	// The second 3D vector.
-	B osb.Vector3
-}
-
-// NewMathVec3MultiplyOptions creates MathVec3MultiplyOptions with its required fields populated.
-func NewMathVec3MultiplyOptions(a osb.Vector3, b osb.Vector3) MathVec3MultiplyOptions {
-	return MathVec3MultiplyOptions{A: a, B: b}
-}
-
-// Negate a 3D vector.
-type MathVec3NegateOptions struct {
-	// The vector to negate.
-	Value osb.Vector3
-}
-
-// NewMathVec3NegateOptions creates MathVec3NegateOptions with its required fields populated.
-func NewMathVec3NegateOptions(value osb.Vector3) MathVec3NegateOptions {
-	return MathVec3NegateOptions{Value: value}
-}
-
-// Normalize a 3D vector to unit length.
-type MathVec3NormalizeOptions struct {
-	// The vector to normalize.
-	Value osb.Vector3
-}
-
-// NewMathVec3NormalizeOptions creates MathVec3NormalizeOptions with its required fields populated.
-func NewMathVec3NormalizeOptions(value osb.Vector3) MathVec3NormalizeOptions {
-	return MathVec3NormalizeOptions{Value: value}
-}
-
-// Scale a 3D vector by a scalar.
-type MathVec3ScaleOptions struct {
-	// The scale factor.
-	Factor float64
-	// The vector to scale.
-	Value osb.Vector3
-}
-
-// NewMathVec3ScaleOptions creates MathVec3ScaleOptions with its required fields populated.
-func NewMathVec3ScaleOptions(value osb.Vector3, factor float64) MathVec3ScaleOptions {
-	return MathVec3ScaleOptions{Value: value, Factor: factor}
-}
-
-// Subtract two 3D vectors.
-type MathVec3SubtractOptions struct {
-	// The first 3D vector.
-	A osb.Vector3
-	// The second 3D vector.
-	B osb.Vector3
-}
-
-// NewMathVec3SubtractOptions creates MathVec3SubtractOptions with its required fields populated.
-func NewMathVec3SubtractOptions(a osb.Vector3, b osb.Vector3) MathVec3SubtractOptions {
-	return MathVec3SubtractOptions{A: a, B: b}
-}
-
-// Return the XY components of a 3D vector.
-type MathVec3XyOptions struct {
-	// The input vector.
-	Value osb.Vector3
-}
-
-// NewMathVec3XyOptions creates MathVec3XyOptions with its required fields populated.
-func NewMathVec3XyOptions(value osb.Vector3) MathVec3XyOptions {
-	return MathVec3XyOptions{Value: value}
-}
-
-// Add two 4D vectors.
-type MathVec4AddOptions struct {
-	// The first 4D vector.
-	A osb.Vector4
-	// The second 4D vector.
-	B osb.Vector4
-}
-
-// NewMathVec4AddOptions creates MathVec4AddOptions with its required fields populated.
-func NewMathVec4AddOptions(a osb.Vector4, b osb.Vector4) MathVec4AddOptions {
-	return MathVec4AddOptions{A: a, B: b}
-}
-
-// Compute the dot product of two 4D vectors.
-type MathVec4DotOptions struct {
-	// The first 4D vector.
-	A osb.Vector4
-	// The second 4D vector.
-	B osb.Vector4
-}
-
-// NewMathVec4DotOptions creates MathVec4DotOptions with its required fields populated.
-func NewMathVec4DotOptions(a osb.Vector4, b osb.Vector4) MathVec4DotOptions {
-	return MathVec4DotOptions{A: a, B: b}
-}
-
-// Return the length of a 4D vector.
-type MathVec4LengthOptions struct {
-	// The input vector.
-	Value osb.Vector4
-}
-
-// NewMathVec4LengthOptions creates MathVec4LengthOptions with its required fields populated.
-func NewMathVec4LengthOptions(value osb.Vector4) MathVec4LengthOptions {
-	return MathVec4LengthOptions{Value: value}
-}
-
-// Normalize a 4D vector to unit length.
-type MathVec4NormalizeOptions struct {
-	// The vector to normalize.
-	Value osb.Vector4
-}
-
-// NewMathVec4NormalizeOptions creates MathVec4NormalizeOptions with its required fields populated.
-func NewMathVec4NormalizeOptions(value osb.Vector4) MathVec4NormalizeOptions {
-	return MathVec4NormalizeOptions{Value: value}
-}
-
-// Scale a 4D vector by a scalar.
-type MathVec4ScaleOptions struct {
-	// The scale factor.
-	Factor float64
-	// The vector to scale.
-	Value osb.Vector4
-}
-
-// NewMathVec4ScaleOptions creates MathVec4ScaleOptions with its required fields populated.
-func NewMathVec4ScaleOptions(value osb.Vector4, factor float64) MathVec4ScaleOptions {
-	return MathVec4ScaleOptions{Value: value, Factor: factor}
-}
-
-// Subtract two 4D vectors.
-type MathVec4SubtractOptions struct {
-	// The first 4D vector.
-	A osb.Vector4
-	// The second 4D vector.
-	B osb.Vector4
-}
-
-// NewMathVec4SubtractOptions creates MathVec4SubtractOptions with its required fields populated.
-func NewMathVec4SubtractOptions(a osb.Vector4, b osb.Vector4) MathVec4SubtractOptions {
-	return MathVec4SubtractOptions{A: a, B: b}
-}
-
-// Update a 2D mesh's state, flags and geometry.
+// Set a 2D mesh's static configuration and geometry.
 type Mesh2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -3945,10 +3873,6 @@ type Mesh2dConfigureOptions struct {
 	Exclude *bool
 	// The mesh faces.
 	Faces []osb.MeshFace
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3959,18 +3883,10 @@ type Mesh2dConfigureOptions struct {
 	Materials map[string]string
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
 	// The mesh point channels.
 	Points []osb.Channel2d
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 	// The sprite texture path.
 	TexturePath *string
 	// The mesh vertices.
@@ -4002,18 +3918,12 @@ func NewMesh2dRotationFlipOptions(state osb.Object2dState) Mesh2dRotationFlipOpt
 	return Mesh2dRotationFlipOptions{State: state}
 }
 
-// Update a 3D mesh's state, flags and geometry.
+// Set a 3D mesh's static configuration and geometry.
 type Mesh3dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -4032,28 +3942,12 @@ type Mesh3dConfigureOptions struct {
 	Materials map[string]string
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The mesh point channels.
 	Points [][]osb.Keyframe3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
@@ -4095,8 +3989,8 @@ type Node2dAddChildOptions struct {
 }
 
 // NewNode2dAddChildOptions creates Node2dAddChildOptions with its required fields populated.
-func NewNode2dAddChildOptions(child osb.Node2dChild, node osb.Node2d) Node2dAddChildOptions {
-	return Node2dAddChildOptions{Child: child, Node: node}
+func NewNode2dAddChildOptions(node osb.Node2d, child osb.Node2dChild) Node2dAddChildOptions {
+	return Node2dAddChildOptions{Node: node, Child: child}
 }
 
 // Append several child nodes, sprites and sprite groups to a 2D group node and
@@ -4109,8 +4003,8 @@ type Node2dAddChildrenOptions struct {
 }
 
 // NewNode2dAddChildrenOptions creates Node2dAddChildrenOptions with its required fields populated.
-func NewNode2dAddChildrenOptions(children []osb.Node2dChild, node osb.Node2d) Node2dAddChildrenOptions {
-	return Node2dAddChildrenOptions{Children: children, Node: node}
+func NewNode2dAddChildrenOptions(node osb.Node2d, children []osb.Node2dChild) Node2dAddChildrenOptions {
+	return Node2dAddChildrenOptions{Node: node, Children: children}
 }
 
 // A node screen-bounds query.
@@ -4126,8 +4020,8 @@ type Node2dBoundsOptions struct {
 }
 
 // NewNode2dBoundsOptions creates Node2dBoundsOptions with its required fields populated.
-func NewNode2dBoundsOptions(size osb.Vector3, time float64) Node2dBoundsOptions {
-	return Node2dBoundsOptions{Size: size, Time: time}
+func NewNode2dBoundsOptions(time float64, size osb.Vector3) Node2dBoundsOptions {
+	return Node2dBoundsOptions{Time: time, Size: size}
 }
 
 // A node command-clear request.
@@ -4160,10 +4054,8 @@ type Node2dCommandOptions struct {
 	StartTime *float64
 }
 
-// Update a 2D node's state and flags.
+// Set a 2D node's static configuration (the shared object configuration plus its origin).
 type Node2dConfigureOptions struct {
-	// The initial anchor offset.
-	Anchor *osb.Vector2
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -4172,10 +4064,6 @@ type Node2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4184,16 +4072,8 @@ type Node2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -4247,7 +4127,12 @@ type Node2dParameterCommandOptions struct {
 	// The starting scalar amount.
 	Start *float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode2dParameterCommandOptions creates Node2dParameterCommandOptions with its required fields populated.
+func NewNode2dParameterCommandOptions(startTime float64) Node2dParameterCommandOptions {
+	return Node2dParameterCommandOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // A scalar command request for a 2D node.
@@ -4259,9 +4144,14 @@ type Node2dScalarCommandOptions struct {
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The starting scalar value.
-	Start *float64
+	Start float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode2dScalarCommandOptions creates Node2dScalarCommandOptions with its required fields populated.
+func NewNode2dScalarCommandOptions(startTime float64, start float64) Node2dScalarCommandOptions {
+	return Node2dScalarCommandOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Return the 2D node subtree's keyframed time span.
@@ -4273,6 +4163,19 @@ type Node2dTimeRangeOptions struct {
 // NewNode2dTimeRangeOptions creates Node2dTimeRangeOptions with its required fields populated.
 func NewNode2dTimeRangeOptions(node osb.Node2d) Node2dTimeRangeOptions {
 	return Node2dTimeRangeOptions{Node: node}
+}
+
+// A toggle command request (additive, flipH, flipV) for a 2D node.
+type Node2dToggleCommandOptions struct {
+	// The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+	EndTime *float64
+	// The time the toggle starts in milliseconds.
+	StartTime float64
+}
+
+// NewNode2dToggleCommandOptions creates Node2dToggleCommandOptions with its required fields populated.
+func NewNode2dToggleCommandOptions(startTime float64) Node2dToggleCommandOptions {
+	return Node2dToggleCommandOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // A node trigger-group start request.
@@ -4296,9 +4199,14 @@ type Node2dVectorCommandOptions struct {
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The starting vector value.
-	Start *osb.Vector2
+	Start osb.Vector2
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode2dVectorCommandOptions creates Node2dVectorCommandOptions with its required fields populated.
+func NewNode2dVectorCommandOptions(startTime float64, start osb.Vector2) Node2dVectorCommandOptions {
+	return Node2dVectorCommandOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Append a child node, sprite or sprite group to a 3D group node and return
@@ -4311,8 +4219,8 @@ type Node3dAddChildOptions struct {
 }
 
 // NewNode3dAddChildOptions creates Node3dAddChildOptions with its required fields populated.
-func NewNode3dAddChildOptions(child osb.Node3dChild, node osb.Node3d) Node3dAddChildOptions {
-	return Node3dAddChildOptions{Child: child, Node: node}
+func NewNode3dAddChildOptions(node osb.Node3d, child osb.Node3dChild) Node3dAddChildOptions {
+	return Node3dAddChildOptions{Node: node, Child: child}
 }
 
 // Append several child nodes, sprites and sprite groups to a 3D group node and
@@ -4325,8 +4233,8 @@ type Node3dAddChildrenOptions struct {
 }
 
 // NewNode3dAddChildrenOptions creates Node3dAddChildrenOptions with its required fields populated.
-func NewNode3dAddChildrenOptions(children []osb.Node3dChild, node osb.Node3d) Node3dAddChildrenOptions {
-	return Node3dAddChildrenOptions{Children: children, Node: node}
+func NewNode3dAddChildrenOptions(node osb.Node3d, children []osb.Node3dChild) Node3dAddChildrenOptions {
+	return Node3dAddChildrenOptions{Node: node, Children: children}
 }
 
 // A node screen-bounds query in 3D.
@@ -4342,8 +4250,8 @@ type Node3dBoundsOptions struct {
 }
 
 // NewNode3dBoundsOptions creates Node3dBoundsOptions with its required fields populated.
-func NewNode3dBoundsOptions(size osb.Vector3, time float64) Node3dBoundsOptions {
-	return Node3dBoundsOptions{Size: size, Time: time}
+func NewNode3dBoundsOptions(time float64, size osb.Vector3) Node3dBoundsOptions {
+	return Node3dBoundsOptions{Time: time, Size: size}
 }
 
 // A 3D node command-clear request.
@@ -4376,12 +4284,10 @@ type Node3dCommandOptions struct {
 	StartTime *float64
 }
 
-// Update a 3D node's state and flags.
+// Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
 type Node3dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -4396,32 +4302,14 @@ type Node3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
 	SortIndex *float64
-	// The texture path.
-	TexturePath *string
 	// The painter's-algorithm depth.
 	ZDepth *float64
 }
@@ -4477,7 +4365,12 @@ type Node3dParameterCommandOptions struct {
 	// The starting scalar amount.
 	Start *float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode3dParameterCommandOptions creates Node3dParameterCommandOptions with its required fields populated.
+func NewNode3dParameterCommandOptions(startTime float64) Node3dParameterCommandOptions {
+	return Node3dParameterCommandOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // A scalar command request for a 3D node.
@@ -4489,9 +4382,14 @@ type Node3dScalarCommandOptions struct {
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The starting scalar value.
-	Start *float64
+	Start float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode3dScalarCommandOptions creates Node3dScalarCommandOptions with its required fields populated.
+func NewNode3dScalarCommandOptions(startTime float64, start float64) Node3dScalarCommandOptions {
+	return Node3dScalarCommandOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Return the 3D node subtree's keyframed time span.
@@ -4503,6 +4401,19 @@ type Node3dTimeRangeOptions struct {
 // NewNode3dTimeRangeOptions creates Node3dTimeRangeOptions with its required fields populated.
 func NewNode3dTimeRangeOptions(node osb.Node3d) Node3dTimeRangeOptions {
 	return Node3dTimeRangeOptions{Node: node}
+}
+
+// A toggle command request (additive, flipH, flipV) for a 3D node.
+type Node3dToggleCommandOptions struct {
+	// The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+	EndTime *float64
+	// The time the toggle starts in milliseconds.
+	StartTime float64
+}
+
+// NewNode3dToggleCommandOptions creates Node3dToggleCommandOptions with its required fields populated.
+func NewNode3dToggleCommandOptions(startTime float64) Node3dToggleCommandOptions {
+	return Node3dToggleCommandOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // A 3D node trigger-group start request.
@@ -4526,9 +4437,14 @@ type Node3dVectorCommandOptions struct {
 	// The command end time in milliseconds.
 	EndTime *float64
 	// The starting vector value.
-	Start *osb.Vector3
+	Start osb.Vector3
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewNode3dVectorCommandOptions creates Node3dVectorCommandOptions with its required fields populated.
+func NewNode3dVectorCommandOptions(startTime float64, start osb.Vector3) Node3dVectorCommandOptions {
+	return Node3dVectorCommandOptions{StartTime: startTime, Start: start, EndTime: &startTime, End: &start}
 }
 
 // Append a child to a 2D object.
@@ -4578,10 +4494,17 @@ type Object2dColorOptions struct {
 	// The color at the start.
 	Start *osb.Color4
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
 }
 
-// Update a 2D object's initial state and flags.
+// NewObject2dColorOptions creates Object2dColorOptions with its required fields populated.
+func NewObject2dColorOptions(startTime float64) Object2dColorOptions {
+	return Object2dColorOptions{StartTime: startTime, EndTime: &startTime}
+}
+
+// Set a 2D object's static configuration and return its information.
+//
+// Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 type Object2dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
@@ -4625,7 +4548,12 @@ type Object2dFadeOptions struct {
 	// The opacity at the start.
 	Start *float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewObject2dFadeOptions creates Object2dFadeOptions with its required fields populated.
+func NewObject2dFadeOptions(startTime float64) Object2dFadeOptions {
+	return Object2dFadeOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // Remove a child from a 2D object by index.
@@ -4725,10 +4653,17 @@ type Object3dColorOptions struct {
 	// The color at the start.
 	Start *osb.Color4
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
 }
 
-// Update a 3D object's initial state and flags.
+// NewObject3dColorOptions creates Object3dColorOptions with its required fields populated.
+func NewObject3dColorOptions(startTime float64) Object3dColorOptions {
+	return Object3dColorOptions{StartTime: startTime, EndTime: &startTime}
+}
+
+// Set a 3D object's static configuration and return its information.
+//
+// Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 type Object3dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
@@ -4772,7 +4707,12 @@ type Object3dFadeOptions struct {
 	// The opacity at the start.
 	Start *float64
 	// The command start time in milliseconds.
-	StartTime *float64
+	StartTime float64
+}
+
+// NewObject3dFadeOptions creates Object3dFadeOptions with its required fields populated.
+func NewObject3dFadeOptions(startTime float64) Object3dFadeOptions {
+	return Object3dFadeOptions{StartTime: startTime, EndTime: &startTime}
 }
 
 // Remove a child from a 3D object by index.
@@ -4860,8 +4800,8 @@ type OptimizeRequestOptions struct {
 }
 
 // NewOptimizeRequestOptions creates OptimizeRequestOptions with its required fields populated.
-func NewOptimizeRequestOptions(options osb.OptimizeOptions, text string) OptimizeRequestOptions {
-	return OptimizeRequestOptions{Options: options, Text: text}
+func NewOptimizeRequestOptions(text string, options osb.OptimizeOptions) OptimizeRequestOptions {
+	return OptimizeRequestOptions{Text: text, Options: options}
 }
 
 // A live-model optimization/export request.
@@ -4875,8 +4815,8 @@ type OptimizeStoryboardOptions struct {
 }
 
 // NewOptimizeStoryboardOptions creates OptimizeStoryboardOptions with its required fields populated.
-func NewOptimizeStoryboardOptions(options osb.OptimizeOptions, storyboard osb.Storyboard) OptimizeStoryboardOptions {
-	return OptimizeStoryboardOptions{Options: options, Storyboard: storyboard}
+func NewOptimizeStoryboardOptions(storyboard osb.Storyboard, options osb.OptimizeOptions) OptimizeStoryboardOptions {
+	return OptimizeStoryboardOptions{Storyboard: storyboard, Options: options}
 }
 
 // Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
@@ -4888,8 +4828,8 @@ type OrientationResolveOptions struct {
 }
 
 // NewOrientationResolveOptions creates OrientationResolveOptions with its required fields populated.
-func NewOrientationResolveOptions(context osb.ProjectionContext, orientation osb.SpriteOrientation) OrientationResolveOptions {
-	return OrientationResolveOptions{Context: context, Orientation: orientation}
+func NewOrientationResolveOptions(orientation osb.SpriteOrientation, context osb.ProjectionContext) OrientationResolveOptions {
+	return OrientationResolveOptions{Orientation: orientation, Context: context}
 }
 
 // Return an anchor origin's offset vector for an image size.
@@ -4903,8 +4843,8 @@ type OriginGetOriginVectorOptions struct {
 }
 
 // NewOriginGetOriginVectorOptions creates OriginGetOriginVectorOptions with its required fields populated.
-func NewOriginGetOriginVectorOptions(height float64, origin osb.OsbOrigin, width float64) OriginGetOriginVectorOptions {
-	return OriginGetOriginVectorOptions{Height: height, Origin: origin, Width: width}
+func NewOriginGetOriginVectorOptions(origin osb.OsbOrigin, width float64, height float64) OriginGetOriginVectorOptions {
+	return OriginGetOriginVectorOptions{Origin: origin, Width: width, Height: height}
 }
 
 // Check whether a rotated sprite's bounds intersect the screen.
@@ -4920,8 +4860,8 @@ type OriginInScreenBoundsOptions struct {
 }
 
 // NewOriginInScreenBoundsOptions creates OriginInScreenBoundsOptions with its required fields populated.
-func NewOriginInScreenBoundsOptions(origin osb.Vector2, position osb.Vector2, rotation float64, size osb.Vector2) OriginInScreenBoundsOptions {
-	return OriginInScreenBoundsOptions{Origin: origin, Position: position, Rotation: rotation, Size: size}
+func NewOriginInScreenBoundsOptions(position osb.Vector2, size osb.Vector2, rotation float64, origin osb.Vector2) OriginInScreenBoundsOptions {
+	return OriginInScreenBoundsOptions{Position: position, Size: size, Rotation: rotation, Origin: origin}
 }
 
 // Resolve a 3D anchor point relative to an image size and origin.
@@ -4937,8 +4877,8 @@ type OriginResolveAnchor3dOptions struct {
 }
 
 // NewOriginResolveAnchor3dOptions creates OriginResolveAnchor3dOptions with its required fields populated.
-func NewOriginResolveAnchor3dOptions(anchor osb.Vector3, height float64, origin osb.OsbOrigin, width float64) OriginResolveAnchor3dOptions {
-	return OriginResolveAnchor3dOptions{Anchor: anchor, Height: height, Origin: origin, Width: width}
+func NewOriginResolveAnchor3dOptions(origin osb.OsbOrigin, anchor osb.Vector3, width float64, height float64) OriginResolveAnchor3dOptions {
+	return OriginResolveAnchor3dOptions{Origin: origin, Anchor: anchor, Width: width, Height: height}
 }
 
 // Resolve a 2D anchor point relative to an image size and origin.
@@ -4954,8 +4894,8 @@ type OriginResolveAnchorOptions struct {
 }
 
 // NewOriginResolveAnchorOptions creates OriginResolveAnchorOptions with its required fields populated.
-func NewOriginResolveAnchorOptions(anchor osb.Vector2, height float64, origin osb.OsbOrigin, width float64) OriginResolveAnchorOptions {
-	return OriginResolveAnchorOptions{Anchor: anchor, Height: height, Origin: origin, Width: width}
+func NewOriginResolveAnchorOptions(origin osb.OsbOrigin, anchor osb.Vector2, width float64, height float64) OriginResolveAnchorOptions {
+	return OriginResolveAnchorOptions{Origin: origin, Anchor: anchor, Width: width, Height: height}
 }
 
 // An `.osz` export request.
@@ -4967,8 +4907,8 @@ type OszExportOptions struct {
 }
 
 // NewOszExportOptions creates OszExportOptions with its required fields populated.
-func NewOszExportOptions(files []string, output string) OszExportOptions {
-	return OszExportOptions{Files: files, Output: output}
+func NewOszExportOptions(output string, files []string) OszExportOptions {
+	return OszExportOptions{Output: output, Files: files}
 }
 
 // An `.osz` import request.
@@ -4980,8 +4920,8 @@ type OszImportOptions struct {
 }
 
 // NewOszImportOptions creates OszImportOptions with its required fields populated.
-func NewOszImportOptions(outputDir string, path string) OszImportOptions {
-	return OszImportOptions{OutputDir: outputDir, Path: path}
+func NewOszImportOptions(path string, outputDir string) OszImportOptions {
+	return OszImportOptions{Path: path, OutputDir: outputDir}
 }
 
 // A request for the current object's parent in a tree.
@@ -5029,6 +4969,132 @@ func NewPathOptions(path string) PathOptions {
 	return PathOptions{Path: path}
 }
 
+// Return the conjugate of a quaternion.
+type QuaternionConjugateOptions struct {
+	// The input quaternion.
+	Quaternion osb.Quaternion
+}
+
+// NewQuaternionConjugateOptions creates QuaternionConjugateOptions with its required fields populated.
+func NewQuaternionConjugateOptions(quaternion osb.Quaternion) QuaternionConjugateOptions {
+	return QuaternionConjugateOptions{Quaternion: quaternion}
+}
+
+// Compute the dot product of two quaternions.
+type QuaternionDotOptions struct {
+	// The first quaternion.
+	A osb.Quaternion
+	// The second quaternion.
+	B osb.Quaternion
+}
+
+// NewQuaternionDotOptions creates QuaternionDotOptions with its required fields populated.
+func NewQuaternionDotOptions(a osb.Quaternion, b osb.Quaternion) QuaternionDotOptions {
+	return QuaternionDotOptions{A: a, B: b}
+}
+
+// Build a quaternion from an axis and an angle (radians).
+type QuaternionFromAxisAngleOptions struct {
+	// The rotation angle in radians.
+	Angle float64
+	// The rotation axis.
+	Axis osb.Vector3
+}
+
+// NewQuaternionFromAxisAngleOptions creates QuaternionFromAxisAngleOptions with its required fields populated.
+func NewQuaternionFromAxisAngleOptions(axis osb.Vector3, angle float64) QuaternionFromAxisAngleOptions {
+	return QuaternionFromAxisAngleOptions{Axis: axis, Angle: angle}
+}
+
+// Build a quaternion from intrinsic XYZ Euler angles (radians).
+type QuaternionFromEulerOptions struct {
+	// The X rotation in radians.
+	X float64
+	// The Y rotation in radians.
+	Y float64
+	// The Z rotation in radians.
+	Z float64
+}
+
+// NewQuaternionFromEulerOptions creates QuaternionFromEulerOptions with its required fields populated.
+func NewQuaternionFromEulerOptions(x float64, y float64, z float64) QuaternionFromEulerOptions {
+	return QuaternionFromEulerOptions{X: x, Y: y, Z: z}
+}
+
+// Return the length of a quaternion.
+type QuaternionLengthOptions struct {
+	// The input quaternion.
+	Quaternion osb.Quaternion
+}
+
+// NewQuaternionLengthOptions creates QuaternionLengthOptions with its required fields populated.
+func NewQuaternionLengthOptions(quaternion osb.Quaternion) QuaternionLengthOptions {
+	return QuaternionLengthOptions{Quaternion: quaternion}
+}
+
+// Multiply two quaternions.
+type QuaternionMultiplyOptions struct {
+	// The left quaternion.
+	A osb.Quaternion
+	// The right quaternion.
+	B osb.Quaternion
+}
+
+// NewQuaternionMultiplyOptions creates QuaternionMultiplyOptions with its required fields populated.
+func NewQuaternionMultiplyOptions(a osb.Quaternion, b osb.Quaternion) QuaternionMultiplyOptions {
+	return QuaternionMultiplyOptions{A: a, B: b}
+}
+
+// Normalize a quaternion to unit length.
+type QuaternionNormalizeOptions struct {
+	// The quaternion to normalize.
+	Quaternion osb.Quaternion
+}
+
+// NewQuaternionNormalizeOptions creates QuaternionNormalizeOptions with its required fields populated.
+func NewQuaternionNormalizeOptions(quaternion osb.Quaternion) QuaternionNormalizeOptions {
+	return QuaternionNormalizeOptions{Quaternion: quaternion}
+}
+
+// Rotate a 3D vector by a quaternion.
+type QuaternionRotateVectorOptions struct {
+	// The rotation quaternion.
+	Quaternion osb.Quaternion
+	// The vector to rotate.
+	Vector osb.Vector3
+}
+
+// NewQuaternionRotateVectorOptions creates QuaternionRotateVectorOptions with its required fields populated.
+func NewQuaternionRotateVectorOptions(quaternion osb.Quaternion, vector osb.Vector3) QuaternionRotateVectorOptions {
+	return QuaternionRotateVectorOptions{Quaternion: quaternion, Vector: vector}
+}
+
+// Spherically interpolate between two quaternions.
+type QuaternionSlerpOptions struct {
+	// The quaternion at `t = 0`.
+	A osb.Quaternion
+	// The quaternion at `t = 1`.
+	B osb.Quaternion
+	// The interpolation factor.
+	T float64
+}
+
+// NewQuaternionSlerpOptions creates QuaternionSlerpOptions with its required fields populated.
+func NewQuaternionSlerpOptions(a osb.Quaternion, b osb.Quaternion, t float64) QuaternionSlerpOptions {
+	return QuaternionSlerpOptions{A: a, B: b, T: t}
+}
+
+// Convert a quaternion to a rotation matrix.
+type QuaternionToMatrixOptions struct {
+	// The quaternion to convert.
+	Quaternion osb.Quaternion
+}
+
+// NewQuaternionToMatrixOptions creates QuaternionToMatrixOptions with its required fields populated.
+func NewQuaternionToMatrixOptions(quaternion osb.Quaternion) QuaternionToMatrixOptions {
+	return QuaternionToMatrixOptions{Quaternion: quaternion}
+}
+
 // An integer random request (`min..max` with an exclusive upper bound).
 type RandomIntOptions struct {
 	// The exclusive upper bound.
@@ -5038,8 +5104,8 @@ type RandomIntOptions struct {
 }
 
 // NewRandomIntOptions creates RandomIntOptions with its required fields populated.
-func NewRandomIntOptions(max int64, min int64) RandomIntOptions {
-	return RandomIntOptions{Max: max, Min: min}
+func NewRandomIntOptions(min int64, max int64) RandomIntOptions {
+	return RandomIntOptions{Min: min, Max: max}
 }
 
 // A deterministic random request.
@@ -5051,8 +5117,8 @@ type RandomOptions struct {
 }
 
 // NewRandomOptions creates RandomOptions with its required fields populated.
-func NewRandomOptions(max float64, min float64) RandomOptions {
-	return RandomOptions{Max: max, Min: min}
+func NewRandomOptions(min float64, max float64) RandomOptions {
+	return RandomOptions{Min: min, Max: max}
 }
 
 // Set the deterministic RNG seed.
@@ -5122,8 +5188,8 @@ type Scene2dAddChildOptions struct {
 }
 
 // NewScene2dAddChildOptions creates Scene2dAddChildOptions with its required fields populated.
-func NewScene2dAddChildOptions(child osb.Node2dChild, scene osb.Scene2d) Scene2dAddChildOptions {
-	return Scene2dAddChildOptions{Child: child, Scene: scene}
+func NewScene2dAddChildOptions(scene osb.Scene2d, child osb.Node2dChild) Scene2dAddChildOptions {
+	return Scene2dAddChildOptions{Scene: scene, Child: child}
 }
 
 // A `Scene2d.addChildren` request: append several children to a scene's root.
@@ -5135,8 +5201,8 @@ type Scene2dAddChildrenOptions struct {
 }
 
 // NewScene2dAddChildrenOptions creates Scene2dAddChildrenOptions with its required fields populated.
-func NewScene2dAddChildrenOptions(children []osb.Node2dChild, scene osb.Scene2d) Scene2dAddChildrenOptions {
-	return Scene2dAddChildrenOptions{Children: children, Scene: scene}
+func NewScene2dAddChildrenOptions(scene osb.Scene2d, children []osb.Node2dChild) Scene2dAddChildrenOptions {
+	return Scene2dAddChildrenOptions{Scene: scene, Children: children}
 }
 
 // Wire request for `Scene2d.addTimeline` with its payload fields.
@@ -5150,7 +5216,7 @@ func NewScene2dAddTimelineOptions(timeline osb.TimelineContext) Scene2dAddTimeli
 	return Scene2dAddTimelineOptions{Timeline: timeline}
 }
 
-// Update a 2D scene's state and flags.
+// Set a 2D scene's static configuration and return its information.
 type Scene2dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
@@ -5221,8 +5287,8 @@ type Scene3dAddChildOptions struct {
 }
 
 // NewScene3dAddChildOptions creates Scene3dAddChildOptions with its required fields populated.
-func NewScene3dAddChildOptions(child osb.Node3dChild, scene osb.Scene3d) Scene3dAddChildOptions {
-	return Scene3dAddChildOptions{Child: child, Scene: scene}
+func NewScene3dAddChildOptions(scene osb.Scene3d, child osb.Node3dChild) Scene3dAddChildOptions {
+	return Scene3dAddChildOptions{Scene: scene, Child: child}
 }
 
 // A `Scene3d.addChildren` request: append several children to a scene's root list.
@@ -5234,8 +5300,8 @@ type Scene3dAddChildrenOptions struct {
 }
 
 // NewScene3dAddChildrenOptions creates Scene3dAddChildrenOptions with its required fields populated.
-func NewScene3dAddChildrenOptions(children []osb.Node3dChild, scene osb.Scene3d) Scene3dAddChildrenOptions {
-	return Scene3dAddChildrenOptions{Children: children, Scene: scene}
+func NewScene3dAddChildrenOptions(scene osb.Scene3d, children []osb.Node3dChild) Scene3dAddChildrenOptions {
+	return Scene3dAddChildrenOptions{Scene: scene, Children: children}
 }
 
 // Wire request for `Scene3d.addTimeline` with its payload fields.
@@ -5249,7 +5315,7 @@ func NewScene3dAddTimelineOptions(timeline osb.TimelineContext) Scene3dAddTimeli
 	return Scene3dAddTimelineOptions{Timeline: timeline}
 }
 
-// Update a 3D scene's state and flags.
+// Set a 3D scene's static configuration and return its information.
 type Scene3dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
@@ -5372,14 +5438,8 @@ func NewSimplifyOptions(points []osb.Vector2, tolerance float64) SimplifyOptions
 	return SimplifyOptions{Points: points, Tolerance: tolerance}
 }
 
-// Update a 2D sprite's state, flags and texture.
+// Set a 2D sprite's static configuration (the node configuration plus its texture).
 type Sprite2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -5388,10 +5448,6 @@ type Sprite2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5400,16 +5456,8 @@ type Sprite2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 	// The sprite texture path.
 	TexturePath *string
 }
@@ -5437,16 +5485,10 @@ func NewSprite2dCreateOptions(texturePath string) Sprite2dCreateOptions {
 	return Sprite2dCreateOptions{TexturePath: texturePath}
 }
 
-// Update a 3D sprite's state, flags and texture.
+// Set a 3D sprite's static configuration (the node configuration plus its texture).
 type Sprite3dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -5461,26 +5503,10 @@ type Sprite3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
@@ -5527,8 +5553,8 @@ type SpriteBoundsOptions struct {
 }
 
 // NewSpriteBoundsOptions creates SpriteBoundsOptions with its required fields populated.
-func NewSpriteBoundsOptions(size osb.Vector2, time float64) SpriteBoundsOptions {
-	return SpriteBoundsOptions{Size: size, Time: time}
+func NewSpriteBoundsOptions(time float64, size osb.Vector2) SpriteBoundsOptions {
+	return SpriteBoundsOptions{Time: time, Size: size}
 }
 
 // Clear commands of one kind on a sprite, optionally within a time range.
@@ -5586,8 +5612,8 @@ type SpriteGenerateOptions struct {
 }
 
 // NewSpriteGenerateOptions creates SpriteGenerateOptions with its required fields populated.
-func NewSpriteGenerateOptions(anchor []float64, bitmapSize osb.Vector2, context osb.ProjectionContext, outDir string, projection osb.SpriteProjection, sourcePath string) SpriteGenerateOptions {
-	return SpriteGenerateOptions{Anchor: anchor, BitmapSize: bitmapSize, Context: context, OutDir: outDir, Projection: projection, SourcePath: sourcePath}
+func NewSpriteGenerateOptions(context osb.ProjectionContext, sourcePath string, outDir string, anchor []float64, projection osb.SpriteProjection, bitmapSize osb.Vector2) SpriteGenerateOptions {
+	return SpriteGenerateOptions{Context: context, SourcePath: sourcePath, OutDir: outDir, Anchor: anchor, Projection: projection, BitmapSize: bitmapSize}
 }
 
 // Update a sprite's initial state, name or exclusion flag.
@@ -5629,6 +5655,21 @@ type SpriteNameOptions struct {
 // NewSpriteNameOptions creates SpriteNameOptions with its required fields populated.
 func NewSpriteNameOptions(name string) SpriteNameOptions {
 	return SpriteNameOptions{Name: name}
+}
+
+// A request to switch a sprite to another texture at a time with a hard cut.
+type SpriteSwitchTextureOptions struct {
+	// How long the old sprite keeps drawing after `time`, in milliseconds.
+	Overlap *float64
+	// The new texture path (relative to the mapset).
+	TexturePath string
+	// The switch time in milliseconds.
+	Time float64
+}
+
+// NewSpriteSwitchTextureOptions creates SpriteSwitchTextureOptions with its required fields populated.
+func NewSpriteSwitchTextureOptions(time float64, texturePath string) SpriteSwitchTextureOptions {
+	return SpriteSwitchTextureOptions{Time: time, TexturePath: texturePath}
 }
 
 // A sprite handle pair plus a sample time.
@@ -5709,8 +5750,8 @@ type StoryboardVideoOptions struct {
 }
 
 // NewStoryboardVideoOptions creates StoryboardVideoOptions with its required fields populated.
-func NewStoryboardVideoOptions(height int32, output string, resourceDir string, text string, width int32) StoryboardVideoOptions {
-	return StoryboardVideoOptions{Height: height, Output: output, ResourceDir: resourceDir, Text: text, Width: width}
+func NewStoryboardVideoOptions(text string, resourceDir string, output string, width int32, height int32) StoryboardVideoOptions {
+	return StoryboardVideoOptions{Text: text, ResourceDir: resourceDir, Output: output, Width: width, Height: height}
 }
 
 // A polyline stroking request.
@@ -5741,8 +5782,8 @@ type SubdivisionOptions struct {
 }
 
 // NewSubdivisionOptions creates SubdivisionOptions with its required fields populated.
-func NewSubdivisionOptions(anchor []float64, bitmapSize osb.Vector2, context osb.ProjectionContext, projection osb.SpriteProjection) SubdivisionOptions {
-	return SubdivisionOptions{Anchor: anchor, BitmapSize: bitmapSize, Context: context, Projection: projection}
+func NewSubdivisionOptions(context osb.ProjectionContext, anchor []float64, projection osb.SpriteProjection, bitmapSize osb.Vector2) SubdivisionOptions {
+	return SubdivisionOptions{Context: context, Anchor: anchor, Projection: projection, BitmapSize: bitmapSize}
 }
 
 // A text layout/plane request.
@@ -5756,8 +5797,36 @@ type TextLayoutOptions struct {
 }
 
 // NewTextLayoutOptions creates TextLayoutOptions with its required fields populated.
-func NewTextLayoutOptions(atlas osb.GlyphAtlas, text string) TextLayoutOptions {
-	return TextLayoutOptions{Atlas: atlas, Text: text}
+func NewTextLayoutOptions(text string, atlas osb.GlyphAtlas) TextLayoutOptions {
+	return TextLayoutOptions{Text: text, Atlas: atlas}
+}
+
+// A request to measure a text without rendering it.
+type TextMeasureOptions struct {
+	// The style.
+	Style *osb.TextStyle
+	// The text.
+	Text string
+}
+
+// NewTextMeasureOptions creates TextMeasureOptions with its required fields populated.
+func NewTextMeasureOptions(text string) TextMeasureOptions {
+	return TextMeasureOptions{Text: text}
+}
+
+// A request to render a whole text into one image.
+type TextRenderOptions struct {
+	// The output image path (its extension selects the format).
+	Output string
+	// The style.
+	Style *osb.TextStyle
+	// The text.
+	Text string
+}
+
+// NewTextRenderOptions creates TextRenderOptions with its required fields populated.
+func NewTextRenderOptions(text string, output string) TextRenderOptions {
+	return TextRenderOptions{Text: text, Output: output}
 }
 
 // A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -5769,6 +5838,55 @@ type TextRequestOptions struct {
 // NewTextRequestOptions creates TextRequestOptions with its required fields populated.
 func NewTextRequestOptions(text string) TextRequestOptions {
 	return TextRequestOptions{Text: text}
+}
+
+// A request to create a text style with defaults filled in.
+type TextStyleCreateOptions struct {
+	// How lines align inside the block.
+	Align *osb.TextAlign
+	// The fill color.
+	Color *osb.Color4
+	// The reading direction.
+	Direction *osb.TextDirection
+	// Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
+	Effects *osb.ImageOptions
+	// The font.
+	Font *osb.TextFont
+	// Extra space between characters in pixels (tracking).
+	LetterSpacing *float64
+	// The line height as a multiple of the font's natural line height.
+	LineHeight *float64
+	// Wrap horizontal lines longer than this many pixels at word boundaries.
+	MaxWidth *float64
+	// Transparent pixels around each rendered image, leaving room for effects.
+	Padding *int32
+	// The font size in pixels (the em height).
+	Size *float64
+	// Extra space added to whitespace characters in pixels.
+	WordSpacing *float64
+}
+
+// A request to render each unit of a text into its own cached image.
+type TextUnitsOptions struct {
+	// Reuse an existing image with the same content hash instead of re-rendering it.
+	Cache *bool
+	// Delete images in `directory` with `prefix` that this text no longer uses.
+	Cleanup *bool
+	// The output folder for the unit images.
+	Directory string
+	// The file name prefix of the unit images.
+	Prefix *string
+	// The style.
+	Style *osb.TextStyle
+	// The text.
+	Text string
+	// How the text is split.
+	Unit *osb.TextUnit
+}
+
+// NewTextUnitsOptions creates TextUnitsOptions with its required fields populated.
+func NewTextUnitsOptions(text string, directory string) TextUnitsOptions {
+	return TextUnitsOptions{Text: text, Directory: directory}
 }
 
 // A time query.
@@ -5793,8 +5911,8 @@ type TimelineAddOptions struct {
 }
 
 // NewTimelineAddOptions creates TimelineAddOptions with its required fields populated.
-func NewTimelineAddOptions(channel osb.Channel2d, timeline osb.TimelineTree) TimelineAddOptions {
-	return TimelineAddOptions{Channel: channel, Timeline: timeline}
+func NewTimelineAddOptions(timeline osb.TimelineTree, channel osb.Channel2d) TimelineAddOptions {
+	return TimelineAddOptions{Timeline: timeline, Channel: channel}
 }
 
 // Return every clip in a timeline tree in shared time coordinates.
@@ -5839,8 +5957,8 @@ type TimelineContextAddSceneOptions struct {
 }
 
 // NewTimelineContextAddSceneOptions creates TimelineContextAddSceneOptions with its required fields populated.
-func NewTimelineContextAddSceneOptions(scene osb.Scene, timeline osb.TimelineContext) TimelineContextAddSceneOptions {
-	return TimelineContextAddSceneOptions{Scene: scene, Timeline: timeline}
+func NewTimelineContextAddSceneOptions(timeline osb.TimelineContext, scene osb.Scene) TimelineContextAddSceneOptions {
+	return TimelineContextAddSceneOptions{Timeline: timeline, Scene: scene}
 }
 
 // Wire request for `TimelineContext.assignDifficulty` with its payload fields.
@@ -5856,8 +5974,8 @@ type TimelineContextAssignDifficultyOptions struct {
 }
 
 // NewTimelineContextAssignDifficultyOptions creates TimelineContextAssignDifficultyOptions with its required fields populated.
-func NewTimelineContextAssignDifficultyOptions(beatmap osb.Beatmap, timeline osb.TimelineContext) TimelineContextAssignDifficultyOptions {
-	return TimelineContextAssignDifficultyOptions{Beatmap: beatmap, Timeline: timeline}
+func NewTimelineContextAssignDifficultyOptions(timeline osb.TimelineContext, beatmap osb.Beatmap) TimelineContextAssignDifficultyOptions {
+	return TimelineContextAssignDifficultyOptions{Timeline: timeline, Beatmap: beatmap}
 }
 
 // Wire request for `TimelineContext.assignMapset` with its payload fields.
@@ -5871,8 +5989,8 @@ type TimelineContextAssignMapsetOptions struct {
 }
 
 // NewTimelineContextAssignMapsetOptions creates TimelineContextAssignMapsetOptions with its required fields populated.
-func NewTimelineContextAssignMapsetOptions(mapset osb.Mapset, timeline osb.TimelineContext) TimelineContextAssignMapsetOptions {
-	return TimelineContextAssignMapsetOptions{Mapset: mapset, Timeline: timeline}
+func NewTimelineContextAssignMapsetOptions(timeline osb.TimelineContext, mapset osb.Mapset) TimelineContextAssignMapsetOptions {
+	return TimelineContextAssignMapsetOptions{Timeline: timeline, Mapset: mapset}
 }
 
 // Wire request for `TimelineContext.create` with its payload fields.
@@ -5909,8 +6027,8 @@ type TimelineContextSelectDifficultyOptions struct {
 }
 
 // NewTimelineContextSelectDifficultyOptions creates TimelineContextSelectDifficultyOptions with its required fields populated.
-func NewTimelineContextSelectDifficultyOptions(difficulty string, timeline osb.TimelineContext) TimelineContextSelectDifficultyOptions {
-	return TimelineContextSelectDifficultyOptions{Difficulty: difficulty, Timeline: timeline}
+func NewTimelineContextSelectDifficultyOptions(timeline osb.TimelineContext, difficulty string) TimelineContextSelectDifficultyOptions {
+	return TimelineContextSelectDifficultyOptions{Timeline: timeline, Difficulty: difficulty}
 }
 
 // Wire request for `TimelineContext.selectMapset` with its payload fields.
@@ -5922,8 +6040,8 @@ type TimelineContextSelectMapsetOptions struct {
 }
 
 // NewTimelineContextSelectMapsetOptions creates TimelineContextSelectMapsetOptions with its required fields populated.
-func NewTimelineContextSelectMapsetOptions(name string, timeline osb.TimelineContext) TimelineContextSelectMapsetOptions {
-	return TimelineContextSelectMapsetOptions{Name: name, Timeline: timeline}
+func NewTimelineContextSelectMapsetOptions(timeline osb.TimelineContext, name string) TimelineContextSelectMapsetOptions {
+	return TimelineContextSelectMapsetOptions{Timeline: timeline, Name: name}
 }
 
 // A timeline context info query at a time.
@@ -5983,8 +6101,8 @@ type TimelineMergeOptions struct {
 }
 
 // NewTimelineMergeOptions creates TimelineMergeOptions with its required fields populated.
-func NewTimelineMergeOptions(other osb.TimelineTree, timeline osb.TimelineTree) TimelineMergeOptions {
-	return TimelineMergeOptions{Other: other, Timeline: timeline}
+func NewTimelineMergeOptions(timeline osb.TimelineTree, other osb.TimelineTree) TimelineMergeOptions {
+	return TimelineMergeOptions{Timeline: timeline, Other: other}
 }
 
 // Tile a timeline several times, optionally ping-ponging alternate copies.
@@ -6028,8 +6146,8 @@ type TimelineScaleOptions struct {
 }
 
 // NewTimelineScaleOptions creates TimelineScaleOptions with its required fields populated.
-func NewTimelineScaleOptions(factor float64, timeline osb.TimelineTree) TimelineScaleOptions {
-	return TimelineScaleOptions{Factor: factor, Timeline: timeline}
+func NewTimelineScaleOptions(timeline osb.TimelineTree, factor float64) TimelineScaleOptions {
+	return TimelineScaleOptions{Timeline: timeline, Factor: factor}
 }
 
 // Shift a timeline and its children by a delta in milliseconds.
@@ -6041,8 +6159,8 @@ type TimelineShiftOptions struct {
 }
 
 // NewTimelineShiftOptions creates TimelineShiftOptions with its required fields populated.
-func NewTimelineShiftOptions(delta float64, timeline osb.TimelineTree) TimelineShiftOptions {
-	return TimelineShiftOptions{Delta: delta, Timeline: timeline}
+func NewTimelineShiftOptions(timeline osb.TimelineTree, delta float64) TimelineShiftOptions {
+	return TimelineShiftOptions{Timeline: timeline, Delta: delta}
 }
 
 // Extract a sub-timeline over a time range and rebase it to zero.
@@ -6056,8 +6174,8 @@ type TimelineSliceOptions struct {
 }
 
 // NewTimelineSliceOptions creates TimelineSliceOptions with its required fields populated.
-func NewTimelineSliceOptions(start float64, timeline osb.TimelineTree) TimelineSliceOptions {
-	return TimelineSliceOptions{Start: start, Timeline: timeline}
+func NewTimelineSliceOptions(timeline osb.TimelineTree, start float64) TimelineSliceOptions {
+	return TimelineSliceOptions{Timeline: timeline, Start: start}
 }
 
 // Offset each clip in a timeline by an index times a step.
@@ -6069,8 +6187,8 @@ type TimelineStaggerOptions struct {
 }
 
 // NewTimelineStaggerOptions creates TimelineStaggerOptions with its required fields populated.
-func NewTimelineStaggerOptions(step float64, timeline osb.TimelineTree) TimelineStaggerOptions {
-	return TimelineStaggerOptions{Step: step, Timeline: timeline}
+func NewTimelineStaggerOptions(timeline osb.TimelineTree, step float64) TimelineStaggerOptions {
+	return TimelineStaggerOptions{Timeline: timeline, Step: step}
 }
 
 // Return a timeline's occupied start and end time, or null when empty.
@@ -6095,8 +6213,8 @@ type TimingTickOptions struct {
 }
 
 // NewTimingTickOptions creates TimingTickOptions with its required fields populated.
-func NewTimingTickOptions(endTime float64, snapDivisor int32, startTime float64) TimingTickOptions {
-	return TimingTickOptions{EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
+func NewTimingTickOptions(startTime float64, endTime float64, snapDivisor int32) TimingTickOptions {
+	return TimingTickOptions{StartTime: startTime, EndTime: endTime, SnapDivisor: snapDivisor}
 }
 
 // A runtime `Generator.timingTicks` request against the active beatmap.
@@ -6110,20 +6228,14 @@ type TimingTickSpanOptions struct {
 }
 
 // NewTimingTickSpanOptions creates TimingTickSpanOptions with its required fields populated.
-func NewTimingTickSpanOptions(endTime float64, snapDivisor int32, startTime float64) TimingTickSpanOptions {
-	return TimingTickSpanOptions{EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
+func NewTimingTickSpanOptions(startTime float64, endTime float64, snapDivisor int32) TimingTickSpanOptions {
+	return TimingTickSpanOptions{StartTime: startTime, EndTime: endTime, SnapDivisor: snapDivisor}
 }
 
-// Update a 2D triangle's state, flags and geometry.
+// Set a 2D triangle's static configuration and geometry.
 type Triangle2dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
-	// The initial anchor offset.
-	Anchor *osb.Vector2
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -6132,10 +6244,6 @@ type Triangle2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// Whether the object starts horizontally flipped.
-	FlipH *bool
-	// Whether the object starts vertically flipped.
-	FlipV *bool
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6144,18 +6252,10 @@ type Triangle2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
 	// The triangle point channels.
 	Points []osb.Channel2d
-	// The initial position.
-	Position *osb.Vector2
-	// The initial rotation in radians.
-	Rotation *float64
-	// The initial scale.
-	Scale *osb.Vector2
 	// The sprite texture path.
 	TexturePath *string
 }
@@ -6177,18 +6277,12 @@ func NewTriangle2dCreateOptions(texturePath string) Triangle2dCreateOptions {
 	return Triangle2dCreateOptions{TexturePath: texturePath}
 }
 
-// Update a 3D triangle's state, flags and geometry.
+// Set a 3D triangle's static configuration and geometry.
 type Triangle3dConfigureOptions struct {
-	// Whether the sprite starts additive.
-	Additive *bool
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The initial tint color.
-	Color *osb.Color4
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
-	// The object dimensions.
-	Dimensions *osb.Vector3
 	// Whether depth-of-field processing is disabled.
 	DofDisabled *bool
 	// The active depth-of-field level.
@@ -6203,28 +6297,12 @@ type Triangle3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The initial opacity in `0..=1`.
-	Opacity *float64
-	// The orientation quaternion.
-	Orientation *osb.Vector4
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The triangle point channels.
 	Points [][]osb.Keyframe3
-	// The initial position.
-	Position *osb.Vector3
-	// The initial rotation.
-	Rotation *osb.Vector3
-	// The independent X rotation.
-	RotationX *float64
-	// The independent Y rotation.
-	RotationY *float64
-	// The independent Z rotation.
-	RotationZ *float64
-	// The initial scale.
-	Scale *osb.Vector3
 	// The child ordering strategy.
 	Sorter *osb.SorterType
 	// The sort key used by index sorters.
@@ -6250,6 +6328,404 @@ type Triangle3dCreateOptions struct {
 // NewTriangle3dCreateOptions creates Triangle3dCreateOptions with its required fields populated.
 func NewTriangle3dCreateOptions(texturePath string) Triangle3dCreateOptions {
 	return Triangle3dCreateOptions{TexturePath: texturePath}
+}
+
+// Add two 2D vectors.
+type Vector2AddOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2AddOptions creates Vector2AddOptions with its required fields populated.
+func NewVector2AddOptions(a osb.Vector2, b osb.Vector2) Vector2AddOptions {
+	return Vector2AddOptions{A: a, B: b}
+}
+
+// Return the distance between two 2D vectors.
+type Vector2DistanceOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2DistanceOptions creates Vector2DistanceOptions with its required fields populated.
+func NewVector2DistanceOptions(a osb.Vector2, b osb.Vector2) Vector2DistanceOptions {
+	return Vector2DistanceOptions{A: a, B: b}
+}
+
+// Compute the dot product of two 2D vectors.
+type Vector2DotOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2DotOptions creates Vector2DotOptions with its required fields populated.
+func NewVector2DotOptions(a osb.Vector2, b osb.Vector2) Vector2DotOptions {
+	return Vector2DotOptions{A: a, B: b}
+}
+
+// Return the length of a 2D vector.
+type Vector2LengthOptions struct {
+	// The input vector.
+	Value osb.Vector2
+}
+
+// NewVector2LengthOptions creates Vector2LengthOptions with its required fields populated.
+func NewVector2LengthOptions(value osb.Vector2) Vector2LengthOptions {
+	return Vector2LengthOptions{Value: value}
+}
+
+// Return the squared length of a 2D vector.
+type Vector2LengthSquaredOptions struct {
+	// The input vector.
+	Value osb.Vector2
+}
+
+// NewVector2LengthSquaredOptions creates Vector2LengthSquaredOptions with its required fields populated.
+func NewVector2LengthSquaredOptions(value osb.Vector2) Vector2LengthSquaredOptions {
+	return Vector2LengthSquaredOptions{Value: value}
+}
+
+// Linearly interpolate between two 2D vectors.
+type Vector2LerpOptions struct {
+	// The vector at `t = 0`.
+	A osb.Vector2
+	// The vector at `t = 1`.
+	B osb.Vector2
+	// The interpolation factor.
+	T float64
+}
+
+// NewVector2LerpOptions creates Vector2LerpOptions with its required fields populated.
+func NewVector2LerpOptions(a osb.Vector2, b osb.Vector2, t float64) Vector2LerpOptions {
+	return Vector2LerpOptions{A: a, B: b, T: t}
+}
+
+// Return the component-wise maximum of two 2D vectors.
+type Vector2MaxOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2MaxOptions creates Vector2MaxOptions with its required fields populated.
+func NewVector2MaxOptions(a osb.Vector2, b osb.Vector2) Vector2MaxOptions {
+	return Vector2MaxOptions{A: a, B: b}
+}
+
+// Return the component-wise minimum of two 2D vectors.
+type Vector2MinOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2MinOptions creates Vector2MinOptions with its required fields populated.
+func NewVector2MinOptions(a osb.Vector2, b osb.Vector2) Vector2MinOptions {
+	return Vector2MinOptions{A: a, B: b}
+}
+
+// Multiply two 2D vectors component-wise.
+type Vector2MultiplyOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2MultiplyOptions creates Vector2MultiplyOptions with its required fields populated.
+func NewVector2MultiplyOptions(a osb.Vector2, b osb.Vector2) Vector2MultiplyOptions {
+	return Vector2MultiplyOptions{A: a, B: b}
+}
+
+// Negate a 2D vector.
+type Vector2NegateOptions struct {
+	// The vector to negate.
+	Value osb.Vector2
+}
+
+// NewVector2NegateOptions creates Vector2NegateOptions with its required fields populated.
+func NewVector2NegateOptions(value osb.Vector2) Vector2NegateOptions {
+	return Vector2NegateOptions{Value: value}
+}
+
+// Normalize a 2D vector to unit length.
+type Vector2NormalizeOptions struct {
+	// The vector to normalize.
+	Value osb.Vector2
+}
+
+// NewVector2NormalizeOptions creates Vector2NormalizeOptions with its required fields populated.
+func NewVector2NormalizeOptions(value osb.Vector2) Vector2NormalizeOptions {
+	return Vector2NormalizeOptions{Value: value}
+}
+
+// Return a 2D vector rotated 90 degrees counter-clockwise.
+type Vector2PerpendicularOptions struct {
+	// The input vector.
+	Value osb.Vector2
+}
+
+// NewVector2PerpendicularOptions creates Vector2PerpendicularOptions with its required fields populated.
+func NewVector2PerpendicularOptions(value osb.Vector2) Vector2PerpendicularOptions {
+	return Vector2PerpendicularOptions{Value: value}
+}
+
+// Reflect a 2D vector about a normal.
+type Vector2ReflectOptions struct {
+	// The reflection normal.
+	Normal osb.Vector2
+	// The vector to reflect.
+	Vector osb.Vector2
+}
+
+// NewVector2ReflectOptions creates Vector2ReflectOptions with its required fields populated.
+func NewVector2ReflectOptions(vector osb.Vector2, normal osb.Vector2) Vector2ReflectOptions {
+	return Vector2ReflectOptions{Vector: vector, Normal: normal}
+}
+
+// Scale a 2D vector by a scalar.
+type Vector2ScaleOptions struct {
+	// The scale factor.
+	Factor float64
+	// The vector to scale.
+	Value osb.Vector2
+}
+
+// NewVector2ScaleOptions creates Vector2ScaleOptions with its required fields populated.
+func NewVector2ScaleOptions(value osb.Vector2, factor float64) Vector2ScaleOptions {
+	return Vector2ScaleOptions{Value: value, Factor: factor}
+}
+
+// Subtract two 2D vectors.
+type Vector2SubtractOptions struct {
+	// The first 2D vector.
+	A osb.Vector2
+	// The second 2D vector.
+	B osb.Vector2
+}
+
+// NewVector2SubtractOptions creates Vector2SubtractOptions with its required fields populated.
+func NewVector2SubtractOptions(a osb.Vector2, b osb.Vector2) Vector2SubtractOptions {
+	return Vector2SubtractOptions{A: a, B: b}
+}
+
+// Add two 3D vectors.
+type Vector3AddOptions struct {
+	// The first 3D vector.
+	A osb.Vector3
+	// The second 3D vector.
+	B osb.Vector3
+}
+
+// NewVector3AddOptions creates Vector3AddOptions with its required fields populated.
+func NewVector3AddOptions(a osb.Vector3, b osb.Vector3) Vector3AddOptions {
+	return Vector3AddOptions{A: a, B: b}
+}
+
+// Compute the cross product of two 3D vectors.
+type Vector3CrossOptions struct {
+	// The first 3D vector.
+	A osb.Vector3
+	// The second 3D vector.
+	B osb.Vector3
+}
+
+// NewVector3CrossOptions creates Vector3CrossOptions with its required fields populated.
+func NewVector3CrossOptions(a osb.Vector3, b osb.Vector3) Vector3CrossOptions {
+	return Vector3CrossOptions{A: a, B: b}
+}
+
+// Compute the dot product of two 3D vectors.
+type Vector3DotOptions struct {
+	// The first 3D vector.
+	A osb.Vector3
+	// The second 3D vector.
+	B osb.Vector3
+}
+
+// NewVector3DotOptions creates Vector3DotOptions with its required fields populated.
+func NewVector3DotOptions(a osb.Vector3, b osb.Vector3) Vector3DotOptions {
+	return Vector3DotOptions{A: a, B: b}
+}
+
+// Return the length of a 3D vector.
+type Vector3LengthOptions struct {
+	// The input vector.
+	Value osb.Vector3
+}
+
+// NewVector3LengthOptions creates Vector3LengthOptions with its required fields populated.
+func NewVector3LengthOptions(value osb.Vector3) Vector3LengthOptions {
+	return Vector3LengthOptions{Value: value}
+}
+
+// Linearly interpolate between two 3D vectors.
+type Vector3LerpOptions struct {
+	// The vector at `t = 0`.
+	A osb.Vector3
+	// The vector at `t = 1`.
+	B osb.Vector3
+	// The interpolation factor.
+	T float64
+}
+
+// NewVector3LerpOptions creates Vector3LerpOptions with its required fields populated.
+func NewVector3LerpOptions(a osb.Vector3, b osb.Vector3, t float64) Vector3LerpOptions {
+	return Vector3LerpOptions{A: a, B: b, T: t}
+}
+
+// Multiply two 3D vectors component-wise.
+type Vector3MultiplyOptions struct {
+	// The first 3D vector.
+	A osb.Vector3
+	// The second 3D vector.
+	B osb.Vector3
+}
+
+// NewVector3MultiplyOptions creates Vector3MultiplyOptions with its required fields populated.
+func NewVector3MultiplyOptions(a osb.Vector3, b osb.Vector3) Vector3MultiplyOptions {
+	return Vector3MultiplyOptions{A: a, B: b}
+}
+
+// Negate a 3D vector.
+type Vector3NegateOptions struct {
+	// The vector to negate.
+	Value osb.Vector3
+}
+
+// NewVector3NegateOptions creates Vector3NegateOptions with its required fields populated.
+func NewVector3NegateOptions(value osb.Vector3) Vector3NegateOptions {
+	return Vector3NegateOptions{Value: value}
+}
+
+// Normalize a 3D vector to unit length.
+type Vector3NormalizeOptions struct {
+	// The vector to normalize.
+	Value osb.Vector3
+}
+
+// NewVector3NormalizeOptions creates Vector3NormalizeOptions with its required fields populated.
+func NewVector3NormalizeOptions(value osb.Vector3) Vector3NormalizeOptions {
+	return Vector3NormalizeOptions{Value: value}
+}
+
+// Scale a 3D vector by a scalar.
+type Vector3ScaleOptions struct {
+	// The scale factor.
+	Factor float64
+	// The vector to scale.
+	Value osb.Vector3
+}
+
+// NewVector3ScaleOptions creates Vector3ScaleOptions with its required fields populated.
+func NewVector3ScaleOptions(value osb.Vector3, factor float64) Vector3ScaleOptions {
+	return Vector3ScaleOptions{Value: value, Factor: factor}
+}
+
+// Subtract two 3D vectors.
+type Vector3SubtractOptions struct {
+	// The first 3D vector.
+	A osb.Vector3
+	// The second 3D vector.
+	B osb.Vector3
+}
+
+// NewVector3SubtractOptions creates Vector3SubtractOptions with its required fields populated.
+func NewVector3SubtractOptions(a osb.Vector3, b osb.Vector3) Vector3SubtractOptions {
+	return Vector3SubtractOptions{A: a, B: b}
+}
+
+// Return the XY components of a 3D vector.
+type Vector3XyOptions struct {
+	// The input vector.
+	Value osb.Vector3
+}
+
+// NewVector3XyOptions creates Vector3XyOptions with its required fields populated.
+func NewVector3XyOptions(value osb.Vector3) Vector3XyOptions {
+	return Vector3XyOptions{Value: value}
+}
+
+// Add two 4D vectors.
+type Vector4AddOptions struct {
+	// The first 4D vector.
+	A osb.Vector4
+	// The second 4D vector.
+	B osb.Vector4
+}
+
+// NewVector4AddOptions creates Vector4AddOptions with its required fields populated.
+func NewVector4AddOptions(a osb.Vector4, b osb.Vector4) Vector4AddOptions {
+	return Vector4AddOptions{A: a, B: b}
+}
+
+// Compute the dot product of two 4D vectors.
+type Vector4DotOptions struct {
+	// The first 4D vector.
+	A osb.Vector4
+	// The second 4D vector.
+	B osb.Vector4
+}
+
+// NewVector4DotOptions creates Vector4DotOptions with its required fields populated.
+func NewVector4DotOptions(a osb.Vector4, b osb.Vector4) Vector4DotOptions {
+	return Vector4DotOptions{A: a, B: b}
+}
+
+// Return the length of a 4D vector.
+type Vector4LengthOptions struct {
+	// The input vector.
+	Value osb.Vector4
+}
+
+// NewVector4LengthOptions creates Vector4LengthOptions with its required fields populated.
+func NewVector4LengthOptions(value osb.Vector4) Vector4LengthOptions {
+	return Vector4LengthOptions{Value: value}
+}
+
+// Normalize a 4D vector to unit length.
+type Vector4NormalizeOptions struct {
+	// The vector to normalize.
+	Value osb.Vector4
+}
+
+// NewVector4NormalizeOptions creates Vector4NormalizeOptions with its required fields populated.
+func NewVector4NormalizeOptions(value osb.Vector4) Vector4NormalizeOptions {
+	return Vector4NormalizeOptions{Value: value}
+}
+
+// Scale a 4D vector by a scalar.
+type Vector4ScaleOptions struct {
+	// The scale factor.
+	Factor float64
+	// The vector to scale.
+	Value osb.Vector4
+}
+
+// NewVector4ScaleOptions creates Vector4ScaleOptions with its required fields populated.
+func NewVector4ScaleOptions(value osb.Vector4, factor float64) Vector4ScaleOptions {
+	return Vector4ScaleOptions{Value: value, Factor: factor}
+}
+
+// Subtract two 4D vectors.
+type Vector4SubtractOptions struct {
+	// The first 4D vector.
+	A osb.Vector4
+	// The second 4D vector.
+	B osb.Vector4
+}
+
+// NewVector4SubtractOptions creates Vector4SubtractOptions with its required fields populated.
+func NewVector4SubtractOptions(a osb.Vector4, b osb.Vector4) Vector4SubtractOptions {
+	return Vector4SubtractOptions{A: a, B: b}
 }
 
 // Wire request for `World.addCamera` with its payload fields.
@@ -6291,8 +6767,6 @@ type WorldCreateOptions struct {
 	Children []osb.Node3d
 	// World-root tint keyframes applied to elements in the world.
 	Color []osb.Keyframe4
-	// Optionally create an initial empty scene of this dimension in the world.
-	Kind *osb.DimensionKind
 	// An optional label for the world.
 	Name *string
 	// World-root opacity keyframes applied to elements in the world.

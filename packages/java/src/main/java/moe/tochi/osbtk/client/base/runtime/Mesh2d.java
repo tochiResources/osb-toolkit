@@ -6,7 +6,6 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Mesh2dConfigureRequest;
 import moe.tochi.osbtk.model.Mesh2dInfo;
 import moe.tochi.osbtk.model.Mesh2dRotationFlipRequest;
@@ -90,37 +89,28 @@ public abstract class Mesh2d extends Sprite2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d mesh's state and geometry and return its information.
+     * Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D mesh's state, flags and geometry.
+     * @param options Set a 2D mesh's static configuration and geometry.
      *
-     * @return Configure the 2d mesh's state and geometry and return its information.
+     * @return Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Mesh2dInfo configure(Mesh2dConfigureOptions options) throws ApiException {
         return api.configure(new Mesh2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
             .faces(options.faces)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .materials(options.materials)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
             .origin(options.origin)
             .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .texturePath(options.texturePath)
             .vertices(options.vertices));
     }
@@ -222,12 +212,12 @@ public abstract class Mesh2d extends Sprite2d implements AutoCloseable {
      * Flip the rotation of a 2d mesh state.
      *
      * @param state The state to update.
-     * @param flip Whether to negate the rotation.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return Flip the rotation of a 2d mesh state.
      */
-    public moe.tochi.osbtk.model.Object2dState rotationFlip(Object2dState state, Boolean flip) throws ApiException {
-        return rotationFlip(Mesh2dRotationFlipOptions.builder().state(state).flip(flip).build());
+    public moe.tochi.osbtk.model.Object2dState rotationFlip(Object2dState state, Mesh2dRotationFlipOptions.Builder options) throws ApiException {
+        return rotationFlip(options.state(state).build());
     }
 
     /**

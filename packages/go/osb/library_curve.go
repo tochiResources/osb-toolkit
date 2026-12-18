@@ -39,7 +39,7 @@ func (curveLib) BoundingBox(curve CurveSpec) (*Box2, error) {
 // Simplify simplifies a polyline with the Douglas-Peucker algorithm.
 func (curveLib) Simplify(points []Vector2, tolerance float64) (*PointListResult, error) {
 	return decodeBridge[*PointListResult](map[string]any{
-		"op": "Parsing.simplify", "points": points, "tolerance": tolerance,
+		"op": "Curve.simplify", "points": points, "tolerance": tolerance,
 	})
 }
 

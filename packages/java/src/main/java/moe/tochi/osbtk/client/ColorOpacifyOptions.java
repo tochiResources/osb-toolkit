@@ -25,9 +25,9 @@ public final class ColorOpacifyOptions {
     /**
      * Creates options for `ColorOpacifyOptions` with positional values.
      */
-    public ColorOpacifyOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorOpacifyOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

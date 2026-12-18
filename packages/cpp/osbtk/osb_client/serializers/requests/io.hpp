@@ -7,6 +7,47 @@
 
 namespace osbtk::osb_client {
 
+inline std::string request_json(const ExportOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ExportOsuOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ExportStoryboardOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    add("storyboard", json(value.storyboard));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoTransferOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -45,6 +86,34 @@ inline std::string request_json(const IoWriteTextOptions& value) {
     };
     add("content", sdk::detail::quote(value.content));
     add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const OszExportOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("output", sdk::detail::quote(value.output));
+    add("files", json(value.files));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const OszImportOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    add("outputDir", sdk::detail::quote(value.output_dir));
     body += "}";
     return body;
 }

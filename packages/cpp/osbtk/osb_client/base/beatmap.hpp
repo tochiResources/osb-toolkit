@@ -49,7 +49,7 @@ public:
     double difficulty_range(const DifficultyRangeOptions& options);
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-    double difficulty_range(double difficulty, double max, double mid, double min);
+    double difficulty_range(double difficulty, double min, double mid, double max);
 
     /// Return the number of hit objects in the beatmap.
     double hit_object_count();
@@ -73,7 +73,7 @@ public:
     Json timing_ticks(const TimingTickOptions& options);
 
     /// Generate snap ticks across a time range using the beatmap's timing points.
-    Json timing_ticks(double end_time, int snap_divisor, double start_time);
+    Json timing_ticks(double start_time, double end_time, int snap_divisor);
 
     /// Update the beatmap runtime value's metadata fields and return it.
     Beatmap configure(const BeatmapConfigureOptions& options);

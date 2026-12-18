@@ -8,12 +8,26 @@ namespace osbtk::osb_client {
 class Beatmap;
 /// Forward declaration of the public `ControlPoint` client.
 class ControlPoint;
+/// Forward declaration of the public `StoryboardObjectGenerator` client.
+class StoryboardObjectGenerator;
 /// Forward declaration of the public `World` client.
 class World;
+/// Forward declaration of the public `Layer2d` client.
+class Layer2d;
+/// Forward declaration of the public `Layer3d` client.
+class Layer3d;
+/// Forward declaration of the public `World2d` client.
+class World2d;
+/// Forward declaration of the public `World3d` client.
+class World3d;
 /// Forward declaration of the public `Object2d` client.
 class Object2d;
+/// Forward declaration of the public `StoryboardObjectScene2d` client.
+class StoryboardObjectScene2d;
 /// Forward declaration of the public `Object3d` client.
 class Object3d;
+/// Forward declaration of the public `StoryboardObjectScene3d` client.
+class StoryboardObjectScene3d;
 /// Forward declaration of the public `Node2d` client.
 class Node2d;
 /// Forward declaration of the public `Node3d` client.

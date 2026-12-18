@@ -81,6 +81,10 @@ public class Generator : GeneratorBase, IDisposable
                 return global::tochiRes.osbTK.Client.Runtime.Camera3d.CreateClient(ClientConfiguration, value);
             case "ControlPoint":
                 return global::tochiRes.osbTK.Client.Runtime.ControlPoint.CreateClient(ClientConfiguration, value);
+            case "Layer2d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
+            case "Layer3d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer3d.CreateClient(ClientConfiguration, value);
             case "Line2d":
                 return global::tochiRes.osbTK.Client.Runtime.Line2d.CreateClient(ClientConfiguration, value);
             case "Line3d":
@@ -105,12 +109,22 @@ public class Generator : GeneratorBase, IDisposable
                 return global::tochiRes.osbTK.Client.Runtime.Sprite2d.CreateClient(ClientConfiguration, value);
             case "Sprite3d":
                 return global::tochiRes.osbTK.Client.Runtime.Sprite3d.CreateClient(ClientConfiguration, value);
+            case "StoryboardObjectGenerator":
+                return global::tochiRes.osbTK.Client.Runtime.StoryboardObjectGenerator.CreateClient(ClientConfiguration, value);
+            case "StoryboardObjectScene2d":
+                return global::tochiRes.osbTK.Client.Runtime.StoryboardObjectScene2d.CreateClient(ClientConfiguration, value);
+            case "StoryboardObjectScene3d":
+                return global::tochiRes.osbTK.Client.Runtime.StoryboardObjectScene3d.CreateClient(ClientConfiguration, value);
             case "Triangle2d":
                 return global::tochiRes.osbTK.Client.Runtime.Triangle2d.CreateClient(ClientConfiguration, value);
             case "Triangle3d":
                 return global::tochiRes.osbTK.Client.Runtime.Triangle3d.CreateClient(ClientConfiguration, value);
             case "World":
                 return global::tochiRes.osbTK.Client.Runtime.World.CreateClient(ClientConfiguration, value);
+            case "World2d":
+                return global::tochiRes.osbTK.Client.Runtime.World2d.CreateClient(ClientConfiguration, value);
+            case "World3d":
+                return global::tochiRes.osbTK.Client.Runtime.World3d.CreateClient(ClientConfiguration, value);
             default:
                 throw new ArgumentException($"Unknown runtime value client: {tag}", nameof(tag));
         }

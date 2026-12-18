@@ -181,7 +181,7 @@ public:
             body += vec(points[index]);
         }
         body += "],\"tolerance\":" + detail::number(tolerance) + "}";
-        return parse_points(call("Parsing.simplify", body));
+        return parse_points(call("Curve.simplify", body));
     }
 
     /// The unit normal at `t`.

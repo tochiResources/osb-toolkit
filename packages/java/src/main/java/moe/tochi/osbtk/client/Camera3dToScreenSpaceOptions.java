@@ -32,10 +32,10 @@ public final class Camera3dToScreenSpaceOptions {
     /**
      * Creates options for `Camera3dToScreenSpaceOptions` with positional values.
      */
-    public Camera3dToScreenSpaceOptions(Camera3dState camera, Vector3 point, Matrix4 transform) {
+    public Camera3dToScreenSpaceOptions(Camera3dState camera, Matrix4 transform, Vector3 point) {
         java.util.Objects.requireNonNull(camera, "camera");
-        java.util.Objects.requireNonNull(point, "point");
         java.util.Objects.requireNonNull(transform, "transform");
+        java.util.Objects.requireNonNull(point, "point");
         this.camera = camera;
         this.point = point;
         this.transform = transform;

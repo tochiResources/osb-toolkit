@@ -43,21 +43,18 @@ class Scene3d(Scene3dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
-        if tag == "Animation3d":
-            from osbtk.client.runtime.storyboard.animation3d import Animation3dImpl
-            return Animation3dImpl(self._configuration, value)
         if tag == "Camera2d":
             from osbtk.client.runtime.scene.camera2d import Camera2dImpl
             return Camera2dImpl(self._configuration, value)
         if tag == "Camera3d":
             from osbtk.client.runtime.scene.camera3d import Camera3dImpl
             return Camera3dImpl(self._configuration, value)
-        if tag == "Line3d":
-            from osbtk.client.runtime.storyboard.line3d import Line3dImpl
-            return Line3dImpl(self._configuration, value)
-        if tag == "Mesh3d":
-            from osbtk.client.runtime.storyboard.mesh3d import Mesh3dImpl
-            return Mesh3dImpl(self._configuration, value)
+        if tag == "Layer2d":
+            from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
+            return Layer2dImpl(self._configuration, value)
+        if tag == "Layer3d":
+            from osbtk.client.runtime.storyboard.layer3d import Layer3dImpl
+            return Layer3dImpl(self._configuration, value)
         if tag == "Node3d":
             from osbtk.client.runtime.storyboard.node3d import Node3dImpl
             return Node3dImpl(self._configuration, value)
@@ -66,12 +63,6 @@ class Scene3d(Scene3dBase):
             return Object3dImpl(self._configuration, value)
         if tag == "Scene3d":
             return Scene3dImpl(configuration=self._configuration, value=value)
-        if tag == "Sprite3d":
-            from osbtk.client.runtime.storyboard.sprite3d import Sprite3dImpl
-            return Sprite3dImpl(self._configuration, value)
-        if tag == "Triangle3d":
-            from osbtk.client.runtime.storyboard.triangle3d import Triangle3dImpl
-            return Triangle3dImpl(self._configuration, value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")
 
 

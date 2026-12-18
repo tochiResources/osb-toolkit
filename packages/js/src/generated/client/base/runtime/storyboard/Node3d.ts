@@ -19,8 +19,8 @@ import type { StoryboardCommandKind } from '../../../../models/command/Storyboar
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
-import type { Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dConfigureOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import type { Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dToggleCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
+import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dConfigureOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dToggleCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
@@ -54,152 +54,83 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @returns Append an additive-blend parameter command to the 3d node.
+     * @param time The time the toggle starts in milliseconds.
+     *
+     * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(): Promise<void>;
+    async additive(time: number): Promise<void>;
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      *
-     * @returns Append an additive-blend parameter command to the 3d node.
+     * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(easing: CommandEasing): Promise<void>;
+    async additive(startTime: number, endTime: number): Promise<void>;
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append an additive-blend parameter command to the 3d node.
+     * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(easing: CommandEasing, startTime: number): Promise<void>;
+    async additive(options: Node3dToggleCommandOptions): Promise<void>;
     /**
-     * Append an additive-blend parameter command to the 3d node.
+     * Toggle additive blending on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append an additive-blend parameter command to the 3d node.
+     * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(options: Node3dParameterCommandOptions): Promise<void>;
-    /**
-     * Append an additive-blend parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append an additive-blend parameter command to the 3d node.
-     */
-    async additive(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['additive']>[0]), object: this.value } as Parameters<Node3dAPI['additive']>[0]);
+    async additive(...args: unknown[]): Promise<void> {
+        const options: Node3dToggleCommandOptions =
+            args.length === 1 && isNode3dToggleCommandOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ startTime: args[0], endTime: args[0] } as Node3dToggleCommandOptions)
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[1] } as Node3dToggleCommandOptions)
+            : (() => {
+                  throw new TypeError(`additive: unsupported arguments`);
+              })();
+        await new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]);
     }
 
     /**
      * Append an anchor command to the 3d node.
      *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param anchor The starting vector value.
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(easing: CommandEasing): Promise<void>;
+    async anchor(time: number, anchor: Vector3): Promise<void>;
     /**
      * Append an anchor command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(easing: CommandEasing, startTime: number): Promise<void>;
+    async anchor(startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): Promise<void>;
     /**
      * Append an anchor command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchor The starting vector value.
+     * @param endAnchor The ending vector value.
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append an anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     *
-     * @returns Append an anchor command to the 3d node.
-     */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): Promise<void>;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -215,69 +146,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+    async anchor(...args: unknown[]): Promise<void> {
+        const options: Node3dVectorCommandOptions =
+            args.length === 1 && isNode3dVectorCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dVectorCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dVectorCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dVectorCommandOptions)
+            : (() => {
+                  throw new TypeError(`anchor: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
     }
 
     /**
      * Append an X-axis anchor command to the 3d node.
      *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param anchorX The starting scalar value.
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(easing: CommandEasing): Promise<void>;
+    async anchorX(time: number, anchorX: number): Promise<void>;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(easing: CommandEasing, startTime: number): Promise<void>;
+    async anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorX The starting scalar value.
+     * @param endAnchorX The ending scalar value.
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis anchor command to the 3d node.
-     */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -293,69 +209,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async anchorX(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`anchorX: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
     }
 
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param anchorY The starting scalar value.
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(easing: CommandEasing): Promise<void>;
+    async anchorY(time: number, anchorY: number): Promise<void>;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(easing: CommandEasing, startTime: number): Promise<void>;
+    async anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorY The starting scalar value.
+     * @param endAnchorY The ending scalar value.
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis anchor command to the 3d node.
-     */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -371,69 +272,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async anchorY(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`anchorY: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
     }
 
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param anchorZ The starting scalar value.
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(easing: CommandEasing): Promise<void>;
+    async anchorZ(time: number, anchorZ: number): Promise<void>;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(easing: CommandEasing, startTime: number): Promise<void>;
+    async anchorZ(startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): Promise<void>;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startAnchorZ The starting scalar value.
+     * @param endAnchorZ The ending scalar value.
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis anchor command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis anchor command to the 3d node.
-     */
-    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): Promise<void>;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -449,10 +335,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async anchorZ(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`anchorZ: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
     }
 
@@ -474,32 +369,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * Remove all commands from the 3d node.
      *
      * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
+     * @param options The remaining options (`fromTime`, `kind`, `toTime`).
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Remove all commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     *
-     * @returns Remove all commands from the 3d node.
-     */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, kind: StoryboardCommandKind | null): Promise<boolean>;
-    /**
-     * Remove all commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     * @param toTime The range end in milliseconds.
-     *
-     * @returns Remove all commands from the 3d node.
-     */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, kind: StoryboardCommandKind | null, toTime: number | null): Promise<boolean>;
+    async clearAllCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): Promise<boolean>;
     /**
      * Remove all commands from the 3d node.
      *
@@ -515,10 +389,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(optionsOrCleanCut?: Node3dClearOptions | boolean | null, fromTime?: number | null, kind?: StoryboardCommandKind | null, toTime?: number | null): Promise<boolean> {
-        const options: Node3dClearOptions = isNode3dClearOptions(optionsOrCleanCut)
-            ? optionsOrCleanCut
-            : ({ cleanCut: optionsOrCleanCut, fromTime: fromTime, kind: kind, toTime: toTime } as Node3dClearOptions);
+    async clearAllCommands(...args: unknown[]): Promise<boolean> {
+        const options: Node3dClearOptions =
+            args.length === 1 && isNode3dClearOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dClearOptions)
+            : args.length === 1
+            ? ({ cleanCut: args[0] } as Node3dClearOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), cleanCut: args[0] } as Node3dClearOptions)
+            : (() => {
+                  throw new TypeError(`clearAllCommands: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearAllCommands']>[0])).value;
     }
 
@@ -540,32 +423,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * Clear matching commands from the 3d node.
      *
      * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
+     * @param options The remaining options (`fromTime`, `kind`, `toTime`).
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Clear matching commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     *
-     * @returns Clear matching commands from the 3d node.
-     */
-    async clearCommands(cleanCut: boolean | null, fromTime: number | null, kind: StoryboardCommandKind | null): Promise<boolean>;
-    /**
-     * Clear matching commands from the 3d node.
-     *
-     * @param cleanCut Whether overlapping commands are trimmed.
-     * @param fromTime The range start in milliseconds.
-     * @param kind The optional command kind to clear.
-     * @param toTime The range end in milliseconds.
-     *
-     * @returns Clear matching commands from the 3d node.
-     */
-    async clearCommands(cleanCut: boolean | null, fromTime: number | null, kind: StoryboardCommandKind | null, toTime: number | null): Promise<boolean>;
+    async clearCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): Promise<boolean>;
     /**
      * Clear matching commands from the 3d node.
      *
@@ -581,10 +443,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(optionsOrCleanCut?: Node3dClearOptions | boolean | null, fromTime?: number | null, kind?: StoryboardCommandKind | null, toTime?: number | null): Promise<boolean> {
-        const options: Node3dClearOptions = isNode3dClearOptions(optionsOrCleanCut)
-            ? optionsOrCleanCut
-            : ({ cleanCut: optionsOrCleanCut, fromTime: fromTime, kind: kind, toTime: toTime } as Node3dClearOptions);
+    async clearCommands(...args: unknown[]): Promise<boolean> {
+        const options: Node3dClearOptions =
+            args.length === 1 && isNode3dClearOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dClearOptions)
+            : args.length === 1
+            ? ({ cleanCut: args[0] } as Node3dClearOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), cleanCut: args[0] } as Node3dClearOptions)
+            : (() => {
+                  throw new TypeError(`clearCommands: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearCommands']>[0])).value;
     }
 
@@ -686,10 +557,29 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(optionsOrEasing?: Node3dCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: CommandValue | null, end?: CommandValue | null, parameter?: ParameterType | null, kind?: StoryboardCommandKind): Promise<void> {
-        const options: Node3dCommandOptions = isNode3dCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, parameter: parameter, kind: kind } as Node3dCommandOptions);
+    async command(...args: unknown[]): Promise<void> {
+        const options: Node3dCommandOptions =
+            args.length === 1 && isNode3dCommandOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dCommandOptions)
+            : args.length === 1
+            ? ({ easing: args[0] } as Node3dCommandOptions)
+            : args.length === 2
+            ? ({ easing: args[0], startTime: args[1] } as Node3dCommandOptions)
+            : args.length === 3
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2] } as Node3dCommandOptions)
+            : args.length === 4
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3] } as Node3dCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dCommandOptions)
+            : args.length === 6
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], parameter: args[5] } as Node3dCommandOptions)
+            : args.length === 7
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], parameter: args[5], kind: args[6] } as Node3dCommandOptions)
+            : (() => {
+                  throw new TypeError(`command: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]);
     }
 
@@ -712,9 +602,9 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
-     * Configure the 3d node's state and flags and return its information.
+     * Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 3d node's state and flags and return its information.
+     * @returns Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Node3dConfigureOptions): Promise<Node3dInfo> {
         return new Node3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node3dAPI['configure']>[0]);
@@ -743,10 +633,15 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's dimensions at a time.
      */
-    async dimensionsAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async dimensionsAt(...args: unknown[]): Promise<Vector3> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`dimensionsAt: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).dimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['dimensionsAt']>[0])).value;
     }
 
@@ -760,217 +655,116 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
+     * @param time The time the toggle starts in milliseconds.
+     *
+     * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(): Promise<void>;
+    async flipH(time: number): Promise<void>;
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
+     * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(easing: CommandEasing): Promise<void>;
+    async flipH(startTime: number, endTime: number): Promise<void>;
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
+     * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(easing: CommandEasing, startTime: number): Promise<void>;
+    async flipH(options: Node3dToggleCommandOptions): Promise<void>;
     /**
-     * Append a horizontal-flip parameter command to the 3d node.
+     * Toggle horizontal flipping on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
+     * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(options: Node3dParameterCommandOptions): Promise<void>;
-    /**
-     * Append a horizontal-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append a horizontal-flip parameter command to the 3d node.
-     */
-    async flipH(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).flipH({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['flipH']>[0]), object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
+    async flipH(...args: unknown[]): Promise<void> {
+        const options: Node3dToggleCommandOptions =
+            args.length === 1 && isNode3dToggleCommandOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ startTime: args[0], endTime: args[0] } as Node3dToggleCommandOptions)
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[1] } as Node3dToggleCommandOptions)
+            : (() => {
+                  throw new TypeError(`flipH: unsupported arguments`);
+              })();
+        await new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
     }
 
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @returns Append a vertical-flip parameter command to the 3d node.
+     * @param time The time the toggle starts in milliseconds.
+     *
+     * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(): Promise<void>;
+    async flipV(time: number): Promise<void>;
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @param easing The easing function.
+     * @param startTime The time the toggle starts in milliseconds.
+     * @param endTime The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
      *
-     * @returns Append a vertical-flip parameter command to the 3d node.
+     * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(easing: CommandEasing): Promise<void>;
+    async flipV(startTime: number, endTime: number): Promise<void>;
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append a vertical-flip parameter command to the 3d node.
+     * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(easing: CommandEasing, startTime: number): Promise<void>;
+    async flipV(options: Node3dToggleCommandOptions): Promise<void>;
     /**
-     * Append a vertical-flip parameter command to the 3d node.
+     * Toggle vertical flipping on to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param options A toggle command request (additive, flipH, flipV) for a 3D node.
      *
-     * @returns Append a vertical-flip parameter command to the 3d node.
+     * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(options: Node3dParameterCommandOptions): Promise<void>;
-    /**
-     * Append a vertical-flip parameter command to the 3d node.
-     *
-     * @param options A parameter command request for a 3D node.
-     *
-     * @returns Append a vertical-flip parameter command to the 3d node.
-     */
-    async flipV(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
-        await new Node3dAPI(this.configuration).flipV({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['flipV']>[0]), object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
+    async flipV(...args: unknown[]): Promise<void> {
+        const options: Node3dToggleCommandOptions =
+            args.length === 1 && isNode3dToggleCommandOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ startTime: args[0], endTime: args[0] } as Node3dToggleCommandOptions)
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[1] } as Node3dToggleCommandOptions)
+            : (() => {
+                  throw new TypeError(`flipV: unsupported arguments`);
+              })();
+        await new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
     }
 
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
-     * @param size The sprite size including depth.
      * @param time The sample time in milliseconds.
+     * @param size The sprite size including depth.
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(size: Vector3, time: number): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector3): Promise<boolean>;
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
-     * @param size The sprite size including depth.
      * @param time The sample time in milliseconds.
-     * @param bounds A custom bounds rectangle.
+     * @param size The sprite size including depth.
+     * @param options The remaining options (`bounds`, `originOffset`).
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(size: Vector3, time: number, bounds: Box2 | null): Promise<boolean>;
-    /**
-     * Check whether the 3d node's sampled bounds intersect the screen.
-     *
-     * @param size The sprite size including depth.
-     * @param time The sample time in milliseconds.
-     * @param bounds A custom bounds rectangle.
-     * @param originOffset An additional origin offset.
-     *
-     * @returns Check whether the 3d node's sampled bounds intersect the screen.
-     */
-    async inScreenBounds(size: Vector3, time: number, bounds: Box2 | null, originOffset: Vector2 | null): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector3, options?: Omit<Node3dBoundsOptions, 'time' | 'size'>): Promise<boolean>;
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
@@ -986,10 +780,17 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(optionsOrSize?: Node3dBoundsOptions | Vector3, time?: number, bounds?: Box2 | null, originOffset?: Vector2 | null): Promise<boolean> {
-        const options: Node3dBoundsOptions = isNode3dBoundsOptions(optionsOrSize)
-            ? optionsOrSize
-            : ({ size: optionsOrSize, time: time, bounds: bounds, originOffset: originOffset } as Node3dBoundsOptions);
+    async inScreenBounds(...args: unknown[]): Promise<boolean> {
+        const options: Node3dBoundsOptions =
+            args.length === 1 && isNode3dBoundsOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ time: args[0], size: args[1] } as Node3dBoundsOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), time: args[0], size: args[1] } as Node3dBoundsOptions)
+            : (() => {
+                  throw new TypeError(`inScreenBounds: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node3dAPI['inScreenBounds']>[0])).value;
     }
 
@@ -1005,59 +806,35 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     /**
      * Append a move command to the 3d node.
      *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param position The starting vector value.
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(easing: CommandEasing): Promise<void>;
+    async move(time: number, position: Vector3): Promise<void>;
     /**
      * Append a move command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(easing: CommandEasing, startTime: number): Promise<void>;
+    async move(startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): Promise<void>;
     /**
      * Append a move command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startPosition The starting vector value.
+     * @param endPosition The ending vector value.
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append a move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     *
-     * @returns Append a move command to the 3d node.
-     */
-    async move(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
+    async move(easing: CommandEasing, startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): Promise<void>;
     /**
      * Append a move command to the 3d node.
      *
@@ -1073,69 +850,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+    async move(...args: unknown[]): Promise<void> {
+        const options: Node3dVectorCommandOptions =
+            args.length === 1 && isNode3dVectorCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dVectorCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dVectorCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dVectorCommandOptions)
+            : (() => {
+                  throw new TypeError(`move: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]);
     }
 
     /**
      * Append a horizontal move command to the 3d node.
      *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param x The starting scalar value.
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(easing: CommandEasing): Promise<void>;
+    async moveX(time: number, x: number): Promise<void>;
     /**
      * Append a horizontal move command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(easing: CommandEasing, startTime: number): Promise<void>;
+    async moveX(startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Append a horizontal move command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startX The starting scalar value.
+     * @param endX The ending scalar value.
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a horizontal move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a horizontal move command to the 3d node.
-     */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1151,69 +913,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async moveX(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`moveX: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
     }
 
     /**
      * Append a vertical move command to the 3d node.
      *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param y The starting scalar value.
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(easing: CommandEasing): Promise<void>;
+    async moveY(time: number, y: number): Promise<void>;
     /**
      * Append a vertical move command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(easing: CommandEasing, startTime: number): Promise<void>;
+    async moveY(startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Append a vertical move command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startY The starting scalar value.
+     * @param endY The ending scalar value.
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a vertical move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a vertical move command to the 3d node.
-     */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1229,69 +976,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async moveY(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`moveY: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
     }
 
     /**
      * Append a Z-axis move command to the 3d node.
      *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param z The starting scalar value.
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(easing: CommandEasing): Promise<void>;
+    async moveZ(time: number, z: number): Promise<void>;
     /**
      * Append a Z-axis move command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(easing: CommandEasing, startTime: number): Promise<void>;
+    async moveZ(startTime: number, endTime: number, startZ: number, endZ: number): Promise<void>;
     /**
      * Append a Z-axis move command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startZ The starting scalar value.
+     * @param endZ The ending scalar value.
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis move command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis move command to the 3d node.
-     */
-    async moveZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveZ(easing: CommandEasing, startTime: number, endTime: number, startZ: number, endZ: number): Promise<void>;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1307,10 +1039,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async moveZ(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`moveZ: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
     }
 
@@ -1398,10 +1139,27 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(optionsOrEasing?: Node3dOrientationOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector4, end?: Vector4, lockedAxes?: ChannelAxis[]): Promise<void> {
-        const options: Node3dOrientationOptions = isNode3dOrientationOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end, lockedAxes: lockedAxes } as Node3dOrientationOptions);
+    async orientation(...args: unknown[]): Promise<void> {
+        const options: Node3dOrientationOptions =
+            args.length === 1 && isNode3dOrientationOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dOrientationOptions)
+            : args.length === 1
+            ? ({ easing: args[0] } as Node3dOrientationOptions)
+            : args.length === 2
+            ? ({ easing: args[0], startTime: args[1] } as Node3dOrientationOptions)
+            : args.length === 3
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2] } as Node3dOrientationOptions)
+            : args.length === 4
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3] } as Node3dOrientationOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dOrientationOptions)
+            : args.length === 6
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], lockedAxes: args[5] } as Node3dOrientationOptions)
+            : (() => {
+                  throw new TypeError(`orientation: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
     }
 
@@ -1428,46 +1186,37 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's orientation quaternion at a time.
      */
-    async orientationAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector4> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async orientationAt(...args: unknown[]): Promise<Vector4> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`orientationAt: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0])).value;
     }
 
     /**
      * Append a parameter command to the 3d node.
      *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param parameter The parameter kind.
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(easing: CommandEasing): Promise<void>;
+    async parameter(time: number, parameter: ParameterType | null): Promise<void>;
     /**
      * Append a parameter command to the 3d node.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(easing: CommandEasing, startTime: number): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param parameter The parameter kind.
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    async parameter(startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1479,31 +1228,6 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * @returns Append a parameter command to the 3d node.
      */
     async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number): Promise<void>;
-    /**
-     * Append a parameter command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param parameter The parameter kind.
-     * @param start The starting scalar amount.
-     * @param end The ending scalar amount.
-     *
-     * @returns Append a parameter command to the 3d node.
-     */
-    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null, start: number, end: number): Promise<void>;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1519,69 +1243,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(optionsOrEasing?: Node3dParameterCommandOptions | CommandEasing, startTime?: number, endTime?: number, parameter?: ParameterType | null, start?: number, end?: number): Promise<void> {
-        const options: Node3dParameterCommandOptions = isNode3dParameterCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, parameter: parameter, start: start, end: end } as Node3dParameterCommandOptions);
+    async parameter(...args: unknown[]): Promise<void> {
+        const options: Node3dParameterCommandOptions =
+            args.length === 1 && isNode3dParameterCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], parameter: args[1] } as Node3dParameterCommandOptions)
+            : args.length === 3
+            ? ({ startTime: args[0], endTime: args[1], parameter: args[2] } as Node3dParameterCommandOptions)
+            : args.length === 4
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], parameter: args[3] } as Node3dParameterCommandOptions)
+            : (() => {
+                  throw new TypeError(`parameter: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
     }
 
     /**
      * Append a rotation command to the 3d node.
      *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param rotation The starting scalar value.
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(easing: CommandEasing): Promise<void>;
+    async rotate(time: number, rotation: number): Promise<void>;
     /**
      * Append a rotation command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(easing: CommandEasing, startTime: number): Promise<void>;
+    async rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Append a rotation command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotation The starting scalar value.
+     * @param endRotation The ending scalar value.
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a rotation command to the 3d node.
-     */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1597,69 +1306,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async rotate(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`rotate: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
     }
 
     /**
      * Append an X-axis rotation command to the 3d node.
      *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param rotationX The starting scalar value.
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(easing: CommandEasing): Promise<void>;
+    async rotateX(time: number, rotationX: number): Promise<void>;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(easing: CommandEasing, startTime: number): Promise<void>;
+    async rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationX The starting scalar value.
+     * @param endRotationX The ending scalar value.
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis rotation command to the 3d node.
-     */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1675,69 +1369,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async rotateX(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`rotateX: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
     }
 
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param rotationY The starting scalar value.
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(easing: CommandEasing): Promise<void>;
+    async rotateY(time: number, rotationY: number): Promise<void>;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(easing: CommandEasing, startTime: number): Promise<void>;
+    async rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationY The starting scalar value.
+     * @param endRotationY The ending scalar value.
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis rotation command to the 3d node.
-     */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1753,69 +1432,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async rotateY(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`rotateY: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
     }
 
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param rotationZ The starting scalar value.
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(easing: CommandEasing): Promise<void>;
+    async rotateZ(time: number, rotationZ: number): Promise<void>;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(easing: CommandEasing, startTime: number): Promise<void>;
+    async rotateZ(startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): Promise<void>;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startRotationZ The starting scalar value.
+     * @param endRotationZ The ending scalar value.
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis rotation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis rotation command to the 3d node.
-     */
-    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): Promise<void>;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -1831,69 +1495,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async rotateZ(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`rotateZ: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
     }
 
     /**
      * Append a uniform scale command to the 3d node.
      *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param scale The starting scalar value.
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(easing: CommandEasing): Promise<void>;
+    async scale(time: number, scale: number): Promise<void>;
     /**
      * Append a uniform scale command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(easing: CommandEasing, startTime: number): Promise<void>;
+    async scale(startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Append a uniform scale command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting scalar value.
+     * @param endScale The ending scalar value.
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a uniform scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a uniform scale command to the 3d node.
-     */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -1909,69 +1558,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async scale(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`scale: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]);
     }
 
     /**
      * Append a per-axis scale command to the 3d node.
      *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param scale The starting vector value.
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(easing: CommandEasing): Promise<void>;
+    async scaleVec(time: number, scale: Vector3): Promise<void>;
     /**
      * Append a per-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(easing: CommandEasing, startTime: number): Promise<void>;
+    async scaleVec(startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): Promise<void>;
     /**
      * Append a per-axis scale command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScale The starting vector value.
+     * @param endScale The ending vector value.
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector3): Promise<void>;
-    /**
-     * Append a per-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting vector value.
-     * @param end The ending vector value.
-     *
-     * @returns Append a per-axis scale command to the 3d node.
-     */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: Vector3, end: Vector3): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): Promise<void>;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -1987,69 +1621,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(optionsOrEasing?: Node3dVectorCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: Vector3, end?: Vector3): Promise<void> {
-        const options: Node3dVectorCommandOptions = isNode3dVectorCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dVectorCommandOptions);
+    async scaleVec(...args: unknown[]): Promise<void> {
+        const options: Node3dVectorCommandOptions =
+            args.length === 1 && isNode3dVectorCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dVectorCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dVectorCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dVectorCommandOptions)
+            : (() => {
+                  throw new TypeError(`scaleVec: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
     }
 
     /**
      * Append an X-axis scale command to the 3d node.
      *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param scaleX The starting scalar value.
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(easing: CommandEasing): Promise<void>;
+    async scaleX(time: number, scaleX: number): Promise<void>;
     /**
      * Append an X-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(easing: CommandEasing, startTime: number): Promise<void>;
+    async scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Append an X-axis scale command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleX The starting scalar value.
+     * @param endScaleX The ending scalar value.
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append an X-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append an X-axis scale command to the 3d node.
-     */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2065,69 +1684,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async scaleX(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`scaleX: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
     }
 
     /**
      * Append a Y-axis scale command to the 3d node.
      *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param scaleY The starting scalar value.
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(easing: CommandEasing): Promise<void>;
+    async scaleY(time: number, scaleY: number): Promise<void>;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(easing: CommandEasing, startTime: number): Promise<void>;
+    async scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleY The starting scalar value.
+     * @param endScaleY The ending scalar value.
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Y-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Y-axis scale command to the 3d node.
-     */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2143,69 +1747,54 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async scaleY(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`scaleY: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
     }
 
     /**
      * Append a Z-axis scale command to the 3d node.
      *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param scaleZ The starting scalar value.
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(easing: CommandEasing): Promise<void>;
+    async scaleZ(time: number, scaleZ: number): Promise<void>;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(easing: CommandEasing, startTime: number): Promise<void>;
+    async scaleZ(startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): Promise<void>;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startScaleZ The starting scalar value.
+     * @param endScaleZ The ending scalar value.
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, start: number): Promise<void>;
-    /**
-     * Append a Z-axis scale command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting scalar value.
-     * @param end The ending scalar value.
-     *
-     * @returns Append a Z-axis scale command to the 3d node.
-     */
-    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): Promise<void>;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2221,10 +1810,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(optionsOrEasing?: Node3dScalarCommandOptions | CommandEasing, startTime?: number, endTime?: number, start?: number, end?: number): Promise<void> {
-        const options: Node3dScalarCommandOptions = isNode3dScalarCommandOptions(optionsOrEasing)
-            ? optionsOrEasing
-            : ({ easing: optionsOrEasing, startTime: startTime, endTime: endTime, start: start, end: end } as Node3dScalarCommandOptions);
+    async scaleZ(...args: unknown[]): Promise<void> {
+        const options: Node3dScalarCommandOptions =
+            args.length === 1 && isNode3dScalarCommandOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node3dScalarCommandOptions)
+            : args.length === 4
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node3dScalarCommandOptions)
+            : args.length === 5
+            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node3dScalarCommandOptions)
+            : (() => {
+                  throw new TypeError(`scaleZ: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
     }
 
@@ -2257,10 +1855,17 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's display name.
      */
-    async setName(optionsOrName?: Node3dNameOptions | string): Promise<void> {
-        const options: Node3dNameOptions = isNode3dNameOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as Node3dNameOptions);
+    async setName(...args: unknown[]): Promise<void> {
+        const options: Node3dNameOptions =
+            args.length === 1 && isNode3dNameOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dNameOptions)
+            : args.length === 1
+            ? ({ name: args[0] } as Node3dNameOptions)
+            : (() => {
+                  throw new TypeError(`setName: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node3dAPI['setName']>[0]);
     }
 
@@ -2282,11 +1887,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * Start a loop command group on the 3d node.
      *
      * @param count The number of iterations.
-     * @param startTime The loop start time in milliseconds.
+     * @param options The remaining options (`startTime`).
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(count: number, startTime: number): Promise<void>;
+    async startLoopGroup(count: number, options?: Omit<Node3dLoopOptions, 'count'>): Promise<void>;
     /**
      * Start a loop command group on the 3d node.
      *
@@ -2302,10 +1907,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(optionsOrCount?: Node3dLoopOptions | number, startTime?: number): Promise<void> {
-        const options: Node3dLoopOptions = isNode3dLoopOptions(optionsOrCount)
-            ? optionsOrCount
-            : ({ count: optionsOrCount, startTime: startTime } as Node3dLoopOptions);
+    async startLoopGroup(...args: unknown[]): Promise<void> {
+        const options: Node3dLoopOptions =
+            args.length === 1 && isNode3dLoopOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dLoopOptions)
+            : args.length === 1
+            ? ({ count: args[0] } as Node3dLoopOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), count: args[0] } as Node3dLoopOptions)
+            : (() => {
+                  throw new TypeError(`startLoopGroup: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startLoopGroup']>[0]);
     }
 
@@ -2327,32 +1941,11 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      * Start a trigger command group on the 3d node.
      *
      * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
+     * @param options The remaining options (`group`, `name`, `startTime`).
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(endTime: number, group: number): Promise<void>;
-    /**
-     * Start a trigger command group on the 3d node.
-     *
-     * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
-     * @param name The trigger name.
-     *
-     * @returns Start a trigger command group on the 3d node.
-     */
-    async startTriggerGroup(endTime: number, group: number, name: string): Promise<void>;
-    /**
-     * Start a trigger command group on the 3d node.
-     *
-     * @param endTime The trigger end time in milliseconds.
-     * @param group The trigger group index.
-     * @param name The trigger name.
-     * @param startTime The trigger start time in milliseconds.
-     *
-     * @returns Start a trigger command group on the 3d node.
-     */
-    async startTriggerGroup(endTime: number, group: number, name: string, startTime: number): Promise<void>;
+    async startTriggerGroup(endTime: number, options?: Omit<Node3dTriggerOptions, 'endTime'>): Promise<void>;
     /**
      * Start a trigger command group on the 3d node.
      *
@@ -2368,10 +1961,19 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(optionsOrEndTime?: Node3dTriggerOptions | number, group?: number, name?: string, startTime?: number): Promise<void> {
-        const options: Node3dTriggerOptions = isNode3dTriggerOptions(optionsOrEndTime)
-            ? optionsOrEndTime
-            : ({ endTime: optionsOrEndTime, group: group, name: name, startTime: startTime } as Node3dTriggerOptions);
+    async startTriggerGroup(...args: unknown[]): Promise<void> {
+        const options: Node3dTriggerOptions =
+            args.length === 1 && isNode3dTriggerOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dTriggerOptions)
+            : args.length === 1
+            ? ({ endTime: args[0] } as Node3dTriggerOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), endTime: args[0] } as Node3dTriggerOptions)
+            : (() => {
+                  throw new TypeError(`startTriggerGroup: unsupported arguments`);
+              })();
         await new Node3dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startTriggerGroup']>[0]);
     }
 
@@ -2398,10 +2000,15 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's transform and object state at a time.
      */
-    async stateAt(optionsOrTime?: Object3dStateOptions | number): Promise<Node3dState> {
-        const options: Object3dStateOptions = isObject3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Node3dState> {
+        const options: Object3dStateOptions =
+            args.length === 1 && isObject3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Node3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Node3dAPI['stateAt']>[0]);
     }
 
@@ -2428,10 +2035,15 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world dimensions at a time.
      */
-    async worldDimensionsAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async worldDimensionsAt(...args: unknown[]): Promise<Vector3> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`worldDimensionsAt: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).worldDimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldDimensionsAt']>[0])).value;
     }
 
@@ -2458,10 +2070,15 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world depth at a time.
      */
-    async worldZDepthAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async worldZDepthAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`worldZDepthAt: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).worldZDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldZDepthAt']>[0])).value;
     }
 
@@ -2488,10 +2105,15 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's local depth at a time.
      */
-    async zDepthAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async zDepthAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`zDepthAt: unsupported arguments`);
+              })();
         return (await new Node3dAPI(this.configuration).zDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['zDepthAt']>[0])).value;
     }
 }

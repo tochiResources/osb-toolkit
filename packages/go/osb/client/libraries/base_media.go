@@ -35,13 +35,13 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 	return c.api().EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboard: Render storyboard text or a model into a video file and return its media metadata.
+// ExportStoryboardVideo: Render storyboard text or a model into a video file and return its media metadata.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
 //
 // returns: The exported video's metadata
-func (c mediaBase) ExportStoryboard(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osb.MediaInfo, *http.Response, error) {
+func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osb.MediaInfo, *http.Response, error) {
 	body := osb.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
@@ -67,7 +67,7 @@ func (c mediaBase) ExportStoryboard(ctx context.Context, options osbClient.Story
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	return c.api().ExportStoryboard(ctx).StoryboardVideoRequest(*body).Execute()
+	return c.api().ExportStoryboardVideo(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
 // ExtractAudio: Extract the audio track from a media file to the requested output path.

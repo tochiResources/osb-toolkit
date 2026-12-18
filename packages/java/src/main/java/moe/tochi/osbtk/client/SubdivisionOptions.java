@@ -37,11 +37,11 @@ public final class SubdivisionOptions {
     /**
      * Creates options for `SubdivisionOptions` with positional values.
      */
-    public SubdivisionOptions(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, SpriteProjection projection) {
-        java.util.Objects.requireNonNull(anchor, "anchor");
-        java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");
+    public SubdivisionOptions(ProjectionContext context, List<Double> anchor, SpriteProjection projection, Vector2 bitmapSize) {
         java.util.Objects.requireNonNull(context, "context");
+        java.util.Objects.requireNonNull(anchor, "anchor");
         java.util.Objects.requireNonNull(projection, "projection");
+        java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");
         this.anchor = anchor;
         this.bitmapSize = bitmapSize;
         this.context = context;

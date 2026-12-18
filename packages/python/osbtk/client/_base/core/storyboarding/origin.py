@@ -82,13 +82,13 @@ class Origin(ABC):
 
     @overload
     @classmethod
-    def get_origin_vector(cls, height: float, origin: OsbOrigin, width: float) -> Vector2:
+    def get_origin_vector(cls, origin: OsbOrigin, width: float, height: float) -> Vector2:
         """Return an anchor origin's offset vector for an image size.
 
         Args:
-            height: The image height.
             origin: The anchor origin.
             width: The image width.
+            height: The image height.
 
         Returns:
             The anchor offset vector for the origin
@@ -120,14 +120,14 @@ class Origin(ABC):
 
     @overload
     @classmethod
-    def in_screen_bounds(cls, origin: Vector2, position: Vector2, rotation: float, size: Vector2) -> bool:
+    def in_screen_bounds(cls, position: Vector2, size: Vector2, rotation: float, origin: Vector2) -> bool:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
-            origin: The resolved origin offset.
             position: The sprite centre.
-            rotation: The rotation in radians.
             size: The sprite size.
+            rotation: The rotation in radians.
+            origin: The resolved origin offset.
 
         Returns:
             Whether the sampled sprite bounds intersect the screen
@@ -159,14 +159,14 @@ class Origin(ABC):
 
     @overload
     @classmethod
-    def resolve_anchor(cls, anchor: Vector2, height: float, origin: OsbOrigin, width: float) -> Vector2:
+    def resolve_anchor(cls, origin: OsbOrigin, anchor: Vector2, width: float, height: float) -> Vector2:
         """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
-            anchor: The anchor offset in texture pixels.
-            height: The image height.
             origin: The anchor origin.
+            anchor: The anchor offset in texture pixels.
             width: The image width.
+            height: The image height.
 
         Returns:
             The resolved 2D anchor point
@@ -198,14 +198,14 @@ class Origin(ABC):
 
     @overload
     @classmethod
-    def resolve_anchor3d(cls, anchor: Vector3, height: float, origin: OsbOrigin, width: float) -> Vector3:
+    def resolve_anchor3d(cls, origin: OsbOrigin, anchor: Vector3, width: float, height: float) -> Vector3:
         """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
-            anchor: The anchor offset in texture pixels.
-            height: The image height.
             origin: The anchor origin.
+            anchor: The anchor offset in texture pixels.
             width: The image width.
+            height: The image height.
 
         Returns:
             The resolved 3D anchor point

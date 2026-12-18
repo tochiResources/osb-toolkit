@@ -31,9 +31,9 @@ public final class TextLayoutOptions {
     /**
      * Creates options for `TextLayoutOptions` with positional values.
      */
-    public TextLayoutOptions(GlyphAtlas atlas, String text) {
-        java.util.Objects.requireNonNull(atlas, "atlas");
+    public TextLayoutOptions(String text, GlyphAtlas atlas) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(atlas, "atlas");
         this.atlas = atlas;
         this.layoutOptions = null;
         this.text = text;
@@ -42,9 +42,9 @@ public final class TextLayoutOptions {
     /**
      * Creates options for `TextLayoutOptions` with positional values.
      */
-    public TextLayoutOptions(GlyphAtlas atlas, String text, TextOptions layoutOptions) {
-        java.util.Objects.requireNonNull(atlas, "atlas");
+    public TextLayoutOptions(String text, GlyphAtlas atlas, TextOptions layoutOptions) {
         java.util.Objects.requireNonNull(text, "text");
+        java.util.Objects.requireNonNull(atlas, "atlas");
         this.atlas = atlas;
         this.layoutOptions = layoutOptions;
         this.text = text;

@@ -30,15 +30,15 @@ public abstract class Subdivision {
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
-     * @param anchor The sprite anchor in local `0..1` space.
-     * @param bitmapSize The source bitmap size.
      * @param context The projected sprite context.
+     * @param anchor The sprite anchor in local `0..1` space.
      * @param projection The subdivision strategy.
+     * @param bitmapSize The source bitmap size.
      *
      * @return The subdivision cells
      */
-    public static moe.tochi.osbtk.model.SubdivisionResult sprite(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, SpriteProjection projection) throws ApiException {
-        return sprite(SubdivisionOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).projection(projection).build());
+    public static moe.tochi.osbtk.model.SubdivisionResult sprite(ProjectionContext context, List<Double> anchor, SpriteProjection projection, Vector2 bitmapSize) throws ApiException {
+        return sprite(SubdivisionOptions.builder().context(context).anchor(anchor).projection(projection).bitmapSize(bitmapSize).build());
     }
 
     /**

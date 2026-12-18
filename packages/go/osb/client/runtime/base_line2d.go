@@ -46,25 +46,16 @@ func (c *line2dBase) Closed() bool {
 	return c.session != nil && c.session.Closed()
 }
 
-// Configure: Configure the 2d line's state and geometry and return its information.
+// Configure: Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D line's state, flags and geometry.
+// options: Set a 2D line's static configuration and geometry.
 //
-// returns: Configure the 2d line's state and geometry and return its information.
+// returns: Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *line2dBase) Configure(ctx context.Context, options osbClient.Line2dConfigureOptions) (*osb.Line2dInfo, *http.Response, error) {
 	body := osb.NewLine2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
 	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
@@ -81,12 +72,6 @@ func (c *line2dBase) Configure(ctx context.Context, options osbClient.Line2dConf
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
-	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -102,20 +87,8 @@ func (c *line2dBase) Configure(ctx context.Context, options osbClient.Line2dConf
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)

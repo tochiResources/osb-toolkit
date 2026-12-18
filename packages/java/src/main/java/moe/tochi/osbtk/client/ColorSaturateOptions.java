@@ -25,9 +25,9 @@ public final class ColorSaturateOptions {
     /**
      * Creates options for `ColorSaturateOptions` with positional values.
      */
-    public ColorSaturateOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorSaturateOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

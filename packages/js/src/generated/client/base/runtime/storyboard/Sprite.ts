@@ -6,7 +6,8 @@ import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandRequestKind } from '../../../../models/command/CommandRequestKind';
 import type { CommandValue } from '../../../../models/command/CommandValue';
 import type { EasingValue } from '../../../../models/easing/EasingValue';
-import type { ExportSettings } from '../../../../models/optimize/ExportSettings';
+import type { ExportSettings } from '../../../../models/io/ExportSettings';
+import type { Handle } from '../../../../models/storyboard/Handle';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { ParameterType } from '../../../../models/command/ParameterType';
 import type { SpriteCommandStats } from '../../../../models/storyboard/SpriteCommandStats';
@@ -16,8 +17,8 @@ import type { SpriteState } from '../../../../models/storyboard/SpriteState';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../../../options';
-import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../../../options';
+import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteSwitchTextureOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../../../options';
+import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteSwitchTextureOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
@@ -61,21 +62,11 @@ export abstract class Sprite implements Disposable {
      * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param options The remaining options (`fromTime`, `toTime`).
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Remove all commands from the sprite and report whether any were cleared.
-     *
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     * @param toTime The range end in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    async clearAllCommands(cleanCut: boolean | null, options?: Omit<SpriteClearOptions, 'cleanCut'>): Promise<boolean>;
     /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
@@ -91,10 +82,19 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(optionsOrCleanCut?: SpriteClearOptions | boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
-        const options: SpriteClearOptions = isSpriteClearOptions(optionsOrCleanCut)
-            ? optionsOrCleanCut
-            : ({ cleanCut: optionsOrCleanCut, fromTime: fromTime, toTime: toTime } as SpriteClearOptions);
+    async clearAllCommands(...args: unknown[]): Promise<boolean> {
+        const options: SpriteClearOptions =
+            args.length === 1 && isSpriteClearOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SpriteClearOptions)
+            : args.length === 1
+            ? ({ cleanCut: args[0] } as SpriteClearOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), cleanCut: args[0] } as SpriteClearOptions)
+            : (() => {
+                  throw new TypeError(`clearAllCommands: unsupported arguments`);
+              })();
         return (await this.api.clearAllCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
@@ -110,32 +110,11 @@ export abstract class Sprite implements Disposable {
      * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param options The remaining options (`cleanCut`, `fromTime`, `toTime`).
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null): Promise<boolean>;
-    /**
-     * Clear sprite commands matching a kind, time range or selector.
-     *
-     * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
-    /**
-     * Clear sprite commands matching a kind, time range or selector.
-     *
-     * @param kind The command kind to clear.
-     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
-     * @param fromTime The range start in milliseconds (unbounded when omitted).
-     * @param toTime The range end in milliseconds (unbounded when omitted).
-     *
-     * @returns Whether any commands were cleared
-     */
-    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    async clearCommands(kind: StoryboardCommandKind, options?: Omit<SpriteClearCommandsOptions, 'kind'>): Promise<boolean>;
     /**
      * Clear sprite commands matching a kind, time range or selector.
      *
@@ -151,10 +130,17 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(optionsOrKind?: SpriteClearCommandsOptions | StoryboardCommandKind, cleanCut?: boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
-        const options: SpriteClearCommandsOptions = isSpriteClearCommandsOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, cleanCut: cleanCut, fromTime: fromTime, toTime: toTime } as SpriteClearCommandsOptions);
+    async clearCommands(...args: unknown[]): Promise<boolean> {
+        const options: SpriteClearCommandsOptions =
+            args.length === 1 && isSpriteClearCommandsOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ kind: args[0] } as SpriteClearCommandsOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), kind: args[0] } as SpriteClearCommandsOptions)
+            : (() => {
+                  throw new TypeError(`clearCommands: unsupported arguments`);
+              })();
         return (await this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
@@ -233,10 +219,23 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(optionsOrKind?: CommandOptions | CommandRequestKind, startTime?: number, endTime?: number, easing?: CommandEasing, start?: CommandValue | null, end?: CommandValue | null, parameter?: ParameterType | null): Promise<void> {
-        const options: CommandOptions = isCommandOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, startTime: startTime, endTime: endTime, easing: easing, start: start, end: end, parameter: parameter } as CommandOptions);
+    async command(...args: unknown[]): Promise<void> {
+        const options: CommandOptions =
+            args.length === 1 && isCommandOptions(args[0])
+            ? args[0]
+            : args.length === 3
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2] } as CommandOptions)
+            : args.length === 4
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3] } as CommandOptions)
+            : args.length === 5
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4] } as CommandOptions)
+            : args.length === 6
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5] } as CommandOptions)
+            : args.length === 7
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5], parameter: args[6] } as CommandOptions)
+            : (() => {
+                  throw new TypeError(`command: unsupported arguments`);
+              })();
         await this.api.command(({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]);
     }
 
@@ -270,33 +269,22 @@ export abstract class Sprite implements Disposable {
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
-     * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
+     * @param size The sprite's bitmap size in pixels.
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(size: Vector2, time: number): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector2): Promise<boolean>;
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
-     * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
-     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * @param size The sprite's bitmap size in pixels.
+     * @param options The remaining options (`bounds`, `originOffset`).
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null): Promise<boolean>;
-    /**
-     * Check whether the sprite's sampled bounds intersect the screen at a time.
-     *
-     * @param size The sprite's bitmap size in pixels.
-     * @param time The sample time in milliseconds.
-     * @param bounds A custom storyboard bounds rectangle (defaults to the widescreen area).
-     * @param originOffset An additional origin offset in texture pixels.
-     *
-     * @returns Whether the sprite's sampled bounds intersect the screen
-     */
-    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null, originOffset: Vector2 | null): Promise<boolean>;
+    async inScreenBounds(time: number, size: Vector2, options?: Omit<SpriteBoundsOptions, 'time' | 'size'>): Promise<boolean>;
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
@@ -312,10 +300,17 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(optionsOrSize?: SpriteBoundsOptions | Vector2, time?: number, bounds?: Box2 | null, originOffset?: Vector2 | null): Promise<boolean> {
-        const options: SpriteBoundsOptions = isSpriteBoundsOptions(optionsOrSize)
-            ? optionsOrSize
-            : ({ size: optionsOrSize, time: time, bounds: bounds, originOffset: originOffset } as SpriteBoundsOptions);
+    async inScreenBounds(...args: unknown[]): Promise<boolean> {
+        const options: SpriteBoundsOptions =
+            args.length === 1 && isSpriteBoundsOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ time: args[0], size: args[1] } as SpriteBoundsOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), time: args[0], size: args[1] } as SpriteBoundsOptions)
+            : (() => {
+                  throw new TypeError(`inScreenBounds: unsupported arguments`);
+              })();
         return (await this.api.inScreenBounds({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
@@ -351,10 +346,15 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any command is active at the time
      */
-    async isActive(optionsOrTime?: SpriteTimeOptions | number): Promise<boolean> {
-        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as SpriteTimeOptions);
+    async isActive(...args: unknown[]): Promise<boolean> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`isActive: unsupported arguments`);
+              })();
         return (await this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
@@ -381,10 +381,15 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite excluded flag was updated
      */
-    async setExclude(optionsOrExclude?: SpriteExcludeOptions | boolean): Promise<void> {
-        const options: SpriteExcludeOptions = isSpriteExcludeOptions(optionsOrExclude)
-            ? optionsOrExclude
-            : ({ exclude: optionsOrExclude } as SpriteExcludeOptions);
+    async setExclude(...args: unknown[]): Promise<void> {
+        const options: SpriteExcludeOptions =
+            args.length === 1 && isSpriteExcludeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ exclude: args[0] } as SpriteExcludeOptions)
+            : (() => {
+                  throw new TypeError(`setExclude: unsupported arguments`);
+              })();
         await this.api.setExclude({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -406,176 +411,11 @@ export abstract class Sprite implements Disposable {
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
-     * @param color The new initial color.
+     * @param options The remaining options (`color`, `commandSplitThreshold`, `exclude`, `flipH`, `flipV`, `name`, `opacity`, `origin`, `position`, `rotation`, `scale`, `texturePath`).
      *
      * @returns The updated sprite state
      */
-    async setInitialState(additive: boolean | null, color: Color4 | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The new anchor origin.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The new anchor origin.
-     * @param position The new initial position.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The new anchor origin.
-     * @param position The new initial position.
-     * @param rotation The new initial rotation in radians.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The new anchor origin.
-     * @param position The new initial position.
-     * @param rotation The new initial rotation in radians.
-     * @param scale The new initial scale.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<SpriteInfo>;
-    /**
-     * Update the sprite's initial texture, origin, position, transform or flags.
-     *
-     * @param additive The new initial additive flag.
-     * @param color The new initial color.
-     * @param commandSplitThreshold The new command split threshold.
-     * @param exclude The new excluded flag.
-     * @param flipH The new initial horizontal-flip flag.
-     * @param flipV The new initial vertical-flip flag.
-     * @param name The new sprite name.
-     * @param opacity The new initial opacity in `0..=1`.
-     * @param origin The new anchor origin.
-     * @param position The new initial position.
-     * @param rotation The new initial rotation in radians.
-     * @param scale The new initial scale.
-     * @param texturePath The new texture path.
-     *
-     * @returns The updated sprite state
-     */
-    async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null, texturePath: string | null): Promise<SpriteInfo>;
+    async setInitialState(additive: boolean | null, options?: Omit<SpriteInitialStateOptions, 'additive'>): Promise<SpriteInfo>;
     /**
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
@@ -591,10 +431,19 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(optionsOrAdditive?: SpriteInitialStateOptions | boolean | null, color?: Color4 | null, commandSplitThreshold?: number | null, exclude?: boolean | null, flipH?: boolean | null, flipV?: boolean | null, name?: string | null, opacity?: number | null, origin?: OsbOrigin | null, position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null, texturePath?: string | null): Promise<SpriteInfo> {
-        const options: SpriteInitialStateOptions = isSpriteInitialStateOptions(optionsOrAdditive)
-            ? optionsOrAdditive
-            : ({ additive: optionsOrAdditive, color: color, commandSplitThreshold: commandSplitThreshold, exclude: exclude, flipH: flipH, flipV: flipV, name: name, opacity: opacity, origin: origin, position: position, rotation: rotation, scale: scale, texturePath: texturePath } as SpriteInitialStateOptions);
+    async setInitialState(...args: unknown[]): Promise<SpriteInfo> {
+        const options: SpriteInitialStateOptions =
+            args.length === 1 && isSpriteInitialStateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SpriteInitialStateOptions)
+            : args.length === 1
+            ? ({ additive: args[0] } as SpriteInitialStateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), additive: args[0] } as SpriteInitialStateOptions)
+            : (() => {
+                  throw new TypeError(`setInitialState: unsupported arguments`);
+              })();
         return this.api.setInitialState({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -621,10 +470,15 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite display name was updated
      */
-    async setName(optionsOrName?: SpriteNameOptions | string): Promise<void> {
-        const options: SpriteNameOptions = isSpriteNameOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as SpriteNameOptions);
+    async setName(...args: unknown[]): Promise<void> {
+        const options: SpriteNameOptions =
+            args.length === 1 && isSpriteNameOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as SpriteNameOptions)
+            : (() => {
+                  throw new TypeError(`setName: unsupported arguments`);
+              })();
         await this.api.setName({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -652,10 +506,15 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The loop group was started on the sprite
      */
-    async startLoopGroup(optionsOrStartTime?: StartLoopGroupOptions | number, count?: number): Promise<void> {
-        const options: StartLoopGroupOptions = isStartLoopGroupOptions(optionsOrStartTime)
-            ? optionsOrStartTime
-            : ({ startTime: optionsOrStartTime, count: count } as StartLoopGroupOptions);
+    async startLoopGroup(...args: unknown[]): Promise<void> {
+        const options: StartLoopGroupOptions =
+            args.length === 1 && isStartLoopGroupOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ startTime: args[0], count: args[1] } as StartLoopGroupOptions)
+            : (() => {
+                  throw new TypeError(`startLoopGroup: unsupported arguments`);
+              })();
         await this.api.startLoopGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -685,10 +544,15 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The trigger group was started on the sprite
      */
-    async startTriggerGroup(optionsOrName?: StartTriggerGroupOptions | string, startTime?: number, endTime?: number, group?: number): Promise<void> {
-        const options: StartTriggerGroupOptions = isStartTriggerGroupOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, startTime: startTime, endTime: endTime, group: group } as StartTriggerGroupOptions);
+    async startTriggerGroup(...args: unknown[]): Promise<void> {
+        const options: StartTriggerGroupOptions =
+            args.length === 1 && isStartTriggerGroupOptions(args[0])
+            ? args[0]
+            : args.length === 4
+            ? ({ name: args[0], startTime: args[1], endTime: args[2], group: args[3] } as StartTriggerGroupOptions)
+            : (() => {
+                  throw new TypeError(`startTriggerGroup: unsupported arguments`);
+              })();
         await this.api.startTriggerGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -715,11 +579,64 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sampled sprite state
      */
-    async stateAt(optionsOrTime?: SpriteTimeOptions | number): Promise<SpriteState> {
-        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as SpriteTimeOptions);
+    async stateAt(...args: unknown[]): Promise<SpriteState> {
+        const options: SpriteTimeOptions =
+            args.length === 1 && isSpriteTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as SpriteTimeOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return this.api.stateAt({ layer: this.layer, sprite: this.sprite, ...options });
+    }
+
+    /**
+     * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+     *
+     * @param time The switch time in milliseconds.
+     * @param texturePath The new texture path (relative to the mapset).
+     *
+     * @returns The handle of the sprite showing the new texture
+     */
+    async switchTexture(time: number, texturePath: string): Promise<Handle>;
+    /**
+     * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+     *
+     * @param time The switch time in milliseconds.
+     * @param texturePath The new texture path (relative to the mapset).
+     * @param overlap How long the old sprite keeps drawing after `time`, in milliseconds.
+     *
+     * @returns The handle of the sprite showing the new texture
+     */
+    async switchTexture(time: number, texturePath: string, overlap: number): Promise<Handle>;
+    /**
+     * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+     *
+     * @param options A request to switch a sprite to another texture at a time with a hard cut.
+     *
+     * @returns The handle of the sprite showing the new texture
+     */
+    async switchTexture(options: SpriteSwitchTextureOptions): Promise<Handle>;
+    /**
+     * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+     *
+     * @param options A request to switch a sprite to another texture at a time with a hard cut.
+     *
+     * @returns The handle of the sprite showing the new texture
+     */
+    async switchTexture(...args: unknown[]): Promise<Handle> {
+        const options: SpriteSwitchTextureOptions =
+            args.length === 1 && isSpriteSwitchTextureOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ time: args[0], texturePath: args[1] } as SpriteSwitchTextureOptions)
+            : args.length === 3
+            ? ({ time: args[0], texturePath: args[1], overlap: args[2] } as SpriteSwitchTextureOptions)
+            : (() => {
+                  throw new TypeError(`switchTexture: unsupported arguments`);
+              })();
+        return this.api.switchTexture({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -760,25 +677,32 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(optionsOrExportSettings?: SpriteWriteOsbOptions | ExportSettings | null): Promise<string> {
-        const options: SpriteWriteOsbOptions = isSpriteWriteOsbOptions(optionsOrExportSettings)
-            ? optionsOrExportSettings
-            : ({ exportSettings: optionsOrExportSettings } as SpriteWriteOsbOptions);
+    async writeOsb(...args: unknown[]): Promise<string> {
+        const options: SpriteWriteOsbOptions =
+            args.length === 1 && isSpriteWriteOsbOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SpriteWriteOsbOptions)
+            : args.length === 1
+            ? ({ exportSettings: args[0] } as SpriteWriteOsbOptions)
+            : (() => {
+                  throw new TypeError(`writeOsb: unsupported arguments`);
+              })();
         return (await this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(time: number, value: number): Promise<void>;
+    async moveX(time: number, x: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
@@ -795,15 +719,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(time: number, value: number): Promise<void>;
+    async moveY(time: number, y: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
@@ -820,15 +744,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(time: number, value: number): Promise<void>;
+    async scale(time: number, scale: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -845,15 +769,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(time: number, value: number): Promise<void>;
+    async scaleX(time: number, scaleX: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -870,15 +794,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(time: number, value: number): Promise<void>;
+    async scaleY(time: number, scaleY: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -895,15 +819,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(time: number, value: number): Promise<void>;
+    async rotate(time: number, rotation: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -920,15 +844,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(time: number, value: number): Promise<void>;
+    async rotateX(time: number, rotationX: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -945,15 +869,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(time: number, value: number): Promise<void>;
+    async rotateY(time: number, rotationY: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -970,15 +894,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async fade(startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(time: number, value: number): Promise<void>;
+    async fade(time: number, fade: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
@@ -995,15 +919,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async move(easing: CommandEasing, startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async move(startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(time: number, value: { x: number; y: number }): Promise<void>;
+    async move(time: number, position: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
@@ -1020,15 +944,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async scaleVec(startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(time: number, value: { x: number; y: number }): Promise<void>;
+    async scaleVec(time: number, scale: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
@@ -1045,15 +969,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(time: number, value: number): Promise<void>;
+    async anchorX(time: number, anchorX: number): Promise<void>;
     /**
      * Adds a `anchor` command on the X axis.
      */
@@ -1071,15 +995,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(time: number, value: number): Promise<void>;
+    async anchorY(time: number, anchorY: number): Promise<void>;
     /**
      * Adds a `anchor` command on the Y axis.
      */
@@ -1097,15 +1021,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async anchor(startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(time: number, value: { x: number; y: number }): Promise<void>;
+    async anchor(time: number, anchor: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
@@ -1122,15 +1046,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
@@ -1147,15 +1071,15 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */

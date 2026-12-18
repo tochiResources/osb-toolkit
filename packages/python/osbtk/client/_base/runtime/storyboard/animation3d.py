@@ -7,7 +7,6 @@ from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dB
 from osbtk.models.api.storyboard.animation3d_configure_request import Animation3dConfigureRequest
 from osbtk.models.storyboard.animation3d_info import Animation3dInfo
 from osbtk.models.storyboard.animation3d_state import Animation3dState
-from osbtk.models.color.color4 import Color4
 from osbtk.models.api.core.int_result import IntResult
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.storyboard.object3d import Object3d
@@ -18,7 +17,6 @@ from osbtk.models.api.core.optional_string_result import OptionalStringResult
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.core.vector3 import Vector3
-from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Animation3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -138,10 +136,10 @@ class Animation3d(Sprite3dBase, ABC):
         return Animation3dAPI(self._configuration).animation_frame_texture_path_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 
     def configure(self, options: Animation3dConfigureOptions) -> Animation3dInfo:
-        """Configure the 3d animation sprite's state and return its information.
+        """Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d animation sprite's state and return its information.
+            Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Animation3dAPI(self._configuration).configure(Animation3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 

@@ -13,6 +13,7 @@ import {
   Image,
   ImageGen,
   Media,
+  IO,
   Parsing,
   ShapeKind,
   client,
@@ -56,7 +57,7 @@ describe('shared global host IO', () => {
     writeFileSync(p(projectDir, 'notes.txt'), 'project text');
 
     try {
-      const beatmap = await Parsing.parseOsuFile(osuPath);
+      const beatmap = await IO.importOsu(osuPath);
       expect(beatmap.audioFilename).toBe('song.mp3');
       expect(beatmap.version).toBe('Normal');
 
@@ -86,10 +87,10 @@ describe('shared global host IO', () => {
       expect(existsSync(atlasPath)).toBe(true);
       expect((await Image.info(atlasPath)).width).toBe(atlas.width);
 
-      const exported = await Parsing.exportOsz({ files: [osuPath], output: oszPath });
+      const exported = await IO.exportOsz({ files: [osuPath], output: oszPath });
       expect(exported.files).toEqual(['beatmap.osu']);
       expect(existsSync(oszPath)).toBe(true);
-      const imported = await Parsing.importOsz({ outputDir: extracted, path: oszPath });
+      const imported = await IO.importOsz({ outputDir: extracted, path: oszPath });
       expect(imported.files).toEqual(['beatmap.osu']);
       expect(imported.osuText).toContain('[Metadata]');
       expect(existsSync(p(extracted, 'beatmap.osu'))).toBe(true);
@@ -158,7 +159,7 @@ describe('shared global host IO', () => {
     try {
       expect(io.environment()).toBe('browser');
       io.writeText('/virtual/beatmap.osu', OSU);
-      expect((await Parsing.parseOsuFile('/virtual/beatmap.osu')).audioFilename).toBe('song.mp3');
+      expect((await IO.importOsu('/virtual/beatmap.osu')).audioFilename).toBe('song.mp3');
 
       await ImageGen.renderShapes(16, 16, [rectShape()], '/virtual/first.png');
       await ImageGen.renderShapes(16, 16, [rectShape()], '/virtual/second.png');
@@ -181,13 +182,13 @@ describe('shared global host IO', () => {
       expect(atlas.frames).toHaveLength(2);
       expect(io.exists('/virtual/atlas.png')).toBe(true);
 
-      const exported = await Parsing.exportOsz({
+      const exported = await IO.exportOsz({
         files: ['/virtual/beatmap.osu'],
         output: '/virtual/map.osz',
       });
       expect(exported.files).toEqual(['beatmap.osu']);
       expect(io.exists('/virtual/map.osz')).toBe(true);
-      const imported = await Parsing.importOsz({
+      const imported = await IO.importOsz({
         outputDir: '/virtual/extracted',
         path: '/virtual/map.osz',
       });

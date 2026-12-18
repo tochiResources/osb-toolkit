@@ -220,7 +220,12 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	scene2dClient := osbClientRuntime.NewScene2d()
 	defer scene2dClient.Close()
 	origin := osb.OSBORIGIN_CENTRE
-	leaf, _, err := scene2dClient.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
+	foreground := "Foreground"
+	scene2dClientLayer, _, err := scene2dClient.GetLayer2d(ctx, osbClient.LayerHandleOptions{Name: &foreground})
+	if err != nil {
+		t.Fatal(err)
+	}
+	leaf, _, err := scene2dClientLayer.CreateSprite(ctx, osbClient.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/2d.png",
 		Origin:      &origin,
 	})
@@ -241,7 +246,12 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 
 	scene3dClient := osbClientRuntime.NewScene3d()
 	defer scene3dClient.Close()
-	nodeClient, _, err := scene3dClient.CreateSprite(ctx, osbClient.Sprite3dCreateOptions{
+	foreground = "Foreground"
+	scene3dClientLayer, _, err := scene3dClient.GetLayer3d(ctx, osbClient.LayerHandleOptions{Name: &foreground})
+	if err != nil {
+		t.Fatal(err)
+	}
+	nodeClient, _, err := scene3dClientLayer.CreateSprite(ctx, osbClient.Layer3dSpriteCreateOptions{
 		TexturePath: "sb/3d.png",
 	})
 	if err != nil {

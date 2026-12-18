@@ -171,10 +171,10 @@ class Camera2d(Node2dBase, ABC):
         return Camera2dAPI(self._configuration).color_at(Camera2dTimeRequest(**to_kwargs(options), camera=self._bind_value(Camera2dModel, self._value))).value
 
     def configure(self, options: Camera2dConfigureOptions) -> Camera2dInfo:
-        """Configure the 2d camera's state and return its information.
+        """Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 2d camera's state and return its information.
+            Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Camera2dAPI(self._configuration).configure(Camera2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 

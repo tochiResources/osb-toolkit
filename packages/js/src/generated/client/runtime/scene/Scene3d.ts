@@ -6,16 +6,13 @@ import {
 } from '../../../bridge';
 import { Scene3dAPI } from '../../../api/scene/Scene3dAPI';
 import { Scene3d as Scene3dBase } from '../../base/runtime/scene/Scene3d';
-import { Animation3d, Animation3dImpl } from '../storyboard/Animation3d';
 import { Camera2d, Camera2dImpl } from './Camera2d';
 import { Camera3d, Camera3dImpl } from './Camera3d';
-import { Line3d, Line3dImpl } from '../storyboard/Line3d';
-import { Mesh3d, Mesh3dImpl } from '../storyboard/Mesh3d';
 import { Node3d, Node3dImpl } from '../storyboard/Node3d';
-import { Sprite3d, Sprite3dImpl } from '../storyboard/Sprite3d';
-import { Triangle3d, Triangle3dImpl } from '../storyboard/Triangle3d';
 import type { GeneratorOptions } from '../../options';
 import type { Scene3d as Scene3dModel } from '../../../models/scene/Scene3d';
+import { Layer2dImpl } from '../storyboard/Layer2d';
+import { Layer3dImpl } from '../storyboard/Layer3d';
 import { Object3dImpl } from '../storyboard/Object3d';
 
 /**
@@ -58,26 +55,20 @@ export class Scene3d extends Scene3dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
-            case 'Animation3d':
-                return new Animation3dImpl(this.configuration, value as never);
             case 'Camera2d':
                 return new Camera2dImpl(this.configuration, value as never);
             case 'Camera3d':
                 return new Camera3dImpl(this.configuration, value as never);
-            case 'Line3d':
-                return new Line3dImpl(this.configuration, value as never);
-            case 'Mesh3d':
-                return new Mesh3dImpl(this.configuration, value as never);
+            case 'Layer2d':
+                return new Layer2dImpl(this.configuration, value as never);
+            case 'Layer3d':
+                return new Layer3dImpl(this.configuration, value as never);
             case 'Node3d':
                 return new Node3dImpl(this.configuration, value as never);
             case 'Object3d':
                 return new Object3dImpl(this.configuration, value as never);
             case 'Scene3d':
                 return new Scene3dImpl(this.configuration, value as never);
-            case 'Sprite3d':
-                return new Sprite3dImpl(this.configuration, value as never);
-            case 'Triangle3d':
-                return new Triangle3dImpl(this.configuration, value as never);
             default:
                 throw new Error(`Unknown runtime value client: ${tag}`);
         }

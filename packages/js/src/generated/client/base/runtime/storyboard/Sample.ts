@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { SampleAPI } from '../../../../api/storyboard/SampleAPI';
-import type { ExportSettings } from '../../../../models/optimize/ExportSettings';
+import type { ExportSettings } from '../../../../models/io/ExportSettings';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { SampleInfo } from '../../../../models/storyboard/SampleInfo';
 import type { Sample as SampleRuntime } from '../../../runtime/storyboard/Sample';
@@ -79,10 +79,19 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: Layer | OsbLayer | string | null): Promise<SampleRuntime> {
-        const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
+    async create(...args: unknown[]): Promise<SampleRuntime> {
+        const options: CreateSampleOptions =
+            args.length === 1 && isCreateSampleOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ path: args[0], time: args[1] } as CreateSampleOptions)
+            : args.length === 3
+            ? ({ path: args[0], time: args[1], volume: args[2] } as CreateSampleOptions)
+            : args.length === 4
+            ? ({ path: args[0], time: args[1], volume: args[2], layer: args[3] } as CreateSampleOptions)
+            : (() => {
+                  throw new TypeError(`create: unsupported arguments`);
+              })();
         const handle = await this.api.create((() => {
             const layerValue = (options as CreateSampleOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -126,10 +135,15 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample excluded flag was updated
      */
-    async setExclude(optionsOrExclude?: SampleExcludeOptions | boolean): Promise<void> {
-        const options: SampleExcludeOptions = isSampleExcludeOptions(optionsOrExclude)
-            ? optionsOrExclude
-            : ({ exclude: optionsOrExclude } as SampleExcludeOptions);
+    async setExclude(...args: unknown[]): Promise<void> {
+        const options: SampleExcludeOptions =
+            args.length === 1 && isSampleExcludeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ exclude: args[0] } as SampleExcludeOptions)
+            : (() => {
+                  throw new TypeError(`setExclude: unsupported arguments`);
+              })();
         await this.api.setExclude({ layer: this.layer, sample: this.sample, ...options });
     }
 
@@ -162,10 +176,17 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(optionsOrExportSettings?: SampleWriteOsbOptions | ExportSettings | null): Promise<string> {
-        const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExportSettings)
-            ? optionsOrExportSettings
-            : ({ exportSettings: optionsOrExportSettings } as SampleWriteOsbOptions);
+    async writeOsb(...args: unknown[]): Promise<string> {
+        const options: SampleWriteOsbOptions =
+            args.length === 1 && isSampleWriteOsbOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SampleWriteOsbOptions)
+            : args.length === 1
+            ? ({ exportSettings: args[0] } as SampleWriteOsbOptions)
+            : (() => {
+                  throw new TypeError(`writeOsb: unsupported arguments`);
+              })();
         return (await this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options })).value;
     }
 }

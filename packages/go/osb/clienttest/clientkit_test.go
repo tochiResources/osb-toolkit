@@ -53,12 +53,15 @@ func TestComposedScene2dClient(t *testing.T) {
 	scene2d := osbClientRuntime.NewScene2d()
 	defer scene2d.Close()
 	origin := osb.OSBORIGIN_CENTRE
-	sprite, _, err := scene2d.CreateSprite(
-		ctx,
-		osbClient.Sprite2dCreateOptions{
-			Origin:      &origin,
-			TexturePath: "sb/dot.png",
-		},
+	foreground := "Foreground"
+	scene2dLayer, _, err := scene2d.GetLayer2d(ctx, osbClient.LayerHandleOptions{Name: &foreground})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprite, _, err := scene2dLayer.CreateSprite(ctx, osbClient.Layer2dSpriteCreateOptions{
+		Origin:      &origin,
+		TexturePath: "sb/dot.png",
+	},
 	)
 	if err != nil {
 		t.Fatal(err)

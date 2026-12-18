@@ -15,6 +15,12 @@ import {
   ImageGen,
   Keyframe,
   Math,
+  Vector2 as Vector2Client,
+  Vector3 as Vector3Client,
+  Vector4 as Vector4Client,
+  Matrix4 as Matrix4Client,
+  Quaternion as QuaternionClient,
+  Box2 as Box2Client,
   Media,
   Optimize,
   Orientation,
@@ -73,7 +79,14 @@ export {
   Triangle2d,
   Triangle3d,
   World,
+  World2d,
+  World3d,
+  StoryboardObjectGenerator,
+  StoryboardObjectScene2d,
+  StoryboardObjectScene3d,
   Layer,
+  Layer2d,
+  Layer3d,
   Group,
   Sprite,
   Animation,
@@ -113,6 +126,18 @@ export interface Client {
   engine: typeof Engine;
   /** The typed math library: scalar, vector, matrix, quaternion, box and color helpers. */
   math: typeof Math;
+  /** The `Vector2` math class. */
+  vector2: typeof Vector2Client;
+  /** The `Vector3` math class. */
+  vector3: typeof Vector3Client;
+  /** The `Vector4` math class. */
+  vector4: typeof Vector4Client;
+  /** The `Matrix4` math class. */
+  matrix4: typeof Matrix4Client;
+  /** The `Quaternion` math class. */
+  quaternion: typeof QuaternionClient;
+  /** The `Box2` math class. */
+  box2: typeof Box2Client;
   /** The curve sampling and geometry library. */
   curve: typeof Curve;
   /** The diagnostics library: storyboard and mapset analysis. */
@@ -178,6 +203,12 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     command: Command,
     engine: Engine,
     math: Math,
+    vector2: Vector2Client,
+    vector3: Vector3Client,
+    vector4: Vector4Client,
+    matrix4: Matrix4Client,
+    quaternion: QuaternionClient,
+    box2: Box2Client,
     curve: Curve,
     diagnostics: Diagnostics,
     easing: Easing,

@@ -15,42 +15,6 @@ func (c optimizeBase) api() *osb.OptimizeService {
 	return osb.StatelessAPI().OptimizeAPI
 }
 
-// ExportOsb: Re-export .osb storyboard text using the requested writer settings.
-//
-// ctx: The request context.
-// options: A direct `.osb` export request from raw text.
-//
-// returns: The exported `.osb` text
-func (c optimizeBase) ExportOsb(ctx context.Context, options osbClient.ExportOsbOptions) (string, *http.Response, error) {
-	body := osb.NewExportOsbRequest(options.Text)
-	if options.ExportSettings != nil {
-		body.SetExportSettings(*options.ExportSettings)
-	}
-	value, resp, err := c.api().ExportOsb(ctx).ExportOsbRequest(*body).Execute()
-	if err != nil {
-		return "", resp, err
-	}
-	return value.Value, resp, nil
-}
-
-// ExportStoryboard: Export a storyboard model to .osb text using the requested writer settings.
-//
-// ctx: The request context.
-// options: A direct `.osb` export request from a storyboard model.
-//
-// returns: The exported `.osb` text
-func (c optimizeBase) ExportStoryboard(ctx context.Context, options osbClient.ExportStoryboardOptions) (string, *http.Response, error) {
-	body := osb.NewExportStoryboardRequest(options.Storyboard)
-	if options.ExportSettings != nil {
-		body.SetExportSettings(*options.ExportSettings)
-	}
-	value, resp, err := c.api().ExportStoryboard(ctx).ExportStoryboardRequest(*body).Execute()
-	if err != nil {
-		return "", resp, err
-	}
-	return value.Value, resp, nil
-}
-
 // OptimizeOsb: Optimize .osb storyboard text and return the rewritten text with statistics.
 //
 // ctx: The request context.

@@ -142,6 +142,48 @@ inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     return LayerBase::create_sprite(positional_options);
 }
 
+inline Json LayerBase::create_text(const LayerTextCreateOptions& options) {
+    return sb_->exec("Layer.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json LayerBase::create_text(T&& value) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return LayerBase::create_text(positional_options);
+}
+
+inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    return LayerBase::create_text(positional_options);
+}
+
+inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    return LayerBase::create_text(positional_options);
+}
+
+inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
+    LayerTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return LayerBase::create_text(positional_options);
+}
+
+inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return LayerBase::create_text(positional_options);
+}
+
 inline int LayerBase::discard() {
     return static_cast<int>(sb_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
 }
@@ -152,6 +194,42 @@ inline bool LayerBase::discard_sprite(int sprite) {
 
 inline int LayerBase::flush() {
     return static_cast<int>(sb_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
+}
+
+inline Animation LayerBase::get_animation(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.getAnimation", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_animation_client(static_cast<int>(handle.at("layer").number()),
+                                   static_cast<int>(handle.at("sprite").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Animation LayerBase::get_animation(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return LayerBase::get_animation(positional_options);
+}
+
+inline Sample LayerBase::get_sample(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.getSample", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sample_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sample").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Sample LayerBase::get_sample(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return LayerBase::get_sample(positional_options);
+}
+
+inline Sprite LayerBase::get_sprite(const LayerObjectOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.getSprite", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Sprite LayerBase::get_sprite(T&& value) {
+    LayerObjectOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return LayerBase::get_sprite(positional_options);
 }
 
 inline Json LayerBase::indexes() {

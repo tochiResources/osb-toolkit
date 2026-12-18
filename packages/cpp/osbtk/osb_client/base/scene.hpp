@@ -17,19 +17,14 @@ namespace osbtk::osb_client {
 namespace detail {
 
 /// The abstract osb_client `World` base client.
-class WorldBase {
+class WorldBase : public StoryboardObjectGeneratorBase {
 public:
     /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~WorldBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Returns the bound runtime value model.
-    const Json& value() const { return value_; }
     /// Select the active world camera: the active-command camera with the largest index.
     Json active_camera(const WorldTimeOptions& options);
-
-    /// Select the active world camera: the active-command camera with the largest index.
-    Json active_camera();
 
     /// Select the active world camera: the active-command camera with the largest index.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_camera(T&& value);
@@ -38,16 +33,10 @@ public:
     Json active_scene(const WorldTimeOptions& options);
 
     /// Select the active world scene: the active-command scene with the largest index.
-    Json active_scene();
-
-    /// Select the active world scene: the active-command scene with the largest index.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_scene(T&& value);
 
     /// Select the active world timeline: the active-command timeline with the largest index.
     Json active_timeline(const WorldTimeOptions& options);
-
-    /// Select the active world timeline: the active-command timeline with the largest index.
-    Json active_timeline();
 
     /// Select the active world timeline: the active-command timeline with the largest index.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_timeline(T&& value);
@@ -70,60 +59,6 @@ public:
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> World add_timeline(T&& value);
 
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(const WorldCreateOptions& options);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create();
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World create(T&& value);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
-
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
     Json dof_at(const WorldDistanceOptions& options);
 
@@ -132,9 +67,6 @@ public:
 
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     Json generate(const WorldGenerateOptions& options);
-
-    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
-    Json generate();
 
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BakeOptions>, T>, int> = 0> Json generate(T&& value);
@@ -153,11 +85,127 @@ public:
 
 protected:
     /// Creates a base client bound to a runtime value and configuration library.
-    WorldBase(const Json& value, const Library* library) : value_(value), library_(library) {}
-    Json value_;
-    const Library* library_;
+    WorldBase(const Json& value, const Library* library) : StoryboardObjectGeneratorBase(value, library) {}
 };
 inline WorldBase::~WorldBase() = default;
+
+/// The abstract osb_client `World2d` base client.
+class World2dBase : public WorldBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~World2dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    World2d create(const WorldCreateOptions& options);
+
+    /// Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World2d create(T&& value);
+
+    /// Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    World2d create(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    World2dBase(const Json& value, const Library* library) : WorldBase(value, library) {}
+};
+inline World2dBase::~World2dBase() = default;
+
+/// The abstract osb_client `World3d` base client.
+class World3dBase : public WorldBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~World3dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    World3d create(const WorldCreateOptions& options);
+
+    /// Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World3d create(T&& value);
+
+    /// Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+    World3d create(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    World3dBase(const Json& value, const Library* library) : WorldBase(value, library) {}
+};
+inline World3dBase::~World3dBase() = default;
+
+/// The abstract osb_client `StoryboardObjectScene2d` base client.
+class StoryboardObjectScene2dBase : public Object2dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~StoryboardObjectScene2dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer2d get_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer3d get_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    StoryboardObjectScene2dBase(const Json& value, const Library* library) : Object2dBase(value, library) {}
+};
+inline StoryboardObjectScene2dBase::~StoryboardObjectScene2dBase() = default;
+
+/// The abstract osb_client `StoryboardObjectScene3d` base client.
+class StoryboardObjectScene3dBase : public Object3dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~StoryboardObjectScene3dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer2d get_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer3d get_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    StoryboardObjectScene3dBase(const Json& value, const Library* library) : Object3dBase(value, library) {}
+};
+inline StoryboardObjectScene3dBase::~StoryboardObjectScene3dBase() = default;
 
 /// The abstract osb_client `Camera2d` base client.
 class Camera2dBase : public Node2dBase {
@@ -184,7 +232,7 @@ public:
     /// Sample the 2d camera's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Configure the 2d camera's state and return its information.
+    /// Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Camera2dConfigureOptions& options);
 
     /// Sample depth-of-field opacity and blur for a 2d camera distance.
@@ -267,7 +315,7 @@ public:
     Json to_screen_space(const Camera3dToScreenSpaceOptions& options);
 
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
-    Json to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform);
+    Json to_screen_space(Camera3dState camera, Matrix4 transform, sdk::Vector3 point);
 
     /// Sample the 3d camera's anchor at a time.
     Json anchor_at(const Camera3dTimeOptions& options);
@@ -281,7 +329,7 @@ public:
     /// Sample the 3d camera's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Configure the 3d camera's state and return its information.
+    /// Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Camera3dConfigureOptions& options);
 
     /// Sample depth-of-field opacity and blur for a 3d camera distance.
@@ -342,7 +390,7 @@ protected:
 inline Camera3dBase::~Camera3dBase() = default;
 
 /// The abstract osb_client `Scene2d` base client.
-class Scene2dBase : public Object2dBase {
+class Scene2dBase : public StoryboardObjectScene2dBase {
 public:
     /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~Scene2dBase() = 0;
@@ -360,98 +408,29 @@ public:
     /// Sample the 2d scene's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Configure the 2d scene's state and return its information.
+    /// Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Scene2dConfigureOptions& options);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(const Sprite2dCreateOptions& options);
-
-    /// Create an animation object in the 2d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation2d create_animation(T&& value);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create an animation object in the 2d scene.
-    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
 
     /// Create a 2D camera value for the 2d scene.
     Camera2d create_camera2d(const SceneCameraCreateOptions& options);
 
     /// Create a 2D camera value for the 2d scene.
-    Camera2d create_camera2d();
-
-    /// Create a 2D camera value for the 2d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d create_camera2d(T&& value);
 
     /// Create a 2D camera value for the 2d scene.
-    Camera2d create_camera2d(std::optional<int> index, std::optional<std::string> name);
+    Camera2d create_camera2d(std::optional<int> index, SceneCameraCreateOptions positional_options);
 
     /// Create a 3D camera value for the 2d scene.
     Camera3d create_camera3d(const SceneCamera3dCreateOptions& options);
 
     /// Create a 3D camera value for the 2d scene.
-    Camera3d create_camera3d();
-
-    /// Create a 3D camera value for the 2d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d create_camera3d(T&& value);
 
     /// Create a 3D camera value for the 2d scene.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind);
-
-    /// Create a 3D camera value for the 2d scene.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
-
-    /// Create a line object in the 2d scene.
-    Line2d create_line(const Line2dCreateOptions& options);
-
-    /// Create a line object in the 2d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line2d create_line(T&& value);
-
-    /// Create a line object in the 2d scene.
-    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a line object in the 2d scene.
-    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a line object in the 2d scene.
-    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-    /// Create a mesh object in the 2d scene.
-    Mesh2d create_mesh(const Mesh2dCreateOptions& options);
-
-    /// Create a mesh object in the 2d scene.
-    Mesh2d create_mesh();
-
-    /// Create a mesh object in the 2d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> Mesh2d create_mesh(T&& value);
-
-    /// Create a mesh object in the 2d scene.
-    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a mesh object in the 2d scene.
-    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a mesh object in the 2d scene.
-    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
+    Camera3d create_camera3d(std::optional<int> index, SceneCamera3dCreateOptions positional_options);
 
     /// Create a group node in the 2d scene.
     Node2d create_node(const Node2dCreateOptions& options);
-
-    /// Create a group node in the 2d scene.
-    Node2d create_node();
 
     /// Create a group node in the 2d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node2d create_node(T&& value);
@@ -459,152 +438,41 @@ public:
     /// Create a group node in the 2d scene.
     Node2d create_node(sdk::OsbLayer layer, std::string name);
 
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(const Sprite2dCreateOptions& options);
-
-    /// Create a sprite object in the 2d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite2d create_sprite(T&& value);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a sprite object in the 2d scene.
-    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a triangle object in the 2d scene.
-    Triangle2d create_triangle(const Triangle2dCreateOptions& options);
-
-    /// Create a triangle object in the 2d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle2d create_triangle(T&& value);
-
-    /// Create a triangle object in the 2d scene.
-    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a triangle object in the 2d scene.
-    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a triangle object in the 2d scene.
-    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-    /// Find an animation node in the 2d scene by index or name.
-    Animation2d get_animation(const RuntimeObjectLookupOptions& options);
-
-    /// Find an animation node in the 2d scene by index or name.
-    Animation2d get_animation();
-
-    /// Find an animation node in the 2d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation2d get_animation(T&& value);
-
-    /// Find an animation node in the 2d scene by index or name.
-    Animation2d get_animation(std::optional<int> index, std::optional<std::string> name);
-
     /// Find a camera attached to the 2d scene by index or name.
     Json get_camera(const SceneCameraLookupOptions& options);
-
-    /// Find a camera attached to the 2d scene by index or name.
-    Json get_camera();
 
     /// Find a camera attached to the 2d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json get_camera(T&& value);
 
     /// Find a camera attached to the 2d scene by index or name.
-    Json get_camera(std::optional<int> index, std::optional<std::string> name);
+    Json get_camera(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a 2D camera attached to the 2d scene by index or name.
     Camera2d get_camera2d(const SceneCameraLookupOptions& options);
 
     /// Find a 2D camera attached to the 2d scene by index or name.
-    Camera2d get_camera2d();
-
-    /// Find a 2D camera attached to the 2d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d get_camera2d(T&& value);
 
     /// Find a 2D camera attached to the 2d scene by index or name.
-    Camera2d get_camera2d(std::optional<int> index, std::optional<std::string> name);
+    Camera2d get_camera2d(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a 3D camera attached to the 2d scene by index or name.
     Camera3d get_camera3d(const SceneCameraLookupOptions& options);
 
     /// Find a 3D camera attached to the 2d scene by index or name.
-    Camera3d get_camera3d();
-
-    /// Find a 3D camera attached to the 2d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d get_camera3d(T&& value);
 
     /// Find a 3D camera attached to the 2d scene by index or name.
-    Camera3d get_camera3d(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a line node in the 2d scene by index or name.
-    Line2d get_line(const RuntimeObjectLookupOptions& options);
-
-    /// Find a line node in the 2d scene by index or name.
-    Line2d get_line();
-
-    /// Find a line node in the 2d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line2d get_line(T&& value);
-
-    /// Find a line node in the 2d scene by index or name.
-    Line2d get_line(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a mesh node in the 2d scene by index or name.
-    Mesh2d get_mesh(const RuntimeObjectLookupOptions& options);
-
-    /// Find a mesh node in the 2d scene by index or name.
-    Mesh2d get_mesh();
-
-    /// Find a mesh node in the 2d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh2d get_mesh(T&& value);
-
-    /// Find a mesh node in the 2d scene by index or name.
-    Mesh2d get_mesh(std::optional<int> index, std::optional<std::string> name);
+    Camera3d get_camera3d(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a node in the 2d scene by index or name.
     Node2d get_node(const RuntimeObjectLookupOptions& options);
 
     /// Find a node in the 2d scene by index or name.
-    Node2d get_node();
-
-    /// Find a node in the 2d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Node2d get_node(T&& value);
 
     /// Find a node in the 2d scene by index or name.
-    Node2d get_node(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a sprite node in the 2d scene by index or name.
-    Sprite2d get_sprite(const RuntimeObjectLookupOptions& options);
-
-    /// Find a sprite node in the 2d scene by index or name.
-    Sprite2d get_sprite();
-
-    /// Find a sprite node in the 2d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite2d get_sprite(T&& value);
-
-    /// Find a sprite node in the 2d scene by index or name.
-    Sprite2d get_sprite(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a triangle node in the 2d scene by index or name.
-    Triangle2d get_triangle(const RuntimeObjectLookupOptions& options);
-
-    /// Find a triangle node in the 2d scene by index or name.
-    Triangle2d get_triangle();
-
-    /// Find a triangle node in the 2d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle2d get_triangle(T&& value);
-
-    /// Find a triangle node in the 2d scene by index or name.
-    Triangle2d get_triangle(std::optional<int> index, std::optional<std::string> name);
+    Node2d get_node(std::optional<int> index, RuntimeObjectLookupOptions positional_options);
 
     /// Return the 2d scene's identity, root, timeline and bake information.
     Json info();
@@ -671,12 +539,12 @@ public:
 
 protected:
     /// Creates a base client bound to a runtime value and configuration library.
-    Scene2dBase(const Json& value, const Library* library) : Object2dBase(value, library) {}
+    Scene2dBase(const Json& value, const Library* library) : StoryboardObjectScene2dBase(value, library) {}
 };
 inline Scene2dBase::~Scene2dBase() = default;
 
 /// The abstract osb_client `Scene3d` base client.
-class Scene3dBase : public Object3dBase {
+class Scene3dBase : public StoryboardObjectScene3dBase {
 public:
     /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~Scene3dBase() = 0;
@@ -694,89 +562,29 @@ public:
     /// Sample the 3d scene's color at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Configure the 3d scene's state and return its information.
+    /// Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Scene3dConfigureOptions& options);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(const Sprite3dCreateOptions& options);
-
-    /// Create an animation object in the 3d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation3d create_animation(T&& value);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create an animation object in the 3d scene.
-    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
 
     /// Create a 2D camera value for the 3d scene.
     Camera2d create_camera2d(const SceneCameraCreateOptions& options);
 
     /// Create a 2D camera value for the 3d scene.
-    Camera2d create_camera2d();
-
-    /// Create a 2D camera value for the 3d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d create_camera2d(T&& value);
 
     /// Create a 2D camera value for the 3d scene.
-    Camera2d create_camera2d(std::optional<int> index, std::optional<std::string> name);
+    Camera2d create_camera2d(std::optional<int> index, SceneCameraCreateOptions positional_options);
 
     /// Create a 3D camera value for the 3d scene.
     Camera3d create_camera3d(const SceneCamera3dCreateOptions& options);
 
     /// Create a 3D camera value for the 3d scene.
-    Camera3d create_camera3d();
-
-    /// Create a 3D camera value for the 3d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d create_camera3d(T&& value);
 
     /// Create a 3D camera value for the 3d scene.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind);
-
-    /// Create a 3D camera value for the 3d scene.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
-
-    /// Create a line object in the 3d scene.
-    Line3d create_line(const Line3dCreateOptions& options);
-
-    /// Create a line object in the 3d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line(T&& value);
-
-    /// Create a line object in the 3d scene.
-    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a line object in the 3d scene.
-    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a line object in the 3d scene.
-    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create a mesh object in the 3d scene.
-    Mesh3d create_mesh(const Mesh3dCreateOptions& options);
-
-    /// Create a mesh object in the 3d scene.
-    Mesh3d create_mesh();
-
-    /// Create a mesh object in the 3d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Mesh3d create_mesh(T&& value);
+    Camera3d create_camera3d(std::optional<int> index, SceneCamera3dCreateOptions positional_options);
 
     /// Create a group node in the 3d scene.
     Node3d create_node(const Node3dCreateOptions& options);
-
-    /// Create a group node in the 3d scene.
-    Node3d create_node();
 
     /// Create a group node in the 3d scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node3d create_node(T&& value);
@@ -784,152 +592,41 @@ public:
     /// Create a group node in the 3d scene.
     Node3d create_node(sdk::OsbLayer layer, std::string name);
 
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(const Sprite3dCreateOptions& options);
-
-    /// Create a sprite object in the 3d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite3d create_sprite(T&& value);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a sprite object in the 3d scene.
-    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create a triangle object in the 3d scene.
-    Triangle3d create_triangle(const Triangle3dCreateOptions& options);
-
-    /// Create a triangle object in the 3d scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle3d create_triangle(T&& value);
-
-    /// Create a triangle object in the 3d scene.
-    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a triangle object in the 3d scene.
-    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a triangle object in the 3d scene.
-    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Find an animation node in the 3d scene by index or name.
-    Animation3d get_animation(const RuntimeObjectLookupOptions& options);
-
-    /// Find an animation node in the 3d scene by index or name.
-    Animation3d get_animation();
-
-    /// Find an animation node in the 3d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation3d get_animation(T&& value);
-
-    /// Find an animation node in the 3d scene by index or name.
-    Animation3d get_animation(std::optional<int> index, std::optional<std::string> name);
-
     /// Find a camera attached to the 3d scene by index or name.
     Json get_camera(const SceneCameraLookupOptions& options);
-
-    /// Find a camera attached to the 3d scene by index or name.
-    Json get_camera();
 
     /// Find a camera attached to the 3d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json get_camera(T&& value);
 
     /// Find a camera attached to the 3d scene by index or name.
-    Json get_camera(std::optional<int> index, std::optional<std::string> name);
+    Json get_camera(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a 2D camera attached to the 3d scene by index or name.
     Camera2d get_camera2d(const SceneCameraLookupOptions& options);
 
     /// Find a 2D camera attached to the 3d scene by index or name.
-    Camera2d get_camera2d();
-
-    /// Find a 2D camera attached to the 3d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d get_camera2d(T&& value);
 
     /// Find a 2D camera attached to the 3d scene by index or name.
-    Camera2d get_camera2d(std::optional<int> index, std::optional<std::string> name);
+    Camera2d get_camera2d(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a 3D camera attached to the 3d scene by index or name.
     Camera3d get_camera3d(const SceneCameraLookupOptions& options);
 
     /// Find a 3D camera attached to the 3d scene by index or name.
-    Camera3d get_camera3d();
-
-    /// Find a 3D camera attached to the 3d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d get_camera3d(T&& value);
 
     /// Find a 3D camera attached to the 3d scene by index or name.
-    Camera3d get_camera3d(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a line node in the 3d scene by index or name.
-    Line3d get_line(const RuntimeObjectLookupOptions& options);
-
-    /// Find a line node in the 3d scene by index or name.
-    Line3d get_line();
-
-    /// Find a line node in the 3d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line3d get_line(T&& value);
-
-    /// Find a line node in the 3d scene by index or name.
-    Line3d get_line(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a mesh node in the 3d scene by index or name.
-    Mesh3d get_mesh(const RuntimeObjectLookupOptions& options);
-
-    /// Find a mesh node in the 3d scene by index or name.
-    Mesh3d get_mesh();
-
-    /// Find a mesh node in the 3d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh3d get_mesh(T&& value);
-
-    /// Find a mesh node in the 3d scene by index or name.
-    Mesh3d get_mesh(std::optional<int> index, std::optional<std::string> name);
+    Camera3d get_camera3d(std::optional<int> index, SceneCameraLookupOptions positional_options);
 
     /// Find a node in the 3d scene by index or name.
     Node3d get_node(const RuntimeObjectLookupOptions& options);
 
     /// Find a node in the 3d scene by index or name.
-    Node3d get_node();
-
-    /// Find a node in the 3d scene by index or name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Node3d get_node(T&& value);
 
     /// Find a node in the 3d scene by index or name.
-    Node3d get_node(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a sprite node in the 3d scene by index or name.
-    Sprite3d get_sprite(const RuntimeObjectLookupOptions& options);
-
-    /// Find a sprite node in the 3d scene by index or name.
-    Sprite3d get_sprite();
-
-    /// Find a sprite node in the 3d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite3d get_sprite(T&& value);
-
-    /// Find a sprite node in the 3d scene by index or name.
-    Sprite3d get_sprite(std::optional<int> index, std::optional<std::string> name);
-
-    /// Find a triangle node in the 3d scene by index or name.
-    Triangle3d get_triangle(const RuntimeObjectLookupOptions& options);
-
-    /// Find a triangle node in the 3d scene by index or name.
-    Triangle3d get_triangle();
-
-    /// Find a triangle node in the 3d scene by index or name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle3d get_triangle(T&& value);
-
-    /// Find a triangle node in the 3d scene by index or name.
-    Triangle3d get_triangle(std::optional<int> index, std::optional<std::string> name);
+    Node3d get_node(std::optional<int> index, RuntimeObjectLookupOptions positional_options);
 
     /// Return the 3d scene's identity, root, timeline and bake information.
     Json info();
@@ -996,7 +693,7 @@ public:
 
 protected:
     /// Creates a base client bound to a runtime value and configuration library.
-    Scene3dBase(const Json& value, const Library* library) : Object3dBase(value, library) {}
+    Scene3dBase(const Json& value, const Library* library) : StoryboardObjectScene3dBase(value, library) {}
 };
 inline Scene3dBase::~Scene3dBase() = default;
 

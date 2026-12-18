@@ -15,7 +15,6 @@ from osbtk.models.color.color4 import Color4
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.api.beatmap.control_point_create_request import ControlPointCreateRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
-from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.api.audio.fft_result import FftResult
 from osbtk.models.core.filesystem_context import FilesystemContext
@@ -39,21 +38,14 @@ from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.api.storyboard.layer_handle_request import LayerHandleRequest
-from osbtk.models.api.storyboard.line2d_create_request import Line2dCreateRequest
-from osbtk.models.api.storyboard.line3d_create_request import Line3dCreateRequest
-from osbtk.models.api.storyboard.line3d_ex_create_request import Line3dExCreateRequest
 from osbtk.models.api.beatmap.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.timeline.mapset import Mapset
-from osbtk.models.api.storyboard.mesh2d_create_request import Mesh2dCreateRequest
-from osbtk.models.api.storyboard.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateRequest
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
 from osbtk.models.api.scene.optional_world_result import OptionalWorldResult
 from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.core.osb_layer import OsbLayer
-from osbtk.models.core.osb_loop_type import OsbLoopType
-from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.api.core.random_int_request import RandomIntRequest
 from osbtk.models.api.core.random_request import RandomRequest
@@ -64,8 +56,6 @@ from osbtk.models.api.scene.scene_create_request import SceneCreateRequest
 from osbtk.models.api.scene.scene_generate_request import SceneGenerateRequest
 from osbtk.models.api.scene.scene_list_result import SceneListResult
 from osbtk.models.api.core.seed_result import SeedResult
-from osbtk.models.api.storyboard.sprite2d_create_request import Sprite2dCreateRequest
-from osbtk.models.api.storyboard.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.api.text.text_request import TextRequest
 from osbtk.models.api.timeline.time_request import TimeRequest
@@ -75,19 +65,17 @@ from osbtk.models.api.beatmap.timing_points_result import TimingPointsResult
 from osbtk.models.api.beatmap.timing_tick_span_request import TimingTickSpanRequest
 from osbtk.models.api.beatmap.timing_ticks_result import TimingTicksResult
 from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
-from osbtk.models.api.storyboard.triangle2d_create_request import Triangle2dCreateRequest
-from osbtk.models.api.storyboard.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.models.api.scene.world_create_request import WorldCreateRequest
 from osbtk.models.scene.world_space import WorldSpace
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line2dCreateOptions, Line3dCreateOptions, Line3dExCreateOptions, Mesh2dCreateOptions, Mesh3dCreateOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, Sprite2dCreateOptions, Sprite3dCreateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle2dCreateOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
+from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from osbtk.client.runtime.audio.audio import Audio
+    from osbtk.client.runtime.audio import Audio
     from osbtk.client.runtime.storyboard.group import Group
     from osbtk.client.runtime.storyboard.layer import Layer
     from osbtk.client.runtime.storyboard.sprite import Sprite
@@ -171,12 +159,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def active_context(self, time: Optional[float], timeline: Optional[int]) -> TimelineContextInfo:
+    def active_context(self, time: Optional[float], *, timeline: Optional[int] = None) -> TimelineContextInfo:
         """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
 
         Args:
             time: The time in milliseconds used for the BPM sample (default `0`).
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             The active timeline context information
@@ -226,12 +213,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def active_timeline(self, time: Optional[float], timeline: Optional[int]) -> ActiveItemResult:
+    def active_timeline(self, time: Optional[float], *, timeline: Optional[int] = None) -> ActiveItemResult:
         """Select the active timeline at a time: the active-command timeline with the largest index.
 
         Args:
             time: The time in milliseconds used for the BPM sample (default `0`).
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             The active timeline selection
@@ -305,41 +291,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str]) -> TimelineContextInfo:
+    def assign_difficulty(self, beatmap: Beatmap, *, mapset: Optional[str] = None, select: Optional[bool] = None, timeline: Optional[int] = None) -> TimelineContextInfo:
         """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
 
         Args:
             beatmap: The `.osu` beatmap difficulty to assign.
-            mapset: The target mapset name (defaults to the active mapset).
-
-        Returns:
-            The updated timeline context information
-        """
-        ...
-
-    @overload
-    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str], select: Optional[bool]) -> TimelineContextInfo:
-        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-
-        Args:
-            beatmap: The `.osu` beatmap difficulty to assign.
-            mapset: The target mapset name (defaults to the active mapset).
-            select: Whether to activate the difficulty (default `true`).
-
-        Returns:
-            The updated timeline context information
-        """
-        ...
-
-    @overload
-    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str], select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
-        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-
-        Args:
-            beatmap: The `.osu` beatmap difficulty to assign.
-            mapset: The target mapset name (defaults to the active mapset).
-            select: Whether to activate the difficulty (default `true`).
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             The updated timeline context information
@@ -380,26 +336,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def assign_mapset(self, mapset: Mapset, select: Optional[bool]) -> TimelineContextInfo:
+    def assign_mapset(self, mapset: Mapset, *, select: Optional[bool] = None, timeline: Optional[int] = None) -> TimelineContextInfo:
         """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
 
         Args:
             mapset: The mapset to assign.
-            select: Whether to activate the mapset (default `true`).
-
-        Returns:
-            The updated timeline context information
-        """
-        ...
-
-    @overload
-    def assign_mapset(self, mapset: Mapset, select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
-        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-
-        Args:
-            mapset: The mapset to assign.
-            select: Whether to activate the mapset (default `true`).
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             The updated timeline context information
@@ -563,152 +504,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], *, filesystem: Optional[FilesystemContext] = None, height: Optional[float] = None, mapsetPath: Optional[str] = None, multithreaded: Optional[bool] = None, name: Optional[str] = None, projectPath: Optional[str] = None, randomSeed: Optional[int] = None, storyboardFolder: Optional[str] = None, width: Optional[float] = None) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-            name: The script name.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-            name: The script name.
-            projectPath: The project root directory.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-            name: The script name.
-            projectPath: The project root directory.
-            randomSeed: Optionally reseed the deterministic RNG.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-            name: The script name.
-            projectPath: The project root directory.
-            randomSeed: Optionally reseed the deterministic RNG.
-            storyboardFolder: The storyboard folder name.
-
-        Returns:
-            The updated generator context metadata
-        """
-        ...
-
-    @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
-        """Update the generator context paths, name, storyboard folder and RNG seed.
-
-        Args:
-            baseName: The script base identifier.
-            filesystem: The filesystem context (`native` or `memory`; default `native`).
-            height: The storyboard height in pixels (default `480`).
-            mapsetPath: The mapset root directory.
-            multithreaded: Whether the effect is marked multithreaded.
-            name: The script name.
-            projectPath: The project root directory.
-            randomSeed: Optionally reseed the deterministic RNG.
-            storyboardFolder: The storyboard folder name.
-            width: The storyboard width in pixels (default `640`).
 
         Returns:
             The updated generator context metadata
@@ -785,258 +585,6 @@ class Generator(Disposable, ABC):
         """
         return self._api.control_points()
 
-    @overload
-    def create_animation2d(self, texturePath: str) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[OsbOrigin]) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 2D anchor origin.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation2d(self, options: Sprite2dCreateOptions) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Args:
-            options: Create a 2D sprite node value.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        ...
-
-    def create_animation2d(self, *args: object, **kwargs: object) -> Animation2d:
-        """Create a 2D animation object value.
-
-        Returns:
-            Create a 2D animation object value.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite2dCreateOptions) else Sprite2dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Animation2d", self._api.create_animation2d(Sprite2dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_animation3d(self, texturePath: str) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[int]) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 3D anchor origin id (`0..8`).
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    @overload
-    def create_animation3d(self, options: Sprite3dCreateOptions) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Args:
-            options: Create a 3D sprite node value.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        ...
-
-    def create_animation3d(self, *args: object, **kwargs: object) -> Animation3d:
-        """Create a 3D animation object value.
-
-        Returns:
-            Create a 3D animation object value.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Animation3d", self._api.create_animation3d(Sprite3dCreateRequest(**to_kwargs(options))))
-
     def create_audio(self) -> Audio:
         """Create an audio client bound to this generator's runtime.
 
@@ -1068,449 +616,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str]) -> Beatmap:
+    def create_beatmap(self, approachRate: Optional[float], *, artist: Optional[str] = None, audioFilename: Optional[str] = None, backgroundPath: Optional[str] = None, bookmarks: Optional[List[float]] = None, breaks: Optional[List[BeatmapBreak]] = None, circleSize: Optional[float] = None, comboColors: Optional[List[Color4]] = None, creator: Optional[str] = None, formatVersion: Optional[int] = None, hitObjects: Optional[List[HitObject]] = None, hpDrainRate: Optional[float] = None, id: Optional[int] = None, mode: Optional[int] = None, overallDifficulty: Optional[float] = None, sliderMultiplier: Optional[float] = None, sliderTickRate: Optional[float] = None, stackLeniency: Optional[float] = None, timingPoints: Optional[List[ControlPoint]] = None, title: Optional[str] = None, version: Optional[str] = None) -> Beatmap:
         """Create a beatmap value from typed fields and return the runtime Beatmap client.
 
         Args:
             approachRate: Approach rate.
-            artist: The map artist.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float], sliderTickRate: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-            sliderTickRate: Slider tick rate.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float], sliderTickRate: Optional[float], stackLeniency: Optional[float]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-            sliderTickRate: Slider tick rate.
-            stackLeniency: Stack leniency.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float], sliderTickRate: Optional[float], stackLeniency: Optional[float], timingPoints: Optional[List[ControlPoint]]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-            sliderTickRate: Slider tick rate.
-            stackLeniency: Stack leniency.
-            timingPoints: Timing points.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float], sliderTickRate: Optional[float], stackLeniency: Optional[float], timingPoints: Optional[List[ControlPoint]], title: Optional[str]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-            sliderTickRate: Slider tick rate.
-            stackLeniency: Stack leniency.
-            timingPoints: Timing points.
-            title: The map title.
-
-        Returns:
-            Create a beatmap value from typed fields and return the runtime Beatmap client.
-        """
-        ...
-
-    @overload
-    def create_beatmap(self, approachRate: Optional[float], artist: Optional[str], audioFilename: Optional[str], backgroundPath: Optional[str], bookmarks: Optional[List[float]], breaks: Optional[List[BeatmapBreak]], circleSize: Optional[float], comboColors: Optional[List[Color4]], creator: Optional[str], formatVersion: Optional[int], hitObjects: Optional[List[HitObject]], hpDrainRate: Optional[float], id: Optional[int], mode: Optional[int], overallDifficulty: Optional[float], sliderMultiplier: Optional[float], sliderTickRate: Optional[float], stackLeniency: Optional[float], timingPoints: Optional[List[ControlPoint]], title: Optional[str], version: Optional[str]) -> Beatmap:
-        """Create a beatmap value from typed fields and return the runtime Beatmap client.
-
-        Args:
-            approachRate: Approach rate.
-            artist: The map artist.
-            audioFilename: The audio filename.
-            backgroundPath: The mapset background filename.
-            bookmarks: Editor bookmark timestamps.
-            breaks: Break intervals.
-            circleSize: Circle size.
-            comboColors: Combo colors.
-            creator: The map creator.
-            formatVersion: The `.osu` format version.
-            hitObjects: Hit objects.
-            hpDrainRate: HP drain rate.
-            id: The beatmap id.
-            mode: The ruleset mode.
-            overallDifficulty: Overall difficulty.
-            sliderMultiplier: Slider velocity multiplier.
-            sliderTickRate: Slider tick rate.
-            stackLeniency: Stack leniency.
-            timingPoints: Timing points.
-            title: The map title.
-            version: The difficulty name.
 
         Returns:
             Create a beatmap value from typed fields and return the runtime Beatmap client.
@@ -1560,12 +670,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_camera2d(self, index: Optional[int], name: Optional[str]) -> Camera2d:
+    def create_camera2d(self, index: Optional[int], *, name: Optional[str] = None) -> Camera2d:
         """Create an empty 2D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
-            name: An optional camera name for generator lookups.
 
         Returns:
             A new 2D camera value
@@ -1615,26 +724,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind]) -> Camera3d:
+    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None) -> Camera3d:
         """Create an empty 3D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
-            kind: The 3D projection kind (default perspective).
-
-        Returns:
-            A new 3D camera value
-        """
-        ...
-
-    @overload
-    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind], name: Optional[str]) -> Camera3d:
-        """Create an empty 3D camera value for use in a world.
-
-        Args:
-            index: An optional camera selection index.
-            kind: The 3D projection kind (default perspective).
-            name: An optional camera name for generator lookups.
 
         Returns:
             A new 3D camera value
@@ -1684,174 +778,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int]) -> ControlPoint:
+    def create_control_point(self, beatDuration: Optional[float], *, beatPerMeasure: Optional[int] = None, customSampleSet: Optional[int] = None, effectFlags: Optional[int] = None, isKiai: Optional[bool] = None, omitFirstBarLine: Optional[bool] = None, sampleSet: Optional[SampleSet] = None, speedMultiplier: Optional[float] = None, time: Optional[float] = None, timingChange: Optional[bool] = None, volume: Optional[float] = None) -> ControlPoint:
         """Create a control-point value from typed fields and return the runtime ControlPoint client.
 
         Args:
             beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool], sampleSet: Optional[SampleSet]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-            sampleSet: The sample set.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool], sampleSet: Optional[SampleSet], speedMultiplier: Optional[float]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-            sampleSet: The sample set.
-            speedMultiplier: Slider velocity multiplier.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool], sampleSet: Optional[SampleSet], speedMultiplier: Optional[float], time: Optional[float]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-            sampleSet: The sample set.
-            speedMultiplier: Slider velocity multiplier.
-            time: The point's start time in milliseconds.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool], sampleSet: Optional[SampleSet], speedMultiplier: Optional[float], time: Optional[float], timingChange: Optional[bool]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-            sampleSet: The sample set.
-            speedMultiplier: Slider velocity multiplier.
-            time: The point's start time in milliseconds.
-            timingChange: Whether this is a red line.
-
-        Returns:
-            Create a control-point value from typed fields and return the runtime ControlPoint client.
-        """
-        ...
-
-    @overload
-    def create_control_point(self, beatDuration: Optional[float], beatPerMeasure: Optional[int], customSampleSet: Optional[int], effectFlags: Optional[int], isKiai: Optional[bool], omitFirstBarLine: Optional[bool], sampleSet: Optional[SampleSet], speedMultiplier: Optional[float], time: Optional[float], timingChange: Optional[bool], volume: Optional[float]) -> ControlPoint:
-        """Create a control-point value from typed fields and return the runtime ControlPoint client.
-
-        Args:
-            beatDuration: Beat duration in milliseconds.
-            beatPerMeasure: Beats per measure.
-            customSampleSet: The custom sample-set index.
-            effectFlags: The osu! effect flags bitfield.
-            isKiai: Whether kiai time is active.
-            omitFirstBarLine: Whether the first bar line is omitted.
-            sampleSet: The sample set.
-            speedMultiplier: Slider velocity multiplier.
-            time: The point's start time in milliseconds.
-            timingChange: Whether this is a red line.
-            volume: The default sample volume.
 
         Returns:
             Create a control-point value from typed fields and return the runtime ControlPoint client.
@@ -1970,513 +901,6 @@ class Generator(Disposable, ABC):
         resolved = self._api.get_layer(LayerHandleRequest(**to_kwargs(options)))
         handle = self._api.create_group(LayerHandleRequest(layer_handle=resolved.layer, **to_kwargs(options)))
         return self._create_group_client(handle.layer)
-
-    @overload
-    def create_line2d(self, texturePath: str) -> Line2d:
-        """Create a 2D line object value.
-
-        Args:
-            texturePath: The line texture path.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        ...
-
-    @overload
-    def create_line2d(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Line2d:
-        """Create a 2D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        ...
-
-    @overload
-    def create_line2d(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Line2d:
-        """Create a 2D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            origin: The line anchor origin.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        ...
-
-    @overload
-    def create_line2d(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin], name: Optional[str]) -> Line2d:
-        """Create a 2D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            origin: The line anchor origin.
-            name: An optional line node name for generator lookups.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        ...
-
-    @overload
-    def create_line2d(self, options: Line2dCreateOptions) -> Line2d:
-        """Create a 2D line object value.
-
-        Args:
-            options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        ...
-
-    def create_line2d(self, *args: object, **kwargs: object) -> Line2d:
-        """Create a 2D line object value.
-
-        Returns:
-            Create a 2D line object value.
-        """
-        options = args[0] if args and isinstance(args[0], Line2dCreateOptions) else Line2dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Line2d", self._api.create_line2d(Line2dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_line3d(self, texturePath: str) -> Line3d:
-        """Create a 3D line object value.
-
-        Args:
-            texturePath: The line texture path.
-
-        Returns:
-            Create a 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Line3d:
-        """Create a 3D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Line3d:
-        """Create a 3D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-
-        Returns:
-            Create a 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Line3d:
-        """Create a 3D line object value.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-            origin: The line anchor origin id (`0..8`).
-
-        Returns:
-            Create a 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d(self, options: Line3dCreateOptions) -> Line3d:
-        """Create a 3D line object value.
-
-        Args:
-            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
-
-        Returns:
-            Create a 3D line object value.
-        """
-        ...
-
-    def create_line3d(self, *args: object, **kwargs: object) -> Line3d:
-        """Create a 3D line object value.
-
-        Returns:
-            Create a 3D line object value.
-        """
-        options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Line3d", self._api.create_line3d(Line3dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_line3d_ex(self, texturePath: str) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-            enableStartCap: Whether the start cap is enabled.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-            enableStartCap: Whether the start cap is enabled.
-            endThickness: Initial end thickness multiplier.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-            enableStartCap: Whether the start cap is enabled.
-            endThickness: Initial end thickness multiplier.
-            orientedCaps: Whether caps rotate with the line direction.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-            enableStartCap: Whether the start cap is enabled.
-            endThickness: Initial end thickness multiplier.
-            orientedCaps: Whether caps rotate with the line direction.
-            origin: The line anchor origin id (`0..8`).
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int], startThickness: Optional[float]) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            texturePath: The body texture path.
-            bitmapSize: The texture size used for scale conversion.
-            capOverlap: Cap overlap distance.
-            capSprite: Optional cap texture path.
-            edgeOverlap: Minimum visible edge height.
-            edgeSprite: Optional edge texture path.
-            enableEndCap: Whether the end cap is enabled.
-            enableStartCap: Whether the start cap is enabled.
-            endThickness: Initial end thickness multiplier.
-            orientedCaps: Whether caps rotate with the line direction.
-            origin: The line anchor origin id (`0..8`).
-            startThickness: Initial start thickness multiplier.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    @overload
-    def create_line3d_ex(self, options: Line3dExCreateOptions) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Args:
-            options: A `Line3d.createEx` request (extended line with separate start/end thickness).
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        ...
-
-    def create_line3d_ex(self, *args: object, **kwargs: object) -> Line3d:
-        """Create an extended 3D line object value.
-
-        Returns:
-            Create an extended 3D line object value.
-        """
-        options = args[0] if args and isinstance(args[0], Line3dExCreateOptions) else Line3dExCreateOptions(*args, **kwargs)
-        return self._create_value_client("Line3d", self._api.create_line3d_ex(Line3dExCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_mesh2d(self) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh2d(self, bitmapSize: Optional[List[float]]) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Args:
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh2d(self, bitmapSize: Optional[List[float]], name: Optional[str]) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Args:
-            bitmapSize: The texture size used for scale conversion.
-            name: A label for debugging.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh2d(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Args:
-            bitmapSize: The texture size used for scale conversion.
-            name: A label for debugging.
-            origin: The texture anchor origin.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh2d(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Args:
-            bitmapSize: The texture size used for scale conversion.
-            name: A label for debugging.
-            origin: The texture anchor origin.
-            texturePath: The default texture path.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh2d(self, options: Mesh2dCreateOptions) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Args:
-            options: Create a 2D mesh node with optional texture, origin and bitmap size.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        ...
-
-    def create_mesh2d(self, *args: object, **kwargs: object) -> Mesh2d:
-        """Create a 2D mesh object value.
-
-        Returns:
-            Create a 2D mesh object value.
-        """
-        options = args[0] if args and isinstance(args[0], Mesh2dCreateOptions) else Mesh2dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Mesh2d", self._api.create_mesh2d(Mesh2dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_mesh3d(self) -> Mesh3d:
-        """Create a 3D mesh object value.
-
-        Returns:
-            Create a 3D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh3d(self, name: Optional[str]) -> Mesh3d:
-        """Create a 3D mesh object value.
-
-        Args:
-            name: A label for debugging.
-
-        Returns:
-            Create a 3D mesh object value.
-        """
-        ...
-
-    @overload
-    def create_mesh3d(self, options: Mesh3dCreateOptions) -> Mesh3d:
-        """Create a 3D mesh object value.
-
-        Args:
-            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
-
-        Returns:
-            Create a 3D mesh object value.
-        """
-        ...
-
-    def create_mesh3d(self, *args: object, **kwargs: object) -> Mesh3d:
-        """Create a 3D mesh object value.
-
-        Returns:
-            Create a 3D mesh object value.
-        """
-        options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Mesh3d", self._api.create_mesh3d(Mesh3dCreateRequest(**to_kwargs(options))))
 
     @overload
     def create_node2d(self) -> Node2d:
@@ -2720,12 +1144,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_scene2d(self, index: Optional[int], name: Optional[str]) -> Scene2d:
+    def create_scene2d(self, index: Optional[int], *, name: Optional[str] = None) -> Scene2d:
         """Create an empty 2D scene value for building a baked storyboard.
 
         Args:
             index: An optional scene selection index.
-            name: An optional scene name for generator lookups.
 
         Returns:
             A new empty 2D scene value
@@ -2775,12 +1198,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_scene3d(self, index: Optional[int], name: Optional[str]) -> Scene3d:
+    def create_scene3d(self, index: Optional[int], *, name: Optional[str] = None) -> Scene3d:
         """Create an empty 3D scene value for building a baked storyboard.
 
         Args:
             index: An optional scene selection index.
-            name: An optional scene name for generator lookups.
 
         Returns:
             A new empty 3D scene value
@@ -2809,258 +1231,6 @@ class Generator(Disposable, ABC):
         return self._create_value_client("Scene3d", self._api.create_scene3d(SceneCreateRequest(**to_kwargs(options))))
 
     @overload
-    def create_sprite2d(self, texturePath: str) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[OsbOrigin]) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 2D anchor origin.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite2d(self, options: Sprite2dCreateOptions) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Args:
-            options: Create a 2D sprite node value.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        ...
-
-    def create_sprite2d(self, *args: object, **kwargs: object) -> Sprite2d:
-        """Create a 2D sprite object value.
-
-        Returns:
-            Create a 2D sprite object value.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite2dCreateOptions) else Sprite2dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Sprite2d", self._api.create_sprite2d(Sprite2dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_sprite3d(self, texturePath: str) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[int]) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 3D anchor origin id (`0..8`).
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    @overload
-    def create_sprite3d(self, options: Sprite3dCreateOptions) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Args:
-            options: Create a 3D sprite node value.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        ...
-
-    def create_sprite3d(self, *args: object, **kwargs: object) -> Sprite3d:
-        """Create a 3D sprite object value.
-
-        Returns:
-            Create a 3D sprite object value.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Sprite3d", self._api.create_sprite3d(Sprite3dCreateRequest(**to_kwargs(options))))
-
-    @overload
     def create_timeline(self) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
@@ -3082,12 +1252,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_timeline(self, index: Optional[int], name: Optional[str]) -> TimelineContext:
+    def create_timeline(self, index: Optional[int], *, name: Optional[str] = None) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Args:
             index: The timeline's selection index.
-            name: An optional label for the timeline.
 
         Returns:
             The new timeline context
@@ -3116,158 +1285,8 @@ class Generator(Disposable, ABC):
         return self._api.create_timeline(GeneratorTimelineCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_triangle2d(self, texturePath: str) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle2d(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle2d(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            origin: The triangle anchor origin.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle2d(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin], name: Optional[str]) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            origin: The triangle anchor origin.
-            name: An optional triangle node name for generator lookups.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle2d(self, options: Triangle2dCreateOptions) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Args:
-            options: Create a 2D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        ...
-
-    def create_triangle2d(self, *args: object, **kwargs: object) -> Triangle2d:
-        """Create a 2D triangle object value.
-
-        Returns:
-            Create a 2D triangle object value.
-        """
-        options = args[0] if args and isinstance(args[0], Triangle2dCreateOptions) else Triangle2dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Triangle2d", self._api.create_triangle2d(Triangle2dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_triangle3d(self, texturePath: str) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle3d(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle3d(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle3d(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-            origin: The triangle anchor origin id (`0..8`).
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        ...
-
-    @overload
-    def create_triangle3d(self, options: Triangle3dCreateOptions) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Args:
-            options: Create a 3D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        ...
-
-    def create_triangle3d(self, *args: object, **kwargs: object) -> Triangle3d:
-        """Create a 3D triangle object value.
-
-        Returns:
-            Create a 3D triangle object value.
-        """
-        options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Triangle3d", self._api.create_triangle3d(Triangle3dCreateRequest(**to_kwargs(options))))
-
-    @overload
     def create_world(self) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
 
         Returns:
             The created world value
@@ -3276,7 +1295,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_world(self, children: Optional[List[Node3d]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
 
         Args:
             children: Top-level nodes hosted by the world; they inherit the world node transform.
@@ -3287,299 +1306,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    def create_world(self, children: Optional[List[Node3d]], *, color: Optional[List[Keyframe4]] = None, name: Optional[str] = None, opacity: Optional[List[Keyframe1]] = None, orientation: Optional[List[Keyframe4]] = None, pivot: Optional[List[Keyframe3]] = None, position: Optional[List[Keyframe3]] = None, rotation: Optional[List[Keyframe3]] = None, rotationX: Optional[List[Keyframe1]] = None, rotationY: Optional[List[Keyframe1]] = None, rotationZ: Optional[List[Keyframe1]] = None, scale: Optional[List[Keyframe3]] = None, space: Optional[WorldSpace] = None, timeline: Optional[TransformTimeline3d] = None, zDepth: Optional[List[Keyframe1]] = None) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
 
         Args:
             children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
-            scale: World-root scale keyframes applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
-            scale: World-root scale keyframes applied to elements in the world.
-            space: The world space configuration.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
-            scale: World-root scale keyframes applied to elements in the world.
-            space: The world space configuration.
-            timeline: The world node's per-field transform timeline applied to elements in the world.
-
-        Returns:
-            The created world value
-        """
-        ...
-
-    @overload
-    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], orientation: Optional[List[Keyframe4]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d], zDepth: Optional[List[Keyframe1]]) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-
-        Args:
-            children: Top-level nodes hosted by the world; they inherit the world node transform.
-            color: World-root tint keyframes applied to elements in the world.
-            kind: Optionally create an initial empty scene of this dimension in the world.
-            name: An optional label for the world.
-            opacity: World-root opacity keyframes applied to elements in the world.
-            orientation: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-            pivot: World-root pivot keyframes applied to elements in the world.
-            position: World-root position keyframes applied to elements in the world.
-            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
-            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
-            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
-            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
-            scale: World-root scale keyframes applied to elements in the world.
-            space: The world space configuration.
-            timeline: The world node's per-field transform timeline applied to elements in the world.
-            zDepth: World-root depth-offset keyframes applied to elements in the world.
 
         Returns:
             The created world value
@@ -3588,7 +1319,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_world(self, options: WorldCreateOptions) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
 
         Args:
             options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -3599,13 +1330,121 @@ class Generator(Disposable, ABC):
         ...
 
     def create_world(self, *args: object, **kwargs: object) -> World:
-        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
 
         Returns:
             The created world value
         """
         options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
         return self._create_value_client("World", self._api.create_world(WorldCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def create_world2d(self) -> World2d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+        """
+        ...
+
+    @overload
+    def create_world2d(self, children: Optional[List[Node3d]]) -> World2d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+        """
+        ...
+
+    @overload
+    def create_world2d(self, children: Optional[List[Node3d]], *, color: Optional[List[Keyframe4]] = None, name: Optional[str] = None, opacity: Optional[List[Keyframe1]] = None, orientation: Optional[List[Keyframe4]] = None, pivot: Optional[List[Keyframe3]] = None, position: Optional[List[Keyframe3]] = None, rotation: Optional[List[Keyframe3]] = None, rotationX: Optional[List[Keyframe1]] = None, rotationY: Optional[List[Keyframe1]] = None, rotationZ: Optional[List[Keyframe1]] = None, scale: Optional[List[Keyframe3]] = None, space: Optional[WorldSpace] = None, timeline: Optional[TransformTimeline3d] = None, zDepth: Optional[List[Keyframe1]] = None) -> World2d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+        """
+        ...
+
+    @overload
+    def create_world2d(self, options: WorldCreateOptions) -> World2d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+
+        Args:
+            options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+        """
+        ...
+
+    def create_world2d(self, *args: object, **kwargs: object) -> World2d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+        """
+        options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
+        return self._create_value_client("World2d", self._api.create_world2d(WorldCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def create_world3d(self) -> World3d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+        """
+        ...
+
+    @overload
+    def create_world3d(self, children: Optional[List[Node3d]]) -> World3d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+        """
+        ...
+
+    @overload
+    def create_world3d(self, children: Optional[List[Node3d]], *, color: Optional[List[Keyframe4]] = None, name: Optional[str] = None, opacity: Optional[List[Keyframe1]] = None, orientation: Optional[List[Keyframe4]] = None, pivot: Optional[List[Keyframe3]] = None, position: Optional[List[Keyframe3]] = None, rotation: Optional[List[Keyframe3]] = None, rotationX: Optional[List[Keyframe1]] = None, rotationY: Optional[List[Keyframe1]] = None, rotationZ: Optional[List[Keyframe1]] = None, scale: Optional[List[Keyframe3]] = None, space: Optional[WorldSpace] = None, timeline: Optional[TransformTimeline3d] = None, zDepth: Optional[List[Keyframe1]] = None) -> World3d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+        """
+        ...
+
+    @overload
+    def create_world3d(self, options: WorldCreateOptions) -> World3d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+
+        Args:
+            options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+        """
+        ...
+
+    def create_world3d(self, *args: object, **kwargs: object) -> World3d:
+        """Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+
+        Returns:
+            Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+        """
+        options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
+        return self._create_value_client("World3d", self._api.create_world3d(WorldCreateRequest(**to_kwargs(options))))
 
     def generate(self) -> Storyboard:
         """Build and return the storyboard model authored through the generator runtime.
@@ -3647,22 +1486,6 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], SceneGenerateOptions) else SceneGenerateOptions(*args, **kwargs)
         return self._api.generate_scene(SceneGenerateRequest(**to_kwargs(options)))
-
-    def get_animation2d(self) -> Animation2d:
-        """Find an animation object in the generator's 2d scene by index or name.
-
-        Returns:
-            Find an animation object in the generator's 2d scene by index or name.
-        """
-        return self._create_value_client("Animation2d", self._api.get_animation2d())
-
-    def get_animation3d(self) -> Animation3d:
-        """Find an animation object in the generator's 3d scene by index or name.
-
-        Returns:
-            Find an animation object in the generator's 3d scene by index or name.
-        """
-        return self._create_value_client("Animation3d", self._api.get_animation3d())
 
     @overload
     def get_beatmap(self, name: str) -> Beatmap:
@@ -3919,7 +1742,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int]) -> FftResult:
+    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], *, floatingPointValues: Optional[int] = None, frequencyCutoff: Optional[float] = None, lengthMultiplier: Optional[int] = None, path: Optional[str] = None, splitChannels: Optional[bool] = None, stretch: Optional[float] = None) -> FftResult:
         """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
@@ -3927,102 +1750,6 @@ class Generator(Disposable, ABC):
             magnitudes: Number of frequency bins.
             cutoff: A normalization cut-off fraction in `0..=1`.
             easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-
-        Returns:
-            The FFT magnitudes
-        """
-        ...
-
-    @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
-        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-
-        Args:
-            time: Sample time in milliseconds.
-            magnitudes: Number of frequency bins.
-            cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-            frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
-
-        Returns:
-            The FFT magnitudes
-        """
-        ...
-
-    @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
-        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-
-        Args:
-            time: Sample time in milliseconds.
-            magnitudes: Number of frequency bins.
-            cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-            frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
-            lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
-
-        Returns:
-            The FFT magnitudes
-        """
-        ...
-
-    @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
-        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-
-        Args:
-            time: Sample time in milliseconds.
-            magnitudes: Number of frequency bins.
-            cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-            frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
-            lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
-            path: Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-
-        Returns:
-            The FFT magnitudes
-        """
-        ...
-
-    @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
-        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-
-        Args:
-            time: Sample time in milliseconds.
-            magnitudes: Number of frequency bins.
-            cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-            frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
-            lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
-            path: Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-            splitChannels: Whether to duplicate each bin into separate channel values.
-
-        Returns:
-            The FFT magnitudes
-        """
-        ...
-
-    @overload
-    def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[OsbEasing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
-        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-
-        Args:
-            time: Sample time in milliseconds.
-            magnitudes: Number of frequency bins.
-            cutoff: A normalization cut-off fraction in `0..=1`.
-            easing: The easing applied across the bins.
-            floatingPointValues: Number of raw FFT floating-point values (default 1024).
-            frequencyCutoff: A frequency cut-off in hertz (enables advanced spectrum sampling).
-            lengthMultiplier: Output length multiplier (source default 10 for advanced sampling).
-            path: Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-            splitChannels: Whether to duplicate each bin into separate channel values.
-            stretch: Spectrum stretch factor (1.0 by default).
 
         Returns:
             The FFT magnitudes
@@ -4072,12 +1799,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_fft_frequency(self, customFrequency: Optional[float], path: Optional[str]) -> float:
+    def get_fft_frequency(self, customFrequency: Optional[float], *, path: Optional[str] = None) -> float:
         """Return the dominant or custom FFT frequency for the loaded audio.
 
         Args:
             customFrequency: A positive custom frequency override in hertz.
-            path: Optional audio path (relative to the mapset root) to inspect.
 
         Returns:
             The FFT frequency in hertz
@@ -4241,21 +1967,141 @@ class Generator(Disposable, ABC):
             options = LayerHandleOptions(**values)
         return self._create_layer_client(self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer)
 
-    def get_line2d(self) -> Line2d:
-        """Find a line object in the generator's 2d scene by index or name.
+    @overload
+    def get_layer2d(self) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
 
         Returns:
-            Find a line object in the generator's 2d scene by index or name.
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
         """
-        return self._create_value_client("Line2d", self._api.get_line2d())
+        ...
 
-    def get_line3d(self) -> Line3d:
-        """Find a line object in the generator's 3d scene by index or name.
+    @overload
+    def get_layer2d(self, name: Optional[str]) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
 
         Returns:
-            Find a line object in the generator's 3d scene by index or name.
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
         """
-        return self._create_value_client("Line3d", self._api.get_line3d())
+        ...
+
+    @overload
+    def get_layer2d(self, name: Optional[str], osbLayer: Optional[OsbLayer]) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
+            osbLayer: The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+        """
+        ...
+
+    @overload
+    def get_layer2d(self, name: Optional[str], osbLayer: Optional[OsbLayer], *, index: Optional[int] = None) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
+            osbLayer: The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+        """
+        ...
+
+    @overload
+    def get_layer2d(self, options: LayerHandleOptions) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+
+        Args:
+            options: Resolve or create a layer by name or index.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+        """
+        ...
+
+    def get_layer2d(self, *args: object, **kwargs: object) -> Layer2d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+        """
+        options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
+        return self._create_value_client("Layer2d", self._api.get_layer2d(LayerHandleRequest(**to_kwargs(options))))
+
+    @overload
+    def get_layer3d(self) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        ...
+
+    @overload
+    def get_layer3d(self, name: Optional[str]) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        ...
+
+    @overload
+    def get_layer3d(self, name: Optional[str], osbLayer: Optional[OsbLayer]) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
+            osbLayer: The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        ...
+
+    @overload
+    def get_layer3d(self, name: Optional[str], osbLayer: Optional[OsbLayer], *, index: Optional[int] = None) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Args:
+            name: The layer name. When supplied without an index, the layer is created on first use.
+            osbLayer: The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        ...
+
+    @overload
+    def get_layer3d(self, options: LayerHandleOptions) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Args:
+            options: Resolve or create a layer by name or index.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        ...
+
+    def get_layer3d(self, *args: object, **kwargs: object) -> Layer3d:
+        """Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+
+        Returns:
+            Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+        """
+        options = args[0] if args and isinstance(args[0], LayerHandleOptions) else LayerHandleOptions(*args, **kwargs)
+        return self._create_value_client("Layer3d", self._api.get_layer3d(LayerHandleRequest(**to_kwargs(options))))
 
     @overload
     def get_mapset_bitmap(self, path: str) -> BitmapInfo:
@@ -4289,22 +2135,6 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
         return self._api.get_mapset_bitmap(PathRequest(**to_kwargs(options)))
-
-    def get_mesh2d(self) -> Mesh2d:
-        """Find a mesh object in the generator's 2d scene by index or name.
-
-        Returns:
-            Find a mesh object in the generator's 2d scene by index or name.
-        """
-        return self._create_value_client("Mesh2d", self._api.get_mesh2d())
-
-    def get_mesh3d(self) -> Mesh3d:
-        """Find a mesh object in the generator's 3d scene by index or name.
-
-        Returns:
-            Find a mesh object in the generator's 3d scene by index or name.
-        """
-        return self._create_value_client("Mesh3d", self._api.get_mesh3d())
 
     @overload
     def get_node(self, index: int) -> Node3d:
@@ -4535,38 +2365,6 @@ class Generator(Disposable, ABC):
         request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
         return self._create_value_client("Scene2d", self._api.get_scene(request))
 
-    def get_sprite2d(self) -> Sprite2d:
-        """Find a sprite object in the generator's 2d scene by index or name.
-
-        Returns:
-            Find a sprite object in the generator's 2d scene by index or name.
-        """
-        return self._create_value_client("Sprite2d", self._api.get_sprite2d())
-
-    def get_sprite3d(self) -> Sprite3d:
-        """Find a sprite object in the generator's 3d scene by index or name.
-
-        Returns:
-            Find a sprite object in the generator's 3d scene by index or name.
-        """
-        return self._create_value_client("Sprite3d", self._api.get_sprite3d())
-
-    def get_triangle2d(self) -> Triangle2d:
-        """Find a triangle object in the generator's 2d scene by index or name.
-
-        Returns:
-            Find a triangle object in the generator's 2d scene by index or name.
-        """
-        return self._create_value_client("Triangle2d", self._api.get_triangle2d())
-
-    def get_triangle3d(self) -> Triangle3d:
-        """Find a triangle object in the generator's 3d scene by index or name.
-
-        Returns:
-            Find a triangle object in the generator's 3d scene by index or name.
-        """
-        return self._create_value_client("Triangle3d", self._api.get_triangle3d())
-
     @overload
     def get_world(self) -> World:
         """Find the generator runtime's world by index or name.
@@ -4630,11 +2428,11 @@ class Generator(Disposable, ABC):
         return self._api.hit_objects()
 
     @overload
-    def import_osb(self, text: str) -> int:
-        """Import .osb storyboard text into the active storyboard and return its sprite count.
+    def import_osb(self, path: str) -> int:
+        """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 
         Args:
-            text: The text payload.
+            path: The input file path.
 
         Returns:
             The sprite count after import
@@ -4642,11 +2440,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def import_osb(self, options: TextRequestOptions) -> int:
-        """Import .osb storyboard text into the active storyboard and return its sprite count.
+    def import_osb(self, options: PathOptions) -> int:
+        """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 
         Args:
-            options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+            options: A request carrying a single file path.
 
         Returns:
             The sprite count after import
@@ -4654,13 +2452,13 @@ class Generator(Disposable, ABC):
         ...
 
     def import_osb(self, *args: object, **kwargs: object) -> int:
-        """Import .osb storyboard text into the active storyboard and return its sprite count.
+        """Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
 
         Returns:
             The sprite count after import
         """
-        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return self._api.import_osb(TextRequest(**to_kwargs(options))).sprite_count
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return self._api.import_osb(PathRequest(**to_kwargs(options))).sprite_count
 
     @overload
     def is_watched(self, path: str) -> bool:
@@ -4869,12 +2667,12 @@ class Generator(Disposable, ABC):
         return self._api.log_text().value
 
     @overload
-    def random(self, max: float, min: float) -> float:
+    def random(self, min: float, max: float) -> float:
         """Return a deterministic random number in the requested range.
 
         Args:
-            max: The exclusive upper bound.
             min: The inclusive lower bound.
+            max: The exclusive upper bound.
 
         Returns:
             A deterministic random value
@@ -4903,12 +2701,12 @@ class Generator(Disposable, ABC):
         return self._api.random(RandomRequest(**to_kwargs(options))).value
 
     @overload
-    def random_int(self, max: int, min: int) -> IntResult:
+    def random_int(self, min: int, max: int) -> IntResult:
         """Return a deterministic random 64-bit integer in the requested range.
 
         Args:
-            max: The exclusive upper bound.
             min: The inclusive lower bound.
+            max: The exclusive upper bound.
 
         Returns:
             A deterministic random integer in min..max
@@ -5105,26 +2903,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def select_difficulty(self, difficulty: str, mapset: Optional[str]) -> bool:
+    def select_difficulty(self, difficulty: str, *, mapset: Optional[str] = None, timeline: Optional[int] = None) -> bool:
         """Switch the active .osu difficulty of a runtime timeline context by name.
 
         Args:
             difficulty: The difficulty name (`.osu` `version`) to activate.
-            mapset: The mapset name (defaults to the active mapset).
-
-        Returns:
-            Whether the difficulty was selected
-        """
-        ...
-
-    @overload
-    def select_difficulty(self, difficulty: str, mapset: Optional[str], timeline: Optional[int]) -> bool:
-        """Switch the active .osu difficulty of a runtime timeline context by name.
-
-        Args:
-            difficulty: The difficulty name (`.osu` `version`) to activate.
-            mapset: The mapset name (defaults to the active mapset).
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             Whether the difficulty was selected
@@ -5165,12 +2948,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def select_mapset(self, name: str, timeline: Optional[int]) -> bool:
+    def select_mapset(self, name: str, *, timeline: Optional[int] = None) -> bool:
         """Switch the active mapset of a runtime timeline context by name.
 
         Args:
             name: The mapset name to activate.
-            timeline: The target timeline index (defaults to the active timeline).
 
         Returns:
             Whether the mapset was selected
@@ -5220,12 +3002,11 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def select_timeline(self, index: Optional[int], name: Optional[str]) -> bool:
+    def select_timeline(self, index: Optional[int], *, name: Optional[str] = None) -> bool:
         """Select the active timeline context by index or name for generator context queries.
 
         Args:
             index: The timeline index to select (by list position when `name` is absent).
-            name: The timeline name to select.
 
         Returns:
             Whether a matching timeline was selected
@@ -5344,13 +3125,13 @@ class Generator(Disposable, ABC):
         return self._api.timing_points()
 
     @overload
-    def timing_ticks(self, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
+    def timing_ticks(self, startTime: float, endTime: float, snapDivisor: int) -> TimingTicksResult:
         """Generate timing ticks over a span using the loaded beatmap.
 
         Args:
+            startTime: The range start time in milliseconds.
             endTime: The range end time in milliseconds.
             snapDivisor: The subdivision count per beat (for example `4` for quarter beats).
-            startTime: The range start time in milliseconds.
 
         Returns:
             The timing ticks in the requested range

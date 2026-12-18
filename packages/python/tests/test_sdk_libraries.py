@@ -77,7 +77,7 @@ OSU = (
 class SdkTestsLibraries(unittest.TestCase):
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
         scene2d = Scene2dClient()
-        leaf = scene2d.create_sprite(
+        leaf = scene2d.get_layer2d("Foreground").create_sprite(
             texturePath="sb/2d.png", origin=OsbOrigin.CENTRE
         )
         root = scene2d.create_node(None, "root")
@@ -86,7 +86,7 @@ class SdkTestsLibraries(unittest.TestCase):
             root=Node2dModel.from_dict(with_leaf.value.to_dict())
         )
         scene3d = Scene3dClient()
-        node_client = scene3d.create_sprite(texturePath="sb/3d.png")
+        node_client = scene3d.get_layer3d("Foreground").create_sprite(texturePath="sb/3d.png")
         node = Node3dModel.from_dict(node_client.value.to_dict())
         node.scene2d = subtree
         scene_root = scene3d.add_child(node)
@@ -117,9 +117,9 @@ class SdkTestsLibraries(unittest.TestCase):
         )
         self.assertAlmostEqual(client.curve.length(curve), 100.0, places=6)
         self.assertAlmostEqual(client.curve.point(curve, 0.5).x, 50.0, places=6)
-        self.assertEqual(len(client.curve.sample(3, curve).points), 3)
+        self.assertEqual(len(client.curve.sample(curve, 3).points), 3)
         self.assertAlmostEqual(client.curve.bounding_box(curve).max.x, 100.0, places=6)
-        simplified = client.parsing.simplify(
+        simplified = client.curve.simplify(
             [
                 Vector2(x=0.0, y=0.0),
                 Vector2(x=1.0, y=0.05),
@@ -158,9 +158,9 @@ class SdkTestsLibraries(unittest.TestCase):
 
     def test_optimizes_storyboards(self) -> None:
         result = client.optimize.optimize_osb(
-            OptimizeOptions(deduplicate=True),
             '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n'
             " F,0,0,100,0,1\n F,0,0,100,0,1\n",
+            OptimizeOptions(deduplicate=True),
         )
         self.assertEqual(result.stats.deduplicated, 1)
         self.assertIn("Sprite", result.osb)

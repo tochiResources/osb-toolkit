@@ -8,7 +8,6 @@ import moe.tochi.osbtk.api.Animation2dAPI;
 import moe.tochi.osbtk.model.Animation2dConfigureRequest;
 import moe.tochi.osbtk.model.Animation2dInfo;
 import moe.tochi.osbtk.model.Animation2dState;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
@@ -16,7 +15,6 @@ import moe.tochi.osbtk.model.Object2dTimeRequest;
 import moe.tochi.osbtk.model.OptionalStringResult;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.Animation2dConfigureOptions;
 import moe.tochi.osbtk.client.Object2dStateOptions;
 import moe.tochi.osbtk.client.Object2dTimeOptions;
@@ -132,33 +130,24 @@ public abstract class Animation2d extends Sprite2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d animation sprite's state and return its information.
+     * Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D animation sprite's state, flags and texture.
+     * @param options Set a 2D animation's static configuration.
      *
-     * @return Configure the 2d animation sprite's state and return its information.
+     * @return Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Animation2dInfo configure(Animation2dConfigureOptions options) throws ApiException {
         return api.configure(new Animation2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
             .origin(options.origin)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .texturePath(options.texturePath));
     }
 

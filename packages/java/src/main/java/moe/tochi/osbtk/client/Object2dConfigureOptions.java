@@ -5,7 +5,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Update a 2D object's initial state and flags.
+ * Set a 2D object's static configuration and return its information.
+ *
+ * Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
  */
 public final class Object2dConfigureOptions {
     /**

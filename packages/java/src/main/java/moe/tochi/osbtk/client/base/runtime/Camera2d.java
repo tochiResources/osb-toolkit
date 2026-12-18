@@ -158,31 +158,24 @@ public abstract class Camera2d extends Node2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d camera's state and return its information.
+     * Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D camera node's state and flags.
+     * @param options Set a 2D camera's static configuration.
      *
-     * @return Configure the 2d camera's state and return its information.
+     * @return Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Camera2dInfo configure(Camera2dConfigureOptions options) throws ApiException {
         return api.configure(new Camera2dConfigureRequest()
-            .anchor(options.anchor)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
-            .origin(options.origin)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale));
+            .origin(options.origin));
     }
 
     /**

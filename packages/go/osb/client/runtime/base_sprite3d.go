@@ -88,25 +88,16 @@ func (c *sprite3dBase) AdditiveAt(ctx context.Context, options osbClient.Object3
 	return value.Value, resp, nil
 }
 
-// Configure: Configure the 3d sprite's state and flags and return its information.
+// Configure: Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D sprite's state, flags and texture.
+// options: Set a 3D sprite's static configuration (the node configuration plus its texture).
 //
-// returns: Configure the 3d sprite's state and flags and return its information.
+// returns: Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *sprite3dBase) Configure(ctx context.Context, options osbClient.Sprite3dConfigureOptions) (*osb.Sprite3dInfo, *http.Response, error) {
 	body := osb.NewSprite3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -132,35 +123,11 @@ func (c *sprite3dBase) Configure(ctx context.Context, options osbClient.Sprite3d
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	if options.SortIndex != nil {
 		body.SetSortIndex(*options.SortIndex)

@@ -49,6 +49,8 @@ describe('stateless and runtime contract classification', () => {
         'Generator',
         'Group',
         'Layer',
+        'Layer2d',
+        'Layer3d',
         'Line2d',
         'Line3d',
         'Mesh2d',
@@ -63,9 +65,14 @@ describe('stateless and runtime contract classification', () => {
         'Sprite',
         'Sprite2d',
         'Sprite3d',
+        'StoryboardObjectGenerator',
+        'StoryboardObjectScene2d',
+        'StoryboardObjectScene3d',
         'Triangle2d',
         'Triangle3d',
         'World',
+        'World2d',
+        'World3d',
       ].sort()
     );
     expect(
@@ -411,8 +418,17 @@ describe('stateless and runtime contract classification', () => {
     expect(readFileSync(tsClientFile('Camera2d', true), 'utf8')).toContain(
       'export abstract class Camera2d extends Node2dBase'
     );
+    expect(readFileSync(tsClientFile('StoryboardObjectScene2d', true), 'utf8')).toContain(
+      'export abstract class StoryboardObjectScene2d extends Object2dBase'
+    );
     expect(readFileSync(tsClientFile('Scene2d', true), 'utf8')).toContain(
-      'export abstract class Scene2d extends Object2dBase'
+      'export abstract class Scene2d extends StoryboardObjectScene2dBase'
+    );
+    expect(readFileSync(tsClientFile('World2d', true), 'utf8')).toContain(
+      'export abstract class World2d extends WorldBase'
+    );
+    expect(readFileSync(tsClientFile('World', true), 'utf8')).toContain(
+      'export abstract class World extends StoryboardObjectGeneratorBase'
     );
     expect(readFileSync(tsClientFile('Animation', true), 'utf8')).toContain(
       'export abstract class Animation extends Sprite'
@@ -472,7 +488,7 @@ describe('stateless and runtime contract classification', () => {
     expect(cpp).toContain('class Node2dBase : public Object2dBase {');
     expect(cpp).toContain('class Line2dBase : public Sprite2dBase {');
     expect(cpp).toContain('class Camera2dBase : public Node2dBase {');
-    expect(cpp).toContain('class Scene2dBase : public Object2dBase {');
+    expect(cpp).toContain('class Scene2dBase : public StoryboardObjectScene2dBase {');
     expect(cpp).toContain('inline Object2dBase::~Object2dBase() = default;');
     expect(cpp).not.toContain('class Object2dBase {\npublic:\n    /// Create');
 

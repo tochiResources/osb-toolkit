@@ -54,6 +54,36 @@ struct CommandApplyEasingOptions {
     std::optional<int> samples;
 };
 
+/// A request to build a color command (color, colorHsb).
+struct CommandColorCreateOptions {
+    /// The easing function.
+    std::optional<sdk::EasingValue> easing;
+    /// The end field of CommandColorCreateRequest.
+    std::optional<sdk::Color4> end;
+    /// The command end time in milliseconds; defaults to `startTime`.
+    std::optional<double> end_time;
+    /// The start field of CommandColorCreateRequest.
+    sdk::Color4 start = {};
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A request to build a command of any kind from typed endpoint values.
+struct CommandCreateOptions {
+    /// The easing function.
+    std::optional<sdk::EasingValue> easing;
+    /// The value at the end time; defaults to `start`.
+    std::optional<sdk::CommandValue> end;
+    /// The command end time in milliseconds; defaults to `startTime`.
+    std::optional<double> end_time;
+    /// The command kind.
+    std::string kind = "move";
+    /// The value at the start time.
+    sdk::CommandValue start = {};
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
+};
+
 /// Clone a command set several times, shifting each copy by an offset in milliseconds.
 struct CommandDuplicateCommandsOptions {
     /// The input commands.
@@ -106,6 +136,18 @@ struct CommandMergeCommandsOptions {
     std::optional<double> tolerance;
 };
 
+/// A request to build a parameter command (additive, flipH, flipV).
+struct CommandParameterCreateOptions {
+    /// The easing function.
+    std::optional<sdk::EasingValue> easing;
+    /// The command end time in milliseconds; defaults to `startTime`.
+    std::optional<double> end_time;
+    /// The parameter to apply.
+    std::string parameter = "FlipHorizontal";
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
+};
+
 /// Round command times and scalar values to the requested steps.
 struct CommandQuantizeCommandsOptions {
     /// The input commands.
@@ -148,6 +190,20 @@ struct CommandReverseCommandsOptions {
     double end = 0.0;
     /// The range start.
     double start = 0.0;
+};
+
+/// A request to build a scalar command (moveX, moveY, scale, rotate, fade).
+struct CommandScalarCreateOptions {
+    /// The easing function.
+    std::optional<sdk::EasingValue> easing;
+    /// The end field of CommandScalarCreateRequest.
+    std::optional<double> end;
+    /// The command end time in milliseconds; defaults to `startTime`.
+    std::optional<double> end_time;
+    /// The start field of CommandScalarCreateRequest.
+    double start = 0.0;
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
 };
 
 /// Scale command times about an anchor by a factor.
@@ -194,6 +250,20 @@ struct CommandSplitCommandsOptions {
     double at = 0.0;
     /// The input commands.
     std::vector<StoryboardCommand> commands = {};
+};
+
+/// A request to build a vector command (move, scaleVec, anchor).
+struct CommandVectorCreateOptions {
+    /// The easing function.
+    std::optional<sdk::EasingValue> easing;
+    /// The end field of CommandVectorCreateRequest.
+    std::optional<sdk::Vector2> end;
+    /// The command end time in milliseconds; defaults to `startTime`.
+    std::optional<double> end_time;
+    /// The start field of CommandVectorCreateRequest.
+    sdk::Vector2 start = {};
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
 };
 
 } // namespace osbtk::osb_client

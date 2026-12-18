@@ -31,9 +31,9 @@ public final class TimelineAddOptions {
     /**
      * Creates options for `TimelineAddOptions` with positional values.
      */
-    public TimelineAddOptions(Channel2d channel, TimelineTree timeline) {
-        java.util.Objects.requireNonNull(channel, "channel");
+    public TimelineAddOptions(TimelineTree timeline, Channel2d channel) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.start = null;
         this.timeline = timeline;
@@ -42,9 +42,9 @@ public final class TimelineAddOptions {
     /**
      * Creates options for `TimelineAddOptions` with positional values.
      */
-    public TimelineAddOptions(Channel2d channel, TimelineTree timeline, Double start) {
-        java.util.Objects.requireNonNull(channel, "channel");
+    public TimelineAddOptions(TimelineTree timeline, Channel2d channel, Double start) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.start = start;
         this.timeline = timeline;

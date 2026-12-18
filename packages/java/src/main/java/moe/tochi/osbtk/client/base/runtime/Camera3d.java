@@ -144,13 +144,13 @@ public abstract class Camera3d extends Node3d implements AutoCloseable {
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
      * @param camera The sampled camera state.
-     * @param point The world-space point to project.
      * @param transform The world-view-projection transform.
+     * @param point The world-space point to project.
      *
      * @return The projected screen-space point `(x, y, depth, w)`
      */
-    public moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dState camera, Vector3 point, Matrix4 transform) throws ApiException {
-        return toScreenSpace(Camera3dToScreenSpaceOptions.builder().camera(camera).point(point).transform(transform).build());
+    public moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dState camera, Matrix4 transform, Vector3 point) throws ApiException {
+        return toScreenSpace(Camera3dToScreenSpaceOptions.builder().camera(camera).transform(transform).point(point).build());
     }
 
     /**
@@ -216,16 +216,15 @@ public abstract class Camera3d extends Node3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d camera's state and return its information.
+     * Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D camera node's state and flags.
+     * @param options Set a 3D camera's static configuration.
      *
-     * @return Configure the 3d camera's state and return its information.
+     * @return Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Camera3dInfo configure(Camera3dConfigureOptions options) throws ApiException {
         return api.configure(new Camera3dConfigureRequest()
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -234,19 +233,10 @@ public abstract class Camera3d extends Node3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
-            .texturePath(options.texturePath)
             .zDepth(options.zDepth));
     }
 

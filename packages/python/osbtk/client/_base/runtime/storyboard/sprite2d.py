@@ -4,10 +4,9 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.client._base.runtime.storyboard.node2d import Node2d as Node2dBase
-from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing_value import EasingValue
-from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.object2d import Object2d
@@ -21,7 +20,6 @@ from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
 from osbtk.models.storyboard.sprite2d_info import Sprite2dInfo
 from osbtk.models.storyboard.sprite2d_state import Sprite2dState
-from osbtk.models.core.vector2 import Vector2
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Object2dAdditiveOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, Sprite2dConfigureOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -192,10 +190,10 @@ class Sprite2d(Node2dBase, ABC):
         return Sprite2dAPI(self._configuration).additive_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     def configure(self, options: Sprite2dConfigureOptions) -> Sprite2dInfo:
-        """Configure the 2d sprite's state and flags and return its information.
+        """Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 2d sprite's state and flags and return its information.
+            Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Sprite2dAPI(self._configuration).configure(Sprite2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 

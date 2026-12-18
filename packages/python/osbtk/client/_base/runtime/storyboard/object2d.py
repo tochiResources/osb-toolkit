@@ -288,8 +288,12 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).anchor_y_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
-    def color(self) -> None:
+    def color(self, time: float, color: Color4) -> None:
         """Apply a color command to the 2D object and its descendants.
+
+        Args:
+            time: The command start time in milliseconds.
+            color: The color at the start.
 
         Returns:
             Apply a color command to the 2D object and its descendants.
@@ -297,24 +301,14 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def color(self, startTime: float, endTime: float, startColor: Color4, endColor: Color4) -> None:
         """Apply a color command to the 2D object and its descendants.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startColor: The color at the start.
+            endColor: The color at the end.
 
         Returns:
             Apply a color command to the 2D object and its descendants.
@@ -322,61 +316,15 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def color(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startColor: Color4, endColor: Color4) -> None:
         """Apply a color command to the 2D object and its descendants.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-            end: The color at the end.
-
-        Returns:
-            Apply a color command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4], color: Optional[Color4]) -> None:
-        """Apply a color command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-            end: The color at the end.
-            color: A constant color value.
+            startColor: The color at the start.
+            endColor: The color at the end.
 
         Returns:
             Apply a color command to the 2D object and its descendants.
@@ -401,7 +349,18 @@ class Object2d(Disposable, ABC):
         Returns:
             Apply a color command to the 2D object and its descendants.
         """
-        options = args[0] if args and isinstance(args[0], Object2dColorOptions) else Object2dColorOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Object2dColorOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Object2dColorOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Object2dColorOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Object2dColorOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Object2dColorOptions(**kwargs)
+        else:
+            raise TypeError("color: unsupported arguments")
         Object2dAPI(self._configuration).color(Object2dColorRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
 
     @overload
@@ -438,8 +397,12 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).color_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     @overload
-    def color_hsb(self) -> None:
+    def color_hsb(self, time: float, color: Color4) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
+
+        Args:
+            time: The command start time in milliseconds.
+            color: The color at the start.
 
         Returns:
             Apply a color-HSB command to the 2D object and its descendants.
@@ -447,24 +410,14 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def color_hsb(self, startTime: float, endTime: float, startColor: Color4, endColor: Color4) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startColor: The color at the start.
+            endColor: The color at the end.
 
         Returns:
             Apply a color-HSB command to the 2D object and its descendants.
@@ -472,61 +425,15 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def color_hsb(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startColor: Color4, endColor: Color4) -> None:
         """Apply a color-HSB command to the 2D object and its descendants.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-            end: The color at the end.
-
-        Returns:
-            Apply a color-HSB command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def color_hsb(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Color4], end: Optional[Color4], color: Optional[Color4]) -> None:
-        """Apply a color-HSB command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The color at the start.
-            end: The color at the end.
-            color: A constant color value.
+            startColor: The color at the start.
+            endColor: The color at the end.
 
         Returns:
             Apply a color-HSB command to the 2D object and its descendants.
@@ -551,7 +458,18 @@ class Object2d(Disposable, ABC):
         Returns:
             Apply a color-HSB command to the 2D object and its descendants.
         """
-        options = args[0] if args and isinstance(args[0], Object2dColorOptions) else Object2dColorOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Object2dColorOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Object2dColorOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Object2dColorOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Object2dColorOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Object2dColorOptions(**kwargs)
+        else:
+            raise TypeError("color_hsb: unsupported arguments")
         Object2dAPI(self._configuration).color_hsb(Object2dColorRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
 
     @overload
@@ -588,16 +506,20 @@ class Object2d(Disposable, ABC):
         return Object2dAPI(self._configuration).color_hsb_at(Object2dTimeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))).value
 
     def configure(self, options: Object2dConfigureOptions) -> Object2dInfo:
-        """Configure the 2D object's state, flags and children and return its information.
+        """Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 2D object's state, flags and children and return its information.
+            Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Object2dAPI(self._configuration).configure(Object2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
 
     @overload
-    def fade(self) -> None:
+    def fade(self, time: float, fade: float) -> None:
         """Apply an opacity fade command to the 2D object and its descendants.
+
+        Args:
+            time: The command start time in milliseconds.
+            fade: The opacity at the start.
 
         Returns:
             Apply an opacity fade command to the 2D object and its descendants.
@@ -605,24 +527,14 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def fade(self, startTime: float, endTime: float, startFade: float, endFade: float) -> None:
         """Apply an opacity fade command to the 2D object and its descendants.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startFade: The opacity at the start.
+            endFade: The opacity at the end.
 
         Returns:
             Apply an opacity fade command to the 2D object and its descendants.
@@ -630,61 +542,15 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def fade(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startFade: float, endFade: float) -> None:
         """Apply an opacity fade command to the 2D object and its descendants.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The opacity at the start.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The opacity at the start.
-            end: The opacity at the end.
-
-        Returns:
-            Apply an opacity fade command to the 2D object and its descendants.
-        """
-        ...
-
-    @overload
-    def fade(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[float], end: Optional[float], opacity: Optional[float]) -> None:
-        """Apply an opacity fade command to the 2D object and its descendants.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The opacity at the start.
-            end: The opacity at the end.
-            opacity: A constant opacity value.
+            startFade: The opacity at the start.
+            endFade: The opacity at the end.
 
         Returns:
             Apply an opacity fade command to the 2D object and its descendants.
@@ -709,7 +575,18 @@ class Object2d(Disposable, ABC):
         Returns:
             Apply an opacity fade command to the 2D object and its descendants.
         """
-        options = args[0] if args and isinstance(args[0], Object2dFadeOptions) else Object2dFadeOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Object2dFadeOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Object2dFadeOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Object2dFadeOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Object2dFadeOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Object2dFadeOptions(**kwargs)
+        else:
+            raise TypeError("fade: unsupported arguments")
         Object2dAPI(self._configuration).fade(Object2dFadeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
 
     def info(self) -> Object2dInfo:
@@ -808,12 +685,11 @@ class Object2d(Disposable, ABC):
         ...
 
     @overload
-    def parent(self, scene: Optional[Scene2d], scene3d: Optional[Scene3d]) -> OptionalObject2dResult:
+    def parent(self, scene: Optional[Scene2d], *, scene3d: Optional[Scene3d] = None) -> OptionalObject2dResult:
         """Return the 2D object's parent in its scene tree, when present.
 
         Args:
             scene: The root scene, when resolving a scene child parent.
-            scene3d: The root 3D scene, when resolving a scene child parent.
 
         Returns:
             Return the 2D object's parent in its scene tree, when present.

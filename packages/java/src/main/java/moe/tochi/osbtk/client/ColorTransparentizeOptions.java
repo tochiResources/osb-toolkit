@@ -25,9 +25,9 @@ public final class ColorTransparentizeOptions {
     /**
      * Creates options for `ColorTransparentizeOptions` with positional values.
      */
-    public ColorTransparentizeOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorTransparentizeOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

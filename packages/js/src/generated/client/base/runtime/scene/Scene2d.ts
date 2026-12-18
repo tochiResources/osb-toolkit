@@ -2,34 +2,27 @@ import type { Configuration } from '../../../../runtime';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Scene2dAPI } from '../../../../api/scene/Scene2dAPI';
-import { Object2d as Object2dBase } from '../storyboard/Object2d';
+import { StoryboardObjectScene2d as StoryboardObjectScene2dBase } from './StoryboardObjectScene2d';
 import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Scene2d as Scene2dModel } from '../../../../models/scene/Scene2d';
 import type { Scene2dInfo } from '../../../../models/scene/Scene2dInfo';
 import type { Scene2dState } from '../../../../models/scene/Scene2dState';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import type { Animation2d } from '../../../runtime/storyboard/Animation2d';
 import type { Camera2d } from '../../../runtime/scene/Camera2d';
 import type { Camera3d } from '../../../runtime/scene/Camera3d';
-import type { Line2d } from '../../../runtime/storyboard/Line2d';
-import type { Mesh2d } from '../../../runtime/storyboard/Mesh2d';
 import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Scene2d as Scene2dRuntime } from '../../../runtime/scene/Scene2d';
-import type { Sprite2d } from '../../../runtime/storyboard/Sprite2d';
-import type { Triangle2d } from '../../../runtime/storyboard/Triangle2d';
-import type { Line2dCreateOptions, Mesh2dCreateOptions, Node2dCreateOptions, RuntimeObjectLookupOptions, Scene2dAddTimelineOptions, Scene2dConfigureOptions, Scene2dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../../options';
-import { isLine2dCreateOptions, isMesh2dCreateOptions, isNode2dCreateOptions, isRuntimeObjectLookupOptions, isScene2dAddTimelineOptions, isScene2dConfigureOptions, isScene2dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../../options';
+import type { Node2dCreateOptions, RuntimeObjectLookupOptions, Scene2dAddTimelineOptions, Scene2dConfigureOptions, Scene2dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions } from '../../../options';
+import { isNode2dCreateOptions, isRuntimeObjectLookupOptions, isScene2dAddTimelineOptions, isScene2dConfigureOptions, isScene2dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Scene2d` base client.
  */
-export abstract class Scene2d extends Object2dBase implements Disposable {
+export abstract class Scene2d extends StoryboardObjectScene2dBase implements Disposable {
     /** Creates a new `Scene2d` base client. */
     constructor(
         configuration: Configuration,
@@ -78,10 +71,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(optionsOrTimeline?: Scene2dAddTimelineOptions | TimelineContext): Promise<Scene2dRuntime> {
-        const options: Scene2dAddTimelineOptions = isScene2dAddTimelineOptions(optionsOrTimeline)
-            ? optionsOrTimeline
-            : ({ timeline: optionsOrTimeline } as Scene2dAddTimelineOptions);
+    async addTimeline(...args: unknown[]): Promise<Scene2dRuntime> {
+        const options: Scene2dAddTimelineOptions =
+            args.length === 1 && isScene2dAddTimelineOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ timeline: args[0] } as Scene2dAddTimelineOptions)
+            : (() => {
+                  throw new TypeError(`addTimeline: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene2dAPI['addTimeline']>[0]);
         return this.createValueClient('Scene2d', value) as Scene2dRuntime;
     }
@@ -109,120 +107,25 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's color at a time.
      */
-    async colorAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Color4> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async colorAt(...args: unknown[]): Promise<Color4> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`colorAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['colorAt']>[0])).value;
     }
 
     /**
-     * Configure the 2d scene's state and return its information.
+     * Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d scene's state and return its information.
+     * @returns Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Scene2dConfigureOptions): Promise<Scene2dInfo> {
         return new Scene2dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene2dAPI['configure']>[0]);
-    }
-
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(options: Sprite2dCreateOptions): Promise<Animation2d>;
-    /**
-     * Create an animation object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create an animation object in the 2d scene.
-     */
-    async createAnimation(optionsOrTexturePath?: Sprite2dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: OsbOrigin | null): Promise<Animation2d> {
-        const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite2dCreateOptions);
-        const value = await new Scene2dAPI(this.configuration).createAnimation(options);
-        return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
     /**
@@ -243,11 +146,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Create a 2D camera value for the 2d scene.
      *
      * @param index An optional camera selection index.
-     * @param name An optional camera name.
+     * @param options The remaining options (`name`).
      *
      * @returns Create a 2D camera value for the 2d scene.
      */
-    async createCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
+    async createCamera2d(index: number | null, options?: Omit<SceneCameraCreateOptions, 'index'>): Promise<Camera2d>;
     /**
      * Create a 2D camera value for the 2d scene.
      *
@@ -263,10 +166,19 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Create a 2D camera value for the 2d scene.
      */
-    async createCamera2d(optionsOrIndex?: SceneCameraCreateOptions | number | null, name?: string | null): Promise<Camera2d> {
-        const options: SceneCameraCreateOptions = isSceneCameraCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraCreateOptions);
+    async createCamera2d(...args: unknown[]): Promise<Camera2d> {
+        const options: SceneCameraCreateOptions =
+            args.length === 1 && isSceneCameraCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera2d: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
@@ -289,21 +201,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Create a 3D camera value for the 2d scene.
      *
      * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
+     * @param options The remaining options (`kind`, `name`).
      *
      * @returns Create a 3D camera value for the 2d scene.
      */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null): Promise<Camera3d>;
-    /**
-     * Create a 3D camera value for the 2d scene.
-     *
-     * @param index An optional camera selection index.
-     * @param kind The 3D projection kind.
-     * @param name An optional camera name.
-     *
-     * @returns Create a 3D camera value for the 2d scene.
-     */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Promise<Camera3d>;
+    async createCamera3d(index: number | null, options?: Omit<SceneCamera3dCreateOptions, 'index'>): Promise<Camera3d>;
     /**
      * Create a 3D camera value for the 2d scene.
      *
@@ -319,140 +221,21 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Create a 3D camera value for the 2d scene.
      */
-    async createCamera3d(optionsOrIndex?: SceneCamera3dCreateOptions | number | null, kind?: Camera3dKind | null, name?: string | null): Promise<Camera3d> {
-        const options: SceneCamera3dCreateOptions = isSceneCamera3dCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, kind: kind, name: name } as SceneCamera3dCreateOptions);
+    async createCamera3d(...args: unknown[]): Promise<Camera3d> {
+        const options: SceneCamera3dCreateOptions =
+            args.length === 1 && isSceneCamera3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCamera3dCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCamera3dCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCamera3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera3d: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
-    }
-
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(texturePath: string): Promise<Line2d>;
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Line2d>;
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Line2d>;
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Line2d>;
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(options: Line2dCreateOptions): Promise<Line2d>;
-    /**
-     * Create a line object in the 2d scene.
-     *
-     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a line object in the 2d scene.
-     */
-    async createLine(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Line2d> {
-        const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
-        const value = await new Scene2dAPI(this.configuration).createLine(options);
-        return this.createValueClient('Line2d', value) as Line2d;
-    }
-
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(bitmapSize: number[] | null): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(bitmapSize: number[] | null, name: string | null): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     * @param texturePath The default texture path.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(options: Mesh2dCreateOptions): Promise<Mesh2d>;
-    /**
-     * Create a mesh object in the 2d scene.
-     *
-     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a mesh object in the 2d scene.
-     */
-    async createMesh(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Mesh2d> {
-        const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
-            ? optionsOrBitmapSize
-            : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);
-        const value = await new Scene2dAPI(this.configuration).createMesh(options);
-        return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
     /**
@@ -493,10 +276,19 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Create a group node in the 2d scene.
      */
-    async createNode(optionsOrLayer?: Node2dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node2d> {
-        const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
+    async createNode(...args: unknown[]): Promise<Node2d> {
+        const options: Node2dCreateOptions =
+            args.length === 1 && isNode2dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node2dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node2dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node2dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createNode: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -506,213 +298,6 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
             return options as unknown as Parameters<Scene2dAPI['createNode']>[0];
         })());
         return this.createValueClient('Node2d', value) as Node2d;
-    }
-
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(options: Sprite2dCreateOptions): Promise<Sprite2d>;
-    /**
-     * Create a sprite object in the 2d scene.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a sprite object in the 2d scene.
-     */
-    async createSprite(optionsOrTexturePath?: Sprite2dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: OsbOrigin | null): Promise<Sprite2d> {
-        const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite2dCreateOptions);
-        const value = await new Scene2dAPI(this.configuration).createSprite(options);
-        return this.createValueClient('Sprite2d', value) as Sprite2d;
-    }
-
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(texturePath: string): Promise<Triangle2d>;
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Triangle2d>;
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Triangle2d>;
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Triangle2d>;
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(options: Triangle2dCreateOptions): Promise<Triangle2d>;
-    /**
-     * Create a triangle object in the 2d scene.
-     *
-     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a triangle object in the 2d scene.
-     */
-    async createTriangle(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Triangle2d> {
-        const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
-        const value = await new Scene2dAPI(this.configuration).createTriangle(options);
-        return this.createValueClient('Triangle2d', value) as Triangle2d;
-    }
-
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @returns Find an animation node in the 2d scene by index or name.
-     */
-    async getAnimation(): Promise<Animation2d>;
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find an animation node in the 2d scene by index or name.
-     */
-    async getAnimation(index: number | null): Promise<Animation2d>;
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find an animation node in the 2d scene by index or name.
-     */
-    async getAnimation(index: number | null, name: string | null): Promise<Animation2d>;
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find an animation node in the 2d scene by index or name.
-     */
-    async getAnimation(options: RuntimeObjectLookupOptions): Promise<Animation2d>;
-    /**
-     * Find an animation node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find an animation node in the 2d scene by index or name.
-     */
-    async getAnimation(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Animation2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene2dAPI(this.configuration).getAnimation({ ...options, scene: this.value } as Parameters<Scene2dAPI['getAnimation']>[0]);
-        return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
     /**
@@ -733,11 +318,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Find a camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a camera attached to the 2d scene by index or name.
      */
-    async getCamera(index: number | null, name: string | null): Promise<Camera2d | Camera3d>;
+    async getCamera(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d | Camera3d>;
     /**
      * Find a camera attached to the 2d scene by index or name.
      *
@@ -753,10 +338,19 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Find a camera attached to the 2d scene by index or name.
      */
-    async getCamera(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera2d | Camera3d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera(...args: unknown[]): Promise<Camera2d | Camera3d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).getCamera({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera']>[0]) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as Camera2d)
@@ -781,11 +375,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Find a 2D camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a 2D camera attached to the 2d scene by index or name.
      */
-    async getCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
+    async getCamera2d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d>;
     /**
      * Find a 2D camera attached to the 2d scene by index or name.
      *
@@ -801,10 +395,19 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Find a 2D camera attached to the 2d scene by index or name.
      */
-    async getCamera2d(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera2d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera2d(...args: unknown[]): Promise<Camera2d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera2d: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).getCamera2d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera2d']>[0]);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
@@ -827,11 +430,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Find a 3D camera attached to the 2d scene by index or name.
      *
      * @param index The camera index to look up.
-     * @param name The camera name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a 3D camera attached to the 2d scene by index or name.
      */
-    async getCamera3d(index: number | null, name: string | null): Promise<Camera3d>;
+    async getCamera3d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera3d>;
     /**
      * Find a 3D camera attached to the 2d scene by index or name.
      *
@@ -847,104 +450,21 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Find a 3D camera attached to the 2d scene by index or name.
      */
-    async getCamera3d(optionsOrIndex?: SceneCameraLookupOptions | number | null, name?: string | null): Promise<Camera3d> {
-        const options: SceneCameraLookupOptions = isSceneCameraLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCameraLookupOptions);
+    async getCamera3d(...args: unknown[]): Promise<Camera3d> {
+        const options: SceneCameraLookupOptions =
+            args.length === 1 && isSceneCameraLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCameraLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCameraLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCameraLookupOptions)
+            : (() => {
+                  throw new TypeError(`getCamera3d: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).getCamera3d({ ...options, scene: this.value } as Parameters<Scene2dAPI['getCamera3d']>[0]);
         return this.createValueClient('Camera3d', value) as Camera3d;
-    }
-
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @returns Find a line node in the 2d scene by index or name.
-     */
-    async getLine(): Promise<Line2d>;
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a line node in the 2d scene by index or name.
-     */
-    async getLine(index: number | null): Promise<Line2d>;
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a line node in the 2d scene by index or name.
-     */
-    async getLine(index: number | null, name: string | null): Promise<Line2d>;
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a line node in the 2d scene by index or name.
-     */
-    async getLine(options: RuntimeObjectLookupOptions): Promise<Line2d>;
-    /**
-     * Find a line node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a line node in the 2d scene by index or name.
-     */
-    async getLine(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Line2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene2dAPI(this.configuration).getLine({ ...options, scene: this.value } as Parameters<Scene2dAPI['getLine']>[0]);
-        return this.createValueClient('Line2d', value) as Line2d;
-    }
-
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @returns Find a mesh node in the 2d scene by index or name.
-     */
-    async getMesh(): Promise<Mesh2d>;
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a mesh node in the 2d scene by index or name.
-     */
-    async getMesh(index: number | null): Promise<Mesh2d>;
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a mesh node in the 2d scene by index or name.
-     */
-    async getMesh(index: number | null, name: string | null): Promise<Mesh2d>;
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a mesh node in the 2d scene by index or name.
-     */
-    async getMesh(options: RuntimeObjectLookupOptions): Promise<Mesh2d>;
-    /**
-     * Find a mesh node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a mesh node in the 2d scene by index or name.
-     */
-    async getMesh(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Mesh2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene2dAPI(this.configuration).getMesh({ ...options, scene: this.value } as Parameters<Scene2dAPI['getMesh']>[0]);
-        return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
     /**
@@ -965,11 +485,11 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      * Find a node in the 2d scene by index or name.
      *
      * @param index The object index to look up.
-     * @param name The object name to look up.
+     * @param options The remaining options (`name`).
      *
      * @returns Find a node in the 2d scene by index or name.
      */
-    async getNode(index: number | null, name: string | null): Promise<Node2d>;
+    async getNode(index: number | null, options?: Omit<RuntimeObjectLookupOptions, 'index'>): Promise<Node2d>;
     /**
      * Find a node in the 2d scene by index or name.
      *
@@ -985,104 +505,21 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Find a node in the 2d scene by index or name.
      */
-    async getNode(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Node2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
+    async getNode(...args: unknown[]): Promise<Node2d> {
+        const options: RuntimeObjectLookupOptions =
+            args.length === 1 && isRuntimeObjectLookupOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as RuntimeObjectLookupOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as RuntimeObjectLookupOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as RuntimeObjectLookupOptions)
+            : (() => {
+                  throw new TypeError(`getNode: unsupported arguments`);
+              })();
         const value = await new Scene2dAPI(this.configuration).getNode({ ...options, scene: this.value } as Parameters<Scene2dAPI['getNode']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
-    }
-
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @returns Find a sprite node in the 2d scene by index or name.
-     */
-    async getSprite(): Promise<Sprite2d>;
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a sprite node in the 2d scene by index or name.
-     */
-    async getSprite(index: number | null): Promise<Sprite2d>;
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a sprite node in the 2d scene by index or name.
-     */
-    async getSprite(index: number | null, name: string | null): Promise<Sprite2d>;
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a sprite node in the 2d scene by index or name.
-     */
-    async getSprite(options: RuntimeObjectLookupOptions): Promise<Sprite2d>;
-    /**
-     * Find a sprite node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a sprite node in the 2d scene by index or name.
-     */
-    async getSprite(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Sprite2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene2dAPI(this.configuration).getSprite({ ...options, scene: this.value } as Parameters<Scene2dAPI['getSprite']>[0]);
-        return this.createValueClient('Sprite2d', value) as Sprite2d;
-    }
-
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @returns Find a triangle node in the 2d scene by index or name.
-     */
-    async getTriangle(): Promise<Triangle2d>;
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     *
-     * @returns Find a triangle node in the 2d scene by index or name.
-     */
-    async getTriangle(index: number | null): Promise<Triangle2d>;
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param index The object index to look up.
-     * @param name The object name to look up.
-     *
-     * @returns Find a triangle node in the 2d scene by index or name.
-     */
-    async getTriangle(index: number | null, name: string | null): Promise<Triangle2d>;
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a triangle node in the 2d scene by index or name.
-     */
-    async getTriangle(options: RuntimeObjectLookupOptions): Promise<Triangle2d>;
-    /**
-     * Find a triangle node in the 2d scene by index or name.
-     *
-     * @param options A generic object lookup request against a scene or the generator runtime.
-     *
-     * @returns Find a triangle node in the 2d scene by index or name.
-     */
-    async getTriangle(optionsOrIndex?: RuntimeObjectLookupOptions | number | null, name?: string | null): Promise<Triangle2d> {
-        const options: RuntimeObjectLookupOptions = isRuntimeObjectLookupOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as RuntimeObjectLookupOptions);
-        const value = await new Scene2dAPI(this.configuration).getTriangle({ ...options, scene: this.value } as Parameters<Scene2dAPI['getTriangle']>[0]);
-        return this.createValueClient('Triangle2d', value) as Triangle2d;
     }
 
     /**
@@ -1117,10 +554,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's opacity at a time.
      */
-    async opacityAt(optionsOrTime?: Scene2dStateOptions | number): Promise<number> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async opacityAt(...args: unknown[]): Promise<number> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`opacityAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['opacityAt']>[0])).value;
     }
 
@@ -1147,10 +589,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's position at a time.
      */
-    async positionAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Vector2> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async positionAt(...args: unknown[]): Promise<Vector2> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`positionAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['positionAt']>[0])).value;
     }
 
@@ -1177,10 +624,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's rotation at a time.
      */
-    async rotationAt(optionsOrTime?: Scene2dStateOptions | number): Promise<number> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async rotationAt(...args: unknown[]): Promise<number> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`rotationAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['rotationAt']>[0])).value;
     }
 
@@ -1207,10 +659,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's scale at a time.
      */
-    async scaleAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Vector2> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async scaleAt(...args: unknown[]): Promise<Vector2> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`scaleAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['scaleAt']>[0])).value;
     }
 
@@ -1237,10 +694,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's state at a time.
      */
-    async stateAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Scene2dState> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Scene2dState> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Scene2dAPI(this.configuration).stateAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['stateAt']>[0]);
     }
 
@@ -1267,10 +729,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's world color at a time.
      */
-    async worldColorAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Color4> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async worldColorAt(...args: unknown[]): Promise<Color4> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldColorAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldColorAt']>[0])).value;
     }
 
@@ -1297,10 +764,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's world opacity at a time.
      */
-    async worldOpacityAt(optionsOrTime?: Scene2dStateOptions | number): Promise<number> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async worldOpacityAt(...args: unknown[]): Promise<number> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldOpacityAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldOpacityAt']>[0])).value;
     }
 
@@ -1327,10 +799,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's world position at a time.
      */
-    async worldPositionAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Vector2> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async worldPositionAt(...args: unknown[]): Promise<Vector2> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldPositionAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldPositionAt']>[0])).value;
     }
 
@@ -1357,10 +834,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's world rotation at a time.
      */
-    async worldRotationAt(optionsOrTime?: Scene2dStateOptions | number): Promise<number> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async worldRotationAt(...args: unknown[]): Promise<number> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldRotationAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldRotationAt']>[0])).value;
     }
 
@@ -1387,10 +869,15 @@ export abstract class Scene2d extends Object2dBase implements Disposable {
      *
      * @returns Sample the 2d scene's world scale at a time.
      */
-    async worldScaleAt(optionsOrTime?: Scene2dStateOptions | number): Promise<Vector2> {
-        const options: Scene2dStateOptions = isScene2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Scene2dStateOptions);
+    async worldScaleAt(...args: unknown[]): Promise<Vector2> {
+        const options: Scene2dStateOptions =
+            args.length === 1 && isScene2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Scene2dStateOptions)
+            : (() => {
+                  throw new TypeError(`worldScaleAt: unsupported arguments`);
+              })();
         return (await new Scene2dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene2dAPI['worldScaleAt']>[0])).value;
     }
 }

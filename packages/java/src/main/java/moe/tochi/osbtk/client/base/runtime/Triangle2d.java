@@ -6,7 +6,6 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle2dAPI;
 import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
 import moe.tochi.osbtk.model.Object2dTimeRequest;
@@ -16,7 +15,6 @@ import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.Triangle2dConfigureRequest;
 import moe.tochi.osbtk.model.Triangle2dInfo;
 import moe.tochi.osbtk.model.Triangle2dState;
-import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.Object2dStateOptions;
 import moe.tochi.osbtk.client.Object2dTimeOptions;
 import moe.tochi.osbtk.client.Triangle2dConfigureOptions;
@@ -84,35 +82,26 @@ public abstract class Triangle2d extends Sprite2d implements AutoCloseable {
     }
 
     /**
-     * Configure the 2d triangle's state and geometry and return its information.
+     * Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 2D triangle's state, flags and geometry.
+     * @param options Set a 2D triangle's static configuration and geometry.
      *
-     * @return Configure the 2d triangle's state and geometry and return its information.
+     * @return Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Triangle2dInfo configure(Triangle2dConfigureOptions options) throws ApiException {
         return api.configure(new Triangle2dConfigureRequest()
-            .additive(options.additive)
-            .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .flipH(options.flipH)
-            .flipV(options.flipV)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .opacity(options.opacity)
             .origin(options.origin)
             .points(options.points)
-            .position(options.position)
-            .rotation(options.rotation)
-            .scale(options.scale)
             .texturePath(options.texturePath));
     }
 

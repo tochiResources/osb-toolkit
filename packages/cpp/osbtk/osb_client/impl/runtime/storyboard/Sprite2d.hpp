@@ -10,11 +10,6 @@ inline void Sprite2dBase::additive(const Object2dAdditiveOptions& options) {
     detail::call(*library_, "Sprite2d.additive", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Sprite2dBase::additive() {
-    Object2dAdditiveOptions positional_options;
-    Sprite2dBase::additive(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Sprite2dBase::additive(T&& value) {
     Object2dAdditiveOptions positional_options;
     positional_options.easing = std::forward<T>(value);
@@ -105,11 +100,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
 
 inline std::string Sprite2dBase::write_osb(const Object2dWriteOsbOptions& options) {
     return detail::call(*library_, "Sprite2d.writeOsb", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").string();
-}
-
-inline std::string Sprite2dBase::write_osb() {
-    Object2dWriteOsbOptions positional_options;
-    return Sprite2dBase::write_osb(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string Sprite2dBase::write_osb(T&& value) {

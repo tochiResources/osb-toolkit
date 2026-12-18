@@ -319,10 +319,10 @@ int main() {
     }
 
     osbtk::osb_client::Scene2d scene2d_client;
-    osbtk::osb_client::Sprite2dCreateOptions sprite_options;
+    osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
     sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
     sprite_options.texture_path = "sb/dot.png";
-    osbtk::osb_client::Sprite2d sprite_node = scene2d_client.create_sprite(sprite_options);
+    osbtk::osb_client::Sprite2d sprite_node = scene2d_client.get_layer2d("Foreground").create_sprite(sprite_options);
     if (sprite_node.value().find("sprite") == nullptr) {
         return fail("client scene2d create sprite");
     }
@@ -450,11 +450,11 @@ int main() {
     }
 
     osbtk::osb_client::Scene3d scene3d_client;
-    osbtk::osb_client::Sprite3dCreateOptions node3d_options;
+    osbtk::osb_client::Layer3dSpriteCreateOptions node3d_options;
     node3d_options.texture_path = "sb/3d.png";
     node3d_options.origin = 4;
     node3d_options.additive = true;
-    osbtk::osb_client::Sprite3d node3d_client = scene3d_client.create_sprite(node3d_options);
+    osbtk::osb_client::Sprite3d node3d_client = scene3d_client.get_layer3d("Foreground").create_sprite(node3d_options);
     if (node3d_client.value().find("sprite") == nullptr) {
         return fail("client scene3d create sprite");
     }

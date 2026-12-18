@@ -108,6 +108,14 @@ struct LineIntersectOptions {
     sdk::Vector2 b2 = {};
 };
 
+/// A Douglas-Peucker simplification request.
+struct SimplifyOptions {
+    /// The polyline to simplify.
+    std::vector<sdk::Vector2> points = {};
+    /// The maximum deviation to allow.
+    double tolerance = 0.0;
+};
+
 /// A polyline stroking request.
 struct StrokeOptions {
     /// Whether the centreline is closed (default `false`).

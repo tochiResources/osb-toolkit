@@ -24,7 +24,7 @@ public:
     static Json resolve(const OrientationResolveOptions& options);
 
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-    static Json resolve(ProjectionContext context, std::string orientation);
+    static Json resolve(std::string orientation, ProjectionContext context);
 
 protected:
     /// The shared stateless native bridge configuration.

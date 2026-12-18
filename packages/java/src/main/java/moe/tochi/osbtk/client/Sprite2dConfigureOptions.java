@@ -1,28 +1,14 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Update a 2D sprite's state, flags and texture.
+ * Set a 2D sprite's static configuration (the node configuration plus its texture).
  */
 public final class Sprite2dConfigureOptions {
-    /**
-     * Whether the sprite starts additive.
-     */
-    public final Boolean additive;
-    /**
-     * The initial anchor offset.
-     */
-    public final Vector2 anchor;
-    /**
-     * The initial tint color.
-     */
-    public final Color4 color;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -40,14 +26,6 @@ public final class Sprite2dConfigureOptions {
      */
     public final Boolean exclude;
     /**
-     * Whether the object starts horizontally flipped.
-     */
-    public final Boolean flipH;
-    /**
-     * Whether the object starts vertically flipped.
-     */
-    public final Boolean flipV;
-    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -64,49 +42,24 @@ public final class Sprite2dConfigureOptions {
      */
     public final String name;
     /**
-     * The initial opacity in `0..=1`.
-     */
-    public final Double opacity;
-    /**
      * The sprite anchor origin.
      */
     public final OsbOrigin origin;
-    /**
-     * The initial position.
-     */
-    public final Vector2 position;
-    /**
-     * The initial rotation in radians.
-     */
-    public final Double rotation;
-    /**
-     * The initial scale.
-     */
-    public final Vector2 scale;
     /**
      * The sprite texture path.
      */
     public final String texturePath;
 
     private Sprite2dConfigureOptions(Builder builder) {
-        this.additive = builder.additive;
-        this.anchor = builder.anchor;
-        this.color = builder.color;
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
-        this.flipH = builder.flipH;
-        this.flipV = builder.flipV;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
-        this.opacity = builder.opacity;
         this.origin = builder.origin;
-        this.position = builder.position;
-        this.rotation = builder.rotation;
-        this.scale = builder.scale;
         this.texturePath = builder.texturePath;
     }
 
@@ -114,499 +67,175 @@ public final class Sprite2dConfigureOptions {
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
     public Sprite2dConfigureOptions() {
-        this.additive = null;
-        this.anchor = null;
-        this.color = null;
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive) {
-        this.additive = additive;
-        this.anchor = null;
-        this.color = null;
-        this.commandSplitThreshold = null;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = null;
-        this.commandSplitThreshold = null;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = null;
-        this.dofDisabled = null;
-        this.dofLevel = null;
-        this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
-        this.flipH = null;
-        this.flipV = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = null;
-        this.flipV = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = null;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.opacity = null;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = null;
         this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
-        this.origin = null;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, OsbOrigin origin) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
         this.origin = origin;
-        this.position = null;
-        this.rotation = null;
-        this.scale = null;
         this.texturePath = null;
     }
 
     /**
      * Creates options for `Sprite2dConfigureOptions` with positional values.
      */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, OsbOrigin origin, Vector2 position) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
+    public Sprite2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, String texturePath) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
-        this.opacity = opacity;
         this.origin = origin;
-        this.position = position;
-        this.rotation = null;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.origin = origin;
-        this.position = position;
-        this.rotation = rotation;
-        this.scale = null;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.origin = origin;
-        this.position = position;
-        this.rotation = rotation;
-        this.scale = scale;
-        this.texturePath = null;
-    }
-
-    /**
-     * Creates options for `Sprite2dConfigureOptions` with positional values.
-     */
-    public Sprite2dConfigureOptions(Boolean additive, Vector2 anchor, Color4 color, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Boolean flipH, Boolean flipV, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, String texturePath) {
-        this.additive = additive;
-        this.anchor = anchor;
-        this.color = color;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.flipH = flipH;
-        this.flipV = flipV;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.opacity = opacity;
-        this.origin = origin;
-        this.position = position;
-        this.rotation = rotation;
-        this.scale = scale;
         this.texturePath = texturePath;
     }
 
@@ -623,49 +252,16 @@ public final class Sprite2dConfigureOptions {
      * Builder for {@link Sprite2dConfigureOptions}.
      */
     public static final class Builder {
-        private Boolean additive;
-        private Vector2 anchor;
-        private Color4 color;
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
-        private Boolean flipH;
-        private Boolean flipV;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
-        private Double opacity;
         private OsbOrigin origin;
-        private Vector2 position;
-        private Double rotation;
-        private Vector2 scale;
         private String texturePath;
-
-        /**
-         * Whether the sprite starts additive.
-         */
-        public Builder additive(Boolean value) {
-            this.additive = value;
-            return this;
-        }
-
-        /**
-         * The initial anchor offset.
-         */
-        public Builder anchor(Vector2 value) {
-            this.anchor = value;
-            return this;
-        }
-
-        /**
-         * The initial tint color.
-         */
-        public Builder color(Color4 value) {
-            this.color = value;
-            return this;
-        }
 
         /**
          * The command split threshold for `.osb` export.
@@ -696,22 +292,6 @@ public final class Sprite2dConfigureOptions {
          */
         public Builder exclude(Boolean value) {
             this.exclude = value;
-            return this;
-        }
-
-        /**
-         * Whether the object starts horizontally flipped.
-         */
-        public Builder flipH(Boolean value) {
-            this.flipH = value;
-            return this;
-        }
-
-        /**
-         * Whether the object starts vertically flipped.
-         */
-        public Builder flipV(Boolean value) {
-            this.flipV = value;
             return this;
         }
 
@@ -748,42 +328,10 @@ public final class Sprite2dConfigureOptions {
         }
 
         /**
-         * The initial opacity in `0..=1`.
-         */
-        public Builder opacity(Double value) {
-            this.opacity = value;
-            return this;
-        }
-
-        /**
          * The sprite anchor origin.
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
-            return this;
-        }
-
-        /**
-         * The initial position.
-         */
-        public Builder position(Vector2 value) {
-            this.position = value;
-            return this;
-        }
-
-        /**
-         * The initial rotation in radians.
-         */
-        public Builder rotation(Double value) {
-            this.rotation = value;
-            return this;
-        }
-
-        /**
-         * The initial scale.
-         */
-        public Builder scale(Vector2 value) {
-            this.scale = value;
             return this;
         }
 

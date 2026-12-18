@@ -4,10 +4,9 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sprite3d_api import Sprite3dAPI
 from osbtk.client._base.runtime.storyboard.node3d import Node3d as Node3dBase
-from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing_value import EasingValue
-from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.storyboard.object3d import Object3d
@@ -22,7 +21,6 @@ from osbtk.models.api.storyboard.sprite3d_configure_request import Sprite3dConfi
 from osbtk.models.storyboard.sprite3d_info import Sprite3dInfo
 from osbtk.models.storyboard.sprite3d_state import Sprite3dState
 from osbtk.models.core.vector3 import Vector3
-from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Object3dAdditiveOptions, Object3dStateOptions, Object3dTimeOptions, Object3dWriteOsbOptions, Sprite3dConfigureOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -193,10 +191,10 @@ class Sprite3d(Node3dBase, ABC):
         return Sprite3dAPI(self._configuration).additive_at(Object3dTimeRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value))).value
 
     def configure(self, options: Sprite3dConfigureOptions) -> Sprite3dInfo:
-        """Configure the 3d sprite's state and flags and return its information.
+        """Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d sprite's state and flags and return its information.
+            Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Sprite3dAPI(self._configuration).configure(Sprite3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 

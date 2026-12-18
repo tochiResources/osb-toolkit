@@ -6,63 +6,21 @@
 
 namespace osbtk::osb_client::detail {
 
-inline void Node2dBase::additive(const Node2dParameterCommandOptions& options) {
+inline void Node2dBase::additive(const Node2dToggleCommandOptions& options) {
     detail::call(*library_, "Node2d.additive", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::additive() {
-    Node2dParameterCommandOptions positional_options;
+inline void Node2dBase::additive(double time) {
+    Node2dToggleCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
     Node2dBase::additive(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::additive(T&& value) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
+inline void Node2dBase::additive(double start_time, std::optional<double> end_time) {
+    Node2dToggleCommandOptions positional_options;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::additive(positional_options);
-}
-
-inline void Node2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    positional_options.end = end;
     Node2dBase::additive(positional_options);
 }
 
@@ -70,48 +28,31 @@ inline void Node2dBase::anchor(const Node2dVectorCommandOptions& options) {
     detail::call(*library_, "Node2d.anchor", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::anchor() {
+inline void Node2dBase::anchor(double time, sdk::Vector2 anchor) {
     Node2dVectorCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = anchor;
+    positional_options.end = anchor;
     Node2dBase::anchor(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor(T&& value) {
+inline void Node2dBase::anchor(double start_time, std::optional<double> end_time, sdk::Vector2 start_anchor, std::optional<sdk::Vector2> end_anchor) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_anchor;
+    positional_options.end = end_anchor;
     Node2dBase::anchor(positional_options);
 }
 
-inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_anchor, std::optional<sdk::Vector2> end_anchor) {
     Node2dVectorCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::anchor(positional_options);
-}
-
-inline void Node2dBase::anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_anchor;
+    positional_options.end = end_anchor;
     Node2dBase::anchor(positional_options);
 }
 
@@ -119,48 +60,31 @@ inline void Node2dBase::anchor_x(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.anchorX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::anchor_x() {
+inline void Node2dBase::anchor_x(double time, double anchor_x) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = anchor_x;
+    positional_options.end = anchor_x;
     Node2dBase::anchor_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor_x(T&& value) {
+inline void Node2dBase::anchor_x(double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::anchor_x(positional_options);
-}
-
-inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_anchor_x;
+    positional_options.end = end_anchor_x;
     Node2dBase::anchor_x(positional_options);
 }
 
-inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::anchor_x(positional_options);
-}
-
-inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::anchor_x(positional_options);
-}
-
-inline void Node2dBase::anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_anchor_x;
+    positional_options.end = end_anchor_x;
     Node2dBase::anchor_x(positional_options);
 }
 
@@ -168,58 +92,36 @@ inline void Node2dBase::anchor_y(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.anchorY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::anchor_y() {
+inline void Node2dBase::anchor_y(double time, double anchor_y) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = anchor_y;
+    positional_options.end = anchor_y;
     Node2dBase::anchor_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::anchor_y(T&& value) {
+inline void Node2dBase::anchor_y(double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::anchor_y(positional_options);
-}
-
-inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_anchor_y;
+    positional_options.end = end_anchor_y;
     Node2dBase::anchor_y(positional_options);
 }
 
-inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::anchor_y(positional_options);
-}
-
-inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::anchor_y(positional_options);
-}
-
-inline void Node2dBase::anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_anchor_y;
+    positional_options.end = end_anchor_y;
     Node2dBase::anchor_y(positional_options);
 }
 
 inline bool Node2dBase::clear_all_commands(const Node2dClearOptions& options) {
     return detail::call(*library_, "Node2d.clearAllCommands", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").boolean();
-}
-
-inline bool Node2dBase::clear_all_commands() {
-    Node2dClearOptions positional_options;
-    return Node2dBase::clear_all_commands(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool Node2dBase::clear_all_commands(T&& value) {
@@ -228,37 +130,13 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<boo
     return Node2dBase::clear_all_commands(positional_options);
 }
 
-inline bool Node2dBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
-    Node2dClearOptions positional_options;
+inline bool Node2dBase::clear_all_commands(std::optional<bool> clean_cut, Node2dClearOptions positional_options) {
     positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    return Node2dBase::clear_all_commands(positional_options);
-}
-
-inline bool Node2dBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind) {
-    Node2dClearOptions positional_options;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.kind = kind;
-    return Node2dBase::clear_all_commands(positional_options);
-}
-
-inline bool Node2dBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time) {
-    Node2dClearOptions positional_options;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.kind = kind;
-    positional_options.to_time = to_time;
     return Node2dBase::clear_all_commands(positional_options);
 }
 
 inline bool Node2dBase::clear_commands(const Node2dClearOptions& options) {
     return detail::call(*library_, "Node2d.clearCommands", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").boolean();
-}
-
-inline bool Node2dBase::clear_commands() {
-    Node2dClearOptions positional_options;
-    return Node2dBase::clear_commands(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool Node2dBase::clear_commands(T&& value) {
@@ -267,37 +145,13 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<boo
     return Node2dBase::clear_commands(positional_options);
 }
 
-inline bool Node2dBase::clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
-    Node2dClearOptions positional_options;
+inline bool Node2dBase::clear_commands(std::optional<bool> clean_cut, Node2dClearOptions positional_options) {
     positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    return Node2dBase::clear_commands(positional_options);
-}
-
-inline bool Node2dBase::clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind) {
-    Node2dClearOptions positional_options;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.kind = kind;
-    return Node2dBase::clear_commands(positional_options);
-}
-
-inline bool Node2dBase::clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time) {
-    Node2dClearOptions positional_options;
-    positional_options.clean_cut = clean_cut;
-    positional_options.from_time = from_time;
-    positional_options.kind = kind;
-    positional_options.to_time = to_time;
     return Node2dBase::clear_commands(positional_options);
 }
 
 inline void Node2dBase::command(const Node2dCommandOptions& options) {
     detail::call(*library_, "Node2d.command", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline void Node2dBase::command() {
-    Node2dCommandOptions positional_options;
-    Node2dBase::command(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::command(T&& value) {
@@ -379,123 +233,39 @@ inline void Node2dBase::end_group() {
     detail::call(*library_, "Node2d.endGroup", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", "{}"));
 }
 
-inline void Node2dBase::flip_h(const Node2dParameterCommandOptions& options) {
+inline void Node2dBase::flip_h(const Node2dToggleCommandOptions& options) {
     detail::call(*library_, "Node2d.flipH", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::flip_h() {
-    Node2dParameterCommandOptions positional_options;
+inline void Node2dBase::flip_h(double time) {
+    Node2dToggleCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
     Node2dBase::flip_h(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::flip_h(T&& value) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
+inline void Node2dBase::flip_h(double start_time, std::optional<double> end_time) {
+    Node2dToggleCommandOptions positional_options;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     Node2dBase::flip_h(positional_options);
 }
 
-inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    positional_options.end = end;
-    Node2dBase::flip_h(positional_options);
-}
-
-inline void Node2dBase::flip_v(const Node2dParameterCommandOptions& options) {
+inline void Node2dBase::flip_v(const Node2dToggleCommandOptions& options) {
     detail::call(*library_, "Node2d.flipV", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::flip_v() {
-    Node2dParameterCommandOptions positional_options;
+inline void Node2dBase::flip_v(double time) {
+    Node2dToggleCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
     Node2dBase::flip_v(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::flip_v(T&& value) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
+inline void Node2dBase::flip_v(double start_time, std::optional<double> end_time) {
+    Node2dToggleCommandOptions positional_options;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::flip_v(positional_options);
-}
-
-inline void Node2dBase::flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    positional_options.end = end;
     Node2dBase::flip_v(positional_options);
 }
 
@@ -503,27 +273,16 @@ inline bool Node2dBase::in_screen_bounds(const Node2dBoundsOptions& options) {
     return detail::call(*library_, "Node2d.inScreenBounds", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options))).at("value").boolean();
 }
 
-inline bool Node2dBase::in_screen_bounds(sdk::Vector3 size, double time) {
+inline bool Node2dBase::in_screen_bounds(double time, sdk::Vector3 size) {
     Node2dBoundsOptions positional_options;
-    positional_options.size = size;
     positional_options.time = time;
+    positional_options.size = size;
     return Node2dBase::in_screen_bounds(positional_options);
 }
 
-inline bool Node2dBase::in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds) {
-    Node2dBoundsOptions positional_options;
-    positional_options.size = size;
+inline bool Node2dBase::in_screen_bounds(double time, sdk::Vector3 size, Node2dBoundsOptions positional_options) {
     positional_options.time = time;
-    positional_options.bounds = bounds;
-    return Node2dBase::in_screen_bounds(positional_options);
-}
-
-inline bool Node2dBase::in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
-    Node2dBoundsOptions positional_options;
     positional_options.size = size;
-    positional_options.time = time;
-    positional_options.bounds = bounds;
-    positional_options.origin_offset = origin_offset;
     return Node2dBase::in_screen_bounds(positional_options);
 }
 
@@ -535,48 +294,31 @@ inline void Node2dBase::move(const Node2dVectorCommandOptions& options) {
     detail::call(*library_, "Node2d.move", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::move() {
+inline void Node2dBase::move(double time, sdk::Vector2 position) {
     Node2dVectorCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = position;
+    positional_options.end = position;
     Node2dBase::move(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move(T&& value) {
+inline void Node2dBase::move(double start_time, std::optional<double> end_time, sdk::Vector2 start_position, std::optional<sdk::Vector2> end_position) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_position;
+    positional_options.end = end_position;
     Node2dBase::move(positional_options);
 }
 
-inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_position, std::optional<sdk::Vector2> end_position) {
     Node2dVectorCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move(positional_options);
-}
-
-inline void Node2dBase::move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_position;
+    positional_options.end = end_position;
     Node2dBase::move(positional_options);
 }
 
@@ -584,48 +326,31 @@ inline void Node2dBase::move_x(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.moveX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::move_x() {
+inline void Node2dBase::move_x(double time, double x) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = x;
+    positional_options.end = x;
     Node2dBase::move_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move_x(T&& value) {
+inline void Node2dBase::move_x(double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_x;
+    positional_options.end = end_x;
     Node2dBase::move_x(positional_options);
 }
 
-inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move_x(positional_options);
-}
-
-inline void Node2dBase::move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_x;
+    positional_options.end = end_x;
     Node2dBase::move_x(positional_options);
 }
 
@@ -633,58 +358,36 @@ inline void Node2dBase::move_y(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.moveY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::move_y() {
+inline void Node2dBase::move_y(double time, double y) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = y;
+    positional_options.end = y;
     Node2dBase::move_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::move_y(T&& value) {
+inline void Node2dBase::move_y(double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_y;
+    positional_options.end = end_y;
     Node2dBase::move_y(positional_options);
 }
 
-inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::move_y(positional_options);
-}
-
-inline void Node2dBase::move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_y;
+    positional_options.end = end_y;
     Node2dBase::move_y(positional_options);
 }
 
 inline void Node2dBase::orientation(const Node2dOrientationOptions& options) {
     detail::call(*library_, "Node2d.orientation", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline void Node2dBase::orientation() {
-    Node2dOrientationOptions positional_options;
-    Node2dBase::orientation(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::orientation(T&& value) {
@@ -752,59 +455,28 @@ inline void Node2dBase::parameter(const Node2dParameterCommandOptions& options) 
     detail::call(*library_, "Node2d.parameter", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::parameter() {
+inline void Node2dBase::parameter(double time, std::optional<std::string> parameter) {
     Node2dParameterCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.parameter = parameter;
     Node2dBase::parameter(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::parameter(T&& value) {
+inline void Node2dBase::parameter(double start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
     Node2dParameterCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.parameter = parameter;
     Node2dBase::parameter(positional_options);
 }
 
-inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start) {
+inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<std::string> parameter) {
     Node2dParameterCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.parameter = parameter;
-    positional_options.start = start;
-    Node2dBase::parameter(positional_options);
-}
-
-inline void Node2dBase::parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end) {
-    Node2dParameterCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.parameter = parameter;
-    positional_options.start = start;
-    positional_options.end = end;
     Node2dBase::parameter(positional_options);
 }
 
@@ -812,48 +484,31 @@ inline void Node2dBase::rotate(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.rotate", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::rotate() {
+inline void Node2dBase::rotate(double time, double rotation) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = rotation;
+    positional_options.end = rotation;
     Node2dBase::rotate(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate(T&& value) {
+inline void Node2dBase::rotate(double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_rotation;
+    positional_options.end = end_rotation;
     Node2dBase::rotate(positional_options);
 }
 
-inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::rotate(positional_options);
-}
-
-inline void Node2dBase::rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_rotation;
+    positional_options.end = end_rotation;
     Node2dBase::rotate(positional_options);
 }
 
@@ -861,48 +516,31 @@ inline void Node2dBase::rotate_x(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.rotateX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::rotate_x() {
+inline void Node2dBase::rotate_x(double time, double rotation_x) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = rotation_x;
+    positional_options.end = rotation_x;
     Node2dBase::rotate_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate_x(T&& value) {
+inline void Node2dBase::rotate_x(double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::rotate_x(positional_options);
-}
-
-inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_rotation_x;
+    positional_options.end = end_rotation_x;
     Node2dBase::rotate_x(positional_options);
 }
 
-inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::rotate_x(positional_options);
-}
-
-inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::rotate_x(positional_options);
-}
-
-inline void Node2dBase::rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_rotation_x;
+    positional_options.end = end_rotation_x;
     Node2dBase::rotate_x(positional_options);
 }
 
@@ -910,48 +548,31 @@ inline void Node2dBase::rotate_y(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.rotateY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::rotate_y() {
+inline void Node2dBase::rotate_y(double time, double rotation_y) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = rotation_y;
+    positional_options.end = rotation_y;
     Node2dBase::rotate_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::rotate_y(T&& value) {
+inline void Node2dBase::rotate_y(double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::rotate_y(positional_options);
-}
-
-inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_rotation_y;
+    positional_options.end = end_rotation_y;
     Node2dBase::rotate_y(positional_options);
 }
 
-inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::rotate_y(positional_options);
-}
-
-inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::rotate_y(positional_options);
-}
-
-inline void Node2dBase::rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_rotation_y;
+    positional_options.end = end_rotation_y;
     Node2dBase::rotate_y(positional_options);
 }
 
@@ -959,48 +580,31 @@ inline void Node2dBase::scale(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.scale", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::scale() {
+inline void Node2dBase::scale(double time, double scale) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = scale;
+    positional_options.end = scale;
     Node2dBase::scale(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale(T&& value) {
+inline void Node2dBase::scale(double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_scale;
+    positional_options.end = end_scale;
     Node2dBase::scale(positional_options);
 }
 
-inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale(positional_options);
-}
-
-inline void Node2dBase::scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_scale;
+    positional_options.end = end_scale;
     Node2dBase::scale(positional_options);
 }
 
@@ -1008,48 +612,31 @@ inline void Node2dBase::scale_vec(const Node2dVectorCommandOptions& options) {
     detail::call(*library_, "Node2d.scaleVec", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::scale_vec() {
+inline void Node2dBase::scale_vec(double time, sdk::Vector2 scale) {
     Node2dVectorCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = scale;
+    positional_options.end = scale;
     Node2dBase::scale_vec(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_vec(T&& value) {
+inline void Node2dBase::scale_vec(double start_time, std::optional<double> end_time, sdk::Vector2 start_scale, std::optional<sdk::Vector2> end_scale) {
     Node2dVectorCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_scale;
+    positional_options.end = end_scale;
     Node2dBase::scale_vec(positional_options);
 }
 
-inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_scale, std::optional<sdk::Vector2> end_scale) {
     Node2dVectorCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale_vec(positional_options);
-}
-
-inline void Node2dBase::scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end) {
-    Node2dVectorCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_scale;
+    positional_options.end = end_scale;
     Node2dBase::scale_vec(positional_options);
 }
 
@@ -1057,48 +644,31 @@ inline void Node2dBase::scale_x(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.scaleX", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::scale_x() {
+inline void Node2dBase::scale_x(double time, double scale_x) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = scale_x;
+    positional_options.end = scale_x;
     Node2dBase::scale_x(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_x(T&& value) {
+inline void Node2dBase::scale_x(double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::scale_x(positional_options);
-}
-
-inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_scale_x;
+    positional_options.end = end_scale_x;
     Node2dBase::scale_x(positional_options);
 }
 
-inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::scale_x(positional_options);
-}
-
-inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale_x(positional_options);
-}
-
-inline void Node2dBase::scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_scale_x;
+    positional_options.end = end_scale_x;
     Node2dBase::scale_x(positional_options);
 }
 
@@ -1106,58 +676,36 @@ inline void Node2dBase::scale_y(const Node2dScalarCommandOptions& options) {
     detail::call(*library_, "Node2d.scaleY", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::scale_y() {
+inline void Node2dBase::scale_y(double time, double scale_y) {
     Node2dScalarCommandOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = scale_y;
+    positional_options.end = scale_y;
     Node2dBase::scale_y(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node2dBase::scale_y(T&& value) {
+inline void Node2dBase::scale_y(double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y) {
     Node2dScalarCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node2dBase::scale_y(positional_options);
-}
-
-inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_scale_y;
+    positional_options.end = end_scale_y;
     Node2dBase::scale_y(positional_options);
 }
 
-inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y) {
     Node2dScalarCommandOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node2dBase::scale_y(positional_options);
-}
-
-inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node2dBase::scale_y(positional_options);
-}
-
-inline void Node2dBase::scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Node2dScalarCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
+    positional_options.start = start_scale_y;
+    positional_options.end = end_scale_y;
     Node2dBase::scale_y(positional_options);
 }
 
 inline void Node2dBase::set_name(const Node2dNameOptions& options) {
     detail::call(*library_, "Node2d.setName", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline void Node2dBase::set_name() {
-    Node2dNameOptions positional_options;
-    Node2dBase::set_name(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline void Node2dBase::set_name(T&& value) {
@@ -1170,31 +718,19 @@ inline void Node2dBase::start_loop_group(const Node2dLoopOptions& options) {
     detail::call(*library_, "Node2d.startLoopGroup", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Node2dBase::start_loop_group() {
-    Node2dLoopOptions positional_options;
-    Node2dBase::start_loop_group(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline void Node2dBase::start_loop_group(T&& value) {
     Node2dLoopOptions positional_options;
     positional_options.count = std::forward<T>(value);
     Node2dBase::start_loop_group(positional_options);
 }
 
-inline void Node2dBase::start_loop_group(std::optional<double> count, std::optional<double> start_time) {
-    Node2dLoopOptions positional_options;
+inline void Node2dBase::start_loop_group(std::optional<double> count, Node2dLoopOptions positional_options) {
     positional_options.count = count;
-    positional_options.start_time = start_time;
     Node2dBase::start_loop_group(positional_options);
 }
 
 inline void Node2dBase::start_trigger_group(const Node2dTriggerOptions& options) {
     detail::call(*library_, "Node2d.startTriggerGroup", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline void Node2dBase::start_trigger_group() {
-    Node2dTriggerOptions positional_options;
-    Node2dBase::start_trigger_group(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline void Node2dBase::start_trigger_group(T&& value) {
@@ -1203,27 +739,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<dou
     Node2dBase::start_trigger_group(positional_options);
 }
 
-inline void Node2dBase::start_trigger_group(std::optional<double> end_time, std::optional<int> group) {
-    Node2dTriggerOptions positional_options;
+inline void Node2dBase::start_trigger_group(std::optional<double> end_time, Node2dTriggerOptions positional_options) {
     positional_options.end_time = end_time;
-    positional_options.group = group;
-    Node2dBase::start_trigger_group(positional_options);
-}
-
-inline void Node2dBase::start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name) {
-    Node2dTriggerOptions positional_options;
-    positional_options.end_time = end_time;
-    positional_options.group = group;
-    positional_options.name = name;
-    Node2dBase::start_trigger_group(positional_options);
-}
-
-inline void Node2dBase::start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name, std::optional<double> start_time) {
-    Node2dTriggerOptions positional_options;
-    positional_options.end_time = end_time;
-    positional_options.group = group;
-    positional_options.name = name;
-    positional_options.start_time = start_time;
     Node2dBase::start_trigger_group(positional_options);
 }
 

@@ -7,19 +7,6 @@
 
 namespace osbtk::osb_client {
 
-inline std::string json(const Matrix4& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("m", json(value.m));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const Box2& value) {
     std::string body = "{";
     bool first = true;
@@ -30,6 +17,19 @@ inline std::string json(const Box2& value) {
     };
     add("max", detail::vec(value.max));
     add("min", detail::vec(value.min));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Matrix4& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("m", json(value.m));
     body += "}";
     return body;
 }

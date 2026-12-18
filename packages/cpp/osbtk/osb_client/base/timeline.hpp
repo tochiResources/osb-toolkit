@@ -24,10 +24,10 @@ public:
     static Json add(const TimelineAddOptions& options);
 
     /// Add a keyframe channel clip to a timeline at a start time.
-    static Json add(Channel2d channel, TimelineTree timeline);
+    static Json add(TimelineTree timeline, Channel2d channel);
 
     /// Add a keyframe channel clip to a timeline at a start time.
-    static Json add(Channel2d channel, TimelineTree timeline, std::optional<double> start);
+    static Json add(TimelineTree timeline, Channel2d channel, TimelineAddOptions positional_options);
 
     /// Return every clip in a timeline tree in shared time coordinates.
     static Json all_clips(const TimelineAllClipsOptions& options);
@@ -75,13 +75,13 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json group(T&& value);
 
     /// Add a child timeline group and return the updated timeline.
-    static Json group(TimelineTree timeline, std::optional<TimelineTree> child);
+    static Json group(TimelineTree timeline, TimelineGroupOptions positional_options);
 
     /// Overlay another timeline's clips and children onto a timeline.
     static Json merge(const TimelineMergeOptions& options);
 
     /// Overlay another timeline's clips and children onto a timeline.
-    static Json merge(TimelineTree other, TimelineTree timeline);
+    static Json merge(TimelineTree timeline, TimelineTree other);
 
     /// Create an empty timeline model.
     static Json new_();
@@ -93,10 +93,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json repeat(T&& value);
 
     /// Tile a timeline several times, optionally ping-ponging alternate copies.
-    static Json repeat(TimelineTree timeline, std::optional<int> count);
-
-    /// Tile a timeline several times, optionally ping-ponging alternate copies.
-    static Json repeat(TimelineTree timeline, std::optional<int> count, std::optional<bool> ping_pong);
+    static Json repeat(TimelineTree timeline, TimelineRepeatOptions positional_options);
 
     /// Reverse a timeline in time about a start and end time.
     static Json reverse(const TimelineReverseOptions& options);
@@ -105,40 +102,37 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json reverse(T&& value);
 
     /// Reverse a timeline in time about a start and end time.
-    static Json reverse(TimelineTree timeline, std::optional<double> end);
-
-    /// Reverse a timeline in time about a start and end time.
-    static Json reverse(TimelineTree timeline, std::optional<double> end, std::optional<double> start);
+    static Json reverse(TimelineTree timeline, TimelineReverseOptions positional_options);
 
     /// Scale a timeline in time about an anchor by a factor.
     static Json scale(const TimelineScaleOptions& options);
 
     /// Scale a timeline in time about an anchor by a factor.
-    static Json scale(double factor, TimelineTree timeline);
+    static Json scale(TimelineTree timeline, double factor);
 
     /// Scale a timeline in time about an anchor by a factor.
-    static Json scale(double factor, TimelineTree timeline, std::optional<double> anchor);
+    static Json scale(TimelineTree timeline, double factor, TimelineScaleOptions positional_options);
 
     /// Shift a timeline and its children by a delta in milliseconds.
     static Json shift(const TimelineShiftOptions& options);
 
     /// Shift a timeline and its children by a delta in milliseconds.
-    static Json shift(double delta, TimelineTree timeline);
+    static Json shift(TimelineTree timeline, double delta);
 
     /// Extract a sub-timeline over a time range and rebase it to zero.
     static Json slice(const TimelineSliceOptions& options);
 
     /// Extract a sub-timeline over a time range and rebase it to zero.
-    static Json slice(double start, TimelineTree timeline);
+    static Json slice(TimelineTree timeline, double start);
 
     /// Extract a sub-timeline over a time range and rebase it to zero.
-    static Json slice(double start, TimelineTree timeline, std::optional<double> end);
+    static Json slice(TimelineTree timeline, double start, TimelineSliceOptions positional_options);
 
     /// Offset each clip in a timeline by an index times a step.
     static Json stagger(const TimelineStaggerOptions& options);
 
     /// Offset each clip in a timeline by an index times a step.
-    static Json stagger(double step, TimelineTree timeline);
+    static Json stagger(TimelineTree timeline, double step);
 
     /// Return a timeline's occupied start and end time, or null when empty.
     static Json time_range(const TimelineTimeRangeOptions& options);
@@ -167,28 +161,25 @@ public:
     static Json add_scene(const TimelineContextAddSceneOptions& options);
 
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
-    static Json add_scene(Scene scene, TimelineContextModel timeline);
+    static Json add_scene(TimelineContextModel timeline, Scene scene);
 
     /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
     static Json assign_difficulty(const TimelineContextAssignDifficultyOptions& options);
 
     /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline);
+    static Json assign_difficulty(TimelineContextModel timeline, BeatmapModel beatmap);
 
     /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset);
-
-    /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-    static Json assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset, std::optional<bool> select);
+    static Json assign_difficulty(TimelineContextModel timeline, BeatmapModel beatmap, TimelineContextAssignDifficultyOptions positional_options);
 
     /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
     static Json assign_mapset(const TimelineContextAssignMapsetOptions& options);
 
     /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-    static Json assign_mapset(Mapset mapset, TimelineContextModel timeline);
+    static Json assign_mapset(TimelineContextModel timeline, Mapset mapset);
 
     /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-    static Json assign_mapset(Mapset mapset, TimelineContextModel timeline, std::optional<bool> select);
+    static Json assign_mapset(TimelineContextModel timeline, Mapset mapset, TimelineContextAssignMapsetOptions positional_options);
 
     /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
     static Json context_info(const TimelineContextTimeOptions& options);
@@ -197,40 +188,31 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> static Json context_info(T&& value);
 
     /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
-    static Json context_info(TimelineContextModel timeline, std::optional<double> time);
+    static Json context_info(TimelineContextModel timeline, TimelineContextTimeOptions positional_options);
 
     /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create(const TimelineContextCreateOptions& options);
 
     /// Create an empty timeline context that can host scenes, mapsets and difficulties.
-    static Json create();
-
-    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json create(T&& value);
 
     /// Create an empty timeline context that can host scenes, mapsets and difficulties.
-    static Json create(std::optional<double> end_time, std::optional<int> index);
-
-    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
-    static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name);
-
-    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
-    static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name, std::optional<double> start_time);
+    static Json create(std::optional<double> end_time, TimelineContextCreateOptions positional_options);
 
     /// Switch a timeline's active .osu difficulty by name.
     static Json select_difficulty(const TimelineContextSelectDifficultyOptions& options);
 
     /// Switch a timeline's active .osu difficulty by name.
-    static Json select_difficulty(std::string difficulty, TimelineContextModel timeline);
+    static Json select_difficulty(TimelineContextModel timeline, std::string difficulty);
 
     /// Switch a timeline's active .osu difficulty by name.
-    static Json select_difficulty(std::string difficulty, TimelineContextModel timeline, std::optional<std::string> mapset);
+    static Json select_difficulty(TimelineContextModel timeline, std::string difficulty, TimelineContextSelectDifficultyOptions positional_options);
 
     /// Switch a timeline's active mapset by name.
     static Json select_mapset(const TimelineContextSelectMapsetOptions& options);
 
     /// Switch a timeline's active mapset by name.
-    static Json select_mapset(std::string name, TimelineContextModel timeline);
+    static Json select_mapset(TimelineContextModel timeline, std::string name);
 
 protected:
     /// The shared stateless native bridge configuration.

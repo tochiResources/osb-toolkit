@@ -7,7 +7,7 @@ from osbtk.client_support import ClientSessions
 from typing import overload
 from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.generator import Generator as GeneratorBase
-from osbtk.client.runtime.audio.audio import Audio, AudioImpl
+from osbtk.client.runtime.audio import Audio, AudioImpl
 from osbtk.client.runtime.storyboard.group import Group, GroupImpl
 from osbtk.client.runtime.storyboard.layer import Layer, LayerImpl
 from osbtk.client.runtime.storyboard.sprite import Sprite, SpriteImpl
@@ -96,6 +96,12 @@ class Generator(GeneratorBase):
         if tag == "ControlPoint":
             from osbtk.client.runtime.beatmap.control_point import ControlPointImpl
             return ControlPointImpl(self._configuration, value)
+        if tag == "Layer2d":
+            from osbtk.client.runtime.storyboard.layer2d import Layer2dImpl
+            return Layer2dImpl(self._configuration, value)
+        if tag == "Layer3d":
+            from osbtk.client.runtime.storyboard.layer3d import Layer3dImpl
+            return Layer3dImpl(self._configuration, value)
         if tag == "Line2d":
             from osbtk.client.runtime.storyboard.line2d import Line2dImpl
             return Line2dImpl(self._configuration, value)
@@ -132,6 +138,15 @@ class Generator(GeneratorBase):
         if tag == "Sprite3d":
             from osbtk.client.runtime.storyboard.sprite3d import Sprite3dImpl
             return Sprite3dImpl(self._configuration, value)
+        if tag == "StoryboardObjectGenerator":
+            from osbtk.client.runtime.storyboard.storyboard_object_generator import StoryboardObjectGeneratorImpl
+            return StoryboardObjectGeneratorImpl(self._configuration, value)
+        if tag == "StoryboardObjectScene2d":
+            from osbtk.client.runtime.scene.storyboard_object_scene2d import StoryboardObjectScene2dImpl
+            return StoryboardObjectScene2dImpl(self._configuration, value)
+        if tag == "StoryboardObjectScene3d":
+            from osbtk.client.runtime.scene.storyboard_object_scene3d import StoryboardObjectScene3dImpl
+            return StoryboardObjectScene3dImpl(self._configuration, value)
         if tag == "Triangle2d":
             from osbtk.client.runtime.storyboard.triangle2d import Triangle2dImpl
             return Triangle2dImpl(self._configuration, value)
@@ -141,4 +156,10 @@ class Generator(GeneratorBase):
         if tag == "World":
             from osbtk.client.runtime.scene.world import WorldImpl
             return WorldImpl(self._configuration, value)
+        if tag == "World2d":
+            from osbtk.client.runtime.scene.world2d import World2dImpl
+            return World2dImpl(self._configuration, value)
+        if tag == "World3d":
+            from osbtk.client.runtime.scene.world3d import World3dImpl
+            return World3dImpl(self._configuration, value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")

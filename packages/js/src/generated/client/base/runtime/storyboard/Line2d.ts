@@ -3,7 +3,6 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Line2dAPI } from '../../../../api/storyboard/Line2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { Line2dInfo } from '../../../../models/storyboard/Line2dInfo';
 import type { Line2dState } from '../../../../models/storyboard/Line2dState';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
@@ -44,9 +43,9 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
     }
 
     /**
-     * Configure the 2d line's state and geometry and return its information.
+     * Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d line's state and geometry and return its information.
+     * @returns Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Line2dConfigureOptions): Promise<Line2dInfo> {
         return new Line2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line2dAPI['configure']>[0]);
@@ -75,10 +74,15 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d line's end point at a time.
      */
-    async endAt(optionsOrTime?: Object2dTimeOptions | number): Promise<Vector2> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async endAt(...args: unknown[]): Promise<Vector2> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`endAt: unsupported arguments`);
+              })();
         return (await new Line2dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line2dAPI['endAt']>[0])).value;
     }
 
@@ -114,10 +118,15 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d line's start point at a time.
      */
-    async startAt(optionsOrTime?: Object2dTimeOptions | number): Promise<Vector2> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async startAt(...args: unknown[]): Promise<Vector2> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`startAt: unsupported arguments`);
+              })();
         return (await new Line2dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line2dAPI['startAt']>[0])).value;
     }
 
@@ -144,10 +153,15 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d line's full sprite and line state at a time.
      */
-    async stateAt(optionsOrTime?: Object2dStateOptions | number): Promise<Line2dState> {
-        const options: Object2dStateOptions = isObject2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Line2dState> {
+        const options: Object2dStateOptions =
+            args.length === 1 && isObject2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Line2dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line2dAPI['stateAt']>[0]);
     }
 
@@ -174,10 +188,15 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d line's thickness at a time.
      */
-    async thicknessAt(optionsOrTime?: Object2dTimeOptions | number): Promise<number> {
-        const options: Object2dTimeOptions = isObject2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object2dTimeOptions);
+    async thicknessAt(...args: unknown[]): Promise<number> {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`thicknessAt: unsupported arguments`);
+              })();
         return (await new Line2dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line2dAPI['thicknessAt']>[0])).value;
     }
 }

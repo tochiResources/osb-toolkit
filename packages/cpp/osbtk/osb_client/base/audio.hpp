@@ -38,31 +38,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json fft(T&& value);
 
     /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch);
-
-    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-    Json fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch, std::optional<double> time);
+    Json fft(std::string path, FftOptions positional_options);
 
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
     Json get_fft(const GetFftOptions& options);
@@ -77,34 +53,16 @@ public:
     Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing);
 
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
-
-    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
-
-    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
-
-    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path);
-
-    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels);
-
-    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch);
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, GetFftOptions positional_options);
 
     /// Return the dominant or custom FFT frequency in hertz.
     double get_fft_frequency(const FftFrequencyOptions& options);
 
     /// Return the dominant or custom FFT frequency in hertz.
-    double get_fft_frequency();
-
-    /// Return the dominant or custom FFT frequency in hertz.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> double get_fft_frequency(T&& value);
 
     /// Return the dominant or custom FFT frequency in hertz.
-    double get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path);
+    double get_fft_frequency(std::optional<double> custom_frequency, FftFrequencyOptions positional_options);
 
 protected:
     AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)

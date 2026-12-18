@@ -25,9 +25,9 @@ public final class TimelineStaggerOptions {
     /**
      * Creates options for `TimelineStaggerOptions` with positional values.
      */
-    public TimelineStaggerOptions(Double step, TimelineTree timeline) {
-        java.util.Objects.requireNonNull(step, "step");
+    public TimelineStaggerOptions(TimelineTree timeline, Double step) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(step, "step");
         this.step = step;
         this.timeline = timeline;
     }

@@ -30,10 +30,10 @@ public final class CommandReverseCommandsOptions {
     /**
      * Creates options for `CommandReverseCommandsOptions` with positional values.
      */
-    public CommandReverseCommandsOptions(List<StoryboardCommand> commands, Double end, Double start) {
+    public CommandReverseCommandsOptions(List<StoryboardCommand> commands, Double start, Double end) {
         java.util.Objects.requireNonNull(commands, "commands");
-        java.util.Objects.requireNonNull(end, "end");
         java.util.Objects.requireNonNull(start, "start");
+        java.util.Objects.requireNonNull(end, "end");
         this.commands = commands;
         this.end = end;
         this.start = start;

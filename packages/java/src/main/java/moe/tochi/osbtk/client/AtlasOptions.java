@@ -34,10 +34,10 @@ public final class AtlasOptions {
     /**
      * Creates options for `AtlasOptions` with positional values.
      */
-    public AtlasOptions(Integer maxWidth, String output, List<String> paths) {
-        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
-        java.util.Objects.requireNonNull(output, "output");
+    public AtlasOptions(List<String> paths, String output, Integer maxWidth) {
         java.util.Objects.requireNonNull(paths, "paths");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
         this.maxWidth = maxWidth;
         this.output = output;
         this.padding = null;
@@ -47,10 +47,10 @@ public final class AtlasOptions {
     /**
      * Creates options for `AtlasOptions` with positional values.
      */
-    public AtlasOptions(Integer maxWidth, String output, List<String> paths, Integer padding) {
-        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
-        java.util.Objects.requireNonNull(output, "output");
+    public AtlasOptions(List<String> paths, String output, Integer maxWidth, Integer padding) {
         java.util.Objects.requireNonNull(paths, "paths");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(maxWidth, "maxWidth");
         this.maxWidth = maxWidth;
         this.output = output;
         this.padding = padding;

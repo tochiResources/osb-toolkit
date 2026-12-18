@@ -182,14 +182,14 @@ class Beatmap(Disposable, ABC):
         return BeatmapAPI(self._configuration).control_points(BeatmapValueRequest(beatmap=self._bind_value(BeatmapModel, self._value)))
 
     @overload
-    def difficulty_range(self, difficulty: float, max: float, mid: float, min: float) -> float:
+    def difficulty_range(self, difficulty: float, min: float, mid: float, max: float) -> float:
         """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
             difficulty: The difficulty setting value in `0..=10`.
-            max: The output value at difficulty `10`.
-            mid: The output value at difficulty `5`.
             min: The output value at difficulty `0`.
+            mid: The output value at difficulty `5`.
+            max: The output value at difficulty `10`.
 
         Returns:
             The scaled difficulty value
@@ -283,13 +283,13 @@ class Beatmap(Disposable, ABC):
         return BeatmapAPI(self._configuration).timing_points(BeatmapValueRequest(beatmap=self._bind_value(BeatmapModel, self._value)))
 
     @overload
-    def timing_ticks(self, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
+    def timing_ticks(self, startTime: float, endTime: float, snapDivisor: int) -> TimingTicksResult:
         """Generate snap ticks across a time range using the beatmap's timing points.
 
         Args:
+            startTime: The range start time in milliseconds.
             endTime: The range end time in milliseconds.
             snapDivisor: The subdivision count per beat (for example `4` for quarter beats).
-            startTime: The range start time in milliseconds.
 
         Returns:
             The timing ticks in the requested range

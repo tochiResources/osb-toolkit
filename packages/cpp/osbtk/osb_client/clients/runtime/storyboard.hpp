@@ -9,6 +9,63 @@
 
 namespace osbtk::osb_client {
 
+/// The osb_client `StoryboardObjectGenerator` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class StoryboardObjectGenerator : public detail::StoryboardObjectGeneratorBase {
+public:
+    /// Creates a new `StoryboardObjectGenerator` client with an empty value model.
+    explicit StoryboardObjectGenerator(const WorldModel& value = {})
+        : detail::StoryboardObjectGeneratorBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `StoryboardObjectGenerator` client bound to a value model and configuration library.
+    StoryboardObjectGenerator(const WorldModel& value, const Library& library)
+        : detail::StoryboardObjectGeneratorBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `StoryboardObjectGenerator` client from a wire value and configuration library.
+    StoryboardObjectGenerator(const Json& value, const Library& library)
+        : detail::StoryboardObjectGeneratorBase(value, &library) {}
+    /// Creates a new `StoryboardObjectGenerator` client using the given configuration library.
+    explicit StoryboardObjectGenerator(const Library& library)
+        : detail::StoryboardObjectGeneratorBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Layer2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Layer2d : public detail::Layer2dBase {
+public:
+    /// Creates a new `Layer2d` client with an empty value model.
+    explicit Layer2d(const Layer2dModel& value = {})
+        : detail::Layer2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Layer2d` client bound to a value model and configuration library.
+    Layer2d(const Layer2dModel& value, const Library& library)
+        : detail::Layer2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Layer2d` client from a wire value and configuration library.
+    Layer2d(const Json& value, const Library& library)
+        : detail::Layer2dBase(value, &library) {}
+    /// Creates a new `Layer2d` client using the given configuration library.
+    explicit Layer2d(const Library& library)
+        : detail::Layer2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Layer3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Layer3d : public detail::Layer3dBase {
+public:
+    /// Creates a new `Layer3d` client with an empty value model.
+    explicit Layer3d(const Layer3dModel& value = {})
+        : detail::Layer3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Layer3d` client bound to a value model and configuration library.
+    Layer3d(const Layer3dModel& value, const Library& library)
+        : detail::Layer3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Layer3d` client from a wire value and configuration library.
+    Layer3d(const Json& value, const Library& library)
+        : detail::Layer3dBase(value, &library) {}
+    /// Creates a new `Layer3d` client using the given configuration library.
+    explicit Layer3d(const Library& library)
+        : detail::Layer3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
 /// The osb_client `Object2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
 class Object2d : public detail::Object2dBase {
 public:

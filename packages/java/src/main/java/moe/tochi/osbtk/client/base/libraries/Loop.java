@@ -28,15 +28,15 @@ public abstract class Loop {
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
-     * @param maxPeriod Maximum candidate period.
-     * @param minPeriod Minimum candidate period.
      * @param samples The sampled signal.
+     * @param minPeriod Minimum candidate period.
+     * @param maxPeriod Maximum candidate period.
      * @param tolerance Maximum allowed mismatch.
      *
      * @return The detected loop period, if any
      */
-    public static moe.tochi.osbtk.model.LoopDetectResult detect(Double maxPeriod, Double minPeriod, List<LoopSample> samples, Double tolerance) throws ApiException {
-        return detect(LoopDetectOptions.builder().maxPeriod(maxPeriod).minPeriod(minPeriod).samples(samples).tolerance(tolerance).build());
+    public static moe.tochi.osbtk.model.LoopDetectResult detect(List<LoopSample> samples, Double minPeriod, Double maxPeriod, Double tolerance) throws ApiException {
+        return detect(LoopDetectOptions.builder().samples(samples).minPeriod(minPeriod).maxPeriod(maxPeriod).tolerance(tolerance).build());
     }
 
     /**

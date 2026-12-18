@@ -29,9 +29,9 @@ public final class Node3dAddChildOptions {
     /**
      * Creates options for `Node3dAddChildOptions` with positional values.
      */
-    public Node3dAddChildOptions(Node3dChild child, Node3d node) {
-        java.util.Objects.requireNonNull(child, "child");
+    public Node3dAddChildOptions(Node3d node, Node3dChild child) {
         java.util.Objects.requireNonNull(node, "node");
+        java.util.Objects.requireNonNull(child, "child");
         this.child = child;
         this.node = node;
     }

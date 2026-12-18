@@ -71,26 +71,20 @@ public class Scene3d : Scene3dBase, IDisposable
     {
         switch (tag)
         {
-            case "Animation3d":
-                return global::tochiRes.osbTK.Client.Runtime.Animation3d.CreateClient(ClientConfiguration, value);
             case "Camera2d":
                 return global::tochiRes.osbTK.Client.Runtime.Camera2d.CreateClient(ClientConfiguration, value);
             case "Camera3d":
                 return global::tochiRes.osbTK.Client.Runtime.Camera3d.CreateClient(ClientConfiguration, value);
-            case "Line3d":
-                return global::tochiRes.osbTK.Client.Runtime.Line3d.CreateClient(ClientConfiguration, value);
-            case "Mesh3d":
-                return global::tochiRes.osbTK.Client.Runtime.Mesh3d.CreateClient(ClientConfiguration, value);
+            case "Layer2d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
+            case "Layer3d":
+                return global::tochiRes.osbTK.Client.Runtime.Layer3d.CreateClient(ClientConfiguration, value);
             case "Node3d":
                 return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             case "Scene3d":
                 return Scene3d.CreateClient(ClientConfiguration, value);
-            case "Sprite3d":
-                return global::tochiRes.osbTK.Client.Runtime.Sprite3d.CreateClient(ClientConfiguration, value);
-            case "Triangle3d":
-                return global::tochiRes.osbTK.Client.Runtime.Triangle3d.CreateClient(ClientConfiguration, value);
             default:
                 throw new ArgumentException($"Unknown runtime value client: {tag}", nameof(tag));
         }

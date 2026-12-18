@@ -10,7 +10,6 @@ import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { ControlPoint as ControlPointModel } from '../../../../models/beatmap/ControlPoint';
 import type { ControlPointsResult } from '../../../../models/api/beatmap/ControlPointsResult';
-import type { DimensionKind } from '../../../../models/scene/DimensionKind';
 import type { FftResult } from '../../../../models/api/audio/FftResult';
 import type { FilesystemContext } from '../../../../models/core/FilesystemContext';
 import type { GeneratorContextInfo } from '../../../../models/storyboard/GeneratorContextInfo';
@@ -26,8 +25,6 @@ import type { Node3d as Node3dModel } from '../../../../models/storyboard/Node3d
 import type { OptionalWorldResult } from '../../../../models/api/scene/OptionalWorldResult';
 import type { OsbEasing } from '../../../../models/easing/OsbEasing';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { SampleSet } from '../../../../models/beatmap/SampleSet';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { SceneListResult } from '../../../../models/api/scene/SceneListResult';
@@ -41,13 +38,15 @@ import type { TransformTimeline3d } from '../../../../models/storyboard/Transfor
 import type { WorldSpace } from '../../../../models/scene/WorldSpace';
 import type { Animation2d } from '../../../runtime/storyboard/Animation2d';
 import type { Animation3d } from '../../../runtime/storyboard/Animation3d';
-import type { Audio } from '../../../runtime/audio/Audio';
+import type { Audio } from '../../../runtime/Audio';
 import type { Beatmap } from '../../../runtime/beatmap/Beatmap';
 import type { Camera2d } from '../../../runtime/scene/Camera2d';
 import type { Camera3d } from '../../../runtime/scene/Camera3d';
 import type { ControlPoint } from '../../../runtime/beatmap/ControlPoint';
 import type { Group } from '../../../runtime/storyboard/Group';
 import type { Layer } from '../../../runtime/storyboard/Layer';
+import type { Layer2d } from '../../../runtime/storyboard/Layer2d';
+import type { Layer3d } from '../../../runtime/storyboard/Layer3d';
 import type { Line2d } from '../../../runtime/storyboard/Line2d';
 import type { Line3d } from '../../../runtime/storyboard/Line3d';
 import type { Mesh2d } from '../../../runtime/storyboard/Mesh2d';
@@ -61,12 +60,17 @@ import type { Scene3d } from '../../../runtime/scene/Scene3d';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
 import type { Sprite2d } from '../../../runtime/storyboard/Sprite2d';
 import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
+import type { StoryboardObjectGenerator } from '../../../runtime/storyboard/StoryboardObjectGenerator';
+import type { StoryboardObjectScene2d } from '../../../runtime/scene/StoryboardObjectScene2d';
+import type { StoryboardObjectScene3d } from '../../../runtime/scene/StoryboardObjectScene3d';
 import type { Triangle2d } from '../../../runtime/storyboard/Triangle2d';
 import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
 import type { World } from '../../../runtime/scene/World';
-import type { BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line2dCreateOptions, Line3dCreateOptions, Line3dExCreateOptions, Mesh2dCreateOptions, Mesh3dCreateOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, Sprite2dCreateOptions, Sprite3dCreateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle2dCreateOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../../options';
+import type { World2d } from '../../../runtime/scene/World2d';
+import type { World3d } from '../../../runtime/scene/World3d';
+import type { BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
-import { isBeatmapCreateOptions, isBeatmapNameOptions, isControlPointCreateOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine2dCreateOptions, isLine3dCreateOptions, isLine3dExCreateOptions, isMesh2dCreateOptions, isMesh3dCreateOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isSprite2dCreateOptions, isSprite3dCreateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle2dCreateOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../../options';
+import { isBeatmapCreateOptions, isBeatmapNameOptions, isControlPointCreateOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Generator` base client.
@@ -123,11 +127,11 @@ export abstract class Generator implements Disposable {
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
      * @param time The time in milliseconds used for the BPM sample (default `0`).
-     * @param timeline The target timeline index (defaults to the active timeline).
+     * @param options The remaining options (`timeline`).
      *
      * @returns The active timeline context information
      */
-    async activeContext(time: number | null, timeline: number | null): Promise<TimelineContextInfo>;
+    async activeContext(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): Promise<TimelineContextInfo>;
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
@@ -143,10 +147,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(optionsOrTime?: GeneratorTimelineInfoOptions | number | null, timeline?: number | null): Promise<TimelineContextInfo> {
-        const options: GeneratorTimelineInfoOptions = isGeneratorTimelineInfoOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime, timeline: timeline } as GeneratorTimelineInfoOptions);
+    async activeContext(...args: unknown[]): Promise<TimelineContextInfo> {
+        const options: GeneratorTimelineInfoOptions =
+            args.length === 1 && isGeneratorTimelineInfoOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorTimelineInfoOptions)
+            : args.length === 1
+            ? ({ time: args[0] } as GeneratorTimelineInfoOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), time: args[0] } as GeneratorTimelineInfoOptions)
+            : (() => {
+                  throw new TypeError(`activeContext: unsupported arguments`);
+              })();
         return this.api.activeContext(options);
     }
 
@@ -168,11 +181,11 @@ export abstract class Generator implements Disposable {
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
      * @param time The time in milliseconds used for the BPM sample (default `0`).
-     * @param timeline The target timeline index (defaults to the active timeline).
+     * @param options The remaining options (`timeline`).
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(time: number | null, timeline: number | null): Promise<ActiveItemResult>;
+    async activeTimeline(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): Promise<ActiveItemResult>;
     /**
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
@@ -188,10 +201,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(optionsOrTime?: GeneratorTimelineInfoOptions | number | null, timeline?: number | null): Promise<ActiveItemResult> {
-        const options: GeneratorTimelineInfoOptions = isGeneratorTimelineInfoOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime, timeline: timeline } as GeneratorTimelineInfoOptions);
+    async activeTimeline(...args: unknown[]): Promise<ActiveItemResult> {
+        const options: GeneratorTimelineInfoOptions =
+            args.length === 1 && isGeneratorTimelineInfoOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorTimelineInfoOptions)
+            : args.length === 1
+            ? ({ time: args[0] } as GeneratorTimelineInfoOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), time: args[0] } as GeneratorTimelineInfoOptions)
+            : (() => {
+                  throw new TypeError(`activeTimeline: unsupported arguments`);
+              })();
         return this.api.activeTimeline(options);
     }
 
@@ -218,10 +240,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The dependency was registered for host watching
      */
-    async addDependency(optionsOrPath?: PathOptions | string): Promise<void> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async addDependency(...args: unknown[]): Promise<void> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`addDependency: unsupported arguments`);
+              })();
         await this.api.addDependency(options);
     }
 
@@ -237,32 +264,11 @@ export abstract class Generator implements Disposable {
      * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
      *
      * @param beatmap The `.osu` beatmap difficulty to assign.
-     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param options The remaining options (`mapset`, `select`, `timeline`).
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(beatmap: BeatmapModel, mapset: string | null): Promise<TimelineContextInfo>;
-    /**
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-     *
-     * @param beatmap The `.osu` beatmap difficulty to assign.
-     * @param mapset The target mapset name (defaults to the active mapset).
-     * @param select Whether to activate the difficulty (default `true`).
-     *
-     * @returns The updated timeline context information
-     */
-    async assignDifficulty(beatmap: BeatmapModel, mapset: string | null, select: boolean | null): Promise<TimelineContextInfo>;
-    /**
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-     *
-     * @param beatmap The `.osu` beatmap difficulty to assign.
-     * @param mapset The target mapset name (defaults to the active mapset).
-     * @param select Whether to activate the difficulty (default `true`).
-     * @param timeline The target timeline index (defaults to the active timeline).
-     *
-     * @returns The updated timeline context information
-     */
-    async assignDifficulty(beatmap: BeatmapModel, mapset: string | null, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
+    async assignDifficulty(beatmap: BeatmapModel, options?: Omit<GeneratorAssignDifficultyOptions, 'beatmap'>): Promise<TimelineContextInfo>;
     /**
      * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
      *
@@ -278,10 +284,17 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(optionsOrBeatmap?: GeneratorAssignDifficultyOptions | BeatmapModel, mapset?: string | null, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
-        const options: GeneratorAssignDifficultyOptions = isGeneratorAssignDifficultyOptions(optionsOrBeatmap)
-            ? optionsOrBeatmap
-            : ({ beatmap: optionsOrBeatmap, mapset: mapset, select: select, timeline: timeline } as GeneratorAssignDifficultyOptions);
+    async assignDifficulty(...args: unknown[]): Promise<TimelineContextInfo> {
+        const options: GeneratorAssignDifficultyOptions =
+            args.length === 1 && isGeneratorAssignDifficultyOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ beatmap: args[0] } as GeneratorAssignDifficultyOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), beatmap: args[0] } as GeneratorAssignDifficultyOptions)
+            : (() => {
+                  throw new TypeError(`assignDifficulty: unsupported arguments`);
+              })();
         return this.api.assignDifficulty(options);
     }
 
@@ -297,21 +310,11 @@ export abstract class Generator implements Disposable {
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
      * @param mapset The mapset to assign.
-     * @param select Whether to activate the mapset (default `true`).
+     * @param options The remaining options (`select`, `timeline`).
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: Mapset, select: boolean | null): Promise<TimelineContextInfo>;
-    /**
-     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-     *
-     * @param mapset The mapset to assign.
-     * @param select Whether to activate the mapset (default `true`).
-     * @param timeline The target timeline index (defaults to the active timeline).
-     *
-     * @returns The updated timeline context information
-     */
-    async assignMapset(mapset: Mapset, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
+    async assignMapset(mapset: Mapset, options?: Omit<GeneratorAssignMapsetOptions, 'mapset'>): Promise<TimelineContextInfo>;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -327,10 +330,17 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(optionsOrMapset?: GeneratorAssignMapsetOptions | Mapset, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
-        const options: GeneratorAssignMapsetOptions = isGeneratorAssignMapsetOptions(optionsOrMapset)
-            ? optionsOrMapset
-            : ({ mapset: optionsOrMapset, select: select, timeline: timeline } as GeneratorAssignMapsetOptions);
+    async assignMapset(...args: unknown[]): Promise<TimelineContextInfo> {
+        const options: GeneratorAssignMapsetOptions =
+            args.length === 1 && isGeneratorAssignMapsetOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ mapset: args[0] } as GeneratorAssignMapsetOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), mapset: args[0] } as GeneratorAssignMapsetOptions)
+            : (() => {
+                  throw new TypeError(`assignMapset: unsupported arguments`);
+              })();
         return this.api.assignMapset(options);
     }
 
@@ -366,10 +376,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap beat duration at the queried time
      */
-    async beatDurationAt(optionsOrTime?: TimeOptions | number): Promise<number> {
-        const options: TimeOptions = isTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as TimeOptions);
+    async beatDurationAt(...args: unknown[]): Promise<number> {
+        const options: TimeOptions =
+            args.length === 1 && isTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as TimeOptions)
+            : (() => {
+                  throw new TypeError(`beatDurationAt: unsupported arguments`);
+              })();
         return (await this.api.beatDurationAt(options)).value;
     }
 
@@ -432,10 +447,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap BPM at the queried time
      */
-    async bpmAt(optionsOrTime?: TimeOptions | number): Promise<number> {
-        const options: TimeOptions = isTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as TimeOptions);
+    async bpmAt(...args: unknown[]): Promise<number> {
+        const options: TimeOptions =
+            args.length === 1 && isTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as TimeOptions)
+            : (() => {
+                  throw new TypeError(`bpmAt: unsupported arguments`);
+              })();
         return (await this.api.bpmAt(options)).value;
     }
 
@@ -466,119 +486,11 @@ export abstract class Generator implements Disposable {
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
+     * @param options The remaining options (`filesystem`, `height`, `mapsetPath`, `multithreaded`, `name`, `projectPath`, `randomSeed`, `storyboardFolder`, `width`).
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     * @param name The script name.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     * @param name The script name.
-     * @param projectPath The project root directory.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     * @param name The script name.
-     * @param projectPath The project root directory.
-     * @param randomSeed Optionally reseed the deterministic RNG.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     * @param name The script name.
-     * @param projectPath The project root directory.
-     * @param randomSeed Optionally reseed the deterministic RNG.
-     * @param storyboardFolder The storyboard folder name.
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     *
-     * @param baseName The script base identifier.
-     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
-     * @param height The storyboard height in pixels (default `480`).
-     * @param mapsetPath The mapset root directory.
-     * @param multithreaded Whether the effect is marked multithreaded.
-     * @param name The script name.
-     * @param projectPath The project root directory.
-     * @param randomSeed Optionally reseed the deterministic RNG.
-     * @param storyboardFolder The storyboard folder name.
-     * @param width The storyboard width in pixels (default `640`).
-     *
-     * @returns The updated generator context metadata
-     */
-    async configureContext(baseName: string | null, filesystem: FilesystemContext | IOContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, options?: Omit<GeneratorContextOptions, 'baseName'>): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -594,10 +506,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, filesystem?: FilesystemContext | IOContext | null, height?: number | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null, width?: number | null): Promise<GeneratorContextInfo> {
-        const options: GeneratorContextOptions = isGeneratorContextOptions(optionsOrBaseName)
-            ? optionsOrBaseName
-            : ({ baseName: optionsOrBaseName, filesystem: filesystem, height: height, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder, width: width } as GeneratorContextOptions);
+    async configureContext(...args: unknown[]): Promise<GeneratorContextInfo> {
+        const options: GeneratorContextOptions =
+            args.length === 1 && isGeneratorContextOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorContextOptions)
+            : args.length === 1
+            ? ({ baseName: args[0] } as GeneratorContextOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), baseName: args[0] } as GeneratorContextOptions)
+            : (() => {
+                  throw new TypeError(`configureContext: unsupported arguments`);
+              })();
         return this.api.configureContext(options as unknown as Parameters<GeneratorAPI['configureContext']>[0]);
     }
 
@@ -633,10 +554,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active control point, or null
      */
-    async controlPointAt(optionsOrTime?: TimeOptions | number): Promise<ControlPointModel> {
-        const options: TimeOptions = isTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as TimeOptions);
+    async controlPointAt(...args: unknown[]): Promise<ControlPointModel> {
+        const options: TimeOptions =
+            args.length === 1 && isTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as TimeOptions)
+            : (() => {
+                  throw new TypeError(`controlPointAt: unsupported arguments`);
+              })();
         return this.api.controlPointAt(options);
     }
 
@@ -647,206 +573,6 @@ export abstract class Generator implements Disposable {
      */
     async controlPoints(): Promise<ControlPointsResult> {
         return this.api.controlPoints();
-    }
-
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(options: Sprite2dCreateOptions): Promise<Animation2d>;
-    /**
-     * Create a 2D animation object value.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a 2D animation object value.
-     */
-    async createAnimation2d(optionsOrTexturePath?: Sprite2dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: OsbOrigin | null): Promise<Animation2d> {
-        const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite2dCreateOptions);
-        const value = await this.api.createAnimation2d(options);
-        return this.createValueClient('Animation2d', value) as Animation2d;
-    }
-
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 3D anchor origin id (`0..8`).
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(options: Sprite3dCreateOptions): Promise<Animation3d>;
-    /**
-     * Create a 3D animation object value.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a 3D animation object value.
-     */
-    async createAnimation3d(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: number | null): Promise<Animation3d> {
-        const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite3dCreateOptions);
-        const value = await this.api.createAnimation3d(options);
-        return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
     /**
@@ -877,372 +603,11 @@ export abstract class Generator implements Disposable {
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
      * @param approachRate Approach rate.
-     * @param artist The map artist.
+     * @param options The remaining options (`artist`, `audioFilename`, `backgroundPath`, `bookmarks`, `breaks`, `circleSize`, `comboColors`, `creator`, `formatVersion`, `hitObjects`, `hpDrainRate`, `id`, `mode`, `overallDifficulty`, `sliderMultiplier`, `sliderTickRate`, `stackLeniency`, `timingPoints`, `title`, `version`).
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(approachRate: number, artist: string): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[]): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[]): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[]): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[]): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     * @param sliderTickRate Slider tick rate.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     * @param sliderTickRate Slider tick rate.
-     * @param stackLeniency Stack leniency.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     * @param sliderTickRate Slider tick rate.
-     * @param stackLeniency Stack leniency.
-     * @param timingPoints Timing points.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPointModel[]): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     * @param sliderTickRate Slider tick rate.
-     * @param stackLeniency Stack leniency.
-     * @param timingPoints Timing points.
-     * @param title The map title.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPointModel[], title: string): Promise<Beatmap>;
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     *
-     * @param approachRate Approach rate.
-     * @param artist The map artist.
-     * @param audioFilename The audio filename.
-     * @param backgroundPath The mapset background filename.
-     * @param bookmarks Editor bookmark timestamps.
-     * @param breaks Break intervals.
-     * @param circleSize Circle size.
-     * @param comboColors Combo colors.
-     * @param creator The map creator.
-     * @param formatVersion The `.osu` format version.
-     * @param hitObjects Hit objects.
-     * @param hpDrainRate HP drain rate.
-     * @param id The beatmap id.
-     * @param mode The ruleset mode.
-     * @param overallDifficulty Overall difficulty.
-     * @param sliderMultiplier Slider velocity multiplier.
-     * @param sliderTickRate Slider tick rate.
-     * @param stackLeniency Stack leniency.
-     * @param timingPoints Timing points.
-     * @param title The map title.
-     * @param version The difficulty name.
-     *
-     * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPointModel[], title: string, version: string): Promise<Beatmap>;
+    async createBeatmap(approachRate: number, options?: Omit<BeatmapCreateOptions, 'approachRate'>): Promise<Beatmap>;
     /**
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
@@ -1258,10 +623,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(optionsOrApproachRate?: BeatmapCreateOptions | number, artist?: string, audioFilename?: string, backgroundPath?: string | null, bookmarks?: number[], breaks?: BeatmapBreak[], circleSize?: number, comboColors?: Color4[], creator?: string, formatVersion?: number, hitObjects?: HitObject[], hpDrainRate?: number, id?: number, mode?: number, overallDifficulty?: number, sliderMultiplier?: number, sliderTickRate?: number, stackLeniency?: number, timingPoints?: ControlPointModel[], title?: string, version?: string): Promise<Beatmap> {
-        const options: BeatmapCreateOptions = isBeatmapCreateOptions(optionsOrApproachRate)
-            ? optionsOrApproachRate
-            : ({ approachRate: optionsOrApproachRate, artist: artist, audioFilename: audioFilename, backgroundPath: backgroundPath, bookmarks: bookmarks, breaks: breaks, circleSize: circleSize, comboColors: comboColors, creator: creator, formatVersion: formatVersion, hitObjects: hitObjects, hpDrainRate: hpDrainRate, id: id, mode: mode, overallDifficulty: overallDifficulty, sliderMultiplier: sliderMultiplier, sliderTickRate: sliderTickRate, stackLeniency: stackLeniency, timingPoints: timingPoints, title: title, version: version } as BeatmapCreateOptions);
+    async createBeatmap(...args: unknown[]): Promise<Beatmap> {
+        const options: BeatmapCreateOptions =
+            args.length === 1 && isBeatmapCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as BeatmapCreateOptions)
+            : args.length === 1
+            ? ({ approachRate: args[0] } as BeatmapCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), approachRate: args[0] } as BeatmapCreateOptions)
+            : (() => {
+                  throw new TypeError(`createBeatmap: unsupported arguments`);
+              })();
         const value = await this.api.createBeatmap(options);
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
@@ -1284,11 +658,11 @@ export abstract class Generator implements Disposable {
      * Create an empty 2D camera value for use in a world.
      *
      * @param index An optional camera selection index.
-     * @param name An optional camera name for generator lookups.
+     * @param options The remaining options (`name`).
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
+    async createCamera2d(index: number | null, options?: Omit<GeneratorCamera2dCreateOptions, 'index'>): Promise<Camera2d>;
     /**
      * Create an empty 2D camera value for use in a world.
      *
@@ -1304,10 +678,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(optionsOrIndex?: GeneratorCamera2dCreateOptions | number | null, name?: string | null): Promise<Camera2d> {
-        const options: GeneratorCamera2dCreateOptions = isGeneratorCamera2dCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as GeneratorCamera2dCreateOptions);
+    async createCamera2d(...args: unknown[]): Promise<Camera2d> {
+        const options: GeneratorCamera2dCreateOptions =
+            args.length === 1 && isGeneratorCamera2dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorCamera2dCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as GeneratorCamera2dCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as GeneratorCamera2dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera2d: unsupported arguments`);
+              })();
         const value = await this.api.createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
@@ -1330,21 +713,11 @@ export abstract class Generator implements Disposable {
      * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
-     * @param kind The 3D projection kind (default perspective).
+     * @param options The remaining options (`kind`, `name`).
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null): Promise<Camera3d>;
-    /**
-     * Create an empty 3D camera value for use in a world.
-     *
-     * @param index An optional camera selection index.
-     * @param kind The 3D projection kind (default perspective).
-     * @param name An optional camera name for generator lookups.
-     *
-     * @returns A new 3D camera value
-     */
-    async createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Promise<Camera3d>;
+    async createCamera3d(index: number | null, options?: Omit<GeneratorCamera3dCreateOptions, 'index'>): Promise<Camera3d>;
     /**
      * Create an empty 3D camera value for use in a world.
      *
@@ -1360,10 +733,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(optionsOrIndex?: GeneratorCamera3dCreateOptions | number | null, kind?: Camera3dKind | null, name?: string | null): Promise<Camera3d> {
-        const options: GeneratorCamera3dCreateOptions = isGeneratorCamera3dCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, kind: kind, name: name } as GeneratorCamera3dCreateOptions);
+    async createCamera3d(...args: unknown[]): Promise<Camera3d> {
+        const options: GeneratorCamera3dCreateOptions =
+            args.length === 1 && isGeneratorCamera3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorCamera3dCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as GeneratorCamera3dCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as GeneratorCamera3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCamera3d: unsupported arguments`);
+              })();
         const value = await this.api.createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
@@ -1386,137 +768,11 @@ export abstract class Generator implements Disposable {
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
      * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
+     * @param options The remaining options (`beatPerMeasure`, `customSampleSet`, `effectFlags`, `isKiai`, `omitFirstBarLine`, `sampleSet`, `speedMultiplier`, `time`, `timingChange`, `volume`).
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     * @param sampleSet The sample set.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     * @param sampleSet The sample set.
-     * @param speedMultiplier Slider velocity multiplier.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     * @param sampleSet The sample set.
-     * @param speedMultiplier Slider velocity multiplier.
-     * @param time The point's start time in milliseconds.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     * @param sampleSet The sample set.
-     * @param speedMultiplier Slider velocity multiplier.
-     * @param time The point's start time in milliseconds.
-     * @param timingChange Whether this is a red line.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number, timingChange: boolean): Promise<ControlPoint>;
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     *
-     * @param beatDuration Beat duration in milliseconds.
-     * @param beatPerMeasure Beats per measure.
-     * @param customSampleSet The custom sample-set index.
-     * @param effectFlags The osu! effect flags bitfield.
-     * @param isKiai Whether kiai time is active.
-     * @param omitFirstBarLine Whether the first bar line is omitted.
-     * @param sampleSet The sample set.
-     * @param speedMultiplier Slider velocity multiplier.
-     * @param time The point's start time in milliseconds.
-     * @param timingChange Whether this is a red line.
-     * @param volume The default sample volume.
-     *
-     * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number, timingChange: boolean, volume: number): Promise<ControlPoint>;
+    async createControlPoint(beatDuration: number, options?: Omit<ControlPointCreateOptions, 'beatDuration'>): Promise<ControlPoint>;
     /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
@@ -1532,10 +788,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(optionsOrBeatDuration?: ControlPointCreateOptions | number, beatPerMeasure?: number, customSampleSet?: number, effectFlags?: number, isKiai?: boolean, omitFirstBarLine?: boolean, sampleSet?: SampleSet, speedMultiplier?: number, time?: number, timingChange?: boolean, volume?: number): Promise<ControlPoint> {
-        const options: ControlPointCreateOptions = isControlPointCreateOptions(optionsOrBeatDuration)
-            ? optionsOrBeatDuration
-            : ({ beatDuration: optionsOrBeatDuration, beatPerMeasure: beatPerMeasure, customSampleSet: customSampleSet, effectFlags: effectFlags, isKiai: isKiai, omitFirstBarLine: omitFirstBarLine, sampleSet: sampleSet, speedMultiplier: speedMultiplier, time: time, timingChange: timingChange, volume: volume } as ControlPointCreateOptions);
+    async createControlPoint(...args: unknown[]): Promise<ControlPoint> {
+        const options: ControlPointCreateOptions =
+            args.length === 1 && isControlPointCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as ControlPointCreateOptions)
+            : args.length === 1
+            ? ({ beatDuration: args[0] } as ControlPointCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), beatDuration: args[0] } as ControlPointCreateOptions)
+            : (() => {
+                  throw new TypeError(`createControlPoint: unsupported arguments`);
+              })();
         const value = await this.api.createControlPoint(options);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
@@ -1622,417 +887,6 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Create a 2D line object value.
-     *
-     * @param texturePath The line texture path.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(texturePath: string): Promise<Line2d>;
-    /**
-     * Create a 2D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(texturePath: string, bitmapSize: number[] | null): Promise<Line2d>;
-    /**
-     * Create a 2D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Line2d>;
-    /**
-     * Create a 2D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Line2d>;
-    /**
-     * Create a 2D line object value.
-     *
-     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(options: Line2dCreateOptions): Promise<Line2d>;
-    /**
-     * Create a 2D line object value.
-     *
-     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a 2D line object value.
-     */
-    async createLine2d(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Line2d> {
-        const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
-        const value = await this.api.createLine2d(options);
-        return this.createValueClient('Line2d', value) as Line2d;
-    }
-
-    /**
-     * Create a 3D line object value.
-     *
-     * @param texturePath The line texture path.
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(texturePath: string): Promise<Line3d>;
-    /**
-     * Create a 3D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(texturePath: string, bitmapSize: number[] | null): Promise<Line3d>;
-    /**
-     * Create a 3D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Line3d>;
-    /**
-     * Create a 3D line object value.
-     *
-     * @param texturePath The line texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional line node name for generator lookups.
-     * @param origin The line anchor origin id (`0..8`).
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Line3d>;
-    /**
-     * Create a 3D line object value.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(options: Line3dCreateOptions): Promise<Line3d>;
-    /**
-     * Create a 3D line object value.
-     *
-     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     *
-     * @returns Create a 3D line object value.
-     */
-    async createLine3d(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Line3d> {
-        const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
-        const value = await this.api.createLine3d(options);
-        return this.createValueClient('Line3d', value) as Line3d;
-    }
-
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     * @param enableStartCap Whether the start cap is enabled.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     * @param enableStartCap Whether the start cap is enabled.
-     * @param endThickness Initial end thickness multiplier.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     * @param enableStartCap Whether the start cap is enabled.
-     * @param endThickness Initial end thickness multiplier.
-     * @param orientedCaps Whether caps rotate with the line direction.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     * @param enableStartCap Whether the start cap is enabled.
-     * @param endThickness Initial end thickness multiplier.
-     * @param orientedCaps Whether caps rotate with the line direction.
-     * @param origin The line anchor origin id (`0..8`).
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param texturePath The body texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param capOverlap Cap overlap distance.
-     * @param capSprite Optional cap texture path.
-     * @param edgeOverlap Minimum visible edge height.
-     * @param edgeSprite Optional edge texture path.
-     * @param enableEndCap Whether the end cap is enabled.
-     * @param enableStartCap Whether the start cap is enabled.
-     * @param endThickness Initial end thickness multiplier.
-     * @param orientedCaps Whether caps rotate with the line direction.
-     * @param origin The line anchor origin id (`0..8`).
-     * @param startThickness Initial start thickness multiplier.
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param options A `Line3d.createEx` request (extended line with separate start/end thickness).
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(options: Line3dExCreateOptions): Promise<Line3d>;
-    /**
-     * Create an extended 3D line object value.
-     *
-     * @param options A `Line3d.createEx` request (extended line with separate start/end thickness).
-     *
-     * @returns Create an extended 3D line object value.
-     */
-    async createLine3dEx(optionsOrTexturePath?: Line3dExCreateOptions | string, bitmapSize?: number[] | null, capOverlap?: number | null, capSprite?: string | null, edgeOverlap?: number | null, edgeSprite?: string | null, enableEndCap?: boolean | null, enableStartCap?: boolean | null, endThickness?: number | null, orientedCaps?: boolean | null, origin?: number | null, startThickness?: number | null): Promise<Line3d> {
-        const options: Line3dExCreateOptions = isLine3dExCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, capOverlap: capOverlap, capSprite: capSprite, edgeOverlap: edgeOverlap, edgeSprite: edgeSprite, enableEndCap: enableEndCap, enableStartCap: enableStartCap, endThickness: endThickness, orientedCaps: orientedCaps, origin: origin, startThickness: startThickness } as Line3dExCreateOptions);
-        const value = await this.api.createLine3dEx(options);
-        return this.createValueClient('Line3d', value) as Line3d;
-    }
-
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(bitmapSize: number[] | null): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(bitmapSize: number[] | null, name: string | null): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name A label for debugging.
-     * @param origin The texture anchor origin.
-     * @param texturePath The default texture path.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(options: Mesh2dCreateOptions): Promise<Mesh2d>;
-    /**
-     * Create a 2D mesh object value.
-     *
-     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 2D mesh object value.
-     */
-    async createMesh2d(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Mesh2d> {
-        const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
-            ? optionsOrBitmapSize
-            : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);
-        const value = await this.api.createMesh2d(options);
-        return this.createValueClient('Mesh2d', value) as Mesh2d;
-    }
-
-    /**
-     * Create a 3D mesh object value.
-     *
-     * @returns Create a 3D mesh object value.
-     */
-    async createMesh3d(): Promise<Mesh3d>;
-    /**
-     * Create a 3D mesh object value.
-     *
-     * @param name A label for debugging.
-     *
-     * @returns Create a 3D mesh object value.
-     */
-    async createMesh3d(name: string | null): Promise<Mesh3d>;
-    /**
-     * Create a 3D mesh object value.
-     *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
-     *
-     * @returns Create a 3D mesh object value.
-     */
-    async createMesh3d(options: Mesh3dCreateOptions): Promise<Mesh3d>;
-    /**
-     * Create a 3D mesh object value.
-     *
-     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
-     *
-     * @returns Create a 3D mesh object value.
-     */
-    async createMesh3d(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Mesh3d> {
-        const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as Mesh3dCreateOptions);
-        const value = await this.api.createMesh3d(options);
-        return this.createValueClient('Mesh3d', value) as Mesh3d;
-    }
-
-    /**
      * Create an empty 2D group node with an optional layer and name.
      *
      * @returns A new 2D group node value
@@ -2070,10 +924,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(optionsOrLayer?: Node2dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node2d> {
-        const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
+    async createNode2d(...args: unknown[]): Promise<Node2d> {
+        const options: Node2dCreateOptions =
+            args.length === 1 && isNode2dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node2dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node2dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node2dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createNode2d: unsupported arguments`);
+              })();
         const value = await this.api.createNode2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -2123,10 +986,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Node3d> {
-        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+    async createNode3d(...args: unknown[]): Promise<Node3d> {
+        const options: Node3dCreateOptions =
+            args.length === 1 && isNode3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node3dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createNode3d: unsupported arguments`);
+              })();
         const value = await this.api.createNode3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -2176,10 +1048,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(optionsOrLayer?: Node2dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Object2d> {
-        const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
+    async createObject2d(...args: unknown[]): Promise<Object2d> {
+        const options: Node2dCreateOptions =
+            args.length === 1 && isNode2dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node2dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node2dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node2dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createObject2d: unsupported arguments`);
+              })();
         const value = await this.api.createObject2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -2229,10 +1110,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(optionsOrLayer?: Node3dCreateOptions | Layer | OsbLayer | string | null, name?: string | null): Promise<Object3d> {
-        const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
-            ? optionsOrLayer
-            : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
+    async createObject3d(...args: unknown[]): Promise<Object3d> {
+        const options: Node3dCreateOptions =
+            args.length === 1 && isNode3dCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Node3dCreateOptions)
+            : args.length === 1
+            ? ({ layer: args[0] } as Node3dCreateOptions)
+            : args.length === 2
+            ? ({ layer: args[0], name: args[1] } as Node3dCreateOptions)
+            : (() => {
+                  throw new TypeError(`createObject3d: unsupported arguments`);
+              })();
         const value = await this.api.createObject3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
@@ -2262,11 +1152,11 @@ export abstract class Generator implements Disposable {
      * Create an empty 2D scene value for building a baked storyboard.
      *
      * @param index An optional scene selection index.
-     * @param name An optional scene name for generator lookups.
+     * @param options The remaining options (`name`).
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(index: number | null, name: string | null): Promise<Scene2d>;
+    async createScene2d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Promise<Scene2d>;
     /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
@@ -2282,10 +1172,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(optionsOrIndex?: SceneCreateOptions | number | null, name?: string | null): Promise<Scene2d> {
-        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCreateOptions);
+    async createScene2d(...args: unknown[]): Promise<Scene2d> {
+        const options: SceneCreateOptions =
+            args.length === 1 && isSceneCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCreateOptions)
+            : (() => {
+                  throw new TypeError(`createScene2d: unsupported arguments`);
+              })();
         const value = await this.api.createScene2d(options);
         return this.createValueClient('Scene2d', value) as Scene2d;
     }
@@ -2308,11 +1207,11 @@ export abstract class Generator implements Disposable {
      * Create an empty 3D scene value for building a baked storyboard.
      *
      * @param index An optional scene selection index.
-     * @param name An optional scene name for generator lookups.
+     * @param options The remaining options (`name`).
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(index: number | null, name: string | null): Promise<Scene3d>;
+    async createScene3d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Promise<Scene3d>;
     /**
      * Create an empty 3D scene value for building a baked storyboard.
      *
@@ -2328,212 +1227,21 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(optionsOrIndex?: SceneCreateOptions | number | null, name?: string | null): Promise<Scene3d> {
-        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as SceneCreateOptions);
+    async createScene3d(...args: unknown[]): Promise<Scene3d> {
+        const options: SceneCreateOptions =
+            args.length === 1 && isSceneCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SceneCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as SceneCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as SceneCreateOptions)
+            : (() => {
+                  throw new TypeError(`createScene3d: unsupported arguments`);
+              })();
         const value = await this.api.createScene3d(options);
         return this.createValueClient('Scene3d', value) as Scene3d;
-    }
-
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 2D anchor origin.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(options: Sprite2dCreateOptions): Promise<Sprite2d>;
-    /**
-     * Create a 2D sprite object value.
-     *
-     * @param options Create a 2D sprite node value.
-     *
-     * @returns Create a 2D sprite object value.
-     */
-    async createSprite2d(optionsOrTexturePath?: Sprite2dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: OsbOrigin | null): Promise<Sprite2d> {
-        const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite2dCreateOptions);
-        const value = await this.api.createSprite2d(options);
-        return this.createValueClient('Sprite2d', value) as Sprite2d;
-    }
-
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param frameDelay Optional animation frame delay in milliseconds.
-     * @param frames Optional animation frame count.
-     * @param loopType Optional animation loop mode.
-     * @param name An optional sprite node name for generator lookups.
-     * @param origin The 3D anchor origin id (`0..8`).
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(options: Sprite3dCreateOptions): Promise<Sprite3d>;
-    /**
-     * Create a 3D sprite object value.
-     *
-     * @param options Create a 3D sprite node value.
-     *
-     * @returns Create a 3D sprite object value.
-     */
-    async createSprite3d(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, frameDelay?: number | null, frames?: number | null, loopType?: OsbLoopType | null, name?: string | null, origin?: number | null): Promise<Sprite3d> {
-        const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, frameDelay: frameDelay, frames: frames, loopType: loopType, name: name, origin: origin } as Sprite3dCreateOptions);
-        const value = await this.api.createSprite3d(options);
-        return this.createValueClient('Sprite3d', value) as Sprite3d;
     }
 
     /**
@@ -2554,11 +1262,11 @@ export abstract class Generator implements Disposable {
      * Create a timeline context and append it to the runtime's world when one exists.
      *
      * @param index The timeline's selection index.
-     * @param name An optional label for the timeline.
+     * @param options The remaining options (`name`).
      *
      * @returns The new timeline context
      */
-    async createTimeline(index: number | null, name: string | null): Promise<TimelineContext>;
+    async createTimeline(index: number | null, options?: Omit<GeneratorTimelineCreateOptions, 'index'>): Promise<TimelineContext>;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -2574,143 +1282,30 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(optionsOrIndex?: GeneratorTimelineCreateOptions | number | null, name?: string | null): Promise<TimelineContext> {
-        const options: GeneratorTimelineCreateOptions = isGeneratorTimelineCreateOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as GeneratorTimelineCreateOptions);
+    async createTimeline(...args: unknown[]): Promise<TimelineContext> {
+        const options: GeneratorTimelineCreateOptions =
+            args.length === 1 && isGeneratorTimelineCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorTimelineCreateOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as GeneratorTimelineCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as GeneratorTimelineCreateOptions)
+            : (() => {
+                  throw new TypeError(`createTimeline: unsupported arguments`);
+              })();
         return this.api.createTimeline(options);
     }
 
     /**
-     * Create a 2D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(texturePath: string): Promise<Triangle2d>;
-    /**
-     * Create a 2D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(texturePath: string, bitmapSize: number[] | null): Promise<Triangle2d>;
-    /**
-     * Create a 2D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Triangle2d>;
-    /**
-     * Create a 2D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Triangle2d>;
-    /**
-     * Create a 2D triangle object value.
-     *
-     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(options: Triangle2dCreateOptions): Promise<Triangle2d>;
-    /**
-     * Create a 2D triangle object value.
-     *
-     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 2D triangle object value.
-     */
-    async createTriangle2d(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null, name?: string | null): Promise<Triangle2d> {
-        const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
-        const value = await this.api.createTriangle2d(options);
-        return this.createValueClient('Triangle2d', value) as Triangle2d;
-    }
-
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(texturePath: string): Promise<Triangle3d>;
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(texturePath: string, bitmapSize: number[] | null): Promise<Triangle3d>;
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Triangle3d>;
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param texturePath The triangle texture path.
-     * @param bitmapSize The texture size used for scale conversion.
-     * @param name An optional triangle node name for generator lookups.
-     * @param origin The triangle anchor origin id (`0..8`).
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Triangle3d>;
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(options: Triangle3dCreateOptions): Promise<Triangle3d>;
-    /**
-     * Create a 3D triangle object value.
-     *
-     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
-     *
-     * @returns Create a 3D triangle object value.
-     */
-    async createTriangle3d(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Triangle3d> {
-        const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
-        const value = await this.api.createTriangle3d(options);
-        return this.createValueClient('Triangle3d', value) as Triangle3d;
-    }
-
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
      * @returns The created world value
      */
     async createWorld(): Promise<World>;
     /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
      * @param children Top-level nodes hosted by the world; they inherit the world node transform.
      *
@@ -2718,247 +1313,16 @@ export abstract class Generator implements Disposable {
      */
     async createWorld(children: Node3dModel[]): Promise<World>;
     /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
      * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
+     * @param options The remaining options (`color`, `name`, `opacity`, `orientation`, `pivot`, `position`, `rotation`, `rotationX`, `rotationY`, `rotationZ`, `scale`, `space`, `timeline`, `zDepth`).
      *
      * @returns The created world value
      */
-    async createWorld(children: Node3dModel[], color: Keyframe4[]): Promise<World>;
+    async createWorld(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World>;
     /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     * @param timeline The world node's per-field transform timeline applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
-     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
-     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
-     * @param scale World-root scale keyframes applied to elements in the world.
-     * @param space The world space configuration.
-     * @param timeline The world node's per-field transform timeline applied to elements in the world.
-     * @param zDepth World-root depth-offset keyframes applied to elements in the world.
-     *
-     * @returns The created world value
-     */
-    async createWorld(children: Node3dModel[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): Promise<World>;
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
      * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
      *
@@ -2966,18 +1330,137 @@ export abstract class Generator implements Disposable {
      */
     async createWorld(options: WorldCreateOptions): Promise<World>;
     /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
      * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
      *
      * @returns The created world value
      */
-    async createWorld(optionsOrChildren?: WorldCreateOptions | Node3dModel[], color?: Keyframe4[], kind?: DimensionKind | null, name?: string | null, opacity?: Keyframe1[], orientation?: Keyframe4[], pivot?: Keyframe3[], position?: Keyframe3[], rotation?: Keyframe3[], rotationX?: Keyframe1[], rotationY?: Keyframe1[], rotationZ?: Keyframe1[], scale?: Keyframe3[], space?: WorldSpace | null, timeline?: TransformTimeline3d | null, zDepth?: Keyframe1[]): Promise<World> {
-        const options: WorldCreateOptions = isWorldCreateOptions(optionsOrChildren)
-            ? optionsOrChildren
-            : ({ children: optionsOrChildren, color: color, kind: kind, name: name, opacity: opacity, orientation: orientation, pivot: pivot, position: position, rotation: rotation, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, space: space, timeline: timeline, zDepth: zDepth } as WorldCreateOptions);
+    async createWorld(...args: unknown[]): Promise<World> {
+        const options: WorldCreateOptions =
+            args.length === 1 && isWorldCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldCreateOptions)
+            : args.length === 1
+            ? ({ children: args[0] } as WorldCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), children: args[0] } as WorldCreateOptions)
+            : (() => {
+                  throw new TypeError(`createWorld: unsupported arguments`);
+              })();
         const value = await this.api.createWorld(options);
         return this.createValueClient('World', value) as World;
+    }
+
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     */
+    async createWorld2d(): Promise<World2d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     */
+    async createWorld2d(children: Node3dModel[]): Promise<World2d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param options The remaining options (`color`, `name`, `opacity`, `orientation`, `pivot`, `position`, `rotation`, `rotationX`, `rotationY`, `rotationZ`, `scale`, `space`, `timeline`, `zDepth`).
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     */
+    async createWorld2d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World2d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     */
+    async createWorld2d(options: WorldCreateOptions): Promise<World2d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+     */
+    async createWorld2d(...args: unknown[]): Promise<World2d> {
+        const options: WorldCreateOptions =
+            args.length === 1 && isWorldCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldCreateOptions)
+            : args.length === 1
+            ? ({ children: args[0] } as WorldCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), children: args[0] } as WorldCreateOptions)
+            : (() => {
+                  throw new TypeError(`createWorld2d: unsupported arguments`);
+              })();
+        const value = await this.api.createWorld2d(options);
+        return this.createValueClient('World2d', value) as World2d;
+    }
+
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     */
+    async createWorld3d(): Promise<World3d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     */
+    async createWorld3d(children: Node3dModel[]): Promise<World3d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param options The remaining options (`color`, `name`, `opacity`, `orientation`, `pivot`, `position`, `rotation`, `rotationX`, `rotationY`, `rotationZ`, `scale`, `space`, `timeline`, `zDepth`).
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     */
+    async createWorld3d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World3d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     */
+    async createWorld3d(options: WorldCreateOptions): Promise<World3d>;
+    /**
+     * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+     */
+    async createWorld3d(...args: unknown[]): Promise<World3d> {
+        const options: WorldCreateOptions =
+            args.length === 1 && isWorldCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldCreateOptions)
+            : args.length === 1
+            ? ({ children: args[0] } as WorldCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), children: args[0] } as WorldCreateOptions)
+            : (() => {
+                  throw new TypeError(`createWorld3d: unsupported arguments`);
+              })();
+        const value = await this.api.createWorld3d(options);
+        return this.createValueClient('World3d', value) as World3d;
     }
 
     /**
@@ -3012,69 +1495,16 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(optionsOrScene?: SceneGenerateOptions | Scene): Promise<Storyboard> {
-        const options: SceneGenerateOptions = isSceneGenerateOptions(optionsOrScene)
-            ? optionsOrScene
-            : ({ scene: optionsOrScene } as SceneGenerateOptions);
+    async generateScene(...args: unknown[]): Promise<Storyboard> {
+        const options: SceneGenerateOptions =
+            args.length === 1 && isSceneGenerateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ scene: args[0] } as SceneGenerateOptions)
+            : (() => {
+                  throw new TypeError(`generateScene: unsupported arguments`);
+              })();
         return this.api.generateScene(options);
-    }
-
-    /**
-     * Find an animation object in the generator's 2d scene by index or name.
-     *
-     * @param index The Animation2d index to look up.
-     *
-     * @returns Find an animation object in the generator's 2d scene by index or name.
-     */
-    async getAnimation2d(index: number): Promise<Animation2d>;
-    /**
-     * Find an animation object in the generator's 2d scene by index or name.
-     *
-     * @param name The Animation2d name to look up.
-     *
-     * @returns Find an animation object in the generator's 2d scene by index or name.
-     */
-    async getAnimation2d(name: string): Promise<Animation2d>;
-    /**
-     * Find an animation object in the generator's 2d scene by index or name.
-     *
-     * @param indexOrName The Animation2d index or name to look up.
-     *
-     * @returns Find an animation object in the generator's 2d scene by index or name.
-     */
-    async getAnimation2d(indexOrName: number | string): Promise<Animation2d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getAnimation2d(request);
-        return this.createValueClient('Animation2d', value) as Animation2d;
-    }
-
-    /**
-     * Find an animation object in the generator's 3d scene by index or name.
-     *
-     * @param index The Animation3d index to look up.
-     *
-     * @returns Find an animation object in the generator's 3d scene by index or name.
-     */
-    async getAnimation3d(index: number): Promise<Animation3d>;
-    /**
-     * Find an animation object in the generator's 3d scene by index or name.
-     *
-     * @param name The Animation3d name to look up.
-     *
-     * @returns Find an animation object in the generator's 3d scene by index or name.
-     */
-    async getAnimation3d(name: string): Promise<Animation3d>;
-    /**
-     * Find an animation object in the generator's 3d scene by index or name.
-     *
-     * @param indexOrName The Animation3d index or name to look up.
-     *
-     * @returns Find an animation object in the generator's 3d scene by index or name.
-     */
-    async getAnimation3d(indexOrName: number | string): Promise<Animation3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getAnimation3d(request);
-        return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
     /**
@@ -3100,10 +1530,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The named beatmap, or null
      */
-    async getBeatmap(optionsOrName?: BeatmapNameOptions | string): Promise<Beatmap> {
-        const options: BeatmapNameOptions = isBeatmapNameOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as BeatmapNameOptions);
+    async getBeatmap(...args: unknown[]): Promise<Beatmap> {
+        const options: BeatmapNameOptions =
+            args.length === 1 && isBeatmapNameOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as BeatmapNameOptions)
+            : (() => {
+                  throw new TypeError(`getBeatmap: unsupported arguments`);
+              })();
         const value = await this.api.getBeatmap(options);
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
@@ -3131,10 +1566,15 @@ export abstract class Generator implements Disposable {
      *
      * @returns The image dimensions at an arbitrary path
      */
-    async getBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async getBitmap(...args: unknown[]): Promise<BitmapInfo> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`getBitmap: unsupported arguments`);
+              })();
         return this.api.getBitmap(options);
     }
 
@@ -3299,86 +1739,11 @@ export abstract class Generator implements Disposable {
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
      * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
+     * @param options The remaining options (`floatingPointValues`, `frequencyCutoff`, `lengthMultiplier`, `path`, `splitChannels`, `stretch`).
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null): Promise<FftResult>;
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     *
-     * @returns The FFT magnitudes
-     */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     *
-     * @returns The FFT magnitudes
-     */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     *
-     * @returns The FFT magnitudes
-     */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     *
-     * @returns The FFT magnitudes
-     */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     *
-     * @param time Sample time in milliseconds.
-     * @param magnitudes Number of frequency bins.
-     * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
-     * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
-     * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
-     * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
-     * @param path Optional audio path (relative to the mapset root) to sample instead of the loaded audio.
-     * @param splitChannels Whether to duplicate each bin into separate channel values.
-     * @param stretch Spectrum stretch factor (1.0 by default).
-     *
-     * @returns The FFT magnitudes
-     */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
+    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, options?: Omit<GetFftOptions, 'time' | 'magnitudes' | 'cutoff' | 'easing'>): Promise<FftResult>;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3394,10 +1759,21 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(optionsOrTime?: GetFftOptions | number, magnitudes?: number, cutoff?: number | null, easing?: OsbEasing | null, floatingPointValues?: number | null, frequencyCutoff?: number | null, lengthMultiplier?: number | null, path?: string | null, splitChannels?: boolean | null, stretch?: number | null): Promise<FftResult> {
-        const options: GetFftOptions = isGetFftOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime, magnitudes: magnitudes, cutoff: cutoff, easing: easing, floatingPointValues: floatingPointValues, frequencyCutoff: frequencyCutoff, lengthMultiplier: lengthMultiplier, path: path, splitChannels: splitChannels, stretch: stretch } as GetFftOptions);
+    async getFft(...args: unknown[]): Promise<FftResult> {
+        const options: GetFftOptions =
+            args.length === 1 && isGetFftOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ time: args[0], magnitudes: args[1] } as GetFftOptions)
+            : args.length === 3
+            ? ({ time: args[0], magnitudes: args[1], cutoff: args[2] } as GetFftOptions)
+            : args.length === 4
+            ? ({ time: args[0], magnitudes: args[1], cutoff: args[2], easing: args[3] } as GetFftOptions)
+            : args.length === 5
+            ? ({ ...(args[4] as object | undefined), time: args[0], magnitudes: args[1], cutoff: args[2], easing: args[3] } as GetFftOptions)
+            : (() => {
+                  throw new TypeError(`getFft: unsupported arguments`);
+              })();
         return this.api.getFft(options);
     }
 
@@ -3419,11 +1795,11 @@ export abstract class Generator implements Disposable {
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @param customFrequency A positive custom frequency override in hertz.
-     * @param path Optional audio path (relative to the mapset root) to inspect.
+     * @param options The remaining options (`path`).
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(customFrequency: number | null, path: string | null): Promise<number>;
+    async getFftFrequency(customFrequency: number | null, options?: Omit<FftFrequencyOptions, 'customFrequency'>): Promise<number>;
     /**
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
@@ -3439,10 +1815,19 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(optionsOrCustomFrequency?: FftFrequencyOptions | number | null, path?: string | null): Promise<number> {
-        const options: FftFrequencyOptions = isFftFrequencyOptions(optionsOrCustomFrequency)
-            ? optionsOrCustomFrequency
-            : ({ customFrequency: optionsOrCustomFrequency, path: path } as FftFrequencyOptions);
+    async getFftFrequency(...args: unknown[]): Promise<number> {
+        const options: FftFrequencyOptions =
+            args.length === 1 && isFftFrequencyOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as FftFrequencyOptions)
+            : args.length === 1
+            ? ({ customFrequency: args[0] } as FftFrequencyOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), customFrequency: args[0] } as FftFrequencyOptions)
+            : (() => {
+                  throw new TypeError(`getFftFrequency: unsupported arguments`);
+              })();
         return (await this.api.getFftFrequency(options)).value;
     }
 
@@ -3538,61 +1923,137 @@ const handle = await this.api.getLayer(options);
     }
 
     /**
-     * Find a line object in the generator's 2d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
-     * @param index The Line2d index to look up.
-     *
-     * @returns Find a line object in the generator's 2d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLine2d(index: number): Promise<Line2d>;
+    async getLayer2d(): Promise<Layer2d>;
     /**
-     * Find a line object in the generator's 2d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
-     * @param name The Line2d name to look up.
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
      *
-     * @returns Find a line object in the generator's 2d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLine2d(name: string): Promise<Line2d>;
+    async getLayer2d(name: string | null): Promise<Layer2d>;
     /**
-     * Find a line object in the generator's 2d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
-     * @param indexOrName The Line2d index or name to look up.
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @returns Find a line object in the generator's 2d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLine2d(indexOrName: number | string): Promise<Line2d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getLine2d(request);
-        return this.createValueClient('Line2d', value) as Line2d;
+    async getLayer2d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer2d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     *
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+     * @param options The remaining options (`index`).
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     */
+    async getLayer2d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer2d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     */
+    async getLayer2d(options: LayerHandleOptions): Promise<Layer2d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     */
+    async getLayer2d(...args: unknown[]): Promise<Layer2d> {
+        const options: LayerHandleOptions =
+            args.length === 1 && isLayerHandleOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as LayerHandleOptions)
+            : args.length === 1
+            ? ({ name: args[0] } as LayerHandleOptions)
+            : args.length === 2
+            ? ({ name: args[0], osbLayer: args[1] } as LayerHandleOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), name: args[0], osbLayer: args[1] } as LayerHandleOptions)
+            : (() => {
+                  throw new TypeError(`getLayer2d: unsupported arguments`);
+              })();
+        const value = await this.api.getLayer2d(options);
+        return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
     /**
-     * Find a line object in the generator's 3d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
-     * @param index The Line3d index to look up.
-     *
-     * @returns Find a line object in the generator's 3d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLine3d(index: number): Promise<Line3d>;
+    async getLayer3d(): Promise<Layer3d>;
     /**
-     * Find a line object in the generator's 3d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
-     * @param name The Line3d name to look up.
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
      *
-     * @returns Find a line object in the generator's 3d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLine3d(name: string): Promise<Line3d>;
+    async getLayer3d(name: string | null): Promise<Layer3d>;
     /**
-     * Find a line object in the generator's 3d scene by index or name.
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
-     * @param indexOrName The Line3d index or name to look up.
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
      *
-     * @returns Find a line object in the generator's 3d scene by index or name.
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLine3d(indexOrName: number | string): Promise<Line3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getLine3d(request);
-        return this.createValueClient('Line3d', value) as Line3d;
+    async getLayer3d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer3d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     *
+     * @param name The layer name. When supplied without an index, the layer is created on first use.
+     * @param osbLayer The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+     * @param options The remaining options (`index`).
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     */
+    async getLayer3d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer3d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     */
+    async getLayer3d(options: LayerHandleOptions): Promise<Layer3d>;
+    /**
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     *
+     * @param options Resolve or create a layer by name or index.
+     *
+     * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     */
+    async getLayer3d(...args: unknown[]): Promise<Layer3d> {
+        const options: LayerHandleOptions =
+            args.length === 1 && isLayerHandleOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as LayerHandleOptions)
+            : args.length === 1
+            ? ({ name: args[0] } as LayerHandleOptions)
+            : args.length === 2
+            ? ({ name: args[0], osbLayer: args[1] } as LayerHandleOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), name: args[0], osbLayer: args[1] } as LayerHandleOptions)
+            : (() => {
+                  throw new TypeError(`getLayer3d: unsupported arguments`);
+              })();
+        const value = await this.api.getLayer3d(options);
+        return this.createValueClient('Layer3d', value) as Layer3d;
     }
 
     /**
@@ -3618,69 +2079,16 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset image dimensions
      */
-    async getMapsetBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async getMapsetBitmap(...args: unknown[]): Promise<BitmapInfo> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`getMapsetBitmap: unsupported arguments`);
+              })();
         return this.api.getMapsetBitmap(options);
-    }
-
-    /**
-     * Find a mesh object in the generator's 2d scene by index or name.
-     *
-     * @param index The Mesh2d index to look up.
-     *
-     * @returns Find a mesh object in the generator's 2d scene by index or name.
-     */
-    async getMesh2d(index: number): Promise<Mesh2d>;
-    /**
-     * Find a mesh object in the generator's 2d scene by index or name.
-     *
-     * @param name The Mesh2d name to look up.
-     *
-     * @returns Find a mesh object in the generator's 2d scene by index or name.
-     */
-    async getMesh2d(name: string): Promise<Mesh2d>;
-    /**
-     * Find a mesh object in the generator's 2d scene by index or name.
-     *
-     * @param indexOrName The Mesh2d index or name to look up.
-     *
-     * @returns Find a mesh object in the generator's 2d scene by index or name.
-     */
-    async getMesh2d(indexOrName: number | string): Promise<Mesh2d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getMesh2d(request);
-        return this.createValueClient('Mesh2d', value) as Mesh2d;
-    }
-
-    /**
-     * Find a mesh object in the generator's 3d scene by index or name.
-     *
-     * @param index The Mesh3d index to look up.
-     *
-     * @returns Find a mesh object in the generator's 3d scene by index or name.
-     */
-    async getMesh3d(index: number): Promise<Mesh3d>;
-    /**
-     * Find a mesh object in the generator's 3d scene by index or name.
-     *
-     * @param name The Mesh3d name to look up.
-     *
-     * @returns Find a mesh object in the generator's 3d scene by index or name.
-     */
-    async getMesh3d(name: string): Promise<Mesh3d>;
-    /**
-     * Find a mesh object in the generator's 3d scene by index or name.
-     *
-     * @param indexOrName The Mesh3d index or name to look up.
-     *
-     * @returns Find a mesh object in the generator's 3d scene by index or name.
-     */
-    async getMesh3d(indexOrName: number | string): Promise<Mesh3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getMesh3d(request);
-        return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
     /**
@@ -3851,10 +2259,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project image dimensions
      */
-    async getProjectBitmap(optionsOrPath?: PathOptions | string): Promise<BitmapInfo> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async getProjectBitmap(...args: unknown[]): Promise<BitmapInfo> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`getProjectBitmap: unsupported arguments`);
+              })();
         return this.api.getProjectBitmap(options);
     }
 
@@ -3885,122 +2298,6 @@ const handle = await this.api.getLayer(options);
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         const value = await this.api.getScene(request);
         return this.createValueClient('Scene2d', value) as Scene2d;
-    }
-
-    /**
-     * Find a sprite object in the generator's 2d scene by index or name.
-     *
-     * @param index The Sprite2d index to look up.
-     *
-     * @returns Find a sprite object in the generator's 2d scene by index or name.
-     */
-    async getSprite2d(index: number): Promise<Sprite2d>;
-    /**
-     * Find a sprite object in the generator's 2d scene by index or name.
-     *
-     * @param name The Sprite2d name to look up.
-     *
-     * @returns Find a sprite object in the generator's 2d scene by index or name.
-     */
-    async getSprite2d(name: string): Promise<Sprite2d>;
-    /**
-     * Find a sprite object in the generator's 2d scene by index or name.
-     *
-     * @param indexOrName The Sprite2d index or name to look up.
-     *
-     * @returns Find a sprite object in the generator's 2d scene by index or name.
-     */
-    async getSprite2d(indexOrName: number | string): Promise<Sprite2d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getSprite2d(request);
-        return this.createValueClient('Sprite2d', value) as Sprite2d;
-    }
-
-    /**
-     * Find a sprite object in the generator's 3d scene by index or name.
-     *
-     * @param index The Sprite3d index to look up.
-     *
-     * @returns Find a sprite object in the generator's 3d scene by index or name.
-     */
-    async getSprite3d(index: number): Promise<Sprite3d>;
-    /**
-     * Find a sprite object in the generator's 3d scene by index or name.
-     *
-     * @param name The Sprite3d name to look up.
-     *
-     * @returns Find a sprite object in the generator's 3d scene by index or name.
-     */
-    async getSprite3d(name: string): Promise<Sprite3d>;
-    /**
-     * Find a sprite object in the generator's 3d scene by index or name.
-     *
-     * @param indexOrName The Sprite3d index or name to look up.
-     *
-     * @returns Find a sprite object in the generator's 3d scene by index or name.
-     */
-    async getSprite3d(indexOrName: number | string): Promise<Sprite3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getSprite3d(request);
-        return this.createValueClient('Sprite3d', value) as Sprite3d;
-    }
-
-    /**
-     * Find a triangle object in the generator's 2d scene by index or name.
-     *
-     * @param index The Triangle2d index to look up.
-     *
-     * @returns Find a triangle object in the generator's 2d scene by index or name.
-     */
-    async getTriangle2d(index: number): Promise<Triangle2d>;
-    /**
-     * Find a triangle object in the generator's 2d scene by index or name.
-     *
-     * @param name The Triangle2d name to look up.
-     *
-     * @returns Find a triangle object in the generator's 2d scene by index or name.
-     */
-    async getTriangle2d(name: string): Promise<Triangle2d>;
-    /**
-     * Find a triangle object in the generator's 2d scene by index or name.
-     *
-     * @param indexOrName The Triangle2d index or name to look up.
-     *
-     * @returns Find a triangle object in the generator's 2d scene by index or name.
-     */
-    async getTriangle2d(indexOrName: number | string): Promise<Triangle2d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getTriangle2d(request);
-        return this.createValueClient('Triangle2d', value) as Triangle2d;
-    }
-
-    /**
-     * Find a triangle object in the generator's 3d scene by index or name.
-     *
-     * @param index The Triangle3d index to look up.
-     *
-     * @returns Find a triangle object in the generator's 3d scene by index or name.
-     */
-    async getTriangle3d(index: number): Promise<Triangle3d>;
-    /**
-     * Find a triangle object in the generator's 3d scene by index or name.
-     *
-     * @param name The Triangle3d name to look up.
-     *
-     * @returns Find a triangle object in the generator's 3d scene by index or name.
-     */
-    async getTriangle3d(name: string): Promise<Triangle3d>;
-    /**
-     * Find a triangle object in the generator's 3d scene by index or name.
-     *
-     * @param indexOrName The Triangle3d index or name to look up.
-     *
-     * @returns Find a triangle object in the generator's 3d scene by index or name.
-     */
-    async getTriangle3d(indexOrName: number | string): Promise<Triangle3d> {
-        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getTriangle3d(request);
-        return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 
     /**
@@ -4048,32 +2345,37 @@ const handle = await this.api.getLayer(options);
     }
 
     /**
-     * Import .osb storyboard text into the active storyboard and return its sprite count.
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param text The text payload.
+     * @param path The input file path.
      *
      * @returns The sprite count after import
      */
-    async importOsb(text: string): Promise<number>;
+    async importOsb(path: string): Promise<number>;
     /**
-     * Import .osb storyboard text into the active storyboard and return its sprite count.
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * @param options A request carrying a single file path.
      *
      * @returns The sprite count after import
      */
-    async importOsb(options: TextRequestOptions): Promise<number>;
+    async importOsb(options: PathOptions): Promise<number>;
     /**
-     * Import .osb storyboard text into the active storyboard and return its sprite count.
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
-     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * @param options A request carrying a single file path.
      *
      * @returns The sprite count after import
      */
-    async importOsb(optionsOrText?: TextRequestOptions | string): Promise<number> {
-        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
-            ? optionsOrText
-            : ({ text: optionsOrText } as TextRequestOptions);
+    async importOsb(...args: unknown[]): Promise<number> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`importOsb: unsupported arguments`);
+              })();
         return (await this.api.importOsb(options)).spriteCount;
     }
 
@@ -4100,10 +2402,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the path is a registered dependency
      */
-    async isWatched(optionsOrPath?: PathOptions | string): Promise<boolean> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async isWatched(...args: unknown[]): Promise<boolean> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`isWatched: unsupported arguments`);
+              })();
         return (await this.api.isWatched(options)).value;
     }
 
@@ -4130,10 +2437,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The loaded audio duration in milliseconds
      */
-    async loadAudio(optionsOrPath?: PathOptions | string): Promise<number> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async loadAudio(...args: unknown[]): Promise<number> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`loadAudio: unsupported arguments`);
+              })();
         return (await this.api.loadAudio(options)).audioDuration;
     }
 
@@ -4160,10 +2472,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(optionsOrText?: TextRequestOptions | string): Promise<LoadBeatmapResult> {
-        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
-            ? optionsOrText
-            : ({ text: optionsOrText } as TextRequestOptions);
+    async loadBeatmap(...args: unknown[]): Promise<LoadBeatmapResult> {
+        const options: TextRequestOptions =
+            args.length === 1 && isTextRequestOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as TextRequestOptions)
+            : (() => {
+                  throw new TypeError(`loadBeatmap: unsupported arguments`);
+              })();
         return this.api.loadBeatmap(options);
     }
 
@@ -4190,10 +2507,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmapFile(optionsOrPath?: PathOptions | string): Promise<LoadBeatmapResult> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async loadBeatmapFile(...args: unknown[]): Promise<LoadBeatmapResult> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`loadBeatmapFile: unsupported arguments`);
+              })();
         return this.api.loadBeatmapFile(options);
     }
 
@@ -4220,10 +2542,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The beatmaps loaded from the mapset directory
      */
-    async loadMapset(optionsOrPath?: PathOptions | string): Promise<BeatmapsResult> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async loadMapset(...args: unknown[]): Promise<BeatmapsResult> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`loadMapset: unsupported arguments`);
+              })();
         return this.api.loadMapset(options);
     }
 
@@ -4250,10 +2577,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The line was appended to the generator log
      */
-    async log(optionsOrText?: TextRequestOptions | string): Promise<void> {
-        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
-            ? optionsOrText
-            : ({ text: optionsOrText } as TextRequestOptions);
+    async log(...args: unknown[]): Promise<void> {
+        const options: TextRequestOptions =
+            args.length === 1 && isTextRequestOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as TextRequestOptions)
+            : (() => {
+                  throw new TypeError(`log: unsupported arguments`);
+              })();
         await this.api.log(options);
     }
 
@@ -4269,12 +2601,12 @@ const handle = await this.api.getLayer(options);
     /**
      * Return a deterministic random number in the requested range.
      *
-     * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
+     * @param max The exclusive upper bound.
      *
      * @returns A deterministic random value
      */
-    async random(max: number, min: number): Promise<number>;
+    async random(min: number, max: number): Promise<number>;
     /**
      * Return a deterministic random number in the requested range.
      *
@@ -4290,22 +2622,27 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random value
      */
-    async random(optionsOrMax?: RandomOptions | number, min?: number): Promise<number> {
-        const options: RandomOptions = isRandomOptions(optionsOrMax)
-            ? optionsOrMax
-            : ({ max: optionsOrMax, min: min } as RandomOptions);
+    async random(...args: unknown[]): Promise<number> {
+        const options: RandomOptions =
+            args.length === 1 && isRandomOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ min: args[0], max: args[1] } as RandomOptions)
+            : (() => {
+                  throw new TypeError(`random: unsupported arguments`);
+              })();
         return (await this.api.random(options)).value;
     }
 
     /**
      * Return a deterministic random 64-bit integer in the requested range.
      *
-     * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
+     * @param max The exclusive upper bound.
      *
      * @returns A deterministic random integer in min..max
      */
-    async randomInt(max: number, min: number): Promise<IntResult>;
+    async randomInt(min: number, max: number): Promise<IntResult>;
     /**
      * Return a deterministic random 64-bit integer in the requested range.
      *
@@ -4321,10 +2658,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random integer in min..max
      */
-    async randomInt(optionsOrMax?: RandomIntOptions | number, min?: number): Promise<IntResult> {
-        const options: RandomIntOptions = isRandomIntOptions(optionsOrMax)
-            ? optionsOrMax
-            : ({ max: optionsOrMax, min: min } as RandomIntOptions);
+    async randomInt(...args: unknown[]): Promise<IntResult> {
+        const options: RandomIntOptions =
+            args.length === 1 && isRandomIntOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ min: args[0], max: args[1] } as RandomIntOptions)
+            : (() => {
+                  throw new TypeError(`randomInt: unsupported arguments`);
+              })();
         return this.api.randomInt(options);
     }
 
@@ -4360,10 +2702,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset file's text contents
      */
-    async readMapsetFile(optionsOrPath?: PathOptions | string): Promise<string> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async readMapsetFile(...args: unknown[]): Promise<string> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`readMapsetFile: unsupported arguments`);
+              })();
         return (await this.api.readMapsetFile(options)).value;
     }
 
@@ -4390,10 +2737,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project file's text contents
      */
-    async readProjectFile(optionsOrPath?: PathOptions | string): Promise<string> {
-        const options: PathOptions = isPathOptions(optionsOrPath)
-            ? optionsOrPath
-            : ({ path: optionsOrPath } as PathOptions);
+    async readProjectFile(...args: unknown[]): Promise<string> {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`readProjectFile: unsupported arguments`);
+              })();
         return (await this.api.readProjectFile(options)).value;
     }
 
@@ -4438,10 +2790,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The applied RNG seed
      */
-    async seed(optionsOrSeed?: RandomSeedOptions | number): Promise<SeedResult> {
-        const options: RandomSeedOptions = isRandomSeedOptions(optionsOrSeed)
-            ? optionsOrSeed
-            : ({ seed: optionsOrSeed } as RandomSeedOptions);
+    async seed(...args: unknown[]): Promise<SeedResult> {
+        const options: RandomSeedOptions =
+            args.length === 1 && isRandomSeedOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ seed: args[0] } as RandomSeedOptions)
+            : (() => {
+                  throw new TypeError(`seed: unsupported arguments`);
+              })();
         return this.api.seed(options);
     }
 
@@ -4468,10 +2825,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a beatmap with the name exists and is now active
      */
-    async selectBeatmap(optionsOrName?: BeatmapNameOptions | string): Promise<boolean> {
-        const options: BeatmapNameOptions = isBeatmapNameOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName } as BeatmapNameOptions);
+    async selectBeatmap(...args: unknown[]): Promise<boolean> {
+        const options: BeatmapNameOptions =
+            args.length === 1 && isBeatmapNameOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as BeatmapNameOptions)
+            : (() => {
+                  throw new TypeError(`selectBeatmap: unsupported arguments`);
+              })();
         return (await this.api.selectBeatmap(options)).value;
     }
 
@@ -4487,21 +2849,11 @@ const handle = await this.api.getLayer(options);
      * Switch the active .osu difficulty of a runtime timeline context by name.
      *
      * @param difficulty The difficulty name (`.osu` `version`) to activate.
-     * @param mapset The mapset name (defaults to the active mapset).
+     * @param options The remaining options (`mapset`, `timeline`).
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(difficulty: string, mapset: string | null): Promise<boolean>;
-    /**
-     * Switch the active .osu difficulty of a runtime timeline context by name.
-     *
-     * @param difficulty The difficulty name (`.osu` `version`) to activate.
-     * @param mapset The mapset name (defaults to the active mapset).
-     * @param timeline The target timeline index (defaults to the active timeline).
-     *
-     * @returns Whether the difficulty was selected
-     */
-    async selectDifficulty(difficulty: string, mapset: string | null, timeline: number | null): Promise<boolean>;
+    async selectDifficulty(difficulty: string, options?: Omit<GeneratorSelectDifficultyOptions, 'difficulty'>): Promise<boolean>;
     /**
      * Switch the active .osu difficulty of a runtime timeline context by name.
      *
@@ -4517,10 +2869,17 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(optionsOrDifficulty?: GeneratorSelectDifficultyOptions | string, mapset?: string | null, timeline?: number | null): Promise<boolean> {
-        const options: GeneratorSelectDifficultyOptions = isGeneratorSelectDifficultyOptions(optionsOrDifficulty)
-            ? optionsOrDifficulty
-            : ({ difficulty: optionsOrDifficulty, mapset: mapset, timeline: timeline } as GeneratorSelectDifficultyOptions);
+    async selectDifficulty(...args: unknown[]): Promise<boolean> {
+        const options: GeneratorSelectDifficultyOptions =
+            args.length === 1 && isGeneratorSelectDifficultyOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ difficulty: args[0] } as GeneratorSelectDifficultyOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), difficulty: args[0] } as GeneratorSelectDifficultyOptions)
+            : (() => {
+                  throw new TypeError(`selectDifficulty: unsupported arguments`);
+              })();
         return (await this.api.selectDifficulty(options)).value;
     }
 
@@ -4536,11 +2895,11 @@ const handle = await this.api.getLayer(options);
      * Switch the active mapset of a runtime timeline context by name.
      *
      * @param name The mapset name to activate.
-     * @param timeline The target timeline index (defaults to the active timeline).
+     * @param options The remaining options (`timeline`).
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(name: string, timeline: number | null): Promise<boolean>;
+    async selectMapset(name: string, options?: Omit<GeneratorSelectMapsetOptions, 'name'>): Promise<boolean>;
     /**
      * Switch the active mapset of a runtime timeline context by name.
      *
@@ -4556,10 +2915,17 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(optionsOrName?: GeneratorSelectMapsetOptions | string, timeline?: number | null): Promise<boolean> {
-        const options: GeneratorSelectMapsetOptions = isGeneratorSelectMapsetOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, timeline: timeline } as GeneratorSelectMapsetOptions);
+    async selectMapset(...args: unknown[]): Promise<boolean> {
+        const options: GeneratorSelectMapsetOptions =
+            args.length === 1 && isGeneratorSelectMapsetOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as GeneratorSelectMapsetOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), name: args[0] } as GeneratorSelectMapsetOptions)
+            : (() => {
+                  throw new TypeError(`selectMapset: unsupported arguments`);
+              })();
         return (await this.api.selectMapset(options)).value;
     }
 
@@ -4581,11 +2947,11 @@ const handle = await this.api.getLayer(options);
      * Select the active timeline context by index or name for generator context queries.
      *
      * @param index The timeline index to select (by list position when `name` is absent).
-     * @param name The timeline name to select.
+     * @param options The remaining options (`name`).
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(index: number | null, name: string | null): Promise<boolean>;
+    async selectTimeline(index: number | null, options?: Omit<GeneratorTimelineSelectOptions, 'index'>): Promise<boolean>;
     /**
      * Select the active timeline context by index or name for generator context queries.
      *
@@ -4601,10 +2967,19 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(optionsOrIndex?: GeneratorTimelineSelectOptions | number | null, name?: string | null): Promise<boolean> {
-        const options: GeneratorTimelineSelectOptions = isGeneratorTimelineSelectOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex, name: name } as GeneratorTimelineSelectOptions);
+    async selectTimeline(...args: unknown[]): Promise<boolean> {
+        const options: GeneratorTimelineSelectOptions =
+            args.length === 1 && isGeneratorTimelineSelectOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorTimelineSelectOptions)
+            : args.length === 1
+            ? ({ index: args[0] } as GeneratorTimelineSelectOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), index: args[0] } as GeneratorTimelineSelectOptions)
+            : (() => {
+                  throw new TypeError(`selectTimeline: unsupported arguments`);
+              })();
         return (await this.api.selectTimeline(options)).value;
     }
 
@@ -4631,10 +3006,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The generator log text was replaced
      */
-    async setLog(optionsOrText?: TextRequestOptions | string): Promise<void> {
-        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
-            ? optionsOrText
-            : ({ text: optionsOrText } as TextRequestOptions);
+    async setLog(...args: unknown[]): Promise<void> {
+        const options: TextRequestOptions =
+            args.length === 1 && isTextRequestOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as TextRequestOptions)
+            : (() => {
+                  throw new TypeError(`setLog: unsupported arguments`);
+              })();
         await this.api.setLog(options);
     }
 
@@ -4679,10 +3059,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active red timing point
      */
-    async timingPointAt(optionsOrTime?: TimeOptions | number): Promise<ControlPointModel> {
-        const options: TimeOptions = isTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as TimeOptions);
+    async timingPointAt(...args: unknown[]): Promise<ControlPointModel> {
+        const options: TimeOptions =
+            args.length === 1 && isTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as TimeOptions)
+            : (() => {
+                  throw new TypeError(`timingPointAt: unsupported arguments`);
+              })();
         return this.api.timingPointAt(options);
     }
 
@@ -4698,13 +3083,13 @@ const handle = await this.api.getLayer(options);
     /**
      * Generate timing ticks over a span using the loaded beatmap.
      *
+     * @param startTime The range start time in milliseconds.
      * @param endTime The range end time in milliseconds.
      * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
-     * @param startTime The range start time in milliseconds.
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(endTime: number, snapDivisor: number, startTime: number): Promise<TimingTicksResult>;
+    async timingTicks(startTime: number, endTime: number, snapDivisor: number): Promise<TimingTicksResult>;
     /**
      * Generate timing ticks over a span using the loaded beatmap.
      *
@@ -4720,10 +3105,15 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(optionsOrEndTime?: TimingTickSpanOptions | number, snapDivisor?: number, startTime?: number): Promise<TimingTicksResult> {
-        const options: TimingTickSpanOptions = isTimingTickSpanOptions(optionsOrEndTime)
-            ? optionsOrEndTime
-            : ({ endTime: optionsOrEndTime, snapDivisor: snapDivisor, startTime: startTime } as TimingTickSpanOptions);
+    async timingTicks(...args: unknown[]): Promise<TimingTicksResult> {
+        const options: TimingTickSpanOptions =
+            args.length === 1 && isTimingTickSpanOptions(args[0])
+            ? args[0]
+            : args.length === 3
+            ? ({ startTime: args[0], endTime: args[1], snapDivisor: args[2] } as TimingTickSpanOptions)
+            : (() => {
+                  throw new TypeError(`timingTicks: unsupported arguments`);
+              })();
         return this.api.timingTicks(options);
     }
 

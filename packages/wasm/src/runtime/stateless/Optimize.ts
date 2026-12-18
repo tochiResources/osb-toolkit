@@ -8,20 +8,6 @@ import { invoke } from '../wasm.js';
  */
 export class Optimize {
   /**
-   * Re-export .osb storyboard text using the requested writer settings.
-   */
-  static exportOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Optimize.exportOsb' });
-  }
-
-  /**
-   * Export a storyboard model to .osb text using the requested writer settings.
-   */
-  static exportStoryboard(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Optimize.exportStoryboard' });
-  }
-
-  /**
    * Optimize .osb storyboard text and return the rewritten text with statistics.
    */
   static optimizeOsb(request: StatelessRequest = {}): Json {

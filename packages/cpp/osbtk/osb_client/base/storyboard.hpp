@@ -15,6 +15,330 @@ namespace osbtk::osb_client {
 
 namespace detail {
 
+/// The abstract osb_client `StoryboardObjectGenerator` base client.
+class StoryboardObjectGeneratorBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~StoryboardObjectGeneratorBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer2d get_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer3d get_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    StoryboardObjectGeneratorBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
+};
+inline StoryboardObjectGeneratorBase::~StoryboardObjectGeneratorBase() = default;
+
+/// The abstract osb_client `Layer2d` base client.
+class Layer2dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~Layer2dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    Animation2d create_animation(const Layer2dSpriteCreateOptions& options);
+
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation2d create_animation(T&& value);
+
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    Animation2d create_animation(std::string texture_path, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    Animation2d create_animation(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Create a 2D animation on the layer; the layer is assigned from this layer.
+    Animation2d create_animation(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name, Layer2dSpriteCreateOptions positional_options);
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    Line2d create_line(const Layer2dLineCreateOptions& options);
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line2d create_line(T&& value);
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D line on the layer; the layer is assigned from this layer.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    Mesh2d create_mesh(const Layer2dMeshCreateOptions& options);
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Mesh2d create_mesh(T&& value);
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    Mesh2d create_mesh(std::optional<std::string> texture_path, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    Mesh2d create_mesh(std::optional<std::string> texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Create a 2D mesh on the layer; the layer is assigned from this layer.
+    Mesh2d create_mesh(std::optional<std::string> texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name, Layer2dMeshCreateOptions positional_options);
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    Sprite2d create_sprite(const Layer2dSpriteCreateOptions& options);
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite2d create_sprite(T&& value);
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    Sprite2d create_sprite(std::string texture_path, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    Sprite2d create_sprite(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Create a 2D sprite on the layer; the layer is assigned from this layer.
+    Sprite2d create_sprite(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name, Layer2dSpriteCreateOptions positional_options);
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    Triangle2d create_triangle(const Layer2dTriangleCreateOptions& options);
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle2d create_triangle(T&& value);
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D triangle on the layer; the layer is assigned from this layer.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Look up a 2D animation created on the layer by index or name.
+    Animation2d get_animation(const Layer2dObjectOptions& options);
+
+    /// Look up a 2D animation created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation2d get_animation(T&& value);
+
+    /// Look up a 2D animation created on the layer by index or name.
+    Animation2d get_animation(std::optional<int> index, Layer2dObjectOptions positional_options);
+
+    /// Look up a 2D line created on the layer by index or name.
+    Line2d get_line(const Layer2dObjectOptions& options);
+
+    /// Look up a 2D line created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line2d get_line(T&& value);
+
+    /// Look up a 2D line created on the layer by index or name.
+    Line2d get_line(std::optional<int> index, Layer2dObjectOptions positional_options);
+
+    /// Look up a 2D mesh created on the layer by index or name.
+    Mesh2d get_mesh(const Layer2dObjectOptions& options);
+
+    /// Look up a 2D mesh created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh2d get_mesh(T&& value);
+
+    /// Look up a 2D mesh created on the layer by index or name.
+    Mesh2d get_mesh(std::optional<int> index, Layer2dObjectOptions positional_options);
+
+    /// Look up a 2D sprite created on the layer by index or name.
+    Sprite2d get_sprite(const Layer2dObjectOptions& options);
+
+    /// Look up a 2D sprite created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite2d get_sprite(T&& value);
+
+    /// Look up a 2D sprite created on the layer by index or name.
+    Sprite2d get_sprite(std::optional<int> index, Layer2dObjectOptions positional_options);
+
+    /// Look up a 2D triangle created on the layer by index or name.
+    Triangle2d get_triangle(const Layer2dObjectOptions& options);
+
+    /// Look up a 2D triangle created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle2d get_triangle(T&& value);
+
+    /// Look up a 2D triangle created on the layer by index or name.
+    Triangle2d get_triangle(std::optional<int> index, Layer2dObjectOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    Layer2dBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
+};
+inline Layer2dBase::~Layer2dBase() = default;
+
+/// The abstract osb_client `Layer3d` base client.
+class Layer3dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~Layer3dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    Animation3d create_animation(const Layer3dSpriteCreateOptions& options);
+
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation3d create_animation(T&& value);
+
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    Animation3d create_animation(std::string texture_path, std::optional<int> origin);
+
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    Animation3d create_animation(std::string texture_path, std::optional<int> origin, std::optional<std::string> name);
+
+    /// Create a 3D animation on the layer; the layer is assigned from this layer.
+    Animation3d create_animation(std::string texture_path, std::optional<int> origin, std::optional<std::string> name, Layer3dSpriteCreateOptions positional_options);
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    Line3d create_line(const Layer3dLineCreateOptions& options);
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line(T&& value);
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<int> origin);
+
+    /// Create a 3D line on the layer; the layer is assigned from this layer.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<int> origin, std::optional<std::string> name);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    Line3d create_line_ex(const Layer3dLineExCreateOptions& options);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line_ex(T&& value);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    Line3d create_line_ex(std::string texture_path, std::optional<std::string> edge_sprite);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    Line3d create_line_ex(std::string texture_path, std::optional<std::string> edge_sprite, std::optional<std::string> cap_sprite);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    Line3d create_line_ex(std::string texture_path, std::optional<std::string> edge_sprite, std::optional<std::string> cap_sprite, std::optional<int> origin);
+
+    /// Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+    Line3d create_line_ex(std::string texture_path, std::optional<std::string> edge_sprite, std::optional<std::string> cap_sprite, std::optional<int> origin, Layer3dLineExCreateOptions positional_options);
+
+    /// Create a 3D mesh on the layer; the layer is assigned from this layer.
+    Mesh3d create_mesh(const Layer3dMeshCreateOptions& options);
+
+    /// Create a 3D mesh on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Mesh3d create_mesh(T&& value);
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    Sprite3d create_sprite(const Layer3dSpriteCreateOptions& options);
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite3d create_sprite(T&& value);
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    Sprite3d create_sprite(std::string texture_path, std::optional<int> origin);
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    Sprite3d create_sprite(std::string texture_path, std::optional<int> origin, std::optional<std::string> name);
+
+    /// Create a 3D sprite on the layer; the layer is assigned from this layer.
+    Sprite3d create_sprite(std::string texture_path, std::optional<int> origin, std::optional<std::string> name, Layer3dSpriteCreateOptions positional_options);
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    Triangle3d create_triangle(const Layer3dTriangleCreateOptions& options);
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle3d create_triangle(T&& value);
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<int> origin);
+
+    /// Create a 3D triangle on the layer; the layer is assigned from this layer.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<int> origin, std::optional<std::string> name);
+
+    /// Look up a 3D animation created on the layer by index or name.
+    Animation3d get_animation(const Layer3dObjectOptions& options);
+
+    /// Look up a 3D animation created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation3d get_animation(T&& value);
+
+    /// Look up a 3D animation created on the layer by index or name.
+    Animation3d get_animation(std::optional<int> index, Layer3dObjectOptions positional_options);
+
+    /// Look up a 3D line created on the layer by index or name.
+    Line3d get_line(const Layer3dObjectOptions& options);
+
+    /// Look up a 3D line created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line3d get_line(T&& value);
+
+    /// Look up a 3D line created on the layer by index or name.
+    Line3d get_line(std::optional<int> index, Layer3dObjectOptions positional_options);
+
+    /// Look up a 3D mesh created on the layer by index or name.
+    Mesh3d get_mesh(const Layer3dObjectOptions& options);
+
+    /// Look up a 3D mesh created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh3d get_mesh(T&& value);
+
+    /// Look up a 3D mesh created on the layer by index or name.
+    Mesh3d get_mesh(std::optional<int> index, Layer3dObjectOptions positional_options);
+
+    /// Look up a 3D sprite created on the layer by index or name.
+    Sprite3d get_sprite(const Layer3dObjectOptions& options);
+
+    /// Look up a 3D sprite created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite3d get_sprite(T&& value);
+
+    /// Look up a 3D sprite created on the layer by index or name.
+    Sprite3d get_sprite(std::optional<int> index, Layer3dObjectOptions positional_options);
+
+    /// Look up a 3D triangle created on the layer by index or name.
+    Triangle3d get_triangle(const Layer3dObjectOptions& options);
+
+    /// Look up a 3D triangle created on the layer by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle3d get_triangle(T&& value);
+
+    /// Look up a 3D triangle created on the layer by index or name.
+    Triangle3d get_triangle(std::optional<int> index, Layer3dObjectOptions positional_options);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    Layer3dBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
+};
+inline Layer3dBase::~Layer3dBase() = default;
+
 /// The abstract osb_client `Object2d` base client.
 class Object2dBase {
 public:
@@ -64,25 +388,13 @@ public:
     void color(const Object2dColorOptions& options);
 
     /// Apply a color command to the 2D object and its descendants.
-    void color();
+    void color(double time, std::optional<sdk::Color4> color);
 
     /// Apply a color command to the 2D object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void color(T&& value);
+    void color(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Apply a color command to the 2D object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply a color command to the 2D object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply a color command to the 2D object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start);
-
-    /// Apply a color command to the 2D object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end);
-
-    /// Apply a color command to the 2D object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color);
+    void color(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Sample the 2D object's color at a time.
     Json color_at(const Object2dTimeOptions& options);
@@ -94,25 +406,13 @@ public:
     void color_hsb(const Object2dColorOptions& options);
 
     /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb();
+    void color_hsb(double time, std::optional<sdk::Color4> color);
 
     /// Apply a color-HSB command to the 2D object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void color_hsb(T&& value);
+    void color_hsb(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start);
-
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end);
-
-    /// Apply a color-HSB command to the 2D object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color);
+    void color_hsb(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Sample the 2D object's color-HSB value at a time.
     Json color_hsb_at(const Object2dTimeOptions& options);
@@ -120,32 +420,20 @@ public:
     /// Sample the 2D object's color-HSB value at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_hsb_at(T&& value);
 
-    /// Configure the 2D object's state, flags and children and return its information.
+    /// Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Object2dConfigureOptions& options);
 
     /// Apply an opacity fade command to the 2D object and its descendants.
     void fade(const Object2dFadeOptions& options);
 
     /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade();
+    void fade(double time, std::optional<double> fade);
 
     /// Apply an opacity fade command to the 2D object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void fade(T&& value);
+    void fade(double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
     /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
-
-    /// Apply an opacity fade command to the 2D object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end, std::optional<double> opacity);
+    void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
     /// Return the 2D object's identity, hierarchy and configuration information.
     Json info();
@@ -166,13 +454,10 @@ public:
     Json parent(const ParentOptions& options);
 
     /// Return the 2D object's parent in its scene tree, when present.
-    Json parent();
-
-    /// Return the 2D object's parent in its scene tree, when present.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Scene2dModel>, T>, int> = 0> Json parent(T&& value);
 
     /// Return the 2D object's parent in its scene tree, when present.
-    Json parent(std::optional<Scene2dModel> scene, std::optional<Scene3dModel> scene3d);
+    Json parent(std::optional<Scene2dModel> scene, ParentOptions positional_options);
 
     /// Sample the 2D object's local position at a time.
     sdk::Vector2 position_at(const Object2dTimeOptions& options);
@@ -348,25 +633,13 @@ public:
     void color(const Object3dColorOptions& options);
 
     /// Apply a color command to the 2D (3D) object and its descendants.
-    void color();
+    void color(double time, std::optional<sdk::Color4> color);
 
     /// Apply a color command to the 2D (3D) object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void color(T&& value);
+    void color(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Apply a color command to the 2D (3D) object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start);
-
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end);
-
-    /// Apply a color command to the 2D (3D) object and its descendants.
-    void color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color);
+    void color(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Sample the 2D (3D) object's color at a time.
     Json color_at(const Object3dTimeOptions& options);
@@ -378,25 +651,13 @@ public:
     void color_hsb(const Object3dColorOptions& options);
 
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb();
+    void color_hsb(double time, std::optional<sdk::Color4> color);
 
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void color_hsb(T&& value);
+    void color_hsb(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start);
-
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end);
-
-    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
-    void color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color);
+    void color_hsb(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color);
 
     /// Sample the 2D (3D) object's color-HSB value at a time.
     Json color_hsb_at(const Object3dTimeOptions& options);
@@ -404,32 +665,20 @@ public:
     /// Sample the 2D (3D) object's color-HSB value at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_hsb_at(T&& value);
 
-    /// Configure the 2D (3D) object's state, flags and children and return its information.
+    /// Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Object3dConfigureOptions& options);
 
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     void fade(const Object3dFadeOptions& options);
 
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade();
+    void fade(double time, std::optional<double> fade);
 
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void fade(T&& value);
+    void fade(double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
-
-    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
-    void fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end, std::optional<double> opacity);
+    void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     Json info();
@@ -450,13 +699,10 @@ public:
     Json parent(const ParentOptions& options);
 
     /// Return the 2D (3D) object's parent in its scene tree, when present.
-    Json parent();
-
-    /// Return the 2D (3D) object's parent in its scene tree, when present.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Scene2dModel>, T>, int> = 0> Json parent(T&& value);
 
     /// Return the 2D (3D) object's parent in its scene tree, when present.
-    Json parent(std::optional<Scene2dModel> scene, std::optional<Scene3dModel> scene3d);
+    Json parent(std::optional<Scene2dModel> scene, ParentOptions positional_options);
 
     /// Sample the 2D (3D) object's local position at a time.
     Json position_at(const Object3dTimeOptions& options);
@@ -602,134 +848,71 @@ public:
     virtual ~Node2dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(const Node2dParameterCommandOptions& options);
+    /// Toggle additive blending on to the 2d node.
+    void additive(const Node2dToggleCommandOptions& options);
 
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive();
+    /// Toggle additive blending on to the 2d node.
+    void additive(double time);
 
-    /// Append an additive-blend parameter command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
-
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append an additive-blend parameter command to the 2d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    /// Toggle additive blending on to the 2d node.
+    void additive(double start_time, std::optional<double> end_time);
 
     /// Append an anchor command to the 2d node.
     void anchor(const Node2dVectorCommandOptions& options);
 
     /// Append an anchor command to the 2d node.
-    void anchor();
+    void anchor(double time, sdk::Vector2 anchor);
 
     /// Append an anchor command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor(T&& value);
+    void anchor(double start_time, std::optional<double> end_time, sdk::Vector2 start_anchor, std::optional<sdk::Vector2> end_anchor);
 
     /// Append an anchor command to the 2d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an anchor command to the 2d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an anchor command to the 2d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start);
-
-    /// Append an anchor command to the 2d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end);
+    void anchor(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_anchor, std::optional<sdk::Vector2> end_anchor);
 
     /// Append an X-axis anchor command to the 2d node.
     void anchor_x(const Node2dScalarCommandOptions& options);
 
     /// Append an X-axis anchor command to the 2d node.
-    void anchor_x();
+    void anchor_x(double time, double anchor_x);
 
     /// Append an X-axis anchor command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor_x(T&& value);
+    void anchor_x(double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
     /// Append an X-axis anchor command to the 2d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis anchor command to the 2d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis anchor command to the 2d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis anchor command to the 2d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void anchor_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
     /// Append a Y-axis anchor command to the 2d node.
     void anchor_y(const Node2dScalarCommandOptions& options);
 
     /// Append a Y-axis anchor command to the 2d node.
-    void anchor_y();
+    void anchor_y(double time, double anchor_y);
 
     /// Append a Y-axis anchor command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor_y(T&& value);
+    void anchor_y(double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
 
     /// Append a Y-axis anchor command to the 2d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis anchor command to the 2d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis anchor command to the 2d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis anchor command to the 2d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void anchor_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
 
     /// Remove all commands from the 2d node.
     bool clear_all_commands(const Node2dClearOptions& options);
 
     /// Remove all commands from the 2d node.
-    bool clear_all_commands();
-
-    /// Remove all commands from the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
 
     /// Remove all commands from the 2d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Remove all commands from the 2d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind);
-
-    /// Remove all commands from the 2d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time);
+    bool clear_all_commands(std::optional<bool> clean_cut, Node2dClearOptions positional_options);
 
     /// Clear matching commands from the 2d node.
     bool clear_commands(const Node2dClearOptions& options);
 
     /// Clear matching commands from the 2d node.
-    bool clear_commands();
-
-    /// Clear matching commands from the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_commands(T&& value);
 
     /// Clear matching commands from the 2d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Clear matching commands from the 2d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind);
-
-    /// Clear matching commands from the 2d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time);
+    bool clear_commands(std::optional<bool> clean_cut, Node2dClearOptions positional_options);
 
     /// Append a transform command to the 2d node.
     void command(const Node2dCommandOptions& options);
-
-    /// Append a transform command to the 2d node.
-    void command();
 
     /// Append a transform command to the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void command(T&& value);
@@ -758,71 +941,38 @@ public:
     /// Return the 2d node's commands, loops and triggers.
     Json commands();
 
-    /// Configure the 2d node's state and flags and return its information.
+    /// Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Node2dConfigureOptions& options);
 
     /// Close the most recent loop or trigger command group on the 2d node.
     void end_group();
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(const Node2dParameterCommandOptions& options);
+    /// Toggle horizontal flipping on to the 2d node.
+    void flip_h(const Node2dToggleCommandOptions& options);
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h();
+    /// Toggle horizontal flipping on to the 2d node.
+    void flip_h(double time);
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void flip_h(T&& value);
+    /// Toggle horizontal flipping on to the 2d node.
+    void flip_h(double start_time, std::optional<double> end_time);
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    /// Toggle vertical flipping on to the 2d node.
+    void flip_v(const Node2dToggleCommandOptions& options);
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
+    /// Toggle vertical flipping on to the 2d node.
+    void flip_v(double time);
 
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a horizontal-flip parameter command to the 2d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(const Node2dParameterCommandOptions& options);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v();
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void flip_v(T&& value);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a vertical-flip parameter command to the 2d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    /// Toggle vertical flipping on to the 2d node.
+    void flip_v(double start_time, std::optional<double> end_time);
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
     bool in_screen_bounds(const Node2dBoundsOptions& options);
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time);
+    bool in_screen_bounds(double time, sdk::Vector3 size);
 
     /// Check whether the 2d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds);
-
-    /// Check whether the 2d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+    bool in_screen_bounds(double time, sdk::Vector3 size, Node2dBoundsOptions positional_options);
 
     /// Return the 2d node's identity, hierarchy and transform information.
     Json info();
@@ -831,70 +981,40 @@ public:
     void move(const Node2dVectorCommandOptions& options);
 
     /// Append a move command to the 2d node.
-    void move();
+    void move(double time, sdk::Vector2 position);
 
     /// Append a move command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move(T&& value);
+    void move(double start_time, std::optional<double> end_time, sdk::Vector2 start_position, std::optional<sdk::Vector2> end_position);
 
     /// Append a move command to the 2d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a move command to the 2d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a move command to the 2d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start);
-
-    /// Append a move command to the 2d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end);
+    void move(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_position, std::optional<sdk::Vector2> end_position);
 
     /// Append a horizontal move command to the 2d node.
     void move_x(const Node2dScalarCommandOptions& options);
 
     /// Append a horizontal move command to the 2d node.
-    void move_x();
+    void move_x(double time, double x);
 
     /// Append a horizontal move command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move_x(T&& value);
+    void move_x(double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
 
     /// Append a horizontal move command to the 2d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a horizontal move command to the 2d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a horizontal move command to the 2d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a horizontal move command to the 2d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void move_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
 
     /// Append a vertical move command to the 2d node.
     void move_y(const Node2dScalarCommandOptions& options);
 
     /// Append a vertical move command to the 2d node.
-    void move_y();
+    void move_y(double time, double y);
 
     /// Append a vertical move command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move_y(T&& value);
+    void move_y(double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
 
     /// Append a vertical move command to the 2d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a vertical move command to the 2d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a vertical move command to the 2d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a vertical move command to the 2d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void move_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
 
     /// Append a quaternion orientation command to the 2d node.
     void orientation(const Node2dOrientationOptions& options);
-
-    /// Append a quaternion orientation command to the 2d node.
-    void orientation();
 
     /// Append a quaternion orientation command to the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void orientation(T&& value);
@@ -924,178 +1044,100 @@ public:
     void parameter(const Node2dParameterCommandOptions& options);
 
     /// Append a parameter command to the 2d node.
-    void parameter();
+    void parameter(double time, std::optional<std::string> parameter);
 
     /// Append a parameter command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void parameter(T&& value);
+    void parameter(double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
 
     /// Append a parameter command to the 2d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a parameter command to the 2d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a parameter command to the 2d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a parameter command to the 2d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a parameter command to the 2d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    void parameter(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
 
     /// Append a rotation command to the 2d node.
     void rotate(const Node2dScalarCommandOptions& options);
 
     /// Append a rotation command to the 2d node.
-    void rotate();
+    void rotate(double time, double rotation);
 
     /// Append a rotation command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate(T&& value);
+    void rotate(double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
     /// Append a rotation command to the 2d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a rotation command to the 2d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a rotation command to the 2d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a rotation command to the 2d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
     /// Append an X-axis rotation command to the 2d node.
     void rotate_x(const Node2dScalarCommandOptions& options);
 
     /// Append an X-axis rotation command to the 2d node.
-    void rotate_x();
+    void rotate_x(double time, double rotation_x);
 
     /// Append an X-axis rotation command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate_x(T&& value);
+    void rotate_x(double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
 
     /// Append an X-axis rotation command to the 2d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis rotation command to the 2d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis rotation command to the 2d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis rotation command to the 2d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
 
     /// Append a Y-axis rotation command to the 2d node.
     void rotate_y(const Node2dScalarCommandOptions& options);
 
     /// Append a Y-axis rotation command to the 2d node.
-    void rotate_y();
+    void rotate_y(double time, double rotation_y);
 
     /// Append a Y-axis rotation command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate_y(T&& value);
+    void rotate_y(double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
     /// Append a Y-axis rotation command to the 2d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis rotation command to the 2d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis rotation command to the 2d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis rotation command to the 2d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
     /// Append a uniform scale command to the 2d node.
     void scale(const Node2dScalarCommandOptions& options);
 
     /// Append a uniform scale command to the 2d node.
-    void scale();
+    void scale(double time, double scale);
 
     /// Append a uniform scale command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale(T&& value);
+    void scale(double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
 
     /// Append a uniform scale command to the 2d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a uniform scale command to the 2d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a uniform scale command to the 2d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a uniform scale command to the 2d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
 
     /// Append a per-axis scale command to the 2d node.
     void scale_vec(const Node2dVectorCommandOptions& options);
 
     /// Append a per-axis scale command to the 2d node.
-    void scale_vec();
+    void scale_vec(double time, sdk::Vector2 scale);
 
     /// Append a per-axis scale command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_vec(T&& value);
+    void scale_vec(double start_time, std::optional<double> end_time, sdk::Vector2 start_scale, std::optional<sdk::Vector2> end_scale);
 
     /// Append a per-axis scale command to the 2d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a per-axis scale command to the 2d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a per-axis scale command to the 2d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start);
-
-    /// Append a per-axis scale command to the 2d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector2> start, std::optional<sdk::Vector2> end);
+    void scale_vec(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector2 start_scale, std::optional<sdk::Vector2> end_scale);
 
     /// Append an X-axis scale command to the 2d node.
     void scale_x(const Node2dScalarCommandOptions& options);
 
     /// Append an X-axis scale command to the 2d node.
-    void scale_x();
+    void scale_x(double time, double scale_x);
 
     /// Append an X-axis scale command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_x(T&& value);
+    void scale_x(double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
     /// Append an X-axis scale command to the 2d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis scale command to the 2d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis scale command to the 2d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis scale command to the 2d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
     /// Append a Y-axis scale command to the 2d node.
     void scale_y(const Node2dScalarCommandOptions& options);
 
     /// Append a Y-axis scale command to the 2d node.
-    void scale_y();
+    void scale_y(double time, double scale_y);
 
     /// Append a Y-axis scale command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_y(T&& value);
+    void scale_y(double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
 
     /// Append a Y-axis scale command to the 2d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis scale command to the 2d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis scale command to the 2d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis scale command to the 2d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
 
     /// Set the 2d node's display name.
     void set_name(const Node2dNameOptions& options);
-
-    /// Set the 2d node's display name.
-    void set_name();
 
     /// Set the 2d node's display name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> void set_name(T&& value);
@@ -1104,31 +1146,19 @@ public:
     void start_loop_group(const Node2dLoopOptions& options);
 
     /// Start a loop command group on the 2d node.
-    void start_loop_group();
-
-    /// Start a loop command group on the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> void start_loop_group(T&& value);
 
     /// Start a loop command group on the 2d node.
-    void start_loop_group(std::optional<double> count, std::optional<double> start_time);
+    void start_loop_group(std::optional<double> count, Node2dLoopOptions positional_options);
 
     /// Start a trigger command group on the 2d node.
     void start_trigger_group(const Node2dTriggerOptions& options);
 
     /// Start a trigger command group on the 2d node.
-    void start_trigger_group();
-
-    /// Start a trigger command group on the 2d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> void start_trigger_group(T&& value);
 
     /// Start a trigger command group on the 2d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group);
-
-    /// Start a trigger command group on the 2d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name);
-
-    /// Start a trigger command group on the 2d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name, std::optional<double> start_time);
+    void start_trigger_group(std::optional<double> end_time, Node2dTriggerOptions positional_options);
 
     /// Sample the 2d node's transform and object state at a time.
     Json state_at(const Object2dStateOptions& options);
@@ -1149,155 +1179,83 @@ public:
     virtual ~Node3dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(const Node3dParameterCommandOptions& options);
+    /// Toggle additive blending on to the 3d node.
+    void additive(const Node3dToggleCommandOptions& options);
 
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive();
+    /// Toggle additive blending on to the 3d node.
+    void additive(double time);
 
-    /// Append an additive-blend parameter command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
-
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append an additive-blend parameter command to the 3d node.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    /// Toggle additive blending on to the 3d node.
+    void additive(double start_time, std::optional<double> end_time);
 
     /// Append an anchor command to the 3d node.
     void anchor(const Node3dVectorCommandOptions& options);
 
     /// Append an anchor command to the 3d node.
-    void anchor();
+    void anchor(double time, sdk::Vector3 anchor);
 
     /// Append an anchor command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor(T&& value);
+    void anchor(double start_time, std::optional<double> end_time, sdk::Vector3 start_anchor, std::optional<sdk::Vector3> end_anchor);
 
     /// Append an anchor command to the 3d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an anchor command to the 3d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an anchor command to the 3d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start);
-
-    /// Append an anchor command to the 3d node.
-    void anchor(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end);
+    void anchor(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_anchor, std::optional<sdk::Vector3> end_anchor);
 
     /// Append an X-axis anchor command to the 3d node.
     void anchor_x(const Node3dScalarCommandOptions& options);
 
     /// Append an X-axis anchor command to the 3d node.
-    void anchor_x();
+    void anchor_x(double time, double anchor_x);
 
     /// Append an X-axis anchor command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor_x(T&& value);
+    void anchor_x(double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
     /// Append an X-axis anchor command to the 3d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis anchor command to the 3d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis anchor command to the 3d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis anchor command to the 3d node.
-    void anchor_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void anchor_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_x, std::optional<double> end_anchor_x);
 
     /// Append a Y-axis anchor command to the 3d node.
     void anchor_y(const Node3dScalarCommandOptions& options);
 
     /// Append a Y-axis anchor command to the 3d node.
-    void anchor_y();
+    void anchor_y(double time, double anchor_y);
 
     /// Append a Y-axis anchor command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor_y(T&& value);
+    void anchor_y(double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
 
     /// Append a Y-axis anchor command to the 3d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis anchor command to the 3d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis anchor command to the 3d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis anchor command to the 3d node.
-    void anchor_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void anchor_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_y, std::optional<double> end_anchor_y);
 
     /// Append a Z-axis anchor command to the 3d node.
     void anchor_z(const Node3dScalarCommandOptions& options);
 
     /// Append a Z-axis anchor command to the 3d node.
-    void anchor_z();
+    void anchor_z(double time, double anchor_z);
 
     /// Append a Z-axis anchor command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void anchor_z(T&& value);
+    void anchor_z(double start_time, std::optional<double> end_time, double start_anchor_z, std::optional<double> end_anchor_z);
 
     /// Append a Z-axis anchor command to the 3d node.
-    void anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Z-axis anchor command to the 3d node.
-    void anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Z-axis anchor command to the 3d node.
-    void anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Z-axis anchor command to the 3d node.
-    void anchor_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void anchor_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_anchor_z, std::optional<double> end_anchor_z);
 
     /// Remove all commands from the 3d node.
     bool clear_all_commands(const Node3dClearOptions& options);
 
     /// Remove all commands from the 3d node.
-    bool clear_all_commands();
-
-    /// Remove all commands from the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
 
     /// Remove all commands from the 3d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Remove all commands from the 3d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind);
-
-    /// Remove all commands from the 3d node.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time);
+    bool clear_all_commands(std::optional<bool> clean_cut, Node3dClearOptions positional_options);
 
     /// Clear matching commands from the 3d node.
     bool clear_commands(const Node3dClearOptions& options);
 
     /// Clear matching commands from the 3d node.
-    bool clear_commands();
-
-    /// Clear matching commands from the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_commands(T&& value);
 
     /// Clear matching commands from the 3d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Clear matching commands from the 3d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind);
-
-    /// Clear matching commands from the 3d node.
-    bool clear_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<std::string> kind, std::optional<double> to_time);
+    bool clear_commands(std::optional<bool> clean_cut, Node3dClearOptions positional_options);
 
     /// Append a transform command to the 3d node.
     void command(const Node3dCommandOptions& options);
-
-    /// Append a transform command to the 3d node.
-    void command();
 
     /// Append a transform command to the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void command(T&& value);
@@ -1326,7 +1284,7 @@ public:
     /// Return the 3d node's commands, loops and triggers.
     Json commands();
 
-    /// Configure the 3d node's state and flags and return its information.
+    /// Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Node3dConfigureOptions& options);
 
     /// Sample the 3d node's dimensions at a time.
@@ -1338,65 +1296,32 @@ public:
     /// Close the most recent loop or trigger command group on the 3d node.
     void end_group();
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(const Node3dParameterCommandOptions& options);
+    /// Toggle horizontal flipping on to the 3d node.
+    void flip_h(const Node3dToggleCommandOptions& options);
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h();
+    /// Toggle horizontal flipping on to the 3d node.
+    void flip_h(double time);
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void flip_h(T&& value);
+    /// Toggle horizontal flipping on to the 3d node.
+    void flip_h(double start_time, std::optional<double> end_time);
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    /// Toggle vertical flipping on to the 3d node.
+    void flip_v(const Node3dToggleCommandOptions& options);
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
+    /// Toggle vertical flipping on to the 3d node.
+    void flip_v(double time);
 
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a horizontal-flip parameter command to the 3d node.
-    void flip_h(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(const Node3dParameterCommandOptions& options);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v();
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void flip_v(T&& value);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a vertical-flip parameter command to the 3d node.
-    void flip_v(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    /// Toggle vertical flipping on to the 3d node.
+    void flip_v(double start_time, std::optional<double> end_time);
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
     bool in_screen_bounds(const Node3dBoundsOptions& options);
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time);
+    bool in_screen_bounds(double time, sdk::Vector3 size);
 
     /// Check whether the 3d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds);
-
-    /// Check whether the 3d node's sampled bounds intersect the screen.
-    bool in_screen_bounds(sdk::Vector3 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+    bool in_screen_bounds(double time, sdk::Vector3 size, Node3dBoundsOptions positional_options);
 
     /// Return the 3d node's identity, hierarchy and transform information.
     Json info();
@@ -1405,91 +1330,52 @@ public:
     void move(const Node3dVectorCommandOptions& options);
 
     /// Append a move command to the 3d node.
-    void move();
+    void move(double time, sdk::Vector3 position);
 
     /// Append a move command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move(T&& value);
+    void move(double start_time, std::optional<double> end_time, sdk::Vector3 start_position, std::optional<sdk::Vector3> end_position);
 
     /// Append a move command to the 3d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a move command to the 3d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a move command to the 3d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start);
-
-    /// Append a move command to the 3d node.
-    void move(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end);
+    void move(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_position, std::optional<sdk::Vector3> end_position);
 
     /// Append a horizontal move command to the 3d node.
     void move_x(const Node3dScalarCommandOptions& options);
 
     /// Append a horizontal move command to the 3d node.
-    void move_x();
+    void move_x(double time, double x);
 
     /// Append a horizontal move command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move_x(T&& value);
+    void move_x(double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
 
     /// Append a horizontal move command to the 3d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a horizontal move command to the 3d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a horizontal move command to the 3d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a horizontal move command to the 3d node.
-    void move_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void move_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_x, std::optional<double> end_x);
 
     /// Append a vertical move command to the 3d node.
     void move_y(const Node3dScalarCommandOptions& options);
 
     /// Append a vertical move command to the 3d node.
-    void move_y();
+    void move_y(double time, double y);
 
     /// Append a vertical move command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move_y(T&& value);
+    void move_y(double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
 
     /// Append a vertical move command to the 3d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a vertical move command to the 3d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a vertical move command to the 3d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a vertical move command to the 3d node.
-    void move_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void move_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_y, std::optional<double> end_y);
 
     /// Append a Z-axis move command to the 3d node.
     void move_z(const Node3dScalarCommandOptions& options);
 
     /// Append a Z-axis move command to the 3d node.
-    void move_z();
+    void move_z(double time, double z);
 
     /// Append a Z-axis move command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void move_z(T&& value);
+    void move_z(double start_time, std::optional<double> end_time, double start_z, std::optional<double> end_z);
 
     /// Append a Z-axis move command to the 3d node.
-    void move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Z-axis move command to the 3d node.
-    void move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Z-axis move command to the 3d node.
-    void move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Z-axis move command to the 3d node.
-    void move_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void move_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_z, std::optional<double> end_z);
 
     /// Append a quaternion orientation command to the 3d node.
     void orientation(const Node3dOrientationOptions& options);
-
-    /// Append a quaternion orientation command to the 3d node.
-    void orientation();
 
     /// Append a quaternion orientation command to the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void orientation(T&& value);
@@ -1519,220 +1405,124 @@ public:
     void parameter(const Node3dParameterCommandOptions& options);
 
     /// Append a parameter command to the 3d node.
-    void parameter();
+    void parameter(double time, std::optional<std::string> parameter);
 
     /// Append a parameter command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void parameter(T&& value);
+    void parameter(double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
 
     /// Append a parameter command to the 3d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a parameter command to the 3d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a parameter command to the 3d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter);
-
-    /// Append a parameter command to the 3d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start);
-
-    /// Append a parameter command to the 3d node.
-    void parameter(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<std::string> parameter, std::optional<double> start, std::optional<double> end);
+    void parameter(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<std::string> parameter);
 
     /// Append a rotation command to the 3d node.
     void rotate(const Node3dScalarCommandOptions& options);
 
     /// Append a rotation command to the 3d node.
-    void rotate();
+    void rotate(double time, double rotation);
 
     /// Append a rotation command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate(T&& value);
+    void rotate(double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
     /// Append a rotation command to the 3d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a rotation command to the 3d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a rotation command to the 3d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a rotation command to the 3d node.
-    void rotate(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation, std::optional<double> end_rotation);
 
     /// Append an X-axis rotation command to the 3d node.
     void rotate_x(const Node3dScalarCommandOptions& options);
 
     /// Append an X-axis rotation command to the 3d node.
-    void rotate_x();
+    void rotate_x(double time, double rotation_x);
 
     /// Append an X-axis rotation command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate_x(T&& value);
+    void rotate_x(double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
 
     /// Append an X-axis rotation command to the 3d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis rotation command to the 3d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis rotation command to the 3d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis rotation command to the 3d node.
-    void rotate_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_x, std::optional<double> end_rotation_x);
 
     /// Append a Y-axis rotation command to the 3d node.
     void rotate_y(const Node3dScalarCommandOptions& options);
 
     /// Append a Y-axis rotation command to the 3d node.
-    void rotate_y();
+    void rotate_y(double time, double rotation_y);
 
     /// Append a Y-axis rotation command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate_y(T&& value);
+    void rotate_y(double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
     /// Append a Y-axis rotation command to the 3d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis rotation command to the 3d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis rotation command to the 3d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis rotation command to the 3d node.
-    void rotate_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_y, std::optional<double> end_rotation_y);
 
     /// Append a Z-axis rotation command to the 3d node.
     void rotate_z(const Node3dScalarCommandOptions& options);
 
     /// Append a Z-axis rotation command to the 3d node.
-    void rotate_z();
+    void rotate_z(double time, double rotation_z);
 
     /// Append a Z-axis rotation command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void rotate_z(T&& value);
+    void rotate_z(double start_time, std::optional<double> end_time, double start_rotation_z, std::optional<double> end_rotation_z);
 
     /// Append a Z-axis rotation command to the 3d node.
-    void rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Z-axis rotation command to the 3d node.
-    void rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Z-axis rotation command to the 3d node.
-    void rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Z-axis rotation command to the 3d node.
-    void rotate_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void rotate_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_rotation_z, std::optional<double> end_rotation_z);
 
     /// Append a uniform scale command to the 3d node.
     void scale(const Node3dScalarCommandOptions& options);
 
     /// Append a uniform scale command to the 3d node.
-    void scale();
+    void scale(double time, double scale);
 
     /// Append a uniform scale command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale(T&& value);
+    void scale(double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
 
     /// Append a uniform scale command to the 3d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a uniform scale command to the 3d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a uniform scale command to the 3d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a uniform scale command to the 3d node.
-    void scale(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale, std::optional<double> end_scale);
 
     /// Append a per-axis scale command to the 3d node.
     void scale_vec(const Node3dVectorCommandOptions& options);
 
     /// Append a per-axis scale command to the 3d node.
-    void scale_vec();
+    void scale_vec(double time, sdk::Vector3 scale);
 
     /// Append a per-axis scale command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_vec(T&& value);
+    void scale_vec(double start_time, std::optional<double> end_time, sdk::Vector3 start_scale, std::optional<sdk::Vector3> end_scale);
 
     /// Append a per-axis scale command to the 3d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a per-axis scale command to the 3d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a per-axis scale command to the 3d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start);
-
-    /// Append a per-axis scale command to the 3d node.
-    void scale_vec(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector3> start, std::optional<sdk::Vector3> end);
+    void scale_vec(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, sdk::Vector3 start_scale, std::optional<sdk::Vector3> end_scale);
 
     /// Append an X-axis scale command to the 3d node.
     void scale_x(const Node3dScalarCommandOptions& options);
 
     /// Append an X-axis scale command to the 3d node.
-    void scale_x();
+    void scale_x(double time, double scale_x);
 
     /// Append an X-axis scale command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_x(T&& value);
+    void scale_x(double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
     /// Append an X-axis scale command to the 3d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append an X-axis scale command to the 3d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append an X-axis scale command to the 3d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append an X-axis scale command to the 3d node.
-    void scale_x(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale_x(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_x, std::optional<double> end_scale_x);
 
     /// Append a Y-axis scale command to the 3d node.
     void scale_y(const Node3dScalarCommandOptions& options);
 
     /// Append a Y-axis scale command to the 3d node.
-    void scale_y();
+    void scale_y(double time, double scale_y);
 
     /// Append a Y-axis scale command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_y(T&& value);
+    void scale_y(double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
 
     /// Append a Y-axis scale command to the 3d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Y-axis scale command to the 3d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Y-axis scale command to the 3d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Y-axis scale command to the 3d node.
-    void scale_y(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale_y(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_y, std::optional<double> end_scale_y);
 
     /// Append a Z-axis scale command to the 3d node.
     void scale_z(const Node3dScalarCommandOptions& options);
 
     /// Append a Z-axis scale command to the 3d node.
-    void scale_z();
+    void scale_z(double time, double scale_z);
 
     /// Append a Z-axis scale command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void scale_z(T&& value);
+    void scale_z(double start_time, std::optional<double> end_time, double start_scale_z, std::optional<double> end_scale_z);
 
     /// Append a Z-axis scale command to the 3d node.
-    void scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Append a Z-axis scale command to the 3d node.
-    void scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a Z-axis scale command to the 3d node.
-    void scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start);
-
-    /// Append a Z-axis scale command to the 3d node.
-    void scale_z(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end);
+    void scale_z(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, double start_scale_z, std::optional<double> end_scale_z);
 
     /// Set the 3d node's display name.
     void set_name(const Node3dNameOptions& options);
-
-    /// Set the 3d node's display name.
-    void set_name();
 
     /// Set the 3d node's display name.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> void set_name(T&& value);
@@ -1741,31 +1531,19 @@ public:
     void start_loop_group(const Node3dLoopOptions& options);
 
     /// Start a loop command group on the 3d node.
-    void start_loop_group();
-
-    /// Start a loop command group on the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> void start_loop_group(T&& value);
 
     /// Start a loop command group on the 3d node.
-    void start_loop_group(std::optional<double> count, std::optional<double> start_time);
+    void start_loop_group(std::optional<double> count, Node3dLoopOptions positional_options);
 
     /// Start a trigger command group on the 3d node.
     void start_trigger_group(const Node3dTriggerOptions& options);
 
     /// Start a trigger command group on the 3d node.
-    void start_trigger_group();
-
-    /// Start a trigger command group on the 3d node.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> void start_trigger_group(T&& value);
 
     /// Start a trigger command group on the 3d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group);
-
-    /// Start a trigger command group on the 3d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name);
-
-    /// Start a trigger command group on the 3d node.
-    void start_trigger_group(std::optional<double> end_time, std::optional<int> group, std::optional<std::string> name, std::optional<double> start_time);
+    void start_trigger_group(std::optional<double> end_time, Node3dTriggerOptions positional_options);
 
     /// Sample the 3d node's transform and object state at a time.
     Json state_at(const Object3dStateOptions& options);
@@ -1808,9 +1586,6 @@ public:
     void additive(const Object2dAdditiveOptions& options);
 
     /// Apply an additive-blend command to the 2d sprite.
-    void additive();
-
-    /// Apply an additive-blend command to the 2d sprite.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
 
     /// Apply an additive-blend command to the 2d sprite.
@@ -1828,7 +1603,7 @@ public:
     /// Return whether the 2d sprite is additive at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> bool additive_at(T&& value);
 
-    /// Configure the 2d sprite's state and flags and return its information.
+    /// Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Sprite2dConfigureOptions& options);
 
     /// Return the 2d sprite's depth-of-field fallback information at a time.
@@ -1862,9 +1637,6 @@ public:
     std::string write_osb(const Object2dWriteOsbOptions& options);
 
     /// Write the 2d sprite as .osb text.
-    std::string write_osb();
-
-    /// Write the 2d sprite as .osb text.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
 protected:
@@ -1884,9 +1656,6 @@ public:
     void additive(const Object3dAdditiveOptions& options);
 
     /// Apply an additive-blend command to the 3d sprite.
-    void additive();
-
-    /// Apply an additive-blend command to the 3d sprite.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
 
     /// Apply an additive-blend command to the 3d sprite.
@@ -1904,7 +1673,7 @@ public:
     /// Return whether the 3d sprite is additive at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> bool additive_at(T&& value);
 
-    /// Configure the 3d sprite's state and flags and return its information.
+    /// Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Sprite3dConfigureOptions& options);
 
     /// Return the 3d sprite's depth-of-field fallback information at a time.
@@ -1938,9 +1707,6 @@ public:
     std::string write_osb(const Object3dWriteOsbOptions& options);
 
     /// Write the 3d sprite as .osb text.
-    std::string write_osb();
-
-    /// Write the 3d sprite as .osb text.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
 protected:
@@ -1956,7 +1722,7 @@ public:
     virtual ~Line2dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 2d line's state and geometry and return its information.
+    /// Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Line2dConfigureOptions& options);
 
     /// Sample the 2d line's end point at a time.
@@ -1999,7 +1765,7 @@ public:
     virtual ~Line3dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 3d line's state and geometry and return its information.
+    /// Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Line3dConfigureOptions& options);
 
     /// Sample the 3d line's end point at a time.
@@ -2042,7 +1808,7 @@ public:
     virtual ~Triangle2dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 2d triangle's state and geometry and return its information.
+    /// Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Triangle2dConfigureOptions& options);
 
     /// Return the 2d triangle's identity, sprite, points and bitmap-size information.
@@ -2073,7 +1839,7 @@ public:
     virtual ~Triangle3dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 3d triangle's state and geometry and return its information.
+    /// Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Triangle3dConfigureOptions& options);
 
     /// Return the 3d triangle's identity, sprite, points and bitmap-size information.
@@ -2104,7 +1870,7 @@ public:
     virtual ~Mesh2dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 2d mesh's state and geometry and return its information.
+    /// Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Mesh2dConfigureOptions& options);
 
     /// Return the 2d mesh's faces at a time.
@@ -2135,7 +1901,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Object2dState, T>, int> = 0> Json rotation_flip(T&& value);
 
     /// Flip the rotation of a 2d mesh state.
-    Json rotation_flip(Object2dState state, std::optional<bool> flip);
+    Json rotation_flip(Object2dState state, Mesh2dRotationFlipOptions positional_options);
 
     /// Sample the 2d mesh's full sprite and mesh state at a time.
     Json state_at(const Object2dStateOptions& options);
@@ -2162,7 +1928,7 @@ public:
     virtual ~Mesh3dBase() = 0;
     /// Whether this is a concrete superset client.
     virtual bool is_client_superset() const = 0;
-    /// Configure the 3d mesh's state and geometry and return its information.
+    /// Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Mesh3dConfigureOptions& options);
 
     /// Return the 3d mesh's faces at a time.
@@ -2193,7 +1959,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int> = 0> Json rotation_flip(T&& value);
 
     /// Flip the rotation of a 3d mesh state.
-    Json rotation_flip(Object3dState state, std::optional<bool> flip);
+    Json rotation_flip(Object3dState state, Mesh3dRotationFlipOptions positional_options);
 
     /// Sample the 3d mesh's full sprite and mesh state at a time.
     Json state_at(const Object3dStateOptions& options);
@@ -2232,7 +1998,7 @@ public:
     /// Return the 2d animation's active frame texture path at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json animation_frame_texture_path_at(T&& value);
 
-    /// Configure the 2d animation sprite's state and return its information.
+    /// Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Animation2dConfigureOptions& options);
 
     /// Return the effective end time of the 2d animation sprite.
@@ -2281,7 +2047,7 @@ public:
     /// Return the 3d animation's active frame texture path at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json animation_frame_texture_path_at(T&& value);
 
-    /// Configure the 3d animation sprite's state and return its information.
+    /// Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
     Json configure(const Animation3dConfigureOptions& options);
 
     /// Return the effective end time of the 3d animation sprite.
@@ -2333,16 +2099,10 @@ public:
     bool clear_all_commands(const SpriteClearOptions& options);
 
     /// Remove all commands from the sprite and report whether any were cleared.
-    bool clear_all_commands();
-
-    /// Remove all commands from the sprite and report whether any were cleared.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
 
     /// Remove all commands from the sprite and report whether any were cleared.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Remove all commands from the sprite and report whether any were cleared.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+    bool clear_all_commands(std::optional<bool> clean_cut, SpriteClearOptions positional_options);
 
     /// Clear sprite commands matching a kind, time range or selector.
     bool clear_commands(const SpriteClearCommandsOptions& options);
@@ -2351,13 +2111,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool clear_commands(T&& value);
 
     /// Clear sprite commands matching a kind, time range or selector.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut);
-
-    /// Clear sprite commands matching a kind, time range or selector.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Clear sprite commands matching a kind, time range or selector.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+    bool clear_commands(std::string kind, SpriteClearCommandsOptions positional_options);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
     void command(const CommandOptions& options);
@@ -2390,13 +2144,10 @@ public:
     bool in_screen_bounds(const SpriteBoundsOptions& options);
 
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time);
+    bool in_screen_bounds(double time, sdk::Vector2 size);
 
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds);
-
-    /// Check whether the sprite's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+    bool in_screen_bounds(double time, sdk::Vector2 size, SpriteBoundsOptions positional_options);
 
     /// Return the sprite's identifier, texture, origin and initial state.
     Json info();
@@ -2417,46 +2168,10 @@ public:
     Json set_initial_state(const SpriteInitialStateOptions& options);
 
     /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state();
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
 
     /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
-
-    /// Update the sprite's initial texture, origin, position, transform or flags.
-    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<std::string> texture_path);
+    Json set_initial_state(std::optional<bool> additive, SpriteInitialStateOptions positional_options);
 
     /// Set the sprite's display name.
     void set_name(const SpriteNameOptions& options);
@@ -2482,14 +2197,20 @@ public:
     /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::SpriteState state_at(T&& value);
 
+    /// Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+    Json switch_texture(const SpriteSwitchTextureOptions& options);
+
+    /// Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+    Json switch_texture(double time, std::string texture_path);
+
+    /// Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
+    Json switch_texture(double time, std::string texture_path, std::optional<double> overlap);
+
     /// Return the sprite's effective command time span.
     Json time_range();
 
     /// Write the sprite as .osb text using optional writer settings.
     std::string write_osb(const SpriteWriteOsbOptions& options);
-
-    /// Write the sprite as .osb text using optional writer settings.
-    std::string write_osb();
 
     /// Write the sprite as .osb text using optional writer settings.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
@@ -2601,9 +2322,6 @@ public:
     std::string write_osb(const SampleWriteOsbOptions& options);
 
     /// Write a sample as its .osb line with optional export settings.
-    std::string write_osb();
-
-    /// Write a sample as its .osb line with optional export settings.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int> = 0> std::string write_osb(T&& value);
 
 protected:
@@ -2657,16 +2375,10 @@ public:
     bool clear_all_commands(const GroupClearOptions& options);
 
     /// Remove all transform commands from the group and report whether any were cleared.
-    bool clear_all_commands();
-
-    /// Remove all transform commands from the group and report whether any were cleared.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> bool clear_all_commands(T&& value);
 
     /// Remove all transform commands from the group and report whether any were cleared.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Remove all transform commands from the group and report whether any were cleared.
-    bool clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+    bool clear_all_commands(std::optional<bool> clean_cut, GroupClearOptions positional_options);
 
     /// Clear group transform commands matching a kind or time range.
     bool clear_commands(const GroupClearCommandsOptions& options);
@@ -2675,13 +2387,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool clear_commands(T&& value);
 
     /// Clear group transform commands matching a kind or time range.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut);
-
-    /// Clear group transform commands matching a kind or time range.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time);
-
-    /// Clear group transform commands matching a kind or time range.
-    bool clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time);
+    bool clear_commands(std::string kind, GroupClearCommandsOptions positional_options);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     void command(const GroupCommandOptions& options);
@@ -2743,6 +2449,24 @@ public:
     /// Create a sprite inside this group and return its layer/sprite handle.
     Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(const LayerTextCreateOptions& options);
+
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json create_text(T&& value);
+
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position);
+
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
+
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
+
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
     int discard();
 
@@ -2752,17 +2476,32 @@ public:
     /// Flush zero-duration sprites from the group and return the removed count.
     int flush();
 
+    /// Look up a animation on the group by index.
+    Animation get_animation(const LayerObjectOptions& options);
+
+    /// Look up a animation on the group by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Animation get_animation(T&& value);
+
+    /// Look up a sample on the group by index.
+    Sample get_sample(const LayerObjectOptions& options);
+
+    /// Look up a sample on the group by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Sample get_sample(T&& value);
+
+    /// Look up a sprite (animations excluded) on the group by index.
+    Sprite get_sprite(const LayerObjectOptions& options);
+
+    /// Look up a sprite (animations excluded) on the group by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Sprite get_sprite(T&& value);
+
     /// Check whether the group's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const GroupBoundsOptions& options);
 
     /// Check whether the group's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time);
+    bool in_screen_bounds(double time, sdk::Vector2 size);
 
     /// Check whether the group's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds);
-
-    /// Check whether the group's sampled bounds intersect the screen at a time.
-    bool in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset);
+    bool in_screen_bounds(double time, sdk::Vector2 size, GroupBoundsOptions positional_options);
 
     /// Return the group's recorded depth indexes with their lowest and highest bounds.
     Json indexes();
@@ -2792,34 +2531,10 @@ public:
     sdk::SpriteState set_initial_state(const GroupInitialStateOptions& options);
 
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state();
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> sdk::SpriteState set_initial_state(T&& value);
 
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation);
-
-    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-    sdk::SpriteState set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
+    sdk::SpriteState set_initial_state(std::optional<bool> additive, GroupInitialStateOptions positional_options);
 
     /// Return the sprites directly attached to this group.
     Json sprites();
@@ -2915,6 +2630,24 @@ public:
     /// Create a sprite on a layer or group and return its layer/sprite handle.
     Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(const LayerTextCreateOptions& options);
+
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json create_text(T&& value);
+
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position);
+
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
+
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
+
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     int discard();
 
@@ -2923,6 +2656,24 @@ public:
 
     /// Flush zero-duration sprites from the layer or group and return the removed count.
     int flush();
+
+    /// Look up a animation on the layer by index.
+    Animation get_animation(const LayerObjectOptions& options);
+
+    /// Look up a animation on the layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Animation get_animation(T&& value);
+
+    /// Look up a sample on the layer by index.
+    Sample get_sample(const LayerObjectOptions& options);
+
+    /// Look up a sample on the layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Sample get_sample(T&& value);
+
+    /// Look up a sprite (animations excluded) on the layer by index.
+    Sprite get_sprite(const LayerObjectOptions& options);
+
+    /// Look up a sprite (animations excluded) on the layer by index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Sprite get_sprite(T&& value);
 
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
     Json indexes();
@@ -2978,25 +2729,19 @@ public:
     Json active_context(const GeneratorTimelineInfoOptions& options);
 
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
-    Json active_context();
-
-    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_context(T&& value);
 
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
-    Json active_context(std::optional<double> time, std::optional<int> timeline);
+    Json active_context(std::optional<double> time, GeneratorTimelineInfoOptions positional_options);
 
     /// Select the active timeline at a time: the active-command timeline with the largest index.
     Json active_timeline(const GeneratorTimelineInfoOptions& options);
 
     /// Select the active timeline at a time: the active-command timeline with the largest index.
-    Json active_timeline();
-
-    /// Select the active timeline at a time: the active-command timeline with the largest index.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_timeline(T&& value);
 
     /// Select the active timeline at a time: the active-command timeline with the largest index.
-    Json active_timeline(std::optional<double> time, std::optional<int> timeline);
+    Json active_timeline(std::optional<double> time, GeneratorTimelineInfoOptions positional_options);
 
     /// Register a project-relative path as a generator dependency for host watching.
     void add_dependency(const PathOptions& options);
@@ -3011,13 +2756,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> Json assign_difficulty(T&& value);
 
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset);
-
-    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select);
-
-    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-    Json assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select, std::optional<int> timeline);
+    Json assign_difficulty(BeatmapModel beatmap, GeneratorAssignDifficultyOptions positional_options);
 
     /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
     Json assign_mapset(const GeneratorAssignMapsetOptions& options);
@@ -3026,10 +2765,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Mapset, T>, int> = 0> Json assign_mapset(T&& value);
 
     /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-    Json assign_mapset(Mapset mapset, std::optional<bool> select);
-
-    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-    Json assign_mapset(Mapset mapset, std::optional<bool> select, std::optional<int> timeline);
+    Json assign_mapset(Mapset mapset, GeneratorAssignMapsetOptions positional_options);
 
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration();
@@ -3065,37 +2801,10 @@ public:
     Json configure_context(const GeneratorContextOptions& options);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context();
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_context(T&& value);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder);
-
-    /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width);
+    Json configure_context(std::optional<std::string> base_name, GeneratorContextOptions positional_options);
 
     /// Return the generator context metadata, log and tracked dependencies.
     Json context_info();
@@ -3109,54 +2818,6 @@ public:
     /// Return all control points from the loaded beatmap.
     Json control_points();
 
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(const Sprite2dCreateOptions& options);
-
-    /// Create a 2D animation object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation2d create_animation2d(T&& value);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a 2D animation object value.
-    Animation2d create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(const Sprite3dCreateOptions& options);
-
-    /// Create a 3D animation object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation3d create_animation3d(T&& value);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a 3D animation object value.
-    Animation3d create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
-
     /// Create an audio client bound to this generator's runtime.
     Audio create_audio();
 
@@ -3164,241 +2825,43 @@ public:
     Beatmap create_beatmap(const BeatmapCreateOptions& options);
 
     /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap();
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Beatmap create_beatmap(T&& value);
 
     /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points, std::optional<std::string> title);
-
-    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
-    Beatmap create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points, std::optional<std::string> title, std::optional<std::string> version);
+    Beatmap create_beatmap(std::optional<double> approach_rate, BeatmapCreateOptions positional_options);
 
     /// Create an empty 2D camera value for use in a world.
     Camera2d create_camera2d(const GeneratorCamera2dCreateOptions& options);
 
     /// Create an empty 2D camera value for use in a world.
-    Camera2d create_camera2d();
-
-    /// Create an empty 2D camera value for use in a world.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d create_camera2d(T&& value);
 
     /// Create an empty 2D camera value for use in a world.
-    Camera2d create_camera2d(std::optional<int> index, std::optional<std::string> name);
+    Camera2d create_camera2d(std::optional<int> index, GeneratorCamera2dCreateOptions positional_options);
 
     /// Create an empty 3D camera value for use in a world.
     Camera3d create_camera3d(const GeneratorCamera3dCreateOptions& options);
 
     /// Create an empty 3D camera value for use in a world.
-    Camera3d create_camera3d();
-
-    /// Create an empty 3D camera value for use in a world.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d create_camera3d(T&& value);
 
     /// Create an empty 3D camera value for use in a world.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind);
-
-    /// Create an empty 3D camera value for use in a world.
-    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
+    Camera3d create_camera3d(std::optional<int> index, GeneratorCamera3dCreateOptions positional_options);
 
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     ControlPoint create_control_point(const ControlPointCreateOptions& options);
 
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point();
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> ControlPoint create_control_point(T&& value);
 
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time, std::optional<bool> timing_change);
-
-    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
-    ControlPoint create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time, std::optional<bool> timing_change, std::optional<double> volume);
+    ControlPoint create_control_point(std::optional<double> beat_duration, ControlPointCreateOptions positional_options);
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
     Group create_group(const LayerHandleOptions& options);
 
-    /// Create a 2D line object value.
-    Line2d create_line2d(const Line2dCreateOptions& options);
-
-    /// Create a 2D line object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line2d create_line2d(T&& value);
-
-    /// Create a 2D line object value.
-    Line2d create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 2D line object value.
-    Line2d create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D line object value.
-    Line2d create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-    /// Create a 3D line object value.
-    Line3d create_line3d(const Line3dCreateOptions& options);
-
-    /// Create a 3D line object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line3d(T&& value);
-
-    /// Create a 3D line object value.
-    Line3d create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 3D line object value.
-    Line3d create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 3D line object value.
-    Line3d create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(const Line3dExCreateOptions& options);
-
-    /// Create an extended 3D line object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line3d_ex(T&& value);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin);
-
-    /// Create an extended 3D line object value.
-    Line3d create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness);
-
-    /// Create a 2D mesh object value.
-    Mesh2d create_mesh2d(const Mesh2dCreateOptions& options);
-
-    /// Create a 2D mesh object value.
-    Mesh2d create_mesh2d();
-
-    /// Create a 2D mesh object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> Mesh2d create_mesh2d(T&& value);
-
-    /// Create a 2D mesh object value.
-    Mesh2d create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 2D mesh object value.
-    Mesh2d create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D mesh object value.
-    Mesh2d create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
-
-    /// Create a 3D mesh object value.
-    Mesh3d create_mesh3d(const Mesh3dCreateOptions& options);
-
-    /// Create a 3D mesh object value.
-    Mesh3d create_mesh3d();
-
-    /// Create a 3D mesh object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Mesh3d create_mesh3d(T&& value);
-
     /// Create an empty 2D group node with an optional layer and name.
     Node2d create_node2d(const Node2dCreateOptions& options);
-
-    /// Create an empty 2D group node with an optional layer and name.
-    Node2d create_node2d();
 
     /// Create an empty 2D group node with an optional layer and name.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node2d create_node2d(T&& value);
@@ -3410,9 +2873,6 @@ public:
     Node3d create_node3d(const Node3dCreateOptions& options);
 
     /// Create an empty 3D group node with an optional layer and name.
-    Node3d create_node3d();
-
-    /// Create an empty 3D group node with an optional layer and name.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node3d create_node3d(T&& value);
 
     /// Create an empty 3D group node with an optional layer and name.
@@ -3420,9 +2880,6 @@ public:
 
     /// Create an empty 2D object value.
     Object2d create_object2d(const Node2dCreateOptions& options);
-
-    /// Create an empty 2D object value.
-    Object2d create_object2d();
 
     /// Create an empty 2D object value.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Object2d create_object2d(T&& value);
@@ -3434,9 +2891,6 @@ public:
     Object3d create_object3d(const Node3dCreateOptions& options);
 
     /// Create an empty 3D object value.
-    Object3d create_object3d();
-
-    /// Create an empty 3D object value.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Object3d create_object3d(T&& value);
 
     /// Create an empty 3D object value.
@@ -3446,169 +2900,55 @@ public:
     Scene2d create_scene2d(const SceneCreateOptions& options);
 
     /// Create an empty 2D scene value for building a baked storyboard.
-    Scene2d create_scene2d();
-
-    /// Create an empty 2D scene value for building a baked storyboard.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Scene2d create_scene2d(T&& value);
 
     /// Create an empty 2D scene value for building a baked storyboard.
-    Scene2d create_scene2d(std::optional<int> index, std::optional<std::string> name);
+    Scene2d create_scene2d(std::optional<int> index, SceneCreateOptions positional_options);
 
     /// Create an empty 3D scene value for building a baked storyboard.
     Scene3d create_scene3d(const SceneCreateOptions& options);
 
     /// Create an empty 3D scene value for building a baked storyboard.
-    Scene3d create_scene3d();
-
-    /// Create an empty 3D scene value for building a baked storyboard.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Scene3d create_scene3d(T&& value);
 
     /// Create an empty 3D scene value for building a baked storyboard.
-    Scene3d create_scene3d(std::optional<int> index, std::optional<std::string> name);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(const Sprite2dCreateOptions& options);
-
-    /// Create a 2D sprite object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite2d create_sprite2d(T&& value);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a 2D sprite object value.
-    Sprite2d create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(const Sprite3dCreateOptions& options);
-
-    /// Create a 3D sprite object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite3d create_sprite3d(T&& value);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
-
-    /// Create a 3D sprite object value.
-    Sprite3d create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
+    Scene3d create_scene3d(std::optional<int> index, SceneCreateOptions positional_options);
 
     /// Create a timeline context and append it to the runtime's world when one exists.
     Json create_timeline(const GeneratorTimelineCreateOptions& options);
 
     /// Create a timeline context and append it to the runtime's world when one exists.
-    Json create_timeline();
-
-    /// Create a timeline context and append it to the runtime's world when one exists.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_timeline(T&& value);
 
     /// Create a timeline context and append it to the runtime's world when one exists.
-    Json create_timeline(std::optional<int> index, std::optional<std::string> name);
+    Json create_timeline(std::optional<int> index, GeneratorTimelineCreateOptions positional_options);
 
-    /// Create a 2D triangle object value.
-    Triangle2d create_triangle2d(const Triangle2dCreateOptions& options);
-
-    /// Create a 2D triangle object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle2d create_triangle2d(T&& value);
-
-    /// Create a 2D triangle object value.
-    Triangle2d create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 2D triangle object value.
-    Triangle2d create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D triangle object value.
-    Triangle2d create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-    /// Create a 3D triangle object value.
-    Triangle3d create_triangle3d(const Triangle3dCreateOptions& options);
-
-    /// Create a 3D triangle object value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle3d create_triangle3d(T&& value);
-
-    /// Create a 3D triangle object value.
-    Triangle3d create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 3D triangle object value.
-    Triangle3d create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 3D triangle object value.
-    Triangle3d create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
     World create_world(const WorldCreateOptions& options);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world();
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World create_world(T&& value);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
+    World create_world(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+    World2d create_world2d(const WorldCreateOptions& options);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World2d create_world2d(T&& value);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
+    World2d create_world2d(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+    World3d create_world3d(const WorldCreateOptions& options);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World3d create_world3d(T&& value);
 
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
-
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    World create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
+    /// Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
+    World3d create_world3d(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
 
     /// Build and return the storyboard model authored through the generator runtime.
     virtual Json generate();
@@ -3618,12 +2958,6 @@ public:
 
     /// Bake a 2D or 3D scene into a storyboard model.
     template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int> = 0> Json generate_scene(T&& value);
-
-    /// Find an animation object in the generator's 2d scene by index or name.
-    Animation2d get_animation2d();
-
-    /// Find an animation object in the generator's 3d scene by index or name.
-    Animation3d get_animation3d();
 
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
     Beatmap get_beatmap(const BeatmapNameOptions& options);
@@ -3653,55 +2987,49 @@ public:
     Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing);
 
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values);
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff);
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier);
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path);
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels);
-
-    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch);
+    Json get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, GetFftOptions positional_options);
 
     /// Return the dominant or custom FFT frequency for the loaded audio.
     double get_fft_frequency(const FftFrequencyOptions& options);
 
     /// Return the dominant or custom FFT frequency for the loaded audio.
-    double get_fft_frequency();
-
-    /// Return the dominant or custom FFT frequency for the loaded audio.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> double get_fft_frequency(T&& value);
 
     /// Return the dominant or custom FFT frequency for the loaded audio.
-    double get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path);
+    double get_fft_frequency(std::optional<double> custom_frequency, FftFrequencyOptions positional_options);
 
     /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     Layer get_layer(const LayerHandleOptions& options);
 
-    /// Find a line object in the generator's 2d scene by index or name.
-    Line2d get_line2d();
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(const LayerHandleOptions& options);
 
-    /// Find a line object in the generator's 3d scene by index or name.
-    Line3d get_line3d();
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer2d get_layer2d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+    Layer2d get_layer2d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(const LayerHandleOptions& options);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Layer3d get_layer3d(T&& value);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer);
+
+    /// Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+    Layer3d get_layer3d(std::optional<std::string> name, std::optional<sdk::OsbLayer> osb_layer, LayerHandleOptions positional_options);
 
     /// Read image dimensions from a path relative to the mapset root.
     Json get_mapset_bitmap(const PathOptions& options);
 
     /// Read image dimensions from a path relative to the mapset root.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json get_mapset_bitmap(T&& value);
-
-    /// Find a mesh object in the generator's 2d scene by index or name.
-    Mesh2d get_mesh2d();
-
-    /// Find a mesh object in the generator's 3d scene by index or name.
-    Mesh3d get_mesh3d();
 
     /// Find a object object in the generator's 2d scene by index or name.
     Object2d get_object2d();
@@ -3715,25 +3043,13 @@ public:
     /// Read image dimensions from a path relative to the project root.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json get_project_bitmap(T&& value);
 
-    /// Find a sprite object in the generator's 2d scene by index or name.
-    Sprite2d get_sprite2d();
-
-    /// Find a sprite object in the generator's 3d scene by index or name.
-    Sprite3d get_sprite3d();
-
-    /// Find a triangle object in the generator's 2d scene by index or name.
-    Triangle2d get_triangle2d();
-
-    /// Find a triangle object in the generator's 3d scene by index or name.
-    Triangle3d get_triangle3d();
-
     /// Return the hit objects from the loaded beatmap.
     Json hit_objects();
 
-    /// Import .osb storyboard text into the active storyboard and return its sprite count.
-    int import_osb(const TextRequestOptions& options);
+    /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+    int import_osb(const PathOptions& options);
 
-    /// Import .osb storyboard text into the active storyboard and return its sprite count.
+    /// Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> int import_osb(T&& value);
 
     /// Return whether a path is registered as a generator dependency.
@@ -3779,13 +3095,13 @@ public:
     double random(const RandomOptions& options);
 
     /// Return a deterministic random number in the requested range.
-    double random(double max, double min);
+    double random(double min, double max);
 
     /// Return a deterministic random 64-bit integer in the requested range.
     Json random_int(const RandomIntOptions& options);
 
     /// Return a deterministic random 64-bit integer in the requested range.
-    Json random_int(int max, int min);
+    Json random_int(int min, int max);
 
     /// Return the current deterministic RNG seed.
     Json random_seed();
@@ -3827,10 +3143,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool select_difficulty(T&& value);
 
     /// Switch the active .osu difficulty of a runtime timeline context by name.
-    bool select_difficulty(std::string difficulty, std::optional<std::string> mapset);
-
-    /// Switch the active .osu difficulty of a runtime timeline context by name.
-    bool select_difficulty(std::string difficulty, std::optional<std::string> mapset, std::optional<int> timeline);
+    bool select_difficulty(std::string difficulty, GeneratorSelectDifficultyOptions positional_options);
 
     /// Switch the active mapset of a runtime timeline context by name.
     bool select_mapset(const GeneratorSelectMapsetOptions& options);
@@ -3839,19 +3152,16 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> bool select_mapset(T&& value);
 
     /// Switch the active mapset of a runtime timeline context by name.
-    bool select_mapset(std::string name, std::optional<int> timeline);
+    bool select_mapset(std::string name, GeneratorSelectMapsetOptions positional_options);
 
     /// Select the active timeline context by index or name for generator context queries.
     bool select_timeline(const GeneratorTimelineSelectOptions& options);
 
     /// Select the active timeline context by index or name for generator context queries.
-    bool select_timeline();
-
-    /// Select the active timeline context by index or name for generator context queries.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> bool select_timeline(T&& value);
 
     /// Select the active timeline context by index or name for generator context queries.
-    bool select_timeline(std::optional<int> index, std::optional<std::string> name);
+    bool select_timeline(std::optional<int> index, GeneratorTimelineSelectOptions positional_options);
 
     /// Replace the generator log text.
     void set_log(const TextRequestOptions& options);
@@ -3878,7 +3188,7 @@ public:
     Json timing_ticks(const TimingTickSpanOptions& options);
 
     /// Generate timing ticks over a span using the loaded beatmap.
-    Json timing_ticks(double end_time, int snap_divisor, double start_time);
+    Json timing_ticks(double start_time, double end_time, int snap_divisor);
 
     /// Return the runtime's single world, or null when no world has been created yet.
     Json world();

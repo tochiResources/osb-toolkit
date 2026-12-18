@@ -152,7 +152,7 @@ func (c *object3dBase) AnchorZAt(ctx context.Context, options osbClient.Object3d
 //
 // returns: Apply a color command to the 2D (3D) object and its descendants.
 func (c *object3dBase) Color(ctx context.Context, options osbClient.Object3dColorOptions) (*http.Response, error) {
-	body := osb.NewObject3dColorRequest()
+	body := osb.NewObject3dColorRequest(options.StartTime)
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
@@ -170,9 +170,6 @@ func (c *object3dBase) Color(ctx context.Context, options osbClient.Object3dColo
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Color(ctx).Object3dColorRequest(*body).Execute()
 	return resp, err
@@ -201,7 +198,7 @@ func (c *object3dBase) ColorAt(ctx context.Context, options osbClient.Object3dTi
 //
 // returns: Apply a color-HSB command to the 2D (3D) object and its descendants.
 func (c *object3dBase) ColorHsb(ctx context.Context, options osbClient.Object3dColorOptions) (*http.Response, error) {
-	body := osb.NewObject3dColorRequest()
+	body := osb.NewObject3dColorRequest(options.StartTime)
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
@@ -219,9 +216,6 @@ func (c *object3dBase) ColorHsb(ctx context.Context, options osbClient.Object3dC
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ColorHsb(ctx).Object3dColorRequest(*body).Execute()
 	return resp, err
@@ -243,12 +237,12 @@ func (c *object3dBase) ColorHsbAt(ctx context.Context, options osbClient.Object3
 	return &result, resp, nil
 }
 
-// Configure: Configure the 2D (3D) object's state, flags and children and return its information.
+// Configure: Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D object's initial state and flags.
+// options: Set a 3D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 //
-// returns: Configure the 2D (3D) object's state, flags and children and return its information.
+// returns: Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Object3dInfo, *http.Response, error) {
 	body := osb.NewObject3dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
@@ -288,7 +282,7 @@ func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3d
 //
 // returns: Apply an opacity fade command to the 2D (3D) object and its descendants.
 func (c *object3dBase) Fade(ctx context.Context, options osbClient.Object3dFadeOptions) (*http.Response, error) {
-	body := osb.NewObject3dFadeRequest()
+	body := osb.NewObject3dFadeRequest(options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -306,9 +300,6 @@ func (c *object3dBase) Fade(ctx context.Context, options osbClient.Object3dFadeO
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Fade(ctx).Object3dFadeRequest(*body).Execute()
 	return resp, err

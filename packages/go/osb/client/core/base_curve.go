@@ -203,6 +203,17 @@ func (c curveBase) Sample(ctx context.Context, options osbClient.CurveSampleOpti
 	return c.api().Sample(ctx).CurveSampleRequest(*body).Execute()
 }
 
+// Simplify: Simplify a polyline with Douglas-Peucker tolerance.
+//
+// ctx: The request context.
+// options: A Douglas-Peucker simplification request.
+//
+// returns: The simplified polyline
+func (c curveBase) Simplify(ctx context.Context, options osbClient.SimplifyOptions) (*osb.PointListResult, *http.Response, error) {
+	body := osb.NewSimplifyRequest(options.Points, options.Tolerance)
+	return c.api().Simplify(ctx).SimplifyRequest(*body).Execute()
+}
+
 // Stroke: Build the closed outline of a stroked polyline with the given width.
 //
 // ctx: The request context.

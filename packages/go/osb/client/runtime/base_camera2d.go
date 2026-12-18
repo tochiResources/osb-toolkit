@@ -89,17 +89,14 @@ func (c *camera2dBase) ColorAt(ctx context.Context, options osbClient.Camera2dTi
 	return &result, resp, nil
 }
 
-// Configure: Configure the 2d camera's state and return its information.
+// Configure: Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D camera node's state and flags.
+// options: Set a 2D camera's static configuration.
 //
-// returns: Configure the 2d camera's state and return its information.
+// returns: Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2dConfigureOptions) (*osb.Camera2dInfo, *http.Response, error) {
 	body := osb.NewCamera2dConfigureRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -111,12 +108,6 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -133,20 +124,8 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	return c.api.Configure(ctx).Camera2dConfigureRequest(*body).Execute()
 }

@@ -44,12 +44,12 @@ public final class EasingAmplifyBezierOptions {
     /**
      * Creates options for `EasingAmplifyBezierOptions` with positional values.
      */
-    public EasingAmplifyBezierOptions(Double t, Double x1, Double x2, Double y1, Double y2) {
-        java.util.Objects.requireNonNull(t, "t");
+    public EasingAmplifyBezierOptions(Double x1, Double y1, Double x2, Double y2, Double t) {
         java.util.Objects.requireNonNull(x1, "x1");
-        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y2, "y2");
+        java.util.Objects.requireNonNull(t, "t");
         this.amount = null;
         this.t = t;
         this.x1 = x1;
@@ -61,12 +61,12 @@ public final class EasingAmplifyBezierOptions {
     /**
      * Creates options for `EasingAmplifyBezierOptions` with positional values.
      */
-    public EasingAmplifyBezierOptions(Double t, Double x1, Double x2, Double y1, Double y2, Double amount) {
-        java.util.Objects.requireNonNull(t, "t");
+    public EasingAmplifyBezierOptions(Double x1, Double y1, Double x2, Double y2, Double t, Double amount) {
         java.util.Objects.requireNonNull(x1, "x1");
-        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y2, "y2");
+        java.util.Objects.requireNonNull(t, "t");
         this.amount = amount;
         this.t = t;
         this.x1 = x1;

@@ -29,10 +29,10 @@ public final class TimingTickSpanOptions {
     /**
      * Creates options for `TimingTickSpanOptions` with positional values.
      */
-    public TimingTickSpanOptions(Double endTime, Integer snapDivisor, Double startTime) {
+    public TimingTickSpanOptions(Double startTime, Double endTime, Integer snapDivisor) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         java.util.Objects.requireNonNull(endTime, "endTime");
         java.util.Objects.requireNonNull(snapDivisor, "snapDivisor");
-        java.util.Objects.requireNonNull(startTime, "startTime");
         this.endTime = endTime;
         this.snapDivisor = snapDivisor;
         this.startTime = startTime;

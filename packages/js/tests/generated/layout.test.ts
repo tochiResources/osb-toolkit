@@ -139,7 +139,8 @@ describe('generated SDK package and category layout', () => {
   it('puts stateless classes under libraries, runtime classes under runtime, and organizes by category', () => {
     for (const tag of contractTags) {
       const segments = clientSegmentsFor(tag);
-      expect(segments.length).toBeGreaterThanOrEqual(2);
+      // Single-class category folders are flattened into their section.
+      expect(segments.length).toBeGreaterThanOrEqual(1);
       if (isRuntimeTag(tag)) {
         expect(segments[0], tag).toBe('runtime');
       } else if (segments[0] !== 'core') {
@@ -159,7 +160,8 @@ describe('generated SDK package and category layout', () => {
     expect(clientSegmentsFor('Generator')[0]).toBe('runtime');
     expect(clientSegmentsFor('Generator')[1]).toBe('storyboard');
     expect(clientSegmentsFor('Audio')[0]).toBe('runtime');
-    expect(clientSegmentsFor('Audio')[1]).toBe('audio');
+    // Single-class category folders (here `audio`) are flattened into the section.
+    expect(clientSegmentsFor('Audio')).toEqual(['runtime']);
     expect(clientSegmentsFor('Engine')[0]).toBe('core');
     expect(clientSegmentsFor('Origin')[0]).toBe('core');
     expect(clientSegmentsFor('Origin')[1]).toBe('storyboarding');
@@ -183,6 +185,13 @@ describe('generated SDK package and category layout', () => {
       'Beatmap',
       'ControlPoint',
       'World',
+      'World2d',
+      'World3d',
+      'Layer2d',
+      'Layer3d',
+      'StoryboardObjectGenerator',
+      'StoryboardObjectScene2d',
+      'StoryboardObjectScene3d',
       'Object2d',
       'Object3d',
       'Node2d',

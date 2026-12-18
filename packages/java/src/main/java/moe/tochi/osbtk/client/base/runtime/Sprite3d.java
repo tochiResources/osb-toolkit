@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Sprite3dAPI;
-import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.ExportSettings;
@@ -21,7 +20,6 @@ import moe.tochi.osbtk.model.Sprite3dConfigureRequest;
 import moe.tochi.osbtk.model.Sprite3dInfo;
 import moe.tochi.osbtk.model.Sprite3dState;
 import moe.tochi.osbtk.model.Vector3;
-import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.Object3dAdditiveOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.Object3dTimeOptions;
@@ -262,18 +260,15 @@ public abstract class Sprite3d extends Node3d implements AutoCloseable {
     }
 
     /**
-     * Configure the 3d sprite's state and flags and return its information.
+     * Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @param options Update a 3D sprite's state, flags and texture.
+     * @param options Set a 3D sprite's static configuration (the node configuration plus its texture).
      *
-     * @return Configure the 3d sprite's state and flags and return its information.
+     * @return Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     public moe.tochi.osbtk.model.Sprite3dInfo configure(Sprite3dConfigureOptions options) throws ApiException {
         return api.configure(new Sprite3dConfigureRequest()
-            .additive(options.additive)
-            .color(options.color)
             .commandSplitThreshold(options.commandSplitThreshold)
-            .dimensions(options.dimensions)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
@@ -282,16 +277,8 @@ public abstract class Sprite3d extends Node3d implements AutoCloseable {
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .opacity(options.opacity)
-            .orientation(options.orientation)
             .origin(options.origin)
             .pivot(options.pivot)
-            .position(options.position)
-            .rotation(options.rotation)
-            .rotationX(options.rotationX)
-            .rotationY(options.rotationY)
-            .rotationZ(options.rotationZ)
-            .scale(options.scale)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)
             .texturePath(options.texturePath)

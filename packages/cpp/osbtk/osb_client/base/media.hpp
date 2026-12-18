@@ -33,37 +33,16 @@ public:
     static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf);
 
     /// Encode an image sequence into a video file and return its media metadata.
-    static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf, std::optional<sdk::PixelFormat> pixel_format);
+    static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf, EncodeVideoOptions positional_options);
 
     /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(const StoryboardVideoOptions& options);
+    static Json export_storyboard_video(const StoryboardVideoOptions& options);
 
     /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width);
+    static Json export_storyboard_video(std::string text, std::string resource_dir, std::string output, int width, int height);
 
     /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y);
-
-    /// Render storyboard text or a model into a video file and return its media metadata.
-    static Json export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start);
+    static Json export_storyboard_video(std::string text, std::string resource_dir, std::string output, int width, int height, StoryboardVideoOptions positional_options);
 
     /// Extract the audio track from a media file to the requested output path.
     static void extract_audio(const ExtractAudioOptions& options);
@@ -78,25 +57,7 @@ public:
     static Json extract_frames(std::string input, std::string output_dir);
 
     /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start);
-
-    /// Extract image frames from a video file and return the frame count.
-    static Json extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start, std::optional<int> width);
+    static Json extract_frames(std::string input, std::string output_dir, ExtractFramesOptions positional_options);
 
     /// Read a media file's container, stream and duration metadata.
     static Json info(const PathOptions& options);

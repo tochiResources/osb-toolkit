@@ -30,10 +30,10 @@ public final class ImageProcessOptions {
     /**
      * Creates options for `ImageProcessOptions` with positional values.
      */
-    public ImageProcessOptions(ImageOptions options, String output, String path) {
-        java.util.Objects.requireNonNull(options, "options");
-        java.util.Objects.requireNonNull(output, "output");
+    public ImageProcessOptions(String path, String output, ImageOptions options) {
         java.util.Objects.requireNonNull(path, "path");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(options, "options");
         this.options = options;
         this.output = output;
         this.path = path;

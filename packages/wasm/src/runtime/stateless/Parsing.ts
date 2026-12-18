@@ -8,27 +8,6 @@ import { invoke } from '../wasm.js';
  */
 export class Parsing {
   /**
-   * Serialize a beatmap model back to .osu text.
-   */
-  static exportOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.exportOsu' });
-  }
-
-  /**
-   * Pack the listed files into an .osz archive and return its manifest.
-   */
-  static exportOsz(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.exportOsz' });
-  }
-
-  /**
-   * Extract an .osz archive into a directory and return its manifest.
-   */
-  static importOsz(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.importOsz' });
-  }
-
-  /**
    * Parse a glTF binary or text mesh into a 3D mesh node.
    */
   static parseGltf(request: StatelessRequest = {}): Json {
@@ -57,23 +36,9 @@ export class Parsing {
   }
 
   /**
-   * Parse a .osu beatmap file into the typed beatmap model.
-   */
-  static parseOsuFile(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseOsuFile' });
-  }
-
-  /**
    * Parse binary or text STL mesh data into a 3D mesh node.
    */
   static parseStl(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Parsing.parseStl' });
-  }
-
-  /**
-   * Simplify a polyline with Douglas-Peucker tolerance.
-   */
-  static simplify(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.simplify' });
   }
 }

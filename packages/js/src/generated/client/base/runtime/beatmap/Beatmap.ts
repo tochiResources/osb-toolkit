@@ -60,10 +60,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beat duration at the time
      */
-    async beatDurationAt(optionsOrTime?: BeatmapTimeOptions | number): Promise<number> {
-        const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as BeatmapTimeOptions);
+    async beatDurationAt(...args: unknown[]): Promise<number> {
+        const options: BeatmapTimeOptions =
+            args.length === 1 && isBeatmapTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as BeatmapTimeOptions)
+            : (() => {
+                  throw new TypeError(`beatDurationAt: unsupported arguments`);
+              })();
         return (await new BeatmapAPI(this.configuration).beatDurationAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['beatDurationAt']>[0])).value;
     }
 
@@ -90,10 +95,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The BPM at the time
      */
-    async bpmAt(optionsOrTime?: BeatmapTimeOptions | number): Promise<number> {
-        const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as BeatmapTimeOptions);
+    async bpmAt(...args: unknown[]): Promise<number> {
+        const options: BeatmapTimeOptions =
+            args.length === 1 && isBeatmapTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as BeatmapTimeOptions)
+            : (() => {
+                  throw new TypeError(`bpmAt: unsupported arguments`);
+              })();
         return (await new BeatmapAPI(this.configuration).bpmAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['bpmAt']>[0])).value;
     }
 
@@ -120,10 +130,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The active control point, if any
      */
-    async controlPointAt(optionsOrTime?: BeatmapTimeOptions | number): Promise<OptionalControlPointResult> {
-        const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as BeatmapTimeOptions);
+    async controlPointAt(...args: unknown[]): Promise<OptionalControlPointResult> {
+        const options: BeatmapTimeOptions =
+            args.length === 1 && isBeatmapTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as BeatmapTimeOptions)
+            : (() => {
+                  throw new TypeError(`controlPointAt: unsupported arguments`);
+              })();
         return new BeatmapAPI(this.configuration).controlPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['controlPointAt']>[0]);
     }
 
@@ -140,13 +155,13 @@ export abstract class Beatmap implements Disposable {
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param difficulty The difficulty setting value in `0..=10`.
-     * @param max The output value at difficulty `10`.
-     * @param mid The output value at difficulty `5`.
      * @param min The output value at difficulty `0`.
+     * @param mid The output value at difficulty `5`.
+     * @param max The output value at difficulty `10`.
      *
      * @returns The scaled difficulty value
      */
-    async difficultyRange(difficulty: number, max: number, mid: number, min: number): Promise<number>;
+    async difficultyRange(difficulty: number, min: number, mid: number, max: number): Promise<number>;
     /**
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
@@ -162,10 +177,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The scaled difficulty value
      */
-    async difficultyRange(optionsOrDifficulty?: DifficultyRangeOptions | number, max?: number, mid?: number, min?: number): Promise<number> {
-        const options: DifficultyRangeOptions = isDifficultyRangeOptions(optionsOrDifficulty)
-            ? optionsOrDifficulty
-            : ({ difficulty: optionsOrDifficulty, max: max, mid: mid, min: min } as DifficultyRangeOptions);
+    async difficultyRange(...args: unknown[]): Promise<number> {
+        const options: DifficultyRangeOptions =
+            args.length === 1 && isDifficultyRangeOptions(args[0])
+            ? args[0]
+            : args.length === 4
+            ? ({ difficulty: args[0], min: args[1], mid: args[2], max: args[3] } as DifficultyRangeOptions)
+            : (() => {
+                  throw new TypeError(`difficultyRange: unsupported arguments`);
+              })();
         return (await new BeatmapAPI(this.configuration).difficultyRange(options)).value;
     }
 
@@ -220,10 +240,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The active red timing point
      */
-    async timingPointAt(optionsOrTime?: BeatmapTimeOptions | number): Promise<ControlPoint> {
-        const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as BeatmapTimeOptions);
+    async timingPointAt(...args: unknown[]): Promise<ControlPoint> {
+        const options: BeatmapTimeOptions =
+            args.length === 1 && isBeatmapTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as BeatmapTimeOptions)
+            : (() => {
+                  throw new TypeError(`timingPointAt: unsupported arguments`);
+              })();
         const value = await new BeatmapAPI(this.configuration).timingPointAt({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingPointAt']>[0]);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
@@ -240,13 +265,13 @@ export abstract class Beatmap implements Disposable {
     /**
      * Generate snap ticks across a time range using the beatmap's timing points.
      *
+     * @param startTime The range start time in milliseconds.
      * @param endTime The range end time in milliseconds.
      * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
-     * @param startTime The range start time in milliseconds.
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(endTime: number, snapDivisor: number, startTime: number): Promise<TimingTicksResult>;
+    async timingTicks(startTime: number, endTime: number, snapDivisor: number): Promise<TimingTicksResult>;
     /**
      * Generate snap ticks across a time range using the beatmap's timing points.
      *
@@ -262,10 +287,15 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(optionsOrEndTime?: TimingTickOptions | number, snapDivisor?: number, startTime?: number): Promise<TimingTicksResult> {
-        const options: TimingTickOptions = isTimingTickOptions(optionsOrEndTime)
-            ? optionsOrEndTime
-            : ({ endTime: optionsOrEndTime, snapDivisor: snapDivisor, startTime: startTime } as TimingTickOptions);
+    async timingTicks(...args: unknown[]): Promise<TimingTicksResult> {
+        const options: TimingTickOptions =
+            args.length === 1 && isTimingTickOptions(args[0])
+            ? args[0]
+            : args.length === 3
+            ? ({ startTime: args[0], endTime: args[1], snapDivisor: args[2] } as TimingTickOptions)
+            : (() => {
+                  throw new TypeError(`timingTicks: unsupported arguments`);
+              })();
         return new BeatmapAPI(this.configuration).timingTicks({ ...options, beatmap: this.value } as Parameters<BeatmapAPI['timingTicks']>[0]);
     }
 

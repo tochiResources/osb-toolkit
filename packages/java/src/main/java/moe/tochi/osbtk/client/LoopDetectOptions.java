@@ -35,10 +35,10 @@ public final class LoopDetectOptions {
     /**
      * Creates options for `LoopDetectOptions` with positional values.
      */
-    public LoopDetectOptions(Double maxPeriod, Double minPeriod, List<LoopSample> samples, Double tolerance) {
-        java.util.Objects.requireNonNull(maxPeriod, "maxPeriod");
-        java.util.Objects.requireNonNull(minPeriod, "minPeriod");
+    public LoopDetectOptions(List<LoopSample> samples, Double minPeriod, Double maxPeriod, Double tolerance) {
         java.util.Objects.requireNonNull(samples, "samples");
+        java.util.Objects.requireNonNull(minPeriod, "minPeriod");
+        java.util.Objects.requireNonNull(maxPeriod, "maxPeriod");
         java.util.Objects.requireNonNull(tolerance, "tolerance");
         this.maxPeriod = maxPeriod;
         this.minPeriod = minPeriod;

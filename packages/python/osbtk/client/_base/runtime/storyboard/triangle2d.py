@@ -5,7 +5,6 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.triangle2d_api import Triangle2dAPI
 from osbtk.client._base.runtime.storyboard.sprite2d import Sprite2d as Sprite2dBase
 from osbtk.models.keyframe.channel2d import Channel2d
-from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.api.storyboard.object2d_request import Object2dRequest
@@ -17,7 +16,6 @@ from osbtk.models.api.curve.point_list_result import PointListResult
 from osbtk.models.api.storyboard.triangle2d_configure_request import Triangle2dConfigureRequest
 from osbtk.models.storyboard.triangle2d_info import Triangle2dInfo
 from osbtk.models.storyboard.triangle2d_state import Triangle2dState
-from osbtk.models.core.vector2 import Vector2
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Object2dStateOptions, Object2dTimeOptions, Triangle2dConfigureOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -71,10 +69,10 @@ class Triangle2d(Sprite2dBase, ABC):
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
 
     def configure(self, options: Triangle2dConfigureOptions) -> Triangle2dInfo:
-        """Configure the 2d triangle's state and geometry and return its information.
+        """Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 2d triangle's state and geometry and return its information.
+            Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Triangle2dAPI(self._configuration).configure(Triangle2dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 

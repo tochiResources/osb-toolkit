@@ -31,11 +31,11 @@ inline Json Camera3dBase::to_screen_space(const Camera3dToScreenSpaceOptions& op
     return detail::call(*library_, "Camera3d.toScreenSpace", request_json(options));
 }
 
-inline Json Camera3dBase::to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform) {
+inline Json Camera3dBase::to_screen_space(Camera3dState camera, Matrix4 transform, sdk::Vector3 point) {
     Camera3dToScreenSpaceOptions positional_options;
     positional_options.camera = camera;
-    positional_options.point = point;
     positional_options.transform = transform;
+    positional_options.point = point;
     return Camera3dBase::to_screen_space(positional_options);
 }
 

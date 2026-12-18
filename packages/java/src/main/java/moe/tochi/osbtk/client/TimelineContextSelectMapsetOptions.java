@@ -25,9 +25,9 @@ public final class TimelineContextSelectMapsetOptions {
     /**
      * Creates options for `TimelineContextSelectMapsetOptions` with positional values.
      */
-    public TimelineContextSelectMapsetOptions(String name, TimelineContext timeline) {
-        java.util.Objects.requireNonNull(name, "name");
+    public TimelineContextSelectMapsetOptions(TimelineContext timeline, String name) {
         java.util.Objects.requireNonNull(timeline, "timeline");
+        java.util.Objects.requireNonNull(name, "name");
         this.name = name;
         this.timeline = timeline;
     }

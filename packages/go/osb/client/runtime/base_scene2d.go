@@ -9,7 +9,7 @@ import (
 
 // scene2dBase is the abstract generated base client for Scene2d.
 type scene2dBase struct {
-	object2dBase
+	storyboardObjectScene2dBase
 	api         *osb.Scene2dService
 	value       any
 	session     *osb.ClientSession
@@ -22,7 +22,7 @@ func newScene2dBase(api *osb.Scene2dService, session *osb.ClientSession, owns bo
 	if len(values) > 0 {
 		value = values[0]
 	}
-	return &scene2dBase{object2dBase: *newObject2dBase(session.API.Object2dAPI, session, false, values...),
+	return &scene2dBase{storyboardObjectScene2dBase: *newStoryboardObjectScene2dBase(session.API.StoryboardObjectScene2dAPI, session, false, values...),
 		api: api, session: session, ownsSession: owns, value: value,
 	}
 }
@@ -77,12 +77,12 @@ func (c *scene2dBase) ColorAt(ctx context.Context, options osbClient.Scene2dStat
 	return &result, resp, nil
 }
 
-// Configure: Configure the 2d scene's state and return its information.
+// Configure: Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D scene's state and flags.
+// options: Set a 2D scene's static configuration and return its information.
 //
-// returns: Configure the 2d scene's state and return its information.
+// returns: Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *scene2dBase) Configure(ctx context.Context, options osbClient.Scene2dConfigureOptions) (*osb.Scene2dInfo, *http.Response, error) {
 	body := osb.NewScene2dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
@@ -113,39 +113,6 @@ func (c *scene2dBase) Configure(ctx context.Context, options osbClient.Scene2dCo
 		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
 	}
 	return c.api.Configure(ctx).Scene2dConfigureRequest(*body).Execute()
-}
-
-// CreateAnimation: Create an animation object in the 2d scene.
-//
-// ctx: The request context.
-// options: Create a 2D sprite node value.
-//
-// returns: Create an animation object in the 2d scene.
-func (c *scene2dBase) CreateAnimation(ctx context.Context, options osbClient.Sprite2dCreateOptions) (*Animation2d, *http.Response, error) {
-	body := osb.NewSprite2dCreateRequest(options.TexturePath)
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.FrameDelay != nil {
-		body.SetFrameDelay(*options.FrameDelay)
-	}
-	if options.Frames != nil {
-		body.SetFrames(*options.Frames)
-	}
-	if options.LoopType != nil {
-		body.SetLoopType(*options.LoopType)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	value, resp, err := c.api.CreateAnimation(ctx).Sprite2dCreateRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Animation2d", value).(*Animation2d), resp, nil
 }
 
 // CreateCamera2d: Create a 2D camera value for the 2d scene.
@@ -193,57 +160,6 @@ func (c *scene2dBase) CreateCamera3d(ctx context.Context, options osbClient.Scen
 	return newRuntimeValueClient(c.session, "Camera3d", value).(*Camera3d), resp, nil
 }
 
-// CreateLine: Create a line object in the 2d scene.
-//
-// ctx: The request context.
-// options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
-//
-// returns: Create a line object in the 2d scene.
-func (c *scene2dBase) CreateLine(ctx context.Context, options osbClient.Line2dCreateOptions) (*Line2d, *http.Response, error) {
-	body := osb.NewLine2dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	value, resp, err := c.api.CreateLine(ctx).Line2dCreateRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Line2d", value).(*Line2d), resp, nil
-}
-
-// CreateMesh: Create a mesh object in the 2d scene.
-//
-// ctx: The request context.
-// options: Create a 2D mesh node with optional texture, origin and bitmap size.
-//
-// returns: Create a mesh object in the 2d scene.
-func (c *scene2dBase) CreateMesh(ctx context.Context, options osbClient.Mesh2dCreateOptions) (*Mesh2d, *http.Response, error) {
-	body := osb.NewMesh2dCreateRequest()
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
-	}
-	value, resp, err := c.api.CreateMesh(ctx).Mesh2dCreateRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Mesh2d", value).(*Mesh2d), resp, nil
-}
-
 // CreateNode: Create a group node in the 2d scene.
 //
 // ctx: The request context.
@@ -263,87 +179,6 @@ func (c *scene2dBase) CreateNode(ctx context.Context, options osbClient.Node2dCr
 		return nil, resp, err
 	}
 	return newRuntimeValueClient(c.session, "Node2d", value).(*Node2d), resp, nil
-}
-
-// CreateSprite: Create a sprite object in the 2d scene.
-//
-// ctx: The request context.
-// options: Create a 2D sprite node value.
-//
-// returns: Create a sprite object in the 2d scene.
-func (c *scene2dBase) CreateSprite(ctx context.Context, options osbClient.Sprite2dCreateOptions) (*Sprite2d, *http.Response, error) {
-	body := osb.NewSprite2dCreateRequest(options.TexturePath)
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.FrameDelay != nil {
-		body.SetFrameDelay(*options.FrameDelay)
-	}
-	if options.Frames != nil {
-		body.SetFrames(*options.Frames)
-	}
-	if options.LoopType != nil {
-		body.SetLoopType(*options.LoopType)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	value, resp, err := c.api.CreateSprite(ctx).Sprite2dCreateRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Sprite2d", value).(*Sprite2d), resp, nil
-}
-
-// CreateTriangle: Create a triangle object in the 2d scene.
-//
-// ctx: The request context.
-// options: Create a 2D triangle node with optional texture, origin and bitmap size.
-//
-// returns: Create a triangle object in the 2d scene.
-func (c *scene2dBase) CreateTriangle(ctx context.Context, options osbClient.Triangle2dCreateOptions) (*Triangle2d, *http.Response, error) {
-	body := osb.NewTriangle2dCreateRequest(options.TexturePath)
-	if options.BitmapSize != nil {
-		body.SetBitmapSize(options.BitmapSize)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	value, resp, err := c.api.CreateTriangle(ctx).Triangle2dCreateRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Triangle2d", value).(*Triangle2d), resp, nil
-}
-
-// GetAnimation: Find an animation node in the 2d scene by index or name.
-//
-// ctx: The request context.
-// options: A generic object lookup request against a scene or the generator runtime.
-//
-// returns: Find an animation node in the 2d scene by index or name.
-func (c *scene2dBase) GetAnimation(ctx context.Context, options osbClient.RuntimeObjectLookupOptions) (*Animation2d, *http.Response, error) {
-	body := osb.NewRuntimeObjectLookupRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
-	}
-	value, resp, err := c.api.GetAnimation(ctx).RuntimeObjectLookupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Animation2d", value).(*Animation2d), resp, nil
 }
 
 // GetCamera: Find a camera attached to the 2d scene by index or name.
@@ -418,54 +253,6 @@ func (c *scene2dBase) GetCamera3d(ctx context.Context, options osbClient.SceneCa
 	return newRuntimeValueClient(c.session, "Camera3d", value).(*Camera3d), resp, nil
 }
 
-// GetLine: Find a line node in the 2d scene by index or name.
-//
-// ctx: The request context.
-// options: A generic object lookup request against a scene or the generator runtime.
-//
-// returns: Find a line node in the 2d scene by index or name.
-func (c *scene2dBase) GetLine(ctx context.Context, options osbClient.RuntimeObjectLookupOptions) (*Line2d, *http.Response, error) {
-	body := osb.NewRuntimeObjectLookupRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
-	}
-	value, resp, err := c.api.GetLine(ctx).RuntimeObjectLookupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Line2d", value).(*Line2d), resp, nil
-}
-
-// GetMesh: Find a mesh node in the 2d scene by index or name.
-//
-// ctx: The request context.
-// options: A generic object lookup request against a scene or the generator runtime.
-//
-// returns: Find a mesh node in the 2d scene by index or name.
-func (c *scene2dBase) GetMesh(ctx context.Context, options osbClient.RuntimeObjectLookupOptions) (*Mesh2d, *http.Response, error) {
-	body := osb.NewRuntimeObjectLookupRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
-	}
-	value, resp, err := c.api.GetMesh(ctx).RuntimeObjectLookupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Mesh2d", value).(*Mesh2d), resp, nil
-}
-
 // GetNode: Find a node in the 2d scene by index or name.
 //
 // ctx: The request context.
@@ -488,54 +275,6 @@ func (c *scene2dBase) GetNode(ctx context.Context, options osbClient.RuntimeObje
 		return nil, resp, err
 	}
 	return newRuntimeValueClient(c.session, "Node2d", value).(*Node2d), resp, nil
-}
-
-// GetSprite: Find a sprite node in the 2d scene by index or name.
-//
-// ctx: The request context.
-// options: A generic object lookup request against a scene or the generator runtime.
-//
-// returns: Find a sprite node in the 2d scene by index or name.
-func (c *scene2dBase) GetSprite(ctx context.Context, options osbClient.RuntimeObjectLookupOptions) (*Sprite2d, *http.Response, error) {
-	body := osb.NewRuntimeObjectLookupRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
-	}
-	value, resp, err := c.api.GetSprite(ctx).RuntimeObjectLookupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Sprite2d", value).(*Sprite2d), resp, nil
-}
-
-// GetTriangle: Find a triangle node in the 2d scene by index or name.
-//
-// ctx: The request context.
-// options: A generic object lookup request against a scene or the generator runtime.
-//
-// returns: Find a triangle node in the 2d scene by index or name.
-func (c *scene2dBase) GetTriangle(ctx context.Context, options osbClient.RuntimeObjectLookupOptions) (*Triangle2d, *http.Response, error) {
-	body := osb.NewRuntimeObjectLookupRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
-	}
-	if c.value != nil {
-		body.SetScene(runtimeBindingValue[osb.Scene2d](c.value))
-	}
-	value, resp, err := c.api.GetTriangle(ctx).RuntimeObjectLookupRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return newRuntimeValueClient(c.session, "Triangle2d", value).(*Triangle2d), resp, nil
 }
 
 // Info: Return the 2d scene's identity, root, timeline and bake information.

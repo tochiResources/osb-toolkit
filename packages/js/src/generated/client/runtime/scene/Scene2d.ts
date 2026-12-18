@@ -6,16 +6,13 @@ import {
 } from '../../../bridge';
 import { Scene2dAPI } from '../../../api/scene/Scene2dAPI';
 import { Scene2d as Scene2dBase } from '../../base/runtime/scene/Scene2d';
-import { Animation2d, Animation2dImpl } from '../storyboard/Animation2d';
 import { Camera2d, Camera2dImpl } from './Camera2d';
 import { Camera3d, Camera3dImpl } from './Camera3d';
-import { Line2d, Line2dImpl } from '../storyboard/Line2d';
-import { Mesh2d, Mesh2dImpl } from '../storyboard/Mesh2d';
 import { Node2d, Node2dImpl } from '../storyboard/Node2d';
-import { Sprite2d, Sprite2dImpl } from '../storyboard/Sprite2d';
-import { Triangle2d, Triangle2dImpl } from '../storyboard/Triangle2d';
 import type { GeneratorOptions } from '../../options';
 import type { Scene2d as Scene2dModel } from '../../../models/scene/Scene2d';
+import { Layer2dImpl } from '../storyboard/Layer2d';
+import { Layer3dImpl } from '../storyboard/Layer3d';
 import { Object2dImpl } from '../storyboard/Object2d';
 
 /**
@@ -58,26 +55,20 @@ export class Scene2d extends Scene2dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
-            case 'Animation2d':
-                return new Animation2dImpl(this.configuration, value as never);
             case 'Camera2d':
                 return new Camera2dImpl(this.configuration, value as never);
             case 'Camera3d':
                 return new Camera3dImpl(this.configuration, value as never);
-            case 'Line2d':
-                return new Line2dImpl(this.configuration, value as never);
-            case 'Mesh2d':
-                return new Mesh2dImpl(this.configuration, value as never);
+            case 'Layer2d':
+                return new Layer2dImpl(this.configuration, value as never);
+            case 'Layer3d':
+                return new Layer3dImpl(this.configuration, value as never);
             case 'Node2d':
                 return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             case 'Scene2d':
                 return new Scene2dImpl(this.configuration, value as never);
-            case 'Sprite2d':
-                return new Sprite2dImpl(this.configuration, value as never);
-            case 'Triangle2d':
-                return new Triangle2dImpl(this.configuration, value as never);
             default:
                 throw new Error(`Unknown runtime value client: ${tag}`);
         }

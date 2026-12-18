@@ -49,31 +49,21 @@ public final class Object2dColorOptions {
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions() {
+    public Object2dColorOptions(Double startTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = null;
         this.easing = null;
         this.end = null;
         this.endTime = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions(EasingValue easing) {
-        this.color = null;
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Object2dColorOptions` with positional values.
-     */
-    public Object2dColorOptions(EasingValue easing, Double startTime) {
+    public Object2dColorOptions(Double startTime, EasingValue easing) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = null;
         this.easing = easing;
         this.end = null;
@@ -85,7 +75,8 @@ public final class Object2dColorOptions {
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions(EasingValue easing, Double startTime, Double endTime) {
+    public Object2dColorOptions(Double startTime, EasingValue easing, Double endTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = null;
         this.easing = easing;
         this.end = null;
@@ -97,7 +88,8 @@ public final class Object2dColorOptions {
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions(EasingValue easing, Double startTime, Double endTime, Color4 start) {
+    public Object2dColorOptions(Double startTime, EasingValue easing, Double endTime, Color4 start) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = null;
         this.easing = easing;
         this.end = null;
@@ -109,7 +101,8 @@ public final class Object2dColorOptions {
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions(EasingValue easing, Double startTime, Double endTime, Color4 start, Color4 end) {
+    public Object2dColorOptions(Double startTime, EasingValue easing, Double endTime, Color4 start, Color4 end) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = null;
         this.easing = easing;
         this.end = end;
@@ -121,7 +114,8 @@ public final class Object2dColorOptions {
     /**
      * Creates options for `Object2dColorOptions` with positional values.
      */
-    public Object2dColorOptions(EasingValue easing, Double startTime, Double endTime, Color4 start, Color4 end, Color4 color) {
+    public Object2dColorOptions(Double startTime, EasingValue easing, Double endTime, Color4 start, Color4 end, Color4 color) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.color = color;
         this.easing = easing;
         this.end = end;
@@ -228,6 +222,7 @@ public final class Object2dColorOptions {
          * @return the built options
          */
         public Object2dColorOptions build() {
+            java.util.Objects.requireNonNull(startTime, "startTime");
             return new Object2dColorOptions(this);
         }
     }

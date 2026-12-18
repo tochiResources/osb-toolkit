@@ -28,16 +28,17 @@ from osbtk.models.command.command_value_vector2 import CommandValueVector2
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.curve.curve_spec import CurveSpec
-from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.easing.easing_value import EasingValue
-from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.text.glyph_atlas import GlyphAtlas
 from osbtk.models.beatmap.hit_object import HitObject
+from osbtk.models.image.image_color import ImageColor
 from osbtk.models.image.image_options import ImageOptions
+from osbtk.models.image.image_pattern_kind import ImagePatternKind
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
@@ -77,7 +78,12 @@ from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
+from osbtk.models.text.text_align import TextAlign
+from osbtk.models.text.text_direction import TextDirection
+from osbtk.models.text.text_font import TextFont
 from osbtk.models.text.text_options import TextOptions
+from osbtk.models.text.text_style import TextStyle
+from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.timeline.timeline_context import TimelineContext
 from osbtk.models.timeline.timeline_tree import TimelineTree
 from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
@@ -89,13 +95,7 @@ from osbtk.models.scene.world_space import WorldSpace
 
 @dataclass
 class Animation2dConfigureOptions:
-    """Update a 2D animation sprite's state, flags and texture."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
+    """Set a 2D animation's static configuration."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -104,10 +104,6 @@ class Animation2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -116,30 +112,16 @@ class Animation2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
 
 @dataclass
 class Animation3dConfigureOptions:
-    """Update a 3D animation sprite's state, flags and texture."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
+    """Set a 3D animation's static configuration."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -154,26 +136,10 @@ class Animation3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
@@ -208,12 +174,12 @@ class ArcOptions:
 @dataclass
 class AtlasOptions:
     """A sprite-atlas packing request."""
-    # The maximum atlas width in pixels.
-    maxWidth: int
-    # The atlas output path.
-    output: str
     # The frame image paths.
     paths: List[str]
+    # The atlas output path.
+    output: str
+    # The maximum atlas width in pixels.
+    maxWidth: int
     # The padding between frames in pixels (default `0`).
     padding: Optional[int] = None
 
@@ -292,18 +258,44 @@ class BeatmapTimeOptions:
 @dataclass
 class BooleanOptions:
     """A polygon boolean request."""
+    # The subject polygon.
+    subject: List[Vector2]
     # The clip polygon.
     clip: List[Vector2]
     # The operation to apply.
     operation: BooleanOperation
-    # The subject polygon.
-    subject: List[Vector2]
+
+@dataclass
+class Box2CenterOptions:
+    """Return the center point of a 2D bounding box."""
+    # The input box.
+    value: Box2
+
+@dataclass
+class Box2ContainsOptions:
+    """Return whether a point lies inside or on a 2D bounding box."""
+    # The point to test.
+    point: Vector2
+    # The input box.
+    value: Box2
+
+@dataclass
+class Box2FromCenterSizeOptions:
+    """Build a 2D bounding box from its center and size."""
+    # The box center.
+    center: Vector2
+    # The box width and height.
+    size: Vector2
+
+@dataclass
+class Box2SizeOptions:
+    """Return the width and height of a 2D bounding box as a vector."""
+    # The input box.
+    value: Box2
 
 @dataclass
 class Camera2dConfigureOptions:
-    """Update a 2D camera node's state and flags."""
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
+    """Set a 2D camera's static configuration."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -312,10 +304,6 @@ class Camera2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -324,16 +312,8 @@ class Camera2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
 
 @dataclass
 class Camera2dDistanceOptions:
@@ -355,11 +335,9 @@ class Camera2dTimeOptions:
 
 @dataclass
 class Camera3dConfigureOptions:
-    """Update a 3D camera node's state and flags."""
+    """Set a 3D camera's static configuration."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -374,32 +352,14 @@ class Camera3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
     sortIndex: Optional[float] = None
-    # The texture path.
-    texturePath: Optional[str] = None
     # The painter's-algorithm depth.
     zDepth: Optional[float] = None
 
@@ -448,10 +408,10 @@ class Camera3dToScreenSpaceOptions:
     """Project a 3D point through the camera into screen-space x, y, depth and w."""
     # The sampled camera state.
     camera: Camera3dState
-    # The world-space point to project.
-    point: Vector3
     # The world-view-projection transform.
     transform: Matrix4
+    # The world-space point to project.
+    point: Vector3
 
 @dataclass
 class ColorAdjustHueOptions:
@@ -518,42 +478,60 @@ class ColorComplementOptions:
 @dataclass
 class ColorDarkenOptions:
     """Reduce a color's HSL lightness by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorDesaturateOptions:
     """Reduce a color's HSL saturation by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorFadeInOptions:
     """Raise a color's alpha channel by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorFadeOutOptions:
     """Lower a color's alpha channel by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorFadeOptions:
     """Set a color's alpha channel to the given alpha value."""
-    # The target alpha.
-    alpha: float
     # The input color.
     color: Color4
+    # The target alpha.
+    alpha: float
+
+@dataclass
+class ColorFromHsbOptions:
+    """Build a color from hue/saturation/brightness/alpha components."""
+    # The hue in turns.
+    hue: float
+    # The saturation.
+    saturation: float
+    # The brightness.
+    brightness: float
+    # The alpha.
+    alpha: float
+
+@dataclass
+class ColorFromHslOptions:
+    """Build a color from an HSL vector `[h, s, l, a]`."""
+    # The hue/saturation/lightness/alpha vector.
+    hsl: Vector4
 
 @dataclass
 class ColorFromSpaceOptions:
@@ -604,12 +582,22 @@ class ColorInvertOptions:
     color: Color4
 
 @dataclass
+class ColorLerpOptions:
+    """Linearly interpolate between two colors."""
+    # The color at `t = 0`.
+    a: Color4
+    # The color at `t = 1`.
+    b: Color4
+    # The interpolation factor.
+    t: float
+
+@dataclass
 class ColorLightenOptions:
     """Raise a color's HSL lightness by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorMixOptions:
@@ -622,6 +610,20 @@ class ColorMixOptions:
     space: Optional[ColorSpace] = None
     # The mixing weight (default `0.5`).
     weight: Optional[float] = None
+
+@dataclass
+class ColorMultiplyRgbOptions:
+    """Multiply a color RGB channels by a factor, preserving alpha."""
+    # The input color.
+    color: Color4
+    # The RGB multiplier.
+    factor: float
+
+@dataclass
+class ColorNamedOptions:
+    """Return a named color from the OpenTK palette."""
+    # The palette color name.
+    name: ColorName
 
 @dataclass
 class ColorOffsetChannelOptions:
@@ -646,10 +648,10 @@ class ColorOffsetOptions:
 @dataclass
 class ColorOpacifyOptions:
     """Increase a color's alpha channel by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorRandomizeChannelOptions:
@@ -690,10 +692,10 @@ class ColorRotateHueOptions:
 @dataclass
 class ColorSaturateOptions:
     """Raise a color's HSL saturation by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorScaleChannelOptions:
@@ -748,6 +750,18 @@ class ColorTintOptions:
     weight: Optional[float] = None
 
 @dataclass
+class ColorToHslOptions:
+    """Convert a color to its HSL vector `[h, s, l, a]`."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorToRgba8Options:
+    """Convert a color to 8-bit RGBA channels."""
+    # The input color.
+    color: Color4
+
+@dataclass
 class ColorToSpaceOptions:
     """Convert a color to an (x, y, z, w) tuple in the chosen color space."""
     # The input color.
@@ -758,18 +772,18 @@ class ColorToSpaceOptions:
 @dataclass
 class ColorTransparentizeOptions:
     """Decrease a color's alpha channel by the given amount."""
-    # The operation amount.
-    amount: float
     # The input color.
     color: Color4
+    # The operation amount.
+    amount: float
 
 @dataclass
 class ColorWithAlphaOptions:
     """Return a color with its alpha channel set to the given value."""
-    # The target alpha.
-    alpha: float
     # The input color.
     color: Color4
+    # The target alpha.
+    alpha: float
 
 @dataclass
 class CommandAlignCommandsOptions:
@@ -794,10 +808,10 @@ class CommandApplyBezierOptions:
     kind: StoryboardCommandKind
     # The cubic-bezier x1 control point.
     x1: float
-    # The cubic-bezier x2 control point.
-    x2: float
     # The cubic-bezier y1 control point.
     y1: float
+    # The cubic-bezier x2 control point.
+    x2: float
     # The cubic-bezier y2 control point.
     y2: float
     # The sample count.
@@ -808,12 +822,42 @@ class CommandApplyEasingOptions:
     """Re-ease command spans using the requested easing function."""
     # The input commands.
     commands: List[StoryboardCommand]
-    # The easing function.
-    easing: Union[OsbEasing, CubicBezierEasing, Easing]
     # The command kind.
     kind: StoryboardCommandKind
+    # The easing function.
+    easing: Union[OsbEasing, CubicBezierEasing, Easing]
     # The sample count.
     samples: Optional[int] = None
+
+@dataclass
+class CommandColorCreateOptions:
+    """A request to build a color command (color, colorHsb)."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The start field of CommandColorCreateRequest.
+    start: Color4
+    # The easing function.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The end field of CommandColorCreateRequest.
+    end: Optional[Color4] = None
+    # The command end time in milliseconds; defaults to `startTime`.
+    endTime: Optional[float] = None
+
+@dataclass
+class CommandCreateOptions:
+    """A request to build a command of any kind from typed endpoint values."""
+    # The command kind.
+    kind: StoryboardCommandKind
+    # The command start time in milliseconds.
+    startTime: float
+    # The value at the start time.
+    start: CommandValue
+    # The easing function.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The value at the end time; defaults to `start`.
+    end: Optional[CommandValue] = None
+    # The command end time in milliseconds; defaults to `startTime`.
+    endTime: Optional[float] = None
 
 @dataclass
 class CommandDuplicateCommandsOptions:
@@ -866,6 +910,18 @@ class CommandMergeCommandsOptions:
     commands: List[StoryboardCommand]
     # The merge tolerance.
     tolerance: Optional[float] = None
+
+@dataclass
+class CommandParameterCreateOptions:
+    """A request to build a parameter command (additive, flipH, flipV)."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The parameter to apply.
+    parameter: ParameterType
+    # The easing function.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The command end time in milliseconds; defaults to `startTime`.
+    endTime: Optional[float] = None
 
 @dataclass
 class CommandQuantizeCommandsOptions:
@@ -924,10 +980,24 @@ class CommandReverseCommandsOptions:
     """Reverse command order and values in time about a span."""
     # The input commands.
     commands: List[StoryboardCommand]
-    # The range end.
-    end: float
     # The range start.
     start: float
+    # The range end.
+    end: float
+
+@dataclass
+class CommandScalarCreateOptions:
+    """A request to build a scalar command (moveX, moveY, scale, rotate, fade)."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The start field of CommandScalarCreateRequest.
+    start: float
+    # The easing function.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The end field of CommandScalarCreateRequest.
+    end: Optional[float] = None
+    # The command end time in milliseconds; defaults to `startTime`.
+    endTime: Optional[float] = None
 
 @dataclass
 class CommandScaleCommandsOptions:
@@ -970,10 +1040,24 @@ class CommandShiftCommandsOptions:
 @dataclass
 class CommandSplitCommandsOptions:
     """Split commands spanning a time into two linear pieces."""
-    # The split time.
-    at: float
     # The input commands.
     commands: List[StoryboardCommand]
+    # The split time.
+    at: float
+
+@dataclass
+class CommandVectorCreateOptions:
+    """A request to build a vector command (move, scaleVec, anchor)."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The start field of CommandVectorCreateRequest.
+    start: Vector2
+    # The easing function.
+    easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
+    # The end field of CommandVectorCreateRequest.
+    end: Optional[Vector2] = None
+    # The command end time in milliseconds; defaults to `startTime`.
+    endTime: Optional[float] = None
 
 @dataclass
 class ControlPointConfigureOptions:
@@ -1088,10 +1172,10 @@ class CurveOptions:
 @dataclass
 class CurveSampleOptions:
     """A curve sampling request."""
-    # The number of points to sample.
-    count: int
     # The curve.
     curve: CurveSpec
+    # The number of points to sample.
+    count: int
     # Sample by arc length instead of the raw parameter (default `false`).
     byArcLength: Optional[bool] = None
 
@@ -1112,52 +1196,52 @@ class DifficultyRangeOptions:
     """Scale a difficulty setting between min, mid and max across difficulty 0..10."""
     # The difficulty setting value in `0..=10`.
     difficulty: float
-    # The output value at difficulty `10`.
-    max: float
-    # The output value at difficulty `5`.
-    mid: float
     # The output value at difficulty `0`.
     min: float
+    # The output value at difficulty `5`.
+    mid: float
+    # The output value at difficulty `10`.
+    max: float
 
 @dataclass
 class EasingAmplifyBezierOptions:
     """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount."""
-    # The normalized time.
-    t: float
     # The cubic-bezier x1 control point.
     x1: float
-    # The cubic-bezier x2 control point.
-    x2: float
     # The cubic-bezier y1 control point.
     y1: float
+    # The cubic-bezier x2 control point.
+    x2: float
     # The cubic-bezier y2 control point.
     y2: float
+    # The normalized time.
+    t: float
     # The amplification amount (default `2`).
     amount: Optional[float] = None
 
 @dataclass
 class EasingAmplifyEasingOptions:
     """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed."""
-    # The amplification amount.
-    amount: float
     # The easing function.
     easing: OsbEasing
     # The normalized time.
     t: float
+    # The amplification amount.
+    amount: float
 
 @dataclass
 class EasingBezierValueOptions:
     """Evaluate a cubic-bezier easing curve at normalized time t."""
-    # The normalized time.
-    t: float
     # The cubic-bezier x1 control point.
     x1: float
-    # The cubic-bezier x2 control point.
-    x2: float
     # The cubic-bezier y1 control point.
     y1: float
+    # The cubic-bezier x2 control point.
+    x2: float
     # The cubic-bezier y2 control point.
     y2: float
+    # The normalized time.
+    t: float
 
 @dataclass
 class EasingBlendEasingOptions:
@@ -1174,10 +1258,10 @@ class EasingBlendEasingOptions:
 @dataclass
 class EasingComposeEasingOptions:
     """Compose two easing functions as outer(inner(t))."""
-    # The inner easing.
-    inner: OsbEasing
     # The outer easing.
     outer: OsbEasing
+    # The inner easing.
+    inner: OsbEasing
     # The normalized time.
     t: float
 
@@ -1228,10 +1312,10 @@ class EasingSampleBezierOptions:
     """Sample a cubic-bezier easing curve into a list of values."""
     # The cubic-bezier x1 control point.
     x1: float
-    # The cubic-bezier x2 control point.
-    x2: float
     # The cubic-bezier y1 control point.
     y1: float
+    # The cubic-bezier x2 control point.
+    x2: float
     # The cubic-bezier y2 control point.
     y2: float
     # The sample count (default `8`).
@@ -1258,10 +1342,10 @@ class EasingStretchEasingOptions:
     """Evaluate an easing over a subrange by remapping normalized time before applying it."""
     # The easing function.
     easing: OsbEasing
-    # The remap range start.
-    from_: float
     # The normalized time.
     t: float
+    # The remap range start.
+    from_: float
     # The remap range end.
     to: float
 
@@ -1543,10 +1627,10 @@ class GroupAddIndexOptions:
 @dataclass
 class GroupBoundsOptions:
     """Check whether a group's sampled bounds intersect the screen."""
-    # The group bitmap size in pixels.
-    size: Vector2
     # The sample time in milliseconds.
     time: float
+    # The group bitmap size in pixels.
+    size: Vector2
     # A custom storyboard bounds rectangle (defaults to the widescreen area).
     bounds: Optional[Box2] = None
     # An additional origin offset in texture pixels.
@@ -1641,14 +1725,196 @@ class HelperOptions:
     input: Optional[Any] = None
 
 @dataclass
+class ImageAdjustOptions:
+    """A request to apply one scalar adjustment to an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size).
+    amount: float
+
+@dataclass
+class ImageBevelCreateOptions:
+    """A request to create a bevel effect."""
+    # The bevel strength in `0..=255`.
+    strength: int
+    # The highlight colour (lit from the top-left).
+    highlight: ImageColor
+    # The shadow colour (away from the light).
+    shadow: ImageColor
+
+@dataclass
+class ImageBevelOptions:
+    """A request to bevel an image's alpha edges."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The bevel strength in `0..=255`.
+    strength: int
+    # The highlight colour (lit from the top-left).
+    highlight: ImageColor
+    # The shadow colour (away from the light).
+    shadow: ImageColor
+
+@dataclass
+class ImageColorCreateOptions:
+    """A request to create an 8-bit RGBA image color."""
+    # The red channel.
+    r: int
+    # The green channel.
+    g: int
+    # The blue channel.
+    b: int
+    # The alpha channel.
+    a: int
+
+@dataclass
+class ImageDropShadowCreateOptions:
+    """A request to create a drop-shadow effect."""
+    # The horizontal offset in pixels.
+    offsetX: int
+    # The vertical offset in pixels.
+    offsetY: int
+    # The Gaussian blur radius.
+    blur: int
+    # The shadow colour.
+    color: ImageColor
+
+@dataclass
+class ImageDropShadowOptions:
+    """A request to draw a drop shadow behind an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The horizontal offset in pixels.
+    offsetX: int
+    # The vertical offset in pixels.
+    offsetY: int
+    # The Gaussian blur radius.
+    blur: int
+    # The shadow colour.
+    color: ImageColor
+
+@dataclass
+class ImageFilterOptions:
+    """A request to apply a parameterless filter to an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+
+@dataclass
+class ImageGlowCreateOptions:
+    """A request to create a glow effect."""
+    # The Gaussian blur radius.
+    radius: int
+    # The glow colour.
+    color: ImageColor
+
+@dataclass
+class ImageGlowOptions:
+    """A request to draw a glow behind an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The Gaussian blur radius.
+    radius: int
+    # The glow colour.
+    color: ImageColor
+
+@dataclass
+class ImageGradientMapCreateOptions:
+    """A request to create a gradient-map effect."""
+    # The colour mapped to black.
+    black: ImageColor
+    # The colour mapped to white.
+    white: ImageColor
+
+@dataclass
+class ImageGradientMapOptions:
+    """A request to remap an image's luminance between two colors."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The colour mapped to black.
+    black: ImageColor
+    # The colour mapped to white.
+    white: ImageColor
+
+@dataclass
+class ImageOutlineCreateOptions:
+    """A request to create an outline effect."""
+    # The outline width in pixels.
+    width: int
+    # The outline colour.
+    color: ImageColor
+
+@dataclass
+class ImageOutlineOptions:
+    """A request to draw an outline behind an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The outline width in pixels.
+    width: int
+    # The outline colour.
+    color: ImageColor
+
+@dataclass
+class ImagePatternCreateOptions:
+    """A request to create a pattern effect."""
+    # The pattern kind.
+    kind: ImagePatternKind
+    # The cell size in pixels.
+    size: int
+    # The pattern colour.
+    color: ImageColor
+    # The pattern opacity in `0.0..=1.0`.
+    opacity: float
+
+@dataclass
+class ImagePatternOptions:
+    """A request to overlay a repeating pattern on an image."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The pattern kind.
+    kind: ImagePatternKind
+    # The cell size in pixels.
+    size: int
+    # The pattern colour.
+    color: ImageColor
+    # The pattern opacity in `0.0..=1.0`.
+    opacity: float
+
+@dataclass
 class ImageProcessOptions:
     """An image processing request: read `path`, apply `options`, write `output`."""
-    # The processing options.
-    options: ImageOptions
-    # The output file path (its extension selects the format).
-    output: str
     # The input file path.
     path: str
+    # The output file path (its extension selects the format).
+    output: str
+    # The processing options.
+    options: ImageOptions
+
+@dataclass
+class ImageResizeOptions:
+    """A request to resize an image (a missing side keeps the aspect ratio)."""
+    # The input image path.
+    path: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The target width in pixels.
+    width: Optional[int] = None
+    # The target height in pixels.
+    height: Optional[int] = None
 
 @dataclass
 class InScreenBoundsOptions:
@@ -1674,18 +1940,18 @@ class IoTransferOptions:
 @dataclass
 class IoWriteOptions:
     """A request to write raw bytes to a file."""
-    # The bytes to write.
-    content: List[int]
     # The destination file path.
     path: str
+    # The bytes to write.
+    content: List[int]
 
 @dataclass
 class IoWriteTextOptions:
     """A request to write UTF-8 text to a file."""
-    # The UTF-8 text to write.
-    content: str
     # The destination file path.
     path: str
+    # The UTF-8 text to write.
+    content: str
 
 @dataclass
 class KeyframeAlignKeyframesOptions:
@@ -1936,6 +2202,152 @@ class KeyframeStaggerOptions:
     step: float
 
 @dataclass
+class Layer2dLineCreateOptions:
+    """Create a 2D line on a layer."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The line anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Layer2dMeshCreateOptions:
+    """Create a 2D mesh on a layer."""
+    # The default texture path.
+    texturePath: Optional[str] = None
+    # The texture anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+
+@dataclass
+class Layer2dObjectOptions:
+    """Look up a 2D object created on a layer by index or name."""
+    # The object index among the layer's objects of the requested kind.
+    index: Optional[int] = None
+    # The object name. Objects without a name never match.
+    name: Optional[str] = None
+
+@dataclass
+class Layer2dSpriteCreateOptions:
+    """Create a 2D sprite or animation on a layer."""
+    # The sprite texture path.
+    texturePath: str
+    # The 2D anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # Optional animation frame delay in milliseconds.
+    frameDelay: Optional[float] = None
+    # Optional animation frame count.
+    frames: Optional[int] = None
+    # Optional animation loop mode.
+    loopType: Optional[OsbLoopType] = None
+
+@dataclass
+class Layer2dTriangleCreateOptions:
+    """Create a 2D triangle on a layer."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The triangle anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Layer3dLineCreateOptions:
+    """Create a 3D line on a layer."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Layer3dLineExCreateOptions:
+    """Create an extended 3D line (edge/cap sprites) on a layer."""
+    # The body texture path.
+    texturePath: str
+    # Optional edge texture path.
+    edgeSprite: Optional[str] = None
+    # Optional cap texture path.
+    capSprite: Optional[str] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # Cap overlap distance.
+    capOverlap: Optional[float] = None
+    # Minimum visible edge height.
+    edgeOverlap: Optional[float] = None
+    # Whether the end cap is enabled.
+    enableEndCap: Optional[bool] = None
+    # Whether the start cap is enabled.
+    enableStartCap: Optional[bool] = None
+    # Initial end thickness multiplier.
+    endThickness: Optional[float] = None
+    # Whether caps rotate with the line direction.
+    orientedCaps: Optional[bool] = None
+    # Initial start thickness multiplier.
+    startThickness: Optional[float] = None
+
+@dataclass
+class Layer3dMeshCreateOptions:
+    """Create a 3D mesh on a layer."""
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Layer3dObjectOptions:
+    """Look up a 3D object created on a layer by index or name."""
+    # The object index among the layer's objects of the requested kind.
+    index: Optional[int] = None
+    # The object name. Objects without a name never match.
+    name: Optional[str] = None
+
+@dataclass
+class Layer3dSpriteCreateOptions:
+    """Create a 3D sprite or animation on a layer."""
+    # The sprite texture path.
+    texturePath: str
+    # The 3D anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # Optional animation frame delay in milliseconds.
+    frameDelay: Optional[float] = None
+    # Optional animation frame count.
+    frames: Optional[int] = None
+    # Optional animation loop mode.
+    loopType: Optional[OsbLoopType] = None
+
+@dataclass
+class Layer3dTriangleCreateOptions:
+    """Create a 3D triangle on a layer."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The triangle anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
 class LayerHandleOptions:
     """Resolve or create a layer by name or index."""
     # The layer name. When supplied without an index, the layer is created on
@@ -1950,16 +2362,34 @@ class LayerHandleOptions:
     index: Optional[int] = None
 
 @dataclass
+class LayerObjectOptions:
+    """Look up a sprite, animation or sample on a layer or group by index."""
+    # The index among the layer's sprites, animations or samples.
+    index: int
+
+@dataclass
+class LayerTextCreateOptions:
+    """A request to create a text as a sprite group on a layer: one sprite per
+unit inside a group positioned at `position`, so group commands move the
+whole text and sprite commands move single units."""
+    # The text.
+    text: str
+    # The group position in storyboard pixels.
+    position: Optional[Vector2] = None
+    # How the text is split into sprites.
+    unit: Optional[TextUnit] = None
+    # The style.
+    style: Optional[TextStyle] = None
+    # Which point of the text block sits at `position`.
+    anchor: Optional[OsbOrigin] = None
+    # The unit image folder, relative to the mapset.
+    directory: Optional[str] = None
+
+@dataclass
 class Line2dConfigureOptions:
-    """Update a 2D line's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
+    """Set a 2D line's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -1970,10 +2400,6 @@ class Line2dConfigureOptions:
     end: Optional[Channel2d] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -1982,16 +2408,8 @@ class Line2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
     # The line start channel.
     start: Optional[Channel2d] = None
     # The sprite texture path.
@@ -2013,21 +2431,15 @@ class Line2dCreateOptions:
 
 @dataclass
 class Line3dConfigureOptions:
-    """Update a 3D line's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
+    """Set a 3D line's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The extended-line cap overlap.
     capOverlap: Optional[float] = None
     # The optional extended-line cap sprite.
     capSprite: Optional[str] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -2054,28 +2466,12 @@ class Line3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # Whether extended-line caps rotate with the line direction.
     orientedCaps: Optional[bool] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
@@ -2098,26 +2494,28 @@ class Line3dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # An optional line node name for generator lookups.
-    name: Optional[str] = None
     # The line anchor origin id (`0..8`).
     origin: Optional[int] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
 
 @dataclass
 class Line3dExCreateOptions:
     """A `Line3d.createEx` request (extended line with separate start/end thickness)."""
     # The body texture path.
     texturePath: str
+    # Optional edge texture path.
+    edgeSprite: Optional[str] = None
+    # Optional cap texture path.
+    capSprite: Optional[str] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # Cap overlap distance.
     capOverlap: Optional[float] = None
-    # Optional cap texture path.
-    capSprite: Optional[str] = None
     # Minimum visible edge height.
     edgeOverlap: Optional[float] = None
-    # Optional edge texture path.
-    edgeSprite: Optional[str] = None
     # Whether the end cap is enabled.
     enableEndCap: Optional[bool] = None
     # Whether the start cap is enabled.
@@ -2126,8 +2524,6 @@ class Line3dExCreateOptions:
     endThickness: Optional[float] = None
     # Whether caps rotate with the line direction.
     orientedCaps: Optional[bool] = None
-    # The line anchor origin id (`0..8`).
-    origin: Optional[int] = None
     # Initial start thickness multiplier.
     startThickness: Optional[float] = None
 
@@ -2146,12 +2542,12 @@ class LineIntersectOptions:
 @dataclass
 class LoopDetectOptions:
     """Detect a repeating loop period in a channel or sample sequence."""
-    # Maximum candidate period.
-    maxPeriod: float
-    # Minimum candidate period.
-    minPeriod: float
     # The sampled signal.
     samples: List[LoopSample]
+    # Minimum candidate period.
+    minPeriod: float
+    # Maximum candidate period.
+    maxPeriod: float
     # Maximum allowed mismatch.
     tolerance: float
 
@@ -2188,34 +2584,6 @@ class MathAtanOptions:
     value: float
 
 @dataclass
-class MathBoxCenterOptions:
-    """Return the center point of a 2D bounding box."""
-    # The input box.
-    value: Box2
-
-@dataclass
-class MathBoxContainsOptions:
-    """Return whether a point lies inside or on a 2D bounding box."""
-    # The point to test.
-    point: Vector2
-    # The input box.
-    value: Box2
-
-@dataclass
-class MathBoxFromCenterSizeOptions:
-    """Build a 2D bounding box from its center and size."""
-    # The box center.
-    center: Vector2
-    # The box width and height.
-    size: Vector2
-
-@dataclass
-class MathBoxSizeOptions:
-    """Return the width and height of a 2D bounding box as a vector."""
-    # The input box.
-    value: Box2
-
-@dataclass
 class MathCeilOptions:
     """Round up to the nearest integer."""
     # The scalar operand.
@@ -2236,60 +2604,6 @@ class MathClampOptions:
     min: float
     # The upper bound.
     max: float
-
-@dataclass
-class MathColorFromHsbOptions:
-    """Build a color from hue/saturation/brightness/alpha components."""
-    # The hue in turns.
-    hue: float
-    # The saturation.
-    saturation: float
-    # The brightness.
-    brightness: float
-    # The alpha.
-    alpha: float
-
-@dataclass
-class MathColorFromHslOptions:
-    """Build a color from an HSL vector `[h, s, l, a]`."""
-    # The hue/saturation/lightness/alpha vector.
-    hsl: Vector4
-
-@dataclass
-class MathColorLerpOptions:
-    """Linearly interpolate between two colors."""
-    # The color at `t = 0`.
-    a: Color4
-    # The color at `t = 1`.
-    b: Color4
-    # The interpolation factor.
-    t: float
-
-@dataclass
-class MathColorMultiplyRgbOptions:
-    """Multiply a color RGB channels by a factor, preserving alpha."""
-    # The input color.
-    color: Color4
-    # The RGB multiplier.
-    factor: float
-
-@dataclass
-class MathColorNamedOptions:
-    """Return a named color from the OpenTK palette."""
-    # The palette color name.
-    name: ColorName
-
-@dataclass
-class MathColorToHslOptions:
-    """Convert a color to its HSL vector `[h, s, l, a]`."""
-    # The input color.
-    color: Color4
-
-@dataclass
-class MathColorToRgba8Options:
-    """Convert a color to 8-bit RGBA channels."""
-    # The input color.
-    color: Color4
 
 @dataclass
 class MathCosOptions:
@@ -2366,126 +2680,6 @@ class MathMapRangeOptions:
     outMax: float
 
 @dataclass
-class MathMatrixDeterminantOptions:
-    """Compute the determinant of a 4x4 matrix."""
-    # The input matrix.
-    value: Matrix4
-
-@dataclass
-class MathMatrixFromEulerOptions:
-    """Build a rotation matrix from intrinsic XYZ Euler angles (radians)."""
-    # The X rotation in radians.
-    x: float
-    # The Y rotation in radians.
-    y: float
-    # The Z rotation in radians.
-    z: float
-
-@dataclass
-class MathMatrixFromQuaternionOptions:
-    """Convert a quaternion to a rotation matrix."""
-    # The quaternion to convert.
-    quaternion: Quaternion
-
-@dataclass
-class MathMatrixLookAtOptions:
-    """Build a right-handed look-at view matrix."""
-    # The eye position.
-    eye: Vector3
-    # The look-at target.
-    target: Vector3
-    # The up vector.
-    up: Vector3
-
-@dataclass
-class MathMatrixMultiplyOptions:
-    """Multiply two 4x4 matrices."""
-    # The left matrix.
-    a: Matrix4
-    # The right matrix.
-    b: Matrix4
-
-@dataclass
-class MathMatrixOrthographicOptions:
-    """Build a right-handed orthographic projection matrix."""
-    # The left clip plane.
-    left: float
-    # The right clip plane.
-    right: float
-    # The bottom clip plane.
-    bottom: float
-    # The top clip plane.
-    top: float
-    # The near clip distance.
-    near: float
-    # The far clip distance.
-    far: float
-
-@dataclass
-class MathMatrixPerspectiveOptions:
-    """Build a right-handed perspective projection matrix."""
-    # The vertical field of view in radians.
-    fovY: float
-    # The aspect ratio (width / height).
-    aspect: float
-    # The near clip distance.
-    near: float
-    # The far clip distance.
-    far: float
-
-@dataclass
-class MathMatrixRotationXOptions:
-    """Build a rotation matrix around the X axis (radians)."""
-    # The rotation angle in radians.
-    angle: float
-
-@dataclass
-class MathMatrixRotationYOptions:
-    """Build a rotation matrix around the Y axis (radians)."""
-    # The rotation angle in radians.
-    angle: float
-
-@dataclass
-class MathMatrixRotationZOptions:
-    """Build a rotation matrix around the Z axis (radians)."""
-    # The rotation angle in radians.
-    angle: float
-
-@dataclass
-class MathMatrixScaleOptions:
-    """Build a scale matrix."""
-    # The per-axis scale.
-    scale: Vector3
-
-@dataclass
-class MathMatrixTransformPointOptions:
-    """Project a 3D point through a 4x4 matrix."""
-    # The transform matrix.
-    matrix: Matrix4
-    # The point to transform.
-    point: Vector3
-
-@dataclass
-class MathMatrixTransformVectorOptions:
-    """Transform a 4D vector by a 4x4 matrix."""
-    # The transform matrix.
-    matrix: Matrix4
-    # The vector to transform.
-    vector: Vector4
-
-@dataclass
-class MathMatrixTranslationOptions:
-    """Build a translation matrix."""
-    # The translation vector.
-    translation: Vector3
-
-@dataclass
-class MathMatrixTransposeOptions:
-    """Transpose a 4x4 matrix."""
-    # The matrix to transpose.
-    value: Matrix4
-
-@dataclass
 class MathMaxOptions:
     """Return the larger of two scalars."""
     # The first scalar operand.
@@ -2508,82 +2702,6 @@ class MathPowOptions:
     a: float
     # The exponent.
     b: float
-
-@dataclass
-class MathQuaternionConjugateOptions:
-    """Return the conjugate of a quaternion."""
-    # The input quaternion.
-    quaternion: Quaternion
-
-@dataclass
-class MathQuaternionDotOptions:
-    """Compute the dot product of two quaternions."""
-    # The first quaternion.
-    a: Quaternion
-    # The second quaternion.
-    b: Quaternion
-
-@dataclass
-class MathQuaternionFromAxisAngleOptions:
-    """Build a quaternion from an axis and an angle (radians)."""
-    # The rotation axis.
-    axis: Vector3
-    # The rotation angle in radians.
-    angle: float
-
-@dataclass
-class MathQuaternionFromEulerOptions:
-    """Build a quaternion from intrinsic XYZ Euler angles (radians)."""
-    # The X rotation in radians.
-    x: float
-    # The Y rotation in radians.
-    y: float
-    # The Z rotation in radians.
-    z: float
-
-@dataclass
-class MathQuaternionLengthOptions:
-    """Return the length of a quaternion."""
-    # The input quaternion.
-    quaternion: Quaternion
-
-@dataclass
-class MathQuaternionMultiplyOptions:
-    """Multiply two quaternions."""
-    # The left quaternion.
-    a: Quaternion
-    # The right quaternion.
-    b: Quaternion
-
-@dataclass
-class MathQuaternionNormalizeOptions:
-    """Normalize a quaternion to unit length."""
-    # The quaternion to normalize.
-    quaternion: Quaternion
-
-@dataclass
-class MathQuaternionRotateVectorOptions:
-    """Rotate a 3D vector by a quaternion."""
-    # The rotation quaternion.
-    quaternion: Quaternion
-    # The vector to rotate.
-    vector: Vector3
-
-@dataclass
-class MathQuaternionSlerpOptions:
-    """Spherically interpolate between two quaternions."""
-    # The quaternion at `t = 0`.
-    a: Quaternion
-    # The quaternion at `t = 1`.
-    b: Quaternion
-    # The interpolation factor.
-    t: float
-
-@dataclass
-class MathQuaternionToMatrixOptions:
-    """Convert a quaternion to a rotation matrix."""
-    # The quaternion to convert.
-    quaternion: Quaternion
 
 @dataclass
 class MathRadiansOptions:
@@ -2646,254 +2764,130 @@ class MathTruncOptions:
     value: float
 
 @dataclass
-class MathVec2AddOptions:
-    """Add two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4DeterminantOptions:
+    """Compute the determinant of a 4x4 matrix."""
+    # The input matrix.
+    value: Matrix4
 
 @dataclass
-class MathVec2DistanceOptions:
-    """Return the distance between two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4FromEulerOptions:
+    """Build a rotation matrix from intrinsic XYZ Euler angles (radians)."""
+    # The X rotation in radians.
+    x: float
+    # The Y rotation in radians.
+    y: float
+    # The Z rotation in radians.
+    z: float
 
 @dataclass
-class MathVec2DotOptions:
-    """Compute the dot product of two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4FromQuaternionOptions:
+    """Convert a quaternion to a rotation matrix."""
+    # The quaternion to convert.
+    quaternion: Quaternion
 
 @dataclass
-class MathVec2LengthOptions:
-    """Return the length of a 2D vector."""
-    # The input vector.
-    value: Vector2
+class Matrix4LookAtOptions:
+    """Build a right-handed look-at view matrix."""
+    # The eye position.
+    eye: Vector3
+    # The look-at target.
+    target: Vector3
+    # The up vector.
+    up: Vector3
 
 @dataclass
-class MathVec2LengthSquaredOptions:
-    """Return the squared length of a 2D vector."""
-    # The input vector.
-    value: Vector2
+class Matrix4MultiplyOptions:
+    """Multiply two 4x4 matrices."""
+    # The left matrix.
+    a: Matrix4
+    # The right matrix.
+    b: Matrix4
 
 @dataclass
-class MathVec2LerpOptions:
-    """Linearly interpolate between two 2D vectors."""
-    # The vector at `t = 0`.
-    a: Vector2
-    # The vector at `t = 1`.
-    b: Vector2
-    # The interpolation factor.
-    t: float
+class Matrix4OrthographicOptions:
+    """Build a right-handed orthographic projection matrix."""
+    # The left clip plane.
+    left: float
+    # The right clip plane.
+    right: float
+    # The bottom clip plane.
+    bottom: float
+    # The top clip plane.
+    top: float
+    # The near clip distance.
+    near: float
+    # The far clip distance.
+    far: float
 
 @dataclass
-class MathVec2MaxOptions:
-    """Return the component-wise maximum of two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4PerspectiveOptions:
+    """Build a right-handed perspective projection matrix."""
+    # The vertical field of view in radians.
+    fovY: float
+    # The aspect ratio (width / height).
+    aspect: float
+    # The near clip distance.
+    near: float
+    # The far clip distance.
+    far: float
 
 @dataclass
-class MathVec2MinOptions:
-    """Return the component-wise minimum of two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4RotationXOptions:
+    """Build a rotation matrix around the X axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
 
 @dataclass
-class MathVec2MultiplyOptions:
-    """Multiply two 2D vectors component-wise."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
+class Matrix4RotationYOptions:
+    """Build a rotation matrix around the Y axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
 
 @dataclass
-class MathVec2NegateOptions:
-    """Negate a 2D vector."""
-    # The vector to negate.
-    value: Vector2
+class Matrix4RotationZOptions:
+    """Build a rotation matrix around the Z axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
 
 @dataclass
-class MathVec2NormalizeOptions:
-    """Normalize a 2D vector to unit length."""
-    # The vector to normalize.
-    value: Vector2
+class Matrix4ScaleOptions:
+    """Build a scale matrix."""
+    # The per-axis scale.
+    scale: Vector3
 
 @dataclass
-class MathVec2PerpendicularOptions:
-    """Return a 2D vector rotated 90 degrees counter-clockwise."""
-    # The input vector.
-    value: Vector2
+class Matrix4TransformPointOptions:
+    """Project a 3D point through a 4x4 matrix."""
+    # The transform matrix.
+    matrix: Matrix4
+    # The point to transform.
+    point: Vector3
 
 @dataclass
-class MathVec2ReflectOptions:
-    """Reflect a 2D vector about a normal."""
-    # The vector to reflect.
-    vector: Vector2
-    # The reflection normal.
-    normal: Vector2
+class Matrix4TransformVectorOptions:
+    """Transform a 4D vector by a 4x4 matrix."""
+    # The transform matrix.
+    matrix: Matrix4
+    # The vector to transform.
+    vector: Vector4
 
 @dataclass
-class MathVec2ScaleOptions:
-    """Scale a 2D vector by a scalar."""
-    # The vector to scale.
-    value: Vector2
-    # The scale factor.
-    factor: float
+class Matrix4TranslationOptions:
+    """Build a translation matrix."""
+    # The translation vector.
+    translation: Vector3
 
 @dataclass
-class MathVec2SubtractOptions:
-    """Subtract two 2D vectors."""
-    # The first 2D vector.
-    a: Vector2
-    # The second 2D vector.
-    b: Vector2
-
-@dataclass
-class MathVec3AddOptions:
-    """Add two 3D vectors."""
-    # The first 3D vector.
-    a: Vector3
-    # The second 3D vector.
-    b: Vector3
-
-@dataclass
-class MathVec3CrossOptions:
-    """Compute the cross product of two 3D vectors."""
-    # The first 3D vector.
-    a: Vector3
-    # The second 3D vector.
-    b: Vector3
-
-@dataclass
-class MathVec3DotOptions:
-    """Compute the dot product of two 3D vectors."""
-    # The first 3D vector.
-    a: Vector3
-    # The second 3D vector.
-    b: Vector3
-
-@dataclass
-class MathVec3LengthOptions:
-    """Return the length of a 3D vector."""
-    # The input vector.
-    value: Vector3
-
-@dataclass
-class MathVec3LerpOptions:
-    """Linearly interpolate between two 3D vectors."""
-    # The vector at `t = 0`.
-    a: Vector3
-    # The vector at `t = 1`.
-    b: Vector3
-    # The interpolation factor.
-    t: float
-
-@dataclass
-class MathVec3MultiplyOptions:
-    """Multiply two 3D vectors component-wise."""
-    # The first 3D vector.
-    a: Vector3
-    # The second 3D vector.
-    b: Vector3
-
-@dataclass
-class MathVec3NegateOptions:
-    """Negate a 3D vector."""
-    # The vector to negate.
-    value: Vector3
-
-@dataclass
-class MathVec3NormalizeOptions:
-    """Normalize a 3D vector to unit length."""
-    # The vector to normalize.
-    value: Vector3
-
-@dataclass
-class MathVec3ScaleOptions:
-    """Scale a 3D vector by a scalar."""
-    # The vector to scale.
-    value: Vector3
-    # The scale factor.
-    factor: float
-
-@dataclass
-class MathVec3SubtractOptions:
-    """Subtract two 3D vectors."""
-    # The first 3D vector.
-    a: Vector3
-    # The second 3D vector.
-    b: Vector3
-
-@dataclass
-class MathVec3XyOptions:
-    """Return the XY components of a 3D vector."""
-    # The input vector.
-    value: Vector3
-
-@dataclass
-class MathVec4AddOptions:
-    """Add two 4D vectors."""
-    # The first 4D vector.
-    a: Vector4
-    # The second 4D vector.
-    b: Vector4
-
-@dataclass
-class MathVec4DotOptions:
-    """Compute the dot product of two 4D vectors."""
-    # The first 4D vector.
-    a: Vector4
-    # The second 4D vector.
-    b: Vector4
-
-@dataclass
-class MathVec4LengthOptions:
-    """Return the length of a 4D vector."""
-    # The input vector.
-    value: Vector4
-
-@dataclass
-class MathVec4NormalizeOptions:
-    """Normalize a 4D vector to unit length."""
-    # The vector to normalize.
-    value: Vector4
-
-@dataclass
-class MathVec4ScaleOptions:
-    """Scale a 4D vector by a scalar."""
-    # The vector to scale.
-    value: Vector4
-    # The scale factor.
-    factor: float
-
-@dataclass
-class MathVec4SubtractOptions:
-    """Subtract two 4D vectors."""
-    # The first 4D vector.
-    a: Vector4
-    # The second 4D vector.
-    b: Vector4
+class Matrix4TransposeOptions:
+    """Transpose a 4x4 matrix."""
+    # The matrix to transpose.
+    value: Matrix4
 
 @dataclass
 class Mesh2dConfigureOptions:
-    """Update a 2D mesh's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
+    """Set a 2D mesh's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -2904,10 +2898,6 @@ class Mesh2dConfigureOptions:
     exclude: Optional[bool] = None
     # The mesh faces.
     faces: Optional[List[MeshFace]] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -2918,18 +2908,10 @@ class Mesh2dConfigureOptions:
     materials: Optional[Any] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
     # The mesh point channels.
     points: Optional[List[Channel2d]] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
     # The mesh vertices.
@@ -2938,14 +2920,14 @@ class Mesh2dConfigureOptions:
 @dataclass
 class Mesh2dCreateOptions:
     """Create a 2D mesh node with optional texture, origin and bitmap size."""
-    # The texture size used for scale conversion.
-    bitmapSize: Optional[List[float]] = None
-    # A label for debugging.
-    name: Optional[str] = None
-    # The texture anchor origin.
-    origin: Optional[OsbOrigin] = None
     # The default texture path.
     texturePath: Optional[str] = None
+    # The texture anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
 
 @dataclass
 class Mesh2dRotationFlipOptions:
@@ -2957,17 +2939,11 @@ class Mesh2dRotationFlipOptions:
 
 @dataclass
 class Mesh3dConfigureOptions:
-    """Update a 3D mesh's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
+    """Set a 3D mesh's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -2986,28 +2962,12 @@ class Mesh3dConfigureOptions:
     materials: Optional[Any] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The mesh point channels.
     points: Optional[List[List[Keyframe3]]] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
@@ -3037,27 +2997,27 @@ class Mesh3dRotationFlipOptions:
 class Node2dAddChildOptions:
     """Append a child node, sprite or sprite group to a 2D group node and return
 the updated node."""
-    # The child node, storyboard sprite or storyboard layer/group to append.
-    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
     # The node to update.
     node: Node2d
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
 
 @dataclass
 class Node2dAddChildrenOptions:
     """Append several child nodes, sprites and sprite groups to a 2D group node and
 return the updated node."""
-    # The child nodes, storyboard sprites and storyboard layers/groups to append.
-    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
     # The node to update.
     node: Node2d
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
 
 @dataclass
 class Node2dBoundsOptions:
     """A node screen-bounds query."""
-    # The sprite size including depth.
-    size: Vector3
     # The sample time in milliseconds.
     time: float
+    # The sprite size including depth.
+    size: Vector3
     # A custom bounds rectangle.
     bounds: Optional[Box2] = None
     # An additional origin offset.
@@ -3095,9 +3055,7 @@ class Node2dCommandOptions:
 
 @dataclass
 class Node2dConfigureOptions:
-    """Update a 2D node's state and flags."""
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
+    """Set a 2D node's static configuration (the shared object configuration plus its origin)."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3106,10 +3064,6 @@ class Node2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3118,16 +3072,8 @@ class Node2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
 
 @dataclass
 class Node2dCreateOptions:
@@ -3170,10 +3116,10 @@ class Node2dOrientationOptions:
 @dataclass
 class Node2dParameterCommandOptions:
     """A parameter command request for a 2D node."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The parameter kind.
@@ -3186,14 +3132,14 @@ class Node2dParameterCommandOptions:
 @dataclass
 class Node2dScalarCommandOptions:
     """A scalar command request for a 2D node."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The starting scalar value.
+    start: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
-    # The starting scalar value.
-    start: Optional[float] = None
     # The ending scalar value.
     end: Optional[float] = None
 
@@ -3202,6 +3148,14 @@ class Node2dTimeRangeOptions:
     """Return the 2D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node2d
+
+@dataclass
+class Node2dToggleCommandOptions:
+    """A toggle command request (additive, flipH, flipV) for a 2D node."""
+    # The time the toggle starts in milliseconds.
+    startTime: float
+    # The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+    endTime: Optional[float] = None
 
 @dataclass
 class Node2dTriggerOptions:
@@ -3218,14 +3172,14 @@ class Node2dTriggerOptions:
 @dataclass
 class Node2dVectorCommandOptions:
     """A vector command request for a 2D node."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The starting vector value.
+    start: Vector2
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
-    # The starting vector value.
-    start: Optional[Vector2] = None
     # The ending vector value.
     end: Optional[Vector2] = None
 
@@ -3233,27 +3187,27 @@ class Node2dVectorCommandOptions:
 class Node3dAddChildOptions:
     """Append a child node, sprite or sprite group to a 3D group node and return
 the updated node."""
-    # The child node, storyboard sprite or storyboard layer/group to append.
-    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
     # The node to update.
     node: Node3d
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
 
 @dataclass
 class Node3dAddChildrenOptions:
     """Append several child nodes, sprites and sprite groups to a 3D group node and
 return the updated node."""
-    # The child nodes, storyboard sprites and storyboard layers/groups to append.
-    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
     # The node to update.
     node: Node3d
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
 
 @dataclass
 class Node3dBoundsOptions:
     """A node screen-bounds query in 3D."""
-    # The sprite size including depth.
-    size: Vector3
     # The sample time in milliseconds.
     time: float
+    # The sprite size including depth.
+    size: Vector3
     # A custom bounds rectangle.
     bounds: Optional[Box2] = None
     # An additional origin offset.
@@ -3291,11 +3245,9 @@ class Node3dCommandOptions:
 
 @dataclass
 class Node3dConfigureOptions:
-    """Update a 3D node's state and flags."""
+    """Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting)."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -3310,32 +3262,14 @@ class Node3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
     sortIndex: Optional[float] = None
-    # The texture path.
-    texturePath: Optional[str] = None
     # The painter's-algorithm depth.
     zDepth: Optional[float] = None
 
@@ -3380,10 +3314,10 @@ class Node3dOrientationOptions:
 @dataclass
 class Node3dParameterCommandOptions:
     """A parameter command request for a 3D node."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The parameter kind.
@@ -3396,14 +3330,14 @@ class Node3dParameterCommandOptions:
 @dataclass
 class Node3dScalarCommandOptions:
     """A scalar command request for a 3D node."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The starting scalar value.
+    start: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
-    # The starting scalar value.
-    start: Optional[float] = None
     # The ending scalar value.
     end: Optional[float] = None
 
@@ -3412,6 +3346,14 @@ class Node3dTimeRangeOptions:
     """Return the 3D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node3d
+
+@dataclass
+class Node3dToggleCommandOptions:
+    """A toggle command request (additive, flipH, flipV) for a 3D node."""
+    # The time the toggle starts in milliseconds.
+    startTime: float
+    # The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle.
+    endTime: Optional[float] = None
 
 @dataclass
 class Node3dTriggerOptions:
@@ -3428,14 +3370,14 @@ class Node3dTriggerOptions:
 @dataclass
 class Node3dVectorCommandOptions:
     """A vector command request for a 3D node."""
+    # The command start time in milliseconds.
+    startTime: float
+    # The starting vector value.
+    start: Vector3
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
-    # The starting vector value.
-    start: Optional[Vector3] = None
     # The ending vector value.
     end: Optional[Vector3] = None
 
@@ -3466,10 +3408,10 @@ class Object2dAdditiveOptions:
 @dataclass
 class Object2dColorOptions:
     """A 2D object color mutation request."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The color at the start.
@@ -3481,7 +3423,9 @@ class Object2dColorOptions:
 
 @dataclass
 class Object2dConfigureOptions:
-    """Update a 2D object's initial state and flags."""
+    """Set a 2D object's static configuration and return its information.
+
+Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3508,10 +3452,10 @@ class Object2dExcludeOptions:
 @dataclass
 class Object2dFadeOptions:
     """A 2D object fade-opacity mutation request."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The opacity at the start.
@@ -3578,10 +3522,10 @@ class Object3dAdditiveOptions:
 @dataclass
 class Object3dColorOptions:
     """A 3D object color mutation request."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The color at the start.
@@ -3593,7 +3537,9 @@ class Object3dColorOptions:
 
 @dataclass
 class Object3dConfigureOptions:
-    """Update a 3D object's initial state and flags."""
+    """Set a 3D object's static configuration and return its information.
+
+Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3620,10 +3566,10 @@ class Object3dExcludeOptions:
 @dataclass
 class Object3dFadeOptions:
     """A 3D object fade-opacity mutation request."""
+    # The command start time in milliseconds.
+    startTime: float
     # The easing function.
     easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]] = None
-    # The command start time in milliseconds.
-    startTime: Optional[float] = None
     # The command end time in milliseconds.
     endTime: Optional[float] = None
     # The opacity at the start.
@@ -3680,92 +3626,92 @@ class OptimizeOsuOptions:
 @dataclass
 class OptimizeRequestOptions:
     """An `.osb` optimization request."""
-    # The optimization options.
-    options: OptimizeOptions
     # The `.osb` storyboard text.
     text: str
+    # The optimization options.
+    options: OptimizeOptions
     # Optional writer/export settings for the optimized `.osb` text.
     exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class OptimizeStoryboardOptions:
     """A live-model optimization/export request."""
-    # The optimization options.
-    options: OptimizeOptions
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
+    # The optimization options.
+    options: OptimizeOptions
     # Optional writer/export settings for the optimized `.osb` text.
     exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class OrientationResolveOptions:
     """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context."""
-    # The projected sprite context.
-    context: ProjectionContext
     # The orientation algorithm.
     orientation: SpriteOrientation
+    # The projected sprite context.
+    context: ProjectionContext
 
 @dataclass
 class OriginGetOriginVectorOptions:
     """Return an anchor origin's offset vector for an image size."""
-    # The image height.
-    height: float
     # The anchor origin.
     origin: OsbOrigin
     # The image width.
     width: float
+    # The image height.
+    height: float
 
 @dataclass
 class OriginInScreenBoundsOptions:
     """Check whether a rotated sprite's bounds intersect the screen."""
-    # The resolved origin offset.
-    origin: Vector2
     # The sprite centre.
     position: Vector2
-    # The rotation in radians.
-    rotation: float
     # The sprite size.
     size: Vector2
+    # The rotation in radians.
+    rotation: float
+    # The resolved origin offset.
+    origin: Vector2
 
 @dataclass
 class OriginResolveAnchor3dOptions:
     """Resolve a 3D anchor point relative to an image size and origin."""
-    # The anchor offset in texture pixels.
-    anchor: Vector3
-    # The image height.
-    height: float
     # The anchor origin.
     origin: OsbOrigin
+    # The anchor offset in texture pixels.
+    anchor: Vector3
     # The image width.
     width: float
+    # The image height.
+    height: float
 
 @dataclass
 class OriginResolveAnchorOptions:
     """Resolve a 2D anchor point relative to an image size and origin."""
-    # The anchor offset in texture pixels.
-    anchor: Vector2
-    # The image height.
-    height: float
     # The anchor origin.
     origin: OsbOrigin
+    # The anchor offset in texture pixels.
+    anchor: Vector2
     # The image width.
     width: float
+    # The image height.
+    height: float
 
 @dataclass
 class OszExportOptions:
     """An `.osz` export request."""
-    # The files to pack (they are stored under their base names).
-    files: List[str]
     # The output `.osz` path.
     output: str
+    # The files to pack (they are stored under their base names).
+    files: List[str]
 
 @dataclass
 class OszImportOptions:
     """An `.osz` import request."""
-    # The directory to extract into.
-    outputDir: str
     # The `.osz` path.
     path: str
+    # The directory to extract into.
+    outputDir: str
 
 @dataclass
 class ParentOptions:
@@ -3798,20 +3744,96 @@ class PathOptions:
     path: str
 
 @dataclass
+class QuaternionConjugateOptions:
+    """Return the conjugate of a quaternion."""
+    # The input quaternion.
+    quaternion: Quaternion
+
+@dataclass
+class QuaternionDotOptions:
+    """Compute the dot product of two quaternions."""
+    # The first quaternion.
+    a: Quaternion
+    # The second quaternion.
+    b: Quaternion
+
+@dataclass
+class QuaternionFromAxisAngleOptions:
+    """Build a quaternion from an axis and an angle (radians)."""
+    # The rotation axis.
+    axis: Vector3
+    # The rotation angle in radians.
+    angle: float
+
+@dataclass
+class QuaternionFromEulerOptions:
+    """Build a quaternion from intrinsic XYZ Euler angles (radians)."""
+    # The X rotation in radians.
+    x: float
+    # The Y rotation in radians.
+    y: float
+    # The Z rotation in radians.
+    z: float
+
+@dataclass
+class QuaternionLengthOptions:
+    """Return the length of a quaternion."""
+    # The input quaternion.
+    quaternion: Quaternion
+
+@dataclass
+class QuaternionMultiplyOptions:
+    """Multiply two quaternions."""
+    # The left quaternion.
+    a: Quaternion
+    # The right quaternion.
+    b: Quaternion
+
+@dataclass
+class QuaternionNormalizeOptions:
+    """Normalize a quaternion to unit length."""
+    # The quaternion to normalize.
+    quaternion: Quaternion
+
+@dataclass
+class QuaternionRotateVectorOptions:
+    """Rotate a 3D vector by a quaternion."""
+    # The rotation quaternion.
+    quaternion: Quaternion
+    # The vector to rotate.
+    vector: Vector3
+
+@dataclass
+class QuaternionSlerpOptions:
+    """Spherically interpolate between two quaternions."""
+    # The quaternion at `t = 0`.
+    a: Quaternion
+    # The quaternion at `t = 1`.
+    b: Quaternion
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class QuaternionToMatrixOptions:
+    """Convert a quaternion to a rotation matrix."""
+    # The quaternion to convert.
+    quaternion: Quaternion
+
+@dataclass
 class RandomIntOptions:
     """An integer random request (`min..max` with an exclusive upper bound)."""
-    # The exclusive upper bound.
-    max: int
     # The inclusive lower bound.
     min: int
+    # The exclusive upper bound.
+    max: int
 
 @dataclass
 class RandomOptions:
     """A deterministic random request."""
-    # The exclusive upper bound.
-    max: float
     # The inclusive lower bound.
     min: float
+    # The exclusive upper bound.
+    max: float
 
 @dataclass
 class RandomSeedOptions:
@@ -3859,18 +3881,18 @@ class SampleWriteOsbOptions:
 class Scene2dAddChildOptions:
     """A `Scene2d.addChild` request: append a child node, sprite or group to a
 scene's root."""
-    # The child node, storyboard sprite or storyboard layer/group to append.
-    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
     # The scene to update.
     scene: Scene2d
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
 
 @dataclass
 class Scene2dAddChildrenOptions:
     """A `Scene2d.addChildren` request: append several children to a scene's root."""
-    # The child nodes, storyboard sprites and storyboard layers/groups to append.
-    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
     # The scene to update.
     scene: Scene2d
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
 
 @dataclass
 class Scene2dAddTimelineOptions:
@@ -3880,7 +3902,7 @@ class Scene2dAddTimelineOptions:
 
 @dataclass
 class Scene2dConfigureOptions:
-    """Update a 2D scene's state and flags."""
+    """Set a 2D scene's static configuration and return its information."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3928,18 +3950,18 @@ class Scene2dTimeRangeOptions:
 class Scene3dAddChildOptions:
     """A `Scene3d.addChild` request: append a child node, sprite or group to a
 scene's root list."""
-    # The child node, storyboard sprite or storyboard layer/group to append.
-    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
     # The scene to update.
     scene: Scene3d
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
 
 @dataclass
 class Scene3dAddChildrenOptions:
     """A `Scene3d.addChildren` request: append several children to a scene's root list."""
-    # The child nodes, storyboard sprites and storyboard layers/groups to append.
-    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
     # The scene to update.
     scene: Scene3d
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
 
 @dataclass
 class Scene3dAddTimelineOptions:
@@ -3949,7 +3971,7 @@ class Scene3dAddTimelineOptions:
 
 @dataclass
 class Scene3dConfigureOptions:
-    """Update a 3D scene's state and flags."""
+    """Set a 3D scene's static configuration and return its information."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4047,13 +4069,7 @@ class SimplifyOptions:
 
 @dataclass
 class Sprite2dConfigureOptions:
-    """Update a 2D sprite's state, flags and texture."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
+    """Set a 2D sprite's static configuration (the node configuration plus its texture)."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4062,10 +4078,6 @@ class Sprite2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4074,16 +4086,8 @@ class Sprite2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
 
@@ -4092,6 +4096,10 @@ class Sprite2dCreateOptions:
     """Create a 2D sprite node value."""
     # The sprite texture path.
     texturePath: str
+    # The 2D anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
     # Optional animation frame delay in milliseconds.
@@ -4100,22 +4108,12 @@ class Sprite2dCreateOptions:
     frames: Optional[int] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
-    # An optional sprite node name for generator lookups.
-    name: Optional[str] = None
-    # The 2D anchor origin.
-    origin: Optional[OsbOrigin] = None
 
 @dataclass
 class Sprite3dConfigureOptions:
-    """Update a 3D sprite's state, flags and texture."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
+    """Set a 3D sprite's static configuration (the node configuration plus its texture)."""
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -4130,26 +4128,10 @@ class Sprite3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
@@ -4164,6 +4146,10 @@ class Sprite3dCreateOptions:
     """Create a 3D sprite node value."""
     # The sprite texture path.
     texturePath: str
+    # The 3D anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
     # Optional animation frame delay in milliseconds.
@@ -4172,18 +4158,14 @@ class Sprite3dCreateOptions:
     frames: Optional[int] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
-    # An optional sprite node name for generator lookups.
-    name: Optional[str] = None
-    # The 3D anchor origin id (`0..8`).
-    origin: Optional[int] = None
 
 @dataclass
 class SpriteBoundsOptions:
     """An instance screen-bounds query."""
-    # The sprite's bitmap size in pixels.
-    size: Vector2
     # The sample time in milliseconds.
     time: float
+    # The sprite's bitmap size in pixels.
+    size: Vector2
     # A custom storyboard bounds rectangle (defaults to the widescreen area).
     bounds: Optional[Box2] = None
     # An additional origin offset in texture pixels.
@@ -4220,18 +4202,18 @@ class SpriteExcludeOptions:
 @dataclass
 class SpriteGenerateOptions:
     """Generate procedural sprite resources and return the manifest of written files."""
-    # The sprite anchor in local `0..1` space.
-    anchor: List[float]
-    # The source bitmap size.
-    bitmapSize: Vector2
     # The projected sprite context.
     context: ProjectionContext
-    # The output directory.
-    outDir: str
-    # The subdivision strategy.
-    projection: SpriteProjection
     # The source sprite path.
     sourcePath: str
+    # The output directory.
+    outDir: str
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
+    # The subdivision strategy.
+    projection: SpriteProjection
+    # The source bitmap size.
+    bitmapSize: Vector2
 
 @dataclass
 class SpriteInitialStateOptions:
@@ -4270,6 +4252,16 @@ class SpriteNameOptions:
     name: str
 
 @dataclass
+class SpriteSwitchTextureOptions:
+    """A request to switch a sprite to another texture at a time with a hard cut."""
+    # The switch time in milliseconds.
+    time: float
+    # The new texture path (relative to the mapset).
+    texturePath: str
+    # How long the old sprite keeps drawing after `time`, in milliseconds.
+    overlap: Optional[float] = None
+
+@dataclass
 class SpriteTimeOptions:
     """A sprite handle pair plus a sample time."""
     # The sample time in milliseconds.
@@ -4304,16 +4296,16 @@ class StartTriggerGroupOptions:
 @dataclass
 class StoryboardVideoOptions:
     """A storyboard-to-video export request."""
-    # The output height in pixels.
-    height: int
-    # The output video path.
-    output: str
-    # The directory textures are resolved against.
-    resourceDir: str
     # The `.osb` storyboard text.
     text: str
+    # The directory textures are resolved against.
+    resourceDir: str
+    # The output video path.
+    output: str
     # The output width in pixels.
     width: int
+    # The output height in pixels.
+    height: int
     # An optional audio track to mux.
     audioPath: Optional[str] = None
     # The constant-rate-factor quality (`0`-`51`; lower is better).
@@ -4344,30 +4336,92 @@ class StrokeOptions:
 @dataclass
 class SubdivisionOptions:
     """Subdivide a sprite into cells across a grid for rendering or spatial indexing."""
-    # The sprite anchor in local `0..1` space.
-    anchor: List[float]
-    # The source bitmap size.
-    bitmapSize: Vector2
     # The projected sprite context.
     context: ProjectionContext
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
     # The subdivision strategy.
     projection: SpriteProjection
+    # The source bitmap size.
+    bitmapSize: Vector2
 
 @dataclass
 class TextLayoutOptions:
     """A text layout/plane request."""
-    # The glyph atlas.
-    atlas: GlyphAtlas
     # The text.
     text: str
+    # The glyph atlas.
+    atlas: GlyphAtlas
     # The layout options.
     layoutOptions: Optional[TextOptions] = None
+
+@dataclass
+class TextMeasureOptions:
+    """A request to measure a text without rendering it."""
+    # The text.
+    text: str
+    # The style.
+    style: Optional[TextStyle] = None
+
+@dataclass
+class TextRenderOptions:
+    """A request to render a whole text into one image."""
+    # The text.
+    text: str
+    # The output image path (its extension selects the format).
+    output: str
+    # The style.
+    style: Optional[TextStyle] = None
 
 @dataclass
 class TextRequestOptions:
     """A request carrying a block of text (an effect script, `.osu` or `.osb`)."""
     # The text payload.
     text: str
+
+@dataclass
+class TextStyleCreateOptions:
+    """A request to create a text style with defaults filled in."""
+    # The font size in pixels (the em height).
+    size: Optional[float] = None
+    # The fill color.
+    color: Optional[Color4] = None
+    # The font.
+    font: Optional[TextFont] = None
+    # How lines align inside the block.
+    align: Optional[TextAlign] = None
+    # The reading direction.
+    direction: Optional[TextDirection] = None
+    # Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
+    effects: Optional[ImageOptions] = None
+    # Extra space between characters in pixels (tracking).
+    letterSpacing: Optional[float] = None
+    # The line height as a multiple of the font's natural line height.
+    lineHeight: Optional[float] = None
+    # Wrap horizontal lines longer than this many pixels at word boundaries.
+    maxWidth: Optional[float] = None
+    # Transparent pixels around each rendered image, leaving room for effects.
+    padding: Optional[int] = None
+    # Extra space added to whitespace characters in pixels.
+    wordSpacing: Optional[float] = None
+
+@dataclass
+class TextUnitsOptions:
+    """A request to render each unit of a text into its own cached image."""
+    # The text.
+    text: str
+    # The output folder for the unit images.
+    directory: str
+    # How the text is split.
+    unit: Optional[TextUnit] = None
+    # The style.
+    style: Optional[TextStyle] = None
+    # Reuse an existing image with the same content hash instead of re-rendering it.
+    cache: Optional[bool] = None
+    # Delete images in `directory` with `prefix` that this text no longer uses.
+    cleanup: Optional[bool] = None
+    # The file name prefix of the unit images.
+    prefix: Optional[str] = None
 
 @dataclass
 class TimeOptions:
@@ -4378,10 +4432,10 @@ class TimeOptions:
 @dataclass
 class TimelineAddOptions:
     """Add a keyframe channel clip to a timeline at a start time."""
-    # The channel to add as a clip.
-    channel: Channel2d
     # The timeline tree.
     timeline: TimelineTree
+    # The channel to add as a clip.
+    channel: Channel2d
     # The clip start time.
     start: Optional[float] = None
 
@@ -4406,18 +4460,18 @@ class TimelineClipCountOptions:
 @dataclass
 class TimelineContextAddSceneOptions:
     """Wire request for `TimelineContext.addScene` with its payload fields."""
-    # The scene to add.
-    scene: Scene
     # The timeline to update.
     timeline: TimelineContext
+    # The scene to add.
+    scene: Scene
 
 @dataclass
 class TimelineContextAssignDifficultyOptions:
     """Wire request for `TimelineContext.assignDifficulty` with its payload fields."""
-    # The `.osu` beatmap to assign as a difficulty.
-    beatmap: Beatmap
     # The timeline to update.
     timeline: TimelineContext
+    # The `.osu` beatmap to assign as a difficulty.
+    beatmap: Beatmap
     # The target mapset name (defaults to the active mapset).
     mapset: Optional[str] = None
     # Whether to select the newly assigned difficulty (default `true`).
@@ -4426,10 +4480,10 @@ class TimelineContextAssignDifficultyOptions:
 @dataclass
 class TimelineContextAssignMapsetOptions:
     """Wire request for `TimelineContext.assignMapset` with its payload fields."""
-    # The mapset to assign (replaces a same-named mapset).
-    mapset: Mapset
     # The timeline to update.
     timeline: TimelineContext
+    # The mapset to assign (replaces a same-named mapset).
+    mapset: Mapset
     # Whether to select the newly assigned mapset (default `true`).
     select: Optional[bool] = None
 
@@ -4454,20 +4508,20 @@ class TimelineContextOptions:
 @dataclass
 class TimelineContextSelectDifficultyOptions:
     """Wire request for `TimelineContext.selectDifficulty` with its payload fields."""
-    # The difficulty name (`.osu` `version`) to activate.
-    difficulty: str
     # The timeline to update.
     timeline: TimelineContext
+    # The difficulty name (`.osu` `version`) to activate.
+    difficulty: str
     # The mapset name (defaults to the active mapset).
     mapset: Optional[str] = None
 
 @dataclass
 class TimelineContextSelectMapsetOptions:
     """Wire request for `TimelineContext.selectMapset` with its payload fields."""
-    # The mapset name to activate.
-    name: str
     # The timeline to update.
     timeline: TimelineContext
+    # The mapset name to activate.
+    name: str
 
 @dataclass
 class TimelineContextTimeOptions:
@@ -4500,10 +4554,10 @@ class TimelineGroupOptions:
 @dataclass
 class TimelineMergeOptions:
     """Overlay another timeline's clips and children onto a timeline."""
-    # The other timeline.
-    other: TimelineTree
     # The timeline tree.
     timeline: TimelineTree
+    # The other timeline.
+    other: TimelineTree
 
 @dataclass
 class TimelineRepeatOptions:
@@ -4528,38 +4582,38 @@ class TimelineReverseOptions:
 @dataclass
 class TimelineScaleOptions:
     """Scale a timeline in time about an anchor by a factor."""
-    # The scaling factor.
-    factor: float
     # The timeline tree.
     timeline: TimelineTree
+    # The scaling factor.
+    factor: float
     # The scaling anchor time.
     anchor: Optional[float] = None
 
 @dataclass
 class TimelineShiftOptions:
     """Shift a timeline and its children by a delta in milliseconds."""
-    # The shift delta.
-    delta: float
     # The timeline tree.
     timeline: TimelineTree
+    # The shift delta.
+    delta: float
 
 @dataclass
 class TimelineSliceOptions:
     """Extract a sub-timeline over a time range and rebase it to zero."""
-    # The slice start.
-    start: float
     # The timeline tree.
     timeline: TimelineTree
+    # The slice start.
+    start: float
     # The slice end.
     end: Optional[float] = None
 
 @dataclass
 class TimelineStaggerOptions:
     """Offset each clip in a timeline by an index times a step."""
-    # The stagger step.
-    step: float
     # The timeline tree.
     timeline: TimelineTree
+    # The stagger step.
+    step: float
 
 @dataclass
 class TimelineTimeRangeOptions:
@@ -4570,34 +4624,28 @@ class TimelineTimeRangeOptions:
 @dataclass
 class TimingTickOptions:
     """A stateless `Beatmap.timingTicks` request."""
+    # The range start time in milliseconds.
+    startTime: float
     # The range end time in milliseconds.
     endTime: float
     # The subdivision count per beat (for example `4` for quarter beats).
     snapDivisor: int
-    # The range start time in milliseconds.
-    startTime: float
 
 @dataclass
 class TimingTickSpanOptions:
     """A runtime `Generator.timingTicks` request against the active beatmap."""
+    # The range start time in milliseconds.
+    startTime: float
     # The range end time in milliseconds.
     endTime: float
     # The subdivision count per beat (for example `4` for quarter beats).
     snapDivisor: int
-    # The range start time in milliseconds.
-    startTime: float
 
 @dataclass
 class Triangle2dConfigureOptions:
-    """Update a 2D triangle's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
-    # The initial anchor offset.
-    anchor: Optional[Vector2] = None
+    """Set a 2D triangle's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4606,10 +4654,6 @@ class Triangle2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # Whether the object starts horizontally flipped.
-    flipH: Optional[bool] = None
-    # Whether the object starts vertically flipped.
-    flipV: Optional[bool] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4618,18 +4662,10 @@ class Triangle2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
     # The triangle point channels.
     points: Optional[List[Channel2d]] = None
-    # The initial position.
-    position: Optional[Vector2] = None
-    # The initial rotation in radians.
-    rotation: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector2] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
 
@@ -4647,17 +4683,11 @@ class Triangle2dCreateOptions:
 
 @dataclass
 class Triangle3dConfigureOptions:
-    """Update a 3D triangle's state, flags and geometry."""
-    # Whether the sprite starts additive.
-    additive: Optional[bool] = None
+    """Set a 3D triangle's static configuration and geometry."""
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The initial tint color.
-    color: Optional[Color4] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
-    # The object dimensions.
-    dimensions: Optional[Vector3] = None
     # Whether depth-of-field processing is disabled.
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
@@ -4672,28 +4702,12 @@ class Triangle3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The initial opacity in `0..=1`.
-    opacity: Optional[float] = None
-    # The orientation quaternion.
-    orientation: Optional[Vector4] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The triangle point channels.
     points: Optional[List[List[Keyframe3]]] = None
-    # The initial position.
-    position: Optional[Vector3] = None
-    # The initial rotation.
-    rotation: Optional[Vector3] = None
-    # The independent X rotation.
-    rotationX: Optional[float] = None
-    # The independent Y rotation.
-    rotationY: Optional[float] = None
-    # The independent Z rotation.
-    rotationZ: Optional[float] = None
-    # The initial scale.
-    scale: Optional[Vector3] = None
     # The child ordering strategy.
     sorter: Optional[SorterType] = None
     # The sort key used by index sorters.
@@ -4710,10 +4724,248 @@ class Triangle3dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # An optional triangle node name for generator lookups.
-    name: Optional[str] = None
     # The triangle anchor origin id (`0..8`).
     origin: Optional[int] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Vector2AddOptions:
+    """Add two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2DistanceOptions:
+    """Return the distance between two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2DotOptions:
+    """Compute the dot product of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2LengthOptions:
+    """Return the length of a 2D vector."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class Vector2LengthSquaredOptions:
+    """Return the squared length of a 2D vector."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class Vector2LerpOptions:
+    """Linearly interpolate between two 2D vectors."""
+    # The vector at `t = 0`.
+    a: Vector2
+    # The vector at `t = 1`.
+    b: Vector2
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class Vector2MaxOptions:
+    """Return the component-wise maximum of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2MinOptions:
+    """Return the component-wise minimum of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2MultiplyOptions:
+    """Multiply two 2D vectors component-wise."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector2NegateOptions:
+    """Negate a 2D vector."""
+    # The vector to negate.
+    value: Vector2
+
+@dataclass
+class Vector2NormalizeOptions:
+    """Normalize a 2D vector to unit length."""
+    # The vector to normalize.
+    value: Vector2
+
+@dataclass
+class Vector2PerpendicularOptions:
+    """Return a 2D vector rotated 90 degrees counter-clockwise."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class Vector2ReflectOptions:
+    """Reflect a 2D vector about a normal."""
+    # The vector to reflect.
+    vector: Vector2
+    # The reflection normal.
+    normal: Vector2
+
+@dataclass
+class Vector2ScaleOptions:
+    """Scale a 2D vector by a scalar."""
+    # The vector to scale.
+    value: Vector2
+    # The scale factor.
+    factor: float
+
+@dataclass
+class Vector2SubtractOptions:
+    """Subtract two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class Vector3AddOptions:
+    """Add two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class Vector3CrossOptions:
+    """Compute the cross product of two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class Vector3DotOptions:
+    """Compute the dot product of two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class Vector3LengthOptions:
+    """Return the length of a 3D vector."""
+    # The input vector.
+    value: Vector3
+
+@dataclass
+class Vector3LerpOptions:
+    """Linearly interpolate between two 3D vectors."""
+    # The vector at `t = 0`.
+    a: Vector3
+    # The vector at `t = 1`.
+    b: Vector3
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class Vector3MultiplyOptions:
+    """Multiply two 3D vectors component-wise."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class Vector3NegateOptions:
+    """Negate a 3D vector."""
+    # The vector to negate.
+    value: Vector3
+
+@dataclass
+class Vector3NormalizeOptions:
+    """Normalize a 3D vector to unit length."""
+    # The vector to normalize.
+    value: Vector3
+
+@dataclass
+class Vector3ScaleOptions:
+    """Scale a 3D vector by a scalar."""
+    # The vector to scale.
+    value: Vector3
+    # The scale factor.
+    factor: float
+
+@dataclass
+class Vector3SubtractOptions:
+    """Subtract two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class Vector3XyOptions:
+    """Return the XY components of a 3D vector."""
+    # The input vector.
+    value: Vector3
+
+@dataclass
+class Vector4AddOptions:
+    """Add two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
+
+@dataclass
+class Vector4DotOptions:
+    """Compute the dot product of two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
+
+@dataclass
+class Vector4LengthOptions:
+    """Return the length of a 4D vector."""
+    # The input vector.
+    value: Vector4
+
+@dataclass
+class Vector4NormalizeOptions:
+    """Normalize a 4D vector to unit length."""
+    # The vector to normalize.
+    value: Vector4
+
+@dataclass
+class Vector4ScaleOptions:
+    """Scale a 4D vector by a scalar."""
+    # The vector to scale.
+    value: Vector4
+    # The scale factor.
+    factor: float
+
+@dataclass
+class Vector4SubtractOptions:
+    """Subtract two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
 
 @dataclass
 class WorldAddCameraOptions:
@@ -4740,8 +4992,6 @@ class WorldCreateOptions:
     children: Optional[List[Node3d]] = None
     # World-root tint keyframes applied to elements in the world.
     color: Optional[List[Keyframe4]] = None
-    # Optionally create an initial empty scene of this dimension in the world.
-    kind: Optional[DimensionKind] = None
     # An optional label for the world.
     name: Optional[str] = None
     # World-root opacity keyframes applied to elements in the world.

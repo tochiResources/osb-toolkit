@@ -10,11 +10,6 @@ inline Json WorldBase::active_camera(const WorldTimeOptions& options) {
     return detail::call(*library_, "World.activeCamera", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json WorldBase::active_camera() {
-    WorldTimeOptions positional_options;
-    return WorldBase::active_camera(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json WorldBase::active_camera(T&& value) {
     WorldTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
@@ -25,11 +20,6 @@ inline Json WorldBase::active_scene(const WorldTimeOptions& options) {
     return detail::call(*library_, "World.activeScene", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json WorldBase::active_scene() {
-    WorldTimeOptions positional_options;
-    return WorldBase::active_scene(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json WorldBase::active_scene(T&& value) {
     WorldTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
@@ -38,11 +28,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<dou
 
 inline Json WorldBase::active_timeline(const WorldTimeOptions& options) {
     return detail::call(*library_, "World.activeTimeline", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline Json WorldBase::active_timeline() {
-    WorldTimeOptions positional_options;
-    return WorldBase::active_timeline(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json WorldBase::active_timeline(T&& value) {
@@ -84,232 +69,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextMo
     return WorldBase::add_timeline(positional_options);
 }
 
-inline World WorldBase::create(const WorldCreateOptions& options) {
-    Json response = detail::call(*library_, "World.create", request_json(options));
-            return World(response, *library_);
-}
-
-inline World WorldBase::create() {
-    WorldCreateOptions positional_options;
-    return WorldBase::create(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int>> inline World WorldBase::create(T&& value) {
-    WorldCreateOptions positional_options;
-    positional_options.children = std::forward<T>(value);
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.space = space;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.space = space;
-    positional_options.timeline = timeline;
-    return WorldBase::create(positional_options);
-}
-
-inline World WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.orientation = orientation;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_x = rotation_x;
-    positional_options.rotation_y = rotation_y;
-    positional_options.rotation_z = rotation_z;
-    positional_options.scale = scale;
-    positional_options.space = space;
-    positional_options.timeline = timeline;
-    positional_options.z_depth = z_depth;
-    return WorldBase::create(positional_options);
-}
-
 inline Json WorldBase::dof_at(const WorldDistanceOptions& options) {
     return detail::call(*library_, "World.dofAt", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -322,11 +81,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>>
 
 inline Json WorldBase::generate(const WorldGenerateOptions& options) {
     return detail::call(*library_, "World.generate", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-inline Json WorldBase::generate() {
-    WorldGenerateOptions positional_options;
-    return WorldBase::generate(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BakeOptions>, T>, int>> inline Json WorldBase::generate(T&& value) {

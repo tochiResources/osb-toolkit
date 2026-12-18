@@ -2,7 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Mesh3dAPI } from '../../../../api/storyboard/Mesh3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Mesh3dInfo } from '../../../../models/storyboard/Mesh3dInfo';
 import type { Mesh3dState } from '../../../../models/storyboard/Mesh3dState';
@@ -16,7 +15,6 @@ import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
 import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Mesh3dConfigureOptions, Mesh3dRotationFlipOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
 import { isMesh3dConfigureOptions, isMesh3dRotationFlipOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
@@ -50,9 +48,9 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
     }
 
     /**
-     * Configure the 3d mesh's state and geometry and return its information.
+     * Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 3d mesh's state and geometry and return its information.
+     * @returns Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Mesh3dConfigureOptions): Promise<Mesh3dInfo> {
         return new Mesh3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh3dAPI['configure']>[0]);
@@ -81,10 +79,15 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's faces at a time.
      */
-    async facesAt(optionsOrTime?: Object3dTimeOptions | number): Promise<MeshFacesResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async facesAt(...args: unknown[]): Promise<MeshFacesResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`facesAt: unsupported arguments`);
+              })();
         return new Mesh3dAPI(this.configuration).facesAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['facesAt']>[0]);
     }
 
@@ -120,10 +123,15 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's material map at a time.
      */
-    async materialsAt(optionsOrTime?: Object3dTimeOptions | number): Promise<MeshMaterialsResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async materialsAt(...args: unknown[]): Promise<MeshMaterialsResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`materialsAt: unsupported arguments`);
+              })();
         return new Mesh3dAPI(this.configuration).materialsAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['materialsAt']>[0]);
     }
 
@@ -150,10 +158,15 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's points at a time.
      */
-    async pointsAt(optionsOrTime?: Object3dTimeOptions | number): Promise<PointListResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`pointsAt: unsupported arguments`);
+              })();
         return new Mesh3dAPI(this.configuration).pointsAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['pointsAt']>[0]);
     }
 
@@ -169,11 +182,11 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      * Flip the rotation of a 3d mesh state.
      *
      * @param state The state to update.
-     * @param flip Whether to negate the rotation.
+     * @param options The remaining options (`flip`).
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(state: Object3dState, flip: boolean | null): Promise<Object3dState>;
+    async rotationFlip(state: Object3dState, options?: Omit<Mesh3dRotationFlipOptions, 'state'>): Promise<Object3dState>;
     /**
      * Flip the rotation of a 3d mesh state.
      *
@@ -189,10 +202,17 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(optionsOrState?: Mesh3dRotationFlipOptions | Object3dState, flip?: boolean | null): Promise<Object3dState> {
-        const options: Mesh3dRotationFlipOptions = isMesh3dRotationFlipOptions(optionsOrState)
-            ? optionsOrState
-            : ({ state: optionsOrState, flip: flip } as Mesh3dRotationFlipOptions);
+    async rotationFlip(...args: unknown[]): Promise<Object3dState> {
+        const options: Mesh3dRotationFlipOptions =
+            args.length === 1 && isMesh3dRotationFlipOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ state: args[0] } as Mesh3dRotationFlipOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), state: args[0] } as Mesh3dRotationFlipOptions)
+            : (() => {
+                  throw new TypeError(`rotationFlip: unsupported arguments`);
+              })();
         return new Mesh3dAPI(this.configuration).rotationFlip(options);
     }
 
@@ -219,10 +239,15 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(optionsOrTime?: Object3dStateOptions | number): Promise<Mesh3dState> {
-        const options: Object3dStateOptions = isObject3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Mesh3dState> {
+        const options: Object3dStateOptions =
+            args.length === 1 && isObject3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Mesh3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Mesh3dAPI['stateAt']>[0]);
     }
 
@@ -249,10 +274,15 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's vertices at a time.
      */
-    async verticesAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3[]> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async verticesAt(...args: unknown[]): Promise<Vector3[]> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`verticesAt: unsupported arguments`);
+              })();
         return (await new Mesh3dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['verticesAt']>[0])).value;
     }
 }

@@ -4,11 +4,7 @@
 from importlib import import_module
 
 _EXPORTS = {
-    "ExportOsuRequest": "export_osu_request",
-    "ExportOsuResult": "export_osu_result",
     "ImportOsbResult": "import_osb_result",
-    "OszExportRequest": "osz_export_request",
-    "OszImportRequest": "osz_import_request",
     "ParseBytesRequest": "parse_bytes_request",
     "ParseObjRequest": "parse_obj_request",
     "ParseOsbResult": "parse_osb_result",

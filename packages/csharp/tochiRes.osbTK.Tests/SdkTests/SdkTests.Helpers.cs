@@ -82,7 +82,7 @@ public partial class SdkTests
             splitText.Split('\n').Count(line => line.StartsWith("Sprite,"))
         );
 
-        string exported = tochiRes.osbTK.Client.Libraries.Optimize.ExportOsb(
+        string exported = tochiRes.osbTK.Client.Libraries.IO.ExportOsb(
             new ExportOsbOptions
             {
                 Text = "osu file format v14\n\n[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n",

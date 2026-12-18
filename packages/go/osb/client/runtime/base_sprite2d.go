@@ -88,23 +88,14 @@ func (c *sprite2dBase) AdditiveAt(ctx context.Context, options osbClient.Object2
 	return value.Value, resp, nil
 }
 
-// Configure: Configure the 2d sprite's state and flags and return its information.
+// Configure: Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D sprite's state, flags and texture.
+// options: Set a 2D sprite's static configuration (the node configuration plus its texture).
 //
-// returns: Configure the 2d sprite's state and flags and return its information.
+// returns: Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2dConfigureOptions) (*osb.Sprite2dInfo, *http.Response, error) {
 	body := osb.NewSprite2dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -116,12 +107,6 @@ func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -138,20 +123,8 @@ func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2d
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)

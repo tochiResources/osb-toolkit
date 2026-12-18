@@ -46,36 +46,21 @@ func (c *node3dBase) Closed() bool {
 	return c.session != nil && c.session.Closed()
 }
 
-// Additive: Append an additive-blend parameter command to the 3d node.
+// Additive: Toggle additive blending on to the 3d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 3D node.
+// options: A toggle command request (additive, flipH, flipV) for a 3D node.
 //
-// returns: Append an additive-blend parameter command to the 3d node.
-func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle additive blending on to the 3d node.
+func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode3dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.Additive(ctx).Node3dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.Additive(ctx).Node3dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
@@ -86,7 +71,7 @@ func (c *node3dBase) Additive(ctx context.Context, options osbClient.Node3dParam
 //
 // returns: Append an anchor command to the 3d node.
 func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dVectorCommandRequest()
+	body := osb.NewNode3dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -98,12 +83,6 @@ func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Anchor(ctx).Node3dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -116,7 +95,7 @@ func (c *node3dBase) Anchor(ctx context.Context, options osbClient.Node3dVectorC
 //
 // returns: Append an X-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -128,12 +107,6 @@ func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.AnchorX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -146,7 +119,7 @@ func (c *node3dBase) AnchorX(ctx context.Context, options osbClient.Node3dScalar
 //
 // returns: Append a Y-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -158,12 +131,6 @@ func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.AnchorY(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -176,7 +143,7 @@ func (c *node3dBase) AnchorY(ctx context.Context, options osbClient.Node3dScalar
 //
 // returns: Append a Z-axis anchor command to the 3d node.
 func (c *node3dBase) AnchorZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -188,12 +155,6 @@ func (c *node3dBase) AnchorZ(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.AnchorZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -315,19 +276,16 @@ func (c *node3dBase) Commands(ctx context.Context) (*osb.SpriteCommandsResult, *
 	return c.api.Commands(ctx).Node3dRequest(*body).Execute()
 }
 
-// Configure: Configure the 3d node's state and flags and return its information.
+// Configure: Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D node's state and flags.
+// options: Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
 //
-// returns: Configure the 3d node's state and flags and return its information.
+// returns: Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *node3dBase) Configure(ctx context.Context, options osbClient.Node3dConfigureOptions) (*osb.Node3dInfo, *http.Response, error) {
 	body := osb.NewNode3dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -353,44 +311,17 @@ func (c *node3dBase) Configure(ctx context.Context, options osbClient.Node3dConf
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
 	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
-	}
 	if options.SortIndex != nil {
 		body.SetSortIndex(*options.SortIndex)
 	}
 	if options.Sorter != nil {
 		body.SetSorter(*options.Sorter)
-	}
-	if options.TexturePath != nil {
-		body.SetTexturePath(*options.TexturePath)
 	}
 	if options.ZDepth != nil {
 		body.SetZDepth(*options.ZDepth)
@@ -425,69 +356,39 @@ func (c *node3dBase) EndGroup(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
-// FlipH: Append a horizontal-flip parameter command to the 3d node.
+// FlipH: Toggle horizontal flipping on to the 3d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 3D node.
+// options: A toggle command request (additive, flipH, flipV) for a 3D node.
 //
-// returns: Append a horizontal-flip parameter command to the 3d node.
-func (c *node3dBase) FlipH(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle horizontal flipping on to the 3d node.
+func (c *node3dBase) FlipH(ctx context.Context, options osbClient.Node3dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode3dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.FlipH(ctx).Node3dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.FlipH(ctx).Node3dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
-// FlipV: Append a vertical-flip parameter command to the 3d node.
+// FlipV: Toggle vertical flipping on to the 3d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 3D node.
+// options: A toggle command request (additive, flipH, flipV) for a 3D node.
 //
-// returns: Append a vertical-flip parameter command to the 3d node.
-func (c *node3dBase) FlipV(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle vertical flipping on to the 3d node.
+func (c *node3dBase) FlipV(ctx context.Context, options osbClient.Node3dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode3dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.FlipV(ctx).Node3dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.FlipV(ctx).Node3dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
@@ -529,7 +430,7 @@ func (c *node3dBase) Info(ctx context.Context) (*osb.Node3dInfo, *http.Response,
 //
 // returns: Append a move command to the 3d node.
 func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dVectorCommandRequest()
+	body := osb.NewNode3dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -541,12 +442,6 @@ func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCom
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Move(ctx).Node3dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -559,7 +454,7 @@ func (c *node3dBase) Move(ctx context.Context, options osbClient.Node3dVectorCom
 //
 // returns: Append a horizontal move command to the 3d node.
 func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -571,12 +466,6 @@ func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.MoveX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -589,7 +478,7 @@ func (c *node3dBase) MoveX(ctx context.Context, options osbClient.Node3dScalarCo
 //
 // returns: Append a vertical move command to the 3d node.
 func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -601,12 +490,6 @@ func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.MoveY(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -619,7 +502,7 @@ func (c *node3dBase) MoveY(ctx context.Context, options osbClient.Node3dScalarCo
 //
 // returns: Append a Z-axis move command to the 3d node.
 func (c *node3dBase) MoveZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -631,12 +514,6 @@ func (c *node3dBase) MoveZ(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.MoveZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -698,7 +575,7 @@ func (c *node3dBase) OrientationAt(ctx context.Context, options osbClient.Object
 //
 // returns: Append a parameter command to the 3d node.
 func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dParameterCommandRequest()
+	body := osb.NewNode3dParameterCommandRequest(options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -717,9 +594,6 @@ func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dPara
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
 	_, resp, err := c.api.Parameter(ctx).Node3dParameterCommandRequest(*body).Execute()
 	return resp, err
 }
@@ -731,7 +605,7 @@ func (c *node3dBase) Parameter(ctx context.Context, options osbClient.Node3dPara
 //
 // returns: Append a rotation command to the 3d node.
 func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -743,12 +617,6 @@ func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Rotate(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -761,7 +629,7 @@ func (c *node3dBase) Rotate(ctx context.Context, options osbClient.Node3dScalarC
 //
 // returns: Append an X-axis rotation command to the 3d node.
 func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -773,12 +641,6 @@ func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.RotateX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -791,7 +653,7 @@ func (c *node3dBase) RotateX(ctx context.Context, options osbClient.Node3dScalar
 //
 // returns: Append a Y-axis rotation command to the 3d node.
 func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -803,12 +665,6 @@ func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.RotateY(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -821,7 +677,7 @@ func (c *node3dBase) RotateY(ctx context.Context, options osbClient.Node3dScalar
 //
 // returns: Append a Z-axis rotation command to the 3d node.
 func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -833,12 +689,6 @@ func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.RotateZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -851,7 +701,7 @@ func (c *node3dBase) RotateZ(ctx context.Context, options osbClient.Node3dScalar
 //
 // returns: Append a uniform scale command to the 3d node.
 func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -863,12 +713,6 @@ func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Scale(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -881,7 +725,7 @@ func (c *node3dBase) Scale(ctx context.Context, options osbClient.Node3dScalarCo
 //
 // returns: Append a per-axis scale command to the 3d node.
 func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dVectorCommandRequest()
+	body := osb.NewNode3dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -893,12 +737,6 @@ func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVecto
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleVec(ctx).Node3dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -911,7 +749,7 @@ func (c *node3dBase) ScaleVec(ctx context.Context, options osbClient.Node3dVecto
 //
 // returns: Append an X-axis scale command to the 3d node.
 func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -923,12 +761,6 @@ func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleX(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -941,7 +773,7 @@ func (c *node3dBase) ScaleX(ctx context.Context, options osbClient.Node3dScalarC
 //
 // returns: Append a Y-axis scale command to the 3d node.
 func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -953,12 +785,6 @@ func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleY(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -971,7 +797,7 @@ func (c *node3dBase) ScaleY(ctx context.Context, options osbClient.Node3dScalarC
 //
 // returns: Append a Z-axis scale command to the 3d node.
 func (c *node3dBase) ScaleZ(ctx context.Context, options osbClient.Node3dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode3dScalarCommandRequest()
+	body := osb.NewNode3dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -983,12 +809,6 @@ func (c *node3dBase) ScaleZ(ctx context.Context, options osbClient.Node3dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleZ(ctx).Node3dScalarCommandRequest(*body).Execute()
 	return resp, err

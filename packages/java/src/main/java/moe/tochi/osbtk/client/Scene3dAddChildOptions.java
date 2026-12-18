@@ -30,9 +30,9 @@ public final class Scene3dAddChildOptions {
     /**
      * Creates options for `Scene3dAddChildOptions` with positional values.
      */
-    public Scene3dAddChildOptions(Node3dChild child, Scene3d scene) {
-        java.util.Objects.requireNonNull(child, "child");
+    public Scene3dAddChildOptions(Scene3d scene, Node3dChild child) {
         java.util.Objects.requireNonNull(scene, "scene");
+        java.util.Objects.requireNonNull(child, "child");
         this.child = child;
         this.scene = scene;
     }

@@ -46,28 +46,19 @@ func (c *triangle3dBase) Closed() bool {
 	return c.session != nil && c.session.Closed()
 }
 
-// Configure: Configure the 3d triangle's state and geometry and return its information.
+// Configure: Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 3D triangle's state, flags and geometry.
+// options: Set a 3D triangle's static configuration and geometry.
 //
-// returns: Configure the 3d triangle's state and geometry and return its information.
+// returns: Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *triangle3dBase) Configure(ctx context.Context, options osbClient.Triangle3dConfigureOptions) (*osb.Triangle3dInfo, *http.Response, error) {
 	body := osb.NewTriangle3dConfigureRequest()
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
-	if options.Color != nil {
-		body.SetColor(*options.Color)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
-	}
-	if options.Dimensions != nil {
-		body.SetDimensions(*options.Dimensions)
 	}
 	if options.DofDisabled != nil {
 		body.SetDofDisabled(*options.DofDisabled)
@@ -93,12 +84,6 @@ func (c *triangle3dBase) Configure(ctx context.Context, options osbClient.Triang
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
-	if options.Orientation != nil {
-		body.SetOrientation(*options.Orientation)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
@@ -107,24 +92,6 @@ func (c *triangle3dBase) Configure(ctx context.Context, options osbClient.Triang
 	}
 	if options.Points != nil {
 		body.SetPoints(options.Points)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.RotationX != nil {
-		body.SetRotationX(*options.RotationX)
-	}
-	if options.RotationY != nil {
-		body.SetRotationY(*options.RotationY)
-	}
-	if options.RotationZ != nil {
-		body.SetRotationZ(*options.RotationZ)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	if options.SortIndex != nil {
 		body.SetSortIndex(*options.SortIndex)

@@ -31,17 +31,17 @@ public:
 
     /// Serializes a beatmap back to `.osu` text (the request JSON minus `op`).
     Json export_osu(const std::string& request_json) const {
-        return call("Parsing.exportOsu", request_json);
+        return call("IO.exportOsu", request_json);
     }
 
     /// Extracts an `.osz` archive (the request JSON minus `op`).
     Json import_osz(const std::string& request_json) const {
-        return call("Parsing.importOsz", request_json);
+        return call("IO.importOsz", request_json);
     }
 
     /// Packs files into an `.osz` archive (the request JSON minus `op`).
     Json export_osz(const std::string& request_json) const {
-        return call("Parsing.exportOsz", request_json);
+        return call("IO.exportOsz", request_json);
     }
 
     /// `OsbSprite.GetOriginVector`.

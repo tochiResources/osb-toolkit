@@ -2,7 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Line3dAPI } from '../../../../api/storyboard/Line3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Line3dInfo } from '../../../../models/storyboard/Line3dInfo';
@@ -12,7 +11,6 @@ import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Line3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
 import { isLine3dConfigureOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
@@ -46,9 +44,9 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
     }
 
     /**
-     * Configure the 3d line's state and geometry and return its information.
+     * Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 3d line's state and geometry and return its information.
+     * @returns Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Line3dConfigureOptions): Promise<Line3dInfo> {
         return new Line3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line3dAPI['configure']>[0]);
@@ -77,10 +75,15 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's end point at a time.
      */
-    async endAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async endAt(...args: unknown[]): Promise<Vector3> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`endAt: unsupported arguments`);
+              })();
         return (await new Line3dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line3dAPI['endAt']>[0])).value;
     }
 
@@ -116,10 +119,15 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's start point at a time.
      */
-    async startAt(optionsOrTime?: Object3dTimeOptions | number): Promise<Vector3> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async startAt(...args: unknown[]): Promise<Vector3> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`startAt: unsupported arguments`);
+              })();
         return (await new Line3dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line3dAPI['startAt']>[0])).value;
     }
 
@@ -146,10 +154,15 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's full sprite and line state at a time.
      */
-    async stateAt(optionsOrTime?: Object3dStateOptions | number): Promise<Line3dState> {
-        const options: Object3dStateOptions = isObject3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Line3dState> {
+        const options: Object3dStateOptions =
+            args.length === 1 && isObject3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Line3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Line3dAPI['stateAt']>[0]);
     }
 
@@ -176,10 +189,15 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's thickness at a time.
      */
-    async thicknessAt(optionsOrTime?: Object3dTimeOptions | number): Promise<number> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async thicknessAt(...args: unknown[]): Promise<number> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`thicknessAt: unsupported arguments`);
+              })();
         return (await new Line3dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line3dAPI['thicknessAt']>[0])).value;
     }
 }

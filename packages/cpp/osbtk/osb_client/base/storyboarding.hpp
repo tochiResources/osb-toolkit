@@ -33,25 +33,25 @@ public:
     static sdk::Vector2 get_origin_vector(const OriginGetOriginVectorOptions& options);
 
     /// Return an anchor origin's offset vector for an image size.
-    static sdk::Vector2 get_origin_vector(double height, sdk::OsbOrigin origin, double width);
+    static sdk::Vector2 get_origin_vector(sdk::OsbOrigin origin, double width, double height);
 
     /// Check whether a rotated sprite's bounds intersect the screen.
     static bool in_screen_bounds(const OriginInScreenBoundsOptions& options);
 
     /// Check whether a rotated sprite's bounds intersect the screen.
-    static bool in_screen_bounds(sdk::Vector2 origin, sdk::Vector2 position, double rotation, sdk::Vector2 size);
+    static bool in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size, double rotation, sdk::Vector2 origin);
 
     /// Resolve a 2D anchor point relative to an image size and origin.
     static sdk::Vector2 resolve_anchor(const OriginResolveAnchorOptions& options);
 
     /// Resolve a 2D anchor point relative to an image size and origin.
-    static sdk::Vector2 resolve_anchor(sdk::Vector2 anchor, double height, sdk::OsbOrigin origin, double width);
+    static sdk::Vector2 resolve_anchor(sdk::OsbOrigin origin, sdk::Vector2 anchor, double width, double height);
 
     /// Resolve a 3D anchor point relative to an image size and origin.
     static Json resolve_anchor3d(const OriginResolveAnchor3dOptions& options);
 
     /// Resolve a 3D anchor point relative to an image size and origin.
-    static Json resolve_anchor3d(sdk::Vector3 anchor, double height, sdk::OsbOrigin origin, double width);
+    static Json resolve_anchor3d(sdk::OsbOrigin origin, sdk::Vector3 anchor, double width, double height);
 
 protected:
     /// The shared stateless native bridge configuration.

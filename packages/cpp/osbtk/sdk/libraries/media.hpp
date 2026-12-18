@@ -37,7 +37,7 @@ public:
 
     /// Renders a storyboard to a video (the request JSON minus `op`).
     Json export_storyboard(const std::string& request_json) const {
-        return call("Media.exportStoryboard", request_json);
+        return call("Media.exportStoryboardVideo", request_json);
     }
 
 private:

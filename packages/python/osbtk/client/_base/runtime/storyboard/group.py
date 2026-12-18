@@ -26,6 +26,8 @@ from osbtk.models.api.storyboard.group_request import GroupRequest
 from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
 from osbtk.models.api.storyboard.group_time_request import GroupTimeRequest
 from osbtk.models.api.storyboard.handle_request import HandleRequest
+from osbtk.models.api.storyboard.layer_object_request import LayerObjectRequest
+from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -36,11 +38,14 @@ from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsRes
 from osbtk.models.storyboard.sprite_state import SpriteState
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
+from osbtk.models.text.text_group import TextGroup
+from osbtk.models.text.text_style import TextStyle
+from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
+from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, LayerObjectOptions, LayerTextCreateOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -201,26 +206,11 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
+    def clear_all_commands(self, cleanCut: Optional[bool], *, fromTime: Optional[float] = None, toTime: Optional[float] = None) -> bool:
         """Remove all transform commands from the group and report whether any were cleared.
 
         Args:
             cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Remove all transform commands from the group and report whether any were cleared.
-
-        Args:
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-            toTime: The range end in milliseconds (unbounded when omitted).
 
         Returns:
             Whether any commands were cleared
@@ -261,41 +251,11 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool]) -> bool:
+    def clear_commands(self, kind: StoryboardCommandKind, *, cleanCut: Optional[bool] = None, fromTime: Optional[float] = None, toTime: Optional[float] = None) -> bool:
         """Clear group transform commands matching a kind or time range.
 
         Args:
             kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
-        """Clear group transform commands matching a kind or time range.
-
-        Args:
-            kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-
-        Returns:
-            Whether any commands were cleared
-        """
-        ...
-
-    @overload
-    def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Clear group transform commands matching a kind or time range.
-
-        Args:
-            kind: The command kind to clear.
-            cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
-            fromTime: The range start in milliseconds (unbounded when omitted).
-            toTime: The range end in milliseconds (unbounded when omitted).
 
         Returns:
             Whether any commands were cleared
@@ -638,6 +598,96 @@ class Group(Disposable, ABC):
         handle = self._api.create_sprite(CreateSpriteRequest(layer_handle=self._handle, **to_kwargs(options)))
         return self._create_sprite_client(handle.layer, handle.sprite)
 
+    @overload
+    def create_text(self, text: str) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector2]) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit]) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+            unit: How the text is split into sprites.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle]) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+            unit: How the text is split into sprites.
+            style: The style.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+            unit: How the text is split into sprites.
+            style: The style.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    @overload
+    def create_text(self, options: LayerTextCreateOptions) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            options: A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        ...
+
+    def create_text(self, *args: object, **kwargs: object) -> TextGroup:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+
+        Returns:
+            The text group, its unit sprites and the layout
+        """
+        options = args[0] if args and isinstance(args[0], LayerTextCreateOptions) else LayerTextCreateOptions(*args, **kwargs)
+        return self._api.create_text(LayerTextCreateRequest(layer=self._handle, **to_kwargs(options)))
+
     def discard(self) -> int:
         """Discard the group and its contents from the storyboard, returning the top-level layer count.
 
@@ -666,12 +716,114 @@ class Group(Disposable, ABC):
         return self._api.flush(GroupRequest(layer=self._handle)).removed
 
     @overload
-    def in_screen_bounds(self, size: Vector2, time: float) -> bool:
+    def get_animation(self, index: int) -> Animation:
+        """Look up a animation on the group by index.
+
+        Args:
+            index: The index among the layer's sprites, animations or samples.
+
+        Returns:
+            The animation handle
+        """
+        ...
+
+    @overload
+    def get_animation(self, options: LayerObjectOptions) -> Animation:
+        """Look up a animation on the group by index.
+
+        Args:
+            options: Look up a sprite, animation or sample on a layer or group by index.
+
+        Returns:
+            The animation handle
+        """
+        ...
+
+    def get_animation(self, *args: object, **kwargs: object) -> Animation:
+        """Look up a animation on the group by index.
+
+        Returns:
+            The animation handle
+        """
+        options = args[0] if args and isinstance(args[0], LayerObjectOptions) else LayerObjectOptions(*args, **kwargs)
+        handle = self._api.get_animation(LayerObjectRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_animation_client(handle.layer, handle.sprite)
+
+    @overload
+    def get_sample(self, index: int) -> Sample:
+        """Look up a sample on the group by index.
+
+        Args:
+            index: The index among the layer's sprites, animations or samples.
+
+        Returns:
+            The sample handle
+        """
+        ...
+
+    @overload
+    def get_sample(self, options: LayerObjectOptions) -> Sample:
+        """Look up a sample on the group by index.
+
+        Args:
+            options: Look up a sprite, animation or sample on a layer or group by index.
+
+        Returns:
+            The sample handle
+        """
+        ...
+
+    def get_sample(self, *args: object, **kwargs: object) -> Sample:
+        """Look up a sample on the group by index.
+
+        Returns:
+            The sample handle
+        """
+        options = args[0] if args and isinstance(args[0], LayerObjectOptions) else LayerObjectOptions(*args, **kwargs)
+        handle = self._api.get_sample(LayerObjectRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_sample_client(handle.layer, handle.sample)
+
+    @overload
+    def get_sprite(self, index: int) -> Sprite:
+        """Look up a sprite (animations excluded) on the group by index.
+
+        Args:
+            index: The index among the layer's sprites, animations or samples.
+
+        Returns:
+            The sprite handle
+        """
+        ...
+
+    @overload
+    def get_sprite(self, options: LayerObjectOptions) -> Sprite:
+        """Look up a sprite (animations excluded) on the group by index.
+
+        Args:
+            options: Look up a sprite, animation or sample on a layer or group by index.
+
+        Returns:
+            The sprite handle
+        """
+        ...
+
+    def get_sprite(self, *args: object, **kwargs: object) -> Sprite:
+        """Look up a sprite (animations excluded) on the group by index.
+
+        Returns:
+            The sprite handle
+        """
+        options = args[0] if args and isinstance(args[0], LayerObjectOptions) else LayerObjectOptions(*args, **kwargs)
+        handle = self._api.get_sprite(LayerObjectRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_sprite_client(handle.layer, handle.sprite)
+
+    @overload
+    def in_screen_bounds(self, time: float, size: Vector2) -> bool:
         """Check whether the group's sampled bounds intersect the screen at a time.
 
         Args:
-            size: The group bitmap size in pixels.
             time: The sample time in milliseconds.
+            size: The group bitmap size in pixels.
 
         Returns:
             Whether the group's bounds intersect the screen
@@ -679,28 +831,12 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2]) -> bool:
+    def in_screen_bounds(self, time: float, size: Vector2, *, bounds: Optional[Box2] = None, originOffset: Optional[Vector2] = None) -> bool:
         """Check whether the group's sampled bounds intersect the screen at a time.
 
         Args:
-            size: The group bitmap size in pixels.
             time: The sample time in milliseconds.
-            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
-
-        Returns:
-            Whether the group's bounds intersect the screen
-        """
-        ...
-
-    @overload
-    def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2], originOffset: Optional[Vector2]) -> bool:
-        """Check whether the group's sampled bounds intersect the screen at a time.
-
-        Args:
             size: The group bitmap size in pixels.
-            time: The sample time in milliseconds.
-            bounds: A custom storyboard bounds rectangle (defaults to the widescreen area).
-            originOffset: An additional origin offset in texture pixels.
 
         Returns:
             Whether the group's bounds intersect the screen
@@ -848,131 +984,11 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2]) -> SpriteState:
+    def set_initial_state(self, additive: Optional[bool], *, anchor: Optional[Vector2] = None, color: Optional[Color4] = None, flipH: Optional[bool] = None, flipV: Optional[bool] = None, opacity: Optional[float] = None, position: Optional[Vector2] = None, rotation: Optional[float] = None, scale: Optional[Vector2] = None) -> SpriteState:
         """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
 
         Args:
             additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool], flipV: Optional[bool]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool], flipV: Optional[bool], opacity: Optional[float]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            opacity: The new initial opacity in `0..=1`.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool], flipV: Optional[bool], opacity: Optional[float], position: Optional[Vector2]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            opacity: The new initial opacity in `0..=1`.
-            position: The new initial position.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool], flipV: Optional[bool], opacity: Optional[float], position: Optional[Vector2], rotation: Optional[float]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            opacity: The new initial opacity in `0..=1`.
-            position: The new initial position.
-            rotation: The new initial rotation in radians.
-
-        Returns:
-            The updated group state
-        """
-        ...
-
-    @overload
-    def set_initial_state(self, additive: Optional[bool], anchor: Optional[Vector2], color: Optional[Color4], flipH: Optional[bool], flipV: Optional[bool], opacity: Optional[float], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2]) -> SpriteState:
-        """Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
-
-        Args:
-            additive: The new initial additive flag.
-            anchor: The new initial origin anchor offset.
-            color: The new initial color tint.
-            flipH: The new initial horizontal-flip flag.
-            flipV: The new initial vertical-flip flag.
-            opacity: The new initial opacity in `0..=1`.
-            position: The new initial position.
-            rotation: The new initial rotation in radians.
-            scale: The new initial scale.
 
         Returns:
             The updated group state

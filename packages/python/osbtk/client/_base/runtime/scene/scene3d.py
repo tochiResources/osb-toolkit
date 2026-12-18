@@ -3,14 +3,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.scene.scene3d_api import Scene3dAPI
-from osbtk.client._base.runtime.storyboard.object3d import Object3d as Object3dBase
+from osbtk.client._base.runtime.scene.storyboard_object_scene3d import StoryboardObjectScene3d as StoryboardObjectScene3dBase
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.color.color4 import Color4
-from osbtk.models.api.storyboard.line3d_create_request import Line3dCreateRequest
-from osbtk.models.api.storyboard.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
 from osbtk.models.core.osb_layer import OsbLayer
-from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.api.storyboard.runtime_object_lookup_request import RuntimeObjectLookupRequest
 from osbtk.models.scene.scene3d import Scene3d as Scene3dModel
 from osbtk.models.api.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
@@ -22,17 +19,15 @@ from osbtk.models.api.scene.scene3d_state_request import Scene3dStateRequest
 from osbtk.models.api.scene.scene_camera3d_create_request import SceneCamera3dCreateRequest
 from osbtk.models.api.scene.scene_camera_create_request import SceneCameraCreateRequest
 from osbtk.models.api.scene.scene_camera_lookup_request import SceneCameraLookupRequest
-from osbtk.models.api.storyboard.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.timeline.timeline_context import TimelineContext
-from osbtk.models.api.storyboard.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.models.core.vector3 import Vector3
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
+from osbtk.client.options import Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 
-class Scene3d(Object3dBase, ABC):
+class Scene3d(StoryboardObjectScene3dBase, ABC):
     """The osb_client `Scene3d` abstract base client."""
 
     def __init__(self, configuration: ApiClient, value: Any, api: Scene3dAPI) -> None:
@@ -145,138 +140,12 @@ class Scene3d(Object3dBase, ABC):
         return Scene3dAPI(self._configuration).color_at(Scene3dStateRequest(**to_kwargs(options), scene=self._bind_value(Scene3dModel, self._value))).value
 
     def configure(self, options: Scene3dConfigureOptions) -> Scene3dInfo:
-        """Configure the 3d scene's state and return its information.
+        """Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d scene's state and return its information.
+            Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Scene3dAPI(self._configuration).configure(Scene3dConfigureRequest(**to_kwargs(options), scene=self._bind_value(Scene3dModel, self._value)))
-
-    @overload
-    def create_animation(self, texturePath: str) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[int]) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 3D anchor origin id (`0..8`).
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_animation(self, options: Sprite3dCreateOptions) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Args:
-            options: Create a 3D sprite node value.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        ...
-
-    def create_animation(self, *args: object, **kwargs: object) -> Animation3d:
-        """Create an animation object in the 3d scene.
-
-        Returns:
-            Create an animation object in the 3d scene.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Animation3d", Scene3dAPI(self._configuration).create_animation(Sprite3dCreateRequest(**to_kwargs(options))))
 
     @overload
     def create_camera2d(self) -> Camera2d:
@@ -300,12 +169,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def create_camera2d(self, index: Optional[int], name: Optional[str]) -> Camera2d:
+    def create_camera2d(self, index: Optional[int], *, name: Optional[str] = None) -> Camera2d:
         """Create a 2D camera value for the 3d scene.
 
         Args:
             index: An optional camera selection index.
-            name: An optional camera name.
 
         Returns:
             Create a 2D camera value for the 3d scene.
@@ -355,26 +223,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind]) -> Camera3d:
+    def create_camera3d(self, index: Optional[int], *, kind: Optional[Camera3dKind] = None, name: Optional[str] = None) -> Camera3d:
         """Create a 3D camera value for the 3d scene.
 
         Args:
             index: An optional camera selection index.
-            kind: The 3D projection kind.
-
-        Returns:
-            Create a 3D camera value for the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind], name: Optional[str]) -> Camera3d:
-        """Create a 3D camera value for the 3d scene.
-
-        Args:
-            index: An optional camera selection index.
-            kind: The 3D projection kind.
-            name: An optional camera name.
 
         Returns:
             Create a 3D camera value for the 3d scene.
@@ -401,123 +254,6 @@ class Scene3d(Object3dBase, ABC):
         """
         options = args[0] if args and isinstance(args[0], SceneCamera3dCreateOptions) else SceneCamera3dCreateOptions(*args, **kwargs)
         return self._create_value_client("Camera3d", Scene3dAPI(self._configuration).create_camera3d(SceneCamera3dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_line(self, texturePath: str) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Args:
-            texturePath: The line texture path.
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Args:
-            texturePath: The line texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional line node name for generator lookups.
-            origin: The line anchor origin id (`0..8`).
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_line(self, options: Line3dCreateOptions) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Args:
-            options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        ...
-
-    def create_line(self, *args: object, **kwargs: object) -> Line3d:
-        """Create a line object in the 3d scene.
-
-        Returns:
-            Create a line object in the 3d scene.
-        """
-        options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Line3d", Scene3dAPI(self._configuration).create_line(Line3dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_mesh(self) -> Mesh3d:
-        """Create a mesh object in the 3d scene.
-
-        Returns:
-            Create a mesh object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_mesh(self, name: Optional[str]) -> Mesh3d:
-        """Create a mesh object in the 3d scene.
-
-        Args:
-            name: A label for debugging.
-
-        Returns:
-            Create a mesh object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_mesh(self, options: Mesh3dCreateOptions) -> Mesh3d:
-        """Create a mesh object in the 3d scene.
-
-        Args:
-            options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
-
-        Returns:
-            Create a mesh object in the 3d scene.
-        """
-        ...
-
-    def create_mesh(self, *args: object, **kwargs: object) -> Mesh3d:
-        """Create a mesh object in the 3d scene.
-
-        Returns:
-            Create a mesh object in the 3d scene.
-        """
-        options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Mesh3d", Scene3dAPI(self._configuration).create_mesh(Mesh3dCreateRequest(**to_kwargs(options))))
 
     @overload
     def create_node(self) -> Node3d:
@@ -575,262 +311,6 @@ class Scene3d(Object3dBase, ABC):
         return self._create_value_client("Node3d", Scene3dAPI(self._configuration).create_node(Node3dCreateRequest(**to_kwargs(options))))
 
     @overload
-    def create_sprite(self, texturePath: str) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, texturePath: str, additive: Optional[bool], frameDelay: Optional[float], frames: Optional[int], loopType: Optional[OsbLoopType], name: Optional[str], origin: Optional[int]) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            texturePath: The sprite texture path.
-            additive: Whether the sprite composites additively.
-            frameDelay: Optional animation frame delay in milliseconds.
-            frames: Optional animation frame count.
-            loopType: Optional animation loop mode.
-            name: An optional sprite node name for generator lookups.
-            origin: The 3D anchor origin id (`0..8`).
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_sprite(self, options: Sprite3dCreateOptions) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Args:
-            options: Create a 3D sprite node value.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        ...
-
-    def create_sprite(self, *args: object, **kwargs: object) -> Sprite3d:
-        """Create a sprite object in the 3d scene.
-
-        Returns:
-            Create a sprite object in the 3d scene.
-        """
-        options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Sprite3d", Scene3dAPI(self._configuration).create_sprite(Sprite3dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def create_triangle(self, texturePath: str) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Args:
-            texturePath: The triangle texture path.
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Args:
-            texturePath: The triangle texture path.
-            bitmapSize: The texture size used for scale conversion.
-            name: An optional triangle node name for generator lookups.
-            origin: The triangle anchor origin id (`0..8`).
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        ...
-
-    @overload
-    def create_triangle(self, options: Triangle3dCreateOptions) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Args:
-            options: Create a 3D triangle node with optional texture, origin and bitmap size.
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        ...
-
-    def create_triangle(self, *args: object, **kwargs: object) -> Triangle3d:
-        """Create a triangle object in the 3d scene.
-
-        Returns:
-            Create a triangle object in the 3d scene.
-        """
-        options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
-        return self._create_value_client("Triangle3d", Scene3dAPI(self._configuration).create_triangle(Triangle3dCreateRequest(**to_kwargs(options))))
-
-    @overload
-    def get_animation(self) -> Animation3d:
-        """Find an animation node in the 3d scene by index or name.
-
-        Returns:
-            Find an animation node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_animation(self, index: Optional[int]) -> Animation3d:
-        """Find an animation node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            Find an animation node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_animation(self, index: Optional[int], name: Optional[str]) -> Animation3d:
-        """Find an animation node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-            name: The object name to look up.
-
-        Returns:
-            Find an animation node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_animation(self, options: RuntimeObjectLookupOptions) -> Animation3d:
-        """Find an animation node in the 3d scene by index or name.
-
-        Args:
-            options: A generic object lookup request against a scene or the generator runtime.
-
-        Returns:
-            Find an animation node in the 3d scene by index or name.
-        """
-        ...
-
-    def get_animation(self, *args: object, **kwargs: object) -> Animation3d:
-        """Find an animation node in the 3d scene by index or name.
-
-        Returns:
-            Find an animation node in the 3d scene by index or name.
-        """
-        options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
-        return self._create_value_client("Animation3d", Scene3dAPI(self._configuration).get_animation(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
-
-    @overload
     def get_camera(self) -> Union[Camera2d, Camera3d]:
         """Find a camera attached to the 3d scene by index or name.
 
@@ -852,12 +332,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def get_camera(self, index: Optional[int], name: Optional[str]) -> Union[Camera2d, Camera3d]:
+    def get_camera(self, index: Optional[int], *, name: Optional[str] = None) -> Union[Camera2d, Camera3d]:
         """Find a camera attached to the 3d scene by index or name.
 
         Args:
             index: The camera index to look up.
-            name: The camera name to look up.
 
         Returns:
             Find a camera attached to the 3d scene by index or name.
@@ -910,12 +389,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def get_camera2d(self, index: Optional[int], name: Optional[str]) -> Camera2d:
+    def get_camera2d(self, index: Optional[int], *, name: Optional[str] = None) -> Camera2d:
         """Find a 2D camera attached to the 3d scene by index or name.
 
         Args:
             index: The camera index to look up.
-            name: The camera name to look up.
 
         Returns:
             Find a 2D camera attached to the 3d scene by index or name.
@@ -965,12 +443,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def get_camera3d(self, index: Optional[int], name: Optional[str]) -> Camera3d:
+    def get_camera3d(self, index: Optional[int], *, name: Optional[str] = None) -> Camera3d:
         """Find a 3D camera attached to the 3d scene by index or name.
 
         Args:
             index: The camera index to look up.
-            name: The camera name to look up.
 
         Returns:
             Find a 3D camera attached to the 3d scene by index or name.
@@ -999,116 +476,6 @@ class Scene3d(Object3dBase, ABC):
         return self._create_value_client("Camera3d", Scene3dAPI(self._configuration).get_camera3d(SceneCameraLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
 
     @overload
-    def get_line(self) -> Line3d:
-        """Find a line node in the 3d scene by index or name.
-
-        Returns:
-            Find a line node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_line(self, index: Optional[int]) -> Line3d:
-        """Find a line node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            Find a line node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_line(self, index: Optional[int], name: Optional[str]) -> Line3d:
-        """Find a line node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-            name: The object name to look up.
-
-        Returns:
-            Find a line node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_line(self, options: RuntimeObjectLookupOptions) -> Line3d:
-        """Find a line node in the 3d scene by index or name.
-
-        Args:
-            options: A generic object lookup request against a scene or the generator runtime.
-
-        Returns:
-            Find a line node in the 3d scene by index or name.
-        """
-        ...
-
-    def get_line(self, *args: object, **kwargs: object) -> Line3d:
-        """Find a line node in the 3d scene by index or name.
-
-        Returns:
-            Find a line node in the 3d scene by index or name.
-        """
-        options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
-        return self._create_value_client("Line3d", Scene3dAPI(self._configuration).get_line(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
-
-    @overload
-    def get_mesh(self) -> Mesh3d:
-        """Find a mesh node in the 3d scene by index or name.
-
-        Returns:
-            Find a mesh node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_mesh(self, index: Optional[int]) -> Mesh3d:
-        """Find a mesh node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            Find a mesh node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_mesh(self, index: Optional[int], name: Optional[str]) -> Mesh3d:
-        """Find a mesh node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-            name: The object name to look up.
-
-        Returns:
-            Find a mesh node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_mesh(self, options: RuntimeObjectLookupOptions) -> Mesh3d:
-        """Find a mesh node in the 3d scene by index or name.
-
-        Args:
-            options: A generic object lookup request against a scene or the generator runtime.
-
-        Returns:
-            Find a mesh node in the 3d scene by index or name.
-        """
-        ...
-
-    def get_mesh(self, *args: object, **kwargs: object) -> Mesh3d:
-        """Find a mesh node in the 3d scene by index or name.
-
-        Returns:
-            Find a mesh node in the 3d scene by index or name.
-        """
-        options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
-        return self._create_value_client("Mesh3d", Scene3dAPI(self._configuration).get_mesh(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
-
-    @overload
     def get_node(self) -> Node3d:
         """Find a node in the 3d scene by index or name.
 
@@ -1130,12 +497,11 @@ class Scene3d(Object3dBase, ABC):
         ...
 
     @overload
-    def get_node(self, index: Optional[int], name: Optional[str]) -> Node3d:
+    def get_node(self, index: Optional[int], *, name: Optional[str] = None) -> Node3d:
         """Find a node in the 3d scene by index or name.
 
         Args:
             index: The object index to look up.
-            name: The object name to look up.
 
         Returns:
             Find a node in the 3d scene by index or name.
@@ -1162,116 +528,6 @@ class Scene3d(Object3dBase, ABC):
         """
         options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
         return self._create_value_client("Node3d", Scene3dAPI(self._configuration).get_node(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
-
-    @overload
-    def get_sprite(self) -> Sprite3d:
-        """Find a sprite node in the 3d scene by index or name.
-
-        Returns:
-            Find a sprite node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_sprite(self, index: Optional[int]) -> Sprite3d:
-        """Find a sprite node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            Find a sprite node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_sprite(self, index: Optional[int], name: Optional[str]) -> Sprite3d:
-        """Find a sprite node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-            name: The object name to look up.
-
-        Returns:
-            Find a sprite node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_sprite(self, options: RuntimeObjectLookupOptions) -> Sprite3d:
-        """Find a sprite node in the 3d scene by index or name.
-
-        Args:
-            options: A generic object lookup request against a scene or the generator runtime.
-
-        Returns:
-            Find a sprite node in the 3d scene by index or name.
-        """
-        ...
-
-    def get_sprite(self, *args: object, **kwargs: object) -> Sprite3d:
-        """Find a sprite node in the 3d scene by index or name.
-
-        Returns:
-            Find a sprite node in the 3d scene by index or name.
-        """
-        options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
-        return self._create_value_client("Sprite3d", Scene3dAPI(self._configuration).get_sprite(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
-
-    @overload
-    def get_triangle(self) -> Triangle3d:
-        """Find a triangle node in the 3d scene by index or name.
-
-        Returns:
-            Find a triangle node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_triangle(self, index: Optional[int]) -> Triangle3d:
-        """Find a triangle node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-
-        Returns:
-            Find a triangle node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_triangle(self, index: Optional[int], name: Optional[str]) -> Triangle3d:
-        """Find a triangle node in the 3d scene by index or name.
-
-        Args:
-            index: The object index to look up.
-            name: The object name to look up.
-
-        Returns:
-            Find a triangle node in the 3d scene by index or name.
-        """
-        ...
-
-    @overload
-    def get_triangle(self, options: RuntimeObjectLookupOptions) -> Triangle3d:
-        """Find a triangle node in the 3d scene by index or name.
-
-        Args:
-            options: A generic object lookup request against a scene or the generator runtime.
-
-        Returns:
-            Find a triangle node in the 3d scene by index or name.
-        """
-        ...
-
-    def get_triangle(self, *args: object, **kwargs: object) -> Triangle3d:
-        """Find a triangle node in the 3d scene by index or name.
-
-        Returns:
-            Find a triangle node in the 3d scene by index or name.
-        """
-        options = args[0] if args and isinstance(args[0], RuntimeObjectLookupOptions) else RuntimeObjectLookupOptions(*args, **kwargs)
-        return self._create_value_client("Triangle3d", Scene3dAPI(self._configuration).get_triangle(RuntimeObjectLookupRequest(**to_kwargs(options), scene3d=self._bind_value(Scene3dModel, self._value))))
 
     def info(self) -> Scene3dInfo:
         """Return the 3d scene's identity, root, timeline and bake information.

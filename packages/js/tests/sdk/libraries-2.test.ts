@@ -9,6 +9,7 @@ import {
   Generator,
   OsbOrigin,
   client,
+  IO,
   Parsing,
   type StoryboardCommand,
   type TimelineClipItem,
@@ -72,11 +73,15 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     const generator = new Generator();
     try {
       const root = await generator.createObject2d({ name: 'root' });
-      const sprite = await generator.createSprite2d({
+      const sprite = await (
+        await generator.getLayer2d('Foreground')
+      ).createSprite({
         texturePath: 'sb/dot.png',
         origin: OsbOrigin.Centre,
       });
-      const line = await generator.createLine2d({
+      const line = await (
+        await generator.getLayer2d('Foreground')
+      ).createLine({
         texturePath: 'sb/line.png',
         origin: OsbOrigin.CentreLeft,
         bitmapSize: [100, 100],
@@ -91,7 +96,9 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       lineValue.line.start = { keys: [{ time: 0, value: [10, 20] }] };
       lineValue.line.end = { keys: [{ time: 0, value: [110, 20] }] };
       lineValue.line.thickness = { keys: [{ time: 0, value: [4] }] };
-      const triangle = await generator.createTriangle2d({
+      const triangle = await (
+        await generator.getLayer2d('Foreground')
+      ).createTriangle({
         texturePath: 'sb/tri.png',
         origin: OsbOrigin.TopLeft,
         bitmapSize: [100, 100],
@@ -104,7 +111,9 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
         { keys: [{ time: 0, value: [100, 0] }] },
         { keys: [{ time: 0, value: [0, 100] }] },
       ];
-      const mesh = await generator.createMesh2d({
+      const mesh = await (
+        await generator.getLayer2d('Foreground')
+      ).createMesh({
         texturePath: 'sb/mesh.png',
         origin: OsbOrigin.TopLeft,
         bitmapSize: [100, 100],
@@ -146,7 +155,9 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     const generator = new Generator();
     try {
       const root = await generator.createObject3d();
-      const sprite = await generator.createSprite3d({
+      const sprite = await (
+        await generator.getLayer3d('Foreground')
+      ).createSprite({
         texturePath: 'sb/3d.png',
         origin: 4,
       });
@@ -170,7 +181,9 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   it('embeds a 2D scene inside a 3D node', async () => {
     const generator = new Generator();
     try {
-      const leaf = await generator.createSprite2d({
+      const leaf = await (
+        await generator.getLayer2d('Foreground')
+      ).createSprite({
         texturePath: 'sb/2d.png',
         origin: OsbOrigin.Centre,
       });
@@ -295,7 +308,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   });
 
   it('resolves orientation and detects loops', async () => {
-    expect(typeof Parsing.parseOsuFile).toBe('function');
+    expect(typeof IO.importOsu).toBe('function');
     const identity = { m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] };
     const orientation = await client.orientation.resolve({
       orientation: { mode: 'legacy', axis: 'unitX' },

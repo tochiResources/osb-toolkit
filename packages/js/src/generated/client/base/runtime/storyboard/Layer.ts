@@ -7,13 +7,16 @@ import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { SamplesResult } from '../../../../models/api/storyboard/SamplesResult';
 import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
+import type { TextGroup } from '../../../../models/text/TextGroup';
+import type { TextStyle } from '../../../../models/text/TextStyle';
+import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Animation } from '../../../runtime/storyboard/Animation';
 import type { Group } from '../../../runtime/storyboard/Group';
 import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
-import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions } from '../../../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions } from '../../../options';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer` base client.
@@ -71,10 +74,15 @@ export abstract class Layer implements Disposable {
      *
      * @returns The depth index was recorded on the layer or group
      */
-    async addIndex(optionsOrIndex?: GroupAddIndexOptions | number): Promise<void> {
-        const options: GroupAddIndexOptions = isGroupAddIndexOptions(optionsOrIndex)
-            ? optionsOrIndex
-            : ({ index: optionsOrIndex } as GroupAddIndexOptions);
+    async addIndex(...args: unknown[]): Promise<void> {
+        const options: GroupAddIndexOptions =
+            args.length === 1 && isGroupAddIndexOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as GroupAddIndexOptions)
+            : (() => {
+                  throw new TypeError(`addIndex: unsupported arguments`);
+              })();
         await this.api.addIndex({ layer: this.handle, ...options });
     }
 
@@ -101,10 +109,15 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to the requested osu! layer
      */
-    async changePosition(optionsOrOsbLayer?: GroupChangePositionOptions | OsbLayer): Promise<void> {
-        const options: GroupChangePositionOptions = isGroupChangePositionOptions(optionsOrOsbLayer)
-            ? optionsOrOsbLayer
-            : ({ osbLayer: optionsOrOsbLayer } as GroupChangePositionOptions);
+    async changePosition(...args: unknown[]): Promise<void> {
+        const options: GroupChangePositionOptions =
+            args.length === 1 && isGroupChangePositionOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ osbLayer: args[0] } as GroupChangePositionOptions)
+            : (() => {
+                  throw new TypeError(`changePosition: unsupported arguments`);
+              })();
         await this.api.changePosition({ layer: this.handle, ...options });
     }
 
@@ -370,6 +383,91 @@ export abstract class Layer implements Disposable {
     }
 
     /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param text The text.
+     * @param position The group position in storyboard pixels.
+     * @param unit How the text is split into sprites.
+     * @param style The style.
+     * @param options The remaining options (`anchor`, `directory`).
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(options: LayerTextCreateOptions): Promise<TextGroup>;
+    /**
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     *
+     * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
+     *
+     * @returns The text group, its unit sprites and the layout
+     */
+    async createText(...args: unknown[]): Promise<TextGroup> {
+        const options: LayerTextCreateOptions =
+            args.length === 1 && isLayerTextCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as LayerTextCreateOptions)
+            : args.length === 2
+            ? ({ text: args[0], position: args[1] } as LayerTextCreateOptions)
+            : args.length === 3
+            ? ({ text: args[0], position: args[1], unit: args[2] } as LayerTextCreateOptions)
+            : args.length === 4
+            ? ({ text: args[0], position: args[1], unit: args[2], style: args[3] } as LayerTextCreateOptions)
+            : args.length === 5
+            ? ({ ...(args[4] as object | undefined), text: args[0], position: args[1], unit: args[2], style: args[3] } as LayerTextCreateOptions)
+            : (() => {
+                  throw new TypeError(`createText: unsupported arguments`);
+              })();
+        return this.api.createText({ layer: this.handle, ...options });
+    }
+
+    /**
      * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      *
      * @returns The remaining top-level layer count
@@ -396,6 +494,114 @@ export abstract class Layer implements Disposable {
      */
     async flush(): Promise<number> {
         return (await this.api.flush({ layer: this.handle })).removed;
+    }
+
+    /**
+     * Look up a animation on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @returns The animation handle
+     */
+    async getAnimation(index: number): Promise<Animation>;
+    /**
+     * Look up a animation on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The animation handle
+     */
+    async getAnimation(options: LayerObjectOptions): Promise<Animation>;
+    /**
+     * Look up a animation on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The animation handle
+     */
+    async getAnimation(...args: unknown[]): Promise<Animation> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getAnimation: unsupported arguments`);
+              })();
+        const handle = await this.api.getAnimation({ layer: this.handle, ...options });
+        return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
+    /**
+     * Look up a sample on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @returns The sample handle
+     */
+    async getSample(index: number): Promise<Sample>;
+    /**
+     * Look up a sample on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sample handle
+     */
+    async getSample(options: LayerObjectOptions): Promise<Sample>;
+    /**
+     * Look up a sample on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sample handle
+     */
+    async getSample(...args: unknown[]): Promise<Sample> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getSample: unsupported arguments`);
+              })();
+        const handle = await this.api.getSample({ layer: this.handle, ...options });
+        return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
+    }
+
+    /**
+     * Look up a sprite (animations excluded) on the layer by index.
+     *
+     * @param index The index among the layer's sprites, animations or samples.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(index: number): Promise<Sprite>;
+    /**
+     * Look up a sprite (animations excluded) on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(options: LayerObjectOptions): Promise<Sprite>;
+    /**
+     * Look up a sprite (animations excluded) on the layer by index.
+     *
+     * @param options Look up a sprite, animation or sample on a layer or group by index.
+     *
+     * @returns The sprite handle
+     */
+    async getSprite(...args: unknown[]): Promise<Sprite> {
+        const options: LayerObjectOptions =
+            args.length === 1 && isLayerObjectOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as LayerObjectOptions)
+            : (() => {
+                  throw new TypeError(`getSprite: unsupported arguments`);
+              })();
+        const handle = await this.api.getSprite({ layer: this.handle, ...options });
+        return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
     /**
@@ -448,10 +654,15 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group reverse-depth flag was updated
      */
-    async reverseDepth(optionsOrValue?: GroupReverseDepthOptions | boolean): Promise<void> {
-        const options: GroupReverseDepthOptions = isGroupReverseDepthOptions(optionsOrValue)
-            ? optionsOrValue
-            : ({ value: optionsOrValue } as GroupReverseDepthOptions);
+    async reverseDepth(...args: unknown[]): Promise<void> {
+        const options: GroupReverseDepthOptions =
+            args.length === 1 && isGroupReverseDepthOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ value: args[0] } as GroupReverseDepthOptions)
+            : (() => {
+                  throw new TypeError(`reverseDepth: unsupported arguments`);
+              })();
         await this.api.reverseDepth({ layer: this.handle, ...options });
     }
 

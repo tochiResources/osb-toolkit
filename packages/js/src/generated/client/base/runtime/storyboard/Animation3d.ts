@@ -4,7 +4,6 @@ import { Animation3dAPI } from '../../../../api/storyboard/Animation3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
 import type { Animation3dInfo } from '../../../../models/storyboard/Animation3dInfo';
 import type { Animation3dState } from '../../../../models/storyboard/Animation3dState';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { IntResult } from '../../../../models/api/core/IntResult';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
@@ -12,7 +11,6 @@ import type { OptionalStringResult } from '../../../../models/api/core/OptionalS
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
-import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Animation3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
 import { isAnimation3dConfigureOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
@@ -68,10 +66,15 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame index at a time.
      */
-    async animationFrameAt(optionsOrTime?: Object3dTimeOptions | number): Promise<IntResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async animationFrameAt(...args: unknown[]): Promise<IntResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`animationFrameAt: unsupported arguments`);
+              })();
         return new Animation3dAPI(this.configuration).animationFrameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameAt']>[0]);
     }
 
@@ -98,17 +101,22 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(optionsOrTime?: Object3dTimeOptions | number): Promise<OptionalStringResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async animationFrameTexturePathAt(...args: unknown[]): Promise<OptionalStringResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`animationFrameTexturePathAt: unsupported arguments`);
+              })();
         return new Animation3dAPI(this.configuration).animationFrameTexturePathAt({ ...options, object: this.value } as Parameters<Animation3dAPI['animationFrameTexturePathAt']>[0]);
     }
 
     /**
-     * Configure the 3d animation sprite's state and return its information.
+     * Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 3d animation sprite's state and return its information.
+     * @returns Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Animation3dConfigureOptions): Promise<Animation3dInfo> {
         return new Animation3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation3dAPI['configure']>[0]);
@@ -146,10 +154,15 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation frame active at a time.
      */
-    async frameAt(optionsOrTime?: Object3dTimeOptions | number): Promise<IntResult> {
-        const options: Object3dTimeOptions = isObject3dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dTimeOptions);
+    async frameAt(...args: unknown[]): Promise<IntResult> {
+        const options: Object3dTimeOptions =
+            args.length === 1 && isObject3dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dTimeOptions)
+            : (() => {
+                  throw new TypeError(`frameAt: unsupported arguments`);
+              })();
         return new Animation3dAPI(this.configuration).frameAt({ ...options, object: this.value } as Parameters<Animation3dAPI['frameAt']>[0]);
     }
 
@@ -194,10 +207,15 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d animation sprite's state at a time.
      */
-    async stateAt(optionsOrTime?: Object3dStateOptions | number): Promise<Animation3dState> {
-        const options: Object3dStateOptions = isObject3dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Object3dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Animation3dState> {
+        const options: Object3dStateOptions =
+            args.length === 1 && isObject3dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object3dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Animation3dAPI(this.configuration).stateAt({ ...options, node: this.value } as Parameters<Animation3dAPI['stateAt']>[0]);
     }
 }

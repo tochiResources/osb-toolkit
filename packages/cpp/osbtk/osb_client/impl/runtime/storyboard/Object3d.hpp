@@ -82,59 +82,31 @@ inline void Object3dBase::color(const Object3dColorOptions& options) {
     detail::call(*library_, "Object3d.color", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object3dBase::color() {
+inline void Object3dBase::color(double time, std::optional<sdk::Color4> color) {
     Object3dColorOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = color;
+    positional_options.end = color;
     Object3dBase::color(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object3dBase::color(T&& value) {
+inline void Object3dBase::color(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object3dColorOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object3dBase::color(positional_options);
-}
-
-inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object3dBase::color(positional_options);
 }
 
-inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object3dColorOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object3dBase::color(positional_options);
-}
-
-inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object3dBase::color(positional_options);
-}
-
-inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object3dBase::color(positional_options);
-}
-
-inline void Object3dBase::color(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.color = color;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object3dBase::color(positional_options);
 }
 
@@ -152,59 +124,31 @@ inline void Object3dBase::color_hsb(const Object3dColorOptions& options) {
     detail::call(*library_, "Object3d.colorHsb", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object3dBase::color_hsb() {
+inline void Object3dBase::color_hsb(double time, std::optional<sdk::Color4> color) {
     Object3dColorOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = color;
+    positional_options.end = color;
     Object3dBase::color_hsb(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object3dBase::color_hsb(T&& value) {
+inline void Object3dBase::color_hsb(double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object3dColorOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object3dBase::color_hsb(positional_options);
-}
-
-inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object3dBase::color_hsb(positional_options);
 }
 
-inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<sdk::Color4> start_color, std::optional<sdk::Color4> end_color) {
     Object3dColorOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object3dBase::color_hsb(positional_options);
-}
-
-inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object3dBase::color_hsb(positional_options);
-}
-
-inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object3dBase::color_hsb(positional_options);
-}
-
-inline void Object3dBase::color_hsb(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Color4> start, std::optional<sdk::Color4> end, std::optional<sdk::Color4> color) {
-    Object3dColorOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.color = color;
+    positional_options.start = start_color;
+    positional_options.end = end_color;
     Object3dBase::color_hsb(positional_options);
 }
 
@@ -226,59 +170,31 @@ inline void Object3dBase::fade(const Object3dFadeOptions& options) {
     detail::call(*library_, "Object3d.fade", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline void Object3dBase::fade() {
+inline void Object3dBase::fade(double time, std::optional<double> fade) {
     Object3dFadeOptions positional_options;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = fade;
+    positional_options.end = fade;
     Object3dBase::fade(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Object3dBase::fade(T&& value) {
+inline void Object3dBase::fade(double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade) {
     Object3dFadeOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Object3dBase::fade(positional_options);
-}
-
-inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Object3dFadeOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_fade;
+    positional_options.end = end_fade;
     Object3dBase::fade(positional_options);
 }
 
-inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade) {
     Object3dFadeOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Object3dBase::fade(positional_options);
-}
-
-inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start) {
-    Object3dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Object3dBase::fade(positional_options);
-}
-
-inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end) {
-    Object3dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Object3dBase::fade(positional_options);
-}
-
-inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<double> start, std::optional<double> end, std::optional<double> opacity) {
-    Object3dFadeOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.opacity = opacity;
+    positional_options.start = start_fade;
+    positional_options.end = end_fade;
     Object3dBase::fade(positional_options);
 }
 
@@ -310,21 +226,14 @@ inline Json Object3dBase::parent(const ParentOptions& options) {
     return detail::call(*library_, "Object3d.parent", detail::merge_json("{\"child3d\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json Object3dBase::parent() {
-    ParentOptions positional_options;
-    return Object3dBase::parent(positional_options);
-}
-
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Scene2dModel>, T>, int>> inline Json Object3dBase::parent(T&& value) {
     ParentOptions positional_options;
     positional_options.scene = std::forward<T>(value);
     return Object3dBase::parent(positional_options);
 }
 
-inline Json Object3dBase::parent(std::optional<Scene2dModel> scene, std::optional<Scene3dModel> scene3d) {
-    ParentOptions positional_options;
+inline Json Object3dBase::parent(std::optional<Scene2dModel> scene, ParentOptions positional_options) {
     positional_options.scene = scene;
-    positional_options.scene3d = scene3d;
     return Object3dBase::parent(positional_options);
 }
 

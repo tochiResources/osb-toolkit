@@ -56,18 +56,18 @@ public final class Triangle3dCreateOptions {
     /**
      * Creates options for `Triangle3dCreateOptions` with positional values.
      */
-    public Triangle3dCreateOptions(String texturePath, List<Double> bitmapSize, String name) {
+    public Triangle3dCreateOptions(String texturePath, List<Double> bitmapSize, Integer origin) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.bitmapSize = bitmapSize;
-        this.name = name;
-        this.origin = null;
+        this.name = null;
+        this.origin = origin;
         this.texturePath = texturePath;
     }
 
     /**
      * Creates options for `Triangle3dCreateOptions` with positional values.
      */
-    public Triangle3dCreateOptions(String texturePath, List<Double> bitmapSize, String name, Integer origin) {
+    public Triangle3dCreateOptions(String texturePath, List<Double> bitmapSize, Integer origin, String name) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.bitmapSize = bitmapSize;
         this.name = name;

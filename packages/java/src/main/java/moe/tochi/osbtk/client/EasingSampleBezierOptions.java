@@ -39,10 +39,10 @@ public final class EasingSampleBezierOptions {
     /**
      * Creates options for `EasingSampleBezierOptions` with positional values.
      */
-    public EasingSampleBezierOptions(Double x1, Double x2, Double y1, Double y2) {
+    public EasingSampleBezierOptions(Double x1, Double y1, Double x2, Double y2) {
         java.util.Objects.requireNonNull(x1, "x1");
-        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y2, "y2");
         this.count = null;
         this.x1 = x1;
@@ -54,10 +54,10 @@ public final class EasingSampleBezierOptions {
     /**
      * Creates options for `EasingSampleBezierOptions` with positional values.
      */
-    public EasingSampleBezierOptions(Double x1, Double x2, Double y1, Double y2, Integer count) {
+    public EasingSampleBezierOptions(Double x1, Double y1, Double x2, Double y2, Integer count) {
         java.util.Objects.requireNonNull(x1, "x1");
-        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y1, "y1");
+        java.util.Objects.requireNonNull(x2, "x2");
         java.util.Objects.requireNonNull(y2, "y2");
         this.count = count;
         this.x1 = x1;

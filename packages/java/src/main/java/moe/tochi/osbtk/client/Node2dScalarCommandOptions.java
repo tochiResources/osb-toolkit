@@ -43,51 +43,35 @@ public final class Node2dScalarCommandOptions {
     /**
      * Creates options for `Node2dScalarCommandOptions` with positional values.
      */
-    public Node2dScalarCommandOptions() {
+    public Node2dScalarCommandOptions(Double startTime, Double start) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = null;
         this.end = null;
         this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node2dScalarCommandOptions` with positional values.
-     */
-    public Node2dScalarCommandOptions(EasingValue easing) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Node2dScalarCommandOptions` with positional values.
-     */
-    public Node2dScalarCommandOptions(EasingValue easing, Double startTime) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.start = null;
+        this.start = start;
         this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dScalarCommandOptions` with positional values.
      */
-    public Node2dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime) {
+    public Node2dScalarCommandOptions(Double startTime, Double start, EasingValue easing) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = null;
-        this.endTime = endTime;
-        this.start = null;
+        this.endTime = null;
+        this.start = start;
         this.startTime = startTime;
     }
 
     /**
      * Creates options for `Node2dScalarCommandOptions` with positional values.
      */
-    public Node2dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime, Double start) {
+    public Node2dScalarCommandOptions(Double startTime, Double start, EasingValue easing, Double endTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -98,7 +82,9 @@ public final class Node2dScalarCommandOptions {
     /**
      * Creates options for `Node2dScalarCommandOptions` with positional values.
      */
-    public Node2dScalarCommandOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end) {
+    public Node2dScalarCommandOptions(Double startTime, Double start, EasingValue easing, Double endTime, Double end) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
+        java.util.Objects.requireNonNull(start, "start");
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -195,6 +181,8 @@ public final class Node2dScalarCommandOptions {
          * @return the built options
          */
         public Node2dScalarCommandOptions build() {
+            java.util.Objects.requireNonNull(start, "start");
+            java.util.Objects.requireNonNull(startTime, "startTime");
             return new Node2dScalarCommandOptions(this);
         }
     }

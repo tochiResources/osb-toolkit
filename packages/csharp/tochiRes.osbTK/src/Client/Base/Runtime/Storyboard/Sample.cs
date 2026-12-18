@@ -79,32 +79,32 @@ public abstract class Sample : IDisposable
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.
     /// </summary>
-    /// <param name="Path">The sample path (relative to the mapset).</param>
-    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <param name="path">The sample path (relative to the mapset).</param>
+    /// <param name="time">The sample time in milliseconds.</param>
     /// <returns>The created sample handle</returns>
-    public SampleRuntime Create(string Path, double Time) =>
-        this.Create(new CreateSampleOptions { Path = Path, Time = Time });
+    public SampleRuntime Create(string path, double time) =>
+        this.Create(new CreateSampleOptions { Path = path, Time = time });
 
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.
     /// </summary>
-    /// <param name="Path">The sample path (relative to the mapset).</param>
-    /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Volume">The sample volume (`0..=100`).</param>
+    /// <param name="path">The sample path (relative to the mapset).</param>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <param name="volume">The sample volume (`0..=100`).</param>
     /// <returns>The created sample handle</returns>
-    public SampleRuntime Create(string Path, double Time, double? Volume) =>
-        this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
+    public SampleRuntime Create(string path, double time, double? volume) =>
+        this.Create(new CreateSampleOptions { Path = path, Time = time, Volume = volume });
 
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.
     /// </summary>
-    /// <param name="Path">The sample path (relative to the mapset).</param>
-    /// <param name="Time">The sample time in milliseconds.</param>
-    /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <param name="Layer">The target layer name.</param>
+    /// <param name="path">The sample path (relative to the mapset).</param>
+    /// <param name="time">The sample time in milliseconds.</param>
+    /// <param name="volume">The sample volume (`0..=100`).</param>
+    /// <param name="layer">The target layer name.</param>
     /// <returns>The created sample handle</returns>
-    public SampleRuntime Create(string Path, double Time, double? Volume, string Layer) =>
-        this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
+    public SampleRuntime Create(string path, double time, double? volume, string layer) =>
+        this.Create(new CreateSampleOptions { Path = path, Time = time, Volume = volume, Layer = layer });
 
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.
@@ -113,7 +113,7 @@ public abstract class Sample : IDisposable
     /// <returns>The created sample handle</returns>
     public SampleRuntime Create(CreateSampleOptions options)
     {
-        var handle = api.Create(new Model.CreateSampleRequest(options.Layer, null, options.Path, options.Time, options.Volume));
+        var handle = api.Create(new Model.CreateSampleRequest(layer: options.Layer, layerHandle: null, path: options.Path, time: options.Time, volume: options.Volume));
         return CreateSampleClient(handle.Layer, handle.Sample);
     }
 
@@ -121,14 +121,14 @@ public abstract class Sample : IDisposable
     /// Return a sample's path, time, volume and exclusion state.
     /// </summary>
     /// <returns>The sample's state and identity</returns>
-    public Model.SampleInfo Info() => api.Info(new Model.SampleHandleRequest(this.layer, this.sample));
+    public Model.SampleInfo Info() => api.Info(new Model.SampleHandleRequest(layer: this.layer, sample: this.sample));
 
     /// <summary>
     /// Set whether a sample is excluded from storyboard output.
     /// </summary>
-    /// <param name="Exclude">Whether the sample is excluded from output.</param>
-    public void SetExclude(bool Exclude) =>
-        this.SetExclude(new SampleExcludeOptions { Exclude = Exclude });
+    /// <param name="exclude">Whether the sample is excluded from output.</param>
+    public void SetExclude(bool exclude) =>
+        this.SetExclude(new SampleExcludeOptions { Exclude = exclude });
 
     /// <summary>
     /// Set whether a sample is excluded from storyboard output.
@@ -136,7 +136,7 @@ public abstract class Sample : IDisposable
     /// <param name="options">Set a sample's excluded flag.</param>
     public void SetExclude(SampleExcludeOptions options)
     {
-        api.SetExclude(new Model.SampleExcludeRequest(options.Exclude, this.layer, this.sample));
+        api.SetExclude(new Model.SampleExcludeRequest(exclude: options.Exclude, layer: this.layer, sample: this.sample));
     }
 
     /// <summary>
@@ -149,15 +149,15 @@ public abstract class Sample : IDisposable
     /// <summary>
     /// Write a sample as its .osb line with optional export settings.
     /// </summary>
-    /// <param name="ExportSettings">Optional writer/export settings.</param>
+    /// <param name="exportSettings">Optional writer/export settings.</param>
     /// <returns>The sample's `.osb` line</returns>
-    public string WriteOsb(Model.ExportSettings ExportSettings) =>
-        this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = ExportSettings });
+    public string WriteOsb(Model.ExportSettings exportSettings) =>
+        this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = exportSettings });
 
     /// <summary>
     /// Write a sample as its .osb line with optional export settings.
     /// </summary>
     /// <param name="options">Write one sample to its `.osb` text line with writer settings.</param>
     /// <returns>The sample's `.osb` line</returns>
-    public string WriteOsb(SampleWriteOsbOptions options) => api.WriteOsb(new Model.SampleWriteOsbRequest(options.ExportSettings, this.layer, this.sample)).Value;
+    public string WriteOsb(SampleWriteOsbOptions options) => api.WriteOsb(new Model.SampleWriteOsbRequest(exportSettings: options.ExportSettings, layer: this.layer, sample: this.sample)).Value;
 }

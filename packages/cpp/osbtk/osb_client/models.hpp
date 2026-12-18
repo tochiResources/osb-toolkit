@@ -124,6 +124,50 @@ struct ControlPointModel {
     }
 };
 
+/// An axis-aligned 2D bounding box.
+struct Box2 {
+    /// The maximum corner.
+    sdk::Vector2 max = {};
+    /// The minimum corner.
+    sdk::Vector2 min = {};
+
+    /// Default constructor.
+    Box2() = default;
+    /// Creates a box from its minimum and maximum corners.
+    Box2(sdk::Vector2 min_value, sdk::Vector2 max_value) : min(min_value), max(max_value) {}
+
+    /// The zero box at the origin.
+    static const Box2 Zero;
+    static Box2 from_center_size(sdk::Vector2 center, sdk::Vector2 size_value) {
+        const sdk::Vector2 half = size_value * 0.5;
+        return Box2{center - half, center + half};
+    }
+    static Box2 from_points(const std::vector<sdk::Vector2>& points) {
+        if (points.empty()) return Zero;
+        sdk::Vector2 minimum = points.front();
+        sdk::Vector2 maximum = points.front();
+        for (const sdk::Vector2& point : points) {
+            minimum = minimum.min(point);
+            maximum = maximum.max(point);
+        }
+        return Box2{minimum, maximum};
+    }
+    double width() const { return max.x - min.x; }
+    double height() const { return max.y - min.y; }
+    sdk::Vector2 size() const { return max - min; }
+    sdk::Vector2 half_size() const { return size() * 0.5; }
+    sdk::Vector2 center() const { return (min + max) * 0.5; }
+    bool contains(sdk::Vector2 point) const {
+        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
+    }
+    bool intersects(const Box2& other) const {
+        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
+    }
+    Box2 inflated(sdk::Vector2 amount) const { return Box2{min - amount, max + amount}; }
+    Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }
+};
+inline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};
+
 /// Forward declaration of `Quaternion` for matrix construction helpers.
 struct Quaternion;
 
@@ -478,6 +522,28 @@ struct StoryboardSample {
     double volume = 0.0;
 };
 
+/// A sprite's sampled state at a point in time.
+struct SpriteState {
+    /// Whether the sprite is composited additively at this time.
+    bool additive = false;
+    /// Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated.
+    sdk::Vector2 anchor = {};
+    /// Sampled color.
+    sdk::Color4 color = {};
+    /// Whether the sprite is horizontally flipped at this time.
+    bool flip_h = false;
+    /// Whether the sprite is vertically flipped at this time.
+    bool flip_v = false;
+    /// Sampled opacity in `0.0..=1.0`.
+    double opacity = 0.0;
+    /// Sampled position.
+    sdk::Vector2 position = {};
+    /// Sampled rotation in radians.
+    double rotation = 0.0;
+    /// Sampled scale (per axis).
+    sdk::Vector2 scale = {};
+};
+
 /// Frame-cycling metadata for an animation sprite.
 struct AnimationMeta {
     /// Delay between frames, in milliseconds.
@@ -517,41 +583,23 @@ struct StoryboardTrigger {
 };
 
 /// A sprite with its full command surface.
-struct StoryboardSprite {
-    /// Whether the sprite starts additive.
-    bool additive = false;
-    /// The initial origin offset in texture pixels.
-    sdk::Vector2 anchor = {};
-    /// Animation metadata, or `null` for a plain sprite.
+struct StoryboardSprite : SpriteState {
+    /// The `animation` value.
     std::optional<AnimationMeta> animation;
-    /// The initial color.
-    sdk::Color4 color = {};
     /// The command split threshold for `.osb` export (`0` disables splitting).
     double command_split_threshold = 0.0;
     /// The sprite's top-level commands.
     std::vector<StoryboardCommand> commands = {};
     /// Whether the sprite is excluded from output (`DiscardSprite`).
     bool exclude = false;
-    /// Whether the sprite starts horizontally flipped.
-    bool flip_h = false;
-    /// Whether the sprite starts vertically flipped.
-    bool flip_v = false;
     /// The sprite's zero-based index within its layer.
     int index = 0;
     /// The sprite's loop groups.
     std::vector<StoryboardLoop> loops = {};
     /// The sprite's name (authoring metadata; empty by default).
     std::string name = "";
-    /// The initial opacity.
-    double opacity = 0.0;
     /// The sprite anchor origin.
     sdk::OsbOrigin origin = {};
-    /// The initial position.
-    sdk::Vector2 position = {};
-    /// The initial rotation in radians.
-    double rotation = 0.0;
-    /// The initial scale.
-    sdk::Vector2 scale = {};
     /// The sprite's texture path (relative to the mapset).
     std::string texture_path = "";
     /// The sprite's trigger groups.
@@ -615,50 +663,6 @@ struct Mapset {
     /// The mapset name used for assignment and selection.
     std::string name = "";
 };
-
-/// An axis-aligned 2D bounding box.
-struct Box2 {
-    /// The maximum corner.
-    sdk::Vector2 max = {};
-    /// The minimum corner.
-    sdk::Vector2 min = {};
-
-    /// Default constructor.
-    Box2() = default;
-    /// Creates a box from its minimum and maximum corners.
-    Box2(sdk::Vector2 min_value, sdk::Vector2 max_value) : min(min_value), max(max_value) {}
-
-    /// The zero box at the origin.
-    static const Box2 Zero;
-    static Box2 from_center_size(sdk::Vector2 center, sdk::Vector2 size_value) {
-        const sdk::Vector2 half = size_value * 0.5;
-        return Box2{center - half, center + half};
-    }
-    static Box2 from_points(const std::vector<sdk::Vector2>& points) {
-        if (points.empty()) return Zero;
-        sdk::Vector2 minimum = points.front();
-        sdk::Vector2 maximum = points.front();
-        for (const sdk::Vector2& point : points) {
-            minimum = minimum.min(point);
-            maximum = maximum.max(point);
-        }
-        return Box2{minimum, maximum};
-    }
-    double width() const { return max.x - min.x; }
-    double height() const { return max.y - min.y; }
-    sdk::Vector2 size() const { return max - min; }
-    sdk::Vector2 half_size() const { return size() * 0.5; }
-    sdk::Vector2 center() const { return (min + max) * 0.5; }
-    bool contains(sdk::Vector2 point) const {
-        return point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y;
-    }
-    bool intersects(const Box2& other) const {
-        return min.x <= other.max.x && max.x >= other.min.x && min.y <= other.max.y && max.y >= other.min.y;
-    }
-    Box2 inflated(sdk::Vector2 amount) const { return Box2{min - amount, max + amount}; }
-    Box2 translated(sdk::Vector2 offset) const { return Box2{min + offset, max + offset}; }
-};
-inline const Box2 Box2::Zero{sdk::Vector2::Zero, sdk::Vector2::Zero};
 
 /// An 8-bit RGBA colour.
 struct ImageColor {
@@ -798,6 +802,42 @@ struct ImageOptions {
     std::optional<double> sharpen;
     /// Luma threshold in `0.0..=1.0` (black/white output).
     std::optional<double> threshold;
+};
+
+/// Where a font comes from. With neither `path` nor `family` the built-in 8x8 bitmap font is used.
+struct TextFont {
+    /// An installed system font family or full name, e.g. `Arial` or `Segoe UI Bold`.
+    std::optional<std::string> family;
+    /// The face index inside a font collection (`.ttc`).
+    std::optional<int> index;
+    /// A `.ttf`/`.otf`/`.ttc` font file (relative paths resolve against the project).
+    std::optional<std::string> path;
+};
+
+/// The look and layout of a text.
+struct TextStyle {
+    /// How lines align inside the block.
+    std::optional<std::string> align;
+    /// The fill color.
+    std::optional<sdk::Color4> color;
+    /// The reading direction.
+    std::optional<std::string> direction;
+    /// Image effects (glow, shadow, outline, gradient, pattern, ...) applied to each rendered image.
+    std::optional<ImageOptions> effects;
+    /// The font.
+    std::optional<TextFont> font;
+    /// Extra space between characters in pixels (tracking).
+    std::optional<double> letter_spacing;
+    /// The line height as a multiple of the font's natural line height.
+    std::optional<double> line_height;
+    /// Wrap horizontal lines longer than this many pixels at word boundaries.
+    std::optional<double> max_width;
+    /// Transparent pixels around each rendered image, leaving room for effects.
+    std::optional<int> padding;
+    /// The font size in pixels (the em height).
+    std::optional<double> size;
+    /// Extra space added to whitespace characters in pixels.
+    std::optional<double> word_spacing;
 };
 
 /// A keyframed 3D value.
@@ -1654,6 +1694,26 @@ struct WorldModel {
     std::optional<std::vector<TimelineContextModel>> timelines;
     /// World-root depth-offset keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> z_depth;
+};
+
+/// A storyboard layer bound to the 2D object model.
+struct Layer2dModel {
+    /// The storyboard layer handle.
+    int layer = 0;
+    /// The layer name.
+    std::optional<std::string> name;
+    /// The osu! layer the layer's objects are written to.
+    std::optional<sdk::OsbLayer> osb_layer;
+};
+
+/// A storyboard layer bound to the 3D object model.
+struct Layer3dModel {
+    /// The storyboard layer handle.
+    int layer = 0;
+    /// The layer name.
+    std::optional<std::string> name;
+    /// The osu! layer the layer's objects are written to.
+    std::optional<sdk::OsbLayer> osb_layer;
 };
 
 /// The base wire value for every 2D scene object.

@@ -25,9 +25,9 @@ public final class ColorFadeInOptions {
     /**
      * Creates options for `ColorFadeInOptions` with positional values.
      */
-    public ColorFadeInOptions(Double amount, Color4 color) {
-        java.util.Objects.requireNonNull(amount, "amount");
+    public ColorFadeInOptions(Color4 color, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
+        java.util.Objects.requireNonNull(amount, "amount");
         this.amount = amount;
         this.color = color;
     }

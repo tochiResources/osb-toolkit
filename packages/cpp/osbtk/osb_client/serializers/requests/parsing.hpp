@@ -7,47 +7,6 @@
 
 namespace osbtk::osb_client {
 
-inline std::string request_json(const ExportOsuOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("beatmap", json(value.beatmap));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const OszExportOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("output", sdk::detail::quote(value.output));
-    add("files", json(value.files));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const OszImportOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("path", sdk::detail::quote(value.path));
-    add("outputDir", sdk::detail::quote(value.output_dir));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const ParseBytesOptions& value) {
     std::string body = "{";
     bool first = true;

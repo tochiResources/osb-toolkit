@@ -16,6 +16,8 @@ pub mod easing;
 pub use self::easing::*;
 pub mod image;
 pub use self::image::*;
+pub mod io;
+pub use self::io::*;
 pub mod keyframe;
 pub use self::keyframe::*;
 pub mod loops;

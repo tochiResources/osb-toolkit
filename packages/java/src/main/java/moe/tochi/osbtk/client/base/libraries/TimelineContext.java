@@ -68,13 +68,13 @@ public abstract class TimelineContext {
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      *
-     * @param scene The scene to add.
      * @param timeline The timeline to update.
+     * @param scene The scene to add.
      *
      * @return The timeline with the scene added
      */
-    public static moe.tochi.osbtk.model.TimelineContext addScene(Scene scene, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return addScene(TimelineContextAddSceneOptions.builder().scene(scene).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineContext addScene(moe.tochi.osbtk.model.TimelineContext timeline, Scene scene) throws ApiException {
+        return addScene(TimelineContextAddSceneOptions.builder().timeline(timeline).scene(scene).build());
     }
 
     /**
@@ -93,40 +93,26 @@ public abstract class TimelineContext {
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
-     * @param beatmap The `.osu` beatmap to assign as a difficulty.
      * @param timeline The timeline to update.
+     * @param beatmap The `.osu` beatmap to assign as a difficulty.
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(moe.tochi.osbtk.model.TimelineContext timeline, Beatmap beatmap) throws ApiException {
+        return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().timeline(timeline).beatmap(beatmap).build());
     }
 
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
-     * @param beatmap The `.osu` beatmap to assign as a difficulty.
      * @param timeline The timeline to update.
-     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param beatmap The `.osu` beatmap to assign as a difficulty.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline, String mapset) throws ApiException {
-        return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).build());
-    }
-
-    /**
-     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-     *
-     * @param beatmap The `.osu` beatmap to assign as a difficulty.
-     * @param timeline The timeline to update.
-     * @param mapset The target mapset name (defaults to the active mapset).
-     * @param select Whether to select the newly assigned difficulty (default `true`).
-     *
-     * @return The timeline with the difficulty assigned
-     */
-    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline, String mapset, Boolean select) throws ApiException {
-        return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).select(select).build());
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(moe.tochi.osbtk.model.TimelineContext timeline, Beatmap beatmap, TimelineContextAssignDifficultyOptions.Builder options) throws ApiException {
+        return assignDifficulty(options.timeline(timeline).beatmap(beatmap).build());
     }
 
     /**
@@ -147,26 +133,26 @@ public abstract class TimelineContext {
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
-     * @param mapset The mapset to assign (replaces a same-named mapset).
      * @param timeline The timeline to update.
+     * @param mapset The mapset to assign (replaces a same-named mapset).
      *
      * @return The timeline with the mapset assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContext assignMapset(Mapset mapset, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineContext assignMapset(moe.tochi.osbtk.model.TimelineContext timeline, Mapset mapset) throws ApiException {
+        return assignMapset(TimelineContextAssignMapsetOptions.builder().timeline(timeline).mapset(mapset).build());
     }
 
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
-     * @param mapset The mapset to assign (replaces a same-named mapset).
      * @param timeline The timeline to update.
-     * @param select Whether to select the newly assigned mapset (default `true`).
+     * @param mapset The mapset to assign (replaces a same-named mapset).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline with the mapset assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContext assignMapset(Mapset mapset, moe.tochi.osbtk.model.TimelineContext timeline, Boolean select) throws ApiException {
-        return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).select(select).build());
+    public static moe.tochi.osbtk.model.TimelineContext assignMapset(moe.tochi.osbtk.model.TimelineContext timeline, Mapset mapset, TimelineContextAssignMapsetOptions.Builder options) throws ApiException {
+        return assignMapset(options.timeline(timeline).mapset(mapset).build());
     }
 
     /**
@@ -198,12 +184,12 @@ public abstract class TimelineContext {
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
      * @param timeline The timeline to inspect.
-     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline context information
      */
-    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(moe.tochi.osbtk.model.TimelineContext timeline, Double time) throws ApiException {
-        return contextInfo(TimelineContextTimeOptions.builder().timeline(timeline).time(time).build());
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(moe.tochi.osbtk.model.TimelineContext timeline, TimelineContextTimeOptions.Builder options) throws ApiException {
+        return contextInfo(options.timeline(timeline).build());
     }
 
     /**
@@ -243,39 +229,12 @@ public abstract class TimelineContext {
      * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
-     * @param index The timeline's selection index.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index) throws ApiException {
-        return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).build());
-    }
-
-    /**
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
-     *
-     * @param endTime The timeline's end time in milliseconds.
-     * @param index The timeline's selection index.
-     * @param name An optional label for the timeline.
-     *
-     * @return The new timeline context
-     */
-    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index, String name) throws ApiException {
-        return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).build());
-    }
-
-    /**
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
-     *
-     * @param endTime The timeline's end time in milliseconds.
-     * @param index The timeline's selection index.
-     * @param name An optional label for the timeline.
-     * @param startTime The timeline's start time in milliseconds.
-     *
-     * @return The new timeline context
-     */
-    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index, String name, Double startTime) throws ApiException {
-        return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).startTime(startTime).build());
+    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, TimelineContextCreateOptions.Builder options) throws ApiException {
+        return create(options.endTime(endTime).build());
     }
 
     /**
@@ -296,26 +255,26 @@ public abstract class TimelineContext {
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
-     * @param difficulty The difficulty name (`.osu` `version`) to activate.
      * @param timeline The timeline to update.
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
      *
      * @return The timeline with the difficulty selected
      */
-    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(String difficulty, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(moe.tochi.osbtk.model.TimelineContext timeline, String difficulty) throws ApiException {
+        return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().timeline(timeline).difficulty(difficulty).build());
     }
 
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
-     * @param difficulty The difficulty name (`.osu` `version`) to activate.
      * @param timeline The timeline to update.
-     * @param mapset The mapset name (defaults to the active mapset).
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline with the difficulty selected
      */
-    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(String difficulty, moe.tochi.osbtk.model.TimelineContext timeline, String mapset) throws ApiException {
-        return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).mapset(mapset).build());
+    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(moe.tochi.osbtk.model.TimelineContext timeline, String difficulty, TimelineContextSelectDifficultyOptions.Builder options) throws ApiException {
+        return selectDifficulty(options.timeline(timeline).difficulty(difficulty).build());
     }
 
     /**
@@ -335,13 +294,13 @@ public abstract class TimelineContext {
     /**
      * Switch a timeline's active mapset by name.
      *
-     * @param name The mapset name to activate.
      * @param timeline The timeline to update.
+     * @param name The mapset name to activate.
      *
      * @return The timeline with the mapset selected
      */
-    public static moe.tochi.osbtk.model.TimelineContext selectMapset(String name, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return selectMapset(TimelineContextSelectMapsetOptions.builder().name(name).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineContext selectMapset(moe.tochi.osbtk.model.TimelineContext timeline, String name) throws ApiException {
+        return selectMapset(TimelineContextSelectMapsetOptions.builder().timeline(timeline).name(name).build());
     }
 
     /**

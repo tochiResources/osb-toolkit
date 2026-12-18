@@ -36,9 +36,9 @@ public final class GroupBoundsOptions {
     /**
      * Creates options for `GroupBoundsOptions` with positional values.
      */
-    public GroupBoundsOptions(Vector2 size, Double time) {
-        java.util.Objects.requireNonNull(size, "size");
+    public GroupBoundsOptions(Double time, Vector2 size) {
         java.util.Objects.requireNonNull(time, "time");
+        java.util.Objects.requireNonNull(size, "size");
         this.bounds = null;
         this.originOffset = null;
         this.size = size;
@@ -48,9 +48,9 @@ public final class GroupBoundsOptions {
     /**
      * Creates options for `GroupBoundsOptions` with positional values.
      */
-    public GroupBoundsOptions(Vector2 size, Double time, Box2 bounds) {
-        java.util.Objects.requireNonNull(size, "size");
+    public GroupBoundsOptions(Double time, Vector2 size, Box2 bounds) {
         java.util.Objects.requireNonNull(time, "time");
+        java.util.Objects.requireNonNull(size, "size");
         this.bounds = bounds;
         this.originOffset = null;
         this.size = size;
@@ -60,9 +60,9 @@ public final class GroupBoundsOptions {
     /**
      * Creates options for `GroupBoundsOptions` with positional values.
      */
-    public GroupBoundsOptions(Vector2 size, Double time, Box2 bounds, Vector2 originOffset) {
-        java.util.Objects.requireNonNull(size, "size");
+    public GroupBoundsOptions(Double time, Vector2 size, Box2 bounds, Vector2 originOffset) {
         java.util.Objects.requireNonNull(time, "time");
+        java.util.Objects.requireNonNull(size, "size");
         this.bounds = bounds;
         this.originOffset = originOffset;
         this.size = size;

@@ -44,12 +44,12 @@ inline double BeatmapBase::difficulty_range(const DifficultyRangeOptions& option
     return detail::call(*library_, "Beatmap.difficultyRange", request_json(options)).at("value").number();
 }
 
-inline double BeatmapBase::difficulty_range(double difficulty, double max, double mid, double min) {
+inline double BeatmapBase::difficulty_range(double difficulty, double min, double mid, double max) {
     DifficultyRangeOptions positional_options;
     positional_options.difficulty = difficulty;
-    positional_options.max = max;
-    positional_options.mid = mid;
     positional_options.min = min;
+    positional_options.mid = mid;
+    positional_options.max = max;
     return BeatmapBase::difficulty_range(positional_options);
 }
 
@@ -85,11 +85,11 @@ inline Json BeatmapBase::timing_ticks(const TimingTickOptions& options) {
     return detail::call(*library_, "Beatmap.timingTicks", detail::merge_json("{\"beatmap\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-inline Json BeatmapBase::timing_ticks(double end_time, int snap_divisor, double start_time) {
+inline Json BeatmapBase::timing_ticks(double start_time, double end_time, int snap_divisor) {
     TimingTickOptions positional_options;
+    positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.snap_divisor = snap_divisor;
-    positional_options.start_time = start_time;
     return BeatmapBase::timing_ticks(positional_options);
 }
 

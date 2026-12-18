@@ -24,9 +24,9 @@ public final class RandomIntOptions {
     /**
      * Creates options for `RandomIntOptions` with positional values.
      */
-    public RandomIntOptions(Long max, Long min) {
-        java.util.Objects.requireNonNull(max, "max");
+    public RandomIntOptions(Long min, Long max) {
         java.util.Objects.requireNonNull(min, "min");
+        java.util.Objects.requireNonNull(max, "max");
         this.max = max;
         this.min = min;
     }

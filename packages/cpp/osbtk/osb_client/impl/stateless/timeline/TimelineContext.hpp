@@ -20,10 +20,10 @@ inline Json TimelineContextBase::add_scene(const TimelineContextAddSceneOptions&
     return detail::call(configuration(), "TimelineContext.addScene", request_json(options));
 }
 
-inline Json TimelineContextBase::add_scene(Scene scene, TimelineContextModel timeline) {
+inline Json TimelineContextBase::add_scene(TimelineContextModel timeline, Scene scene) {
     TimelineContextAddSceneOptions positional_options;
-    positional_options.scene = scene;
     positional_options.timeline = timeline;
+    positional_options.scene = scene;
     return TimelineContextBase::add_scene(positional_options);
 }
 
@@ -31,27 +31,16 @@ inline Json TimelineContextBase::assign_difficulty(const TimelineContextAssignDi
     return detail::call(configuration(), "TimelineContext.assignDifficulty", request_json(options));
 }
 
-inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline) {
+inline Json TimelineContextBase::assign_difficulty(TimelineContextModel timeline, BeatmapModel beatmap) {
     TimelineContextAssignDifficultyOptions positional_options;
-    positional_options.beatmap = beatmap;
     positional_options.timeline = timeline;
+    positional_options.beatmap = beatmap;
     return TimelineContextBase::assign_difficulty(positional_options);
 }
 
-inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset) {
-    TimelineContextAssignDifficultyOptions positional_options;
-    positional_options.beatmap = beatmap;
+inline Json TimelineContextBase::assign_difficulty(TimelineContextModel timeline, BeatmapModel beatmap, TimelineContextAssignDifficultyOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.mapset = mapset;
-    return TimelineContextBase::assign_difficulty(positional_options);
-}
-
-inline Json TimelineContextBase::assign_difficulty(BeatmapModel beatmap, TimelineContextModel timeline, std::optional<std::string> mapset, std::optional<bool> select) {
-    TimelineContextAssignDifficultyOptions positional_options;
     positional_options.beatmap = beatmap;
-    positional_options.timeline = timeline;
-    positional_options.mapset = mapset;
-    positional_options.select = select;
     return TimelineContextBase::assign_difficulty(positional_options);
 }
 
@@ -59,18 +48,16 @@ inline Json TimelineContextBase::assign_mapset(const TimelineContextAssignMapset
     return detail::call(configuration(), "TimelineContext.assignMapset", request_json(options));
 }
 
-inline Json TimelineContextBase::assign_mapset(Mapset mapset, TimelineContextModel timeline) {
+inline Json TimelineContextBase::assign_mapset(TimelineContextModel timeline, Mapset mapset) {
     TimelineContextAssignMapsetOptions positional_options;
-    positional_options.mapset = mapset;
     positional_options.timeline = timeline;
+    positional_options.mapset = mapset;
     return TimelineContextBase::assign_mapset(positional_options);
 }
 
-inline Json TimelineContextBase::assign_mapset(Mapset mapset, TimelineContextModel timeline, std::optional<bool> select) {
-    TimelineContextAssignMapsetOptions positional_options;
-    positional_options.mapset = mapset;
+inline Json TimelineContextBase::assign_mapset(TimelineContextModel timeline, Mapset mapset, TimelineContextAssignMapsetOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.select = select;
+    positional_options.mapset = mapset;
     return TimelineContextBase::assign_mapset(positional_options);
 }
 
@@ -84,20 +71,13 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextMo
     return TimelineContextBase::context_info(positional_options);
 }
 
-inline Json TimelineContextBase::context_info(TimelineContextModel timeline, std::optional<double> time) {
-    TimelineContextTimeOptions positional_options;
+inline Json TimelineContextBase::context_info(TimelineContextModel timeline, TimelineContextTimeOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.time = time;
     return TimelineContextBase::context_info(positional_options);
 }
 
 inline Json TimelineContextBase::create(const TimelineContextCreateOptions& options) {
     return detail::call(configuration(), "TimelineContext.create", request_json(options));
-}
-
-inline Json TimelineContextBase::create() {
-    TimelineContextCreateOptions positional_options;
-    return TimelineContextBase::create(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json TimelineContextBase::create(T&& value) {
@@ -106,27 +86,8 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<dou
     return TimelineContextBase::create(positional_options);
 }
 
-inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index) {
-    TimelineContextCreateOptions positional_options;
+inline Json TimelineContextBase::create(std::optional<double> end_time, TimelineContextCreateOptions positional_options) {
     positional_options.end_time = end_time;
-    positional_options.index = index;
-    return TimelineContextBase::create(positional_options);
-}
-
-inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name) {
-    TimelineContextCreateOptions positional_options;
-    positional_options.end_time = end_time;
-    positional_options.index = index;
-    positional_options.name = name;
-    return TimelineContextBase::create(positional_options);
-}
-
-inline Json TimelineContextBase::create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name, std::optional<double> start_time) {
-    TimelineContextCreateOptions positional_options;
-    positional_options.end_time = end_time;
-    positional_options.index = index;
-    positional_options.name = name;
-    positional_options.start_time = start_time;
     return TimelineContextBase::create(positional_options);
 }
 
@@ -134,18 +95,16 @@ inline Json TimelineContextBase::select_difficulty(const TimelineContextSelectDi
     return detail::call(configuration(), "TimelineContext.selectDifficulty", request_json(options));
 }
 
-inline Json TimelineContextBase::select_difficulty(std::string difficulty, TimelineContextModel timeline) {
+inline Json TimelineContextBase::select_difficulty(TimelineContextModel timeline, std::string difficulty) {
     TimelineContextSelectDifficultyOptions positional_options;
-    positional_options.difficulty = difficulty;
     positional_options.timeline = timeline;
+    positional_options.difficulty = difficulty;
     return TimelineContextBase::select_difficulty(positional_options);
 }
 
-inline Json TimelineContextBase::select_difficulty(std::string difficulty, TimelineContextModel timeline, std::optional<std::string> mapset) {
-    TimelineContextSelectDifficultyOptions positional_options;
-    positional_options.difficulty = difficulty;
+inline Json TimelineContextBase::select_difficulty(TimelineContextModel timeline, std::string difficulty, TimelineContextSelectDifficultyOptions positional_options) {
     positional_options.timeline = timeline;
-    positional_options.mapset = mapset;
+    positional_options.difficulty = difficulty;
     return TimelineContextBase::select_difficulty(positional_options);
 }
 
@@ -153,10 +112,10 @@ inline Json TimelineContextBase::select_mapset(const TimelineContextSelectMapset
     return detail::call(configuration(), "TimelineContext.selectMapset", request_json(options));
 }
 
-inline Json TimelineContextBase::select_mapset(std::string name, TimelineContextModel timeline) {
+inline Json TimelineContextBase::select_mapset(TimelineContextModel timeline, std::string name) {
     TimelineContextSelectMapsetOptions positional_options;
-    positional_options.name = name;
     positional_options.timeline = timeline;
+    positional_options.name = name;
     return TimelineContextBase::select_mapset(positional_options);
 }
 

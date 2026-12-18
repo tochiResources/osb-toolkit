@@ -137,7 +137,7 @@ func (c *object2dBase) AnchorYAt(ctx context.Context, options osbClient.Object2d
 //
 // returns: Apply a color command to the 2D object and its descendants.
 func (c *object2dBase) Color(ctx context.Context, options osbClient.Object2dColorOptions) (*http.Response, error) {
-	body := osb.NewObject2dColorRequest()
+	body := osb.NewObject2dColorRequest(options.StartTime)
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
@@ -155,9 +155,6 @@ func (c *object2dBase) Color(ctx context.Context, options osbClient.Object2dColo
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Color(ctx).Object2dColorRequest(*body).Execute()
 	return resp, err
@@ -186,7 +183,7 @@ func (c *object2dBase) ColorAt(ctx context.Context, options osbClient.Object2dTi
 //
 // returns: Apply a color-HSB command to the 2D object and its descendants.
 func (c *object2dBase) ColorHsb(ctx context.Context, options osbClient.Object2dColorOptions) (*http.Response, error) {
-	body := osb.NewObject2dColorRequest()
+	body := osb.NewObject2dColorRequest(options.StartTime)
 	if options.Color != nil {
 		body.SetColor(*options.Color)
 	}
@@ -204,9 +201,6 @@ func (c *object2dBase) ColorHsb(ctx context.Context, options osbClient.Object2dC
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ColorHsb(ctx).Object2dColorRequest(*body).Execute()
 	return resp, err
@@ -228,12 +222,12 @@ func (c *object2dBase) ColorHsbAt(ctx context.Context, options osbClient.Object2
 	return &result, resp, nil
 }
 
-// Configure: Configure the 2D object's state, flags and children and return its information.
+// Configure: Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D object's initial state and flags.
+// options: Set a 2D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 //
-// returns: Configure the 2D object's state, flags and children and return its information.
+// returns: Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Object2dInfo, *http.Response, error) {
 	body := osb.NewObject2dConfigureRequest()
 	if options.CommandSplitThreshold != nil {
@@ -273,7 +267,7 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 //
 // returns: Apply an opacity fade command to the 2D object and its descendants.
 func (c *object2dBase) Fade(ctx context.Context, options osbClient.Object2dFadeOptions) (*http.Response, error) {
-	body := osb.NewObject2dFadeRequest()
+	body := osb.NewObject2dFadeRequest(options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -291,9 +285,6 @@ func (c *object2dBase) Fade(ctx context.Context, options osbClient.Object2dFadeO
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Fade(ctx).Object2dFadeRequest(*body).Execute()
 	return resp, err

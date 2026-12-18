@@ -32,6 +32,12 @@ from osbtk.client import (
     Layer,
     Loop,
     Math,
+    Vector2 as _Vector2Client,
+    Vector3 as _Vector3Client,
+    Vector4 as _Vector4Client,
+    Matrix4 as _Matrix4Client,
+    Quaternion as _QuaternionClient,
+    Box2 as _Box2Client,
     Media,
     Optimize,
     Orientation,
@@ -53,7 +59,7 @@ from osbtk.client.options import (
     GeneratorOptions,
     StoryboardOptions,
 )
-from osbtk.client.runtime.audio.audio import AudioImpl
+from osbtk.client.runtime.audio import AudioImpl
 from osbtk.client.runtime.storyboard.group import GroupImpl
 from osbtk.client.runtime.storyboard.layer import LayerImpl
 from osbtk.client.runtime.storyboard.sprite import SpriteImpl
@@ -104,6 +110,12 @@ class _Client:
     orientation = Orientation
     loop = Loop
     math = Math
+    vector2 = _Vector2Client
+    vector3 = _Vector3Client
+    vector4 = _Vector4Client
+    matrix4 = _Matrix4Client
+    quaternion = _QuaternionClient
+    box2 = _Box2Client
     image = Image
     image_gen = ImageGen
     media = Media

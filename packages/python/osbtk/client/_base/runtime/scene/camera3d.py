@@ -143,13 +143,13 @@ class Camera3d(Node3dBase, ABC):
         return Camera3dAPI(self._configuration).state_at(Camera3dStateRequest(**to_kwargs(options), camera=self._bind_value(Camera3dModel, self._value)))
 
     @overload
-    def to_screen_space(self, camera: Camera3dState, point: Vector3, transform: Matrix4) -> Vector4:
+    def to_screen_space(self, camera: Camera3dState, transform: Matrix4, point: Vector3) -> Vector4:
         """Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Args:
             camera: The sampled camera state.
-            point: The world-space point to project.
             transform: The world-view-projection transform.
+            point: The world-space point to project.
 
         Returns:
             The projected screen-space point `(x, y, depth, w)`
@@ -244,10 +244,10 @@ class Camera3d(Node3dBase, ABC):
         return Camera3dAPI(self._configuration).color_at(Camera3dTimeRequest(**to_kwargs(options), camera=self._bind_value(Camera3dModel, self._value))).value
 
     def configure(self, options: Camera3dConfigureOptions) -> Camera3dInfo:
-        """Configure the 3d camera's state and return its information.
+        """Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d camera's state and return its information.
+            Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Camera3dAPI(self._configuration).configure(Camera3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 

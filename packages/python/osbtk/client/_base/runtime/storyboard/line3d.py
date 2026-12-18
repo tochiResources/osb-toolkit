@@ -4,7 +4,6 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.line3d_api import Line3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
-from osbtk.models.color.color4 import Color4
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.api.storyboard.line3d_configure_request import Line3dConfigureRequest
@@ -18,7 +17,6 @@ from osbtk.models.api.storyboard.object3d_time_request import Object3dTimeReques
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.core.vector3 import Vector3
-from osbtk.models.core.vector4 import Vector4
 from osbtk.api_client import ApiClient
 from osbtk.client.options import Line3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -72,10 +70,10 @@ class Line3d(Sprite3dBase, ABC):
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
 
     def configure(self, options: Line3dConfigureOptions) -> Line3dInfo:
-        """Configure the 3d line's state and geometry and return its information.
+        """Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 
         Returns:
-            Configure the 3d line's state and geometry and return its information.
+            Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
         """
         return Line3dAPI(self._configuration).configure(Line3dConfigureRequest(**to_kwargs(options), object=self._bind_value(Object3d, self._value)))
 

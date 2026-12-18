@@ -31,10 +31,10 @@ public final class BooleanOptions {
     /**
      * Creates options for `BooleanOptions` with positional values.
      */
-    public BooleanOptions(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) {
+    public BooleanOptions(List<Vector2> subject, List<Vector2> clip, BooleanOperation operation) {
+        java.util.Objects.requireNonNull(subject, "subject");
         java.util.Objects.requireNonNull(clip, "clip");
         java.util.Objects.requireNonNull(operation, "operation");
-        java.util.Objects.requireNonNull(subject, "subject");
         this.clip = clip;
         this.operation = operation;
         this.subject = subject;

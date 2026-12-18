@@ -48,31 +48,21 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions() {
+    public Object2dFadeOptions(Double startTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = null;
         this.end = null;
         this.endTime = null;
         this.opacity = null;
         this.start = null;
-        this.startTime = null;
+        this.startTime = startTime;
     }
 
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(EasingValue easing) {
-        this.easing = easing;
-        this.end = null;
-        this.endTime = null;
-        this.opacity = null;
-        this.start = null;
-        this.startTime = null;
-    }
-
-    /**
-     * Creates options for `Object2dFadeOptions` with positional values.
-     */
-    public Object2dFadeOptions(EasingValue easing, Double startTime) {
+    public Object2dFadeOptions(Double startTime, EasingValue easing) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = null;
@@ -84,7 +74,8 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime) {
+    public Object2dFadeOptions(Double startTime, EasingValue easing, Double endTime) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -96,7 +87,8 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start) {
+    public Object2dFadeOptions(Double startTime, EasingValue easing, Double endTime, Double start) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = null;
         this.endTime = endTime;
@@ -108,7 +100,8 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end) {
+    public Object2dFadeOptions(Double startTime, EasingValue easing, Double endTime, Double start, Double end) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -120,7 +113,8 @@ public final class Object2dFadeOptions {
     /**
      * Creates options for `Object2dFadeOptions` with positional values.
      */
-    public Object2dFadeOptions(EasingValue easing, Double startTime, Double endTime, Double start, Double end, Double opacity) {
+    public Object2dFadeOptions(Double startTime, EasingValue easing, Double endTime, Double start, Double end, Double opacity) {
+        java.util.Objects.requireNonNull(startTime, "startTime");
         this.easing = easing;
         this.end = end;
         this.endTime = endTime;
@@ -227,6 +221,7 @@ public final class Object2dFadeOptions {
          * @return the built options
          */
         public Object2dFadeOptions build() {
+            java.util.Objects.requireNonNull(startTime, "startTime");
             return new Object2dFadeOptions(this);
         }
     }

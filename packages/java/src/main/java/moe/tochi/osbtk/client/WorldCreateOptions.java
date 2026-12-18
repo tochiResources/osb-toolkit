@@ -1,6 +1,5 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Keyframe4;
@@ -22,10 +21,6 @@ public final class WorldCreateOptions {
      * World-root tint keyframes applied to elements in the world.
      */
     public final List<Keyframe4> color;
-    /**
-     * Optionally create an initial empty scene of this dimension in the world.
-     */
-    public final DimensionKind kind;
     /**
      * An optional label for the world.
      */
@@ -82,7 +77,6 @@ public final class WorldCreateOptions {
     private WorldCreateOptions(Builder builder) {
         this.children = builder.children;
         this.color = builder.color;
-        this.kind = builder.kind;
         this.name = builder.name;
         this.opacity = builder.opacity;
         this.orientation = builder.orientation;
@@ -104,7 +98,6 @@ public final class WorldCreateOptions {
     public WorldCreateOptions() {
         this.children = null;
         this.color = null;
-        this.kind = null;
         this.name = null;
         this.opacity = null;
         this.orientation = null;
@@ -126,7 +119,6 @@ public final class WorldCreateOptions {
     public WorldCreateOptions(List<Node3d> children) {
         this.children = children;
         this.color = null;
-        this.kind = null;
         this.name = null;
         this.opacity = null;
         this.orientation = null;
@@ -148,7 +140,6 @@ public final class WorldCreateOptions {
     public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color) {
         this.children = children;
         this.color = color;
-        this.kind = null;
         this.name = null;
         this.opacity = null;
         this.orientation = null;
@@ -167,32 +158,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
-        this.name = null;
-        this.opacity = null;
-        this.orientation = null;
-        this.pivot = null;
-        this.position = null;
-        this.rotation = null;
-        this.rotationX = null;
-        this.rotationY = null;
-        this.rotationZ = null;
-        this.scale = null;
-        this.space = null;
-        this.timeline = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `WorldCreateOptions` with positional values.
-     */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name) {
-        this.children = children;
-        this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = null;
         this.orientation = null;
@@ -211,10 +179,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = null;
@@ -233,10 +200,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -255,10 +221,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -277,10 +242,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -299,10 +263,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -321,10 +284,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -343,10 +305,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -365,10 +326,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -387,10 +347,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -409,10 +368,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -431,10 +389,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -453,10 +410,9 @@ public final class WorldCreateOptions {
     /**
      * Creates options for `WorldCreateOptions` with positional values.
      */
-    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline, List<Keyframe1> zDepth) {
+    public WorldCreateOptions(List<Node3d> children, List<Keyframe4> color, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline, List<Keyframe1> zDepth) {
         this.children = children;
         this.color = color;
-        this.kind = kind;
         this.name = name;
         this.opacity = opacity;
         this.orientation = orientation;
@@ -487,7 +443,6 @@ public final class WorldCreateOptions {
     public static final class Builder {
         private List<Node3d> children;
         private List<Keyframe4> color;
-        private DimensionKind kind;
         private String name;
         private List<Keyframe1> opacity;
         private List<Keyframe4> orientation;
@@ -515,14 +470,6 @@ public final class WorldCreateOptions {
          */
         public Builder color(List<Keyframe4> value) {
             this.color = value;
-            return this;
-        }
-
-        /**
-         * Optionally create an initial empty scene of this dimension in the world.
-         */
-        public Builder kind(DimensionKind value) {
-            this.kind = value;
             return this;
         }
 

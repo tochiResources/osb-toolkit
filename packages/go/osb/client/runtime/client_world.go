@@ -49,8 +49,12 @@ func NewWorldWithSession(session *osb.ClientSession, owns bool, values ...any) *
 
 // IsWorld reports whether `value` is a `*World` client.
 func IsWorld(value any) bool {
-	_, ok := value.(*World)
-	return ok
+	switch value.(type) {
+	case *World, *World2d, *World3d:
+		return true
+	default:
+		return false
+	}
 }
 
 // Value returns the bound runtime value model.

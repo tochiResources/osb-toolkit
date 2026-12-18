@@ -46,36 +46,21 @@ func (c *node2dBase) Closed() bool {
 	return c.session != nil && c.session.Closed()
 }
 
-// Additive: Append an additive-blend parameter command to the 2d node.
+// Additive: Toggle additive blending on to the 2d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 2D node.
+// options: A toggle command request (additive, flipH, flipV) for a 2D node.
 //
-// returns: Append an additive-blend parameter command to the 2d node.
-func (c *node2dBase) Additive(ctx context.Context, options osbClient.Node2dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle additive blending on to the 2d node.
+func (c *node2dBase) Additive(ctx context.Context, options osbClient.Node2dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode2dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.Additive(ctx).Node2dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.Additive(ctx).Node2dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
@@ -86,7 +71,7 @@ func (c *node2dBase) Additive(ctx context.Context, options osbClient.Node2dParam
 //
 // returns: Append an anchor command to the 2d node.
 func (c *node2dBase) Anchor(ctx context.Context, options osbClient.Node2dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dVectorCommandRequest()
+	body := osb.NewNode2dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -98,12 +83,6 @@ func (c *node2dBase) Anchor(ctx context.Context, options osbClient.Node2dVectorC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Anchor(ctx).Node2dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -116,7 +95,7 @@ func (c *node2dBase) Anchor(ctx context.Context, options osbClient.Node2dVectorC
 //
 // returns: Append an X-axis anchor command to the 2d node.
 func (c *node2dBase) AnchorX(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -128,12 +107,6 @@ func (c *node2dBase) AnchorX(ctx context.Context, options osbClient.Node2dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.AnchorX(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -146,7 +119,7 @@ func (c *node2dBase) AnchorX(ctx context.Context, options osbClient.Node2dScalar
 //
 // returns: Append a Y-axis anchor command to the 2d node.
 func (c *node2dBase) AnchorY(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -158,12 +131,6 @@ func (c *node2dBase) AnchorY(ctx context.Context, options osbClient.Node2dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.AnchorY(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -285,17 +252,14 @@ func (c *node2dBase) Commands(ctx context.Context) (*osb.SpriteCommandsResult, *
 	return c.api.Commands(ctx).Node2dRequest(*body).Execute()
 }
 
-// Configure: Configure the 2d node's state and flags and return its information.
+// Configure: Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 //
 // ctx: The request context.
-// options: Update a 2D node's state and flags.
+// options: Set a 2D node's static configuration (the shared object configuration plus its origin).
 //
-// returns: Configure the 2d node's state and flags and return its information.
+// returns: Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConfigureOptions) (*osb.Node2dInfo, *http.Response, error) {
 	body := osb.NewNode2dConfigureRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -307,12 +271,6 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.FlipH != nil {
-		body.SetFlipH(*options.FlipH)
-	}
-	if options.FlipV != nil {
-		body.SetFlipV(*options.FlipV)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -329,20 +287,8 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Opacity != nil {
-		body.SetOpacity(*options.Opacity)
-	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Scale != nil {
-		body.SetScale(*options.Scale)
 	}
 	return c.api.Configure(ctx).Node2dConfigureRequest(*body).Execute()
 }
@@ -358,69 +304,39 @@ func (c *node2dBase) EndGroup(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
-// FlipH: Append a horizontal-flip parameter command to the 2d node.
+// FlipH: Toggle horizontal flipping on to the 2d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 2D node.
+// options: A toggle command request (additive, flipH, flipV) for a 2D node.
 //
-// returns: Append a horizontal-flip parameter command to the 2d node.
-func (c *node2dBase) FlipH(ctx context.Context, options osbClient.Node2dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle horizontal flipping on to the 2d node.
+func (c *node2dBase) FlipH(ctx context.Context, options osbClient.Node2dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode2dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.FlipH(ctx).Node2dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.FlipH(ctx).Node2dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
-// FlipV: Append a vertical-flip parameter command to the 2d node.
+// FlipV: Toggle vertical flipping on to the 2d node.
 //
 // ctx: The request context.
-// options: A parameter command request for a 2D node.
+// options: A toggle command request (additive, flipH, flipV) for a 2D node.
 //
-// returns: Append a vertical-flip parameter command to the 2d node.
-func (c *node2dBase) FlipV(ctx context.Context, options osbClient.Node2dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dParameterCommandRequest()
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.End != nil {
-		body.SetEnd(*options.End)
-	}
+// returns: Toggle vertical flipping on to the 2d node.
+func (c *node2dBase) FlipV(ctx context.Context, options osbClient.Node2dToggleCommandOptions) (*http.Response, error) {
+	body := osb.NewNode2dToggleCommandRequest(options.StartTime)
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
 	}
-	if options.Parameter != nil {
-		body.SetParameter(*options.Parameter)
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
-	_, resp, err := c.api.FlipV(ctx).Node2dParameterCommandRequest(*body).Execute()
+	_, resp, err := c.api.FlipV(ctx).Node2dToggleCommandRequest(*body).Execute()
 	return resp, err
 }
 
@@ -462,7 +378,7 @@ func (c *node2dBase) Info(ctx context.Context) (*osb.Node2dInfo, *http.Response,
 //
 // returns: Append a move command to the 2d node.
 func (c *node2dBase) Move(ctx context.Context, options osbClient.Node2dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dVectorCommandRequest()
+	body := osb.NewNode2dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -474,12 +390,6 @@ func (c *node2dBase) Move(ctx context.Context, options osbClient.Node2dVectorCom
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Move(ctx).Node2dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -492,7 +402,7 @@ func (c *node2dBase) Move(ctx context.Context, options osbClient.Node2dVectorCom
 //
 // returns: Append a horizontal move command to the 2d node.
 func (c *node2dBase) MoveX(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -504,12 +414,6 @@ func (c *node2dBase) MoveX(ctx context.Context, options osbClient.Node2dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.MoveX(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -522,7 +426,7 @@ func (c *node2dBase) MoveX(ctx context.Context, options osbClient.Node2dScalarCo
 //
 // returns: Append a vertical move command to the 2d node.
 func (c *node2dBase) MoveY(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -534,12 +438,6 @@ func (c *node2dBase) MoveY(ctx context.Context, options osbClient.Node2dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.MoveY(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -601,7 +499,7 @@ func (c *node2dBase) OrientationAt(ctx context.Context, options osbClient.Object
 //
 // returns: Append a parameter command to the 2d node.
 func (c *node2dBase) Parameter(ctx context.Context, options osbClient.Node2dParameterCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dParameterCommandRequest()
+	body := osb.NewNode2dParameterCommandRequest(options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -620,9 +518,6 @@ func (c *node2dBase) Parameter(ctx context.Context, options osbClient.Node2dPara
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
-	}
 	_, resp, err := c.api.Parameter(ctx).Node2dParameterCommandRequest(*body).Execute()
 	return resp, err
 }
@@ -634,7 +529,7 @@ func (c *node2dBase) Parameter(ctx context.Context, options osbClient.Node2dPara
 //
 // returns: Append a rotation command to the 2d node.
 func (c *node2dBase) Rotate(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -646,12 +541,6 @@ func (c *node2dBase) Rotate(ctx context.Context, options osbClient.Node2dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Rotate(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -664,7 +553,7 @@ func (c *node2dBase) Rotate(ctx context.Context, options osbClient.Node2dScalarC
 //
 // returns: Append an X-axis rotation command to the 2d node.
 func (c *node2dBase) RotateX(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -676,12 +565,6 @@ func (c *node2dBase) RotateX(ctx context.Context, options osbClient.Node2dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.RotateX(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -694,7 +577,7 @@ func (c *node2dBase) RotateX(ctx context.Context, options osbClient.Node2dScalar
 //
 // returns: Append a Y-axis rotation command to the 2d node.
 func (c *node2dBase) RotateY(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -706,12 +589,6 @@ func (c *node2dBase) RotateY(ctx context.Context, options osbClient.Node2dScalar
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.RotateY(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -724,7 +601,7 @@ func (c *node2dBase) RotateY(ctx context.Context, options osbClient.Node2dScalar
 //
 // returns: Append a uniform scale command to the 2d node.
 func (c *node2dBase) Scale(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -736,12 +613,6 @@ func (c *node2dBase) Scale(ctx context.Context, options osbClient.Node2dScalarCo
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.Scale(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -754,7 +625,7 @@ func (c *node2dBase) Scale(ctx context.Context, options osbClient.Node2dScalarCo
 //
 // returns: Append a per-axis scale command to the 2d node.
 func (c *node2dBase) ScaleVec(ctx context.Context, options osbClient.Node2dVectorCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dVectorCommandRequest()
+	body := osb.NewNode2dVectorCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -766,12 +637,6 @@ func (c *node2dBase) ScaleVec(ctx context.Context, options osbClient.Node2dVecto
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleVec(ctx).Node2dVectorCommandRequest(*body).Execute()
 	return resp, err
@@ -784,7 +649,7 @@ func (c *node2dBase) ScaleVec(ctx context.Context, options osbClient.Node2dVecto
 //
 // returns: Append an X-axis scale command to the 2d node.
 func (c *node2dBase) ScaleX(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -796,12 +661,6 @@ func (c *node2dBase) ScaleX(ctx context.Context, options osbClient.Node2dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleX(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err
@@ -814,7 +673,7 @@ func (c *node2dBase) ScaleX(ctx context.Context, options osbClient.Node2dScalarC
 //
 // returns: Append a Y-axis scale command to the 2d node.
 func (c *node2dBase) ScaleY(ctx context.Context, options osbClient.Node2dScalarCommandOptions) (*http.Response, error) {
-	body := osb.NewNode2dScalarCommandRequest()
+	body := osb.NewNode2dScalarCommandRequest(options.Start, options.StartTime)
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)
 	}
@@ -826,12 +685,6 @@ func (c *node2dBase) ScaleY(ctx context.Context, options osbClient.Node2dScalarC
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.Start != nil {
-		body.SetStart(*options.Start)
-	}
-	if options.StartTime != nil {
-		body.SetStartTime(*options.StartTime)
 	}
 	_, resp, err := c.api.ScaleY(ctx).Node2dScalarCommandRequest(*body).Execute()
 	return resp, err

@@ -36,8 +36,7 @@ public partial class SdkTests
     public void ExposesTheGeneratedSceneObjectAndTextSurfaces()
     {
         using var scene3d = new tochiRes.osbTK.Client.Runtime.Scene3d();
-        var spriteClient = scene3d.CreateSprite(
-            new Sprite3dCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
+        var spriteClient = scene3d.GetLayer3d("Foreground").CreateSprite(new Layer3dSpriteCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
         );
         Node3d sprite = AsModel<Node3d>(spriteClient.Value);
         Assert.Equal(Node3dKind.Sprite, sprite.Kind);
@@ -65,7 +64,7 @@ public partial class SdkTests
             },
             lineHeight: 10
         );
-        TextLayoutResult layout = tochiRes.osbTK.Client.Libraries.Text.Layout(atlas, "a");
+        TextLayoutResult layout = tochiRes.osbTK.Client.Libraries.Text.Layout("a", atlas);
         Assert.Single(layout.Glyphs);
     }
 

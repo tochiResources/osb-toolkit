@@ -50,7 +50,7 @@ func NewObject2dWithSession(session *osb.ClientSession, owns bool, values ...any
 // IsObject2d reports whether `value` is a `*Object2d` client.
 func IsObject2d(value any) bool {
 	switch value.(type) {
-	case *Object2d, *Node2d, *Sprite2d, *Line2d, *Triangle2d, *Mesh2d, *Animation2d, *Camera2d, *Scene2d:
+	case *Object2d, *StoryboardObjectScene2d, *Node2d, *Sprite2d, *Line2d, *Triangle2d, *Mesh2d, *Animation2d, *Camera2d, *Scene2d:
 		return true
 	default:
 		return false

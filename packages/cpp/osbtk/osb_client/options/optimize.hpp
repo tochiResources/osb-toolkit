@@ -10,22 +10,6 @@
 
 namespace osbtk::osb_client {
 
-/// A direct `.osb` export request from raw text.
-struct ExportOsbOptions {
-    /// Optional writer/export settings.
-    std::optional<ExportSettings> export_settings;
-    /// The `.osb` storyboard text to re-export.
-    std::string text = "";
-};
-
-/// A direct `.osb` export request from a storyboard model.
-struct ExportStoryboardOptions {
-    /// Optional writer/export settings.
-    std::optional<ExportSettings> export_settings;
-    /// The storyboard model to export.
-    Storyboard storyboard = {};
-};
-
 /// An `.osu` optimization request.
 struct OptimizeOsuOptions {
     /// The `.osu` beatmap text.

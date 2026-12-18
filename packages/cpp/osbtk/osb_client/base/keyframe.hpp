@@ -24,25 +24,10 @@ public:
     static Json align_keyframes(const KeyframeAlignKeyframesOptions& options);
 
     /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes();
-
-    /// Snap keyframe times to a beat grid with optional offset and subdivision.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json align_keyframes(T&& value);
 
     /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel);
-
-    /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset);
-
-    /// Snap keyframe times to a beat grid with optional offset and subdivision.
-    static Json align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset, std::optional<int> subdivision);
+    static Json align_keyframes(std::optional<double> beat, KeyframeAlignKeyframesOptions positional_options);
 
     /// Dispatch a raw keyframe helper by name.
     static Json call(const HelperOptions& options);
@@ -60,67 +45,25 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::EasingValue, T>, int> = 0> static Json ease_keyframes(T&& value);
 
     /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel);
-
-    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-    static Json ease_keyframes(sdk::EasingValue easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples);
+    static Json ease_keyframes(sdk::EasingValue easing, KeyframeEaseKeyframesOptions positional_options);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
     static Json flatten(const KeyframeFlattenOptions& options);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten();
-
-    /// Collapse a keyframe channel to a constant value using the chosen mode.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json flatten(T&& value);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
-
-    /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode);
-
-    /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, KeyframeFlattenOptions positional_options);
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
     static Json loop_keyframes(const KeyframeLoopKeyframesOptions& options);
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes();
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json loop_keyframes(T&& value);
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end);
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind);
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong);
-
-    /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-    static Json loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start);
+    static Json loop_keyframes(std::optional<Channel2d> channel, KeyframeLoopKeyframesOptions positional_options);
 
     /// Blend a second keyframe channel into the first by the requested amount.
     static Json merge_keyframes(const KeyframeMergeKeyframesOptions& options);
@@ -129,181 +72,70 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int> = 0> static Json merge_keyframes(T&& value);
 
     /// Blend a second keyframe channel into the first by the requested amount.
-    static Json merge_keyframes(Channel2d other, std::optional<double> amount);
-
-    /// Blend a second keyframe channel into the first by the requested amount.
-    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel);
-
-    /// Blend a second keyframe channel into the first by the requested amount.
-    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Blend a second keyframe channel into the first by the requested amount.
-    static Json merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json merge_keyframes(Channel2d other, KeyframeMergeKeyframesOptions positional_options);
 
     /// Reflect keyframe values about a pivot value.
     static Json mirror(const KeyframeMirrorOptions& options);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror();
-
-    /// Reflect keyframe values about a pivot value.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json mirror(T&& value);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
-
-    /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot);
+    static Json mirror(std::optional<sdk::ChannelAxis> axis, KeyframeMirrorOptions positional_options);
 
     /// Offset keyframe values by a scalar delta or a delta channel.
     static Json offset_keyframes(const KeyframeOffsetKeyframesOptions& options);
 
     /// Offset keyframe values by a scalar delta or a delta channel.
-    static Json offset_keyframes();
-
-    /// Offset keyframe values by a scalar delta or a delta channel.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json offset_keyframes(T&& value);
 
     /// Offset keyframe values by a scalar delta or a delta channel.
-    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Offset keyframe values by a scalar delta or a delta channel.
-    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta);
-
-    /// Offset keyframe values by a scalar delta or a delta channel.
-    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel);
-
-    /// Offset keyframe values by a scalar delta or a delta channel.
-    static Json offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel, std::optional<std::string> kind);
+    static Json offset_keyframes(std::optional<Channel2d> channel, KeyframeOffsetKeyframesOptions positional_options);
 
     /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     static Json pulse(const KeyframePulseOptions& options);
 
     /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse();
-
-    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json pulse(T&& value);
 
     /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse(std::optional<double> amplitude, std::optional<double> base);
-
-    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration);
-
-    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency);
-
-    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase);
-
-    /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-    static Json pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase, std::optional<double> step);
+    static Json pulse(std::optional<double> amplitude, KeyframePulseOptions positional_options);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
     static Json randomize(const KeyframeRandomizeOptions& options);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize();
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json randomize(T&& value);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed);
-
-    /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, KeyframeRandomizeOptions positional_options);
 
     /// Repeat a keyframe channel several times across a time span.
     static Json repeat_keyframes(const KeyframeRepeatKeyframesOptions& options);
 
     /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes();
-
-    /// Repeat a keyframe channel several times across a time span.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json repeat_keyframes(T&& value);
 
     /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
-
-    /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end);
-
-    /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind);
-
-    /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong);
-
-    /// Repeat a keyframe channel several times across a time span.
-    static Json repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start);
+    static Json repeat_keyframes(std::optional<Channel2d> channel, KeyframeRepeatKeyframesOptions positional_options);
 
     /// Resample a keyframe channel to a fixed time step or sample count.
     static Json resample_keyframes(const KeyframeResampleKeyframesOptions& options);
 
     /// Resample a keyframe channel to a fixed time step or sample count.
-    static Json resample_keyframes();
-
-    /// Resample a keyframe channel to a fixed time step or sample count.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json resample_keyframes(T&& value);
 
     /// Resample a keyframe channel to a fixed time step or sample count.
-    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Resample a keyframe channel to a fixed time step or sample count.
-    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count);
-
-    /// Resample a keyframe channel to a fixed time step or sample count.
-    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind);
-
-    /// Resample a keyframe channel to a fixed time step or sample count.
-    static Json resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind, std::optional<double> step);
+    static Json resample_keyframes(std::optional<Channel2d> channel, KeyframeResampleKeyframesOptions positional_options);
 
     /// Reverse keyframe timing within a time range while preserving values.
     static Json reverse_keyframes(const KeyframeReverseKeyframesOptions& options);
 
     /// Reverse keyframe timing within a time range while preserving values.
-    static Json reverse_keyframes();
-
-    /// Reverse keyframe timing within a time range while preserving values.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json reverse_keyframes(T&& value);
 
     /// Reverse keyframe timing within a time range while preserving values.
-    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Reverse keyframe timing within a time range while preserving values.
-    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end);
-
-    /// Reverse keyframe timing within a time range while preserving values.
-    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind);
-
-    /// Reverse keyframe timing within a time range while preserving values.
-    static Json reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start);
+    static Json reverse_keyframes(std::optional<Channel2d> channel, KeyframeReverseKeyframesOptions positional_options);
 
     /// Multiply keyframe values by a scaling factor.
     static Json scale_keyframes(const KeyframeScaleKeyframesOptions& options);
@@ -312,73 +144,34 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static Json scale_keyframes(T&& value);
 
     /// Multiply keyframe values by a scaling factor.
-    static Json scale_keyframes(double factor, std::optional<Channel2d> channel);
-
-    /// Multiply keyframe values by a scaling factor.
-    static Json scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Multiply keyframe values by a scaling factor.
-    static Json scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json scale_keyframes(double factor, KeyframeScaleKeyframesOptions positional_options);
 
     /// Generate seeded scattered 3D points around a center with a spread.
     static Json scatter(const KeyframeScatterOptions& options);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter();
-
-    /// Generate seeded scattered 3D points around a center with a spread.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> static Json scatter(T&& value);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max);
-
-    /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min);
-
-    /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed);
-
-    /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<double> spread);
+    static Json scatter(std::optional<int> count, KeyframeScatterOptions positional_options);
 
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     static Json simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options);
 
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    static Json simplify_keyframes();
-
-    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json simplify_keyframes(T&& value);
 
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals);
-
-    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind);
-
-    /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-    static Json simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind, std::optional<double> tolerance);
+    static Json simplify_keyframes(std::optional<Channel2d> channel, KeyframeSimplifyKeyframesOptions positional_options);
 
     /// Smooth keyframe values with a moving-average window.
     static Json smooth_keyframes(const KeyframeSmoothKeyframesOptions& options);
 
     /// Smooth keyframe values with a moving-average window.
-    static Json smooth_keyframes();
-
-    /// Smooth keyframe values with a moving-average window.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int> = 0> static Json smooth_keyframes(T&& value);
 
     /// Smooth keyframe values with a moving-average window.
-    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
-
-    /// Smooth keyframe values with a moving-average window.
-    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
-
-    /// Smooth keyframe values with a moving-average window.
-    static Json smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> window);
+    static Json smooth_keyframes(std::optional<Channel2d> channel, KeyframeSmoothKeyframesOptions positional_options);
 
     /// Return the stagger offset for an element index and step.
     static double stagger(const KeyframeStaggerOptions& options);

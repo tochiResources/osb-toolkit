@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Update a 2D scene's state and flags.
+ * Set a 2D scene's static configuration and return its information.
  */
 public final class Scene2dConfigureOptions {
     /**

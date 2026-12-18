@@ -60,26 +60,26 @@ public abstract class Timeline {
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
-     * @param channel The channel to add as a clip.
      * @param timeline The timeline tree.
+     * @param channel The channel to add as a clip.
      *
      * @return The timeline with the clip added
      */
-    public static moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline) throws ApiException {
-        return add(TimelineAddOptions.builder().channel(channel).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree add(TimelineTree timeline, Channel2d channel) throws ApiException {
+        return add(TimelineAddOptions.builder().timeline(timeline).channel(channel).build());
     }
 
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
-     * @param channel The channel to add as a clip.
      * @param timeline The timeline tree.
-     * @param start The clip start time.
+     * @param channel The channel to add as a clip.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline with the clip added
      */
-    public static moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline, Double start) throws ApiException {
-        return add(TimelineAddOptions.builder().channel(channel).timeline(timeline).start(start).build());
+    public static moe.tochi.osbtk.model.TimelineTree add(TimelineTree timeline, Channel2d channel, TimelineAddOptions.Builder options) throws ApiException {
+        return add(options.timeline(timeline).channel(channel).build());
     }
 
     /**
@@ -262,12 +262,12 @@ public abstract class Timeline {
      * Add a child timeline group and return the updated timeline.
      *
      * @param timeline The timeline tree.
-     * @param child The child timeline to group.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The timeline with the child group added
      */
-    public static moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline, TimelineTree child) throws ApiException {
-        return group(TimelineGroupOptions.builder().timeline(timeline).child(child).build());
+    public static moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline, TimelineGroupOptions.Builder options) throws ApiException {
+        return group(options.timeline(timeline).build());
     }
 
     /**
@@ -286,13 +286,13 @@ public abstract class Timeline {
     /**
      * Overlay another timeline's clips and children onto a timeline.
      *
-     * @param other The other timeline.
      * @param timeline The timeline tree.
+     * @param other The other timeline.
      *
      * @return The timeline with the other tree overlaid
      */
-    public static moe.tochi.osbtk.model.TimelineTree merge(TimelineTree other, TimelineTree timeline) throws ApiException {
-        return merge(TimelineMergeOptions.builder().other(other).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree merge(TimelineTree timeline, TimelineTree other) throws ApiException {
+        return merge(TimelineMergeOptions.builder().timeline(timeline).other(other).build());
     }
 
     /**
@@ -332,25 +332,12 @@ public abstract class Timeline {
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param timeline The timeline tree.
-     * @param count The repeat count.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The repeated timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count) throws ApiException {
-        return repeat(TimelineRepeatOptions.builder().timeline(timeline).count(count).build());
-    }
-
-    /**
-     * Tile a timeline several times, optionally ping-ponging alternate copies.
-     *
-     * @param timeline The timeline tree.
-     * @param count The repeat count.
-     * @param pingPong Whether alternating copies ping-pong.
-     *
-     * @return The repeated timeline tree
-     */
-    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count, Boolean pingPong) throws ApiException {
-        return repeat(TimelineRepeatOptions.builder().timeline(timeline).count(count).pingPong(pingPong).build());
+    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, TimelineRepeatOptions.Builder options) throws ApiException {
+        return repeat(options.timeline(timeline).build());
     }
 
     /**
@@ -382,25 +369,12 @@ public abstract class Timeline {
      * Reverse a timeline in time about a start and end time.
      *
      * @param timeline The timeline tree.
-     * @param end The range end.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The time-reversed timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end) throws ApiException {
-        return reverse(TimelineReverseOptions.builder().timeline(timeline).end(end).build());
-    }
-
-    /**
-     * Reverse a timeline in time about a start and end time.
-     *
-     * @param timeline The timeline tree.
-     * @param end The range end.
-     * @param start The range start.
-     *
-     * @return The time-reversed timeline tree
-     */
-    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end, Double start) throws ApiException {
-        return reverse(TimelineReverseOptions.builder().timeline(timeline).end(end).start(start).build());
+    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, TimelineReverseOptions.Builder options) throws ApiException {
+        return reverse(options.timeline(timeline).build());
     }
 
     /**
@@ -420,26 +394,26 @@ public abstract class Timeline {
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
-     * @param factor The scaling factor.
      * @param timeline The timeline tree.
+     * @param factor The scaling factor.
      *
      * @return The time-scaled timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline) throws ApiException {
-        return scale(TimelineScaleOptions.builder().factor(factor).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree scale(TimelineTree timeline, Double factor) throws ApiException {
+        return scale(TimelineScaleOptions.builder().timeline(timeline).factor(factor).build());
     }
 
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
-     * @param factor The scaling factor.
      * @param timeline The timeline tree.
-     * @param anchor The scaling anchor time.
+     * @param factor The scaling factor.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The time-scaled timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline, Double anchor) throws ApiException {
-        return scale(TimelineScaleOptions.builder().factor(factor).timeline(timeline).anchor(anchor).build());
+    public static moe.tochi.osbtk.model.TimelineTree scale(TimelineTree timeline, Double factor, TimelineScaleOptions.Builder options) throws ApiException {
+        return scale(options.timeline(timeline).factor(factor).build());
     }
 
     /**
@@ -459,13 +433,13 @@ public abstract class Timeline {
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      *
-     * @param delta The shift delta.
      * @param timeline The timeline tree.
+     * @param delta The shift delta.
      *
      * @return The shifted timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree shift(Double delta, TimelineTree timeline) throws ApiException {
-        return shift(TimelineShiftOptions.builder().delta(delta).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree shift(TimelineTree timeline, Double delta) throws ApiException {
+        return shift(TimelineShiftOptions.builder().timeline(timeline).delta(delta).build());
     }
 
     /**
@@ -484,26 +458,26 @@ public abstract class Timeline {
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
-     * @param start The slice start.
      * @param timeline The timeline tree.
+     * @param start The slice start.
      *
      * @return The sliced sub-timeline rebased to zero
      */
-    public static moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline) throws ApiException {
-        return slice(TimelineSliceOptions.builder().start(start).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree slice(TimelineTree timeline, Double start) throws ApiException {
+        return slice(TimelineSliceOptions.builder().timeline(timeline).start(start).build());
     }
 
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
-     * @param start The slice start.
      * @param timeline The timeline tree.
-     * @param end The slice end.
+     * @param start The slice start.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The sliced sub-timeline rebased to zero
      */
-    public static moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline, Double end) throws ApiException {
-        return slice(TimelineSliceOptions.builder().start(start).timeline(timeline).end(end).build());
+    public static moe.tochi.osbtk.model.TimelineTree slice(TimelineTree timeline, Double start, TimelineSliceOptions.Builder options) throws ApiException {
+        return slice(options.timeline(timeline).start(start).build());
     }
 
     /**
@@ -523,13 +497,13 @@ public abstract class Timeline {
     /**
      * Offset each clip in a timeline by an index times a step.
      *
-     * @param step The stagger step.
      * @param timeline The timeline tree.
+     * @param step The stagger step.
      *
      * @return The staggered timeline tree
      */
-    public static moe.tochi.osbtk.model.TimelineTree stagger(Double step, TimelineTree timeline) throws ApiException {
-        return stagger(TimelineStaggerOptions.builder().step(step).timeline(timeline).build());
+    public static moe.tochi.osbtk.model.TimelineTree stagger(TimelineTree timeline, Double step) throws ApiException {
+        return stagger(TimelineStaggerOptions.builder().timeline(timeline).step(step).build());
     }
 
     /**

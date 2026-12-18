@@ -68,10 +68,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns The sampled 2D camera
      */
-    async stateAt(optionsOrTime?: Camera2dStateOptions | number): Promise<Camera2dState> {
-        const options: Camera2dStateOptions = isCamera2dStateOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dStateOptions);
+    async stateAt(...args: unknown[]): Promise<Camera2dState> {
+        const options: Camera2dStateOptions =
+            args.length === 1 && isCamera2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
         return new Camera2dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['stateAt']>[0]);
     }
 
@@ -98,10 +103,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's anchor at a time.
      */
-    async anchorAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<Vector2> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async anchorAt(...args: unknown[]): Promise<Vector2> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`anchorAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['anchorAt']>[0])).value;
     }
 
@@ -128,17 +138,22 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's color at a time.
      */
-    async colorAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<Color4> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async colorAt(...args: unknown[]): Promise<Color4> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`colorAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['colorAt']>[0])).value;
     }
 
     /**
-     * Configure the 2d camera's state and return its information.
+     * Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
-     * @returns Configure the 2d camera's state and return its information.
+     * @returns Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Camera2dConfigureOptions): Promise<Camera2dInfo> {
         return new Camera2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera2dAPI['configure']>[0]);
@@ -167,10 +182,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample depth-of-field opacity and blur for a 2d camera distance.
      */
-    async dofAt(optionsOrDistance?: Camera2dDistanceOptions | number): Promise<WorldDofResult> {
-        const options: Camera2dDistanceOptions = isCamera2dDistanceOptions(optionsOrDistance)
-            ? optionsOrDistance
-            : ({ distance: optionsOrDistance } as Camera2dDistanceOptions);
+    async dofAt(...args: unknown[]): Promise<WorldDofResult> {
+        const options: Camera2dDistanceOptions =
+            args.length === 1 && isCamera2dDistanceOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ distance: args[0] } as Camera2dDistanceOptions)
+            : (() => {
+                  throw new TypeError(`dofAt: unsupported arguments`);
+              })();
         return new Camera2dAPI(this.configuration).dofAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['dofAt']>[0]);
     }
 
@@ -206,10 +226,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Select the 2d camera LOD level for a distance.
      */
-    async lodAt(optionsOrDistance?: Camera2dDistanceOptions | number): Promise<LodSampleResult> {
-        const options: Camera2dDistanceOptions = isCamera2dDistanceOptions(optionsOrDistance)
-            ? optionsOrDistance
-            : ({ distance: optionsOrDistance } as Camera2dDistanceOptions);
+    async lodAt(...args: unknown[]): Promise<LodSampleResult> {
+        const options: Camera2dDistanceOptions =
+            args.length === 1 && isCamera2dDistanceOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ distance: args[0] } as Camera2dDistanceOptions)
+            : (() => {
+                  throw new TypeError(`lodAt: unsupported arguments`);
+              })();
         return new Camera2dAPI(this.configuration).lodAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['lodAt']>[0]);
     }
 
@@ -236,10 +261,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's opacity at a time.
      */
-    async opacityAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<number> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async opacityAt(...args: unknown[]): Promise<number> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`opacityAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['opacityAt']>[0])).value;
     }
 
@@ -266,10 +296,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's position at a time.
      */
-    async positionAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<Vector2> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async positionAt(...args: unknown[]): Promise<Vector2> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`positionAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['positionAt']>[0])).value;
     }
 
@@ -296,10 +331,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's rotation at a time.
      */
-    async rotationAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<number> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async rotationAt(...args: unknown[]): Promise<number> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`rotationAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['rotationAt']>[0])).value;
     }
 
@@ -326,10 +366,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's world position at a time.
      */
-    async worldPositionAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<Vector2> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async worldPositionAt(...args: unknown[]): Promise<Vector2> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`worldPositionAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldPositionAt']>[0])).value;
     }
 
@@ -356,10 +401,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's world rotation at a time.
      */
-    async worldRotationAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<number> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async worldRotationAt(...args: unknown[]): Promise<number> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`worldRotationAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['worldRotationAt']>[0])).value;
     }
 
@@ -386,10 +436,15 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
      *
      * @returns Sample the 2d camera's zoom at a time.
      */
-    async zoomAt(optionsOrTime?: Camera2dTimeOptions | number): Promise<Vector2> {
-        const options: Camera2dTimeOptions = isCamera2dTimeOptions(optionsOrTime)
-            ? optionsOrTime
-            : ({ time: optionsOrTime } as Camera2dTimeOptions);
+    async zoomAt(...args: unknown[]): Promise<Vector2> {
+        const options: Camera2dTimeOptions =
+            args.length === 1 && isCamera2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Camera2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`zoomAt: unsupported arguments`);
+              })();
         return (await new Camera2dAPI(this.configuration).zoomAt({ ...options, camera: this.value } as Parameters<Camera2dAPI['zoomAt']>[0])).value;
     }
 }

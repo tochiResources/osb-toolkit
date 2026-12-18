@@ -73,14 +73,14 @@ public abstract class Origin {
     /**
      * Return an anchor origin's offset vector for an image size.
      *
-     * @param height The image height.
      * @param origin The anchor origin.
      * @param width The image width.
+     * @param height The image height.
      *
      * @return The anchor offset vector for the origin
      */
-    public static moe.tochi.osbtk.model.Vector2 getOriginVector(Double height, OsbOrigin origin, Double width) throws ApiException {
-        return getOriginVector(OriginGetOriginVectorOptions.builder().height(height).origin(origin).width(width).build());
+    public static moe.tochi.osbtk.model.Vector2 getOriginVector(OsbOrigin origin, Double width, Double height) throws ApiException {
+        return getOriginVector(OriginGetOriginVectorOptions.builder().origin(origin).width(width).height(height).build());
     }
 
     /**
@@ -100,15 +100,15 @@ public abstract class Origin {
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
-     * @param origin The resolved origin offset.
      * @param position The sprite centre.
-     * @param rotation The rotation in radians.
      * @param size The sprite size.
+     * @param rotation The rotation in radians.
+     * @param origin The resolved origin offset.
      *
      * @return Whether the sampled sprite bounds intersect the screen
      */
-    public static boolean inScreenBounds(Vector2 origin, Vector2 position, Double rotation, Vector2 size) throws ApiException {
-        return inScreenBounds(OriginInScreenBoundsOptions.builder().origin(origin).position(position).rotation(rotation).size(size).build());
+    public static boolean inScreenBounds(Vector2 position, Vector2 size, Double rotation, Vector2 origin) throws ApiException {
+        return inScreenBounds(OriginInScreenBoundsOptions.builder().position(position).size(size).rotation(rotation).origin(origin).build());
     }
 
     /**
@@ -129,15 +129,15 @@ public abstract class Origin {
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
-     * @param anchor The anchor offset in texture pixels.
-     * @param height The image height.
      * @param origin The anchor origin.
+     * @param anchor The anchor offset in texture pixels.
      * @param width The image width.
+     * @param height The image height.
      *
      * @return The resolved 2D anchor point
      */
-    public static moe.tochi.osbtk.model.Vector2 resolveAnchor(Vector2 anchor, Double height, OsbOrigin origin, Double width) throws ApiException {
-        return resolveAnchor(OriginResolveAnchorOptions.builder().anchor(anchor).height(height).origin(origin).width(width).build());
+    public static moe.tochi.osbtk.model.Vector2 resolveAnchor(OsbOrigin origin, Vector2 anchor, Double width, Double height) throws ApiException {
+        return resolveAnchor(OriginResolveAnchorOptions.builder().origin(origin).anchor(anchor).width(width).height(height).build());
     }
 
     /**
@@ -158,15 +158,15 @@ public abstract class Origin {
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
-     * @param anchor The anchor offset in texture pixels.
-     * @param height The image height.
      * @param origin The anchor origin.
+     * @param anchor The anchor offset in texture pixels.
      * @param width The image width.
+     * @param height The image height.
      *
      * @return The resolved 3D anchor point
      */
-    public static moe.tochi.osbtk.model.Vector3 resolveAnchor3d(Vector3 anchor, Double height, OsbOrigin origin, Double width) throws ApiException {
-        return resolveAnchor3d(OriginResolveAnchor3dOptions.builder().anchor(anchor).height(height).origin(origin).width(width).build());
+    public static moe.tochi.osbtk.model.Vector3 resolveAnchor3d(OsbOrigin origin, Vector3 anchor, Double width, Double height) throws ApiException {
+        return resolveAnchor3d(OriginResolveAnchor3dOptions.builder().origin(origin).anchor(anchor).width(width).height(height).build());
     }
 
     /**

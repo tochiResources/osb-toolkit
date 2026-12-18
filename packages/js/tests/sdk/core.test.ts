@@ -35,7 +35,9 @@ describe('@tochii/osb-sdk-js (core)', () => {
     try {
       const scene = await generator.createScene3d();
       expect(scene.value.nodes).toEqual([]);
-      const sprite = await generator.createSprite3d({
+      const sprite = await (
+        await generator.getLayer3d('Foreground')
+      ).createSprite({
         texturePath: 'generator/dot.png',
         origin: 4,
       });
