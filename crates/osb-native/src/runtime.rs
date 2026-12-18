@@ -38,6 +38,10 @@ use serde_json::Value;
 use crate::json::{apply_easing, easing, enum_field};
 use crate::{error_json, to_json};
 
+#[path = "layer_objects.rs"]
+mod layer_objects;
+use layer_objects::LayerObject;
+
 /// An opaque handle to a live runtime: the effect context (beatmap, audio, RNG)
 /// plus the storyboard being built.
 pub struct OsbTKRuntime {
@@ -53,10 +57,12 @@ pub struct OsbTKRuntime {
     /// Values created through the generator's scene factories for lookup.
     generator_nodes2d: Vec<osb_api::Node2d>,
     generator_nodes3d: Vec<osb_api::Node3d>,
-    /// The storyboard layer handle each 2D layer object was created on.
-    layer_nodes2d: Vec<(usize, osb_api::Node2d)>,
-    /// The storyboard layer handle each 3D layer object was created on.
-    layer_nodes3d: Vec<(usize, osb_api::Node3d)>,
+    /// The 2D objects created on storyboard layers (indexes into `generator_nodes2d`).
+    layer_nodes2d: Vec<LayerObject>,
+    /// The 3D objects created on storyboard layers (indexes into `generator_nodes3d`).
+    layer_nodes3d: Vec<LayerObject>,
+    /// The last id given to a stored object.
+    next_object_id: u64,
     generator_cameras: Vec<SceneCameraValue>,
 }
 
@@ -73,6 +79,7 @@ impl OsbTKRuntime {
             generator_nodes3d: Vec::new(),
             layer_nodes2d: Vec::new(),
             layer_nodes3d: Vec::new(),
+            next_object_id: 0,
             generator_cameras: Vec::new(),
         }
     }
@@ -159,7 +166,16 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         Ok(context) => osb_core::io::with_filesystem(context),
         Err(error) => return error_json(&error),
     };
-    match value.get("op").and_then(Value::as_str).unwrap_or("") {
+    let op = value
+        .get("op")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    let value = match layer_objects::route(runtime, &op, value) {
+        layer_objects::Routed::Done(response) => return response,
+        layer_objects::Routed::Continue(value) => value,
+    };
+    match op.as_str() {
         "Generator.importOsb" => import_osb(runtime, &value),
         "Generator.createWorld" => generator_create_world(runtime, &value, None),
         "Generator.createWorld2d" => generator_create_world(
@@ -244,7 +260,12 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.createCamera2d" => generator_create_camera2d(runtime, &value),
         "Generator.createCamera3d" => generator_create_camera3d(runtime, &value),
         "Generator.createGroup" => generator_create_group(runtime, &value),
-        "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
+        "Generator.generate" | "Generator.storyboard" => {
+            match layer_objects::output_storyboard(runtime) {
+                Ok(storyboard) => to_json(&ApiStoryboard::from(storyboard.as_ref())),
+                Err(error) => error_json(&error),
+            }
+        }
         "Animation.info" => animation_info(runtime, &value),
         "Animation.stateAt" => animation_state_at(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
@@ -368,9 +389,10 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.random" => random(runtime, &value),
         "Easing.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
-            sprite_count: runtime.storyboard.sprite_count(),
+            sprite_count: layer_objects::output_storyboard(runtime)
+                .map(|storyboard| storyboard.sprite_count())
+                .unwrap_or_else(|_| runtime.storyboard.sprite_count()),
         }),
-        "Generator.storyboard" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
 
         "Audio.audioDuration" => to_json(&AudioDurationResult {
             audio_duration: runtime.context.audio_duration(),
@@ -524,12 +546,7 @@ fn with_resolved_node_layer(runtime: &mut OsbTKRuntime, value: &Value) -> Value 
 fn generator_create_node2d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let normalized = with_resolved_node_layer(runtime, value);
     match crate::scene_ops::generator_node2d_value(&normalized) {
-        Ok(mut node) => {
-            let index = runtime.generator_nodes2d.len();
-            node.reindex(index);
-            runtime.generator_nodes2d.push(node.clone());
-            to_json(&node)
-        }
+        Ok(node) => to_json(&layer_objects::store_value2d(runtime, node)),
         Err(error) => error_response(error),
     }
 }
@@ -537,12 +554,7 @@ fn generator_create_node2d(runtime: &mut OsbTKRuntime, value: &Value) -> String 
 fn generator_create_node3d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let normalized = with_resolved_node_layer(runtime, value);
     match crate::scene_ops::generator_node3d_value(&normalized) {
-        Ok(mut node) => {
-            let index = runtime.generator_nodes3d.len();
-            node.reindex(index);
-            runtime.generator_nodes3d.push(node.clone());
-            to_json(&node)
-        }
+        Ok(node) => to_json(&layer_objects::store_value3d(runtime, node)),
         Err(error) => error_response(error),
     }
 }
@@ -1353,13 +1365,11 @@ fn generator_create_value(runtime: &mut OsbTKRuntime, op: &str, value: &Value) -
         return response;
     }
     if op.contains("2d") {
-        if let Ok(mut node) = serde_json::from_str::<osb_api::Node2d>(&response) {
-            node.reindex(runtime.generator_nodes2d.len());
-            runtime.generator_nodes2d.push(node);
+        if let Ok(node) = serde_json::from_str::<osb_api::Node2d>(&response) {
+            return to_json(&layer_objects::store_value2d(runtime, node));
         }
-    } else if let Ok(mut node) = serde_json::from_str::<osb_api::Node3d>(&response) {
-        node.reindex(runtime.generator_nodes3d.len());
-        runtime.generator_nodes3d.push(node);
+    } else if let Ok(node) = serde_json::from_str::<osb_api::Node3d>(&response) {
+        return to_json(&layer_objects::store_value3d(runtime, node));
     }
     response
 }
@@ -1431,22 +1441,12 @@ fn layer_create_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     }
     if op.starts_with("Layer2d.") {
         match serde_json::from_str::<osb_api::Node2d>(&response) {
-            Ok(mut node) => {
-                node.reindex(runtime.generator_nodes2d.len());
-                runtime.generator_nodes2d.push(node.clone());
-                runtime.layer_nodes2d.push((handle, node.clone()));
-                to_json(&node)
-            }
+            Ok(node) => to_json(&layer_objects::store_layer_object2d(runtime, handle, node)),
             Err(error) => error_response(format!("{op}: {error}")),
         }
     } else {
         match serde_json::from_str::<osb_api::Node3d>(&response) {
-            Ok(mut node) => {
-                node.reindex(runtime.generator_nodes3d.len());
-                runtime.generator_nodes3d.push(node.clone());
-                runtime.layer_nodes3d.push((handle, node.clone()));
-                to_json(&node)
-            }
+            Ok(node) => to_json(&layer_objects::store_layer_object3d(runtime, handle, node)),
             Err(error) => error_response(format!("{op}: {error}")),
         }
     }
@@ -1480,8 +1480,8 @@ fn layer2d_get_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let nodes = runtime
         .layer_nodes2d
         .iter()
-        .filter(|(layer, _)| *layer == handle)
-        .map(|(_, node)| node)
+        .filter(|object| object.layer == handle)
+        .filter_map(|object| runtime.generator_nodes2d.get(object.index))
         .filter(|node| match wanted {
             "getAnimation" => node
                 .sprite
@@ -1517,8 +1517,8 @@ fn layer3d_get_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let nodes = runtime
         .layer_nodes3d
         .iter()
-        .filter(|(layer, _)| *layer == handle)
-        .map(|(_, node)| node)
+        .filter(|object| object.layer == handle)
+        .filter_map(|object| runtime.generator_nodes3d.get(object.index))
         .filter(|node| match wanted {
             "getAnimation" => !node.frames.is_empty(),
             "getSprite" => kind(node).contains("sprite"),
@@ -2414,10 +2414,7 @@ fn layer_create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
             &units,
         );
         node.layer = Some(osb_layer);
-        node.reindex(runtime.generator_nodes2d.len());
-        runtime.generator_nodes2d.push(node.clone());
-        runtime.layer_nodes2d.push((handle, node.clone()));
-        to_json(&node)
+        to_json(&layer_objects::store_layer_object2d(runtime, handle, node))
     } else {
         let request: osb_api::Layer3dTextCreateRequest = match parse_runtime(value) {
             Ok(request) => request,
@@ -2440,10 +2437,7 @@ fn layer_create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
             &units,
         );
         node.layer = Some(osb_layer);
-        node.reindex(runtime.generator_nodes3d.len());
-        runtime.generator_nodes3d.push(node.clone());
-        runtime.layer_nodes3d.push((handle, node.clone()));
-        to_json(&node)
+        to_json(&layer_objects::store_layer_object3d(runtime, handle, node))
     }
 }
 
@@ -3495,6 +3489,145 @@ mod tests {
             }),
         );
         assert_eq!(switched["layer"], sprite["layer"]);
+        let _ = std::fs::remove_dir_all(mapset);
+    }
+
+    #[test]
+    fn writes_layer_objects_and_applies_their_commands() {
+        let mapset =
+            std::env::temp_dir().join(format!("osbtk-layer-objects-{}", std::process::id()));
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        runtime
+            .context
+            .set_asset_root(mapset.to_string_lossy().to_string());
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+        );
+        // A plain sprite is backed by a storyboard sprite: its commands are exact.
+        let sprite = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/dot.png" }),
+        );
+        assert!(sprite["id"].is_u64(), "{sprite}");
+        for request in [
+            serde_json::json!({ "op": "Node2d.move", "object": sprite, "easing": "OutQuad",
+                "startTime": 0, "endTime": 1000, "start": { "x": 0, "y": 0 }, "end": { "x": 100, "y": 50 } }),
+            serde_json::json!({ "op": "Object2d.fade", "object": sprite,
+                "startTime": 0, "endTime": 500, "start": 0, "end": 1 }),
+            serde_json::json!({ "op": "Node2d.scaleX", "object": sprite,
+                "startTime": 0, "endTime": 500, "start": 1, "end": 2 }),
+            serde_json::json!({ "op": "Node2d.additive", "object": sprite,
+                "startTime": 0, "endTime": 1000 }),
+        ] {
+            let result = run(&mut runtime, request);
+            assert_eq!(result["ok"], true, "{result}");
+        }
+        let unsupported = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Node2d.rotateX", "object": sprite,
+                "startTime": 0, "endTime": 1, "start": 0, "end": 1 }),
+        );
+        assert!(unsupported["error"].is_string(), "{unsupported}");
+        // The client's stale value reads the stored object's commands.
+        let commands = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Node2d.commands", "object": sprite }),
+        );
+        assert_eq!(
+            commands["commands"].as_array().map(Vec::len),
+            Some(4),
+            "{commands}"
+        );
+
+        // A text is a group: its commands become keyframes, baked when read.
+        let text = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createText", "layer": layer, "text": "ab", "unit": "Letter",
+                "position": { "x": 100, "y": 100 }, "style": { "size": 16 }
+            }),
+        );
+        let moved = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Node2d.move", "object": text, "startTime": 1000, "endTime": 2000,
+                "start": { "x": 100, "y": 100 }, "end": { "x": 300, "y": 100 } }),
+        );
+        assert_eq!(moved["ok"], true, "{moved}");
+        let letter = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.getChild", "object": text, "index": 0 }),
+        );
+        let faded = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.fade", "object": letter, "startTime": 1000, "endTime": 1500,
+                "start": 0, "end": 1 }),
+        );
+        assert_eq!(faded["ok"], true, "{faded}");
+        let stored = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer2d.getSprite", "layer": layer, "index": 0 }),
+        );
+        assert_eq!(stored["id"], sprite["id"]);
+
+        // A 3D object records keyframes too.
+        let layer3d = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer3d", "name": "Overlay" }),
+        );
+        let sprite3d = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer3d.createSprite", "layer": layer3d, "texturePath": "sb/dot.png" }),
+        );
+        for request in [
+            serde_json::json!({ "op": "Node3d.move", "object": sprite3d, "easing": "InSine",
+                "startTime": 0, "endTime": 1000, "start": { "x": 0, "y": 0, "z": 0 }, "end": { "x": 50, "y": 0, "z": 0 } }),
+            serde_json::json!({ "op": "Object3d.fade", "object": sprite3d,
+                "startTime": 0, "endTime": 1000, "start": 1, "end": 1 }),
+        ] {
+            let result = run(&mut runtime, request);
+            assert_eq!(result["ok"], true, "{result}");
+        }
+        let stored3d = &runtime.generator_nodes3d[runtime.layer_nodes3d[0].index];
+        assert!(stored3d.position.len() > 2, "eased keys are sampled");
+
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.storyboard" }),
+        );
+        let layers = storyboard["layers"].as_array().expect("layers");
+        let sprites = |osb_layer: &str| -> Vec<serde_json::Value> {
+            layers
+                .iter()
+                .filter(|layer| layer["osbLayer"] == osb_layer)
+                .flat_map(|layer| layer["sprites"].as_array().cloned().unwrap_or_default())
+                .collect()
+        };
+        let foreground = sprites("Foreground");
+        assert_eq!(foreground.len(), 3, "{storyboard}");
+        let plain = &foreground[0];
+        assert_eq!(plain["texturePath"], "sb/dot.png");
+        let kinds: Vec<_> = plain["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|command| command["kind"].as_str().unwrap_or("").to_string())
+            .collect();
+        assert!(kinds.contains(&"move".to_string()), "{plain}");
+        assert!(kinds.contains(&"scaleVec".to_string()), "{plain}");
+        let letters = &foreground[1..];
+        assert!(letters.iter().all(|letter| letter["texturePath"]
+            .as_str()
+            .unwrap()
+            .starts_with("sb/text/")));
+        assert_eq!(sprites("Overlay").len(), 1, "{storyboard}");
+        // Reading the storyboard does not change it.
+        let count = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.spriteCount" }),
+        );
+        assert_eq!(count["spriteCount"], 4, "{count}");
+        assert_eq!(runtime.storyboard.sprite_count(), 1);
         let _ = std::fs::remove_dir_all(mapset);
     }
 

@@ -656,49 +656,47 @@ pub fn generator_generate_scene(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    if let Some(scene) = request.scene.scene2d {
-        let scene_value = match serde_json::to_value(scene) {
-            Ok(value) => value,
-            Err(error) => return error_json(&error.to_string()),
-        };
-        let scene = match crate::helpers::parse_scene2d(&scene_value) {
-            Ok(scene) => scene,
-            Err(error) => return error_json(&error),
-        };
-        return to_json(&osb_api::storyboard::Storyboard::from(
-            &scene.bake(&Scene2dOptions::default()),
-        ));
+    let baked = if let Some(scene) = request.scene.scene2d {
+        bake_scene2d(&scene)
+    } else if let Some(scene) = request.scene.scene3d {
+        bake_scene3d(&scene)
+    } else {
+        Err("Generator.generateScene requires a 2d or 3d scene".to_string())
+    };
+    match baked {
+        Ok(storyboard) => to_json(&osb_api::storyboard::Storyboard::from(&storyboard)),
+        Err(error) => error_json(&error),
     }
-    let Some(scene) = request.scene.scene3d else {
-        return error_json("Generator.generateScene requires a 2d or 3d scene");
-    };
-    let mut scene_value = match serde_json::to_value(&scene) {
-        Ok(value) => value,
-        Err(error) => return error_json(&error.to_string()),
-    };
+}
+
+/// Bakes a 2D scene value into a fresh runtime storyboard.
+pub(crate) fn bake_scene2d(
+    scene: &osb_api::storyboarding2d::Scene2d,
+) -> Result<osb_runtime::storyboarding::Storyboard, String> {
+    let scene_value = serde_json::to_value(scene).map_err(|error| error.to_string())?;
+    let scene = crate::helpers::parse_scene2d(&scene_value)?;
+    Ok(scene.bake(&Scene2dOptions::default()))
+}
+
+/// Bakes a 3D scene value through the fallback camera into a fresh runtime storyboard.
+pub(crate) fn bake_scene3d(
+    scene: &osb_api::storyboarding3d::Scene3d,
+) -> Result<osb_runtime::storyboarding::Storyboard, String> {
+    let mut scene_value = serde_json::to_value(scene).map_err(|error| error.to_string())?;
     if let Some(object) = scene_value.as_object_mut() {
-        match serde_json::to_value(crate::world_ops::fallback_camera3d()) {
-            Ok(camera) => {
-                object.insert("camera".to_string(), camera);
-            }
-            Err(error) => return error_json(&error.to_string()),
-        }
+        let camera = serde_json::to_value(crate::world_ops::fallback_camera3d())
+            .map_err(|error| error.to_string())?;
+        object.insert("camera".to_string(), camera);
     }
-    let input: Bake3dInput = match parse(&scene_value) {
-        Ok(input) => input,
-        Err(error) => return error_json(&error),
-    };
+    let input: Bake3dInput = parse(&scene_value)?;
     let (mut root, camera, options) = build_scene_with_camera(&input);
-    if let Err(error) = crate::scene3d::attach_scene2d(&mut root, &input.nodes) {
-        return error_json(&error);
-    }
+    crate::scene3d::attach_scene2d(&mut root, &input.nodes)?;
     let world = World3d {
         root,
         camera,
         ..Default::default()
     };
-    let storyboard = world.bake(&options, &Scene2dOptions::default());
-    to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
+    Ok(world.bake(&options, &Scene2dOptions::default()))
 }
 
 pub fn generator_node2d_value(value: &Value) -> Result<osb_api::storyboarding2d::Node2d, String> {
@@ -737,6 +735,7 @@ pub fn generator_create_node3d(value: &Value) -> String {
 pub(crate) fn empty_node3d() -> Node3d {
     Node3d {
         index: 0,
+        id: None,
         name: None,
         layer: None,
         kind: None,
