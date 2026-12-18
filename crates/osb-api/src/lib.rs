@@ -25,6 +25,7 @@ pub mod media;
 pub mod model;
 pub mod object3d;
 pub mod optimize;
+pub mod project;
 pub mod request;
 pub mod response;
 pub mod runtime_classes;

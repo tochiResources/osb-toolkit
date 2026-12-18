@@ -509,6 +509,126 @@ pub(crate) fn assets_copy() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Project.pack",
+    tag = "Project",
+    operation_id = "Project.pack",
+    description = "Pack files into a gzipped project archive.",
+    request_body = crate::project::ProjectPackRequest,
+    responses((status = 200, description = "The archive", body = crate::project::ProjectArchive))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_pack() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.unpack",
+    tag = "Project",
+    operation_id = "Project.unpack",
+    description = "Unpack a project archive's files (unsafe paths are rejected).",
+    request_body = crate::project::ProjectBytesRequest,
+    responses((status = 200, description = "The files", body = crate::project::ProjectArchiveEntries))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_unpack() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.list",
+    tag = "Project",
+    operation_id = "Project.list",
+    description = "List a project archive's entries without extracting them.",
+    request_body = crate::project::ProjectBytesRequest,
+    responses((status = 200, description = "The entries", body = crate::project::ProjectArchiveListing))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_list() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.packFolder",
+    tag = "Project",
+    operation_id = "Project.packFolder",
+    description = "Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.",
+    request_body = crate::project::ProjectPackFolderRequest,
+    responses((status = 200, description = "The archive", body = crate::project::ProjectArchive))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_pack_folder() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.unpackFolder",
+    tag = "Project",
+    operation_id = "Project.unpackFolder",
+    description = "Extract a project archive (bytes or file) into a folder and return its manifest.",
+    request_body = crate::project::ProjectUnpackFolderRequest,
+    responses((status = 200, description = "The manifest", body = crate::project::ProjectManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_unpack_folder() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.open",
+    tag = "Project",
+    operation_id = "Project.open",
+    description = "Open a project folder: its manifest, asset files and whether its database exists.",
+    request_body = crate::project::ProjectFolderRequest,
+    responses((status = 200, description = "The project", body = crate::project::ProjectInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_open() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.parseManifest",
+    tag = "Project",
+    operation_id = "Project.parseManifest",
+    description = "Parse project manifest YAML; unknown fields are kept verbatim.",
+    request_body = TextRequest,
+    responses((status = 200, description = "The manifest", body = crate::project::ProjectManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_parse_manifest() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.writeManifest",
+    tag = "Project",
+    operation_id = "Project.writeManifest",
+    description = "Write a project manifest as YAML.",
+    request_body = crate::project::ProjectManifestRequest,
+    responses((status = 200, description = "The YAML", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_write_manifest() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.setExtension",
+    tag = "Project",
+    operation_id = "Project.setExtension",
+    description = "Set (or with `null` remove) an adapter's data in a manifest's `extensions`.",
+    request_body = crate::project::ProjectSetExtensionRequest,
+    responses((status = 200, description = "The manifest", body = crate::project::ProjectManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_set_extension() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Project.snapshot",
+    tag = "Project",
+    operation_id = "Project.snapshot",
+    description = "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).",
+    request_body = crate::project::ProjectFolderRequest,
+    responses((status = 200, description = "The rows", body = crate::after_effects::AeLiveSnapshot))
+)]
+#[allow(dead_code)]
+pub(crate) fn project_snapshot() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

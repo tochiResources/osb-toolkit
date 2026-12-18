@@ -31,11 +31,21 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "Assets.manifest" => assets_manifest(value),
         "Assets.copyPlan" => assets_copy_plan(value),
         "Assets.copy" => assets_copy(value),
+        "Project.pack" => project_pack(value),
+        "Project.unpack" => project_unpack(value),
+        "Project.list" => project_list(value),
+        "Project.packFolder" => project_pack_folder(value),
+        "Project.unpackFolder" => project_unpack_folder(value),
+        "Project.open" => project_open(value),
+        "Project.parseManifest" => project_parse_manifest(value),
+        "Project.writeManifest" => project_write_manifest(value),
+        "Project.setExtension" => project_set_extension(value),
+        "Project.snapshot" => project_snapshot(value),
         _ => return None,
     })
 }
 
-fn project_json(result: Result<osb_parser_ae::Project, osb_parser_ae::AeError>) -> String {
+fn ae_project_json(result: Result<osb_parser_ae::Project, osb_parser_ae::AeError>) -> String {
     match result {
         Ok(project) => to_json(&osb_api::after_effects::AeProject::from_parsed(&project)),
         Err(error) => error_json(&error.to_string()),
@@ -45,10 +55,10 @@ fn project_json(result: Result<osb_parser_ae::Project, osb_parser_ae::AeError>) 
 fn parse_aep(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepRequest = request!(value);
     if !request.bytes.is_empty() {
-        return project_json(osb_parser_ae::from_bytes(&request.bytes));
+        return ae_project_json(osb_parser_ae::from_bytes(&request.bytes));
     }
     match request.path {
-        Some(path) => project_json(osb_parser_ae::open(path)),
+        Some(path) => ae_project_json(osb_parser_ae::open(path)),
         None => error_json("AfterEffects.parseAep requires `path` or `bytes`"),
     }
 }
@@ -56,10 +66,10 @@ fn parse_aep(value: &Value) -> String {
 fn parse_aepx(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepxRequest = request!(value);
     if let Some(text) = request.text {
-        return project_json(osb_parser_ae::from_aepx(&text));
+        return ae_project_json(osb_parser_ae::from_aepx(&text));
     }
     match request.path {
-        Some(path) => project_json(osb_parser_ae::open_aepx(path)),
+        Some(path) => ae_project_json(osb_parser_ae::open_aepx(path)),
         None => error_json("AfterEffects.parseAepx requires `path` or `text`"),
     }
 }
@@ -163,4 +173,120 @@ fn assets_copy(value: &Value) -> String {
         }),
         Err(error) => error_json(&error.to_string()),
     }
+}
+
+fn project_json<T: serde::Serialize>(result: osb_project::ProjectResult<T>) -> String {
+    match result {
+        Ok(value) => to_json(&value),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn project_pack(value: &Value) -> String {
+    use osb_api::project::{ProjectArchive, ProjectPackRequest};
+    let request: ProjectPackRequest = request!(value);
+    project_json(
+        osb_project::container::pack(&request.entries, request.level)
+            .map(|bytes| ProjectArchive { bytes, path: None }),
+    )
+}
+
+fn project_unpack(value: &Value) -> String {
+    use osb_api::project::{ProjectArchiveEntries, ProjectBytesRequest};
+    let request: ProjectBytesRequest = request!(value);
+    project_json(
+        osb_project::container::unpack(&request.bytes)
+            .map(|entries| ProjectArchiveEntries { entries }),
+    )
+}
+
+fn project_list(value: &Value) -> String {
+    use osb_api::project::{ProjectArchiveListing, ProjectBytesRequest};
+    let request: ProjectBytesRequest = request!(value);
+    project_json(
+        osb_project::container::list(&request.bytes)
+            .map(|entries| ProjectArchiveListing { entries }),
+    )
+}
+
+fn project_pack_folder(value: &Value) -> String {
+    use osb_api::project::{ProjectArchive, ProjectPackFolderRequest};
+    let request: ProjectPackFolderRequest = request!(value);
+    let packed = osb_project::package::pack(
+        std::path::Path::new(&request.root),
+        request.manifest_file.as_deref(),
+        request.level,
+        request.extra_entries,
+    );
+    project_json(packed.and_then(|bytes| match request.output {
+        Some(output) => {
+            if let Some(parent) = std::path::Path::new(&output).parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            std::fs::write(&output, &bytes)?;
+            Ok(ProjectArchive {
+                bytes: Vec::new(),
+                path: Some(output),
+            })
+        }
+        None => Ok(ProjectArchive { bytes, path: None }),
+    }))
+}
+
+fn project_unpack_folder(value: &Value) -> String {
+    let request: osb_api::project::ProjectUnpackFolderRequest = request!(value);
+    let bytes = match &request.path {
+        Some(path) => match std::fs::read(path) {
+            Ok(bytes) => bytes,
+            Err(error) => return error_json(&error.to_string()),
+        },
+        None => request.bytes,
+    };
+    project_json(osb_project::package::unpack(
+        &bytes,
+        std::path::Path::new(&request.target),
+        request.manifest_file.as_deref(),
+    ))
+}
+
+fn project_open(value: &Value) -> String {
+    let request: osb_api::project::ProjectFolderRequest = request!(value);
+    project_json(osb_project::package::open(
+        std::path::Path::new(&request.root),
+        request.manifest_file.as_deref(),
+    ))
+}
+
+fn project_parse_manifest(value: &Value) -> String {
+    let Some(text) = value.get("text").and_then(Value::as_str) else {
+        return error_json("Project.parseManifest requires `text`");
+    };
+    project_json(osb_project::manifest::ProjectManifest::parse(text))
+}
+
+fn project_write_manifest(value: &Value) -> String {
+    let request: osb_api::project::ProjectManifestRequest = request!(value);
+    project_json(
+        request
+            .manifest
+            .to_yaml()
+            .map(|value| osb_api::StringResult { value }),
+    )
+}
+
+fn project_set_extension(value: &Value) -> String {
+    let request: osb_api::project::ProjectSetExtensionRequest = request!(value);
+    let mut manifest = request.manifest;
+    manifest.set_extension(&request.adapter_id, request.value);
+    to_json(&manifest)
+}
+
+fn project_snapshot(value: &Value) -> String {
+    let request: osb_api::project::ProjectFolderRequest = request!(value);
+    let root = std::path::Path::new(&request.root);
+    project_json(
+        osb_project::package::read_manifest(root, request.manifest_file.as_deref()).and_then(
+            |manifest| osb_project::database::read_snapshot(&root.join(&manifest.db_file)),
+        ),
+    )
 }

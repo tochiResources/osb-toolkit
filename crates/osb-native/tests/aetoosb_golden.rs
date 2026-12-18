@@ -254,3 +254,41 @@ fn plans_the_golden_asset_copy() {
     assert_eq!(plan["entries"][0]["source"], "/p/assets/bg.png");
     assert_eq!(plan["entries"][0]["target"], "/m/sb/bg.png");
 }
+
+#[test]
+fn packs_project_archives_and_manifests() {
+    let manifest = call(json!({
+        "op": "Project.parseManifest",
+        "text": "project_name: Golden\nslug: golden\ncustom: kept\n"
+    }));
+    assert_eq!(manifest["db_file"], "osbp.db", "{manifest}");
+    let manifest = call(json!({
+        "op": "Project.setExtension",
+        "manifest": manifest,
+        "adapterId": "storybrew",
+        "value": { "project": "golden" }
+    }));
+    let yaml = call(json!({ "op": "Project.writeManifest", "manifest": manifest }));
+    let yaml = yaml["value"].as_str().unwrap();
+    assert!(
+        yaml.contains("custom: kept") && yaml.contains("storybrew:"),
+        "{yaml}"
+    );
+
+    let archive = call(json!({
+        "op": "Project.pack",
+        "entries": [
+            { "path": "osbp.yaml", "bytes": yaml.as_bytes() },
+            { "path": "assets/bg.png", "bytes": [1, 2, 3] }
+        ]
+    }));
+    let listing = call(json!({ "op": "Project.list", "bytes": archive["bytes"] }));
+    assert_eq!(
+        listing["entries"][1],
+        json!({ "path": "assets/bg.png", "size": 3 })
+    );
+    let files = call(json!({ "op": "Project.unpack", "bytes": archive["bytes"] }));
+    assert_eq!(files["entries"][1]["bytes"], json!([1, 2, 3]));
+    let invalid = call(json!({ "op": "Project.unpack", "bytes": [1, 2, 3] }));
+    assert!(invalid["error"].is_string());
+}
