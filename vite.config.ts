@@ -38,6 +38,7 @@ export default defineConfig({
                             'packages/*/src/build/**',
                             'packages/wasm/wasm/**',
                             '**/.vitepress/cache/**',
+                            'docs/examples/**',
                             '*.json',
                             'docs/*/*.json',
                             '**/tsconfig*.json',
