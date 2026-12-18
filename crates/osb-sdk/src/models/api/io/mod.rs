@@ -6,6 +6,8 @@ mod export_osu_result;
 pub use self::export_osu_result::ExportOsuResult;
 mod export_storyboard_request;
 pub use self::export_storyboard_request::ExportStoryboardRequest;
+mod inject_osu_events_request;
+pub use self::inject_osu_events_request::InjectOsuEventsRequest;
 mod io_list_result;
 pub use self::io_list_result::IoListResult;
 mod io_read_result;

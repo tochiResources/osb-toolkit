@@ -221,6 +221,48 @@ public abstract class IO
     public static Model.OszManifest ImportOsz(OszImportOptions options) => Api.ImportOsz(new Model.OszImportRequest(outputDir: options.OutputDir, path: options.Path));
 
     /// <summary>
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    /// </summary>
+    /// <param name="osu">The `.osu` file text.</param>
+    /// <param name="storyboard">The storyboard whose events are written.</param>
+    /// <returns>The `.osu` text with the storyboard events</returns>
+    public static string InjectOsuEvents(string osu, Model.Storyboard storyboard) =>
+        InjectOsuEvents(new InjectOsuEventsOptions { Osu = osu, Storyboard = storyboard });
+
+    /// <summary>
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    /// </summary>
+    /// <param name="osu">The `.osu` file text.</param>
+    /// <param name="storyboard">The storyboard whose events are written.</param>
+    /// <param name="layers">Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.</param>
+    /// <returns>The `.osu` text with the storyboard events</returns>
+    public static string InjectOsuEvents(string osu, Model.Storyboard storyboard, List<Model.OsbLayer> layers) =>
+        InjectOsuEvents(new InjectOsuEventsOptions { Osu = osu, Storyboard = storyboard, Layers = layers });
+
+    /// <summary>
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    /// </summary>
+    /// <param name="osu">The `.osu` file text.</param>
+    /// <param name="storyboard">The storyboard whose events are written.</param>
+    /// <param name="layers">Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `.osu` text with the storyboard events</returns>
+    public static string InjectOsuEvents(string osu, Model.Storyboard storyboard, List<Model.OsbLayer> layers, InjectOsuEventsOptions options)
+    {
+        options.Osu = osu;
+        options.Storyboard = storyboard;
+        options.Layers = layers;
+        return InjectOsuEvents(options);
+    }
+
+    /// <summary>
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    /// </summary>
+    /// <param name="options">`IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.</param>
+    /// <returns>The `.osu` text with the storyboard events</returns>
+    public static string InjectOsuEvents(InjectOsuEventsOptions options) => Api.InjectOsuEvents(new Model.InjectOsuEventsRequest(exportSettings: options.ExportSettings, layers: options.Layers, osu: options.Osu, storyboard: options.Storyboard)).Value;
+
+    /// <summary>
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     /// </summary>
     /// <returns>The detected host environment name</returns>

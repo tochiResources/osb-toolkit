@@ -802,6 +802,28 @@ struct Line3dConfigureOptions {
     std::optional<double> z_depth;
 };
 
+/// `Mask.layer`.
+struct MaskLayerOptions {
+    /// The identifier of the layer whose sprites are masked.
+    std::string layer = "";
+    /// The mask.
+    MaskModel mask = {};
+    /// The masking options.
+    std::optional<MaskOptions> options;
+    /// The storyboard.
+    Storyboard storyboard = {};
+};
+
+/// `Mask.sprite`.
+struct MaskSpriteOptions {
+    /// The mask.
+    MaskModel mask = {};
+    /// The masking options.
+    std::optional<MaskOptions> options;
+    /// The sprite to mask.
+    StoryboardSprite sprite = {};
+};
+
 /// Set a 2D mesh's static configuration and geometry.
 struct Mesh2dConfigureOptions {
     /// The texture size used for scale conversion.

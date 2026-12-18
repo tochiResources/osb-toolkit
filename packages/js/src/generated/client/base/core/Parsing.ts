@@ -4,6 +4,7 @@ import type { Beatmap } from '../../../models/beatmap/Beatmap';
 import type { Node3d } from '../../../models/storyboard/Node3d';
 import type { ObjParseOptions } from '../../../models/parsing/ObjParseOptions';
 import type { ParseOsbResult } from '../../../models/api/parsing/ParseOsbResult';
+import type { Storyboard } from '../../../models/storyboard/Storyboard';
 import type { ParseBytesOptions, ParseObjOptions, TextRequestOptions } from '../../options';
 import { isParseBytesOptions, isParseObjOptions, isTextRequestOptions } from '../../options';
 
@@ -227,5 +228,40 @@ export abstract class Parsing {
                   throw new TypeError(`parseStl: unsupported arguments`);
               })();
         return new ParsingAPI(this.configuration).parseStl(options);
+    }
+
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     *
+     * @param text The text payload.
+     *
+     * @returns The parsed storyboard
+     */
+    static async parseStoryboard(text: string): Promise<Storyboard>;
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns The parsed storyboard
+     */
+    static async parseStoryboard(options: TextRequestOptions): Promise<Storyboard>;
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns The parsed storyboard
+     */
+    static async parseStoryboard(...args: unknown[]): Promise<Storyboard> {
+        const options: TextRequestOptions =
+            args.length === 1 && isTextRequestOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as TextRequestOptions)
+            : (() => {
+                  throw new TypeError(`parseStoryboard: unsupported arguments`);
+              })();
+        return new ParsingAPI(this.configuration).parseStoryboard(options);
     }
 }

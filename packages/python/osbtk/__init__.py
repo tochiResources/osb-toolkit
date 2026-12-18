@@ -16,7 +16,10 @@ from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
 from osbtk.api import GeneratorAPI
 from osbtk.client import (
+    Adapter,
+    AfterEffects,
     Animation,
+    Assets,
     Color,
     Command,
     Engine,
@@ -28,9 +31,11 @@ from osbtk.client import (
     IO,
     Image,
     ImageGen,
+    ImportPlan,
     Keyframe,
     Layer,
     Loop,
+    Mask,
     Math,
     Vector2 as _Vector2Client,
     Vector3 as _Vector3Client,
@@ -45,6 +50,9 @@ from osbtk.client import (
     OsuPlayfield,
     Parsing,
     Procedural,
+    Project,
+    Render,
+    Scriptgen,
     StoryboardField,
     Sample,
     Sprite,
@@ -128,6 +136,14 @@ class _Client:
     subdivision = Subdivision
     procedural = Procedural
     text = Text
+    after_effects = AfterEffects
+    import_plan = ImportPlan
+    assets = Assets
+    project = Project
+    scriptgen = Scriptgen
+    mask = Mask
+    render = Render
+    adapter = Adapter
 
     def version(self) -> str:
         return version()

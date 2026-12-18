@@ -11,6 +11,7 @@ from osbtk.api.storyboard.layer3d_api import Layer3dAPI
 from osbtk.api.storyboard.layer_api import LayerAPI
 from osbtk.api.storyboard.line2d_api import Line2dAPI
 from osbtk.api.storyboard.line3d_api import Line3dAPI
+from osbtk.api.storyboard.mask_api import MaskAPI
 from osbtk.api.storyboard.mesh2d_api import Mesh2dAPI
 from osbtk.api.storyboard.mesh3d_api import Mesh3dAPI
 from osbtk.api.storyboard.node2d_api import Node2dAPI

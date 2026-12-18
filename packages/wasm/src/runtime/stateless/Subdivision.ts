@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Subdivision` bridge operations.
  */
 export class Subdivision {
-  /**
-   * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-   */
-  static sprite(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Subdivision.sprite' });
-  }
+    /**
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     */
+    static sprite(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Subdivision.sprite' });
+    }
 }

@@ -67,6 +67,936 @@
         ],
         "type": "object"
       },
+      "AdapterCapability": {
+        "description": "One format an adapter reads or writes.",
+        "properties": {
+          "description": {
+            "description": "What the capability does.",
+            "type": "string"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/AdapterDirection",
+            "description": "Whether it reads or writes the format."
+          },
+          "format": {
+            "description": "The format: a file extension (`.osb`) or a source name (`live`).",
+            "type": "string"
+          },
+          "operation": {
+            "description": "The bridge operation that does it (`Parsing.parseStoryboard`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "direction",
+          "operation"
+        ],
+        "type": "object"
+      },
+      "AdapterDescriptor": {
+        "description": "An adapter descriptor.",
+        "properties": {
+          "capabilities": {
+            "description": "The formats it reads and writes.",
+            "items": {
+              "$ref": "#/components/schemas/AdapterCapability"
+            },
+            "type": "array"
+          },
+          "description": {
+            "description": "What the adapter connects.",
+            "type": "string"
+          },
+          "extensionKey": {
+            "description": "The project-manifest `extensions` key the adapter keeps its data under\n(its id when omitted).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The unique id (`osb`, `ae`, ...).",
+            "type": "string"
+          },
+          "name": {
+            "description": "The display name.",
+            "type": "string"
+          },
+          "official": {
+            "description": "Whether the adapter ships with osb-toolkit (set by the registry).",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "version": {
+            "description": "The adapter version.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version"
+        ],
+        "type": "object"
+      },
+      "AdapterDirection": {
+        "description": "Whether a capability reads or writes its format.",
+        "enum": [
+          "import",
+          "export"
+        ],
+        "type": "string"
+      },
+      "AdapterIdRequest": {
+        "description": "`Adapter.get` / `Adapter.unregister`.",
+        "properties": {
+          "id": {
+            "description": "The adapter id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "AdapterList": {
+        "description": "The registered adapters.",
+        "properties": {
+          "adapters": {
+            "description": "The adapters: the official ones first, then the registered ones.",
+            "items": {
+              "$ref": "#/components/schemas/AdapterDescriptor"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "adapters"
+        ],
+        "type": "object"
+      },
+      "AdapterRegisterRequest": {
+        "description": "`Adapter.register`.",
+        "properties": {
+          "adapter": {
+            "$ref": "#/components/schemas/AdapterDescriptor",
+            "description": "The adapter to register."
+          }
+        },
+        "required": [
+          "adapter"
+        ],
+        "type": "object"
+      },
+      "AeBrewComposition": {
+        "description": "A composition the AeBrew entry selects through the AeToOsb data API.",
+        "properties": {
+          "id": {
+            "description": "The composition id.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "The composition name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "id"
+        ],
+        "type": "object"
+      },
+      "AeBrewScriptOptions": {
+        "description": "Options for [`aebrew`].",
+        "properties": {
+          "className": {
+            "default": null,
+            "description": "The entry class name (`AeToOsb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "compositions": {
+            "default": [],
+            "description": "The compositions to select.",
+            "items": {
+              "$ref": "#/components/schemas/AeBrewComposition"
+            },
+            "type": "array"
+          },
+          "includeSelection": {
+            "default": false,
+            "description": "Emit a composition-selection region using the AeToOsb data API.",
+            "type": "boolean"
+          },
+          "includeSource": {
+            "default": null,
+            "description": "Emit the editable source files into `scriptslibrary/` (default `true`).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "namespace": {
+            "default": null,
+            "description": "The entry namespace (`AeBrewScripts`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceClassName": {
+            "default": null,
+            "description": "The source class name (`AeToOsbSource`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceNamespace": {
+            "default": null,
+            "description": "The source namespace (`AeToOsbCore.Generated`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeChannel": {
+        "description": "An animatable layer property axis (`position`/`x`, `opacity`, `fillColor`, ...).",
+        "properties": {
+          "axis": {
+            "description": "The axis (`\"\"`, `x`, `y` or `z`).",
+            "type": "string"
+          },
+          "keyframes": {
+            "description": "The keyframes in time order; a static property has a single keyframe.",
+            "items": {
+              "$ref": "#/components/schemas/AeKeyframe"
+            },
+            "type": "array"
+          },
+          "property": {
+            "description": "The property (`anchorPoint`, `position`, `scale`, `rotation`, `opacity`,\n`fillColor`, `strokeColor`, or an After Effects match name).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "property",
+          "keyframes"
+        ],
+        "type": "object"
+      },
+      "AeCompositionRow": {
+        "description": "A `compositions` row of a live After Effects extraction.",
+        "properties": {
+          "comp_id": {
+            "default": 0,
+            "description": "The After Effects item id.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "duration_ms": {
+            "default": 0,
+            "description": "The duration in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "frame_rate": {
+            "default": 0,
+            "description": "The frame rate.",
+            "format": "double",
+            "type": "number"
+          },
+          "height": {
+            "default": 0,
+            "description": "The height in pixels.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id (referenced by `AeLayerRow.comp_id`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "default": "",
+            "description": "The composition name.",
+            "type": "string"
+          },
+          "width": {
+            "default": 0,
+            "description": "The width in pixels.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "AeItem": {
+        "description": "A project item: a folder, composition or footage.",
+        "properties": {
+          "duration": {
+            "description": "The duration in milliseconds (compositions and footage).",
+            "format": "double",
+            "type": "number"
+          },
+          "frameRate": {
+            "description": "The frame rate (compositions and footage).",
+            "format": "double",
+            "type": "number"
+          },
+          "height": {
+            "description": "The height in pixels (compositions and footage).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "description": "The project-wide item id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/AeItemKind",
+            "description": "The item kind."
+          },
+          "layers": {
+            "description": "The composition's layers, top to bottom.",
+            "items": {
+              "$ref": "#/components/schemas/AeLayer"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "The item name.",
+            "type": "string"
+          },
+          "parentId": {
+            "description": "The containing folder's id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "solid": {
+            "description": "Whether the footage is a solid.",
+            "type": "boolean"
+          },
+          "width": {
+            "description": "The width in pixels (compositions and footage).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "AeItemKind": {
+        "description": "The kind of a project item.",
+        "enum": [
+          "folder",
+          "composition",
+          "footage"
+        ],
+        "type": "string"
+      },
+      "AeKeyframe": {
+        "description": "One keyframe of an [`AeChannel`], in storyboard units.",
+        "properties": {
+          "bezier": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CubicBezierEasing",
+                "description": "The exact After Effects temporal ease of that segment, when known."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The exact After Effects temporal ease of that segment, when known."
+          },
+          "easing": {
+            "$ref": "#/components/schemas/OsbEasing",
+            "description": "The named easing of the segment that starts at this keyframe."
+          },
+          "hold": {
+            "description": "Whether the segment holds its value (no interpolation).",
+            "type": "boolean"
+          },
+          "text": {
+            "description": "The text value (`#rrggbb` for colors), when the channel is not numeric.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time": {
+            "description": "The composition time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "description": "The keyframe value in storyboard units (pixels, scale factor, radians or opacity).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "time"
+        ],
+        "type": "object"
+      },
+      "AeKeyframeRow": {
+        "description": "A `keyframes` row of a live After Effects extraction.",
+        "properties": {
+          "ae_easing_x1": {
+            "default": null,
+            "description": "The After Effects cubic-bezier ease, first control point x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ae_easing_x2": {
+            "default": null,
+            "description": "Second control point x.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ae_easing_y1": {
+            "default": null,
+            "description": "First control point y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ae_easing_y2": {
+            "default": null,
+            "description": "Second control point y.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "axis": {
+            "default": "",
+            "description": "The axis (`\"\"`, `x`, `y`, `z`).",
+            "type": "string"
+          },
+          "easing": {
+            "$ref": "#/components/schemas/OsbEasing",
+            "default": "None",
+            "description": "The named easing."
+          },
+          "hold": {
+            "default": false,
+            "description": "Whether the segment holds.",
+            "type": "boolean"
+          },
+          "key_index": {
+            "default": 0,
+            "description": "The keyframe's index in its channel.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layer_id": {
+            "default": 0,
+            "description": "The layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "property": {
+            "default": "",
+            "description": "The property name.",
+            "type": "string"
+          },
+          "time_ms": {
+            "default": 0,
+            "description": "The time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "value_num": {
+            "default": null,
+            "description": "The keyframe value as AE stores it (`null` when the key has no numeric value).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "value_text": {
+            "default": null,
+            "description": "The text value (`#rrggbb` colors).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeLayer": {
+        "description": "A composition layer.",
+        "properties": {
+          "additive": {
+            "description": "Whether the layer blends additively.",
+            "type": "boolean"
+          },
+          "audioEnabled": {
+            "description": "Whether the layer's audio is enabled.",
+            "type": "boolean"
+          },
+          "autoGen": {
+            "description": "Whether the layer's frames are auto-generated (written as an `Animation`).",
+            "type": "boolean"
+          },
+          "blendingMode": {
+            "description": "The raw After Effects blending-mode code (static projects only).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "channels": {
+            "description": "The animatable property axes.",
+            "items": {
+              "$ref": "#/components/schemas/AeChannel"
+            },
+            "type": "array"
+          },
+          "endTime": {
+            "description": "The composition out point in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "frameRate": {
+            "description": "The source frame rate, for sequences.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The layer id (unique within the project).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "index": {
+            "description": "The 1-based layer index in its composition.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layerType": {
+            "$ref": "#/components/schemas/AeLayerType",
+            "description": "The layer type."
+          },
+          "name": {
+            "description": "The layer name.",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The sprite origin."
+          },
+          "osbLayer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The storyboard layer assigned to this layer, when one was assigned."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard layer assigned to this layer, when one was assigned."
+          },
+          "parentId": {
+            "description": "The parent layer id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The source asset path (relative to the project), when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceId": {
+            "description": "The source item id, when the layer draws one.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "startTime": {
+            "description": "The composition in point in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "threeD": {
+            "description": "Whether the layer is a 3D layer.",
+            "type": "boolean"
+          },
+          "visible": {
+            "description": "Whether the layer is visible (video enabled).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "index",
+          "name",
+          "layerType",
+          "startTime",
+          "endTime"
+        ],
+        "type": "object"
+      },
+      "AeLayerRow": {
+        "description": "A `layers` row of a live After Effects extraction.",
+        "properties": {
+          "additive": {
+            "default": false,
+            "description": "Whether the layer blends additively.",
+            "type": "boolean"
+          },
+          "audio_enabled": {
+            "default": false,
+            "description": "Whether the layer's audio is enabled.",
+            "type": "boolean"
+          },
+          "auto_gen": {
+            "default": false,
+            "description": "Whether the frames are auto-generated.",
+            "type": "boolean"
+          },
+          "comp_id": {
+            "default": 0,
+            "description": "The composition row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "end_ms": {
+            "default": 0,
+            "description": "The out point in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "frame_rate": {
+            "default": null,
+            "description": "The source frame rate.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id (referenced by `AeKeyframeRow.layer_id`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layer_index": {
+            "default": 0,
+            "description": "The layer index.",
+            "format": "double",
+            "type": "number"
+          },
+          "layer_kind": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The assigned storyboard layer."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The assigned storyboard layer."
+          },
+          "layer_name": {
+            "default": "",
+            "description": "The layer name.",
+            "type": "string"
+          },
+          "layer_type": {
+            "$ref": "#/components/schemas/AeLayerType",
+            "default": "Image",
+            "description": "The layer type."
+          },
+          "name": {
+            "default": "",
+            "description": "The source name.",
+            "type": "string"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "default": "Centre",
+            "description": "The sprite origin."
+          },
+          "parent_layer_id": {
+            "default": null,
+            "description": "The parent layer row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "path": {
+            "default": null,
+            "description": "The stored asset path.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start_ms": {
+            "default": 0,
+            "description": "The in point in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "three_d": {
+            "default": false,
+            "description": "Whether the layer is 3D.",
+            "type": "boolean"
+          },
+          "visible": {
+            "default": true,
+            "description": "Whether the layer is visible.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AeLayerType": {
+        "description": "An After Effects layer type (AeToOsb's `layer_type` values).",
+        "enum": [
+          "Composition",
+          "Shape",
+          "Text",
+          "NullLayer",
+          "Adjustment",
+          "Camera",
+          "Light",
+          "Solid",
+          "Placeholder",
+          "Image",
+          "Video",
+          "Sequence",
+          "3D",
+          "Audio",
+          "Vector",
+          "Script",
+          "JSON",
+          "mgJSON",
+          "CSV",
+          "TXT"
+        ],
+        "type": "string"
+      },
+      "AeLiveSnapshot": {
+        "description": "The rows of a live After Effects extraction (AeToOsb's project store).",
+        "properties": {
+          "compositions": {
+            "description": "The `compositions` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeCompositionRow"
+            },
+            "type": "array"
+          },
+          "keyframes": {
+            "description": "The `keyframes` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeKeyframeRow"
+            },
+            "type": "array"
+          },
+          "layers": {
+            "description": "The `layers` rows, in extraction order.",
+            "items": {
+              "$ref": "#/components/schemas/AeLayerRow"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "layers"
+        ],
+        "type": "object"
+      },
+      "AeParseAepRequest": {
+        "description": "`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.",
+        "properties": {
+          "bytes": {
+            "description": "The `.aep` file bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "path": {
+            "description": "The `.aep` file path (used when `bytes` is empty).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeParseAepxRequest": {
+        "description": "`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.",
+        "properties": {
+          "path": {
+            "description": "The `.aepx` file path (used when `text` is absent).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "description": "The `.aepx` document text.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeParseLiveRequest": {
+        "description": "`AfterEffects.parseLive`: the live-extraction rows of a project database.",
+        "properties": {
+          "snapshot": {
+            "$ref": "#/components/schemas/AeLiveSnapshot",
+            "description": "The rows (from `Project.snapshot`, or aetoosb's live store)."
+          }
+        },
+        "required": [
+          "snapshot"
+        ],
+        "type": "object"
+      },
+      "AeProject": {
+        "description": "An After Effects project in storyboard units.",
+        "properties": {
+          "bitDepth": {
+            "description": "Bits per channel (8, 16 or 32).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expressionEngine": {
+            "description": "The expression engine (`javascript-1.0`/`extendscript`), when known.",
+            "type": "string"
+          },
+          "items": {
+            "description": "Every item, depth-first; folders, compositions and footage.",
+            "items": {
+              "$ref": "#/components/schemas/AeItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "AeStoryboardOptions": {
+        "description": "Options for [`from_ae_project`].",
+        "properties": {
+          "assetPrefix": {
+            "default": "",
+            "description": "Prepended to each asset path (e.g. `sb/`).",
+            "type": "string"
+          },
+          "assetStripPrefix": {
+            "default": "",
+            "description": "Removed from the start of each asset path when present (e.g. `assets/`).",
+            "type": "string"
+          },
+          "clipToLayer": {
+            "default": false,
+            "description": "Clip each sprite's commands to its layer's in/out points.",
+            "type": "boolean"
+          },
+          "composition": {
+            "default": null,
+            "description": "Bake only the composition with this name (every composition when unset).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "defaultLayer": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer for layers without an assigned one (`Background`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The osu! layer for layers without an assigned one (`Background`)."
+          },
+          "includeInvisible": {
+            "default": false,
+            "description": "Include layers that are not visible.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "Animation2dConfigureRequest": {
         "allOf": [
           {
@@ -315,6 +1245,217 @@
         ],
         "type": "object"
       },
+      "ArchiveEntry": {
+        "description": "A file inside an archive.",
+        "properties": {
+          "bytes": {
+            "description": "The file bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "path": {
+            "description": "The relative path inside the archive (forward slashes).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "ArchiveEntryInfo": {
+        "description": "An archive entry's path and size.",
+        "properties": {
+          "path": {
+            "description": "The relative path inside the archive.",
+            "type": "string"
+          },
+          "size": {
+            "description": "The size in bytes.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "size"
+        ],
+        "type": "object"
+      },
+      "AssetCopyEntry": {
+        "description": "One file copy.",
+        "properties": {
+          "source": {
+            "description": "The absolute source path.",
+            "type": "string"
+          },
+          "target": {
+            "description": "The absolute target path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target"
+        ],
+        "type": "object"
+      },
+      "AssetCopyPlan": {
+        "description": "Absolute file copies.",
+        "properties": {
+          "entries": {
+            "description": "The copies.",
+            "items": {
+              "$ref": "#/components/schemas/AssetCopyEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "AssetCopyPlanRequest": {
+        "description": "`Assets.copyPlan`.",
+        "properties": {
+          "entries": {
+            "description": "The manifest entries.",
+            "items": {
+              "$ref": "#/components/schemas/AssetManifestEntry"
+            },
+            "type": "array"
+          },
+          "mapsetRoot": {
+            "description": "The absolute mapset root.",
+            "type": "string"
+          },
+          "projectRoot": {
+            "description": "The absolute project root.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "entries",
+          "projectRoot",
+          "mapsetRoot"
+        ],
+        "type": "object"
+      },
+      "AssetCopyRequest": {
+        "description": "`Assets.copy`.",
+        "properties": {
+          "entries": {
+            "description": "The copies to run (from `Assets.copyPlan`).",
+            "items": {
+              "$ref": "#/components/schemas/AssetCopyEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "AssetKind": {
+        "description": "What an asset is.",
+        "enum": [
+          "image",
+          "audio",
+          "sequence",
+          "other"
+        ],
+        "type": "string"
+      },
+      "AssetManifest": {
+        "description": "Where each asset goes, sorted by target.",
+        "properties": {
+          "entries": {
+            "description": "The entries, one per distinct target.",
+            "items": {
+              "$ref": "#/components/schemas/AssetManifestEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "AssetManifestEntry": {
+        "description": "Where one asset goes.",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AssetKind",
+            "description": "What the asset is."
+          },
+          "source": {
+            "description": "The path relative to the project root.",
+            "type": "string"
+          },
+          "target": {
+            "description": "The path relative to the mapset root (e.g. `sb/bg.png`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "AssetManifestRequest": {
+        "description": "`Assets.manifest`.",
+        "properties": {
+          "assets": {
+            "description": "The project assets.",
+            "items": {
+              "$ref": "#/components/schemas/AssetSource"
+            },
+            "type": "array"
+          },
+          "sbPrefix": {
+            "description": "The storyboard folder inside the mapset (`sb/` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "assets"
+        ],
+        "type": "object"
+      },
+      "AssetSource": {
+        "description": "A project asset.",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AssetKind",
+            "description": "What the asset is."
+          },
+          "name": {
+            "description": "The display name.",
+            "type": "string"
+          },
+          "path": {
+            "description": "The path relative to the project root (e.g. `assets/bg.png`).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
       "AtlasFrame": {
         "description": "A packed atlas frame.",
         "properties": {
@@ -461,6 +1602,14 @@
         ],
         "type": "string"
       },
+      "BakeFormat": {
+        "description": "A frame format.",
+        "enum": [
+          "png",
+          "jpg"
+        ],
+        "type": "string"
+      },
       "BakeOptions": {
         "description": "Bake options.",
         "properties": {
@@ -548,6 +1697,219 @@
             "format": "double",
             "type": [
               "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "BakeOutput": {
+        "description": "The storyboard object a bake becomes.",
+        "properties": {
+          "frameCount": {
+            "description": "The frame count (`1` for a single-frame `Sprite`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "frameDelay": {
+            "description": "The frame delay in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "loopType": {
+            "$ref": "#/components/schemas/OsbLoopType",
+            "description": "The loop type for animations."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The origin."
+          },
+          "osbLayer": {
+            "$ref": "#/components/schemas/OsbLayer",
+            "description": "The osu! layer."
+          },
+          "texturePath": {
+            "description": "The texture path: a single frame, or the `Animation` base path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texturePath",
+          "frameCount",
+          "frameDelay",
+          "loopType",
+          "origin",
+          "osbLayer"
+        ],
+        "type": "object"
+      },
+      "BakePlan": {
+        "description": "The bake plan of a project.",
+        "properties": {
+          "bakeCount": {
+            "description": "How many layers are baked.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "frameCount": {
+            "description": "How many frames are rendered in total.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layers": {
+            "description": "Every considered layer, in composition then layer order.",
+            "items": {
+              "$ref": "#/components/schemas/BakePlanLayer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "layers",
+          "bakeCount",
+          "frameCount"
+        ],
+        "type": "object"
+      },
+      "BakePlanLayer": {
+        "description": "One classified layer.",
+        "properties": {
+          "aerenderArgs": {
+            "description": "The `aerender` arguments after `-project <aep>` (bakes only).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "composition": {
+            "description": "The composition name.",
+            "type": "string"
+          },
+          "endFrame": {
+            "description": "The last composition frame to render, inclusive (bakes only).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "layerId": {
+            "description": "The layer id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layerName": {
+            "description": "The layer name.",
+            "type": "string"
+          },
+          "layerType": {
+            "$ref": "#/components/schemas/AeLayerType",
+            "description": "The layer type."
+          },
+          "output": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BakeOutput",
+                "description": "The storyboard object the frames become (bakes only)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard object the frames become (bakes only)."
+          },
+          "outputPath": {
+            "description": "The output file pattern, `[####]` standing for the frame number (bakes only).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reasons": {
+            "description": "Why it is baked, synthesized or skipped.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "startFrame": {
+            "description": "The first composition frame to render (bakes only).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "treatment": {
+            "$ref": "#/components/schemas/LayerTreatment",
+            "description": "How the layer reaches the storyboard."
+          }
+        },
+        "required": [
+          "composition",
+          "layerId",
+          "layerName",
+          "layerType",
+          "treatment",
+          "reasons",
+          "aerenderArgs"
+        ],
+        "type": "object"
+      },
+      "BakePlanOptions": {
+        "description": "Options for [`plan_bakes`].",
+        "properties": {
+          "assetRoot": {
+            "default": null,
+            "description": "The project asset folder the frames go to (`assets`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bake3dModels": {
+            "default": false,
+            "description": "Bake 3D model layers instead of synthesizing them.",
+            "type": "boolean"
+          },
+          "composition": {
+            "default": null,
+            "description": "Only plan this composition (every composition when omitted).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "$ref": "#/components/schemas/BakeFormat",
+            "default": "png",
+            "description": "The frame format."
+          },
+          "frameRate": {
+            "default": null,
+            "description": "Render at this frame rate instead of the composition's.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "includeInvisible": {
+            "default": false,
+            "description": "Include hidden layers.",
+            "type": "boolean"
+          },
+          "sbPrefix": {
+            "default": null,
+            "description": "The storyboard folder the frames are referenced from (`sb`).",
+            "type": [
+              "string",
               "null"
             ]
           }
@@ -6926,6 +8288,40 @@
         },
         "type": "object"
       },
+      "GeneratedFile": {
+        "description": "A generated source file.",
+        "properties": {
+          "contents": {
+            "description": "The file contents.",
+            "type": "string"
+          },
+          "path": {
+            "description": "The file path, relative to the output folder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "contents"
+        ],
+        "type": "object"
+      },
+      "GeneratedFiles": {
+        "description": "Generated source files.",
+        "properties": {
+          "files": {
+            "description": "The files.",
+            "items": {
+              "$ref": "#/components/schemas/GeneratedFile"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "type": "object"
+      },
       "GeneratedSpriteOutput": {
         "description": "One generated sub-sprite entry.",
         "properties": {
@@ -9101,6 +10497,149 @@
         ],
         "type": "object"
       },
+      "ImportAudio": {
+        "description": "The mapset audio placed in every composition.",
+        "properties": {
+          "path": {
+            "description": "The audio path (relative to the mapset).",
+            "type": "string"
+          },
+          "time": {
+            "description": "The time the audio starts at, in composition milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "volume": {
+            "description": "The volume (`0..=100`).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "path",
+          "volume",
+          "time"
+        ],
+        "type": "object"
+      },
+      "ImportEstimate": {
+        "description": "The approximate cost of materializing a plan in After Effects.",
+        "properties": {
+          "assets": {
+            "description": "Distinct asset files referenced.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "commands": {
+            "description": "Commands applied, with loop bodies expanded.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "compositions": {
+            "description": "Every composition (layer compositions, sub-compositions, samples, main).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "estimatedSeconds": {
+            "description": "The estimated wall-clock seconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "estimatedText": {
+            "description": "The estimate as a short human duration (`45s`, `1m 20s`, `1h 5m`).",
+            "type": "string"
+          },
+          "largestComposition": {
+            "description": "The largest composition: the main driver of the quadratic insertion cost.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "layers": {
+            "description": "Sprite and animation layers (samples excluded).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "perComposition": {
+            "description": "Each composition's layer count.",
+            "items": {
+              "$ref": "#/components/schemas/ImportEstimateComposition"
+            },
+            "type": "array"
+          },
+          "samples": {
+            "description": "Sound samples.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "layers",
+          "commands",
+          "assets",
+          "samples",
+          "compositions",
+          "largestComposition",
+          "perComposition",
+          "estimatedSeconds",
+          "estimatedText"
+        ],
+        "type": "object"
+      },
+      "ImportEstimateComposition": {
+        "description": "The layer count of one estimated composition.",
+        "properties": {
+          "layers": {
+            "description": "Its direct layers (a nested sub-composition counts as one).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "The composition name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "layers"
+        ],
+        "type": "object"
+      },
+      "ImportLayerGroup": {
+        "description": "One composition per non-empty osu! layer, in z-order.",
+        "properties": {
+          "layers": {
+            "description": "Indices into the plan's layers, in plan order (samples excluded).",
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "The composition name, e.g. `(Background) 37292 Chata - Remind`.",
+            "type": "string"
+          },
+          "osbLayer": {
+            "$ref": "#/components/schemas/OsbLayer",
+            "description": "The osu! layer."
+          }
+        },
+        "required": [
+          "osbLayer",
+          "name",
+          "layers"
+        ],
+        "type": "object"
+      },
+      "ImportLayerKind": {
+        "description": "What an import layer is.",
+        "enum": [
+          "sprite",
+          "animation",
+          "sample"
+        ],
+        "type": "string"
+      },
       "ImportOsbResult": {
         "description": "The result of importing a `.osb` storyboard.",
         "properties": {
@@ -9112,6 +10651,330 @@
         },
         "required": [
           "spriteCount"
+        ],
+        "type": "object"
+      },
+      "ImportPlan": {
+        "description": "A storyboard import plan: the layers a host materializes, in draw order,\nwith the composition structure (one composition per osu! layer).",
+        "properties": {
+          "audio": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImportAudio",
+                "description": "The mapset audio, when requested."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The mapset audio, when requested."
+          },
+          "composition": {
+            "description": "The composition (base) name.",
+            "type": "string"
+          },
+          "duration": {
+            "description": "The content duration in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "height": {
+            "description": "The composition height.",
+            "format": "double",
+            "type": "number"
+          },
+          "layers": {
+            "description": "The planned layers.",
+            "items": {
+              "$ref": "#/components/schemas/ImportPlanLayer"
+            },
+            "type": "array"
+          },
+          "structure": {
+            "$ref": "#/components/schemas/ImportStructure",
+            "description": "The composition structure."
+          },
+          "timeOffset": {
+            "description": "The shift (ms) applied so no command is before 0; the audio starts here.",
+            "format": "double",
+            "type": "number"
+          },
+          "width": {
+            "description": "The composition width.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "composition",
+          "width",
+          "height",
+          "layers",
+          "duration",
+          "timeOffset",
+          "structure"
+        ],
+        "type": "object"
+      },
+      "ImportPlanBaseNameRequest": {
+        "description": "`ImportPlan.baseName`.",
+        "properties": {
+          "artist": {
+            "description": "The beatmap artist.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mapset": {
+            "description": "The mapset folder name (e.g. `37292 Chata - Remind`).",
+            "type": "string"
+          },
+          "title": {
+            "description": "The beatmap title.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "mapset"
+        ],
+        "type": "object"
+      },
+      "ImportPlanCreateRequest": {
+        "description": "`ImportPlan.create`.",
+        "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ImportPlanOptions",
+                "description": "The plan options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The plan options."
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard to import (e.g. from `Parsing.parseStoryboard`)."
+          }
+        },
+        "required": [
+          "storyboard"
+        ],
+        "type": "object"
+      },
+      "ImportPlanEstimateRequest": {
+        "description": "`ImportPlan.estimate`.",
+        "properties": {
+          "maxLayersPerComp": {
+            "description": "At most this many layers per composition (`0`/absent = no cap).",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "plan": {
+            "$ref": "#/components/schemas/ImportPlan",
+            "description": "The plan to estimate."
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "type": "object"
+      },
+      "ImportPlanFromAeProjectRequest": {
+        "description": "`ImportPlan.fromAeProject`.",
+        "properties": {
+          "generate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateOptions",
+                "description": "Generate options applied to the layers' keyframes before baking: per-kind\nsampling, kind filters, easing intensities, offsets and loops."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Generate options applied to the layers' keyframes before baking: per-kind\nsampling, kind filters, easing intensities, offsets and loops."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeStoryboardOptions",
+                "description": "The baking options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The baking options."
+          },
+          "project": {
+            "$ref": "#/components/schemas/AeProject",
+            "description": "The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`)."
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "ImportPlanLayer": {
+        "description": "One planned host layer.",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/ImportLayerKind",
+            "description": "What the layer is."
+          },
+          "name": {
+            "description": "The host layer name.",
+            "type": "string"
+          },
+          "osbLayer": {
+            "$ref": "#/components/schemas/OsbLayer",
+            "description": "The osu! layer it came from."
+          },
+          "sample": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardSample",
+                "description": "The sample (samples)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The sample (samples)."
+          },
+          "sprite": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardSprite",
+                "description": "The sprite or animation with its cleaned commands (sprites and animations)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The sprite or animation with its cleaned commands (sprites and animations)."
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/VisibilityWindow",
+            "description": "When the layer is visible."
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "osbLayer",
+          "visibility"
+        ],
+        "type": "object"
+      },
+      "ImportPlanOptions": {
+        "description": "Options for [`plan`].",
+        "properties": {
+          "audioPath": {
+            "default": null,
+            "description": "The audio path (relative to the mapset), used with `includeAudio`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "composition": {
+            "default": null,
+            "description": "The composition (base) name; `AeToOsb Import` by default.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "height": {
+            "default": null,
+            "description": "The composition height; 480 by default.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "includeAudio": {
+            "default": false,
+            "description": "Place the mapset audio so the storyboard can be synced.",
+            "type": "boolean"
+          },
+          "prefixLayer": {
+            "default": false,
+            "description": "Prefix each layer name with its storyboard layer (`[Background] bg`).",
+            "type": "boolean"
+          },
+          "reuseSprites": {
+            "default": false,
+            "description": "Merge layers that share a sprite when their active intervals do not overlap.",
+            "type": "boolean"
+          },
+          "width": {
+            "default": null,
+            "description": "The composition width; 854 by default.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "ImportStructure": {
+        "description": "The composition structure of a plan.",
+        "properties": {
+          "base": {
+            "description": "The base name.",
+            "type": "string"
+          },
+          "groups": {
+            "description": "One group per non-empty osu! layer, back to front.",
+            "items": {
+              "$ref": "#/components/schemas/ImportLayerGroup"
+            },
+            "type": "array"
+          },
+          "layersBin": {
+            "description": "The project bin the layer compositions live in, e.g. `<base> (Layers)`.",
+            "type": "string"
+          },
+          "main": {
+            "description": "The main composition name, e.g. `(Main) <base>`.",
+            "type": "string"
+          },
+          "samples": {
+            "description": "Indices of the sample layers.",
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "samplesName": {
+            "description": "The samples composition name, e.g. `(Samples) <base>`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "base",
+          "main",
+          "layersBin",
+          "groups",
+          "samples",
+          "samplesName"
         ],
         "type": "object"
       },
@@ -9141,6 +11004,43 @@
           "size",
           "rotation",
           "origin"
+        ],
+        "type": "object"
+      },
+      "InjectOsuEventsRequest": {
+        "description": "`IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.",
+        "properties": {
+          "exportSettings": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ExportSettings",
+                "description": "Optional writer/export settings."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional writer/export settings."
+          },
+          "layers": {
+            "description": "Only the objects on these osu! layers (difficulty-specific layers); every\nlayer when empty.",
+            "items": {
+              "$ref": "#/components/schemas/OsbLayer"
+            },
+            "type": "array"
+          },
+          "osu": {
+            "description": "The `.osu` file text.",
+            "type": "string"
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard whose events are written."
+          }
+        },
+        "required": [
+          "osu",
+          "storyboard"
         ],
         "type": "object"
       },
@@ -10958,6 +12858,16 @@
         ],
         "type": "object"
       },
+      "LayerTreatment": {
+        "description": "How a layer reaches the storyboard.",
+        "enum": [
+          "native",
+          "bake",
+          "synthesize",
+          "skip"
+        ],
+        "type": "string"
+      },
       "LegacyAxis": {
         "description": "The legacy screen-orientation axis for [`SpriteOrientation`].",
         "enum": [
@@ -11876,6 +13786,293 @@
           "name"
         ],
         "type": "object"
+      },
+      "Mask": {
+        "description": "A mask region, in storyboard pixels.",
+        "properties": {
+          "endTime": {
+            "default": null,
+            "description": "When the mask stops applying (the sprite's end when omitted).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "feather": {
+            "default": 0,
+            "description": "The edge softness in pixels, centred on the edge (AE mask feather).",
+            "format": "double",
+            "type": "number"
+          },
+          "height": {
+            "default": 0,
+            "description": "The height (`Rect`, `Ellipse`).",
+            "format": "double",
+            "type": "number"
+          },
+          "inverted": {
+            "default": false,
+            "description": "Show the outside of the shape instead of the inside.",
+            "type": "boolean"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/MaskKind",
+            "default": "rect",
+            "description": "The shape."
+          },
+          "points": {
+            "default": [],
+            "description": "The polygon points (`Polygon`), or the ramp start and end (`AlphaRamp`).",
+            "items": {
+              "$ref": "#/components/schemas/MaskPoint"
+            },
+            "type": "array"
+          },
+          "startTime": {
+            "default": null,
+            "description": "When the mask starts applying (the sprite's start when omitted).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "width": {
+            "default": 0,
+            "description": "The width (`Rect`, `Ellipse`).",
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "default": 0,
+            "description": "The left edge (`Rect`, `Ellipse`).",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "default": 0,
+            "description": "The top edge (`Rect`, `Ellipse`).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "MaskKind": {
+        "description": "A mask shape.",
+        "enum": [
+          "rect",
+          "ellipse",
+          "polygon",
+          "alphaRamp"
+        ],
+        "type": "string"
+      },
+      "MaskLayerRequest": {
+        "description": "`Mask.layer`.",
+        "properties": {
+          "layer": {
+            "description": "The identifier of the layer whose sprites are masked.",
+            "type": "string"
+          },
+          "mask": {
+            "$ref": "#/components/schemas/Mask",
+            "description": "The mask."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MaskOptions",
+                "description": "The masking options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The masking options."
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard."
+          }
+        },
+        "required": [
+          "storyboard",
+          "layer",
+          "mask"
+        ],
+        "type": "object"
+      },
+      "MaskLayerResult": {
+        "description": "A storyboard with one layer masked.",
+        "properties": {
+          "reports": {
+            "description": "One report per sprite of the layer, in sprite order.",
+            "items": {
+              "$ref": "#/components/schemas/MaskReport"
+            },
+            "type": "array"
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard."
+          }
+        },
+        "required": [
+          "storyboard",
+          "reports"
+        ],
+        "type": "object"
+      },
+      "MaskOptions": {
+        "description": "Options for [`mask_sprite`].",
+        "properties": {
+          "step": {
+            "default": null,
+            "description": "The sampling step in milliseconds (default `1000 / 30`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "test": {
+            "$ref": "#/components/schemas/MaskTest",
+            "default": "anchor",
+            "description": "How the sprite is tested."
+          },
+          "textureSize": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MaskPoint",
+                "description": "The texture size in pixels, for [`MaskTest::Bounds`]."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The texture size in pixels, for [`MaskTest::Bounds`]."
+          },
+          "tolerance": {
+            "default": null,
+            "description": "The opacity tolerance used to merge resampled fades (default `0.001`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "MaskPoint": {
+        "description": "A point in storyboard pixels.",
+        "properties": {
+          "x": {
+            "description": "The x coordinate.",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "description": "The y coordinate.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "MaskReport": {
+        "description": "What masking did to a sprite.",
+        "properties": {
+          "changed": {
+            "description": "Whether the fade commands were rewritten.",
+            "type": "boolean"
+          },
+          "hidden": {
+            "description": "Whether the mask hides the sprite for the whole mask window.",
+            "type": "boolean"
+          },
+          "needsBake": {
+            "description": "Whether commands cannot express the mask (render the layer instead).",
+            "type": "boolean"
+          },
+          "reasons": {
+            "description": "Why a bake is needed.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "changed",
+          "hidden",
+          "needsBake",
+          "reasons"
+        ],
+        "type": "object"
+      },
+      "MaskSpriteRequest": {
+        "description": "`Mask.sprite`.",
+        "properties": {
+          "mask": {
+            "$ref": "#/components/schemas/Mask",
+            "description": "The mask."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MaskOptions",
+                "description": "The masking options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The masking options."
+          },
+          "sprite": {
+            "$ref": "#/components/schemas/StoryboardSprite",
+            "description": "The sprite to mask."
+          }
+        },
+        "required": [
+          "sprite",
+          "mask"
+        ],
+        "type": "object"
+      },
+      "MaskSpriteResult": {
+        "description": "A masked sprite.",
+        "properties": {
+          "report": {
+            "$ref": "#/components/schemas/MaskReport",
+            "description": "What masking did."
+          },
+          "sprite": {
+            "$ref": "#/components/schemas/StoryboardSprite",
+            "description": "The sprite with its fades rewritten."
+          }
+        },
+        "required": [
+          "sprite",
+          "report"
+        ],
+        "type": "object"
+      },
+      "MaskTest": {
+        "description": "How a sprite is tested against a mask.",
+        "enum": [
+          "anchor",
+          "bounds"
+        ],
+        "type": "string"
       },
       "MathAbsRequest": {
         "description": "Return the absolute value.",
@@ -18138,6 +20335,374 @@
         ],
         "type": "object"
       },
+      "ProjectArchive": {
+        "description": "An archive's bytes, or the file it was written to.",
+        "properties": {
+          "bytes": {
+            "description": "The archive bytes (empty when written to `path`).",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "path": {
+            "description": "The file the archive was written to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "ProjectArchiveEntries": {
+        "description": "The files of an archive.",
+        "properties": {
+          "entries": {
+            "description": "The files.",
+            "items": {
+              "$ref": "#/components/schemas/ArchiveEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "ProjectArchiveListing": {
+        "description": "The listing of an archive.",
+        "properties": {
+          "entries": {
+            "description": "The entries' paths and sizes.",
+            "items": {
+              "$ref": "#/components/schemas/ArchiveEntryInfo"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "ProjectBytesRequest": {
+        "description": "An archive's bytes.",
+        "properties": {
+          "bytes": {
+            "description": "The archive bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "ProjectComposition": {
+        "description": "A composition listed in the manifest.",
+        "properties": {
+          "id": {
+            "default": 0,
+            "description": "The composition id.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "default": "",
+            "description": "The composition name.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProjectFolderRequest": {
+        "description": "A project folder.",
+        "properties": {
+          "manifestFile": {
+            "description": "The manifest file name (`osbp.yaml` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "root": {
+            "description": "The project root.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "type": "object"
+      },
+      "ProjectInfo": {
+        "description": "An opened project folder.",
+        "properties": {
+          "assets": {
+            "description": "The asset files, relative to the project root, sorted.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hasDatabase": {
+            "description": "Whether the project database exists.",
+            "type": "boolean"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/ProjectManifest",
+            "description": "The manifest."
+          }
+        },
+        "required": [
+          "manifest",
+          "assets",
+          "hasDatabase"
+        ],
+        "type": "object"
+      },
+      "ProjectManifest": {
+        "description": "A project manifest.",
+        "properties": {
+          "apps": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "The application versions that wrote the project.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "asset_root": {
+            "default": "assets",
+            "description": "The asset folder.",
+            "type": "string"
+          },
+          "compositions": {
+            "description": "The project's compositions.",
+            "items": {
+              "$ref": "#/components/schemas/ProjectComposition"
+            },
+            "type": "array"
+          },
+          "db_file": {
+            "default": "osbp.db",
+            "description": "The project database file.",
+            "type": "string"
+          },
+          "export_settings": {
+            "description": "The export settings.",
+            "type": "object"
+          },
+          "exported_at": {
+            "description": "When the project was last exported (ISO 8601).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "extensions": {
+            "description": "Adapter data, keyed by adapter id.",
+            "type": "object"
+          },
+          "extra": {
+            "description": "Top-level fields this model does not know, kept verbatim.",
+            "type": "object"
+          },
+          "project_name": {
+            "description": "The project name.",
+            "type": "string"
+          },
+          "schema_version": {
+            "default": 1,
+            "description": "The manifest schema version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "slug": {
+            "description": "The project slug (also the archive's file name).",
+            "type": "string"
+          },
+          "targets": {
+            "$ref": "#/components/schemas/ProjectTargets",
+            "description": "The export targets."
+          }
+        },
+        "type": "object"
+      },
+      "ProjectManifestRequest": {
+        "description": "A manifest.",
+        "properties": {
+          "manifest": {
+            "$ref": "#/components/schemas/ProjectManifest",
+            "description": "The manifest."
+          }
+        },
+        "required": [
+          "manifest"
+        ],
+        "type": "object"
+      },
+      "ProjectPackFolderRequest": {
+        "description": "`Project.packFolder`.",
+        "properties": {
+          "extraEntries": {
+            "description": "Extra files (e.g. the After Effects project), replacing collected files\nwith the same path.",
+            "items": {
+              "$ref": "#/components/schemas/ArchiveEntry"
+            },
+            "type": "array"
+          },
+          "level": {
+            "description": "The gzip level (0-9, default 6).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "manifestFile": {
+            "description": "The manifest file name (`osbp.yaml` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output": {
+            "description": "Write the archive to this file instead of returning its bytes.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "root": {
+            "description": "The project root.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "root"
+        ],
+        "type": "object"
+      },
+      "ProjectPackRequest": {
+        "description": "`Project.pack`: archive entries.",
+        "properties": {
+          "entries": {
+            "description": "The files to archive.",
+            "items": {
+              "$ref": "#/components/schemas/ArchiveEntry"
+            },
+            "type": "array"
+          },
+          "level": {
+            "description": "The gzip level (0-9, default 6).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "ProjectSetExtensionRequest": {
+        "description": "`Project.setExtension`.",
+        "properties": {
+          "adapterId": {
+            "description": "The adapter id.",
+            "type": "string"
+          },
+          "manifest": {
+            "$ref": "#/components/schemas/ProjectManifest",
+            "description": "The manifest."
+          },
+          "value": {
+            "description": "The adapter's data (`null` removes it).",
+            "type": "object"
+          }
+        },
+        "required": [
+          "manifest",
+          "adapterId",
+          "value"
+        ],
+        "type": "object"
+      },
+      "ProjectTargets": {
+        "description": "Where the project exports to.",
+        "properties": {
+          "osb": {
+            "default": null,
+            "description": "The `.osb` file.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "osu": {
+            "default": null,
+            "description": "The `.osu` file.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "ProjectUnpackFolderRequest": {
+        "description": "`Project.unpackFolder`.",
+        "properties": {
+          "bytes": {
+            "description": "The archive bytes (used when `path` is absent).",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "manifestFile": {
+            "description": "The manifest file name (`osbp.yaml` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The archive file.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target": {
+            "description": "The folder to extract into.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "type": "object"
+      },
       "ProjectionContext": {
         "description": "The projected sprite context used by subdivision and orientation.",
         "properties": {
@@ -18466,6 +21031,31 @@
         },
         "required": [
           "seed"
+        ],
+        "type": "object"
+      },
+      "RenderPlanBakesRequest": {
+        "description": "`Render.planBakes`.",
+        "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BakePlanOptions",
+                "description": "The planning options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The planning options."
+          },
+          "project": {
+            "$ref": "#/components/schemas/AeProject",
+            "description": "The After Effects project."
+          }
+        },
+        "required": [
+          "project"
         ],
         "type": "object"
       },
@@ -20700,6 +23290,171 @@
           }
         },
         "type": "object"
+      },
+      "ScriptgenAeBrewRequest": {
+        "description": "`Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.",
+        "properties": {
+          "bake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeStoryboardOptions",
+                "description": "The baking options for `project`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The baking options for `project`."
+          },
+          "generate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateOptions",
+                "description": "Generate options applied to `project`'s keyframes before baking."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Generate options applied to `project`'s keyframes before baking."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeBrewScriptOptions",
+                "description": "The script options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The script options."
+          },
+          "project": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeProject",
+                "description": "The After Effects project to bake (used when `storyboard` is omitted)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The After Effects project to bake (used when `storyboard` is omitted)."
+          },
+          "storyboard": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard to mirror."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard to mirror."
+          }
+        },
+        "type": "object"
+      },
+      "ScriptgenSdkRequest": {
+        "description": "`Scriptgen.sdk`.",
+        "properties": {
+          "language": {
+            "$ref": "#/components/schemas/SdkLanguage",
+            "description": "The language to emit."
+          },
+          "module": {
+            "description": "The module (class/constant) name (`AeProject` by default).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project": {
+            "$ref": "#/components/schemas/AeProject",
+            "description": "The After Effects project."
+          }
+        },
+        "required": [
+          "project"
+        ],
+        "type": "object"
+      },
+      "ScriptgenStorybrewRequest": {
+        "description": "`Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`\ncomposition) or from baking `project` (one source file per composition).",
+        "properties": {
+          "bake": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeStoryboardOptions",
+                "description": "The baking options for `project`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The baking options for `project`."
+          },
+          "generate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateOptions",
+                "description": "Generate options applied to `project`'s keyframes before baking."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Generate options applied to `project`'s keyframes before baking."
+          },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StorybrewScriptOptions",
+                "description": "The script options."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The script options."
+          },
+          "project": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeProject",
+                "description": "The After Effects project to bake (used when `storyboard` is omitted)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The After Effects project to bake (used when `storyboard` is omitted)."
+          },
+          "storyboard": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Storyboard",
+                "description": "The storyboard to mirror."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The storyboard to mirror."
+          }
+        },
+        "type": "object"
+      },
+      "SdkLanguage": {
+        "description": "A language [`sdk_accessors`] can emit.",
+        "enum": [
+          "typescript",
+          "csharp",
+          "python"
+        ],
+        "type": "string"
       },
       "SeedResult": {
         "description": "A deterministic RNG seed value.",
@@ -23042,6 +25797,52 @@
           "width",
           "height"
         ],
+        "type": "object"
+      },
+      "StorybrewScriptOptions": {
+        "description": "Options for [`storybrew`].",
+        "properties": {
+          "className": {
+            "default": null,
+            "description": "The entry class name (`AeToOsb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "includeSource": {
+            "default": null,
+            "description": "Emit the editable source files (default `true`).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "namespace": {
+            "default": null,
+            "description": "The entry namespace (`StorybrewScripts`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceClassName": {
+            "default": null,
+            "description": "The source class name (`AeToOsbSource`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceNamespace": {
+            "default": null,
+            "description": "The source namespace (`AeToOsbCore.Generated`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "StringResult": {
@@ -25908,6 +28709,31 @@
         ],
         "type": "string"
       },
+      "VisibilityWindow": {
+        "description": "When a layer is visible: from its first command time to its last command\ntime (a command's end defaults to its start; loops span all their\niterations). A layer with no span is never visible.",
+        "properties": {
+          "end": {
+            "description": "The last command time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "start": {
+            "description": "The first command time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "visible": {
+            "description": "Whether the span is non-empty.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "visible"
+        ],
+        "type": "object"
+      },
       "World": {
         "description": "A world container: the single root space hosting scenes, cameras and\ntimelines. It inherits node transform fields so it can transform the elements\nin the world; those fields never transform world space or the world's bounds.",
         "properties": {
@@ -26489,10 +29315,320 @@
       "name": "MIT"
     },
     "title": "osbTK Native Bridge",
-    "version": "0.14.0"
+    "version": "0.15.0"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/bridge/Adapter.get": {
+      "post": {
+        "description": "Get an adapter by id.",
+        "operationId": "Adapter.get",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdapterIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdapterDescriptor"
+                }
+              }
+            },
+            "description": "The adapter"
+          }
+        },
+        "tags": [
+          "Adapter"
+        ],
+        "summary": "Get an adapter by id."
+      }
+    },
+    "/bridge/Adapter.list": {
+      "post": {
+        "description": "List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.",
+        "operationId": "Adapter.list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdapterList"
+                }
+              }
+            },
+            "description": "The adapters"
+          }
+        },
+        "tags": [
+          "Adapter"
+        ],
+        "summary": "List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones."
+      }
+    },
+    "/bridge/Adapter.register": {
+      "post": {
+        "description": "Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.",
+        "operationId": "Adapter.register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdapterRegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdapterDescriptor"
+                }
+              }
+            },
+            "description": "The registered adapter"
+          }
+        },
+        "tags": [
+          "Adapter"
+        ],
+        "summary": "Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced."
+      }
+    },
+    "/bridge/Adapter.unregister": {
+      "post": {
+        "description": "Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.",
+        "operationId": "Adapter.unregister",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdapterIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether an adapter was removed"
+          }
+        },
+        "tags": [
+          "Adapter"
+        ],
+        "summary": "Remove a host adapter. Returns whether one was removed; official adapters cannot be removed."
+      }
+    },
+    "/bridge/AfterEffects.parseAep": {
+      "post": {
+        "description": "Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.",
+        "operationId": "AfterEffects.parseAep",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeParseAepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeProject"
+                }
+              }
+            },
+            "description": "The project"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes."
+      }
+    },
+    "/bridge/AfterEffects.parseAepx": {
+      "post": {
+        "description": "Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.",
+        "operationId": "AfterEffects.parseAepx",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeParseAepxRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeProject"
+                }
+              }
+            },
+            "description": "The project"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Parse an XML After Effects project (.aepx) into the same project model as `parseAep`."
+      }
+    },
+    "/bridge/AfterEffects.parseLive": {
+      "post": {
+        "description": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
+        "operationId": "AfterEffects.parseLive",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AeParseLiveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeProject"
+                }
+              }
+            },
+            "description": "The project"
+          }
+        },
+        "tags": [
+          "AfterEffects"
+        ],
+        "summary": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store)."
+      }
+    },
+    "/bridge/Assets.copy": {
+      "post": {
+        "description": "Run a copy plan, creating target folders. Returns the number of files copied.",
+        "operationId": "Assets.copy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCopyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntResult"
+                }
+              }
+            },
+            "description": "The number of files copied"
+          }
+        },
+        "tags": [
+          "Assets"
+        ],
+        "summary": "Run a copy plan, creating target folders. Returns the number of files copied."
+      }
+    },
+    "/bridge/Assets.copyPlan": {
+      "post": {
+        "description": "Resolve a manifest into absolute copies from the project root to the mapset root.",
+        "operationId": "Assets.copyPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCopyPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetCopyPlan"
+                }
+              }
+            },
+            "description": "The copies"
+          }
+        },
+        "tags": [
+          "Assets"
+        ],
+        "summary": "Resolve a manifest into absolute copies from the project root to the mapset root."
+      }
+    },
+    "/bridge/Assets.manifest": {
+      "post": {
+        "description": "Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.",
+        "operationId": "Assets.manifest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetManifestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetManifest"
+                }
+              }
+            },
+            "description": "The manifest"
+          }
+        },
+        "tags": [
+          "Assets"
+        ],
+        "summary": "Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target."
+      }
+    },
     "/bridge/Audio.audioDuration": {
       "post": {
         "description": "Return the duration of the runtime's loaded audio in milliseconds.",
@@ -31186,6 +34322,38 @@
         "summary": "Extract an .osz archive into a directory and return its manifest."
       }
     },
+    "/bridge/IO.injectOsuEvents": {
+      "post": {
+        "description": "Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.",
+        "operationId": "IO.injectOsuEvents",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InjectOsuEventsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The `.osu` text with the storyboard events"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections."
+      }
+    },
     "/bridge/IO.installGlobalHost": {
       "post": {
         "description": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.",
@@ -32328,6 +35496,134 @@
         "summary": "Render vector shapes into an image and return its dimensions and metadata."
       }
     },
+    "/bridge/ImportPlan.baseName": {
+      "post": {
+        "description": "The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.",
+        "operationId": "ImportPlan.baseName",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPlanBaseNameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The base name"
+          }
+        },
+        "tags": [
+          "ImportPlan"
+        ],
+        "summary": "The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`."
+      }
+    },
+    "/bridge/ImportPlan.create": {
+      "post": {
+        "description": "Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.",
+        "operationId": "ImportPlan.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPlanCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPlan"
+                }
+              }
+            },
+            "description": "The import plan"
+          }
+        },
+        "tags": [
+          "ImportPlan"
+        ],
+        "summary": "Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer."
+      }
+    },
+    "/bridge/ImportPlan.estimate": {
+      "post": {
+        "description": "Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.",
+        "operationId": "ImportPlan.estimate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPlanEstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportEstimate"
+                }
+              }
+            },
+            "description": "The estimate"
+          }
+        },
+        "tags": [
+          "ImportPlan"
+        ],
+        "summary": "Estimate how long a host takes to materialize an import plan at a layers-per-composition cap."
+      }
+    },
+    "/bridge/ImportPlan.fromAeProject": {
+      "post": {
+        "description": "Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).",
+        "operationId": "ImportPlan.fromAeProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportPlanFromAeProjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            },
+            "description": "The storyboard"
+          }
+        },
+        "tags": [
+          "ImportPlan"
+        ],
+        "summary": "Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options)."
+      }
+    },
     "/bridge/Keyframe.alignKeyframes": {
       "post": {
         "description": "Snap keyframe times to a beat grid with optional offset and subdivision.",
@@ -32934,6 +36230,70 @@
           "Loop"
         ],
         "summary": "Detect a repeating loop period in a channel or sample sequence."
+      }
+    },
+    "/bridge/Mask.layer": {
+      "post": {
+        "description": "Mask every sprite of a storyboard layer.",
+        "operationId": "Mask.layer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaskLayerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaskLayerResult"
+                }
+              }
+            },
+            "description": "The masked storyboard"
+          }
+        },
+        "tags": [
+          "Mask"
+        ],
+        "summary": "Mask every sprite of a storyboard layer."
+      }
+    },
+    "/bridge/Mask.sprite": {
+      "post": {
+        "description": "Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.",
+        "operationId": "Mask.sprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaskSpriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaskSpriteResult"
+                }
+              }
+            },
+            "description": "The masked sprite"
+          }
+        },
+        "tags": [
+          "Mask"
+        ],
+        "summary": "Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it."
       }
     },
     "/bridge/Math.abs": {
@@ -35302,6 +38662,38 @@
         "summary": "Parse binary or text STL mesh data into a 3D mesh node."
       }
     },
+    "/bridge/Parsing.parseStoryboard": {
+      "post": {
+        "description": "Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.",
+        "operationId": "Parsing.parseStoryboard",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            },
+            "description": "The parsed storyboard"
+          }
+        },
+        "tags": [
+          "Parsing"
+        ],
+        "summary": "Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers."
+      }
+    },
     "/bridge/Procedural.generate": {
       "post": {
         "description": "Generate procedural sprite resources and return the manifest of written files.",
@@ -35332,6 +38724,326 @@
           "Procedural"
         ],
         "summary": "Generate procedural sprite resources and return the manifest of written files."
+      }
+    },
+    "/bridge/Project.list": {
+      "post": {
+        "description": "List a project archive's entries without extracting them.",
+        "operationId": "Project.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectBytesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectArchiveListing"
+                }
+              }
+            },
+            "description": "The entries"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "List a project archive's entries without extracting them."
+      }
+    },
+    "/bridge/Project.open": {
+      "post": {
+        "description": "Open a project folder: its manifest, asset files and whether its database exists.",
+        "operationId": "Project.open",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectFolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectInfo"
+                }
+              }
+            },
+            "description": "The project"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Open a project folder: its manifest, asset files and whether its database exists."
+      }
+    },
+    "/bridge/Project.pack": {
+      "post": {
+        "description": "Pack files into a gzipped project archive.",
+        "operationId": "Project.pack",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectPackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectArchive"
+                }
+              }
+            },
+            "description": "The archive"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Pack files into a gzipped project archive."
+      }
+    },
+    "/bridge/Project.packFolder": {
+      "post": {
+        "description": "Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.",
+        "operationId": "Project.packFolder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectPackFolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectArchive"
+                }
+              }
+            },
+            "description": "The archive"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`."
+      }
+    },
+    "/bridge/Project.parseManifest": {
+      "post": {
+        "description": "Parse project manifest YAML; unknown fields are kept verbatim.",
+        "operationId": "Project.parseManifest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectManifest"
+                }
+              }
+            },
+            "description": "The manifest"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Parse project manifest YAML; unknown fields are kept verbatim."
+      }
+    },
+    "/bridge/Project.setExtension": {
+      "post": {
+        "description": "Set (or with `null` remove) an adapter's data in a manifest's `extensions`.",
+        "operationId": "Project.setExtension",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectSetExtensionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectManifest"
+                }
+              }
+            },
+            "description": "The manifest"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Set (or with `null` remove) an adapter's data in a manifest's `extensions`."
+      }
+    },
+    "/bridge/Project.snapshot": {
+      "post": {
+        "description": "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).",
+        "operationId": "Project.snapshot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectFolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AeLiveSnapshot"
+                }
+              }
+            },
+            "description": "The rows"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only)."
+      }
+    },
+    "/bridge/Project.unpack": {
+      "post": {
+        "description": "Unpack a project archive's files (unsafe paths are rejected).",
+        "operationId": "Project.unpack",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectBytesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectArchiveEntries"
+                }
+              }
+            },
+            "description": "The files"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Unpack a project archive's files (unsafe paths are rejected)."
+      }
+    },
+    "/bridge/Project.unpackFolder": {
+      "post": {
+        "description": "Extract a project archive (bytes or file) into a folder and return its manifest.",
+        "operationId": "Project.unpackFolder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectUnpackFolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectManifest"
+                }
+              }
+            },
+            "description": "The manifest"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Extract a project archive (bytes or file) into a folder and return its manifest."
+      }
+    },
+    "/bridge/Project.writeManifest": {
+      "post": {
+        "description": "Write a project manifest as YAML.",
+        "operationId": "Project.writeManifest",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectManifestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The YAML"
+          }
+        },
+        "tags": [
+          "Project"
+        ],
+        "summary": "Write a project manifest as YAML."
       }
     },
     "/bridge/Quaternion.conjugate": {
@@ -35686,6 +39398,38 @@
         "summary": "Convert a quaternion to a rotation matrix."
       }
     },
+    "/bridge/Render.planBakes": {
+      "post": {
+        "description": "Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.",
+        "operationId": "Render.planBakes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenderPlanBakesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BakePlan"
+                }
+              }
+            },
+            "description": "The plan"
+          }
+        },
+        "tags": [
+          "Render"
+        ],
+        "summary": "Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only."
+      }
+    },
     "/bridge/Scene2d.addTimeline": {
       "post": {
         "description": "Add a timeline context to a 2D scene and return the updated scene.",
@@ -35750,6 +39494,102 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Add a timeline context to a 3D scene and return the updated scene."
+      }
+    },
+    "/bridge/Scriptgen.aebrew": {
+      "post": {
+        "description": "Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.",
+        "operationId": "Scriptgen.aebrew",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScriptgenAeBrewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedFiles"
+                }
+              }
+            },
+            "description": "The files"
+          }
+        },
+        "tags": [
+          "Scriptgen"
+        ],
+        "summary": "Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`."
+      }
+    },
+    "/bridge/Scriptgen.sdk": {
+      "post": {
+        "description": "Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.",
+        "operationId": "Scriptgen.sdk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScriptgenSdkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedFile"
+                }
+              }
+            },
+            "description": "The file"
+          }
+        },
+        "tags": [
+          "Scriptgen"
+        ],
+        "summary": "Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language."
+      }
+    },
+    "/bridge/Scriptgen.storybrew": {
+      "post": {
+        "description": "Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.",
+        "operationId": "Scriptgen.storybrew",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScriptgenStorybrewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedFiles"
+                }
+              }
+            },
+            "description": "The files"
+          }
+        },
+        "tags": [
+          "Scriptgen"
+        ],
+        "summary": "Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer."
       }
     },
     "/bridge/StoryboardField.getBoundsCompact": {

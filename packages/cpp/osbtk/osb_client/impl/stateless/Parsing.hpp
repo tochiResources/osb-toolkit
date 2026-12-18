@@ -71,4 +71,14 @@ inline Json ParsingBase::parse_stl(std::vector<int> bytes, ParseBytesOptions pos
     return ParsingBase::parse_stl(positional_options);
 }
 
+inline Json ParsingBase::parse_storyboard(const TextRequestOptions& options) {
+    return detail::call(configuration(), "Parsing.parseStoryboard", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ParsingBase::parse_storyboard(T&& value) {
+    TextRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return ParsingBase::parse_storyboard(positional_options);
+}
+
 } // namespace osbtk::osb_client::detail

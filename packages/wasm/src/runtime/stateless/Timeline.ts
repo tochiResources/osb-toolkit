@@ -7,122 +7,122 @@ import { invoke } from '../wasm.js';
  * Stateless `Timeline` bridge operations.
  */
 export class Timeline {
-  /**
-   * Add a keyframe channel clip to a timeline at a start time.
-   */
-  static add(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.add' });
-  }
+    /**
+     * Add a keyframe channel clip to a timeline at a start time.
+     */
+    static add(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.add' });
+    }
 
-  /**
-   * Return every clip in a timeline tree in shared time coordinates.
-   */
-  static allClips(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.allClips' });
-  }
+    /**
+     * Return every clip in a timeline tree in shared time coordinates.
+     */
+    static allClips(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.allClips' });
+    }
 
-  /**
-   * Dispatch a raw timeline helper by name.
-   */
-  static call(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.call' });
-  }
+    /**
+     * Dispatch a raw timeline helper by name.
+     */
+    static call(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.call' });
+    }
 
-  /**
-   * Return the number of direct child timelines.
-   */
-  static childCount(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.childCount' });
-  }
+    /**
+     * Return the number of direct child timelines.
+     */
+    static childCount(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.childCount' });
+    }
 
-  /**
-   * Return the total number of clips across a timeline tree.
-   */
-  static clipCount(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.clipCount' });
-  }
+    /**
+     * Return the total number of clips across a timeline tree.
+     */
+    static clipCount(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.clipCount' });
+    }
 
-  /**
-   * Return a timeline tree's latest clip end time.
-   */
-  static duration(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.duration' });
-  }
+    /**
+     * Return a timeline tree's latest clip end time.
+     */
+    static duration(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.duration' });
+    }
 
-  /**
-   * Flatten a timeline tree and resolve every clip to absolute time.
-   */
-  static flush(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.flush' });
-  }
+    /**
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     */
+    static flush(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.flush' });
+    }
 
-  /**
-   * Add a child timeline group and return the updated timeline.
-   */
-  static group(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.group' });
-  }
+    /**
+     * Add a child timeline group and return the updated timeline.
+     */
+    static group(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.group' });
+    }
 
-  /**
-   * Overlay another timeline's clips and children onto a timeline.
-   */
-  static merge(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.merge' });
-  }
+    /**
+     * Overlay another timeline's clips and children onto a timeline.
+     */
+    static merge(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.merge' });
+    }
 
-  /**
-   * Create an empty timeline model.
-   */
-  static new(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.new' });
-  }
+    /**
+     * Create an empty timeline model.
+     */
+    static new(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.new' });
+    }
 
-  /**
-   * Tile a timeline several times, optionally ping-ponging alternate copies.
-   */
-  static repeat(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.repeat' });
-  }
+    /**
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     */
+    static repeat(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.repeat' });
+    }
 
-  /**
-   * Reverse a timeline in time about a start and end time.
-   */
-  static reverse(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.reverse' });
-  }
+    /**
+     * Reverse a timeline in time about a start and end time.
+     */
+    static reverse(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.reverse' });
+    }
 
-  /**
-   * Scale a timeline in time about an anchor by a factor.
-   */
-  static scale(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.scale' });
-  }
+    /**
+     * Scale a timeline in time about an anchor by a factor.
+     */
+    static scale(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.scale' });
+    }
 
-  /**
-   * Shift a timeline and its children by a delta in milliseconds.
-   */
-  static shift(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.shift' });
-  }
+    /**
+     * Shift a timeline and its children by a delta in milliseconds.
+     */
+    static shift(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.shift' });
+    }
 
-  /**
-   * Extract a sub-timeline over a time range and rebase it to zero.
-   */
-  static slice(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.slice' });
-  }
+    /**
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     */
+    static slice(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.slice' });
+    }
 
-  /**
-   * Offset each clip in a timeline by an index times a step.
-   */
-  static stagger(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.stagger' });
-  }
+    /**
+     * Offset each clip in a timeline by an index times a step.
+     */
+    static stagger(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.stagger' });
+    }
 
-  /**
-   * Return a timeline's occupied start and end time, or null when empty.
-   */
-  static timeRange(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Timeline.timeRange' });
-  }
+    /**
+     * Return a timeline's occupied start and end time, or null when empty.
+     */
+    static timeRange(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Timeline.timeRange' });
+    }
 }

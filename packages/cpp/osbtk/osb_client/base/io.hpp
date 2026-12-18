@@ -95,6 +95,18 @@ public:
     /// Extract an .osz archive into a directory and return its manifest.
     static Json import_osz(std::string path, std::string output_dir);
 
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    static std::string inject_osu_events(const InjectOsuEventsOptions& options);
+
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    static std::string inject_osu_events(std::string osu, Storyboard storyboard);
+
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    static std::string inject_osu_events(std::string osu, Storyboard storyboard, std::optional<std::vector<sdk::OsbLayer>> layers);
+
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    static std::string inject_osu_events(std::string osu, Storyboard storyboard, std::optional<std::vector<sdk::OsbLayer>> layers, InjectOsuEventsOptions positional_options);
+
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     static std::string install_global_host();
 

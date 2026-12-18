@@ -48,6 +48,22 @@ inline std::string request_json(const ExportStoryboardOptions& value) {
     return body;
 }
 
+inline std::string request_json(const InjectOsuEventsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    if (value.layers) add("layers", json(*value.layers));
+    add("osu", sdk::detail::quote(value.osu));
+    add("storyboard", json(value.storyboard));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoTransferOptions& value) {
     std::string body = "{";
     bool first = true;

@@ -7,10 +7,10 @@ import { invoke } from '../wasm.js';
  * Stateless `Engine` bridge operations.
  */
 export class Engine {
-  /**
-   * Return the native osbTK engine version string.
-   */
-  static version(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Engine.version' });
-  }
+    /**
+     * Return the native osbTK engine version string.
+     */
+    static version(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Engine.version' });
+    }
 }

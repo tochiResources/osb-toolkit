@@ -59,6 +59,12 @@ type Client struct {
 	// Vector4 is the Vector4 OsbClient.
 	Vector4 *core.Vector4
 
+	// Adapter is the Adapter OsbClient.
+	Adapter *libraries.Adapter
+	// AfterEffects is the AfterEffects OsbClient.
+	AfterEffects *libraries.AfterEffects
+	// Assets is the Assets OsbClient.
+	Assets *libraries.Assets
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
 	// Helpers is the Helpers OsbClient.
@@ -69,8 +75,12 @@ type Client struct {
 	Image *libraries.Image
 	// ImageGen is the ImageGen OsbClient.
 	ImageGen *libraries.ImageGen
+	// ImportPlan is the ImportPlan OsbClient.
+	ImportPlan *libraries.ImportPlan
 	// Loop is the Loop OsbClient.
 	Loop *libraries.Loop
+	// Mask is the Mask OsbClient.
+	Mask *libraries.Mask
 	// Media is the Media OsbClient.
 	Media *libraries.Media
 	// Optimize is the Optimize OsbClient.
@@ -79,6 +89,12 @@ type Client struct {
 	Orientation *libraries.Orientation
 	// Procedural is the Procedural OsbClient.
 	Procedural *libraries.Procedural
+	// Project is the Project OsbClient.
+	Project *libraries.Project
+	// Render is the Render OsbClient.
+	Render *libraries.Render
+	// Scriptgen is the Scriptgen OsbClient.
+	Scriptgen *libraries.Scriptgen
 	// Subdivision is the Subdivision OsbClient.
 	Subdivision *libraries.Subdivision
 	// Text is the Text OsbClient.
@@ -110,16 +126,24 @@ func New() (*Client, error) {
 		Vector2:         new(core.Vector2),
 		Vector3:         new(core.Vector3),
 		Vector4:         new(core.Vector4),
+		Adapter:         new(libraries.Adapter),
+		AfterEffects:    new(libraries.AfterEffects),
+		Assets:          new(libraries.Assets),
 		Diagnostics:     new(libraries.Diagnostics),
 		Helpers:         new(libraries.Helpers),
 		IO:              new(libraries.IO),
 		Image:           new(libraries.Image),
 		ImageGen:        new(libraries.ImageGen),
+		ImportPlan:      new(libraries.ImportPlan),
 		Loop:            new(libraries.Loop),
+		Mask:            new(libraries.Mask),
 		Media:           new(libraries.Media),
 		Optimize:        new(libraries.Optimize),
 		Orientation:     new(libraries.Orientation),
 		Procedural:      new(libraries.Procedural),
+		Project:         new(libraries.Project),
+		Render:          new(libraries.Render),
+		Scriptgen:       new(libraries.Scriptgen),
 		Subdivision:     new(libraries.Subdivision),
 		Text:            new(libraries.Text),
 		TimelineContext: new(libraries.TimelineContext),

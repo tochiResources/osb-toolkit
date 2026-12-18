@@ -7,38 +7,38 @@ import { invoke } from '../wasm.js';
  * Stateless `Media` bridge operations.
  */
 export class Media {
-  /**
-   * Encode an image sequence into a video file and return its media metadata.
-   */
-  static encodeVideo(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.encodeVideo' });
-  }
+    /**
+     * Encode an image sequence into a video file and return its media metadata.
+     */
+    static encodeVideo(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.encodeVideo' });
+    }
 
-  /**
-   * Render storyboard text or a model into a video file and return its media metadata.
-   */
-  static exportStoryboardVideo(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.exportStoryboardVideo' });
-  }
+    /**
+     * Render storyboard text or a model into a video file and return its media metadata.
+     */
+    static exportStoryboardVideo(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.exportStoryboardVideo' });
+    }
 
-  /**
-   * Extract the audio track from a media file to the requested output path.
-   */
-  static extractAudio(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.extractAudio' });
-  }
+    /**
+     * Extract the audio track from a media file to the requested output path.
+     */
+    static extractAudio(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.extractAudio' });
+    }
 
-  /**
-   * Extract image frames from a video file and return the frame count.
-   */
-  static extractFrames(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.extractFrames' });
-  }
+    /**
+     * Extract image frames from a video file and return the frame count.
+     */
+    static extractFrames(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.extractFrames' });
+    }
 
-  /**
-   * Read a media file's container, stream and duration metadata.
-   */
-  static info(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Media.info' });
-  }
+    /**
+     * Read a media file's container, stream and duration metadata.
+     */
+    static info(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.info' });
+    }
 }

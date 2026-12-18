@@ -7,17 +7,17 @@ import { invoke } from '../wasm.js';
  * Stateless `ImageGen` bridge operations.
  */
 export class ImageGen {
-  /**
-   * Pack frame images into a sprite atlas and return its frames and output metadata.
-   */
-  static packAtlas(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImageGen.packAtlas' });
-  }
+    /**
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     */
+    static packAtlas(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImageGen.packAtlas' });
+    }
 
-  /**
-   * Render vector shapes into an image and return its dimensions and metadata.
-   */
-  static renderShapes(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'ImageGen.renderShapes' });
-  }
+    /**
+     * Render vector shapes into an image and return its dimensions and metadata.
+     */
+    static renderShapes(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'ImageGen.renderShapes' });
+    }
 }

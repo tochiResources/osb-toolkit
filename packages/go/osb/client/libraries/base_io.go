@@ -173,6 +173,27 @@ func (c iOBase) ImportOsz(ctx context.Context, options osbClient.OszImportOption
 	return c.api().ImportOsz(ctx).OszImportRequest(*body).Execute()
 }
 
+// InjectOsuEvents: Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+//
+// ctx: The request context.
+// options: `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+//
+// returns: The `.osu` text with the storyboard events
+func (c iOBase) InjectOsuEvents(ctx context.Context, options osbClient.InjectOsuEventsOptions) (string, *http.Response, error) {
+	body := osb.NewInjectOsuEventsRequest(options.Osu, options.Storyboard)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
+	}
+	if options.Layers != nil {
+		body.SetLayers(options.Layers)
+	}
+	value, resp, err := c.api().InjectOsuEvents(ctx).InjectOsuEventsRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // InstallGlobalHost: Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
 //
 // ctx: The request context.

@@ -7,24 +7,24 @@ import { invoke } from '../wasm.js';
  * Stateless `Optimize` bridge operations.
  */
 export class Optimize {
-  /**
-   * Optimize .osb storyboard text and return the rewritten text with statistics.
-   */
-  static optimizeOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Optimize.optimizeOsb' });
-  }
+    /**
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     */
+    static optimizeOsb(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.optimizeOsb' });
+    }
 
-  /**
-   * Remove duplicate or unnecessary timing points from .osu text and return statistics.
-   */
-  static optimizeOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Optimize.optimizeOsu' });
-  }
+    /**
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     */
+    static optimizeOsu(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.optimizeOsu' });
+    }
 
-  /**
-   * Optimize a storyboard model and return the rewritten .osb text with statistics.
-   */
-  static optimizeStoryboard(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Optimize.optimizeStoryboard' });
-  }
+    /**
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     */
+    static optimizeStoryboard(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.optimizeStoryboard' });
+    }
 }

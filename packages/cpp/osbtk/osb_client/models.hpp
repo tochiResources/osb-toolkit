@@ -12,6 +12,162 @@
 
 namespace osbtk::osb_client {
 
+/// One format an adapter reads or writes.
+struct AdapterCapability {
+    /// What the capability does.
+    std::optional<std::string> description;
+    /// Whether it reads or writes the format.
+    std::string direction = "import";
+    /// The format: a file extension (`.osb`) or a source name (`live`).
+    std::string format = "";
+    /// The bridge operation that does it (`Parsing.parseStoryboard`).
+    std::string operation = "";
+};
+
+/// An adapter descriptor.
+struct AdapterDescriptor {
+    /// The formats it reads and writes.
+    std::optional<std::vector<AdapterCapability>> capabilities;
+    /// What the adapter connects.
+    std::optional<std::string> description;
+    /// The project-manifest `extensions` key the adapter keeps its data under (its id when omitted).
+    std::optional<std::string> extension_key;
+    /// The unique id (`osb`, `ae`, ...).
+    std::string id = "";
+    /// The display name.
+    std::string name = "";
+    /// Whether the adapter ships with osb-toolkit (set by the registry).
+    std::optional<bool> official;
+    /// The adapter version.
+    std::string version = "";
+};
+
+/// A `compositions` row of a live After Effects extraction.
+struct AeCompositionRow {
+    /// The After Effects item id.
+    std::optional<int> comp_id;
+    /// The duration in milliseconds.
+    std::optional<double> duration_ms;
+    /// The frame rate.
+    std::optional<double> frame_rate;
+    /// The height in pixels.
+    std::optional<int> height;
+    /// The row id (referenced by `AeLayerRow.comp_id`).
+    std::optional<int> id;
+    /// The composition name.
+    std::optional<std::string> name;
+    /// The width in pixels.
+    std::optional<int> width;
+};
+
+/// A `keyframes` row of a live After Effects extraction.
+struct AeKeyframeRow {
+    /// The After Effects cubic-bezier ease, first control point x.
+    std::optional<double> ae_easing_x1;
+    /// Second control point x.
+    std::optional<double> ae_easing_x2;
+    /// First control point y.
+    std::optional<double> ae_easing_y1;
+    /// Second control point y.
+    std::optional<double> ae_easing_y2;
+    /// The axis (`""`, `x`, `y`, `z`).
+    std::optional<std::string> axis;
+    /// The named easing.
+    std::optional<std::string> easing;
+    /// Whether the segment holds.
+    std::optional<bool> hold;
+    /// The keyframe's index in its channel.
+    std::optional<int> key_index;
+    /// The layer row id.
+    std::optional<int> layer_id;
+    /// The property name.
+    std::optional<std::string> property;
+    /// The time in milliseconds.
+    std::optional<double> time_ms;
+    /// The keyframe value as AE stores it (`null` when the key has no numeric value).
+    std::optional<double> value_num;
+    /// The text value (`#rrggbb` colors).
+    std::optional<std::string> value_text;
+};
+
+/// A `layers` row of a live After Effects extraction.
+struct AeLayerRow {
+    /// Whether the layer blends additively.
+    std::optional<bool> additive;
+    /// Whether the layer's audio is enabled.
+    std::optional<bool> audio_enabled;
+    /// Whether the frames are auto-generated.
+    std::optional<bool> auto_gen;
+    /// The composition row id.
+    std::optional<int> comp_id;
+    /// The out point in milliseconds.
+    std::optional<double> end_ms;
+    /// The source frame rate.
+    std::optional<double> frame_rate;
+    /// The row id (referenced by `AeKeyframeRow.layer_id`).
+    std::optional<int> id;
+    /// The layer index.
+    std::optional<double> layer_index;
+    /// The assigned storyboard layer.
+    std::optional<sdk::OsbLayer> layer_kind;
+    /// The layer name.
+    std::optional<std::string> layer_name;
+    /// The layer type.
+    std::optional<std::string> layer_type;
+    /// The source name.
+    std::optional<std::string> name;
+    /// The sprite origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The parent layer row id.
+    std::optional<int> parent_layer_id;
+    /// The stored asset path.
+    std::optional<std::string> path;
+    /// The in point in milliseconds.
+    std::optional<double> start_ms;
+    /// Whether the layer is 3D.
+    std::optional<bool> three_d;
+    /// Whether the layer is visible.
+    std::optional<bool> visible;
+};
+
+/// The rows of a live After Effects extraction (AeToOsb's project store).
+struct AeLiveSnapshot {
+    /// The `compositions` rows.
+    std::optional<std::vector<AeCompositionRow>> compositions;
+    /// The `keyframes` rows.
+    std::optional<std::vector<AeKeyframeRow>> keyframes;
+    /// The `layers` rows, in extraction order.
+    std::vector<AeLayerRow> layers = {};
+};
+
+/// One file copy.
+struct AssetCopyEntry {
+    /// The absolute source path.
+    std::string source = "";
+    /// The absolute target path.
+    std::string target = "";
+};
+
+/// Where one asset goes.
+struct AssetManifestEntry {
+    /// What the asset is.
+    std::string kind = "image";
+    /// The path relative to the project root.
+    std::string source = "";
+    /// The path relative to the mapset root (e.g. `sb/bg.png`).
+    std::string target = "";
+};
+
+/// A project asset.
+struct AssetSource {
+    /// What the asset is.
+    std::optional<std::string> kind;
+    /// The display name.
+    std::optional<std::string> name;
+    /// The path relative to the project root (e.g. `assets/bg.png`).
+    std::string path = "";
+};
+
 /// A break interval from the `.osu` `[Events]` section.
 struct BeatmapBreak {
     /// The break end time in milliseconds.
@@ -1038,6 +1194,224 @@ struct ImageOptions {
     std::optional<double> threshold;
 };
 
+/// Options for [`plan`].
+struct ImportPlanOptions {
+    /// The audio path (relative to the mapset), used with `includeAudio`.
+    std::optional<std::string> audio_path;
+    /// The composition (base) name; `AeToOsb Import` by default.
+    std::optional<std::string> composition;
+    /// The composition height; 480 by default.
+    std::optional<double> height;
+    /// Place the mapset audio so the storyboard can be synced.
+    std::optional<bool> include_audio;
+    /// Prefix each layer name with its storyboard layer (`[Background] bg`).
+    std::optional<bool> prefix_layer;
+    /// Merge layers that share a sprite when their active intervals do not overlap.
+    std::optional<bool> reuse_sprites;
+    /// The composition width; 854 by default.
+    std::optional<double> width;
+};
+
+/// The mapset audio placed in every composition.
+struct ImportAudio {
+    /// The audio path (relative to the mapset).
+    std::string path = "";
+    /// The time the audio starts at, in composition milliseconds.
+    double time = 0.0;
+    /// The volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// When a layer is visible: from its first command time to its last command time (a command's end defaults to its start; loops span all their iterations). A layer with no span is never visible.
+struct VisibilityWindow {
+    /// The last command time in milliseconds.
+    double end = 0.0;
+    /// The first command time in milliseconds.
+    double start = 0.0;
+    /// Whether the span is non-empty.
+    bool visible = false;
+};
+
+/// One planned host layer.
+struct ImportPlanLayer {
+    /// What the layer is.
+    std::string kind = "sprite";
+    /// The host layer name.
+    std::string name = "";
+    /// The osu! layer it came from.
+    sdk::OsbLayer osb_layer = {};
+    /// The sample (samples).
+    std::optional<StoryboardSample> sample;
+    /// The sprite or animation with its cleaned commands (sprites and animations).
+    std::optional<StoryboardSprite> sprite;
+    /// When the layer is visible.
+    VisibilityWindow visibility = {};
+};
+
+/// One composition per non-empty osu! layer, in z-order.
+struct ImportLayerGroup {
+    /// Indices into the plan's layers, in plan order (samples excluded).
+    std::vector<int> layers = {};
+    /// The composition name, e.g. `(Background) 37292 Chata - Remind`.
+    std::string name = "";
+    /// The osu! layer.
+    sdk::OsbLayer osb_layer = {};
+};
+
+/// The composition structure of a plan.
+struct ImportStructure {
+    /// The base name.
+    std::string base = "";
+    /// One group per non-empty osu! layer, back to front.
+    std::vector<ImportLayerGroup> groups = {};
+    /// The project bin the layer compositions live in, e.g. `<base> (Layers)`.
+    std::string layers_bin = "";
+    /// The main composition name, e.g. `(Main) <base>`.
+    std::string main = "";
+    /// Indices of the sample layers.
+    std::vector<int> samples = {};
+    /// The samples composition name, e.g. `(Samples) <base>`.
+    std::string samples_name = "";
+};
+
+/// A storyboard import plan: the layers a host materializes, in draw order, with the composition structure (one composition per osu! layer).
+struct ImportPlanModel {
+    /// The mapset audio, when requested.
+    std::optional<ImportAudio> audio;
+    /// The composition (base) name.
+    std::string composition = "";
+    /// The content duration in milliseconds.
+    double duration = 0.0;
+    /// The composition height.
+    double height = 0.0;
+    /// The planned layers.
+    std::vector<ImportPlanLayer> layers = {};
+    /// The composition structure.
+    ImportStructure structure = {};
+    /// The shift (ms) applied so no command is before 0; the audio starts here.
+    double time_offset = 0.0;
+    /// The composition width.
+    double width = 0.0;
+};
+
+/// Options for [`from_ae_project`].
+struct AeStoryboardOptions {
+    /// Prepended to each asset path (e.g. `sb/`).
+    std::optional<std::string> asset_prefix;
+    /// Removed from the start of each asset path when present (e.g. `assets/`).
+    std::optional<std::string> asset_strip_prefix;
+    /// Clip each sprite's commands to its layer's in/out points.
+    std::optional<bool> clip_to_layer;
+    /// Bake only the composition with this name (every composition when unset).
+    std::optional<std::string> composition;
+    /// The osu! layer for layers without an assigned one (`Background`).
+    std::optional<sdk::OsbLayer> default_layer;
+    /// Include layers that are not visible.
+    std::optional<bool> include_invisible;
+};
+
+/// One keyframe of an [`AeChannel`], in storyboard units.
+struct AeKeyframe {
+    /// The exact After Effects temporal ease of that segment, when known.
+    std::optional<sdk::CubicBezierEasing> bezier;
+    /// The named easing of the segment that starts at this keyframe.
+    std::optional<std::string> easing;
+    /// Whether the segment holds its value (no interpolation).
+    std::optional<bool> hold;
+    /// The text value (`#rrggbb` for colors), when the channel is not numeric.
+    std::optional<std::string> text;
+    /// The composition time in milliseconds.
+    double time = 0.0;
+    /// The keyframe value in storyboard units (pixels, scale factor, radians or opacity).
+    std::optional<double> value;
+};
+
+/// An animatable layer property axis (`position`/`x`, `opacity`, `fillColor`, ...).
+struct AeChannel {
+    /// The axis (`""`, `x`, `y` or `z`).
+    std::optional<std::string> axis;
+    /// The keyframes in time order; a static property has a single keyframe.
+    std::vector<AeKeyframe> keyframes = {};
+    /// The property (`anchorPoint`, `position`, `scale`, `rotation`, `opacity`, `fillColor`, `strokeColor`, or an After Effects match name).
+    std::string property = "";
+};
+
+/// A composition layer.
+struct AeLayer {
+    /// Whether the layer blends additively.
+    std::optional<bool> additive;
+    /// Whether the layer's audio is enabled.
+    std::optional<bool> audio_enabled;
+    /// Whether the layer's frames are auto-generated (written as an `Animation`).
+    std::optional<bool> auto_gen;
+    /// The raw After Effects blending-mode code (static projects only).
+    std::optional<int> blending_mode;
+    /// The animatable property axes.
+    std::optional<std::vector<AeChannel>> channels;
+    /// The composition out point in milliseconds.
+    double end_time = 0.0;
+    /// The source frame rate, for sequences.
+    std::optional<double> frame_rate;
+    /// The layer id (unique within the project).
+    int id = 0;
+    /// The 1-based layer index in its composition.
+    int index = 0;
+    /// The layer type.
+    std::string layer_type = "Composition";
+    /// The layer name.
+    std::string name = "";
+    /// The sprite origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The storyboard layer assigned to this layer, when one was assigned.
+    std::optional<sdk::OsbLayer> osb_layer;
+    /// The parent layer id.
+    std::optional<int> parent_id;
+    /// The source asset path (relative to the project), when known.
+    std::optional<std::string> path;
+    /// The source item id, when the layer draws one.
+    std::optional<int> source_id;
+    /// The composition in point in milliseconds.
+    double start_time = 0.0;
+    /// Whether the layer is a 3D layer.
+    std::optional<bool> three_d;
+    /// Whether the layer is visible (video enabled).
+    std::optional<bool> visible;
+};
+
+/// A project item: a folder, composition or footage.
+struct AeItem {
+    /// The duration in milliseconds (compositions and footage).
+    std::optional<double> duration;
+    /// The frame rate (compositions and footage).
+    std::optional<double> frame_rate;
+    /// The height in pixels (compositions and footage).
+    std::optional<int> height;
+    /// The project-wide item id.
+    int id = 0;
+    /// The item kind.
+    std::string kind = "folder";
+    /// The composition's layers, top to bottom.
+    std::optional<std::vector<AeLayer>> layers;
+    /// The item name.
+    std::string name = "";
+    /// The containing folder's id.
+    std::optional<int> parent_id;
+    /// Whether the footage is a solid.
+    std::optional<bool> solid;
+    /// The width in pixels (compositions and footage).
+    std::optional<int> width;
+};
+
+/// An After Effects project in storyboard units.
+struct AeProject {
+    /// Bits per channel (8, 16 or 32).
+    std::optional<int> bit_depth;
+    /// The expression engine (`javascript-1.0`/`extendscript`), when known.
+    std::optional<std::string> expression_engine;
+    /// Every item, depth-first; folders, compositions and footage.
+    std::vector<AeItem> items = {};
+};
+
 /// Where a font comes from. With neither `path` nor `family` the built-in 8x8 bitmap font is used.
 struct TextFont {
     /// An installed system font family or full name, e.g. `Arial` or `Segoe UI Bold`.
@@ -1096,6 +1470,50 @@ struct LoopSample {
     double time = 0.0;
     /// Sampled value.
     double value = 0.0;
+};
+
+/// A point in storyboard pixels.
+struct MaskPoint {
+    /// The x coordinate.
+    double x = 0.0;
+    /// The y coordinate.
+    double y = 0.0;
+};
+
+/// A mask region, in storyboard pixels.
+struct MaskModel {
+    /// When the mask stops applying (the sprite's end when omitted).
+    std::optional<double> end_time;
+    /// The edge softness in pixels, centred on the edge (AE mask feather).
+    std::optional<double> feather;
+    /// The height (`Rect`, `Ellipse`).
+    std::optional<double> height;
+    /// Show the outside of the shape instead of the inside.
+    std::optional<bool> inverted;
+    /// The shape.
+    std::optional<std::string> kind;
+    /// The polygon points (`Polygon`), or the ramp start and end (`AlphaRamp`).
+    std::optional<std::vector<MaskPoint>> points;
+    /// When the mask starts applying (the sprite's start when omitted).
+    std::optional<double> start_time;
+    /// The width (`Rect`, `Ellipse`).
+    std::optional<double> width;
+    /// The left edge (`Rect`, `Ellipse`).
+    std::optional<double> x;
+    /// The top edge (`Rect`, `Ellipse`).
+    std::optional<double> y;
+};
+
+/// Options for [`mask_sprite`].
+struct MaskOptions {
+    /// The sampling step in milliseconds (default `1000 / 30`).
+    std::optional<double> step;
+    /// How the sprite is tested.
+    std::optional<std::string> test;
+    /// The texture size in pixels, for [`MaskTest::Bounds`].
+    std::optional<MaskPoint> texture_size;
+    /// The opacity tolerance used to merge resampled fades (default `0.001`).
+    std::optional<double> tolerance;
 };
 
 /// A unit quaternion (`xyz` vector, `w` scalar), matching OpenTK.
@@ -1654,6 +2072,76 @@ struct ObjParseOptions {
     std::optional<std::string> up_axis;
 };
 
+/// A composition listed in the manifest.
+struct ProjectComposition {
+    /// The composition id.
+    std::optional<int> id;
+    /// The composition name.
+    std::optional<std::string> name;
+};
+
+/// Where the project exports to.
+struct ProjectTargets {
+    /// The `.osb` file.
+    std::optional<std::string> osb;
+    /// The `.osu` file.
+    std::optional<std::string> osu;
+};
+
+/// A project manifest.
+struct ProjectManifest {
+    /// The application versions that wrote the project.
+    std::optional<std::string> apps;
+    /// The asset folder.
+    std::optional<std::string> asset_root;
+    /// The project's compositions.
+    std::optional<std::vector<ProjectComposition>> compositions;
+    /// The project database file.
+    std::optional<std::string> db_file;
+    /// The export settings.
+    std::optional<std::string> export_settings;
+    /// When the project was last exported (ISO 8601).
+    std::optional<std::string> exported_at;
+    /// Adapter data, keyed by adapter id.
+    std::optional<std::string> extensions;
+    /// Top-level fields this model does not know, kept verbatim.
+    std::optional<std::string> extra;
+    /// The project name.
+    std::optional<std::string> project_name;
+    /// The manifest schema version.
+    std::optional<int> schema_version;
+    /// The project slug (also the archive's file name).
+    std::optional<std::string> slug;
+    /// The export targets.
+    std::optional<ProjectTargets> targets;
+};
+
+/// A file inside an archive.
+struct ArchiveEntry {
+    /// The file bytes.
+    std::vector<int> bytes = {};
+    /// The relative path inside the archive (forward slashes).
+    std::string path = "";
+};
+
+/// Options for [`plan_bakes`].
+struct BakePlanOptions {
+    /// The project asset folder the frames go to (`assets`).
+    std::optional<std::string> asset_root;
+    /// Bake 3D model layers instead of synthesizing them.
+    std::optional<bool> bake3d_models;
+    /// Only plan this composition (every composition when omitted).
+    std::optional<std::string> composition;
+    /// The frame format.
+    std::optional<std::string> format;
+    /// Render at this frame rate instead of the composition's.
+    std::optional<double> frame_rate;
+    /// Include hidden layers.
+    std::optional<bool> include_invisible;
+    /// The storyboard folder the frames are referenced from (`sb`).
+    std::optional<std::string> sb_prefix;
+};
+
 /// An 8-bit RGBA colour.
 struct RgbaColor {
     /// Alpha channel.
@@ -1752,6 +2240,46 @@ struct TimelineContextModel {
     std::optional<std::vector<Scene>> scenes;
     /// The timeline's start time in milliseconds.
     std::optional<double> start_time;
+};
+
+/// A composition the AeBrew entry selects through the AeToOsb data API.
+struct AeBrewComposition {
+    /// The composition id.
+    int id = 0;
+    /// The composition name.
+    std::string name = "";
+};
+
+/// Options for [`aebrew`].
+struct AeBrewScriptOptions {
+    /// The entry class name (`AeToOsb`).
+    std::optional<std::string> class_name;
+    /// The compositions to select.
+    std::optional<std::vector<AeBrewComposition>> compositions;
+    /// Emit a composition-selection region using the AeToOsb data API.
+    std::optional<bool> include_selection;
+    /// Emit the editable source files into `scriptslibrary/` (default `true`).
+    std::optional<bool> include_source;
+    /// The entry namespace (`AeBrewScripts`).
+    std::optional<std::string> namespace_;
+    /// The source class name (`AeToOsbSource`).
+    std::optional<std::string> source_class_name;
+    /// The source namespace (`AeToOsbCore.Generated`).
+    std::optional<std::string> source_namespace;
+};
+
+/// Options for [`storybrew`].
+struct StorybrewScriptOptions {
+    /// The entry class name (`AeToOsb`).
+    std::optional<std::string> class_name;
+    /// Emit the editable source files (default `true`).
+    std::optional<bool> include_source;
+    /// The entry namespace (`StorybrewScripts`).
+    std::optional<std::string> namespace_;
+    /// The source class name (`AeToOsbSource`).
+    std::optional<std::string> source_class_name;
+    /// The source namespace (`AeToOsbCore.Generated`).
+    std::optional<std::string> source_namespace;
 };
 
 /// A bitmap glyph atlas keyed by character.

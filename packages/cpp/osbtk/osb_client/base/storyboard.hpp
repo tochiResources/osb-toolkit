@@ -15,6 +15,35 @@ namespace osbtk::osb_client {
 
 namespace detail {
 
+/// The abstract stateless osb_client `Mask` base client.
+class MaskBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~MaskBase() = 0;
+    /// Mask every sprite of a storyboard layer.
+    static Json layer(const MaskLayerOptions& options);
+
+    /// Mask every sprite of a storyboard layer.
+    static Json layer(Storyboard storyboard, std::string layer, MaskModel mask);
+
+    /// Mask every sprite of a storyboard layer.
+    static Json layer(Storyboard storyboard, std::string layer, MaskModel mask, MaskLayerOptions positional_options);
+
+    /// Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+    static Json sprite(const MaskSpriteOptions& options);
+
+    /// Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+    static Json sprite(StoryboardSprite sprite, MaskModel mask);
+
+    /// Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+    static Json sprite(StoryboardSprite sprite, MaskModel mask, MaskSpriteOptions positional_options);
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline MaskBase::~MaskBase() = default;
+
 /// The abstract osb_client `StoryboardObjectGenerator` base client.
 class StoryboardObjectGeneratorBase {
 public:

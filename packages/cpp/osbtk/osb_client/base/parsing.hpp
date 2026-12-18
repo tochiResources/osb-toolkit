@@ -59,6 +59,12 @@ public:
     /// Parse binary or text STL mesh data into a 3D mesh node.
     static Json parse_stl(std::vector<int> bytes, ParseBytesOptions positional_options);
 
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    static Json parse_storyboard(const TextRequestOptions& options);
+
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_storyboard(T&& value);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }

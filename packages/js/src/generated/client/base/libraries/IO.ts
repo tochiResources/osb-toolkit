@@ -7,10 +7,11 @@ import type { IoListResult } from '../../../models/api/io/IoListResult';
 import type { IoReadResult } from '../../../models/api/io/IoReadResult';
 import type { IoWriteResult } from '../../../models/api/io/IoWriteResult';
 import type { IoWriteTextResult } from '../../../models/api/io/IoWriteTextResult';
+import type { OsbLayer } from '../../../models/core/OsbLayer';
 import type { OszManifest } from '../../../models/beatmap/OszManifest';
 import type { Storyboard } from '../../../models/storyboard/Storyboard';
-import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, IoTransferOptions, IoWriteOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../options';
-import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isIoTransferOptions, isIoWriteOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../options';
+import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoTransferOptions, IoWriteOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../options';
+import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isInjectOsuEventsOptions, isIoTransferOptions, isIoWriteOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../options';
 
 /**
  * The stateless osbClient `IO` base client.
@@ -443,6 +444,67 @@ export abstract class IO {
                   throw new TypeError(`importOsz: unsupported arguments`);
               })();
         return new IOAPI(this.configuration).importOsz(options);
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static async injectOsuEvents(osu: string, storyboard: Storyboard): Promise<string>;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static async injectOsuEvents(osu: string, storyboard: Storyboard, layers: OsbLayer[]): Promise<string>;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     * @param options The remaining options (`exportSettings`).
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static async injectOsuEvents(osu: string, storyboard: Storyboard, layers: OsbLayer[], options?: Omit<InjectOsuEventsOptions, 'osu' | 'storyboard' | 'layers'>): Promise<string>;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param options `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static async injectOsuEvents(options: InjectOsuEventsOptions): Promise<string>;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param options `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static async injectOsuEvents(...args: unknown[]): Promise<string> {
+        const options: InjectOsuEventsOptions =
+            args.length === 1 && isInjectOsuEventsOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ osu: args[0], storyboard: args[1] } as InjectOsuEventsOptions)
+            : args.length === 3
+            ? ({ osu: args[0], storyboard: args[1], layers: args[2] } as InjectOsuEventsOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), osu: args[0], storyboard: args[1], layers: args[2] } as InjectOsuEventsOptions)
+            : (() => {
+                  throw new TypeError(`injectOsuEvents: unsupported arguments`);
+              })();
+        return (await new IOAPI(this.configuration).injectOsuEvents(options)).value;
     }
 
     /**

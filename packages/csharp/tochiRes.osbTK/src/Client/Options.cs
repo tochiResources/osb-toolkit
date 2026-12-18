@@ -6,6 +6,154 @@ using tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client;
 
 /// <summary>
+/// `Adapter.get` / `Adapter.unregister`.
+/// </summary>
+public sealed class AdapterIdOptions
+{
+    /// <summary>
+    /// The adapter id.
+    /// </summary>
+    public string Id { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AdapterIdOptions.
+    /// </summary>
+    public AdapterIdOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AdapterIdOptions with positional values.
+    /// </summary>
+    public AdapterIdOptions(string Id)
+    {
+        this.Id = Id;
+    }
+}
+
+/// <summary>
+/// `Adapter.register`.
+/// </summary>
+public sealed class AdapterRegisterOptions
+{
+    /// <summary>
+    /// The adapter to register.
+    /// </summary>
+    public AdapterDescriptor Adapter { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AdapterRegisterOptions.
+    /// </summary>
+    public AdapterRegisterOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AdapterRegisterOptions with positional values.
+    /// </summary>
+    public AdapterRegisterOptions(AdapterDescriptor Adapter)
+    {
+        this.Adapter = Adapter;
+    }
+}
+
+/// <summary>
+/// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
+/// </summary>
+public sealed class AeParseAepOptions
+{
+    /// <summary>
+    /// The `.aep` file bytes.
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// The `.aep` file path (used when `bytes` is empty).
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepOptions.
+    /// </summary>
+    public AeParseAepOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepOptions with positional values.
+    /// </summary>
+    public AeParseAepOptions(List<int> Bytes)
+    {
+        this.Bytes = Bytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepOptions with positional values.
+    /// </summary>
+    public AeParseAepOptions(List<int> Bytes, string Path)
+    {
+        this.Bytes = Bytes;
+        this.Path = Path;
+    }
+}
+
+/// <summary>
+/// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
+/// </summary>
+public sealed class AeParseAepxOptions
+{
+    /// <summary>
+    /// The `.aepx` file path (used when `text` is absent).
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The `.aepx` document text.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepxOptions.
+    /// </summary>
+    public AeParseAepxOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepxOptions with positional values.
+    /// </summary>
+    public AeParseAepxOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseAepxOptions with positional values.
+    /// </summary>
+    public AeParseAepxOptions(string Path, string Text)
+    {
+        this.Path = Path;
+        this.Text = Text;
+    }
+}
+
+/// <summary>
+/// `AfterEffects.parseLive`: the live-extraction rows of a project database.
+/// </summary>
+public sealed class AeParseLiveOptions
+{
+    /// <summary>
+    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    /// </summary>
+    public AeLiveSnapshot Snapshot { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseLiveOptions.
+    /// </summary>
+    public AeParseLiveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AeParseLiveOptions with positional values.
+    /// </summary>
+    public AeParseLiveOptions(AeLiveSnapshot Snapshot)
+    {
+        this.Snapshot = Snapshot;
+    }
+}
+
+/// <summary>
 /// Set a 2D animation's static configuration.
 /// </summary>
 public sealed class Animation2dConfigureOptions
@@ -665,6 +813,104 @@ public sealed class ArcOptions
         this.StartAngle = StartAngle;
         this.SweepAngle = SweepAngle;
         this.Count = Count;
+    }
+}
+
+/// <summary>
+/// `Assets.copyPlan`.
+/// </summary>
+public sealed class AssetCopyPlanOptions
+{
+    /// <summary>
+    /// The manifest entries.
+    /// </summary>
+    public List<AssetManifestEntry> Entries { get; set; }
+
+    /// <summary>
+    /// The absolute mapset root.
+    /// </summary>
+    public string MapsetRoot { get; set; }
+
+    /// <summary>
+    /// The absolute project root.
+    /// </summary>
+    public string ProjectRoot { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AssetCopyPlanOptions.
+    /// </summary>
+    public AssetCopyPlanOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AssetCopyPlanOptions with positional values.
+    /// </summary>
+    public AssetCopyPlanOptions(List<AssetManifestEntry> Entries, string ProjectRoot, string MapsetRoot)
+    {
+        this.Entries = Entries;
+        this.ProjectRoot = ProjectRoot;
+        this.MapsetRoot = MapsetRoot;
+    }
+}
+
+/// <summary>
+/// `Assets.copy`.
+/// </summary>
+public sealed class AssetCopyOptions
+{
+    /// <summary>
+    /// The copies to run (from `Assets.copyPlan`).
+    /// </summary>
+    public List<AssetCopyEntry> Entries { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AssetCopyOptions.
+    /// </summary>
+    public AssetCopyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AssetCopyOptions with positional values.
+    /// </summary>
+    public AssetCopyOptions(List<AssetCopyEntry> Entries)
+    {
+        this.Entries = Entries;
+    }
+}
+
+/// <summary>
+/// `Assets.manifest`.
+/// </summary>
+public sealed class AssetManifestOptions
+{
+    /// <summary>
+    /// The project assets.
+    /// </summary>
+    public List<AssetSource> Assets { get; set; }
+
+    /// <summary>
+    /// The storyboard folder inside the mapset (`sb/` by default).
+    /// </summary>
+    public string SbPrefix { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of AssetManifestOptions.
+    /// </summary>
+    public AssetManifestOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of AssetManifestOptions with positional values.
+    /// </summary>
+    public AssetManifestOptions(List<AssetSource> Assets)
+    {
+        this.Assets = Assets;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of AssetManifestOptions with positional values.
+    /// </summary>
+    public AssetManifestOptions(List<AssetSource> Assets, string SbPrefix)
+    {
+        this.Assets = Assets;
+        this.SbPrefix = SbPrefix;
     }
 }
 
@@ -9971,6 +10217,189 @@ public sealed class ImageResizeOptions
 }
 
 /// <summary>
+/// `ImportPlan.baseName`.
+/// </summary>
+public sealed class ImportPlanBaseNameOptions
+{
+    /// <summary>
+    /// The beatmap artist.
+    /// </summary>
+    public string Artist { get; set; }
+
+    /// <summary>
+    /// The mapset folder name (e.g. `37292 Chata - Remind`).
+    /// </summary>
+    public string Mapset { get; set; }
+
+    /// <summary>
+    /// The beatmap title.
+    /// </summary>
+    public string Title { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanBaseNameOptions.
+    /// </summary>
+    public ImportPlanBaseNameOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanBaseNameOptions with positional values.
+    /// </summary>
+    public ImportPlanBaseNameOptions(string Mapset)
+    {
+        this.Mapset = Mapset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanBaseNameOptions with positional values.
+    /// </summary>
+    public ImportPlanBaseNameOptions(string Mapset, string Artist)
+    {
+        this.Mapset = Mapset;
+        this.Artist = Artist;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanBaseNameOptions with positional values.
+    /// </summary>
+    public ImportPlanBaseNameOptions(string Mapset, string Artist, string Title)
+    {
+        this.Mapset = Mapset;
+        this.Artist = Artist;
+        this.Title = Title;
+    }
+}
+
+/// <summary>
+/// `ImportPlan.create`.
+/// </summary>
+public sealed class ImportPlanCreateOptions
+{
+    /// <summary>
+    /// The plan options.
+    /// </summary>
+    public ImportPlanOptions Options { get; set; }
+
+    /// <summary>
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanCreateOptions.
+    /// </summary>
+    public ImportPlanCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanCreateOptions with positional values.
+    /// </summary>
+    public ImportPlanCreateOptions(Storyboard Storyboard)
+    {
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanCreateOptions with positional values.
+    /// </summary>
+    public ImportPlanCreateOptions(Storyboard Storyboard, ImportPlanOptions Options)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+    }
+}
+
+/// <summary>
+/// `ImportPlan.estimate`.
+/// </summary>
+public sealed class ImportPlanEstimateOptions
+{
+    /// <summary>
+    /// At most this many layers per composition (`0`/absent = no cap).
+    /// </summary>
+    public int? MaxLayersPerComp { get; set; }
+
+    /// <summary>
+    /// The plan to estimate.
+    /// </summary>
+    public ImportPlan Plan { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanEstimateOptions.
+    /// </summary>
+    public ImportPlanEstimateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanEstimateOptions with positional values.
+    /// </summary>
+    public ImportPlanEstimateOptions(ImportPlan Plan)
+    {
+        this.Plan = Plan;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanEstimateOptions with positional values.
+    /// </summary>
+    public ImportPlanEstimateOptions(ImportPlan Plan, int? MaxLayersPerComp)
+    {
+        this.Plan = Plan;
+        this.MaxLayersPerComp = MaxLayersPerComp;
+    }
+}
+
+/// <summary>
+/// `ImportPlan.fromAeProject`.
+/// </summary>
+public sealed class ImportPlanFromAeProjectOptions
+{
+    /// <summary>
+    /// Generate options applied to the layers' keyframes before baking: per-kind
+    /// sampling, kind filters, easing intensities, offsets and loops.
+    /// </summary>
+    public GenerateOptions Generate { get; set; }
+
+    /// <summary>
+    /// The baking options.
+    /// </summary>
+    public AeStoryboardOptions Options { get; set; }
+
+    /// <summary>
+    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions with positional values.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions(AeProject Project)
+    {
+        this.Project = Project;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions with positional values.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions(AeProject Project, AeStoryboardOptions Options)
+    {
+        this.Project = Project;
+        this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ImportPlanFromAeProjectOptions with positional values.
+    /// </summary>
+    public ImportPlanFromAeProjectOptions(AeProject Project, AeStoryboardOptions Options, GenerateOptions Generate)
+    {
+        this.Project = Project;
+        this.Options = Options;
+        this.Generate = Generate;
+    }
+}
+
+/// <summary>
 /// Whether a rotated sprite's bounding box intersects the widescreen
 /// storyboard area.
 /// </summary>
@@ -10010,6 +10439,68 @@ public sealed class InScreenBoundsOptions
         this.Size = Size;
         this.Rotation = Rotation;
         this.Origin = Origin;
+    }
+}
+
+/// <summary>
+/// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+/// </summary>
+public sealed class InjectOsuEventsOptions
+{
+    /// <summary>
+    /// Optional writer/export settings.
+    /// </summary>
+    public ExportSettings ExportSettings { get; set; }
+
+    /// <summary>
+    /// Only the objects on these osu! layers (difficulty-specific layers); every
+    /// layer when empty.
+    /// </summary>
+    public List<OsbLayer> Layers { get; set; }
+
+    /// <summary>
+    /// The `.osu` file text.
+    /// </summary>
+    public string Osu { get; set; }
+
+    /// <summary>
+    /// The storyboard whose events are written.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of InjectOsuEventsOptions.
+    /// </summary>
+    public InjectOsuEventsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of InjectOsuEventsOptions with positional values.
+    /// </summary>
+    public InjectOsuEventsOptions(string Osu, Storyboard Storyboard)
+    {
+        this.Osu = Osu;
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of InjectOsuEventsOptions with positional values.
+    /// </summary>
+    public InjectOsuEventsOptions(string Osu, Storyboard Storyboard, List<OsbLayer> Layers)
+    {
+        this.Osu = Osu;
+        this.Storyboard = Storyboard;
+        this.Layers = Layers;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of InjectOsuEventsOptions with positional values.
+    /// </summary>
+    public InjectOsuEventsOptions(string Osu, Storyboard Storyboard, List<OsbLayer> Layers, ExportSettings ExportSettings)
+    {
+        this.Osu = Osu;
+        this.Storyboard = Storyboard;
+        this.Layers = Layers;
+        this.ExportSettings = ExportSettings;
     }
 }
 
@@ -14661,6 +15152,103 @@ public sealed class LoopDetectOptions
         this.MinPeriod = MinPeriod;
         this.MaxPeriod = MaxPeriod;
         this.Tolerance = Tolerance;
+    }
+}
+
+/// <summary>
+/// `Mask.layer`.
+/// </summary>
+public sealed class MaskLayerOptions
+{
+    /// <summary>
+    /// The identifier of the layer whose sprites are masked.
+    /// </summary>
+    public string Layer { get; set; }
+
+    /// <summary>
+    /// The mask.
+    /// </summary>
+    public Mask Mask { get; set; }
+
+    /// <summary>
+    /// The masking options.
+    /// </summary>
+    public MaskOptions Options { get; set; }
+
+    /// <summary>
+    /// The storyboard.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MaskLayerOptions.
+    /// </summary>
+    public MaskLayerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MaskLayerOptions with positional values.
+    /// </summary>
+    public MaskLayerOptions(Storyboard Storyboard, string Layer, Mask Mask)
+    {
+        this.Storyboard = Storyboard;
+        this.Layer = Layer;
+        this.Mask = Mask;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of MaskLayerOptions with positional values.
+    /// </summary>
+    public MaskLayerOptions(Storyboard Storyboard, string Layer, Mask Mask, MaskOptions Options)
+    {
+        this.Storyboard = Storyboard;
+        this.Layer = Layer;
+        this.Mask = Mask;
+        this.Options = Options;
+    }
+}
+
+/// <summary>
+/// `Mask.sprite`.
+/// </summary>
+public sealed class MaskSpriteOptions
+{
+    /// <summary>
+    /// The mask.
+    /// </summary>
+    public Mask Mask { get; set; }
+
+    /// <summary>
+    /// The masking options.
+    /// </summary>
+    public MaskOptions Options { get; set; }
+
+    /// <summary>
+    /// The sprite to mask.
+    /// </summary>
+    public StoryboardSprite Sprite { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MaskSpriteOptions.
+    /// </summary>
+    public MaskSpriteOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MaskSpriteOptions with positional values.
+    /// </summary>
+    public MaskSpriteOptions(StoryboardSprite Sprite, Mask Mask)
+    {
+        this.Sprite = Sprite;
+        this.Mask = Mask;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of MaskSpriteOptions with positional values.
+    /// </summary>
+    public MaskSpriteOptions(StoryboardSprite Sprite, Mask Mask, MaskOptions Options)
+    {
+        this.Sprite = Sprite;
+        this.Mask = Mask;
+        this.Options = Options;
     }
 }
 
@@ -21212,6 +21800,322 @@ public sealed class PathOptions
 }
 
 /// <summary>
+/// An archive's bytes.
+/// </summary>
+public sealed class ProjectBytesOptions
+{
+    /// <summary>
+    /// The archive bytes.
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectBytesOptions.
+    /// </summary>
+    public ProjectBytesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectBytesOptions with positional values.
+    /// </summary>
+    public ProjectBytesOptions(List<int> Bytes)
+    {
+        this.Bytes = Bytes;
+    }
+}
+
+/// <summary>
+/// A project folder.
+/// </summary>
+public sealed class ProjectFolderOptions
+{
+    /// <summary>
+    /// The manifest file name (`osbp.yaml` by default).
+    /// </summary>
+    public string ManifestFile { get; set; }
+
+    /// <summary>
+    /// The project root.
+    /// </summary>
+    public string Root { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectFolderOptions.
+    /// </summary>
+    public ProjectFolderOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectFolderOptions with positional values.
+    /// </summary>
+    public ProjectFolderOptions(string Root)
+    {
+        this.Root = Root;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectFolderOptions with positional values.
+    /// </summary>
+    public ProjectFolderOptions(string Root, string ManifestFile)
+    {
+        this.Root = Root;
+        this.ManifestFile = ManifestFile;
+    }
+}
+
+/// <summary>
+/// A manifest.
+/// </summary>
+public sealed class ProjectManifestOptions
+{
+    /// <summary>
+    /// The manifest.
+    /// </summary>
+    public ProjectManifest Manifest { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectManifestOptions.
+    /// </summary>
+    public ProjectManifestOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectManifestOptions with positional values.
+    /// </summary>
+    public ProjectManifestOptions(ProjectManifest Manifest)
+    {
+        this.Manifest = Manifest;
+    }
+}
+
+/// <summary>
+/// `Project.packFolder`.
+/// </summary>
+public sealed class ProjectPackFolderOptions
+{
+    /// <summary>
+    /// Extra files (e.g. the After Effects project), replacing collected files
+    /// with the same path.
+    /// </summary>
+    public List<ArchiveEntry> ExtraEntries { get; set; }
+
+    /// <summary>
+    /// The gzip level (0-9, default 6).
+    /// </summary>
+    public int? Level { get; set; }
+
+    /// <summary>
+    /// The manifest file name (`osbp.yaml` by default).
+    /// </summary>
+    public string ManifestFile { get; set; }
+
+    /// <summary>
+    /// Write the archive to this file instead of returning its bytes.
+    /// </summary>
+    public string Output { get; set; }
+
+    /// <summary>
+    /// The project root.
+    /// </summary>
+    public string Root { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions.
+    /// </summary>
+    public ProjectPackFolderOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root)
+    {
+        this.Root = Root;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries)
+    {
+        this.Root = Root;
+        this.ExtraEntries = ExtraEntries;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level)
+    {
+        this.Root = Root;
+        this.ExtraEntries = ExtraEntries;
+        this.Level = Level;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level, string ManifestFile)
+    {
+        this.Root = Root;
+        this.ExtraEntries = ExtraEntries;
+        this.Level = Level;
+        this.ManifestFile = ManifestFile;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackFolderOptions with positional values.
+    /// </summary>
+    public ProjectPackFolderOptions(string Root, List<ArchiveEntry> ExtraEntries, int? Level, string ManifestFile, string Output)
+    {
+        this.Root = Root;
+        this.ExtraEntries = ExtraEntries;
+        this.Level = Level;
+        this.ManifestFile = ManifestFile;
+        this.Output = Output;
+    }
+}
+
+/// <summary>
+/// `Project.pack`: archive entries.
+/// </summary>
+public sealed class ProjectPackOptions
+{
+    /// <summary>
+    /// The files to archive.
+    /// </summary>
+    public List<ArchiveEntry> Entries { get; set; }
+
+    /// <summary>
+    /// The gzip level (0-9, default 6).
+    /// </summary>
+    public int? Level { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackOptions.
+    /// </summary>
+    public ProjectPackOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackOptions with positional values.
+    /// </summary>
+    public ProjectPackOptions(List<ArchiveEntry> Entries)
+    {
+        this.Entries = Entries;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectPackOptions with positional values.
+    /// </summary>
+    public ProjectPackOptions(List<ArchiveEntry> Entries, int? Level)
+    {
+        this.Entries = Entries;
+        this.Level = Level;
+    }
+}
+
+/// <summary>
+/// `Project.setExtension`.
+/// </summary>
+public sealed class ProjectSetExtensionOptions
+{
+    /// <summary>
+    /// The adapter id.
+    /// </summary>
+    public string AdapterId { get; set; }
+
+    /// <summary>
+    /// The manifest.
+    /// </summary>
+    public ProjectManifest Manifest { get; set; }
+
+    /// <summary>
+    /// The adapter's data (`null` removes it).
+    /// </summary>
+    public object Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectSetExtensionOptions.
+    /// </summary>
+    public ProjectSetExtensionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectSetExtensionOptions with positional values.
+    /// </summary>
+    public ProjectSetExtensionOptions(ProjectManifest Manifest, string AdapterId, object Value)
+    {
+        this.Manifest = Manifest;
+        this.AdapterId = AdapterId;
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// `Project.unpackFolder`.
+/// </summary>
+public sealed class ProjectUnpackFolderOptions
+{
+    /// <summary>
+    /// The archive bytes (used when `path` is absent).
+    /// </summary>
+    public List<int> Bytes { get; set; }
+
+    /// <summary>
+    /// The manifest file name (`osbp.yaml` by default).
+    /// </summary>
+    public string ManifestFile { get; set; }
+
+    /// <summary>
+    /// The archive file.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The folder to extract into.
+    /// </summary>
+    public string Target { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectUnpackFolderOptions.
+    /// </summary>
+    public ProjectUnpackFolderOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectUnpackFolderOptions with positional values.
+    /// </summary>
+    public ProjectUnpackFolderOptions(string Target)
+    {
+        this.Target = Target;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectUnpackFolderOptions with positional values.
+    /// </summary>
+    public ProjectUnpackFolderOptions(string Target, List<int> Bytes)
+    {
+        this.Target = Target;
+        this.Bytes = Bytes;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectUnpackFolderOptions with positional values.
+    /// </summary>
+    public ProjectUnpackFolderOptions(string Target, List<int> Bytes, string ManifestFile)
+    {
+        this.Target = Target;
+        this.Bytes = Bytes;
+        this.ManifestFile = ManifestFile;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ProjectUnpackFolderOptions with positional values.
+    /// </summary>
+    public ProjectUnpackFolderOptions(string Target, List<int> Bytes, string ManifestFile, string Path)
+    {
+        this.Target = Target;
+        this.Bytes = Bytes;
+        this.ManifestFile = ManifestFile;
+        this.Path = Path;
+    }
+}
+
+/// <summary>
 /// Return the conjugate of a quaternion.
 /// </summary>
 public sealed class QuaternionConjugateOptions
@@ -21580,6 +22484,44 @@ public sealed class RandomSeedOptions
     public RandomSeedOptions(int Seed)
     {
         this.Seed = Seed;
+    }
+}
+
+/// <summary>
+/// `Render.planBakes`.
+/// </summary>
+public sealed class RenderPlanBakesOptions
+{
+    /// <summary>
+    /// The planning options.
+    /// </summary>
+    public BakePlanOptions Options { get; set; }
+
+    /// <summary>
+    /// The After Effects project.
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of RenderPlanBakesOptions.
+    /// </summary>
+    public RenderPlanBakesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of RenderPlanBakesOptions with positional values.
+    /// </summary>
+    public RenderPlanBakesOptions(AeProject Project)
+    {
+        this.Project = Project;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of RenderPlanBakesOptions with positional values.
+    /// </summary>
+    public RenderPlanBakesOptions(AeProject Project, BakePlanOptions Options)
+    {
+        this.Project = Project;
+        this.Options = Options;
     }
 }
 
@@ -24269,6 +25211,232 @@ public sealed class SceneTargetOptions
         this.Name = Name;
         this.Scene = Scene;
         this.Scene3d = Scene3d;
+    }
+}
+
+/// <summary>
+/// `Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.
+/// </summary>
+public sealed class ScriptgenAeBrewOptions
+{
+    /// <summary>
+    /// The baking options for `project`.
+    /// </summary>
+    public AeStoryboardOptions Bake { get; set; }
+
+    /// <summary>
+    /// Generate options applied to `project`'s keyframes before baking.
+    /// </summary>
+    public GenerateOptions Generate { get; set; }
+
+    /// <summary>
+    /// The script options.
+    /// </summary>
+    public AeBrewScriptOptions Options { get; set; }
+
+    /// <summary>
+    /// The After Effects project to bake (used when `storyboard` is omitted).
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// The storyboard to mirror.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions.
+    /// </summary>
+    public ScriptgenAeBrewOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions with positional values.
+    /// </summary>
+    public ScriptgenAeBrewOptions(Storyboard Storyboard)
+    {
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions with positional values.
+    /// </summary>
+    public ScriptgenAeBrewOptions(Storyboard Storyboard, AeBrewScriptOptions Options)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions with positional values.
+    /// </summary>
+    public ScriptgenAeBrewOptions(Storyboard Storyboard, AeBrewScriptOptions Options, AeStoryboardOptions Bake)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions with positional values.
+    /// </summary>
+    public ScriptgenAeBrewOptions(Storyboard Storyboard, AeBrewScriptOptions Options, AeStoryboardOptions Bake, GenerateOptions Generate)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+        this.Generate = Generate;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenAeBrewOptions with positional values.
+    /// </summary>
+    public ScriptgenAeBrewOptions(Storyboard Storyboard, AeBrewScriptOptions Options, AeStoryboardOptions Bake, GenerateOptions Generate, AeProject Project)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+        this.Generate = Generate;
+        this.Project = Project;
+    }
+}
+
+/// <summary>
+/// `Scriptgen.sdk`.
+/// </summary>
+public sealed class ScriptgenSdkOptions
+{
+    /// <summary>
+    /// The language to emit.
+    /// </summary>
+    public SdkLanguage? Language { get; set; }
+
+    /// <summary>
+    /// The module (class/constant) name (`AeProject` by default).
+    /// </summary>
+    public string Module { get; set; }
+
+    /// <summary>
+    /// The After Effects project.
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenSdkOptions.
+    /// </summary>
+    public ScriptgenSdkOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenSdkOptions with positional values.
+    /// </summary>
+    public ScriptgenSdkOptions(AeProject Project)
+    {
+        this.Project = Project;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenSdkOptions with positional values.
+    /// </summary>
+    public ScriptgenSdkOptions(AeProject Project, SdkLanguage? Language)
+    {
+        this.Project = Project;
+        this.Language = Language;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenSdkOptions with positional values.
+    /// </summary>
+    public ScriptgenSdkOptions(AeProject Project, SdkLanguage? Language, string Module)
+    {
+        this.Project = Project;
+        this.Language = Language;
+        this.Module = Module;
+    }
+}
+
+/// <summary>
+/// `Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`
+/// composition) or from baking `project` (one source file per composition).
+/// </summary>
+public sealed class ScriptgenStorybrewOptions
+{
+    /// <summary>
+    /// The baking options for `project`.
+    /// </summary>
+    public AeStoryboardOptions Bake { get; set; }
+
+    /// <summary>
+    /// Generate options applied to `project`'s keyframes before baking.
+    /// </summary>
+    public GenerateOptions Generate { get; set; }
+
+    /// <summary>
+    /// The script options.
+    /// </summary>
+    public StorybrewScriptOptions Options { get; set; }
+
+    /// <summary>
+    /// The After Effects project to bake (used when `storyboard` is omitted).
+    /// </summary>
+    public AeProject Project { get; set; }
+
+    /// <summary>
+    /// The storyboard to mirror.
+    /// </summary>
+    public Storyboard Storyboard { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions.
+    /// </summary>
+    public ScriptgenStorybrewOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions with positional values.
+    /// </summary>
+    public ScriptgenStorybrewOptions(Storyboard Storyboard)
+    {
+        this.Storyboard = Storyboard;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions with positional values.
+    /// </summary>
+    public ScriptgenStorybrewOptions(Storyboard Storyboard, StorybrewScriptOptions Options)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions with positional values.
+    /// </summary>
+    public ScriptgenStorybrewOptions(Storyboard Storyboard, StorybrewScriptOptions Options, AeStoryboardOptions Bake)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions with positional values.
+    /// </summary>
+    public ScriptgenStorybrewOptions(Storyboard Storyboard, StorybrewScriptOptions Options, AeStoryboardOptions Bake, GenerateOptions Generate)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+        this.Generate = Generate;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ScriptgenStorybrewOptions with positional values.
+    /// </summary>
+    public ScriptgenStorybrewOptions(Storyboard Storyboard, StorybrewScriptOptions Options, AeStoryboardOptions Bake, GenerateOptions Generate, AeProject Project)
+    {
+        this.Storyboard = Storyboard;
+        this.Options = Options;
+        this.Bake = Bake;
+        this.Generate = Generate;
+        this.Project = Project;
     }
 }
 

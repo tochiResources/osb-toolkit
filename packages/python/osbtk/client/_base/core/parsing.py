@@ -9,6 +9,7 @@ from osbtk.models.parsing.obj_parse_options import ObjParseOptions
 from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
 from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
+from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.api.text.text_request import TextRequest
 from osbtk.client.options import ParseBytesOptions, ParseObjOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -247,3 +248,39 @@ class Parsing(ABC):
         """
         options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
         return ParsingAPI(cls._configuration()).parse_stl(ParseBytesRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def parse_storyboard(cls, text: str) -> Storyboard:
+        """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+
+        Args:
+            text: The text payload.
+
+        Returns:
+            The parsed storyboard
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_storyboard(cls, options: TextRequestOptions) -> Storyboard:
+        """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+
+        Args:
+            options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
+
+        Returns:
+            The parsed storyboard
+        """
+        ...
+
+    @classmethod
+    def parse_storyboard(cls, *args: object, **kwargs: object) -> Storyboard:
+        """Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+
+        Returns:
+            The parsed storyboard
+        """
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
+        return ParsingAPI(cls._configuration()).parse_storyboard(TextRequest(**to_kwargs(options)))

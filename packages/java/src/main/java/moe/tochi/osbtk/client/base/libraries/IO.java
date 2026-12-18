@@ -11,6 +11,7 @@ import moe.tochi.osbtk.model.ExportOsuRequest;
 import moe.tochi.osbtk.model.ExportOsuResult;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.ExportStoryboardRequest;
+import moe.tochi.osbtk.model.InjectOsuEventsRequest;
 import moe.tochi.osbtk.model.IoListResult;
 import moe.tochi.osbtk.model.IoReadResult;
 import moe.tochi.osbtk.model.IoTransferRequest;
@@ -18,6 +19,7 @@ import moe.tochi.osbtk.model.IoWriteRequest;
 import moe.tochi.osbtk.model.IoWriteResult;
 import moe.tochi.osbtk.model.IoWriteTextRequest;
 import moe.tochi.osbtk.model.IoWriteTextResult;
+import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OszExportRequest;
 import moe.tochi.osbtk.model.OszImportRequest;
 import moe.tochi.osbtk.model.OszManifest;
@@ -26,6 +28,7 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.client.ExportOsbOptions;
 import moe.tochi.osbtk.client.ExportOsuOptions;
 import moe.tochi.osbtk.client.ExportStoryboardOptions;
+import moe.tochi.osbtk.client.InjectOsuEventsOptions;
 import moe.tochi.osbtk.client.IoTransferOptions;
 import moe.tochi.osbtk.client.IoWriteOptions;
 import moe.tochi.osbtk.client.IoWriteTextOptions;
@@ -332,6 +335,60 @@ public abstract class IO {
         return new IOAPI(configuration()).importOsz(new OszImportRequest()
             .outputDir(options.outputDir)
             .path(options.path));
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     *
+     * @return The `.osu` text with the storyboard events
+     */
+    public static String injectOsuEvents(String osu, Storyboard storyboard) throws ApiException {
+        return injectOsuEvents(InjectOsuEventsOptions.builder().osu(osu).storyboard(storyboard).build());
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     *
+     * @return The `.osu` text with the storyboard events
+     */
+    public static String injectOsuEvents(String osu, Storyboard storyboard, List<OsbLayer> layers) throws ApiException {
+        return injectOsuEvents(InjectOsuEventsOptions.builder().osu(osu).storyboard(storyboard).layers(layers).build());
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `.osu` text with the storyboard events
+     */
+    public static String injectOsuEvents(String osu, Storyboard storyboard, List<OsbLayer> layers, InjectOsuEventsOptions.Builder options) throws ApiException {
+        return injectOsuEvents(options.osu(osu).storyboard(storyboard).layers(layers).build());
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * @param options `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+     *
+     * @return The `.osu` text with the storyboard events
+     */
+    public static String injectOsuEvents(InjectOsuEventsOptions options) throws ApiException {
+        return new IOAPI(configuration()).injectOsuEvents(new InjectOsuEventsRequest()
+            .exportSettings(options.exportSettings)
+            .layers(options.layers)
+            .osu(options.osu)
+            .storyboard(options.storyboard)).getValue();
     }
 
     /**

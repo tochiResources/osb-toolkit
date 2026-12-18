@@ -485,6 +485,58 @@ inline std::string json(const GenerateOptions& value) {
     return body;
 }
 
+inline std::string json(const MaskPoint& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MaskModel& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.feather) add("feather", sdk::detail::number(*value.feather));
+    if (value.height) add("height", sdk::detail::number(*value.height));
+    if (value.inverted) add("inverted", (*value.inverted ? "true" : "false"));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.points) add("points", json(*value.points));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    if (value.width) add("width", sdk::detail::number(*value.width));
+    if (value.x) add("x", sdk::detail::number(*value.x));
+    if (value.y) add("y", sdk::detail::number(*value.y));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MaskOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.step) add("step", sdk::detail::number(*value.step));
+    if (value.test) add("test", sdk::detail::quote(*value.test));
+    if (value.texture_size) add("textureSize", json(*value.texture_size));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const MeshFace& value) {
     std::string body = "{";
     bool first = true;

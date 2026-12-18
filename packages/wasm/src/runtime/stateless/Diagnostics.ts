@@ -7,31 +7,31 @@ import { invoke } from '../wasm.js';
  * Stateless `Diagnostics` bridge operations.
  */
 export class Diagnostics {
-  /**
-   * Diagnose a beatmap model for timing, structure and metadata issues.
-   */
-  static diagnoseBeatmap(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Diagnostics.diagnoseBeatmap' });
-  }
+    /**
+     * Diagnose a beatmap model for timing, structure and metadata issues.
+     */
+    static diagnoseBeatmap(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Diagnostics.diagnoseBeatmap' });
+    }
 
-  /**
-   * Diagnose .osb storyboard text for parse and authoring issues.
-   */
-  static diagnoseOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Diagnostics.diagnoseOsb' });
-  }
+    /**
+     * Diagnose .osb storyboard text for parse and authoring issues.
+     */
+    static diagnoseOsb(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Diagnostics.diagnoseOsb' });
+    }
 
-  /**
-   * Diagnose .osu beatmap text for timing and structure issues.
-   */
-  static diagnoseOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Diagnostics.diagnoseOsu' });
-  }
+    /**
+     * Diagnose .osu beatmap text for timing and structure issues.
+     */
+    static diagnoseOsu(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Diagnostics.diagnoseOsu' });
+    }
 
-  /**
-   * Diagnose a storyboard model for command, timing and overlap issues.
-   */
-  static diagnoseStoryboard(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Diagnostics.diagnoseStoryboard' });
-  }
+    /**
+     * Diagnose a storyboard model for command, timing and overlap issues.
+     */
+    static diagnoseStoryboard(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Diagnostics.diagnoseStoryboard' });
+    }
 }

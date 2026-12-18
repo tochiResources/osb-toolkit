@@ -4,6 +4,55 @@ import (
 	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
 )
 
+// `Adapter.get` / `Adapter.unregister`.
+type AdapterIdOptions struct {
+	// The adapter id.
+	Id string
+}
+
+// NewAdapterIdOptions creates AdapterIdOptions with its required fields populated.
+func NewAdapterIdOptions(id string) AdapterIdOptions {
+	return AdapterIdOptions{Id: id}
+}
+
+// `Adapter.register`.
+type AdapterRegisterOptions struct {
+	// The adapter to register.
+	Adapter osb.AdapterDescriptor
+}
+
+// NewAdapterRegisterOptions creates AdapterRegisterOptions with its required fields populated.
+func NewAdapterRegisterOptions(adapter osb.AdapterDescriptor) AdapterRegisterOptions {
+	return AdapterRegisterOptions{Adapter: adapter}
+}
+
+// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
+type AeParseAepOptions struct {
+	// The `.aep` file bytes.
+	Bytes []int32
+	// The `.aep` file path (used when `bytes` is empty).
+	Path *string
+}
+
+// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
+type AeParseAepxOptions struct {
+	// The `.aepx` file path (used when `text` is absent).
+	Path *string
+	// The `.aepx` document text.
+	Text *string
+}
+
+// `AfterEffects.parseLive`: the live-extraction rows of a project database.
+type AeParseLiveOptions struct {
+	// The rows (from `Project.snapshot`, or aetoosb's live store).
+	Snapshot osb.AeLiveSnapshot
+}
+
+// NewAeParseLiveOptions creates AeParseLiveOptions with its required fields populated.
+func NewAeParseLiveOptions(snapshot osb.AeLiveSnapshot) AeParseLiveOptions {
+	return AeParseLiveOptions{Snapshot: snapshot}
+}
+
 // Set a 2D animation's static configuration.
 type Animation2dConfigureOptions struct {
 	// The command split threshold for `.osb` export.
@@ -100,6 +149,45 @@ type ArcOptions struct {
 // NewArcOptions creates ArcOptions with its required fields populated.
 func NewArcOptions(center osb.Vector2, radius float64, startAngle float64, sweepAngle float64) ArcOptions {
 	return ArcOptions{Center: center, Radius: radius, StartAngle: startAngle, SweepAngle: sweepAngle}
+}
+
+// `Assets.copyPlan`.
+type AssetCopyPlanOptions struct {
+	// The manifest entries.
+	Entries []osb.AssetManifestEntry
+	// The absolute mapset root.
+	MapsetRoot string
+	// The absolute project root.
+	ProjectRoot string
+}
+
+// NewAssetCopyPlanOptions creates AssetCopyPlanOptions with its required fields populated.
+func NewAssetCopyPlanOptions(entries []osb.AssetManifestEntry, projectRoot string, mapsetRoot string) AssetCopyPlanOptions {
+	return AssetCopyPlanOptions{Entries: entries, ProjectRoot: projectRoot, MapsetRoot: mapsetRoot}
+}
+
+// `Assets.copy`.
+type AssetCopyOptions struct {
+	// The copies to run (from `Assets.copyPlan`).
+	Entries []osb.AssetCopyEntry
+}
+
+// NewAssetCopyOptions creates AssetCopyOptions with its required fields populated.
+func NewAssetCopyOptions(entries []osb.AssetCopyEntry) AssetCopyOptions {
+	return AssetCopyOptions{Entries: entries}
+}
+
+// `Assets.manifest`.
+type AssetManifestOptions struct {
+	// The project assets.
+	Assets []osb.AssetSource
+	// The storyboard folder inside the mapset (`sb/` by default).
+	SbPrefix *string
+}
+
+// NewAssetManifestOptions creates AssetManifestOptions with its required fields populated.
+func NewAssetManifestOptions(assets []osb.AssetSource) AssetManifestOptions {
+	return AssetManifestOptions{Assets: assets}
 }
 
 // A sprite-atlas packing request.
@@ -2657,6 +2745,63 @@ func NewImageResizeOptions(path string, output string) ImageResizeOptions {
 	return ImageResizeOptions{Path: path, Output: output}
 }
 
+// `ImportPlan.baseName`.
+type ImportPlanBaseNameOptions struct {
+	// The beatmap artist.
+	Artist *string
+	// The mapset folder name (e.g. `37292 Chata - Remind`).
+	Mapset string
+	// The beatmap title.
+	Title *string
+}
+
+// NewImportPlanBaseNameOptions creates ImportPlanBaseNameOptions with its required fields populated.
+func NewImportPlanBaseNameOptions(mapset string) ImportPlanBaseNameOptions {
+	return ImportPlanBaseNameOptions{Mapset: mapset}
+}
+
+// `ImportPlan.create`.
+type ImportPlanCreateOptions struct {
+	// The plan options.
+	Options *osb.ImportPlanOptions
+	// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+	Storyboard osb.Storyboard
+}
+
+// NewImportPlanCreateOptions creates ImportPlanCreateOptions with its required fields populated.
+func NewImportPlanCreateOptions(storyboard osb.Storyboard) ImportPlanCreateOptions {
+	return ImportPlanCreateOptions{Storyboard: storyboard}
+}
+
+// `ImportPlan.estimate`.
+type ImportPlanEstimateOptions struct {
+	// At most this many layers per composition (`0`/absent = no cap).
+	MaxLayersPerComp *int32
+	// The plan to estimate.
+	Plan osb.ImportPlan
+}
+
+// NewImportPlanEstimateOptions creates ImportPlanEstimateOptions with its required fields populated.
+func NewImportPlanEstimateOptions(plan osb.ImportPlan) ImportPlanEstimateOptions {
+	return ImportPlanEstimateOptions{Plan: plan}
+}
+
+// `ImportPlan.fromAeProject`.
+type ImportPlanFromAeProjectOptions struct {
+	// Generate options applied to the layers' keyframes before baking: per-kind
+	// sampling, kind filters, easing intensities, offsets and loops.
+	Generate *osb.GenerateOptions
+	// The baking options.
+	Options *osb.AeStoryboardOptions
+	// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+	Project osb.AeProject
+}
+
+// NewImportPlanFromAeProjectOptions creates ImportPlanFromAeProjectOptions with its required fields populated.
+func NewImportPlanFromAeProjectOptions(project osb.AeProject) ImportPlanFromAeProjectOptions {
+	return ImportPlanFromAeProjectOptions{Project: project}
+}
+
 // Whether a rotated sprite's bounding box intersects the widescreen
 // storyboard area.
 type InScreenBoundsOptions struct {
@@ -2673,6 +2818,24 @@ type InScreenBoundsOptions struct {
 // NewInScreenBoundsOptions creates InScreenBoundsOptions with its required fields populated.
 func NewInScreenBoundsOptions(position osb.Vector2, size osb.Vector2, rotation float64, origin osb.Vector2) InScreenBoundsOptions {
 	return InScreenBoundsOptions{Position: position, Size: size, Rotation: rotation, Origin: origin}
+}
+
+// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+type InjectOsuEventsOptions struct {
+	// Optional writer/export settings.
+	ExportSettings *osb.ExportSettings
+	// Only the objects on these osu! layers (difficulty-specific layers); every
+	// layer when empty.
+	Layers []osb.OsbLayer
+	// The `.osu` file text.
+	Osu string
+	// The storyboard whose events are written.
+	Storyboard osb.Storyboard
+}
+
+// NewInjectOsuEventsOptions creates InjectOsuEventsOptions with its required fields populated.
+func NewInjectOsuEventsOptions(osu string, storyboard osb.Storyboard) InjectOsuEventsOptions {
+	return InjectOsuEventsOptions{Osu: osu, Storyboard: storyboard}
 }
 
 // A request to copy or rename a path.
@@ -3470,6 +3633,38 @@ type LoopDetectOptions struct {
 // NewLoopDetectOptions creates LoopDetectOptions with its required fields populated.
 func NewLoopDetectOptions(samples []osb.LoopSample, minPeriod float64, maxPeriod float64, tolerance float64) LoopDetectOptions {
 	return LoopDetectOptions{Samples: samples, MinPeriod: minPeriod, MaxPeriod: maxPeriod, Tolerance: tolerance}
+}
+
+// `Mask.layer`.
+type MaskLayerOptions struct {
+	// The identifier of the layer whose sprites are masked.
+	Layer string
+	// The mask.
+	Mask osb.Mask
+	// The masking options.
+	Options *osb.MaskOptions
+	// The storyboard.
+	Storyboard osb.Storyboard
+}
+
+// NewMaskLayerOptions creates MaskLayerOptions with its required fields populated.
+func NewMaskLayerOptions(storyboard osb.Storyboard, layer string, mask osb.Mask) MaskLayerOptions {
+	return MaskLayerOptions{Storyboard: storyboard, Layer: layer, Mask: mask}
+}
+
+// `Mask.sprite`.
+type MaskSpriteOptions struct {
+	// The mask.
+	Mask osb.Mask
+	// The masking options.
+	Options *osb.MaskOptions
+	// The sprite to mask.
+	Sprite osb.StoryboardSprite
+}
+
+// NewMaskSpriteOptions creates MaskSpriteOptions with its required fields populated.
+func NewMaskSpriteOptions(sprite osb.StoryboardSprite, mask osb.Mask) MaskSpriteOptions {
+	return MaskSpriteOptions{Sprite: sprite, Mask: mask}
 }
 
 // Return the absolute value.
@@ -5191,6 +5386,106 @@ func NewPathOptions(path string) PathOptions {
 	return PathOptions{Path: path}
 }
 
+// An archive's bytes.
+type ProjectBytesOptions struct {
+	// The archive bytes.
+	Bytes []int32
+}
+
+// NewProjectBytesOptions creates ProjectBytesOptions with its required fields populated.
+func NewProjectBytesOptions(bytes []int32) ProjectBytesOptions {
+	return ProjectBytesOptions{Bytes: bytes}
+}
+
+// A project folder.
+type ProjectFolderOptions struct {
+	// The manifest file name (`osbp.yaml` by default).
+	ManifestFile *string
+	// The project root.
+	Root string
+}
+
+// NewProjectFolderOptions creates ProjectFolderOptions with its required fields populated.
+func NewProjectFolderOptions(root string) ProjectFolderOptions {
+	return ProjectFolderOptions{Root: root}
+}
+
+// A manifest.
+type ProjectManifestOptions struct {
+	// The manifest.
+	Manifest osb.ProjectManifest
+}
+
+// NewProjectManifestOptions creates ProjectManifestOptions with its required fields populated.
+func NewProjectManifestOptions(manifest osb.ProjectManifest) ProjectManifestOptions {
+	return ProjectManifestOptions{Manifest: manifest}
+}
+
+// `Project.packFolder`.
+type ProjectPackFolderOptions struct {
+	// Extra files (e.g. the After Effects project), replacing collected files
+	// with the same path.
+	ExtraEntries []osb.ArchiveEntry
+	// The gzip level (0-9, default 6).
+	Level *int32
+	// The manifest file name (`osbp.yaml` by default).
+	ManifestFile *string
+	// Write the archive to this file instead of returning its bytes.
+	Output *string
+	// The project root.
+	Root string
+}
+
+// NewProjectPackFolderOptions creates ProjectPackFolderOptions with its required fields populated.
+func NewProjectPackFolderOptions(root string) ProjectPackFolderOptions {
+	return ProjectPackFolderOptions{Root: root}
+}
+
+// `Project.pack`: archive entries.
+type ProjectPackOptions struct {
+	// The files to archive.
+	Entries []osb.ArchiveEntry
+	// The gzip level (0-9, default 6).
+	Level *int32
+}
+
+// NewProjectPackOptions creates ProjectPackOptions with its required fields populated.
+func NewProjectPackOptions(entries []osb.ArchiveEntry) ProjectPackOptions {
+	return ProjectPackOptions{Entries: entries}
+}
+
+// `Project.setExtension`.
+type ProjectSetExtensionOptions struct {
+	// The adapter id.
+	AdapterId string
+	// The manifest.
+	Manifest osb.ProjectManifest
+	// The adapter's data (`null` removes it).
+	Value map[string]interface{}
+}
+
+// NewProjectSetExtensionOptions creates ProjectSetExtensionOptions with its required fields populated.
+func NewProjectSetExtensionOptions(manifest osb.ProjectManifest, adapterId string, value map[string]interface{}) ProjectSetExtensionOptions {
+	return ProjectSetExtensionOptions{Manifest: manifest, AdapterId: adapterId, Value: value}
+}
+
+// `Project.unpackFolder`.
+type ProjectUnpackFolderOptions struct {
+	// The archive bytes (used when `path` is absent).
+	Bytes []int32
+	// The manifest file name (`osbp.yaml` by default).
+	ManifestFile *string
+	// The archive file.
+	Path *string
+	// The folder to extract into.
+	Target string
+}
+
+// NewProjectUnpackFolderOptions creates ProjectUnpackFolderOptions with its required fields populated.
+func NewProjectUnpackFolderOptions(target string) ProjectUnpackFolderOptions {
+	return ProjectUnpackFolderOptions{Target: target}
+}
+
 // Return the conjugate of a quaternion.
 type QuaternionConjugateOptions struct {
 	// The input quaternion.
@@ -5352,6 +5647,19 @@ type RandomSeedOptions struct {
 // NewRandomSeedOptions creates RandomSeedOptions with its required fields populated.
 func NewRandomSeedOptions(seed int64) RandomSeedOptions {
 	return RandomSeedOptions{Seed: seed}
+}
+
+// `Render.planBakes`.
+type RenderPlanBakesOptions struct {
+	// The planning options.
+	Options *osb.BakePlanOptions
+	// The After Effects project.
+	Project osb.AeProject
+}
+
+// NewRenderPlanBakesOptions creates RenderPlanBakesOptions with its required fields populated.
+func NewRenderPlanBakesOptions(project osb.AeProject) RenderPlanBakesOptions {
+	return RenderPlanBakesOptions{Project: project}
 }
 
 // A shape-rendering request: a canvas, a background and a shape list.
@@ -5879,6 +6187,50 @@ type SceneTargetOptions struct {
 	Scene *osb.Scene2d
 	// The target 3D scene.
 	Scene3d *osb.Scene3d
+}
+
+// `Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.
+type ScriptgenAeBrewOptions struct {
+	// The baking options for `project`.
+	Bake *osb.AeStoryboardOptions
+	// Generate options applied to `project`'s keyframes before baking.
+	Generate *osb.GenerateOptions
+	// The script options.
+	Options *osb.AeBrewScriptOptions
+	// The After Effects project to bake (used when `storyboard` is omitted).
+	Project *osb.AeProject
+	// The storyboard to mirror.
+	Storyboard *osb.Storyboard
+}
+
+// `Scriptgen.sdk`.
+type ScriptgenSdkOptions struct {
+	// The language to emit.
+	Language *osb.SdkLanguage
+	// The module (class/constant) name (`AeProject` by default).
+	Module *string
+	// The After Effects project.
+	Project osb.AeProject
+}
+
+// NewScriptgenSdkOptions creates ScriptgenSdkOptions with its required fields populated.
+func NewScriptgenSdkOptions(project osb.AeProject) ScriptgenSdkOptions {
+	return ScriptgenSdkOptions{Project: project}
+}
+
+// `Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`
+// composition) or from baking `project` (one source file per composition).
+type ScriptgenStorybrewOptions struct {
+	// The baking options for `project`.
+	Bake *osb.AeStoryboardOptions
+	// Generate options applied to `project`'s keyframes before baking.
+	Generate *osb.GenerateOptions
+	// The script options.
+	Options *osb.StorybrewScriptOptions
+	// The After Effects project to bake (used when `storyboard` is omitted).
+	Project *osb.AeProject
+	// The storyboard to mirror.
+	Storyboard *osb.Storyboard
 }
 
 // A Douglas-Peucker simplification request.

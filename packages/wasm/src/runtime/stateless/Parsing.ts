@@ -7,38 +7,45 @@ import { invoke } from '../wasm.js';
  * Stateless `Parsing` bridge operations.
  */
 export class Parsing {
-  /**
-   * Parse a glTF binary or text mesh into a 3D mesh node.
-   */
-  static parseGltf(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseGltf' });
-  }
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     */
+    static parseGltf(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseGltf' });
+    }
 
-  /**
-   * Parse Wavefront OBJ text into a 3D mesh node.
-   */
-  static parseObj(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseObj' });
-  }
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     */
+    static parseObj(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseObj' });
+    }
 
-  /**
-   * Parse .osb storyboard text into a sprite-count summary.
-   */
-  static parseOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseOsb' });
-  }
+    /**
+     * Parse .osb storyboard text into a sprite-count summary.
+     */
+    static parseOsb(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseOsb' });
+    }
 
-  /**
-   * Parse .osu beatmap text into the typed beatmap model.
-   */
-  static parseOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseOsu' });
-  }
+    /**
+     * Parse .osu beatmap text into the typed beatmap model.
+     */
+    static parseOsu(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseOsu' });
+    }
 
-  /**
-   * Parse binary or text STL mesh data into a 3D mesh node.
-   */
-  static parseStl(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Parsing.parseStl' });
-  }
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     */
+    static parseStl(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseStl' });
+    }
+
+    /**
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     */
+    static parseStoryboard(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Parsing.parseStoryboard' });
+    }
 }

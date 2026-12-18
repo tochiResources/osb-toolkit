@@ -4,6 +4,9 @@ import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 import { type Configuration } from '../generated';
 import { resolveIO } from '../generated/bridge';
 import {
+  Adapter,
+  AfterEffects,
+  Assets,
   Color,
   Command,
   Engine,
@@ -13,7 +16,9 @@ import {
   IO,
   Image,
   ImageGen,
+  ImportPlan,
   Keyframe,
+  Mask,
   Math,
   Vector2 as Vector2Client,
   Vector3 as Vector3Client,
@@ -30,6 +35,9 @@ import {
   Parsing,
   StoryboardField,
   Procedural,
+  Project,
+  Render,
+  Scriptgen,
   Subdivision,
   Text,
   Timeline,
@@ -178,6 +186,22 @@ export interface Client {
   text: typeof Text;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
   io: typeof IO;
+  /** After Effects projects: `.aep`/`.aepx` files and live extraction rows. */
+  afterEffects: typeof AfterEffects;
+  /** Storyboard -> composition import plans and AE project baking. */
+  importPlan: typeof ImportPlan;
+  /** Asset manifests and copies. */
+  assets: typeof Assets;
+  /** Project archives, manifests, folders and database snapshots. */
+  project: typeof Project;
+  /** storybrew/AeBrew scripts and typed SDK accessors. */
+  scriptgen: typeof Scriptgen;
+  /** Sprite and layer masks. */
+  mask: typeof Mask;
+  /** Render-bake planning. */
+  render: typeof Render;
+  /** The adapter registry. */
+  adapter: typeof Adapter;
 }
 
 /**
@@ -229,6 +253,14 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     procedural: Procedural,
     text: Text,
     io: IO,
+    afterEffects: AfterEffects,
+    importPlan: ImportPlan,
+    assets: Assets,
+    project: Project,
+    scriptgen: Scriptgen,
+    mask: Mask,
+    render: Render,
+    adapter: Adapter,
   };
 }
 

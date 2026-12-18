@@ -130,4 +130,19 @@ public abstract class Parsing
     /// <param name="options">A binary STL/GLB parsing request.</param>
     /// <returns>The parsed mesh node</returns>
     public static Model.Node3d ParseStl(ParseBytesOptions options) => Api.ParseStl(new Model.ParseBytesRequest(bytes: options.Bytes, parseOptions: options.ParseOptions));
+
+    /// <summary>
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    /// </summary>
+    /// <param name="text">The text payload.</param>
+    /// <returns>The parsed storyboard</returns>
+    public static Model.Storyboard ParseStoryboard(string text) =>
+        ParseStoryboard(new TextRequestOptions { Text = text });
+
+    /// <summary>
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    /// </summary>
+    /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
+    /// <returns>The parsed storyboard</returns>
+    public static Model.Storyboard ParseStoryboard(TextRequestOptions options) => Api.ParseStoryboard(new Model.TextRequest(text: options.Text));
 }

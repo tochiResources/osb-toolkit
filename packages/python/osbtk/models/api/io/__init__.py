@@ -8,6 +8,7 @@ _EXPORTS = {
     "ExportOsuRequest": "export_osu_request",
     "ExportOsuResult": "export_osu_result",
     "ExportStoryboardRequest": "export_storyboard_request",
+    "InjectOsuEventsRequest": "inject_osu_events_request",
     "IoListResult": "io_list_result",
     "IoReadResult": "io_read_result",
     "IoTransferRequest": "io_transfer_request",

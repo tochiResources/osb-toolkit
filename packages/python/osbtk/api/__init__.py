@@ -1,9 +1,12 @@
 # flake8: noqa
 
 # import apis into api package
+from osbtk.api.interop.adapter_api import AdapterAPI
+from osbtk.api.interop.after_effects_api import AfterEffectsAPI
 from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.animation2d_api import Animation2dAPI
 from osbtk.api.storyboard.animation3d_api import Animation3dAPI
+from osbtk.api.project.assets_api import AssetsAPI
 from osbtk.api.audio.audio_api import AudioAPI
 from osbtk.api.beatmap.beatmap_api import BeatmapAPI
 from osbtk.api.core.box2_api import Box2API
@@ -21,6 +24,7 @@ from osbtk.api.storyboard.group_api import GroupAPI
 from osbtk.api.core.helpers_api import HelpersAPI
 from osbtk.api.image.image_api import ImageAPI
 from osbtk.api.image.image_gen_api import ImageGenAPI
+from osbtk.api.interop.import_plan_api import ImportPlanAPI
 from osbtk.api.io.ioapi import IOAPI
 from osbtk.api.keyframe.keyframe_api import KeyframeAPI
 from osbtk.api.storyboard.layer_api import LayerAPI
@@ -29,6 +33,7 @@ from osbtk.api.storyboard.layer3d_api import Layer3dAPI
 from osbtk.api.storyboard.line2d_api import Line2dAPI
 from osbtk.api.storyboard.line3d_api import Line3dAPI
 from osbtk.api.loops.loop_api import LoopAPI
+from osbtk.api.storyboard.mask_api import MaskAPI
 from osbtk.api.core.math_api import MathAPI
 from osbtk.api.core.matrix4_api import Matrix4API
 from osbtk.api.media.media_api import MediaAPI
@@ -44,10 +49,13 @@ from osbtk.api.storyboarding.origin_api import OriginAPI
 from osbtk.api.storyboarding.osu_playfield_api import OsuPlayfieldAPI
 from osbtk.api.parsing.parsing_api import ParsingAPI
 from osbtk.api.procedural.procedural_api import ProceduralAPI
+from osbtk.api.project.project_api import ProjectAPI
 from osbtk.api.core.quaternion_api import QuaternionAPI
+from osbtk.api.interop.render_api import RenderAPI
 from osbtk.api.storyboard.sample_api import SampleAPI
 from osbtk.api.scene.scene2d_api import Scene2dAPI
 from osbtk.api.scene.scene3d_api import Scene3dAPI
+from osbtk.api.interop.scriptgen_api import ScriptgenAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.api.storyboard.sprite3d_api import Sprite3dAPI

@@ -133,6 +133,32 @@ inline Json IOBase::import_osz(std::string path, std::string output_dir) {
     return IOBase::import_osz(positional_options);
 }
 
+inline std::string IOBase::inject_osu_events(const InjectOsuEventsOptions& options) {
+    return detail::call(configuration(), "IO.injectOsuEvents", request_json(options)).at("value").string();
+}
+
+inline std::string IOBase::inject_osu_events(std::string osu, Storyboard storyboard) {
+    InjectOsuEventsOptions positional_options;
+    positional_options.osu = osu;
+    positional_options.storyboard = storyboard;
+    return IOBase::inject_osu_events(positional_options);
+}
+
+inline std::string IOBase::inject_osu_events(std::string osu, Storyboard storyboard, std::optional<std::vector<sdk::OsbLayer>> layers) {
+    InjectOsuEventsOptions positional_options;
+    positional_options.osu = osu;
+    positional_options.storyboard = storyboard;
+    positional_options.layers = layers;
+    return IOBase::inject_osu_events(positional_options);
+}
+
+inline std::string IOBase::inject_osu_events(std::string osu, Storyboard storyboard, std::optional<std::vector<sdk::OsbLayer>> layers, InjectOsuEventsOptions positional_options) {
+    positional_options.osu = osu;
+    positional_options.storyboard = storyboard;
+    positional_options.layers = layers;
+    return IOBase::inject_osu_events(positional_options);
+}
+
 inline std::string IOBase::install_global_host() {
     return detail::call(configuration(), "IO.installGlobalHost", "{}").at("value").string();
 }

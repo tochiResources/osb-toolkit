@@ -11,6 +11,125 @@ use serde_json::{json, Value};
 use crate::error::Error;
 use crate::models;
 
+/// `Adapter.get` / `Adapter.unregister`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AdapterIdOptions {
+    /// The adapter id.
+    pub id: String,
+}
+
+impl AdapterIdOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(id: String) -> Self {
+        Self { id }
+    }
+}
+
+impl From<String> for AdapterIdOptions {
+    fn from(value: String) -> Self {
+        Self { id: value }
+    }
+}
+
+impl From<(String,)> for AdapterIdOptions {
+    fn from(value: (String,)) -> Self {
+        Self { id: value.0 }
+    }
+}
+
+/// `Adapter.register`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AdapterRegisterOptions {
+    /// The adapter to register.
+    pub adapter: models::AdapterDescriptor,
+}
+
+impl AdapterRegisterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(adapter: models::AdapterDescriptor) -> Self {
+        Self { adapter }
+    }
+}
+
+impl From<models::AdapterDescriptor> for AdapterRegisterOptions {
+    fn from(value: models::AdapterDescriptor) -> Self {
+        Self { adapter: value }
+    }
+}
+
+impl From<(models::AdapterDescriptor,)> for AdapterRegisterOptions {
+    fn from(value: (models::AdapterDescriptor,)) -> Self {
+        Self { adapter: value.0 }
+    }
+}
+
+/// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeParseAepOptions {
+    /// The `.aep` file bytes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bytes: Option<Vec<i32>>,
+    /// The `.aep` file path (used when `bytes` is empty).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+impl AeParseAepOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeParseAepxOptions {
+    /// The `.aepx` file path (used when `text` is absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// The `.aepx` document text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+}
+
+impl AeParseAepxOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// `AfterEffects.parseLive`: the live-extraction rows of a project database.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AeParseLiveOptions {
+    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    pub snapshot: models::AeLiveSnapshot,
+}
+
+impl AeParseLiveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(snapshot: models::AeLiveSnapshot) -> Self {
+        Self { snapshot }
+    }
+}
+
+impl From<models::AeLiveSnapshot> for AeParseLiveOptions {
+    fn from(value: models::AeLiveSnapshot) -> Self {
+        Self { snapshot: value }
+    }
+}
+
+impl From<(models::AeLiveSnapshot,)> for AeParseLiveOptions {
+    fn from(value: (models::AeLiveSnapshot,)) -> Self {
+        Self { snapshot: value.0 }
+    }
+}
+
 /// Set a 2D animation's static configuration.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -190,6 +309,112 @@ impl From<(models::Vector2, f64, f64, f64)> for ArcOptions {
             radius: value1,
             start_angle: value2,
             sweep_angle: value3,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Assets.copy`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AssetCopyOptions {
+    /// The copies to run (from `Assets.copyPlan`).
+    pub entries: Vec<models::AssetCopyEntry>,
+}
+
+impl AssetCopyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(entries: Vec<models::AssetCopyEntry>) -> Self {
+        Self { entries }
+    }
+}
+
+impl From<Vec<models::AssetCopyEntry>> for AssetCopyOptions {
+    fn from(value: Vec<models::AssetCopyEntry>) -> Self {
+        Self { entries: value }
+    }
+}
+
+impl From<(Vec<models::AssetCopyEntry>,)> for AssetCopyOptions {
+    fn from(value: (Vec<models::AssetCopyEntry>,)) -> Self {
+        Self { entries: value.0 }
+    }
+}
+
+/// `Assets.copyPlan`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AssetCopyPlanOptions {
+    /// The manifest entries.
+    pub entries: Vec<models::AssetManifestEntry>,
+    /// The absolute project root.
+    pub project_root: String,
+    /// The absolute mapset root.
+    pub mapset_root: String,
+}
+
+impl AssetCopyPlanOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(
+        entries: Vec<models::AssetManifestEntry>,
+        project_root: String,
+        mapset_root: String,
+    ) -> Self {
+        Self {
+            entries,
+            project_root,
+            mapset_root,
+        }
+    }
+}
+
+impl From<(Vec<models::AssetManifestEntry>, String, String)> for AssetCopyPlanOptions {
+    fn from(value: (Vec<models::AssetManifestEntry>, String, String)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            entries: value0,
+            project_root: value1,
+            mapset_root: value2,
+        }
+    }
+}
+
+/// `Assets.manifest`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AssetManifestOptions {
+    /// The project assets.
+    pub assets: Vec<models::AssetSource>,
+    /// The storyboard folder inside the mapset (`sb/` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sb_prefix: Option<String>,
+}
+
+impl AssetManifestOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(assets: Vec<models::AssetSource>) -> Self {
+        Self {
+            assets,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<Vec<models::AssetSource>> for AssetManifestOptions {
+    fn from(value: Vec<models::AssetSource>) -> Self {
+        Self {
+            assets: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(Vec<models::AssetSource>,)> for AssetManifestOptions {
+    fn from(value: (Vec<models::AssetSource>,)) -> Self {
+        Self {
+            assets: value.0,
             ..Self::default()
         }
     }
@@ -6183,6 +6408,207 @@ impl From<(String, String)> for ImageResizeOptions {
     }
 }
 
+/// `ImportPlan.baseName`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportPlanBaseNameOptions {
+    /// The mapset folder name (e.g. `37292 Chata - Remind`).
+    pub mapset: String,
+    /// The beatmap artist.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub artist: Option<String>,
+    /// The beatmap title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+impl ImportPlanBaseNameOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(mapset: String) -> Self {
+        Self {
+            mapset,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ImportPlanBaseNameOptions {
+    fn from(value: String) -> Self {
+        Self {
+            mapset: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ImportPlanBaseNameOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            mapset: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `ImportPlan.create`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportPlanCreateOptions {
+    /// The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+    pub storyboard: models::Storyboard,
+    /// The plan options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::ImportPlanOptions>,
+}
+
+impl ImportPlanCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(storyboard: models::Storyboard) -> Self {
+        Self {
+            storyboard,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Storyboard> for ImportPlanCreateOptions {
+    fn from(value: models::Storyboard) -> Self {
+        Self {
+            storyboard: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Storyboard,)> for ImportPlanCreateOptions {
+    fn from(value: (models::Storyboard,)) -> Self {
+        Self {
+            storyboard: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `ImportPlan.estimate`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportPlanEstimateOptions {
+    /// The plan to estimate.
+    pub plan: models::ImportPlan,
+    /// At most this many layers per composition (`0`/absent = no cap).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_layers_per_comp: Option<i32>,
+}
+
+impl ImportPlanEstimateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(plan: models::ImportPlan) -> Self {
+        Self {
+            plan,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::ImportPlan> for ImportPlanEstimateOptions {
+    fn from(value: models::ImportPlan) -> Self {
+        Self {
+            plan: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::ImportPlan,)> for ImportPlanEstimateOptions {
+    fn from(value: (models::ImportPlan,)) -> Self {
+        Self {
+            plan: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `ImportPlan.fromAeProject`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ImportPlanFromAeProjectOptions {
+    /// The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+    pub project: models::AeProject,
+    /// The baking options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeStoryboardOptions>,
+    /// Generate options applied to the layers' keyframes before baking: per-kind sampling, kind filters, easing intensities, offsets and loops.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generate: Option<models::GenerateOptions>,
+}
+
+impl ImportPlanFromAeProjectOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(project: models::AeProject) -> Self {
+        Self {
+            project,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::AeProject> for ImportPlanFromAeProjectOptions {
+    fn from(value: models::AeProject) -> Self {
+        Self {
+            project: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::AeProject,)> for ImportPlanFromAeProjectOptions {
+    fn from(value: (models::AeProject,)) -> Self {
+        Self {
+            project: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InjectOsuEventsOptions {
+    /// The `.osu` file text.
+    pub osu: String,
+    /// The storyboard whose events are written.
+    pub storyboard: models::Storyboard,
+    /// Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layers: Option<Vec<models::OsbLayer>>,
+    /// Optional writer/export settings.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+}
+
+impl InjectOsuEventsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(osu: String, storyboard: models::Storyboard) -> Self {
+        Self {
+            osu,
+            storyboard,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String, models::Storyboard)> for InjectOsuEventsOptions {
+    fn from(value: (String, models::Storyboard)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            osu: value0,
+            storyboard: value1,
+            ..Self::default()
+        }
+    }
+}
+
 /// A request to copy or rename a path.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -7814,6 +8240,83 @@ impl From<(Vec<models::LoopSample>, f64, f64, f64)> for LoopDetectOptions {
             min_period: value1,
             max_period: value2,
             tolerance: value3,
+        }
+    }
+}
+
+/// `Mask.layer`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MaskLayerOptions {
+    /// The storyboard.
+    pub storyboard: models::Storyboard,
+    /// The identifier of the layer whose sprites are masked.
+    pub layer: String,
+    /// The mask.
+    pub mask: models::Mask,
+    /// The masking options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::MaskOptions>,
+}
+
+impl MaskLayerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(storyboard: models::Storyboard, layer: String, mask: models::Mask) -> Self {
+        Self {
+            storyboard,
+            layer,
+            mask,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Storyboard, String, models::Mask)> for MaskLayerOptions {
+    fn from(value: (models::Storyboard, String, models::Mask)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            storyboard: value0,
+            layer: value1,
+            mask: value2,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Mask.sprite`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MaskSpriteOptions {
+    /// The sprite to mask.
+    pub sprite: models::StoryboardSprite,
+    /// The mask.
+    pub mask: models::Mask,
+    /// The masking options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::MaskOptions>,
+}
+
+impl MaskSpriteOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(sprite: models::StoryboardSprite, mask: models::Mask) -> Self {
+        Self {
+            sprite,
+            mask,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::StoryboardSprite, models::Mask)> for MaskSpriteOptions {
+    fn from(value: (models::StoryboardSprite, models::Mask)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            sprite: value0,
+            mask: value1,
+            ..Self::default()
         }
     }
 }
@@ -11446,6 +11949,271 @@ impl From<(String,)> for PathOptions {
     }
 }
 
+/// An archive's bytes.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectBytesOptions {
+    /// The archive bytes.
+    pub bytes: Vec<i32>,
+}
+
+impl ProjectBytesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(bytes: Vec<i32>) -> Self {
+        Self { bytes }
+    }
+}
+
+impl From<Vec<i32>> for ProjectBytesOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { bytes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for ProjectBytesOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { bytes: value.0 }
+    }
+}
+
+/// A project folder.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectFolderOptions {
+    /// The project root.
+    pub root: String,
+    /// The manifest file name (`osbp.yaml` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub manifest_file: Option<String>,
+}
+
+impl ProjectFolderOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(root: String) -> Self {
+        Self {
+            root,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ProjectFolderOptions {
+    fn from(value: String) -> Self {
+        Self {
+            root: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ProjectFolderOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            root: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A manifest.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectManifestOptions {
+    /// The manifest.
+    pub manifest: models::ProjectManifest,
+}
+
+impl ProjectManifestOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(manifest: models::ProjectManifest) -> Self {
+        Self { manifest }
+    }
+}
+
+impl From<models::ProjectManifest> for ProjectManifestOptions {
+    fn from(value: models::ProjectManifest) -> Self {
+        Self { manifest: value }
+    }
+}
+
+impl From<(models::ProjectManifest,)> for ProjectManifestOptions {
+    fn from(value: (models::ProjectManifest,)) -> Self {
+        Self { manifest: value.0 }
+    }
+}
+
+/// `Project.packFolder`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectPackFolderOptions {
+    /// The project root.
+    pub root: String,
+    /// Extra files (e.g. the After Effects project), replacing collected files with the same path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub extra_entries: Option<Vec<models::ArchiveEntry>>,
+    /// The gzip level (0-9, default 6).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub level: Option<i32>,
+    /// The manifest file name (`osbp.yaml` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub manifest_file: Option<String>,
+    /// Write the archive to this file instead of returning its bytes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub output: Option<String>,
+}
+
+impl ProjectPackFolderOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(root: String) -> Self {
+        Self {
+            root,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ProjectPackFolderOptions {
+    fn from(value: String) -> Self {
+        Self {
+            root: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ProjectPackFolderOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            root: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Project.pack`: archive entries.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectPackOptions {
+    /// The files to archive.
+    pub entries: Vec<models::ArchiveEntry>,
+    /// The gzip level (0-9, default 6).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub level: Option<i32>,
+}
+
+impl ProjectPackOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(entries: Vec<models::ArchiveEntry>) -> Self {
+        Self {
+            entries,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<Vec<models::ArchiveEntry>> for ProjectPackOptions {
+    fn from(value: Vec<models::ArchiveEntry>) -> Self {
+        Self {
+            entries: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(Vec<models::ArchiveEntry>,)> for ProjectPackOptions {
+    fn from(value: (Vec<models::ArchiveEntry>,)) -> Self {
+        Self {
+            entries: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Project.setExtension`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectSetExtensionOptions {
+    /// The manifest.
+    pub manifest: models::ProjectManifest,
+    /// The adapter id.
+    pub adapter_id: String,
+    /// The adapter's data (`null` removes it).
+    pub value: serde_json::Value,
+}
+
+impl ProjectSetExtensionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(
+        manifest: models::ProjectManifest,
+        adapter_id: String,
+        value: serde_json::Value,
+    ) -> Self {
+        Self {
+            manifest,
+            adapter_id,
+            value,
+        }
+    }
+}
+
+impl From<(models::ProjectManifest, String, serde_json::Value)> for ProjectSetExtensionOptions {
+    fn from(value: (models::ProjectManifest, String, serde_json::Value)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            manifest: value0,
+            adapter_id: value1,
+            value: value2,
+        }
+    }
+}
+
+/// `Project.unpackFolder`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectUnpackFolderOptions {
+    /// The folder to extract into.
+    pub target: String,
+    /// The archive bytes (used when `path` is absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bytes: Option<Vec<i32>>,
+    /// The manifest file name (`osbp.yaml` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub manifest_file: Option<String>,
+    /// The archive file.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+}
+
+impl ProjectUnpackFolderOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(target: String) -> Self {
+        Self {
+            target,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for ProjectUnpackFolderOptions {
+    fn from(value: String) -> Self {
+        Self {
+            target: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for ProjectUnpackFolderOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            target: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// Return the conjugate of a quaternion.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -11818,6 +12586,45 @@ impl From<i32> for RandomSeedOptions {
 impl From<(i32,)> for RandomSeedOptions {
     fn from(value: (i32,)) -> Self {
         Self { seed: value.0 }
+    }
+}
+
+/// `Render.planBakes`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RenderPlanBakesOptions {
+    /// The After Effects project.
+    pub project: models::AeProject,
+    /// The planning options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::BakePlanOptions>,
+}
+
+impl RenderPlanBakesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(project: models::AeProject) -> Self {
+        Self {
+            project,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::AeProject> for RenderPlanBakesOptions {
+    fn from(value: models::AeProject) -> Self {
+        Self {
+            project: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::AeProject,)> for RenderPlanBakesOptions {
+    fn from(value: (models::AeProject,)) -> Self {
+        Self {
+            project: value.0,
+            ..Self::default()
+        }
     }
 }
 
@@ -12617,6 +13424,104 @@ impl From<(models::Scene,)> for SceneGenerateOptions {
             scene: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// `Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScriptgenAeBrewOptions {
+    /// The storyboard to mirror.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<models::Storyboard>,
+    /// The script options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeBrewScriptOptions>,
+    /// The baking options for `project`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bake: Option<models::AeStoryboardOptions>,
+    /// Generate options applied to `project`'s keyframes before baking.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generate: Option<models::GenerateOptions>,
+    /// The After Effects project to bake (used when `storyboard` is omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project: Option<models::AeProject>,
+}
+
+impl ScriptgenAeBrewOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// `Scriptgen.sdk`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScriptgenSdkOptions {
+    /// The After Effects project.
+    pub project: models::AeProject,
+    /// The language to emit.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub language: Option<models::SdkLanguage>,
+    /// The module (class/constant) name (`AeProject` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub module: Option<String>,
+}
+
+impl ScriptgenSdkOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(project: models::AeProject) -> Self {
+        Self {
+            project,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::AeProject> for ScriptgenSdkOptions {
+    fn from(value: models::AeProject) -> Self {
+        Self {
+            project: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::AeProject,)> for ScriptgenSdkOptions {
+    fn from(value: (models::AeProject,)) -> Self {
+        Self {
+            project: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard` composition) or from baking `project` (one source file per composition).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScriptgenStorybrewOptions {
+    /// The storyboard to mirror.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard: Option<models::Storyboard>,
+    /// The script options.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::StorybrewScriptOptions>,
+    /// The baking options for `project`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bake: Option<models::AeStoryboardOptions>,
+    /// Generate options applied to `project`'s keyframes before baking.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generate: Option<models::GenerateOptions>,
+    /// The After Effects project to bake (used when `storyboard` is omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project: Option<models::AeProject>,
+}
+
+impl ScriptgenStorybrewOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -30912,6 +31817,128 @@ impl StoryboardObjectGeneratorOps for World3d {}
 impl WorldOps for World3d {}
 impl World3dOps for World3d {}
 
+/// The stateless osb_client `Adapter` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Adapter;
+
+impl Adapter {
+    /// Get an adapter by id.
+    pub fn get(options: impl Into<AdapterIdOptions>) -> Result<models::AdapterDescriptor, Error> {
+        let options: AdapterIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Adapter.get"));
+        }
+        crate::client::call::<models::AdapterDescriptor>(request)
+    }
+
+    /// List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
+    pub fn list() -> Result<models::AdapterList, Error> {
+        let request = json!({ "op": "Adapter.list" });
+        crate::client::call::<models::AdapterList>(request)
+    }
+
+    /// Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
+    pub fn register(
+        options: impl Into<AdapterRegisterOptions>,
+    ) -> Result<models::AdapterDescriptor, Error> {
+        let options: AdapterRegisterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Adapter.register"));
+        }
+        crate::client::call::<models::AdapterDescriptor>(request)
+    }
+
+    /// Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
+    pub fn unregister(options: impl Into<AdapterIdOptions>) -> Result<bool, Error> {
+        let options: AdapterIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Adapter.unregister"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+}
+
+/// The stateless osb_client `AfterEffects` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct AfterEffects;
+
+impl AfterEffects {
+    /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+    pub fn parse_aep(options: impl Into<AeParseAepOptions>) -> Result<models::AeProject, Error> {
+        let options: AeParseAepOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.parseAep"));
+        }
+        crate::client::call::<models::AeProject>(request)
+    }
+
+    /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+    pub fn parse_aepx(options: impl Into<AeParseAepxOptions>) -> Result<models::AeProject, Error> {
+        let options: AeParseAepxOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.parseAepx"));
+        }
+        crate::client::call::<models::AeProject>(request)
+    }
+
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    pub fn parse_live(options: impl Into<AeParseLiveOptions>) -> Result<models::AeProject, Error> {
+        let options: AeParseLiveOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("AfterEffects.parseLive"));
+        }
+        crate::client::call::<models::AeProject>(request)
+    }
+}
+
+/// The stateless osb_client `Assets` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Assets;
+
+impl Assets {
+    /// Run a copy plan, creating target folders. Returns the number of files copied.
+    pub fn copy(options: impl Into<AssetCopyOptions>) -> Result<models::IntResult, Error> {
+        let options: AssetCopyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Assets.copy"));
+        }
+        crate::client::call::<models::IntResult>(request)
+    }
+
+    /// Resolve a manifest into absolute copies from the project root to the mapset root.
+    pub fn copy_plan(
+        options: impl Into<AssetCopyPlanOptions>,
+    ) -> Result<models::AssetCopyPlan, Error> {
+        let options: AssetCopyPlanOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Assets.copyPlan"));
+        }
+        crate::client::call::<models::AssetCopyPlan>(request)
+    }
+
+    /// Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
+    pub fn manifest(
+        options: impl Into<AssetManifestOptions>,
+    ) -> Result<models::AssetManifest, Error> {
+        let options: AssetManifestOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Assets.manifest"));
+        }
+        crate::client::call::<models::AssetManifest>(request)
+    }
+}
+
 /// The stateless osb_client `Box2` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Box2;
 
@@ -32668,6 +33695,21 @@ impl IO {
         crate::Client::import_osz(&options.path, &options.output_dir)
     }
 
+    /// Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+    pub fn inject_osu_events(options: impl Into<InjectOsuEventsOptions>) -> Result<String, Error> {
+        let options: InjectOsuEventsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.injectOsuEvents"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     pub fn install_global_host() -> Result<String, Error> {
         let request = json!({ "op": "IO.installGlobalHost" });
@@ -33076,6 +34118,62 @@ impl ImageGen {
     }
 }
 
+/// The stateless osb_client `ImportPlan` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ImportPlan;
+
+impl ImportPlan {
+    /// The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
+    pub fn base_name(options: impl Into<ImportPlanBaseNameOptions>) -> Result<String, Error> {
+        let options: ImportPlanBaseNameOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ImportPlan.baseName"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+    pub fn create(
+        options: impl Into<ImportPlanCreateOptions>,
+    ) -> Result<models::ImportPlan, Error> {
+        let options: ImportPlanCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ImportPlan.create"));
+        }
+        crate::client::call::<models::ImportPlan>(request)
+    }
+
+    /// Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
+    pub fn estimate(
+        options: impl Into<ImportPlanEstimateOptions>,
+    ) -> Result<models::ImportEstimate, Error> {
+        let options: ImportPlanEstimateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ImportPlan.estimate"));
+        }
+        crate::client::call::<models::ImportEstimate>(request)
+    }
+
+    /// Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+    pub fn from_ae_project(
+        options: impl Into<ImportPlanFromAeProjectOptions>,
+    ) -> Result<models::Storyboard, Error> {
+        let options: ImportPlanFromAeProjectOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("ImportPlan.fromAeProject"));
+        }
+        crate::client::call::<models::Storyboard>(request)
+    }
+}
+
 /// The stateless osb_client `Keyframe` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Keyframe;
 
@@ -33423,6 +34521,33 @@ impl Loop {
             map.insert("op".to_string(), json!("Loop.detect"));
         }
         crate::client::call::<models::LoopDetectResult>(request)
+    }
+}
+
+/// The stateless osb_client `Mask` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Mask;
+
+impl Mask {
+    /// Mask every sprite of a storyboard layer.
+    pub fn layer(options: impl Into<MaskLayerOptions>) -> Result<models::MaskLayerResult, Error> {
+        let options: MaskLayerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Mask.layer"));
+        }
+        crate::client::call::<models::MaskLayerResult>(request)
+    }
+
+    /// Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+    pub fn sprite(
+        options: impl Into<MaskSpriteOptions>,
+    ) -> Result<models::MaskSpriteResult, Error> {
+        let options: MaskSpriteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Mask.sprite"));
+        }
+        crate::client::call::<models::MaskSpriteResult>(request)
     }
 }
 
@@ -34595,6 +35720,18 @@ impl Parsing {
         }
         crate::client::call::<models::Node3d>(request)
     }
+
+    /// Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+    pub fn parse_storyboard(
+        options: impl Into<TextRequestOptions>,
+    ) -> Result<models::Storyboard, Error> {
+        let options: TextRequestOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Parsing.parseStoryboard"));
+        }
+        crate::client::call::<models::Storyboard>(request)
+    }
 }
 
 /// The stateless osb_client `Procedural` client. Call its associated functions directly; it has no instance state and does not need disposal.
@@ -34611,6 +35748,130 @@ impl Procedural {
             map.insert("op".to_string(), json!("Procedural.generate"));
         }
         crate::client::call::<models::SpriteManifestResult>(request)
+    }
+}
+
+/// The stateless osb_client `Project` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Project;
+
+impl Project {
+    /// List a project archive's entries without extracting them.
+    pub fn list(
+        options: impl Into<ProjectBytesOptions>,
+    ) -> Result<models::ProjectArchiveListing, Error> {
+        let options: ProjectBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.list"));
+        }
+        crate::client::call::<models::ProjectArchiveListing>(request)
+    }
+
+    /// Open a project folder: its manifest, asset files and whether its database exists.
+    pub fn open(options: impl Into<ProjectFolderOptions>) -> Result<models::ProjectInfo, Error> {
+        let options: ProjectFolderOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.open"));
+        }
+        crate::client::call::<models::ProjectInfo>(request)
+    }
+
+    /// Pack files into a gzipped project archive.
+    pub fn pack(options: impl Into<ProjectPackOptions>) -> Result<models::ProjectArchive, Error> {
+        let options: ProjectPackOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.pack"));
+        }
+        crate::client::call::<models::ProjectArchive>(request)
+    }
+
+    /// Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
+    pub fn pack_folder(
+        options: impl Into<ProjectPackFolderOptions>,
+    ) -> Result<models::ProjectArchive, Error> {
+        let options: ProjectPackFolderOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.packFolder"));
+        }
+        crate::client::call::<models::ProjectArchive>(request)
+    }
+
+    /// Parse project manifest YAML; unknown fields are kept verbatim.
+    pub fn parse_manifest(
+        options: impl Into<TextRequestOptions>,
+    ) -> Result<models::ProjectManifest, Error> {
+        let options: TextRequestOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.parseManifest"));
+        }
+        crate::client::call::<models::ProjectManifest>(request)
+    }
+
+    /// Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
+    pub fn set_extension(
+        options: impl Into<ProjectSetExtensionOptions>,
+    ) -> Result<models::ProjectManifest, Error> {
+        let options: ProjectSetExtensionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.setExtension"));
+        }
+        crate::client::call::<models::ProjectManifest>(request)
+    }
+
+    /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
+    pub fn snapshot(
+        options: impl Into<ProjectFolderOptions>,
+    ) -> Result<models::AeLiveSnapshot, Error> {
+        let options: ProjectFolderOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.snapshot"));
+        }
+        crate::client::call::<models::AeLiveSnapshot>(request)
+    }
+
+    /// Unpack a project archive's files (unsafe paths are rejected).
+    pub fn unpack(
+        options: impl Into<ProjectBytesOptions>,
+    ) -> Result<models::ProjectArchiveEntries, Error> {
+        let options: ProjectBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.unpack"));
+        }
+        crate::client::call::<models::ProjectArchiveEntries>(request)
+    }
+
+    /// Extract a project archive (bytes or file) into a folder and return its manifest.
+    pub fn unpack_folder(
+        options: impl Into<ProjectUnpackFolderOptions>,
+    ) -> Result<models::ProjectManifest, Error> {
+        let options: ProjectUnpackFolderOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.unpackFolder"));
+        }
+        crate::client::call::<models::ProjectManifest>(request)
+    }
+
+    /// Write a project manifest as YAML.
+    pub fn write_manifest(options: impl Into<ProjectManifestOptions>) -> Result<String, Error> {
+        let options: ProjectManifestOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Project.writeManifest"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
     }
 }
 
@@ -34791,6 +36052,62 @@ impl Quaternion {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+}
+
+/// The stateless osb_client `Render` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Render;
+
+impl Render {
+    /// Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
+    pub fn plan_bakes(
+        options: impl Into<RenderPlanBakesOptions>,
+    ) -> Result<models::BakePlan, Error> {
+        let options: RenderPlanBakesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Render.planBakes"));
+        }
+        crate::client::call::<models::BakePlan>(request)
+    }
+}
+
+/// The stateless osb_client `Scriptgen` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Scriptgen;
+
+impl Scriptgen {
+    /// Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
+    pub fn aebrew(
+        options: impl Into<ScriptgenAeBrewOptions>,
+    ) -> Result<models::GeneratedFiles, Error> {
+        let options: ScriptgenAeBrewOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scriptgen.aebrew"));
+        }
+        crate::client::call::<models::GeneratedFiles>(request)
+    }
+
+    /// Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
+    pub fn sdk(options: impl Into<ScriptgenSdkOptions>) -> Result<models::GeneratedFile, Error> {
+        let options: ScriptgenSdkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scriptgen.sdk"));
+        }
+        crate::client::call::<models::GeneratedFile>(request)
+    }
+
+    /// Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
+    pub fn storybrew(
+        options: impl Into<ScriptgenStorybrewOptions>,
+    ) -> Result<models::GeneratedFiles, Error> {
+        let options: ScriptgenStorybrewOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Scriptgen.storybrew"));
+        }
+        crate::client::call::<models::GeneratedFiles>(request)
     }
 }
 
@@ -38782,6 +40099,9 @@ fn helper_command_list(
 
 /// The composed stateless osb_client, mirroring the other SDKs' entry points.
 pub struct Client {
+    pub adapter: Adapter,
+    pub after_effects: AfterEffects,
+    pub assets: Assets,
     pub box2: Box2,
     pub color: Color,
     pub command: Command,
@@ -38793,8 +40113,10 @@ pub struct Client {
     pub io: IO,
     pub image: Image,
     pub image_gen: ImageGen,
+    pub import_plan: ImportPlan,
     pub keyframe: Keyframe,
     pub r#loop: Loop,
+    pub mask: Mask,
     pub math: Math,
     pub matrix4: Matrix4,
     pub media: Media,
@@ -38804,7 +40126,10 @@ pub struct Client {
     pub osu_playfield: OsuPlayfield,
     pub parsing: Parsing,
     pub procedural: Procedural,
+    pub project: Project,
     pub quaternion: Quaternion,
+    pub render: Render,
+    pub scriptgen: Scriptgen,
     pub storyboard_field: StoryboardField,
     pub subdivision: Subdivision,
     pub text: Text,
@@ -38824,6 +40149,9 @@ impl Default for Client {
 impl Client {
     pub fn new() -> Self {
         Client {
+            adapter: Adapter,
+            after_effects: AfterEffects,
+            assets: Assets,
             box2: Box2,
             color: Color,
             command: Command,
@@ -38835,8 +40163,10 @@ impl Client {
             io: IO,
             image: Image,
             image_gen: ImageGen,
+            import_plan: ImportPlan,
             keyframe: Keyframe,
             r#loop: Loop,
+            mask: Mask,
             math: Math,
             matrix4: Matrix4,
             media: Media,
@@ -38846,7 +40176,10 @@ impl Client {
             osu_playfield: OsuPlayfield,
             parsing: Parsing,
             procedural: Procedural,
+            project: Project,
             quaternion: Quaternion,
+            render: Render,
+            scriptgen: Scriptgen,
             storyboard_field: StoryboardField,
             subdivision: Subdivision,
             text: Text,

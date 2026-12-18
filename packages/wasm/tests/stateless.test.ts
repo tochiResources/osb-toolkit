@@ -74,4 +74,53 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
     };
     expect(summary.spriteCount).toBe(1);
   });
+
+  it('runs the AeToOsb port: live rows -> storyboard, plans, scripts and adapters', () => {
+    const fixture = (name: string) =>
+      readFileSync(
+        fileURLToPath(
+          new URL(`../../../crates/osb-native/tests/fixtures/aetoosb/${name}`, import.meta.url)
+        ),
+        'utf8'
+      );
+    const project = Stateless.AfterEffects.parseLive({
+      snapshot: JSON.parse(fixture('golden.snapshot.json')),
+    });
+    const bake = { assetStripPrefix: 'assets/', assetPrefix: 'sb/' };
+    const storyboard = Stateless.ImportPlan.fromAeProject({ project, options: bake }) as {
+      layers: { identifier: string; sprites: unknown[] }[];
+    };
+    expect(storyboard.layers.map(layer => layer.identifier)).toContain('Foreground');
+
+    const plan = Stateless.ImportPlan.create({ storyboard }) as { layers: { name: string }[] };
+    expect(plan.layers.length).toBeGreaterThan(0);
+
+    const scripts = Stateless.Scriptgen.storybrew({ project, bake }) as {
+      files: { path: string; contents: string }[];
+    };
+    expect(scripts.files.map(file => file.path)).toEqual([
+      'AeToOsb.cs',
+      'AeToOsbSource.cs',
+      'compositions/Main.cs',
+    ]);
+
+    const bakes = Stateless.Render.planBakes({ project }) as { bakeCount: number };
+    expect(bakes.bakeCount).toBe(0);
+
+    const adapters = Stateless.Adapter.list() as { adapters: { id: string }[] };
+    expect(adapters.adapters.map(adapter => adapter.id).slice(0, 4)).toEqual([
+      'osb',
+      'ae',
+      'storybrew',
+      'aebrew',
+    ]);
+
+    const archive = Stateless.Project.pack({
+      entries: [{ path: 'osbp.yaml', bytes: [...new TextEncoder().encode('project_name: x\n')] }],
+    }) as { bytes: number[] };
+    const listing = Stateless.Project.list({ bytes: archive.bytes }) as {
+      entries: { path: string }[];
+    };
+    expect(listing.entries.map(entry => entry.path)).toEqual(['osbp.yaml']);
+  });
 });

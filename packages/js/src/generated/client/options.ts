@@ -1,7 +1,17 @@
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 import type { Configuration } from '../runtime';
 import type { Layer } from './runtime/storyboard/Layer';
+import type { AdapterDescriptor } from '../models/interop/AdapterDescriptor';
+import type { AeBrewScriptOptions } from '../models/interop/AeBrewScriptOptions';
+import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
+import type { AeProject } from '../models/interop/AeProject';
+import type { AeStoryboardOptions } from '../models/interop/AeStoryboardOptions';
+import type { ArchiveEntry } from '../models/project/ArchiveEntry';
+import type { AssetCopyEntry } from '../models/project/AssetCopyEntry';
+import type { AssetManifestEntry } from '../models/project/AssetManifestEntry';
+import type { AssetSource } from '../models/project/AssetSource';
 import type { BakeOptions } from '../models/scene/BakeOptions';
+import type { BakePlanOptions } from '../models/interop/BakePlanOptions';
 import type { Beatmap } from '../models/beatmap/Beatmap';
 import type { BeatmapBreak } from '../models/beatmap/BeatmapBreak';
 import type { BooleanOperation } from '../models/curve/BooleanOperation';
@@ -39,11 +49,15 @@ import type { HitObject } from '../models/beatmap/HitObject';
 import type { ImageColor } from '../models/image/ImageColor';
 import type { ImageOptions } from '../models/image/ImageOptions';
 import type { ImagePatternKind } from '../models/image/ImagePatternKind';
+import type { ImportPlan } from '../models/interop/ImportPlan';
+import type { ImportPlanOptions } from '../models/interop/ImportPlanOptions';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../models/keyframe/Keyframe4';
 import type { LoopSample } from '../models/loops/LoopSample';
 import type { Mapset } from '../models/timeline/Mapset';
+import type { Mask } from '../models/storyboard/Mask';
+import type { MaskOptions } from '../models/storyboard/MaskOptions';
 import type { Matrix4 } from '../models/core/Matrix4';
 import type { MeshFace } from '../models/storyboard/MeshFace';
 import type { MoveSampling } from '../models/storyboard/MoveSampling';
@@ -63,6 +77,7 @@ import type { OsbLoopType } from '../models/core/OsbLoopType';
 import type { OsbOrigin } from '../models/core/OsbOrigin';
 import type { ParameterType } from '../models/command/ParameterType';
 import type { PixelFormat } from '../models/media/PixelFormat';
+import type { ProjectManifest } from '../models/project/ProjectManifest';
 import type { ProjectionContext } from '../models/orientation/ProjectionContext';
 import type { Quaternion } from '../models/core/Quaternion';
 import type { RgbaColor } from '../models/color/RgbaColor';
@@ -75,6 +90,7 @@ import type { Scene } from '../models/scene/Scene';
 import type { Scene2d } from '../models/scene/Scene2d';
 import type { Scene3d } from '../models/scene/Scene3d';
 import type { SceneCameraValue } from '../models/scene/SceneCameraValue';
+import type { SdkLanguage } from '../models/interop/SdkLanguage';
 import type { Shape } from '../models/image/Shape';
 import type { SorterType } from '../models/storyboard/SorterType';
 import type { SpriteOrientation } from '../models/orientation/SpriteOrientation';
@@ -82,6 +98,8 @@ import type { SpriteProjection } from '../models/orientation/SpriteProjection';
 import type { Storyboard } from '../models/storyboard/Storyboard';
 import type { StoryboardCommand } from '../models/command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/command/StoryboardCommandKind';
+import type { StoryboardSprite } from '../models/storyboard/StoryboardSprite';
+import type { StorybrewScriptOptions } from '../models/interop/StorybrewScriptOptions';
 import type { TextAlign } from '../models/text/TextAlign';
 import type { TextDirection } from '../models/text/TextDirection';
 import type { TextFont } from '../models/text/TextFont';
@@ -96,6 +114,89 @@ import type { Vector3 } from '../models/core/Vector3';
 import type { Vector4 } from '../models/core/Vector4';
 import type { VideoCodec } from '../models/media/VideoCodec';
 import type { WorldSpace } from '../models/scene/WorldSpace';
+
+/**
+ * `Adapter.get` / `Adapter.unregister`.
+ */
+export interface AdapterIdOptions {
+    /**
+     * The adapter id.
+     */
+    id: string;
+}
+
+/** Type guard for {@link AdapterIdOptions}. */
+export function isAdapterIdOptions(value: unknown): value is AdapterIdOptions {
+    return typeof value === 'object' && value !== null && ('id' in value);
+}
+
+/**
+ * `Adapter.register`.
+ */
+export interface AdapterRegisterOptions {
+    /**
+     * The adapter to register.
+     */
+    adapter: AdapterDescriptor;
+}
+
+/** Type guard for {@link AdapterRegisterOptions}. */
+export function isAdapterRegisterOptions(value: unknown): value is AdapterRegisterOptions {
+    return typeof value === 'object' && value !== null && ('adapter' in value);
+}
+
+/**
+ * `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
+ */
+export interface AeParseAepOptions {
+    /**
+     * The `.aep` file bytes.
+     */
+    bytes?: number[];
+    /**
+     * The `.aep` file path (used when `bytes` is empty).
+     */
+    path?: string | null;
+}
+
+/** Type guard for {@link AeParseAepOptions}. */
+export function isAeParseAepOptions(value: unknown): value is AeParseAepOptions {
+    return typeof value === 'object' && value !== null && ('bytes' in value || 'path' in value);
+}
+
+/**
+ * `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
+ */
+export interface AeParseAepxOptions {
+    /**
+     * The `.aepx` file path (used when `text` is absent).
+     */
+    path?: string | null;
+    /**
+     * The `.aepx` document text.
+     */
+    text?: string | null;
+}
+
+/** Type guard for {@link AeParseAepxOptions}. */
+export function isAeParseAepxOptions(value: unknown): value is AeParseAepxOptions {
+    return typeof value === 'object' && value !== null && ('path' in value || 'text' in value);
+}
+
+/**
+ * `AfterEffects.parseLive`: the live-extraction rows of a project database.
+ */
+export interface AeParseLiveOptions {
+    /**
+     * The rows (from `Project.snapshot`, or aetoosb's live store).
+     */
+    snapshot: AeLiveSnapshot;
+}
+
+/** Type guard for {@link AeParseLiveOptions}. */
+export function isAeParseLiveOptions(value: unknown): value is AeParseLiveOptions {
+    return typeof value === 'object' && value !== null && ('snapshot' in value);
+}
 
 /**
  * Set a 2D animation's static configuration.
@@ -281,6 +382,63 @@ export interface ArcOptions {
 /** Type guard for {@link ArcOptions}. */
 export function isArcOptions(value: unknown): value is ArcOptions {
     return typeof value === 'object' && value !== null && ('center' in value && 'radius' in value && 'startAngle' in value && 'sweepAngle' in value);
+}
+
+/**
+ * `Assets.copyPlan`.
+ */
+export interface AssetCopyPlanOptions {
+    /**
+     * The manifest entries.
+     */
+    entries: AssetManifestEntry[];
+    /**
+     * The absolute mapset root.
+     */
+    mapsetRoot: string;
+    /**
+     * The absolute project root.
+     */
+    projectRoot: string;
+}
+
+/** Type guard for {@link AssetCopyPlanOptions}. */
+export function isAssetCopyPlanOptions(value: unknown): value is AssetCopyPlanOptions {
+    return typeof value === 'object' && value !== null && ('entries' in value && 'mapsetRoot' in value && 'projectRoot' in value);
+}
+
+/**
+ * `Assets.copy`.
+ */
+export interface AssetCopyOptions {
+    /**
+     * The copies to run (from `Assets.copyPlan`).
+     */
+    entries: AssetCopyEntry[];
+}
+
+/** Type guard for {@link AssetCopyOptions}. */
+export function isAssetCopyOptions(value: unknown): value is AssetCopyOptions {
+    return typeof value === 'object' && value !== null && ('entries' in value);
+}
+
+/**
+ * `Assets.manifest`.
+ */
+export interface AssetManifestOptions {
+    /**
+     * The project assets.
+     */
+    assets: AssetSource[];
+    /**
+     * The storyboard folder inside the mapset (`sb/` by default).
+     */
+    sbPrefix?: string | null;
+}
+
+/** Type guard for {@link AssetManifestOptions}. */
+export function isAssetManifestOptions(value: unknown): value is AssetManifestOptions {
+    return typeof value === 'object' && value !== null && ('assets' in value);
 }
 
 /**
@@ -4418,6 +4576,91 @@ export function isImageResizeOptions(value: unknown): value is ImageResizeOption
 }
 
 /**
+ * `ImportPlan.baseName`.
+ */
+export interface ImportPlanBaseNameOptions {
+    /**
+     * The beatmap artist.
+     */
+    artist?: string | null;
+    /**
+     * The mapset folder name (e.g. `37292 Chata - Remind`).
+     */
+    mapset: string;
+    /**
+     * The beatmap title.
+     */
+    title?: string | null;
+}
+
+/** Type guard for {@link ImportPlanBaseNameOptions}. */
+export function isImportPlanBaseNameOptions(value: unknown): value is ImportPlanBaseNameOptions {
+    return typeof value === 'object' && value !== null && ('mapset' in value);
+}
+
+/**
+ * `ImportPlan.create`.
+ */
+export interface ImportPlanCreateOptions {
+    /**
+     * The plan options.
+     */
+    options?: ImportPlanOptions | null;
+    /**
+     * The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+     */
+    storyboard: Storyboard;
+}
+
+/** Type guard for {@link ImportPlanCreateOptions}. */
+export function isImportPlanCreateOptions(value: unknown): value is ImportPlanCreateOptions {
+    return typeof value === 'object' && value !== null && ('storyboard' in value);
+}
+
+/**
+ * `ImportPlan.estimate`.
+ */
+export interface ImportPlanEstimateOptions {
+    /**
+     * At most this many layers per composition (`0`/absent = no cap).
+     */
+    maxLayersPerComp?: number | null;
+    /**
+     * The plan to estimate.
+     */
+    plan: ImportPlan;
+}
+
+/** Type guard for {@link ImportPlanEstimateOptions}. */
+export function isImportPlanEstimateOptions(value: unknown): value is ImportPlanEstimateOptions {
+    return typeof value === 'object' && value !== null && ('plan' in value);
+}
+
+/**
+ * `ImportPlan.fromAeProject`.
+ */
+export interface ImportPlanFromAeProjectOptions {
+    /**
+     * Generate options applied to the layers' keyframes before baking: per-kind
+     * sampling, kind filters, easing intensities, offsets and loops.
+     */
+    generate?: GenerateOptions | null;
+    /**
+     * The baking options.
+     */
+    options?: AeStoryboardOptions | null;
+    /**
+     * The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+     */
+    project: AeProject;
+}
+
+/** Type guard for {@link ImportPlanFromAeProjectOptions}. */
+export function isImportPlanFromAeProjectOptions(value: unknown): value is ImportPlanFromAeProjectOptions {
+    return typeof value === 'object' && value !== null && ('project' in value);
+}
+
+/**
  * Whether a rotated sprite's bounding box intersects the widescreen
  * storyboard area.
  */
@@ -4443,6 +4686,34 @@ export interface InScreenBoundsOptions {
 /** Type guard for {@link InScreenBoundsOptions}. */
 export function isInScreenBoundsOptions(value: unknown): value is InScreenBoundsOptions {
     return typeof value === 'object' && value !== null && ('origin' in value && 'position' in value && 'rotation' in value && 'size' in value);
+}
+
+/**
+ * `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+ */
+export interface InjectOsuEventsOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    exportSettings?: ExportSettings | null;
+    /**
+     * Only the objects on these osu! layers (difficulty-specific layers); every
+     * layer when empty.
+     */
+    layers?: OsbLayer[];
+    /**
+     * The `.osu` file text.
+     */
+    osu: string;
+    /**
+     * The storyboard whose events are written.
+     */
+    storyboard: Storyboard;
+}
+
+/** Type guard for {@link InjectOsuEventsOptions}. */
+export function isInjectOsuEventsOptions(value: unknown): value is InjectOsuEventsOptions {
+    return typeof value === 'object' && value !== null && ('osu' in value && 'storyboard' in value);
 }
 
 /**
@@ -5927,6 +6198,56 @@ export interface LoopDetectOptions {
 /** Type guard for {@link LoopDetectOptions}. */
 export function isLoopDetectOptions(value: unknown): value is LoopDetectOptions {
     return typeof value === 'object' && value !== null && ('maxPeriod' in value && 'minPeriod' in value && 'samples' in value && 'tolerance' in value);
+}
+
+/**
+ * `Mask.layer`.
+ */
+export interface MaskLayerOptions {
+    /**
+     * The identifier of the layer whose sprites are masked.
+     */
+    layer: string;
+    /**
+     * The mask.
+     */
+    mask: Mask;
+    /**
+     * The masking options.
+     */
+    options?: MaskOptions | null;
+    /**
+     * The storyboard.
+     */
+    storyboard: Storyboard;
+}
+
+/** Type guard for {@link MaskLayerOptions}. */
+export function isMaskLayerOptions(value: unknown): value is MaskLayerOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value && 'mask' in value && 'storyboard' in value);
+}
+
+/**
+ * `Mask.sprite`.
+ */
+export interface MaskSpriteOptions {
+    /**
+     * The mask.
+     */
+    mask: Mask;
+    /**
+     * The masking options.
+     */
+    options?: MaskOptions | null;
+    /**
+     * The sprite to mask.
+     */
+    sprite: StoryboardSprite;
+}
+
+/** Type guard for {@link MaskSpriteOptions}. */
+export function isMaskSpriteOptions(value: unknown): value is MaskSpriteOptions {
+    return typeof value === 'object' && value !== null && ('mask' in value && 'sprite' in value);
 }
 
 /**
@@ -8756,6 +9077,156 @@ export function isPathOptions(value: unknown): value is PathOptions {
 }
 
 /**
+ * An archive's bytes.
+ */
+export interface ProjectBytesOptions {
+    /**
+     * The archive bytes.
+     */
+    bytes: number[];
+}
+
+/** Type guard for {@link ProjectBytesOptions}. */
+export function isProjectBytesOptions(value: unknown): value is ProjectBytesOptions {
+    return typeof value === 'object' && value !== null && ('bytes' in value);
+}
+
+/**
+ * A project folder.
+ */
+export interface ProjectFolderOptions {
+    /**
+     * The manifest file name (`osbp.yaml` by default).
+     */
+    manifestFile?: string | null;
+    /**
+     * The project root.
+     */
+    root: string;
+}
+
+/** Type guard for {@link ProjectFolderOptions}. */
+export function isProjectFolderOptions(value: unknown): value is ProjectFolderOptions {
+    return typeof value === 'object' && value !== null && ('root' in value);
+}
+
+/**
+ * A manifest.
+ */
+export interface ProjectManifestOptions {
+    /**
+     * The manifest.
+     */
+    manifest: ProjectManifest;
+}
+
+/** Type guard for {@link ProjectManifestOptions}. */
+export function isProjectManifestOptions(value: unknown): value is ProjectManifestOptions {
+    return typeof value === 'object' && value !== null && ('manifest' in value);
+}
+
+/**
+ * `Project.packFolder`.
+ */
+export interface ProjectPackFolderOptions {
+    /**
+     * Extra files (e.g. the After Effects project), replacing collected files
+     * with the same path.
+     */
+    extraEntries?: ArchiveEntry[];
+    /**
+     * The gzip level (0-9, default 6).
+     */
+    level?: number | null;
+    /**
+     * The manifest file name (`osbp.yaml` by default).
+     */
+    manifestFile?: string | null;
+    /**
+     * Write the archive to this file instead of returning its bytes.
+     */
+    output?: string | null;
+    /**
+     * The project root.
+     */
+    root: string;
+}
+
+/** Type guard for {@link ProjectPackFolderOptions}. */
+export function isProjectPackFolderOptions(value: unknown): value is ProjectPackFolderOptions {
+    return typeof value === 'object' && value !== null && ('root' in value);
+}
+
+/**
+ * `Project.pack`: archive entries.
+ */
+export interface ProjectPackOptions {
+    /**
+     * The files to archive.
+     */
+    entries: ArchiveEntry[];
+    /**
+     * The gzip level (0-9, default 6).
+     */
+    level?: number | null;
+}
+
+/** Type guard for {@link ProjectPackOptions}. */
+export function isProjectPackOptions(value: unknown): value is ProjectPackOptions {
+    return typeof value === 'object' && value !== null && ('entries' in value);
+}
+
+/**
+ * `Project.setExtension`.
+ */
+export interface ProjectSetExtensionOptions {
+    /**
+     * The adapter id.
+     */
+    adapterId: string;
+    /**
+     * The manifest.
+     */
+    manifest: ProjectManifest;
+    /**
+     * The adapter's data (`null` removes it).
+     */
+    value: unknown;
+}
+
+/** Type guard for {@link ProjectSetExtensionOptions}. */
+export function isProjectSetExtensionOptions(value: unknown): value is ProjectSetExtensionOptions {
+    return typeof value === 'object' && value !== null && ('adapterId' in value && 'manifest' in value && 'value' in value);
+}
+
+/**
+ * `Project.unpackFolder`.
+ */
+export interface ProjectUnpackFolderOptions {
+    /**
+     * The archive bytes (used when `path` is absent).
+     */
+    bytes?: number[];
+    /**
+     * The manifest file name (`osbp.yaml` by default).
+     */
+    manifestFile?: string | null;
+    /**
+     * The archive file.
+     */
+    path?: string | null;
+    /**
+     * The folder to extract into.
+     */
+    target: string;
+}
+
+/** Type guard for {@link ProjectUnpackFolderOptions}. */
+export function isProjectUnpackFolderOptions(value: unknown): value is ProjectUnpackFolderOptions {
+    return typeof value === 'object' && value !== null && ('target' in value);
+}
+
+/**
  * Return the conjugate of a quaternion.
  */
 export interface QuaternionConjugateOptions {
@@ -8988,6 +9459,25 @@ export interface RandomSeedOptions {
 /** Type guard for {@link RandomSeedOptions}. */
 export function isRandomSeedOptions(value: unknown): value is RandomSeedOptions {
     return typeof value === 'object' && value !== null && ('seed' in value);
+}
+
+/**
+ * `Render.planBakes`.
+ */
+export interface RenderPlanBakesOptions {
+    /**
+     * The planning options.
+     */
+    options?: BakePlanOptions | null;
+    /**
+     * The After Effects project.
+     */
+    project: AeProject;
+}
+
+/** Type guard for {@link RenderPlanBakesOptions}. */
+export function isRenderPlanBakesOptions(value: unknown): value is RenderPlanBakesOptions {
+    return typeof value === 'object' && value !== null && ('project' in value);
 }
 
 /**
@@ -9975,6 +10465,92 @@ export interface SceneTargetOptions {
 /** Type guard for {@link SceneTargetOptions}. */
 export function isSceneTargetOptions(value: unknown): value is SceneTargetOptions {
     return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value || 'scene' in value || 'scene3d' in value);
+}
+
+/**
+ * `Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.
+ */
+export interface ScriptgenAeBrewOptions {
+    /**
+     * The baking options for `project`.
+     */
+    bake?: AeStoryboardOptions | null;
+    /**
+     * Generate options applied to `project`'s keyframes before baking.
+     */
+    generate?: GenerateOptions | null;
+    /**
+     * The script options.
+     */
+    options?: AeBrewScriptOptions | null;
+    /**
+     * The After Effects project to bake (used when `storyboard` is omitted).
+     */
+    project?: AeProject | null;
+    /**
+     * The storyboard to mirror.
+     */
+    storyboard?: Storyboard | null;
+}
+
+/** Type guard for {@link ScriptgenAeBrewOptions}. */
+export function isScriptgenAeBrewOptions(value: unknown): value is ScriptgenAeBrewOptions {
+    return typeof value === 'object' && value !== null && ('bake' in value || 'generate' in value || 'options' in value || 'project' in value || 'storyboard' in value);
+}
+
+/**
+ * `Scriptgen.sdk`.
+ */
+export interface ScriptgenSdkOptions {
+    /**
+     * The language to emit.
+     */
+    language?: SdkLanguage;
+    /**
+     * The module (class/constant) name (`AeProject` by default).
+     */
+    module?: string | null;
+    /**
+     * The After Effects project.
+     */
+    project: AeProject;
+}
+
+/** Type guard for {@link ScriptgenSdkOptions}. */
+export function isScriptgenSdkOptions(value: unknown): value is ScriptgenSdkOptions {
+    return typeof value === 'object' && value !== null && ('project' in value);
+}
+
+/**
+ * `Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`
+ * composition) or from baking `project` (one source file per composition).
+ */
+export interface ScriptgenStorybrewOptions {
+    /**
+     * The baking options for `project`.
+     */
+    bake?: AeStoryboardOptions | null;
+    /**
+     * Generate options applied to `project`'s keyframes before baking.
+     */
+    generate?: GenerateOptions | null;
+    /**
+     * The script options.
+     */
+    options?: StorybrewScriptOptions | null;
+    /**
+     * The After Effects project to bake (used when `storyboard` is omitted).
+     */
+    project?: AeProject | null;
+    /**
+     * The storyboard to mirror.
+     */
+    storyboard?: Storyboard | null;
+}
+
+/** Type guard for {@link ScriptgenStorybrewOptions}. */
+export function isScriptgenStorybrewOptions(value: unknown): value is ScriptgenStorybrewOptions {
+    return typeof value === 'object' && value !== null && ('bake' in value || 'generate' in value || 'options' in value || 'project' in value || 'storyboard' in value);
 }
 
 /**

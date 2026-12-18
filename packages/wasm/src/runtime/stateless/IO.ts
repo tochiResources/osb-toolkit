@@ -7,164 +7,171 @@ import { invoke } from '../wasm.js';
  * Stateless `IO` bridge operations.
  */
 export class IO {
-  /**
-   * Copy a file from one path to another.
-   */
-  static copy(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.copy' });
-  }
+    /**
+     * Copy a file from one path to another.
+     */
+    static copy(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.copy' });
+    }
 
-  /**
-   * Create a directory and any missing parents.
-   */
-  static createDirAll(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.createDirAll' });
-  }
+    /**
+     * Create a directory and any missing parents.
+     */
+    static createDirAll(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.createDirAll' });
+    }
 
-  /**
-   * Detect the host environment the filesystem bridge is running in.
-   */
-  static environment(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.environment' });
-  }
+    /**
+     * Detect the host environment the filesystem bridge is running in.
+     */
+    static environment(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.environment' });
+    }
 
-  /**
-   * Whether a path exists.
-   */
-  static exists(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.exists' });
-  }
+    /**
+     * Whether a path exists.
+     */
+    static exists(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.exists' });
+    }
 
-  /**
-   * Re-export .osb storyboard text using the requested writer settings.
-   */
-  static exportOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.exportOsb' });
-  }
+    /**
+     * Re-export .osb storyboard text using the requested writer settings.
+     */
+    static exportOsb(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.exportOsb' });
+    }
 
-  /**
-   * Serialize a beatmap model back to .osu text.
-   */
-  static exportOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.exportOsu' });
-  }
+    /**
+     * Serialize a beatmap model back to .osu text.
+     */
+    static exportOsu(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.exportOsu' });
+    }
 
-  /**
-   * Pack the listed files into an .osz archive and return its manifest.
-   */
-  static exportOsz(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.exportOsz' });
-  }
+    /**
+     * Pack the listed files into an .osz archive and return its manifest.
+     */
+    static exportOsz(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.exportOsz' });
+    }
 
-  /**
-   * Export a storyboard model to .osb text using the requested writer settings.
-   */
-  static exportStoryboard(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.exportStoryboard' });
-  }
+    /**
+     * Export a storyboard model to .osb text using the requested writer settings.
+     */
+    static exportStoryboard(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.exportStoryboard' });
+    }
 
-  /**
-   * Return the size of a file in bytes.
-   */
-  static fileSize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.fileSize' });
-  }
+    /**
+     * Return the size of a file in bytes.
+     */
+    static fileSize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.fileSize' });
+    }
 
-  /**
-   * Read a .osb storyboard file and parse it into the typed storyboard model.
-   */
-  static importOsb(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.importOsb' });
-  }
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     */
+    static importOsb(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.importOsb' });
+    }
 
-  /**
-   * Read a .osu beatmap file and parse it into the typed beatmap model.
-   */
-  static importOsu(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.importOsu' });
-  }
+    /**
+     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     */
+    static importOsu(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.importOsu' });
+    }
 
-  /**
-   * Extract an .osz archive into a directory and return its manifest.
-   */
-  static importOsz(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.importOsz' });
-  }
+    /**
+     * Extract an .osz archive into a directory and return its manifest.
+     */
+    static importOsz(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.importOsz' });
+    }
 
-  /**
-   * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
-   */
-  static installGlobalHost(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.installGlobalHost' });
-  }
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     */
+    static injectOsuEvents(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.injectOsuEvents' });
+    }
 
-  /**
-   * Whether a path is a directory.
-   */
-  static isDir(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.isDir' });
-  }
+    /**
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
+     */
+    static installGlobalHost(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.installGlobalHost' });
+    }
 
-  /**
-   * Whether a path is a regular file.
-   */
-  static isFile(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.isFile' });
-  }
+    /**
+     * Whether a path is a directory.
+     */
+    static isDir(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.isDir' });
+    }
 
-  /**
-   * List a directory's entry names, sorted.
-   */
-  static list(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.list' });
-  }
+    /**
+     * Whether a path is a regular file.
+     */
+    static isFile(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.isFile' });
+    }
 
-  /**
-   * Read a file into a byte array.
-   */
-  static read(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.read' });
-  }
+    /**
+     * List a directory's entry names, sorted.
+     */
+    static list(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.list' });
+    }
 
-  /**
-   * Read a file into a UTF-8 string.
-   */
-  static readString(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.readString' });
-  }
+    /**
+     * Read a file into a byte array.
+     */
+    static read(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.read' });
+    }
 
-  /**
-   * Remove a directory and everything inside it.
-   */
-  static removeDirAll(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.removeDirAll' });
-  }
+    /**
+     * Read a file into a UTF-8 string.
+     */
+    static readString(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readString' });
+    }
 
-  /**
-   * Remove a file.
-   */
-  static removeFile(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.removeFile' });
-  }
+    /**
+     * Remove a directory and everything inside it.
+     */
+    static removeDirAll(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeDirAll' });
+    }
 
-  /**
-   * Rename or move a file from one path to another.
-   */
-  static rename(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.rename' });
-  }
+    /**
+     * Remove a file.
+     */
+    static removeFile(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeFile' });
+    }
 
-  /**
-   * Write bytes to a file and return whether the content was written, the written content and resolved path.
-   */
-  static write(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.write' });
-  }
+    /**
+     * Rename or move a file from one path to another.
+     */
+    static rename(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.rename' });
+    }
 
-  /**
-   * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
-   */
-  static writeString(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'IO.writeString' });
-  }
+    /**
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     */
+    static write(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.write' });
+    }
+
+    /**
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     */
+    static writeString(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeString' });
+    }
 }

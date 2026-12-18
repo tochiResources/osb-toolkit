@@ -8,6 +8,30 @@
 
 namespace osbtk::osb_client {
 
+inline std::string json(const std::vector<AdapterCapability>& value) {
+    return detail::array_json(value, [](const AdapterCapability& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeCompositionRow>& value) {
+    return detail::array_json(value, [](const AeCompositionRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeKeyframeRow>& value) {
+    return detail::array_json(value, [](const AeKeyframeRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeLayerRow>& value) {
+    return detail::array_json(value, [](const AeLayerRow& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<sdk::Vector2>& value) {
     return detail::array_json(value, [](const sdk::Vector2& item) {
         return detail::vec(item);
@@ -122,6 +146,48 @@ inline std::string json(const std::vector<CommandOffset>& value) {
     });
 }
 
+inline std::string json(const std::vector<ImportLayerGroup>& value) {
+    return detail::array_json(value, [](const ImportLayerGroup& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ImportPlanLayer>& value) {
+    return detail::array_json(value, [](const ImportPlanLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeKeyframe>& value) {
+    return detail::array_json(value, [](const AeKeyframe& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeChannel>& value) {
+    return detail::array_json(value, [](const AeChannel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeLayer>& value) {
+    return detail::array_json(value, [](const AeLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeItem>& value) {
+    return detail::array_json(value, [](const AeItem& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<MaskPoint>& value) {
+    return detail::array_json(value, [](const MaskPoint& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<MeshFace>& value) {
     return detail::array_json(value, [](const MeshFace& item) {
         return json(item);
@@ -200,6 +266,12 @@ inline std::string json(const std::vector<sdk::Vector3>& value) {
     });
 }
 
+inline std::string json(const std::vector<ProjectComposition>& value) {
+    return detail::array_json(value, [](const ProjectComposition& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<Mapset>& value) {
     return detail::array_json(value, [](const Mapset& item) {
         return json(item);
@@ -208,6 +280,12 @@ inline std::string json(const std::vector<Mapset>& value) {
 
 inline std::string json(const std::vector<Scene>& value) {
     return detail::array_json(value, [](const Scene& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeBrewComposition>& value) {
+    return detail::array_json(value, [](const AeBrewComposition& item) {
         return json(item);
     });
 }
@@ -236,6 +314,24 @@ inline std::string json(const std::vector<TimelineContextModel>& value) {
     });
 }
 
+inline std::string json(const std::vector<AssetCopyEntry>& value) {
+    return detail::array_json(value, [](const AssetCopyEntry& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AssetManifestEntry>& value) {
+    return detail::array_json(value, [](const AssetManifestEntry& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AssetSource>& value) {
+    return detail::array_json(value, [](const AssetSource& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<ColorStop>& value) {
     return detail::array_json(value, [](const ColorStop& item) {
         return json(item);
@@ -245,6 +341,12 @@ inline std::string json(const std::vector<ColorStop>& value) {
 inline std::string json(const std::vector<EasingSegment>& value) {
     return detail::array_json(value, [](const EasingSegment& item) {
         return json(item);
+    });
+}
+
+inline std::string json(const std::vector<sdk::OsbLayer>& value) {
+    return detail::array_json(value, [](const sdk::OsbLayer& item) {
+        return sdk::detail::quote(sdk::to_string(item));
     });
 }
 
@@ -268,6 +370,12 @@ inline std::string json(const std::vector<Node2dChild>& value) {
 
 inline std::string json(const std::vector<Node3dChild>& value) {
     return detail::array_json(value, [](const Node3dChild& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ArchiveEntry>& value) {
+    return detail::array_json(value, [](const ArchiveEntry& item) {
         return json(item);
     });
 }

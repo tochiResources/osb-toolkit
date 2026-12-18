@@ -843,6 +843,37 @@ inline std::string request_json(const Line3dConfigureOptions& value) {
     return body;
 }
 
+inline std::string request_json(const MaskLayerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layer", sdk::detail::quote(value.layer));
+    add("mask", json(value.mask));
+    if (value.options) add("options", json(*value.options));
+    add("storyboard", json(value.storyboard));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MaskSpriteOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("mask", json(value.mask));
+    if (value.options) add("options", json(*value.options));
+    add("sprite", json(value.sprite));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const Mesh2dConfigureOptions& value) {
     std::string body = "{";
     bool first = true;

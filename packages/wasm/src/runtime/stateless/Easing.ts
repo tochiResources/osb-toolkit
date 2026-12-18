@@ -7,122 +7,122 @@ import { invoke } from '../wasm.js';
  * Stateless `Easing` bridge operations.
  */
 export class Easing {
-  /**
-   * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
-   */
-  static amplifyBezier(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.amplifyBezier' });
-  }
+    /**
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+     */
+    static amplifyBezier(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.amplifyBezier' });
+    }
 
-  /**
-   * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
-   */
-  static amplifyEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.amplifyEasing' });
-  }
+    /**
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     */
+    static amplifyEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.amplifyEasing' });
+    }
 
-  /**
-   * Evaluate a named easing function at a normalized time in 0..1.
-   */
-  static applyEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.applyEasing' });
-  }
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     */
+    static applyEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.applyEasing' });
+    }
 
-  /**
-   * Evaluate a cubic-bezier easing curve at normalized time t.
-   */
-  static bezierValue(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.bezierValue' });
-  }
+    /**
+     * Evaluate a cubic-bezier easing curve at normalized time t.
+     */
+    static bezierValue(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.bezierValue' });
+    }
 
-  /**
-   * Blend the outputs of two easing functions by an amount in 0..1.
-   */
-  static blendEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.blendEasing' });
-  }
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     */
+    static blendEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.blendEasing' });
+    }
 
-  /**
-   * Dispatch a raw easing helper by name.
-   */
-  static call(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.call' });
-  }
+    /**
+     * Dispatch a raw easing helper by name.
+     */
+    static call(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.call' });
+    }
 
-  /**
-   * Compose two easing functions as outer(inner(t)).
-   */
-  static composeEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.composeEasing' });
-  }
+    /**
+     * Compose two easing functions as outer(inner(t)).
+     */
+    static composeEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.composeEasing' });
+    }
 
-  /**
-   * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-   */
-  static easingValue(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.easingValue' });
-  }
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     */
+    static easingValue(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.easingValue' });
+    }
 
-  /**
-   * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
-   */
-  static mirrorEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.mirrorEasing' });
-  }
+    /**
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     */
+    static mirrorEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.mirrorEasing' });
+    }
 
-  /**
-   * Run an easing forward over the first half and backward over the second.
-   */
-  static pingPongEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.pingPongEasing' });
-  }
+    /**
+     * Run an easing forward over the first half and backward over the second.
+     */
+    static pingPongEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.pingPongEasing' });
+    }
 
-  /**
-   * Evaluate a piecewise easing remap defined by segments.
-   */
-  static remapEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.remapEasing' });
-  }
+    /**
+     * Evaluate a piecewise easing remap defined by segments.
+     */
+    static remapEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.remapEasing' });
+    }
 
-  /**
-   * Tile an easing function a number of times across normalized time.
-   */
-  static repeatEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.repeatEasing' });
-  }
+    /**
+     * Tile an easing function a number of times across normalized time.
+     */
+    static repeatEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.repeatEasing' });
+    }
 
-  /**
-   * Time-reverse an easing function while keeping the endpoints fixed.
-   */
-  static reverseEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.reverseEasing' });
-  }
+    /**
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     */
+    static reverseEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.reverseEasing' });
+    }
 
-  /**
-   * Sample a cubic-bezier easing curve into a list of values.
-   */
-  static sampleBezier(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.sampleBezier' });
-  }
+    /**
+     * Sample a cubic-bezier easing curve into a list of values.
+     */
+    static sampleBezier(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.sampleBezier' });
+    }
 
-  /**
-   * Sample a named easing function into a list of evenly spaced values.
-   */
-  static sampleEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.sampleEasing' });
-  }
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     */
+    static sampleEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.sampleEasing' });
+    }
 
-  /**
-   * Return the stagger offset for an element index and step.
-   */
-  static staggerEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.staggerEasing' });
-  }
+    /**
+     * Return the stagger offset for an element index and step.
+     */
+    static staggerEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.staggerEasing' });
+    }
 
-  /**
-   * Evaluate an easing over a subrange by remapping normalized time before applying it.
-   */
-  static stretchEasing(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Easing.stretchEasing' });
-  }
+    /**
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     */
+    static stretchEasing(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Easing.stretchEasing' });
+    }
 }

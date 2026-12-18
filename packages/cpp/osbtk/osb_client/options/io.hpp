@@ -32,6 +32,18 @@ struct ExportStoryboardOptions {
     Storyboard storyboard = {};
 };
 
+/// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+struct InjectOsuEventsOptions {
+    /// Optional writer/export settings.
+    std::optional<ExportSettings> export_settings;
+    /// Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+    std::optional<std::vector<sdk::OsbLayer>> layers;
+    /// The `.osu` file text.
+    std::string osu = "";
+    /// The storyboard whose events are written.
+    Storyboard storyboard = {};
+};
+
 /// A request to copy or rename a path.
 struct IoTransferOptions {
     /// The source path.

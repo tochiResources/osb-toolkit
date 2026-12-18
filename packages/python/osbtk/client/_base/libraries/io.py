@@ -9,6 +9,7 @@ from osbtk.models.api.io.export_osu_request import ExportOsuRequest
 from osbtk.models.api.io.export_osu_result import ExportOsuResult
 from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.api.io.export_storyboard_request import ExportStoryboardRequest
+from osbtk.models.api.io.inject_osu_events_request import InjectOsuEventsRequest
 from osbtk.models.api.io.io_list_result import IoListResult
 from osbtk.models.api.io.io_read_result import IoReadResult
 from osbtk.models.api.io.io_transfer_request import IoTransferRequest
@@ -16,12 +17,13 @@ from osbtk.models.api.io.io_write_request import IoWriteRequest
 from osbtk.models.api.io.io_write_result import IoWriteResult
 from osbtk.models.api.io.io_write_text_request import IoWriteTextRequest
 from osbtk.models.api.io.io_write_text_result import IoWriteTextResult
+from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.api.io.osz_export_request import OszExportRequest
 from osbtk.models.api.io.osz_import_request import OszImportRequest
 from osbtk.models.beatmap.osz_manifest import OszManifest
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, IoTransferOptions, IoWriteOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
+from osbtk.client.options import ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoTransferOptions, IoWriteOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -473,6 +475,73 @@ class IO(ABC):
         """
         options = args[0] if args and isinstance(args[0], OszImportOptions) else OszImportOptions(*args, **kwargs)
         return IOAPI(cls._configuration()).import_osz(OszImportRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def inject_osu_events(cls, osu: str, storyboard: Storyboard) -> str:
+        """Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+
+        Args:
+            osu: The `.osu` file text.
+            storyboard: The storyboard whose events are written.
+
+        Returns:
+            The `.osu` text with the storyboard events
+        """
+        ...
+
+    @overload
+    @classmethod
+    def inject_osu_events(cls, osu: str, storyboard: Storyboard, layers: Optional[List[OsbLayer]]) -> str:
+        """Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+
+        Args:
+            osu: The `.osu` file text.
+            storyboard: The storyboard whose events are written.
+            layers: Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+
+        Returns:
+            The `.osu` text with the storyboard events
+        """
+        ...
+
+    @overload
+    @classmethod
+    def inject_osu_events(cls, osu: str, storyboard: Storyboard, layers: Optional[List[OsbLayer]], *, exportSettings: Optional[ExportSettings] = None) -> str:
+        """Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+
+        Args:
+            osu: The `.osu` file text.
+            storyboard: The storyboard whose events are written.
+            layers: Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+
+        Returns:
+            The `.osu` text with the storyboard events
+        """
+        ...
+
+    @overload
+    @classmethod
+    def inject_osu_events(cls, options: InjectOsuEventsOptions) -> str:
+        """Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+
+        Args:
+            options: `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+
+        Returns:
+            The `.osu` text with the storyboard events
+        """
+        ...
+
+    @classmethod
+    def inject_osu_events(cls, *args: object, **kwargs: object) -> str:
+        """Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+
+        Returns:
+            The `.osu` text with the storyboard events
+        """
+        options = args[0] if args and isinstance(args[0], InjectOsuEventsOptions) else InjectOsuEventsOptions(*args, **kwargs)
+        return IOAPI(cls._configuration()).inject_osu_events(InjectOsuEventsRequest(**to_kwargs(options))).value
 
     @classmethod
     def install_global_host(cls) -> str:

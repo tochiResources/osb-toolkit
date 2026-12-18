@@ -4,7 +4,17 @@ from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Union
 from osbtk.api_client import ApiClient
 
+from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
+from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
+from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
+from osbtk.models.project.archive_entry import ArchiveEntry
+from osbtk.models.project.asset_copy_entry import AssetCopyEntry
+from osbtk.models.project.asset_manifest_entry import AssetManifestEntry
+from osbtk.models.project.asset_source import AssetSource
 from osbtk.models.scene.bake_options import BakeOptions
+from osbtk.models.interop.bake_plan_options import BakePlanOptions
 from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.beatmap.beatmap_break import BeatmapBreak
 from osbtk.models.curve.boolean_operation import BooleanOperation
@@ -47,11 +57,15 @@ from osbtk.models.beatmap.hit_object import HitObject
 from osbtk.models.image.image_color import ImageColor
 from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.image.image_pattern_kind import ImagePatternKind
+from osbtk.models.interop.import_plan import ImportPlan
+from osbtk.models.interop.import_plan_options import ImportPlanOptions
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.timeline.mapset import Mapset
+from osbtk.models.storyboard.mask import Mask
+from osbtk.models.storyboard.mask_options import MaskOptions
 from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.move_sampling import MoveSampling
@@ -72,6 +86,7 @@ from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.command.parameter_type import ParameterType
 from osbtk.models.command.parameter_value import ParameterValue
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.project.project_manifest import ProjectManifest
 from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.core.quaternion import Quaternion
 from osbtk.models.color.rgba_color import RgbaColor
@@ -84,6 +99,7 @@ from osbtk.models.scene.scene import Scene
 from osbtk.models.scene.scene2d import Scene2d
 from osbtk.models.scene.scene3d import Scene3d
 from osbtk.models.scene.scene_camera_value import SceneCameraValue
+from osbtk.models.interop.sdk_language import SdkLanguage
 from osbtk.models.image.shape import Shape
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.orientation.sprite_orientation import SpriteOrientation
@@ -93,6 +109,7 @@ from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
+from osbtk.models.interop.storybrew_script_options import StorybrewScriptOptions
 from osbtk.models.text.text_align import TextAlign
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
@@ -107,6 +124,40 @@ from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from osbtk.models.media.video_codec import VideoCodec
 from osbtk.models.scene.world_space import WorldSpace
+
+@dataclass
+class AdapterIdOptions:
+    """`Adapter.get` / `Adapter.unregister`."""
+    # The adapter id.
+    id: str
+
+@dataclass
+class AdapterRegisterOptions:
+    """`Adapter.register`."""
+    # The adapter to register.
+    adapter: AdapterDescriptor
+
+@dataclass
+class AeParseAepOptions:
+    """`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes."""
+    # The `.aep` file bytes.
+    bytes: Optional[List[int]] = None
+    # The `.aep` file path (used when `bytes` is empty).
+    path: Optional[str] = None
+
+@dataclass
+class AeParseAepxOptions:
+    """`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text."""
+    # The `.aepx` file path (used when `text` is absent).
+    path: Optional[str] = None
+    # The `.aepx` document text.
+    text: Optional[str] = None
+
+@dataclass
+class AeParseLiveOptions:
+    """`AfterEffects.parseLive`: the live-extraction rows of a project database."""
+    # The rows (from `Project.snapshot`, or aetoosb's live store).
+    snapshot: AeLiveSnapshot
 
 @dataclass
 class Animation2dConfigureOptions:
@@ -195,6 +246,30 @@ class ArcOptions:
     sweepAngle: float
     # The number of points (default `64`).
     count: Optional[int] = None
+
+@dataclass
+class AssetCopyPlanOptions:
+    """`Assets.copyPlan`."""
+    # The manifest entries.
+    entries: List[AssetManifestEntry]
+    # The absolute project root.
+    projectRoot: str
+    # The absolute mapset root.
+    mapsetRoot: str
+
+@dataclass
+class AssetCopyOptions:
+    """`Assets.copy`."""
+    # The copies to run (from `Assets.copyPlan`).
+    entries: List[AssetCopyEntry]
+
+@dataclass
+class AssetManifestOptions:
+    """`Assets.manifest`."""
+    # The project assets.
+    assets: List[AssetSource]
+    # The storyboard folder inside the mapset (`sb/` by default).
+    sbPrefix: Optional[str] = None
 
 @dataclass
 class AtlasOptions:
@@ -2017,6 +2092,43 @@ class ImageResizeOptions:
     height: Optional[int] = None
 
 @dataclass
+class ImportPlanBaseNameOptions:
+    """`ImportPlan.baseName`."""
+    # The mapset folder name (e.g. `37292 Chata - Remind`).
+    mapset: str
+    # The beatmap artist.
+    artist: Optional[str] = None
+    # The beatmap title.
+    title: Optional[str] = None
+
+@dataclass
+class ImportPlanCreateOptions:
+    """`ImportPlan.create`."""
+    # The storyboard to import (e.g. from `Parsing.parseStoryboard`).
+    storyboard: Storyboard
+    # The plan options.
+    options: Optional[ImportPlanOptions] = None
+
+@dataclass
+class ImportPlanEstimateOptions:
+    """`ImportPlan.estimate`."""
+    # The plan to estimate.
+    plan: ImportPlan
+    # At most this many layers per composition (`0`/absent = no cap).
+    maxLayersPerComp: Optional[int] = None
+
+@dataclass
+class ImportPlanFromAeProjectOptions:
+    """`ImportPlan.fromAeProject`."""
+    # The After Effects project (from `AfterEffects.parseAep`/`parseAepx`/`parseLive`).
+    project: AeProject
+    # The baking options.
+    options: Optional[AeStoryboardOptions] = None
+    # Generate options applied to the layers' keyframes before baking: per-kind
+    # sampling, kind filters, easing intensities, offsets and loops.
+    generate: Optional[GenerateOptions] = None
+
+@dataclass
 class InScreenBoundsOptions:
     """Whether a rotated sprite's bounding box intersects the widescreen
 storyboard area."""
@@ -2028,6 +2140,19 @@ storyboard area."""
     rotation: float
     # The anchor offset (from `GetOriginVector`).
     origin: Vector2
+
+@dataclass
+class InjectOsuEventsOptions:
+    """`IO.injectOsuEvents`: write a storyboard's events into a `.osu` file."""
+    # The `.osu` file text.
+    osu: str
+    # The storyboard whose events are written.
+    storyboard: Storyboard
+    # Only the objects on these osu! layers (difficulty-specific layers); every
+    # layer when empty.
+    layers: Optional[List[OsbLayer]] = None
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class IoTransferOptions:
@@ -2710,6 +2835,28 @@ class LoopDetectOptions:
     maxPeriod: float
     # Maximum allowed mismatch.
     tolerance: float
+
+@dataclass
+class MaskLayerOptions:
+    """`Mask.layer`."""
+    # The storyboard.
+    storyboard: Storyboard
+    # The identifier of the layer whose sprites are masked.
+    layer: str
+    # The mask.
+    mask: Mask
+    # The masking options.
+    options: Optional[MaskOptions] = None
+
+@dataclass
+class MaskSpriteOptions:
+    """`Mask.sprite`."""
+    # The sprite to mask.
+    sprite: StoryboardSprite
+    # The mask.
+    mask: Mask
+    # The masking options.
+    options: Optional[MaskOptions] = None
 
 @dataclass
 class MathAbsOptions:
@@ -3946,6 +4093,71 @@ class PathOptions:
     path: str
 
 @dataclass
+class ProjectBytesOptions:
+    """An archive's bytes."""
+    # The archive bytes.
+    bytes: List[int]
+
+@dataclass
+class ProjectFolderOptions:
+    """A project folder."""
+    # The project root.
+    root: str
+    # The manifest file name (`osbp.yaml` by default).
+    manifestFile: Optional[str] = None
+
+@dataclass
+class ProjectManifestOptions:
+    """A manifest."""
+    # The manifest.
+    manifest: ProjectManifest
+
+@dataclass
+class ProjectPackFolderOptions:
+    """`Project.packFolder`."""
+    # The project root.
+    root: str
+    # Extra files (e.g. the After Effects project), replacing collected files
+    # with the same path.
+    extraEntries: Optional[List[ArchiveEntry]] = None
+    # The gzip level (0-9, default 6).
+    level: Optional[int] = None
+    # The manifest file name (`osbp.yaml` by default).
+    manifestFile: Optional[str] = None
+    # Write the archive to this file instead of returning its bytes.
+    output: Optional[str] = None
+
+@dataclass
+class ProjectPackOptions:
+    """`Project.pack`: archive entries."""
+    # The files to archive.
+    entries: List[ArchiveEntry]
+    # The gzip level (0-9, default 6).
+    level: Optional[int] = None
+
+@dataclass
+class ProjectSetExtensionOptions:
+    """`Project.setExtension`."""
+    # The manifest.
+    manifest: ProjectManifest
+    # The adapter id.
+    adapterId: str
+    # The adapter's data (`null` removes it).
+    value: Any
+
+@dataclass
+class ProjectUnpackFolderOptions:
+    """`Project.unpackFolder`."""
+    # The folder to extract into.
+    target: str
+    # The archive bytes (used when `path` is absent).
+    bytes: Optional[List[int]] = None
+    # The manifest file name (`osbp.yaml` by default).
+    manifestFile: Optional[str] = None
+    # The archive file.
+    path: Optional[str] = None
+
+@dataclass
 class QuaternionConjugateOptions:
     """Return the conjugate of a quaternion."""
     # The input quaternion.
@@ -4042,6 +4254,14 @@ class RandomSeedOptions:
     """Set the deterministic RNG seed."""
     # The new RNG seed.
     seed: int
+
+@dataclass
+class RenderPlanBakesOptions:
+    """`Render.planBakes`."""
+    # The After Effects project.
+    project: AeProject
+    # The planning options.
+    options: Optional[BakePlanOptions] = None
 
 @dataclass
 class RenderShapesOptions:
@@ -4494,6 +4714,45 @@ class SceneTargetOptions:
     scene: Optional[Scene2d] = None
     # The target 3D scene.
     scene3d: Optional[Scene3d] = None
+
+@dataclass
+class ScriptgenAeBrewOptions:
+    """`Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`."""
+    # The storyboard to mirror.
+    storyboard: Optional[Storyboard] = None
+    # The script options.
+    options: Optional[AeBrewScriptOptions] = None
+    # The baking options for `project`.
+    bake: Optional[AeStoryboardOptions] = None
+    # Generate options applied to `project`'s keyframes before baking.
+    generate: Optional[GenerateOptions] = None
+    # The After Effects project to bake (used when `storyboard` is omitted).
+    project: Optional[AeProject] = None
+
+@dataclass
+class ScriptgenSdkOptions:
+    """`Scriptgen.sdk`."""
+    # The After Effects project.
+    project: AeProject
+    # The language to emit.
+    language: Optional[SdkLanguage] = None
+    # The module (class/constant) name (`AeProject` by default).
+    module: Optional[str] = None
+
+@dataclass
+class ScriptgenStorybrewOptions:
+    """`Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`
+composition) or from baking `project` (one source file per composition)."""
+    # The storyboard to mirror.
+    storyboard: Optional[Storyboard] = None
+    # The script options.
+    options: Optional[StorybrewScriptOptions] = None
+    # The baking options for `project`.
+    bake: Optional[AeStoryboardOptions] = None
+    # Generate options applied to `project`'s keyframes before baking.
+    generate: Optional[GenerateOptions] = None
+    # The After Effects project to bake (used when `storyboard` is omitted).
+    project: Optional[AeProject] = None
 
 @dataclass
 class SimplifyOptions:

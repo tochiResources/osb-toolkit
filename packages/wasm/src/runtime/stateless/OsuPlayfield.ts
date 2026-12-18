@@ -7,73 +7,73 @@ import { invoke } from '../wasm.js';
  * Stateless `OsuPlayfield` bridge operations.
  */
 export class OsuPlayfield {
-  /**
-   * Return the storyboard centre (320, 240).
-   */
-  static getCentre(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getCentre' });
-  }
+    /**
+     * Return the storyboard centre (320, 240).
+     */
+    static getCentre(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getCentre' });
+    }
 
-  /**
-   * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
-   */
-  static getHitobjectStackingOffset(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getHitobjectStackingOffset' });
-  }
+    /**
+     * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+     */
+    static getHitobjectStackingOffset(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getHitobjectStackingOffset' });
+    }
 
-  /**
-   * Return the base osu! hit-object radius before circle-size scaling (64).
-   */
-  static getObjectRadius(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getObjectRadius' });
-  }
+    /**
+     * Return the base osu! hit-object radius before circle-size scaling (64).
+     */
+    static getObjectRadius(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getObjectRadius' });
+    }
 
-  /**
-   * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
-   */
-  static getPlayfieldCentre(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getPlayfieldCentre' });
-  }
+    /**
+     * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+     */
+    static getPlayfieldCentre(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getPlayfieldCentre' });
+    }
 
-  /**
-   * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
-   */
-  static getSize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getSize' });
-  }
+    /**
+     * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
+     */
+    static getSize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getSize' });
+    }
 
-  /**
-   * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
-   */
-  static getStoryboardBounds(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getStoryboardBounds' });
-  }
+    /**
+     * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
+     */
+    static getStoryboardBounds(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getStoryboardBounds' });
+    }
 
-  /**
-   * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
-   */
-  static getStoryboardOffset(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getStoryboardOffset' });
-  }
+    /**
+     * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+     */
+    static getStoryboardOffset(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getStoryboardOffset' });
+    }
 
-  /**
-   * Return the compact storyboard canvas size used for playfield conversion (640x480).
-   */
-  static getStoryboardSize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getStoryboardSize' });
-  }
+    /**
+     * Return the compact storyboard canvas size used for playfield conversion (640x480).
+     */
+    static getStoryboardSize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getStoryboardSize' });
+    }
 
-  /**
-   * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
-   */
-  static getStoryboardWidescreenBounds(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getStoryboardWidescreenBounds' });
-  }
+    /**
+     * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
+     */
+    static getStoryboardWidescreenBounds(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getStoryboardWidescreenBounds' });
+    }
 
-  /**
-   * Return the widescreen storyboard canvas size (854x480).
-   */
-  static getStoryboardWidescreenSize(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'OsuPlayfield.getStoryboardWidescreenSize' });
-  }
+    /**
+     * Return the widescreen storyboard canvas size (854x480).
+     */
+    static getStoryboardWidescreenSize(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'OsuPlayfield.getStoryboardWidescreenSize' });
+    }
 }

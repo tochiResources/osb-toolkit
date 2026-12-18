@@ -7,24 +7,24 @@ import { invoke } from '../wasm.js';
  * Stateless `Helpers` bridge operations.
  */
 export class Helpers {
-  /**
-   * Dispatch a shared motion-graphics helper by name with a raw input object.
-   */
-  static call(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Helpers.call' });
-  }
+    /**
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     */
+    static call(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Helpers.call' });
+    }
 
-  /**
-   * Dispatch a storyboard command helper such as select, shift or merge by name.
-   */
-  static commands(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Helpers.commands' });
-  }
+    /**
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     */
+    static commands(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Helpers.commands' });
+    }
 
-  /**
-   * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-   */
-  static keyframes(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Helpers.keyframes' });
-  }
+    /**
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     */
+    static keyframes(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Helpers.keyframes' });
+    }
 }
