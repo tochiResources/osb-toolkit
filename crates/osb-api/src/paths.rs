@@ -389,6 +389,42 @@ pub(crate) fn parse_storyboard() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/AfterEffects.parseAep",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.parseAep",
+    description = "Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.",
+    request_body = crate::after_effects::AeParseAepRequest,
+    responses((status = 200, description = "The project", body = crate::after_effects::AeProject))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_parse_aep() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/AfterEffects.parseAepx",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.parseAepx",
+    description = "Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.",
+    request_body = crate::after_effects::AeParseAepxRequest,
+    responses((status = 200, description = "The project", body = crate::after_effects::AeProject))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_parse_aepx() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/AfterEffects.parseLive",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.parseLive",
+    description = "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
+    request_body = crate::after_effects::AeLiveSnapshot,
+    responses((status = 200, description = "The project", body = crate::after_effects::AeProject))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_parse_live() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

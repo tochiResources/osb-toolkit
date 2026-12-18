@@ -9,6 +9,7 @@ authors = ["T0chi"]
 
 [dependencies]
 osb-core = { version = "0.15.0", path = "../osb-core" }
+osb-parser-ae = { version = "0.15.0", path = "../osb-parser-ae" }
 thiserror = "2"
 rustfft = "6"
 rayon = "1"

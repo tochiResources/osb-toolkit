@@ -116,3 +116,32 @@ fn injects_difficulty_layers_into_the_osu_events() {
         "{text}"
     );
 }
+
+fn golden_snapshot() -> Value {
+    serde_json::from_str(&fixture("golden.snapshot.json")).unwrap()
+}
+
+#[test]
+fn reads_the_golden_live_snapshot() {
+    let mut request = golden_snapshot();
+    request["op"] = json!("AfterEffects.parseLive");
+    let project = call(request);
+    let main = &project["items"][0];
+    assert_eq!(main["name"], "Main", "{project}");
+    let layers = main["layers"].as_array().unwrap();
+    let names: Vec<&str> = layers
+        .iter()
+        .map(|layer| layer["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["bg", "seq", "hit"]);
+    assert_eq!(layers[0]["osbLayer"], "Background");
+    assert_eq!(layers[2]["layerType"], "Audio");
+}
+
+#[test]
+fn reports_unparseable_after_effects_projects() {
+    let result = call(json!({ "op": "AfterEffects.parseAep", "bytes": [1, 2, 3, 4] }));
+    assert!(result["error"].is_string(), "{result}");
+    let result = call(json!({ "op": "AfterEffects.parseAepx", "text": "<svg/>" }));
+    assert!(result["error"].is_string(), "{result}");
+}

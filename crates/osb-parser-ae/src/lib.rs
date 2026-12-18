@@ -19,6 +19,7 @@
 //! [`boltframe/aftereffects-aep-parser`](https://github.com/boltframe/aftereffects-aep-parser)
 //! (which builds on `rioam2/rifx`), keeping the same offsets and flag bits.
 
+mod aepx;
 mod error;
 mod item;
 mod layer;
@@ -125,6 +126,17 @@ pub fn from_reader<R: Read>(mut reader: R) -> AeResult<Project> {
 /// Parse an After Effects project from an in-memory buffer.
 pub fn from_bytes(bytes: &[u8]) -> AeResult<Project> {
     from_reader(std::io::Cursor::new(bytes))
+}
+
+/// Parse an After Effects XML project (`*.aepx`) from its text.
+pub fn from_aepx(text: &str) -> AeResult<Project> {
+    parse_project(&aepx::read_root(text)?)
+}
+
+/// Open and parse an After Effects XML project file (`*.aepx`).
+pub fn open_aepx(path: impl AsRef<Path>) -> AeResult<Project> {
+    let bytes = osb_core::io::read(path).map_err(std::io::Error::from)?;
+    from_aepx(&String::from_utf8_lossy(&bytes))
 }
 
 fn parse_project(root: &List) -> AeResult<Project> {

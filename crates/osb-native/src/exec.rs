@@ -507,7 +507,9 @@ pub fn exec(request: &str) -> String {
         "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
         "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
         op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
-        other => match crate::runtime_object_ops::dispatch(other, &value) {
+        other => match crate::runtime_object_ops::dispatch(other, &value)
+            .or_else(|| crate::port_ops::dispatch(other, &value))
+        {
             Some(result) => result,
             None => error_json(&format!("unknown op: {other}")),
         },

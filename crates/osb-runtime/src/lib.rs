@@ -7,6 +7,7 @@
 //! the After Effects, Premiere Pro and DaVinci Resolve adapters supply the pixel
 //! buffer, time, parameter values and asset resolution.
 
+pub mod after_effects;
 pub mod animations;
 pub mod assets;
 pub mod audio;
