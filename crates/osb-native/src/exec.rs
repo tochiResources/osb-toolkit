@@ -274,20 +274,151 @@ pub fn exec(request: &str) -> String {
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
-        "Image.glow" => image_effect_op::<osb_api::image::ImageGlowRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { glow: Some(r.glow), ..Default::default() })),
-        "Image.dropShadow" => image_effect_op::<osb_api::image::ImageDropShadowRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { drop_shadow: Some(r.drop_shadow), ..Default::default() })),
-        "Image.outline" => image_effect_op::<osb_api::image::ImageOutlineRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { outline: Some(r.outline), ..Default::default() })),
-        "Image.bevel" => image_effect_op::<osb_api::image::ImageBevelRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { bevel: Some(r.bevel), ..Default::default() })),
-        "Image.gradientMap" => image_effect_op::<osb_api::image::ImageGradientMapRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { gradient_map: Some(r.gradient_map), ..Default::default() })),
-        "Image.pattern" => image_effect_op::<osb_api::image::ImagePatternRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { pattern: Some(r.pattern), ..Default::default() })),
-        "Image.blur" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { blur: Some(r.amount), ..Default::default() })),
-        "Image.sharpen" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { sharpen: Some(r.amount), ..Default::default() })),
-        "Image.brightness" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { brightness: Some(r.amount), ..Default::default() })),
-        "Image.contrast" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { contrast: Some(r.amount), ..Default::default() })),
-        "Image.pixelate" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { pixelate: Some(r.amount.max(1.0).round() as u32), ..Default::default() })),
-        "Image.grayscale" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { grayscale: Some(true), ..Default::default() })),
-        "Image.invert" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { invert: Some(true), ..Default::default() })),
-        "Image.resize" => image_effect_op::<osb_api::image::ImageResizeRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { resize_width: r.width, resize_height: r.height, ..Default::default() })),
+        "Image.glow" => image_effect_op::<osb_api::image::ImageGlowRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    glow: Some(r.glow),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.dropShadow" => {
+            image_effect_op::<osb_api::image::ImageDropShadowRequest>(&value, |r| {
+                (
+                    r.path,
+                    r.output,
+                    osb_image::ImageOptions {
+                        drop_shadow: Some(r.drop_shadow),
+                        ..Default::default()
+                    },
+                )
+            })
+        }
+        "Image.outline" => image_effect_op::<osb_api::image::ImageOutlineRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    outline: Some(r.outline),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.bevel" => image_effect_op::<osb_api::image::ImageBevelRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    bevel: Some(r.bevel),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.gradientMap" => {
+            image_effect_op::<osb_api::image::ImageGradientMapRequest>(&value, |r| {
+                (
+                    r.path,
+                    r.output,
+                    osb_image::ImageOptions {
+                        gradient_map: Some(r.gradient_map),
+                        ..Default::default()
+                    },
+                )
+            })
+        }
+        "Image.pattern" => image_effect_op::<osb_api::image::ImagePatternRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    pattern: Some(r.pattern),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.blur" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    blur: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.sharpen" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    sharpen: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.brightness" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    brightness: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.contrast" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    contrast: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.pixelate" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    pixelate: Some(r.amount.max(1.0).round() as u32),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.grayscale" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    grayscale: Some(true),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.invert" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    invert: Some(true),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.resize" => image_effect_op::<osb_api::image::ImageResizeRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    resize_width: r.width,
+                    resize_height: r.height,
+                    ..Default::default()
+                },
+            )
+        }),
         "Image.createGlow" => echo_value::<osb_api::image::ImageGlow>(&value),
         "Image.createDropShadow" => echo_value::<osb_api::image::ImageDropShadow>(&value),
         "Image.createOutline" => echo_value::<osb_api::image::ImageOutline>(&value),
@@ -313,18 +444,64 @@ pub fn exec(request: &str) -> String {
         "Timeline.call" => crate::helpers::namespace_helper(&value, "timeline"),
         "Color.call" => crate::helpers::namespace_helper(&value, "color"),
         "Command.call" => crate::helpers::namespace_helper(&value, "command"),
-        "Command.createCommand" => command_factory::<osb_api::CommandCreateRequest>(&value, |request| request.build()),
-        "Command.createParameter" => command_factory::<osb_api::CommandParameterCreateRequest>(&value, |request| request.build()),
-        "Command.createMove" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Move)),
-        "Command.createMoveX" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::MoveX)),
-        "Command.createMoveY" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::MoveY)),
-        "Command.createScale" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Scale)),
-        "Command.createScaleVec" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::ScaleVec)),
-        "Command.createRotate" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Rotate)),
-        "Command.createFade" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Fade)),
-        "Command.createColor" => command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Color)),
-        "Command.createColorHsb" => command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::ColorHsb)),
-        "Command.createAnchor" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Anchor)),
+        "Command.createCommand" => {
+            command_factory::<osb_api::CommandCreateRequest>(&value, |request| request.build())
+        }
+        "Command.createParameter" => {
+            command_factory::<osb_api::CommandParameterCreateRequest>(&value, |request| {
+                request.build()
+            })
+        }
+        "Command.createMove" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Move)
+            })
+        }
+        "Command.createMoveX" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::MoveX)
+            })
+        }
+        "Command.createMoveY" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::MoveY)
+            })
+        }
+        "Command.createScale" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Scale)
+            })
+        }
+        "Command.createScaleVec" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::ScaleVec)
+            })
+        }
+        "Command.createRotate" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Rotate)
+            })
+        }
+        "Command.createFade" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Fade)
+            })
+        }
+        "Command.createColor" => {
+            command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Color)
+            })
+        }
+        "Command.createColorHsb" => {
+            command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::ColorHsb)
+            })
+        }
+        "Command.createAnchor" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Anchor)
+            })
+        }
         "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
         "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
         op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
@@ -1334,6 +1511,80 @@ fn export_storyboard_op(value: &Value) -> String {
     }
 }
 
+/// Parse a `Command.create*` request and build its command.
+fn command_factory<T: serde::de::DeserializeOwned>(
+    value: &Value,
+    build: impl FnOnce(T) -> osb_api::StoryboardCommand,
+) -> String {
+    match serde_json::from_value::<T>(value.clone()) {
+        Ok(request) => serde_json::to_string(&build(request)).unwrap_or_default(),
+        Err(error) => {
+            serde_json::json!({ "error": format!("invalid command request: {error}") }).to_string()
+        }
+    }
+}
+
+/// Parse an `Image.<effect>` request, apply the one effect and write the result.
+fn image_effect_op<T: serde::de::DeserializeOwned>(
+    value: &Value,
+    options: impl FnOnce(T) -> (String, String, osb_image::ImageOptions),
+) -> String {
+    let request: T = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let (path, output, options) = options(request);
+    match osb_image::process(&path, &output, &options) {
+        Ok(info) => to_json(&info),
+        Err(error) => error_json(&error),
+    }
+}
+
+/// Validate a value-factory request and return it with its defaults filled in.
+fn echo_value<T: serde::de::DeserializeOwned + serde::Serialize>(value: &Value) -> String {
+    match parse_request::<T>(value) {
+        Ok(request) => to_json(&request),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_measure_op(value: &Value) -> String {
+    let request: osb_api::TextMeasureRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::load_font(&request.style.font) {
+        Ok(font) => to_json(&osb_image_gen::text::measure(
+            &font,
+            &request.text,
+            &request.style,
+        )),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_render_op(value: &Value) -> String {
+    let request: osb_api::TextRenderRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::render(&request.text, &request.style, &request.output) {
+        Ok(image) => to_json(&image),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_render_units_op(value: &Value) -> String {
+    let request: osb_api::TextUnitsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::render_units(&request) {
+        Ok(result) => to_json(&result),
+        Err(error) => error_json(&error),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2204,73 +2455,5 @@ mod tests {
         .unwrap();
         assert_eq!(memory_read["value"], "in-memory");
         assert!(!std::path::Path::new(&memory_path).exists());
-    }
-}
-
-/// Parse a `Command.create*` request and build its command.
-fn command_factory<T: serde::de::DeserializeOwned>(
-    value: &Value,
-    build: impl FnOnce(T) -> osb_api::StoryboardCommand,
-) -> String {
-    match serde_json::from_value::<T>(value.clone()) {
-        Ok(request) => serde_json::to_string(&build(request)).unwrap_or_default(),
-        Err(error) => serde_json::json!({ "error": format!("invalid command request: {error}") }).to_string(),
-    }
-}
-
-/// Parse an `Image.<effect>` request, apply the one effect and write the result.
-fn image_effect_op<T: serde::de::DeserializeOwned>(
-    value: &Value,
-    options: impl FnOnce(T) -> (String, String, osb_image::ImageOptions),
-) -> String {
-    let request: T = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let (path, output, options) = options(request);
-    match osb_image::process(&path, &output, &options) {
-        Ok(info) => to_json(&info),
-        Err(error) => error_json(&error),
-    }
-}
-
-/// Validate a value-factory request and return it with its defaults filled in.
-fn echo_value<T: serde::de::DeserializeOwned + serde::Serialize>(value: &Value) -> String {
-    match parse_request::<T>(value) {
-        Ok(request) => to_json(&request),
-        Err(error) => error_json(&error),
-    }
-}
-
-fn text_measure_op(value: &Value) -> String {
-    let request: osb_api::TextMeasureRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_image_gen::text::load_font(&request.style.font) {
-        Ok(font) => to_json(&osb_image_gen::text::measure(&font, &request.text, &request.style)),
-        Err(error) => error_json(&error),
-    }
-}
-
-fn text_render_op(value: &Value) -> String {
-    let request: osb_api::TextRenderRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_image_gen::text::render(&request.text, &request.style, &request.output) {
-        Ok(image) => to_json(&image),
-        Err(error) => error_json(&error),
-    }
-}
-
-fn text_render_units_op(value: &Value) -> String {
-    let request: osb_api::TextUnitsRequest = match parse_request(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    match osb_image_gen::text::render_units(&request) {
-        Ok(result) => to_json(&result),
-        Err(error) => error_json(&error),
     }
 }

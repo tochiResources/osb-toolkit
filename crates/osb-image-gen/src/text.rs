@@ -23,7 +23,11 @@ impl LoadedFont {
         match &self.face {
             Some(face) => {
                 let scaled = face.as_scaled(PxScale::from(size as f32));
-                (scaled.ascent() as f64, scaled.descent() as f64, scaled.line_gap() as f64)
+                (
+                    scaled.ascent() as f64,
+                    scaled.descent() as f64,
+                    scaled.line_gap() as f64,
+                )
             }
             None => (size, 0.0, 0.0),
         }
@@ -53,10 +57,14 @@ impl LoadedFont {
 /// Loads the font a style asks for.
 pub fn load_font(font: &TextFont) -> Result<LoadedFont, String> {
     if let Some(path) = &font.path {
-        let data = osb_core::io::read(path).map_err(|error| format!("cannot read font {path}: {error}"))?;
+        let data = osb_core::io::read(path)
+            .map_err(|error| format!("cannot read font {path}: {error}"))?;
         let face = FontVec::try_from_vec_and_index(data, font.index.unwrap_or(0))
             .map_err(|error| format!("invalid font {path}: {error}"))?;
-        return Ok(LoadedFont { face: Some(face), name: path.clone() });
+        return Ok(LoadedFont {
+            face: Some(face),
+            name: path.clone(),
+        });
     }
     if let Some(family) = &font.family {
         let (path, index) = find_system_font(family)
@@ -64,9 +72,15 @@ pub fn load_font(font: &TextFont) -> Result<LoadedFont, String> {
         let data = std::fs::read(&path).map_err(|error| error.to_string())?;
         let face = FontVec::try_from_vec_and_index(data, index)
             .map_err(|error| format!("invalid font {}: {error}", path.display()))?;
-        return Ok(LoadedFont { face: Some(face), name: family.clone() });
+        return Ok(LoadedFont {
+            face: Some(face),
+            name: family.clone(),
+        });
     }
-    Ok(LoadedFont { face: None, name: "builtin".to_string() })
+    Ok(LoadedFont {
+        face: None,
+        name: "builtin".to_string(),
+    })
 }
 
 fn normalize(name: &str) -> String {
@@ -80,7 +94,11 @@ fn font_directories() -> Vec<PathBuf> {
     let mut directories = Vec::new();
     let env = |key: &str| std::env::var_os(key).map(PathBuf::from);
     if cfg!(windows) {
-        directories.push(env("WINDIR").unwrap_or_else(|| PathBuf::from("C:\\Windows")).join("Fonts"));
+        directories.push(
+            env("WINDIR")
+                .unwrap_or_else(|| PathBuf::from("C:\\Windows"))
+                .join("Fonts"),
+        );
         if let Some(local) = env("LOCALAPPDATA") {
             directories.push(local.join("Microsoft").join("Windows").join("Fonts"));
         }
@@ -112,16 +130,24 @@ fn font_files(directory: &Path, out: &mut Vec<PathBuf>) {
         } else if path
             .extension()
             .and_then(|extension| extension.to_str())
-            .is_some_and(|extension| matches!(extension.to_ascii_lowercase().as_str(), "ttf" | "otf" | "ttc"))
+            .is_some_and(|extension| {
+                matches!(
+                    extension.to_ascii_lowercase().as_str(),
+                    "ttf" | "otf" | "ttc"
+                )
+            })
         {
             out.push(path);
         }
     }
 }
 
+/// Installed faces (file and face index) by normalized name, built on first use.
+type FontIndex = Mutex<Option<HashMap<String, (PathBuf, u32)>>>;
+
 /// Every installed face by normalized full name and by normalized family (regular faces).
-fn system_font_index() -> &'static Mutex<Option<HashMap<String, (PathBuf, u32)>>> {
-    static INDEX: OnceLock<Mutex<Option<HashMap<String, (PathBuf, u32)>>>> = OnceLock::new();
+fn system_font_index() -> &'static FontIndex {
+    static INDEX: OnceLock<FontIndex> = OnceLock::new();
     INDEX.get_or_init(|| Mutex::new(None))
 }
 
@@ -149,7 +175,9 @@ fn build_font_index() -> HashMap<String, (PathBuf, u32)> {
                 };
                 match name.name_id {
                     ttf_parser::name_id::FULL_NAME => {
-                        full_names.entry(normalize(&text)).or_insert((path.clone(), index));
+                        full_names
+                            .entry(normalize(&text))
+                            .or_insert((path.clone(), index));
                     }
                     ttf_parser::name_id::FAMILY | ttf_parser::name_id::TYPOGRAPHIC_FAMILY => {
                         family_names.push(normalize(&text));
@@ -160,7 +188,9 @@ fn build_font_index() -> HashMap<String, (PathBuf, u32)> {
             }
             let regular = subfamily.is_empty() || subfamily == "regular" || subfamily == "book";
             for family in family_names {
-                let entry = families.entry(family).or_insert((path.clone(), index, regular));
+                let entry = families
+                    .entry(family)
+                    .or_insert((path.clone(), index, regular));
                 if regular && !entry.2 {
                     *entry = (path.clone(), index, regular);
                 }
@@ -208,12 +238,20 @@ struct CharInfo {
 fn annotate(text: &str) -> Vec<CharInfo> {
     let mut out = Vec::new();
     let (mut words, mut sentence, mut paragraph) = (0usize, 0usize, 0usize);
-    let (mut in_word, mut pending_sentence, mut newlines, mut seen_content) = (false, false, 0, false);
+    let (mut in_word, mut pending_sentence, mut newlines, mut seen_content) =
+        (false, false, 0, false);
     for (index, character) in text.chars().enumerate() {
         if character == '\n' {
             newlines += 1;
             in_word = false;
-            out.push(CharInfo { character, index, word: None, sentence, paragraph, whitespace: true });
+            out.push(CharInfo {
+                character,
+                index,
+                word: None,
+                sentence,
+                paragraph,
+                whitespace: true,
+            });
             continue;
         }
         let whitespace = character.is_whitespace();
@@ -222,7 +260,12 @@ fn annotate(text: &str) -> Vec<CharInfo> {
                 paragraph += 1;
                 sentence += 1;
                 pending_sentence = false;
-            } else if pending_sentence && !matches!(character, '.' | '!' | '?' | '…' | '。' | '！' | '？' | '"' | '\'' | ')') {
+            } else if pending_sentence
+                && !matches!(
+                    character,
+                    '.' | '!' | '?' | '…' | '。' | '！' | '？' | '"' | '\'' | ')'
+                )
+            {
                 sentence += 1;
                 pending_sentence = false;
             }
@@ -260,12 +303,19 @@ pub fn measure(font: &LoadedFont, text: &str, style: &TextStyle) -> TextMetrics 
     let advance_of = |info: &CharInfo| {
         font.advance(size, info.character)
             + style.letter_spacing
-            + if info.whitespace { style.word_spacing } else { 0.0 }
+            + if info.whitespace {
+                style.word_spacing
+            } else {
+                0.0
+            }
     };
 
     // Break into lines: hard breaks at '\n', soft wraps at word boundaries.
     let mut lines: Vec<Vec<&CharInfo>> = vec![Vec::new()];
-    let horizontal = matches!(style.direction, TextDirection::LeftToRight | TextDirection::RightToLeft);
+    let horizontal = matches!(
+        style.direction,
+        TextDirection::LeftToRight | TextDirection::RightToLeft
+    );
     let mut width = 0.0;
     let mut position = 0;
     while position < chars.len() {
@@ -339,31 +389,64 @@ pub fn measure(font: &LoadedFont, text: &str, style: &TextStyle) -> TextMetrics 
                     TextDirection::RightToLeft => block_width - offset - x - advance,
                     _ => offset + x,
                 };
-                glyphs.push(glyph(info, line_index, Vector2 { x, y: top }, Vector2 { x: *advance, y: line_height }, *advance, baseline));
+                glyphs.push(glyph(
+                    info,
+                    line_index,
+                    Vector2 { x, y: top },
+                    Vector2 {
+                        x: *advance,
+                        y: line_height,
+                    },
+                    *advance,
+                    baseline,
+                ));
             }
             let left = match style.direction {
                 TextDirection::RightToLeft => block_width - offset - line_width,
                 _ => offset,
             };
             line_infos.push(TextLine {
-                text: lines[line_index].iter().map(|info| info.character).collect(),
+                text: lines[line_index]
+                    .iter()
+                    .map(|info| info.character)
+                    .collect(),
                 position: Vector2 { x: left, y: top },
-                size: Vector2 { x: line_width, y: line_height },
+                size: Vector2 {
+                    x: line_width,
+                    y: line_height,
+                },
                 baseline,
             });
         }
         let height = line_height * lines.len() as f64;
-        return metrics(font, block_width, height, ascent, descent, line_height, line_infos, glyphs);
+        return metrics(
+            font,
+            block_width,
+            height,
+            ascent,
+            descent,
+            line_height,
+            line_infos,
+            glyphs,
+        );
     }
 
     // Vertical: each line is a column; characters stack along y.
     let column_width = size * style.line_height.max(0.0);
     let cell = |info: &CharInfo| {
-        (ascent - descent) + style.letter_spacing + if info.whitespace { style.word_spacing } else { 0.0 }
+        (ascent - descent)
+            + style.letter_spacing
+            + if info.whitespace {
+                style.word_spacing
+            } else {
+                0.0
+            }
     };
     let lengths: Vec<f64> = lines
         .iter()
-        .map(|line| (line.iter().map(|info| cell(info)).sum::<f64>() - style.letter_spacing).max(0.0))
+        .map(|line| {
+            (line.iter().map(|info| cell(info)).sum::<f64>() - style.letter_spacing).max(0.0)
+        })
         .collect();
     let block_height = lengths.iter().copied().fold(0.0, f64::max);
     let columns = lines.len();
@@ -387,20 +470,49 @@ pub fn measure(font: &LoadedFont, text: &str, style: &TextStyle) -> TextMetrics 
                 _ => block_height - offset - y - height,
             };
             let x = left + (column_width - advance) / 2.0;
-            glyphs.push(glyph(info, line_index, Vector2 { x, y: top }, Vector2 { x: advance, y: height }, height, top + ascent));
+            glyphs.push(glyph(
+                info,
+                line_index,
+                Vector2 { x, y: top },
+                Vector2 {
+                    x: advance,
+                    y: height,
+                },
+                height,
+                top + ascent,
+            ));
             y += height;
         }
         line_infos.push(TextLine {
             text: line.iter().map(|info| info.character).collect(),
             position: Vector2 { x: left, y: offset },
-            size: Vector2 { x: column_width, y: lengths[line_index] },
+            size: Vector2 {
+                x: column_width,
+                y: lengths[line_index],
+            },
             baseline: offset + ascent,
         });
     }
-    metrics(font, block_width, block_height, ascent, descent, line_height, line_infos, glyphs)
+    metrics(
+        font,
+        block_width,
+        block_height,
+        ascent,
+        descent,
+        line_height,
+        line_infos,
+        glyphs,
+    )
 }
 
-fn glyph(info: &CharInfo, line: usize, position: Vector2, size: Vector2, advance: f64, baseline: f64) -> TextGlyph {
+fn glyph(
+    info: &CharInfo,
+    line: usize,
+    position: Vector2,
+    size: Vector2,
+    advance: f64,
+    baseline: f64,
+) -> TextGlyph {
     TextGlyph {
         character: info.character.to_string(),
         index: info.index,
@@ -455,7 +567,9 @@ fn blend(canvas: &mut RgbaImage, x: i64, y: i64, color: [f64; 4], coverage: f64)
         let top = color[channel] * 255.0;
         let bottom = pixel[channel] as f64;
         pixel[channel] = if out > 0.0 {
-            ((top * alpha + bottom * below * (1.0 - alpha)) / out).round().clamp(0.0, 255.0) as u8
+            ((top * alpha + bottom * below * (1.0 - alpha)) / out)
+                .round()
+                .clamp(0.0, 255.0) as u8
         } else {
             0
         };
@@ -463,7 +577,13 @@ fn blend(canvas: &mut RgbaImage, x: i64, y: i64, color: [f64; 4], coverage: f64)
     pixel[3] = (out * 255.0).round().clamp(0.0, 255.0) as u8;
 }
 
-fn draw_glyphs(canvas: &mut RgbaImage, font: &LoadedFont, style: &TextStyle, glyphs: &[&TextGlyph], offset: (f64, f64)) {
+fn draw_glyphs(
+    canvas: &mut RgbaImage,
+    font: &LoadedFont,
+    style: &TextStyle,
+    glyphs: &[&TextGlyph],
+    offset: (f64, f64),
+) {
     let size = style.size.max(1.0);
     let color = [style.color.r, style.color.g, style.color.b, style.color.a];
     for glyph in glyphs.iter().filter(|glyph| !glyph.whitespace) {
@@ -474,9 +594,10 @@ fn draw_glyphs(canvas: &mut RgbaImage, font: &LoadedFont, style: &TextStyle, gly
         let baseline = glyph.baseline + offset.1;
         match &font.face {
             Some(face) => {
-                let positioned = face
-                    .glyph_id(character)
-                    .with_scale_and_position(PxScale::from(size as f32), ab_glyph::point(x as f32, baseline as f32));
+                let positioned = face.glyph_id(character).with_scale_and_position(
+                    PxScale::from(size as f32),
+                    ab_glyph::point(x as f32, baseline as f32),
+                );
                 if let Some(outlined) = face.outline_glyph(positioned) {
                     let bounds = outlined.px_bounds();
                     outlined.draw(|gx, gy, coverage| {
@@ -572,10 +693,16 @@ fn units_of(metrics: &TextMetrics, unit: TextUnit) -> Vec<Vec<usize>> {
         .into_iter()
         .map(|(_, mut members)| {
             // Drop leading/trailing whitespace; skip whitespace-only units.
-            while members.first().is_some_and(|&index| metrics.glyphs[index].whitespace) {
+            while members
+                .first()
+                .is_some_and(|&index| metrics.glyphs[index].whitespace)
+            {
                 members.remove(0);
             }
-            while members.last().is_some_and(|&index| metrics.glyphs[index].whitespace) {
+            while members
+                .last()
+                .is_some_and(|&index| metrics.glyphs[index].whitespace)
+            {
                 members.pop();
             }
             members
@@ -608,13 +735,31 @@ pub fn render_units(request: &TextUnitsRequest) -> Result<TextUnitsResult, Strin
     let mut units = Vec::new();
     let mut rendered = 0;
     for (index, members) in units_of(&metrics, request.unit).into_iter().enumerate() {
-        let glyphs: Vec<&TextGlyph> = members.iter().map(|&member| &metrics.glyphs[member]).collect();
+        let glyphs: Vec<&TextGlyph> = members
+            .iter()
+            .map(|&member| &metrics.glyphs[member])
+            .collect();
         let ink: Vec<&&TextGlyph> = glyphs.iter().filter(|glyph| !glyph.whitespace).collect();
-        let x0 = ink.iter().map(|glyph| glyph.position.x).fold(f64::INFINITY, f64::min);
-        let y0 = ink.iter().map(|glyph| glyph.position.y).fold(f64::INFINITY, f64::min);
-        let x1 = ink.iter().map(|glyph| glyph.position.x + glyph.size.x).fold(f64::NEG_INFINITY, f64::max);
-        let y1 = ink.iter().map(|glyph| glyph.position.y + glyph.size.y).fold(f64::NEG_INFINITY, f64::max);
-        let text: String = glyphs.iter().map(|glyph| glyph.character.as_str()).collect();
+        let x0 = ink
+            .iter()
+            .map(|glyph| glyph.position.x)
+            .fold(f64::INFINITY, f64::min);
+        let y0 = ink
+            .iter()
+            .map(|glyph| glyph.position.y)
+            .fold(f64::INFINITY, f64::min);
+        let x1 = ink
+            .iter()
+            .map(|glyph| glyph.position.x + glyph.size.x)
+            .fold(f64::NEG_INFINITY, f64::max);
+        let y1 = ink
+            .iter()
+            .map(|glyph| glyph.position.y + glyph.size.y)
+            .fold(f64::NEG_INFINITY, f64::max);
+        let text: String = glyphs
+            .iter()
+            .map(|glyph| glyph.character.as_str())
+            .collect();
         let width = ((x1 - x0).ceil() + 2.0 * padding).max(1.0) as u32;
         let height = ((y1 - y0).ceil() + 2.0 * padding).max(1.0) as u32;
 
@@ -630,25 +775,47 @@ pub fn render_units(request: &TextUnitsRequest) -> Result<TextUnitsResult, Strin
             hash = fnv1a(&relative[1].to_le_bytes(), hash);
         }
         let file = format!("{}{hash:016x}.png", request.prefix);
-        let path = if directory.is_empty() { file.clone() } else { format!("{directory}/{file}") };
+        let path = if directory.is_empty() {
+            file.clone()
+        } else {
+            format!("{directory}/{file}")
+        };
         if !(request.cache && osb_core::io::exists(&path)) && !used.contains(&file) {
             let mut canvas = RgbaImage::from_pixel(width, height, Rgba([0, 0, 0, 0]));
-            draw_glyphs(&mut canvas, &font, style, &glyphs, (padding - x0, padding - y0));
+            draw_glyphs(
+                &mut canvas,
+                &font,
+                style,
+                &glyphs,
+                (padding - x0, padding - y0),
+            );
             let image = finish(canvas, style);
             osb_image::write_image(&image, &path)?;
             rendered += 1;
         }
         used.insert(file);
         let image_size = match image::image_dimensions(&path) {
-            Ok((w, h)) => Vector2 { x: w as f64, y: h as f64 },
-            Err(_) => Vector2 { x: width as f64, y: height as f64 },
+            Ok((w, h)) => Vector2 {
+                x: w as f64,
+                y: h as f64,
+            },
+            Err(_) => Vector2 {
+                x: width as f64,
+                y: height as f64,
+            },
         };
         units.push(TextUnitImage {
             text,
             path,
             index,
-            center: Vector2 { x: (x0 + x1) / 2.0, y: (y0 + y1) / 2.0 },
-            size: Vector2 { x: x1 - x0, y: y1 - y0 },
+            center: Vector2 {
+                x: (x0 + x1) / 2.0,
+                y: (y0 + y1) / 2.0,
+            },
+            size: Vector2 {
+                x: x1 - x0,
+                y: y1 - y0,
+            },
             image_size,
             glyphs: members,
         });
@@ -670,7 +837,12 @@ pub fn render_units(request: &TextUnitsRequest) -> Result<TextUnitsResult, Strin
             }
         }
     }
-    Ok(TextUnitsResult { units, rendered, removed, metrics })
+    Ok(TextUnitsResult {
+        units,
+        rendered,
+        removed,
+        metrics,
+    })
 }
 
 #[cfg(test)]
@@ -691,7 +863,11 @@ mod tests {
     #[test]
     fn measures_builtin_text_and_wraps() {
         let font = load_font(&TextFont::default()).unwrap();
-        let style = TextStyle { size: 8.0, max_width: Some(30.0), ..TextStyle::default() };
+        let style = TextStyle {
+            size: 8.0,
+            max_width: Some(30.0),
+            ..TextStyle::default()
+        };
         let metrics = measure(&font, "abc def", &style);
         assert_eq!(metrics.lines.len(), 2);
         assert_eq!(metrics.glyphs[4].line, 1);
@@ -705,7 +881,11 @@ mod tests {
             text: "aa b".to_string(),
             directory: directory.to_string_lossy().to_string(),
             unit: TextUnit::Letter,
-            style: TextStyle { size: 16.0, padding: 2, ..TextStyle::default() },
+            style: TextStyle {
+                size: 16.0,
+                padding: 2,
+                ..TextStyle::default()
+            },
             prefix: "t-".to_string(),
             cache: true,
             cleanup: true,
@@ -720,13 +900,26 @@ mod tests {
 
     #[test]
     fn measures_an_installed_font_when_available() {
-        let font = TextFont { family: Some("Arial".to_string()), ..TextFont::default() };
+        let font = TextFont {
+            family: Some("Arial".to_string()),
+            ..TextFont::default()
+        };
         let Ok(font) = load_font(&font) else {
             return;
         };
-        let metrics = measure(&font, "Hello", &TextStyle { size: 40.0, ..TextStyle::default() });
-        assert!(metrics.width > 40.0 && metrics.width < 200.0, "{}", metrics.width);
+        let metrics = measure(
+            &font,
+            "Hello",
+            &TextStyle {
+                size: 40.0,
+                ..TextStyle::default()
+            },
+        );
+        assert!(
+            metrics.width > 40.0 && metrics.width < 200.0,
+            "{}",
+            metrics.width
+        );
         assert!(metrics.ascent > 20.0);
     }
-
 }

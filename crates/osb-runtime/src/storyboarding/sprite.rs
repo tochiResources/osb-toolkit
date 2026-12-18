@@ -930,7 +930,12 @@ impl OsbSprite {
     /// the cut are split there and inactive ones are removed, so the two never
     /// draw at once (beyond `overlap`) while visually sharing one transform. The
     /// copy starts from this sprite's state at `time`.
-    pub fn switch_texture(&mut self, time: f64, overlap: f64, texture_path: impl Into<String>) -> OsbSprite {
+    pub fn switch_texture(
+        &mut self,
+        time: f64,
+        overlap: f64,
+        texture_path: impl Into<String>,
+    ) -> OsbSprite {
         let mut next = self.clone();
         next.texture_path = texture_path.into();
         next.initial_position = self.position_at(time);
@@ -1374,10 +1379,23 @@ mod tests {
         sprite.move_x(1500.0, 2000.0, 0.0, 100.0, OsbEasing::None);
         let next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
         let ends = |sprite: &OsbSprite| {
-            sprite.commands().values().flatten().map(|command| (command.start_time, command.end_time)).collect::<Vec<_>>()
+            sprite
+                .commands()
+                .values()
+                .flatten()
+                .map(|command| (command.start_time, command.end_time))
+                .collect::<Vec<_>>()
         };
-        assert!(ends(&sprite).iter().all(|&(_, end)| end <= 500.0), "{:?}", ends(&sprite));
-        assert!(ends(&next).iter().all(|&(start, _)| start >= 500.0), "{:?}", ends(&next));
+        assert!(
+            ends(&sprite).iter().all(|&(_, end)| end <= 500.0),
+            "{:?}",
+            ends(&sprite)
+        );
+        assert!(
+            ends(&next).iter().all(|&(start, _)| start >= 500.0),
+            "{:?}",
+            ends(&next)
+        );
         assert_eq!(next.texture_path, "sb/b.png");
         assert!((next.opacity_at(500.0) - 0.5).abs() < 1e-9);
         assert!((sprite.opacity_at(500.0) - 0.5).abs() < 1e-9);

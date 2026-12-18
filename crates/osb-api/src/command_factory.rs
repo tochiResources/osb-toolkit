@@ -109,7 +109,14 @@ fn command(
 impl CommandCreateRequest {
     /// Builds the command.
     pub fn build(self) -> StoryboardCommand {
-        command(self.kind, self.start_time, self.end_time, self.easing, self.start, self.end)
+        command(
+            self.kind,
+            self.start_time,
+            self.end_time,
+            self.easing,
+            self.start,
+            self.end,
+        )
     }
 }
 
@@ -117,7 +124,14 @@ impl CommandScalarCreateRequest {
     /// Builds a command of `kind` with scalar endpoints.
     pub fn build(self, kind: StoryboardCommandKind) -> StoryboardCommand {
         let wrap = CommandValue::Scalar;
-        command(kind, self.start_time, self.end_time, self.easing, wrap(self.start), self.end.map(wrap))
+        command(
+            kind,
+            self.start_time,
+            self.end_time,
+            self.easing,
+            wrap(self.start),
+            self.end.map(wrap),
+        )
     }
 }
 
@@ -125,7 +139,14 @@ impl CommandVectorCreateRequest {
     /// Builds a command of `kind` with vector endpoints.
     pub fn build(self, kind: StoryboardCommandKind) -> StoryboardCommand {
         let wrap = CommandValue::Vector2;
-        command(kind, self.start_time, self.end_time, self.easing, wrap(self.start), self.end.map(wrap))
+        command(
+            kind,
+            self.start_time,
+            self.end_time,
+            self.easing,
+            wrap(self.start),
+            self.end.map(wrap),
+        )
     }
 }
 
@@ -133,7 +154,14 @@ impl CommandColorCreateRequest {
     /// Builds a command of `kind` with color endpoints.
     pub fn build(self, kind: StoryboardCommandKind) -> StoryboardCommand {
         let wrap = CommandValue::Color;
-        command(kind, self.start_time, self.end_time, self.easing, wrap(self.start), self.end.map(wrap))
+        command(
+            kind,
+            self.start_time,
+            self.end_time,
+            self.easing,
+            wrap(self.start),
+            self.end.map(wrap),
+        )
     }
 }
 
@@ -177,6 +205,9 @@ mod tests {
         .unwrap();
         let command = request.build();
         assert_eq!(command.kind, StoryboardCommandKind::Parameter);
-        assert_eq!(command.start, CommandValue::Parameter(ParameterValue::Additive(1.0)));
+        assert_eq!(
+            command.start,
+            CommandValue::Parameter(ParameterValue::Additive(1.0))
+        );
     }
 }
