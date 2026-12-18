@@ -413,3 +413,41 @@ fn masks_layers_and_plans_bakes() {
     assert_eq!(treatments, ["native", "native", "native"]);
     assert_eq!(plan["bakeCount"], 0);
 }
+
+#[test]
+fn lists_and_registers_adapters() {
+    let list = call(json!({ "op": "Adapter.list" }));
+    let ids: Vec<&str> = list["adapters"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{list}"))
+        .iter()
+        .map(|adapter| adapter["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(&ids[..4], ["osb", "ae", "storybrew", "aebrew"]);
+    // Every official capability names an operation the bridge dispatches.
+    for adapter in list["adapters"].as_array().unwrap() {
+        for capability in adapter["capabilities"].as_array().unwrap() {
+            let op = capability["operation"].as_str().unwrap();
+            let response = call(json!({ "op": op }));
+            let error = response["error"].as_str().unwrap_or_default();
+            assert!(!error.contains("unknown"), "{op}: {response}");
+        }
+    }
+    let registered = call(
+        json!({ "op": "Adapter.register", "id": "resolve-test", "name": "DaVinci Resolve", "version": "1.0.0" }),
+    );
+    assert_eq!(registered["official"], false, "{registered}");
+    assert_eq!(
+        call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["name"],
+        "DaVinci Resolve"
+    );
+    assert!(
+        call(json!({ "op": "Adapter.register", "id": "ae", "name": "x", "version": "1" }))["error"]
+            .is_string()
+    );
+    assert_eq!(
+        call(json!({ "op": "Adapter.unregister", "id": "resolve-test" }))["value"],
+        true
+    );
+    assert!(call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["error"].is_string());
+}

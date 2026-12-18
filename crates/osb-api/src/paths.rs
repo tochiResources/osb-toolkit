@@ -701,6 +701,53 @@ pub(crate) fn render_plan_bakes() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Adapter.list",
+    tag = "Adapter",
+    operation_id = "Adapter.list",
+    description = "List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.",
+    responses((status = 200, description = "The adapters", body = crate::project::AdapterList))
+)]
+#[allow(dead_code)]
+pub(crate) fn adapter_list() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Adapter.get",
+    tag = "Adapter",
+    operation_id = "Adapter.get",
+    description = "Get an adapter by id.",
+    request_body = crate::project::AdapterIdRequest,
+    responses((status = 200, description = "The adapter", body = crate::project::AdapterDescriptor))
+)]
+#[allow(dead_code)]
+pub(crate) fn adapter_get() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Adapter.register",
+    tag = "Adapter",
+    operation_id = "Adapter.register",
+    description = "Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.",
+    request_body = crate::project::AdapterDescriptor,
+    responses((status = 200, description = "The registered adapter", body = crate::project::AdapterDescriptor))
+)]
+#[allow(dead_code)]
+pub(crate) fn adapter_register() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Adapter.unregister",
+    tag = "Adapter",
+    operation_id = "Adapter.unregister",
+    description = "Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.",
+    request_body = crate::project::AdapterIdRequest,
+    responses((status = 200, description = "Whether an adapter was removed", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn adapter_unregister() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

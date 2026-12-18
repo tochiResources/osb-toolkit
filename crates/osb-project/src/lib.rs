@@ -9,8 +9,11 @@
 //! - [`manifest`] is the manifest model, including the `extensions` area where
 //!   each adapter keeps its own data, and keeps unknown fields verbatim;
 //! - [`package`] packs and unpacks project folders;
-//! - [`database`] reads the project database's extraction rows (native only).
+//! - [`database`] reads the project database's extraction rows (native only);
+//! - [`adapter`] is the registry of the adapters that connect projects to tools
+//!   and formats.
 
+pub mod adapter;
 pub mod container;
 pub mod database;
 pub mod manifest;
@@ -31,6 +34,9 @@ pub enum ProjectError {
     /// A file could not be read or written.
     #[error("{0}")]
     Io(String),
+    /// An adapter could not be registered or removed.
+    #[error("adapter: {0}")]
+    Adapter(String),
 }
 
 impl From<std::io::Error> for ProjectError {

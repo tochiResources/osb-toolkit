@@ -123,3 +123,21 @@ pub struct ProjectSetExtensionRequest {
     #[schema(value_type = Object)]
     pub value: serde_json::Value,
 }
+
+pub use osb_project::adapter::{AdapterCapability, AdapterDescriptor, AdapterDirection};
+
+/// `Adapter.get` / `Adapter.unregister`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdapterIdRequest {
+    /// The adapter id.
+    pub id: String,
+}
+
+/// The registered adapters.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdapterList {
+    /// The adapters: the official ones first, then the registered ones.
+    pub adapters: Vec<AdapterDescriptor>,
+}

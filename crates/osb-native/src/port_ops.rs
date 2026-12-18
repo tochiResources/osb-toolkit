@@ -47,6 +47,12 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "Mask.sprite" => mask_sprite(value),
         "Mask.layer" => mask_layer(value),
         "Render.planBakes" => render_plan_bakes(value),
+        "Adapter.list" => to_json(&osb_api::project::AdapterList {
+            adapters: osb_project::adapter::list(),
+        }),
+        "Adapter.get" => adapter_get(value),
+        "Adapter.register" => adapter_register(value),
+        "Adapter.unregister" => adapter_unregister(value),
         _ => return None,
     })
 }
@@ -269,6 +275,26 @@ fn render_plan_bakes(value: &Value) -> String {
         &request.project,
         &request.options.unwrap_or_default(),
     ))
+}
+
+fn adapter_get(value: &Value) -> String {
+    let request: osb_api::project::AdapterIdRequest = request!(value);
+    match osb_project::adapter::get(&request.id) {
+        Some(adapter) => to_json(&adapter),
+        None => error_json(&format!("no adapter `{}`", request.id)),
+    }
+}
+
+fn adapter_register(value: &Value) -> String {
+    let request: osb_api::project::AdapterDescriptor = request!(value);
+    project_json(osb_project::adapter::register(request))
+}
+
+fn adapter_unregister(value: &Value) -> String {
+    let request: osb_api::project::AdapterIdRequest = request!(value);
+    project_json(
+        osb_project::adapter::unregister(&request.id).map(|value| osb_api::BoolResult { value }),
+    )
 }
 
 fn assets_manifest(value: &Value) -> String {
