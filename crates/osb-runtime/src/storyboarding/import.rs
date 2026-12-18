@@ -68,7 +68,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                 }
                 match values[0] {
                     "Sprite" => {
-                        let layer = values.get(1).copied().unwrap_or("").to_string();
+                        let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let position = Vec2::new(
@@ -81,7 +81,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                         current = Some((layer, index));
                     }
                     "Animation" => {
-                        let layer = values.get(1).copied().unwrap_or("").to_string();
+                        let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let position = Vec2::new(
@@ -109,7 +109,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                     }
                     "Sample" => {
                         let time = parse_f64(values.get(1).copied());
-                        let layer = values.get(2).copied().unwrap_or("");
+                        let layer = layer_name(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let volume = parse_f64(values.get(4).copied());
                         storyboard.layer(layer).create_sample(path, time, volume);
@@ -144,6 +144,21 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
     if in_command_group {
         close_group(storyboard, &current);
     }
+}
+
+/// The layer name of an object line's layer field: osu! also accepts the layer
+/// index (`0` Background, `1` Fail, `2` Pass, `3` Foreground, `4` Overlay).
+fn layer_name(value: Option<&str>) -> String {
+    let value = value.unwrap_or("");
+    match value {
+        "0" => "Background",
+        "1" => "Fail",
+        "2" => "Pass",
+        "3" => "Foreground",
+        "4" => "Overlay",
+        other => other,
+    }
+    .to_string()
 }
 
 /// Applies a command line (`F/S/V/R/M/MX/MY/C/P`) to the current sprite.

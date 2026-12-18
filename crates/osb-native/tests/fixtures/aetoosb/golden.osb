@@ -1,0 +1,16 @@
+[Events]
+//Background and Video events
+//Storyboard Layer 0 (Background)
+Sprite,0,Centre,"sb/bg.png",0,0
+P,0,0,1000,A
+F,4,0,1000,0,1
+C,0,0,,255,0,0
+M,4,0,1000,0,0,100,50
+//Storyboard Layer 1 (Fail)
+//Storyboard Layer 2 (Pass)
+//Storyboard Layer 3 (Foreground)
+Animation,3,TopLeft,"sb/seq/seq_.png",0,0,59,17,LoopForever
+V,0,0,500,1,1,2,0.5
+//Storyboard Layer 4 (Overlay)
+//Storyboard Sound Samples
+Sample,0,0,"sb/hit.wav",100

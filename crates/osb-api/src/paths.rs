@@ -103,8 +103,8 @@ use crate::object3d::{
     TextLayoutResult,
 };
 use crate::optimize::{
-    ExportOsbRequest, ExportStoryboardRequest, OptimizeOsuRequest, OptimizeOsuResult,
-    OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
+    ExportOsbRequest, ExportStoryboardRequest, InjectOsuEventsRequest, OptimizeOsuRequest,
+    OptimizeOsuResult, OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
 };
 use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
@@ -374,6 +374,18 @@ pub(crate) fn io_import_osb() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn parse_osb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Parsing.parseStoryboard",
+    tag = "Parsing",
+    operation_id = "Parsing.parseStoryboard",
+    description = "Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.",
+    request_body = TextRequest,
+    responses((status = 200, description = "The parsed storyboard", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn parse_storyboard() {}
 
 #[utoipa::path(
     post,
@@ -1818,6 +1830,18 @@ pub(crate) fn export_osb() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn export_storyboard_model() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.injectOsuEvents",
+    tag = "IO",
+    operation_id = "IO.injectOsuEvents",
+    description = "Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.",
+    request_body = InjectOsuEventsRequest,
+    responses((status = 200, description = "The `.osu` text with the storyboard events", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn inject_osu_events() {}
 
 #[utoipa::path(
     post,

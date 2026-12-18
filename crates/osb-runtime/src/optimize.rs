@@ -16,8 +16,8 @@ use utoipa::ToSchema;
 use crate::animations::OsbEasing;
 use crate::math::Color4;
 use crate::storyboarding::{
-    Command, CommandType, CommandValue, ExportItemOwned, Loop, OsbSprite, ParameterTypeValue,
-    Storyboard, Trigger,
+    Command, CommandType, CommandValue, ExportItemOwned, Loop, OsbLayer, OsbSprite,
+    ParameterTypeValue, Storyboard, Trigger,
 };
 
 /// The knobs controlling an optimization pass.
@@ -529,6 +529,76 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
         }
     }
     out
+}
+
+/// The storyboard's `[Events]` lines (no header), optionally only the objects on
+/// `layers`: a difficulty's `.osu` holds its own layers while the global `.osb`
+/// holds the rest.
+pub fn export_osu_events(
+    storyboard: &Storyboard,
+    settings: &ExportSettings,
+    layers: Option<&[OsbLayer]>,
+) -> String {
+    let formatter = Formatter::new(settings);
+    let selected = |layer: &OsbLayer| layers.is_none_or(|layers| layers.contains(layer));
+    let mut out = String::new();
+    for item in storyboard.resolved_export_items() {
+        match item {
+            ExportItemOwned::Sprite { layer, sprite } if selected(&layer) => {
+                out.push_str(&export_sprite_text(
+                    layer.name(),
+                    sprite.as_ref(),
+                    &formatter,
+                ));
+            }
+            ExportItemOwned::Sample { layer, sample } if selected(&layer) => {
+                out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Inserts storyboard event `lines` at the end of the `[Events]` section of an
+/// `.osu` file, keeping every other line (backgrounds, videos, breaks, other
+/// sections) and the file's line endings. Adds the section when it is missing.
+pub fn inject_osu_events(osu: &str, lines: &str) -> String {
+    let body: Vec<&str> = lines
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .collect();
+    if body.is_empty() {
+        return osu.to_string();
+    }
+    let eol = if osu.contains("\r\n") { "\r\n" } else { "\n" };
+    let rows: Vec<&str> = osu
+        .split('\n')
+        .map(|row| row.trim_end_matches('\r'))
+        .collect();
+    let Some(header) = rows.iter().position(|row| row.trim() == "[Events]") else {
+        let trimmed = osu.trim_end();
+        let prefix = if trimmed.is_empty() {
+            String::new()
+        } else {
+            format!("{trimmed}{eol}{eol}")
+        };
+        return format!("{prefix}[Events]{eol}{}{eol}", body.join(eol));
+    };
+    let mut end = header + 1;
+    while end < rows.len() && !rows[end].trim_start().starts_with('[') {
+        end += 1;
+    }
+    // Keep the section's trailing blank lines after the inserted events.
+    let mut insert = end;
+    while insert > header + 1 && rows[insert - 1].trim().is_empty() {
+        insert -= 1;
+    }
+    let mut out: Vec<&str> = Vec::with_capacity(rows.len() + body.len());
+    out.extend_from_slice(&rows[..insert]);
+    out.extend_from_slice(&body);
+    out.extend_from_slice(&rows[insert..]);
+    out.join(eol)
 }
 
 /// Exports a storyboard to `.osb` text (a lossless round-trip of the model).
@@ -1268,5 +1338,27 @@ mod tests {
             text.contains("Sprite,Foreground,Centre,\"sb/anim2.png\""),
             "{text}"
         );
+    }
+
+    #[test]
+    fn injects_events_at_the_end_of_the_events_section() {
+        let osu = "[General]\r\nMode: 0\r\n\r\n[Events]\r\n0,0,\"bg.jpg\",0,0\r\n\r\n[TimingPoints]\r\n0,500\r\n";
+        let out = inject_osu_events(
+            osu,
+            "Sprite,Foreground,Centre,\"a.png\",0,0\n F,0,0,100,1\n",
+        );
+        assert_eq!(
+            out,
+            "[General]\r\nMode: 0\r\n\r\n[Events]\r\n0,0,\"bg.jpg\",0,0\r\nSprite,Foreground,Centre,\"a.png\",0,0\r\n F,0,0,100,1\r\n\r\n[TimingPoints]\r\n0,500\r\n"
+        );
+    }
+
+    #[test]
+    fn adds_a_missing_events_section() {
+        assert_eq!(
+            inject_osu_events("[General]\nMode: 0\n", "Sample,0,Background,\"a.wav\",100"),
+            "[General]\nMode: 0\n\n[Events]\nSample,0,Background,\"a.wav\",100\n"
+        );
+        assert_eq!(inject_osu_events("[Events]\n", ""), "[Events]\n");
     }
 }

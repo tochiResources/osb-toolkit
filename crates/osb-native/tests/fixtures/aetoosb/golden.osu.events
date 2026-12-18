@@ -1,0 +1,8 @@
+Sprite,0,Centre,"sb/bg.png",0,0
+P,0,0,1000,A
+F,4,0,1000,0,1
+C,0,0,,255,0,0
+M,4,0,1000,0,0,100,50
+Animation,3,TopLeft,"sb/seq/seq_.png",0,0,59,17,LoopForever
+V,0,0,500,1,1,2,0.5
+Sample,0,0,"sb/hit.wav",100

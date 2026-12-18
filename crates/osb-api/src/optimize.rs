@@ -93,6 +93,23 @@ pub struct ExportStoryboardRequest {
     pub export_settings: Option<ExportSettings>,
 }
 
+/// `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct InjectOsuEventsRequest {
+    /// The `.osu` file text.
+    pub osu: String,
+    /// The storyboard whose events are written.
+    pub storyboard: Storyboard,
+    /// Only the objects on these osu! layers (difficulty-specific layers); every
+    /// layer when empty.
+    #[serde(default)]
+    pub layers: Vec<crate::OsbLayer>,
+    /// Optional writer/export settings.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<ExportSettings>,
+}
+
 /// The knobs controlling an optimization pass (all default to `false`/none).
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

@@ -90,9 +90,9 @@ pub use object3d::{
     TextOptions, UpAxis,
 };
 pub use optimize::{
-    ExportOsbRequest, ExportSettings, ExportStoryboardRequest, OptimizeOptions, OptimizeOsuRequest,
-    OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult, OptimizeStats,
-    OptimizeStoryboardRequest,
+    ExportOsbRequest, ExportSettings, ExportStoryboardRequest, InjectOsuEventsRequest,
+    OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeResult, OptimizeStats, OptimizeStoryboardRequest,
 };
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{

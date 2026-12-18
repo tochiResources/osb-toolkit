@@ -210,6 +210,7 @@ pub fn exec(request: &str) -> String {
         "IO.importOsu" => io_import_osu_op(&value),
         "IO.importOsb" => io_import_osb_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
+        "Parsing.parseStoryboard" => parse_storyboard_op(&value),
         "IO.exportOsu" => export_osu_op(&value),
         "IO.importOsz" => import_osz_op(&value),
         "IO.exportOsz" => export_osz_op(&value),
@@ -271,6 +272,7 @@ pub fn exec(request: &str) -> String {
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
         "IO.exportOsb" => export_osb_op(&value),
         "IO.exportStoryboard" => export_storyboard_model_op(&value),
+        "IO.injectOsuEvents" => inject_osu_events_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
@@ -553,6 +555,33 @@ fn parse_osb_op(value: &Value) -> String {
     to_json(&ParseOsbResult {
         layer_count: storyboard.layer_count(),
         sprite_count: storyboard.sprite_count(),
+    })
+}
+
+fn parse_storyboard_op(value: &Value) -> String {
+    let Some(text) = value.get("text").and_then(Value::as_str) else {
+        return error_json("Parsing.parseStoryboard requires `text`");
+    };
+    let mut storyboard = Storyboard::new();
+    osb_runtime::storyboarding::import_osb(&mut storyboard, text);
+    to_json(&osb_api::Storyboard::from(&storyboard))
+}
+
+fn inject_osu_events_op(value: &Value) -> String {
+    let request: osb_api::InjectOsuEventsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let export = request
+        .export_settings
+        .as_ref()
+        .map(|settings| settings.to_runtime())
+        .unwrap_or_default();
+    let storyboard = request.storyboard.to_runtime();
+    let layers = (!request.layers.is_empty()).then_some(request.layers.as_slice());
+    let lines = osb_runtime::optimize::export_osu_events(&storyboard, &export, layers);
+    to_json(&StringResult {
+        value: osb_runtime::optimize::inject_osu_events(&request.osu, &lines),
     })
 }
 
