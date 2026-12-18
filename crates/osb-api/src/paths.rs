@@ -665,6 +665,42 @@ pub(crate) fn scriptgen_sdk() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Mask.sprite",
+    tag = "Mask",
+    operation_id = "Mask.sprite",
+    description = "Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.",
+    request_body = crate::mask::MaskSpriteRequest,
+    responses((status = 200, description = "The masked sprite", body = crate::mask::MaskSpriteResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn mask_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Mask.layer",
+    tag = "Mask",
+    operation_id = "Mask.layer",
+    description = "Mask every sprite of a storyboard layer.",
+    request_body = crate::mask::MaskLayerRequest,
+    responses((status = 200, description = "The masked storyboard", body = crate::mask::MaskLayerResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn mask_layer() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Render.planBakes",
+    tag = "Render",
+    operation_id = "Render.planBakes",
+    description = "Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.",
+    request_body = crate::mask::RenderPlanBakesRequest,
+    responses((status = 200, description = "The plan", body = crate::mask::BakePlan))
+)]
+#[allow(dead_code)]
+pub(crate) fn render_plan_bakes() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

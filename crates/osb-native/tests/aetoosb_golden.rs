@@ -383,3 +383,33 @@ fn emits_scripts_from_a_storyboard_and_sdk_accessors() {
         );
     }
 }
+
+#[test]
+fn masks_layers_and_plans_bakes() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let masked = call(json!({
+        "op": "Mask.layer",
+        "storyboard": storyboard,
+        "layer": "Background",
+        "mask": { "kind": "rect", "x": 50, "y": -1000, "width": 1000, "height": 3000 }
+    }));
+    let reports = masked["reports"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{masked}"));
+    assert_eq!(reports.len(), 1);
+    assert_eq!(reports[0]["changed"], true);
+    let missing = call(json!({
+        "op": "Mask.layer", "storyboard": storyboard, "layer": "Nope", "mask": {}
+    }));
+    assert!(missing["error"].is_string(), "{missing}");
+
+    let plan = call(json!({ "op": "Render.planBakes", "project": golden_project() }));
+    let treatments: Vec<&str> = plan["layers"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{plan}"))
+        .iter()
+        .map(|layer| layer["treatment"].as_str().unwrap())
+        .collect();
+    assert_eq!(treatments, ["native", "native", "native"]);
+    assert_eq!(plan["bakeCount"], 0);
+}

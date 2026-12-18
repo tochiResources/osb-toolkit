@@ -19,6 +19,7 @@ pub mod import_plan;
 pub mod io;
 pub mod layers;
 pub mod mapset;
+pub mod mask;
 pub mod math;
 pub mod math_ops;
 pub mod media;

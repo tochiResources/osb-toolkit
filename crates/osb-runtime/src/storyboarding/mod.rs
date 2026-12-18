@@ -5,6 +5,7 @@ mod group;
 pub mod helpers;
 mod import;
 mod layer;
+pub mod mask;
 pub mod origin;
 mod runtime;
 mod scene;
