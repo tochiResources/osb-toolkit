@@ -1,8 +1,31 @@
 # Changelog
 
-## 0.13.0 (December 2026)
+## 0.14.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Api
+- Add text rendering, image effect ops and layer-only object factories ([#b91b024](https://github.com/tochiResources/osb-toolkit/commit/b91b024) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+#### Docs
+- Update the architecture diagrams to the current state ([#cf43b6c](https://github.com/tochiResources/osb-toolkit/commit/cf43b6c) by [T0chi](https://github.com/T0chi))
+- Generate VitePress example pages from `examples` ([#8cb6d8d](https://github.com/tochiResources/osb-toolkit/commit/8cb6d8d) by [T0chi](https://github.com/T0chi))
+- Replace the VitePress API reference with the per-SDK OpenAPI documents ([#bf79db5](https://github.com/tochiResources/osb-toolkit/commit/bf79db5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.13.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -12,9 +35,6 @@
 - Restructure runtime value class hierarchy ([#398cf35](https://github.com/tochiResources/osb-toolkit/commit/398cf35) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.12.0 (December 2026)
 

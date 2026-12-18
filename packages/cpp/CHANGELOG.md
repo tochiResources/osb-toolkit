@@ -1,8 +1,68 @@
 # Changelog
 
-## 0.13.0 (December 2026)
+## 0.14.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Api
+- Add a runtime `id` to `Node2d` and `Node3d` ([#854520f](https://github.com/tochiResources/osb-toolkit/commit/854520f) by [T0chi](https://github.com/T0chi))
+- Return groups from `createText` and add `Layer2d`/`Layer3d` `createText` ([#3451ca1](https://github.com/tochiResources/osb-toolkit/commit/3451ca1) by [T0chi](https://github.com/T0chi))
+- Add text rendering, image effect ops and layer-only object factories ([#b91b024](https://github.com/tochiResources/osb-toolkit/commit/b91b024) by [T0chi](https://github.com/T0chi))
+
+#### Codegen
+- `OsbSprite` command overloads and group results for created texts ([#b148e0d](https://github.com/tochiResources/osb-toolkit/commit/b148e0d) by [T0chi](https://github.com/T0chi))
+- Declaration-ordered positional overloads and per-SDK OpenAPI documents ([#f91f6e5](https://github.com/tochiResources/osb-toolkit/commit/f91f6e5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Codegen
+- Generate C++ positional overloads for flattened options like `optimize_osb` ([#602087c](https://github.com/tochiResources/osb-toolkit/commit/602087c) by [T0chi](https://github.com/T0chi))
+- Retry locked file writes and formatters in `yarn openapi` ([#f581460](https://github.com/tochiResources/osb-toolkit/commit/f581460) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Write `Layer2d`/`Layer3d` objects and apply their commands ([#822e17b](https://github.com/tochiResources/osb-toolkit/commit/822e17b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Styles</summary>
+
+- Apply `cargo fmt` and fix `clippy` findings ([#c17d7ff](https://github.com/tochiResources/osb-toolkit/commit/c17d7ff) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Tests</summary>
+
+#### Sdk
+- Cover layer object output and the positional C++ `optimize_osb` ([#ad8fe7d](https://github.com/tochiResources/osb-toolkit/commit/ad8fe7d) by [T0chi](https://github.com/T0chi))
+- Cover command overload shapes, command forms and created texts ([#26f95fb](https://github.com/tochiResources/osb-toolkit/commit/26f95fb) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Other changes</summary>
+
+#### Sdk
+- Regenerate SDK clients for object ids and C++ optimize overloads ([#2647c26](https://github.com/tochiResources/osb-toolkit/commit/2647c26) by [T0chi](https://github.com/T0chi))
+- Regenerate SDK clients for the command overloads and text groups ([#89747dc](https://github.com/tochiResources/osb-toolkit/commit/89747dc) by [T0chi](https://github.com/T0chi))
+- Regenerate SDK clients and update tests for the new contract ([#c3ac6e5](https://github.com/tochiResources/osb-toolkit/commit/c3ac6e5) by [T0chi](https://github.com/T0chi))
+
+#### Openapi
+- Regenerate `osbtk.openapi.json` and add per-SDK documents ([#53b09a9](https://github.com/tochiResources/osb-toolkit/commit/53b09a9) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.13.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -19,8 +79,6 @@
 - Remove dead rust code ([#35b4cea](https://github.com/tochiResources/osb-toolkit/commit/35b4cea) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.12.0 (December 2026)
