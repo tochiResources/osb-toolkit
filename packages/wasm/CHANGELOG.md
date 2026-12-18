@@ -1,8 +1,20 @@
 # Changelog
 
-## 0.12.0 (December 2026)
+## 0.13.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+- Restructure runtime value class hierarchy ([#398cf35](https://github.com/tochiResources/osb-toolkit/commit/398cf35) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.12.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -37,9 +49,6 @@
 </ul>
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.11.0 (December 2026)
 

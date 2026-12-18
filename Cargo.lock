@@ -647,7 +647,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "osb-api"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "osb-image",
  "osb-media",
@@ -659,7 +659,7 @@ dependencies = [
 
 [[package]]
 name = "osb-core"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "i_overlay",
  "js-sys",
@@ -672,7 +672,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "image",
  "osb-core",
@@ -682,7 +682,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image-gen"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "font8x8",
  "image",
@@ -692,7 +692,7 @@ dependencies = [
 
 [[package]]
 name = "osb-media"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "image",
  "osb-core",
@@ -704,7 +704,7 @@ dependencies = [
 
 [[package]]
 name = "osb-native"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "osb-api",
  "osb-core",
@@ -718,7 +718,7 @@ dependencies = [
 
 [[package]]
 name = "osb-parser-ae"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "osb-core",
  "thiserror",
@@ -726,7 +726,7 @@ dependencies = [
 
 [[package]]
 name = "osb-runtime"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "image",
  "osb-core",
@@ -741,7 +741,7 @@ dependencies = [
 
 [[package]]
 name = "osb-sdk"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "osb-core",
  "osb-native",
@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "osb-wasm"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "osb-core",
  "osb-native",
