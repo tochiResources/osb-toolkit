@@ -25,7 +25,14 @@ import {
   valueModelName,
   valueRequestBinding,
 } from './shared';
-import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
+import type {
+  Contract,
+  Operation,
+  OptionModel,
+  OptionProperty,
+  OverloadSet,
+  TagConstant,
+} from './shared';
 
 /** The stateless tags that get an osb_client C++ client. */
 const cppOsbClientTags = [
@@ -2011,7 +2018,11 @@ function cppPositionalOverloads(
   const lookup = cppOptionFieldLookup(option, contract, useTypedSources);
   const allProperties = orderedProperties(option);
   const missing = allProperties.filter(property => !lookup.has(property.name));
-  if (missing.some(property => property.required)) {
+  // A source whose nested object is flattened into the options struct (`OptimizeRequest`)
+  // still gets positional overloads for its other fields: the flattened fields are
+  // set through a trailing options struct.
+  const flattened = option.source in fieldOverrides;
+  if (missing.some(property => property.required) && !flattened) {
     console.warn(
       `osb_client (cpp): skipping positional overloads for ${option.name}; unmapped required fields: ${missing
         .filter(property => property.required)
@@ -2047,8 +2058,21 @@ function cppPositionalOverloads(
   }
   const decls: string[] = [];
   const defs: string[] = [];
-  for (const set of overloadSets(op, option)) {
+  const seen = new Set<string>();
+  const candidates = overloadSets(op, option).flatMap((original): OverloadSet[] => {
+    if (!flattened) return [original];
+    // Without the flattened fields: the mapped fields alone, and the mapped fields
+    // followed by the options struct for the rest.
+    const plain: OverloadSet = original.filter(param => lookup.has(param.property.name));
+    const withRest: OverloadSet = [...plain];
+    withRest.rest = original.rest ?? [];
+    return plain.length === original.length && !original.rest ? [plain] : [plain, withRest];
+  });
+  for (const set of candidates) {
     if (set.some(param => !lookup.has(param.property.name))) continue;
+    const key = `${set.map(param => param.property.name).join(',')}${set.rest ? '+rest' : ''}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
     if (set.length === 1 && !set.rest) {
       const field = lookup.get(set[0]!.property.name)!;
       const condition = `std::enable_if_t<std::is_constructible_v<${field.type}, T>, int>`;
