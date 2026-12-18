@@ -16,6 +16,7 @@ pub mod context;
 pub mod diagnostics;
 pub mod error;
 pub mod host;
+pub mod import;
 pub mod instance;
 pub mod mapset;
 pub mod optimize;

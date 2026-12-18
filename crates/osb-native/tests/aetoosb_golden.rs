@@ -145,3 +145,85 @@ fn reports_unparseable_after_effects_projects() {
     let result = call(json!({ "op": "AfterEffects.parseAepx", "text": "<svg/>" }));
     assert!(result["error"].is_string(), "{result}");
 }
+
+fn golden_project() -> Value {
+    let mut request = golden_snapshot();
+    request["op"] = json!("AfterEffects.parseLive");
+    call(request)
+}
+
+#[test]
+fn bakes_the_golden_snapshot_into_the_golden_osb() {
+    let storyboard = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "options": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" }
+    }));
+    assert_eq!(
+        summary(&storyboard),
+        summary(&parse(&fixture("golden.osb"))),
+        "{storyboard}"
+    );
+    let exported = call(json!({ "op": "IO.exportStoryboard", "storyboard": storyboard }));
+    let text = exported["value"].as_str().unwrap();
+    for line in [
+        "Sprite,Background,Centre,\"sb/bg.png\",0,0",
+        " M,4,0,1000,0,0,100,50",
+        " F,4,0,1000,0,1",
+        " P,0,0,1000,A",
+        "Animation,Foreground,TopLeft,\"sb/seq/seq_.png\",0,0,59,17,LoopForever",
+        " V,0,0,500,1,1,2,0.5",
+        "Sample,0,Background,\"sb/hit.wav\",100",
+    ] {
+        assert!(text.contains(line), "missing `{line}` in\n{text}");
+    }
+}
+
+#[test]
+fn plans_and_estimates_the_golden_import() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let plan = call(json!({
+        "op": "ImportPlan.create",
+        "storyboard": storyboard,
+        "options": { "composition": "Golden", "prefixLayer": true }
+    }));
+    let names: Vec<&str> = plan["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|layer| layer["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        names,
+        ["[Background] bg", "[Background] hit", "[Foreground] seq_"],
+        "{plan}"
+    );
+    assert_eq!(
+        plan["structure"]["groups"][0]["name"],
+        "(Background) Golden"
+    );
+    assert_eq!(plan["layers"][0]["visibility"]["visible"], true);
+    let estimate = call(json!({ "op": "ImportPlan.estimate", "plan": plan }));
+    assert_eq!(estimate["layers"], 2, "{estimate}");
+    assert_eq!(estimate["samples"], 1);
+    assert_eq!(estimate["commands"], 4);
+    let base = call(json!({ "op": "ImportPlan.baseName", "mapset": "37292 Chata - Remind" }));
+    assert_eq!(base["value"], "37292 Chata - Remind");
+}
+
+#[test]
+fn applies_generate_options_to_after_effects_keyframes() {
+    let storyboard = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "generate": { "exclude": { "kinds": ["fade"] } }
+    }));
+    let (sprites, _) = summary(&storyboard);
+    assert!(
+        sprites
+            .iter()
+            .all(|(_, _, kinds)| !kinds.contains(&"fade".to_string())),
+        "{storyboard}"
+    );
+    assert!(sprites[0].2.contains(&"move".to_string()), "{storyboard}");
+}

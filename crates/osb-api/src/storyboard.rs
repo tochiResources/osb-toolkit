@@ -528,7 +528,8 @@ fn push_commands(sprite: &mut RuntimeSprite, commands: &[StoryboardCommand]) {
 }
 
 impl StoryboardSprite {
-    fn to_runtime(&self) -> RuntimeSprite {
+    /// The runtime sprite this model describes.
+    pub fn to_runtime(&self) -> RuntimeSprite {
         let origin = self.origin;
         let mut sprite = RuntimeSprite::new(self.texture_path.clone(), origin);
         sprite.name = self.name.clone();

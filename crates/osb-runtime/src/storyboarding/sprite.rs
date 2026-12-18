@@ -184,6 +184,21 @@ impl OsbSprite {
         self.push(kind, command);
     }
 
+    /// Appends a finished loop group.
+    pub fn push_loop(&mut self, group: Loop) {
+        self.loops.push(group);
+    }
+
+    /// Appends a finished trigger group.
+    pub fn push_trigger(&mut self, group: Trigger) {
+        self.triggers.push(group);
+    }
+
+    /// Removes and returns every top-level command, keyed by command type.
+    pub fn take_commands(&mut self) -> HashMap<CommandType, Vec<Command>> {
+        std::mem::take(&mut self.commands)
+    }
+
     /// `StartLoopGroup(startTime, loopCount)`: subsequent commands are
     /// added to the loop until [`end_group`](Self::end_group).
     pub fn start_loop_group(

@@ -14,6 +14,7 @@ pub mod enums;
 pub mod helper;
 pub mod image;
 pub mod image_gen;
+pub mod import_plan;
 pub mod io;
 pub mod layers;
 pub mod mapset;

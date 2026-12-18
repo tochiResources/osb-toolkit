@@ -425,6 +425,54 @@ pub(crate) fn after_effects_parse_live() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/ImportPlan.create",
+    tag = "ImportPlan",
+    operation_id = "ImportPlan.create",
+    description = "Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.",
+    request_body = crate::import_plan::ImportPlanCreateRequest,
+    responses((status = 200, description = "The import plan", body = crate::import_plan::ImportPlan))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_plan_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ImportPlan.estimate",
+    tag = "ImportPlan",
+    operation_id = "ImportPlan.estimate",
+    description = "Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.",
+    request_body = crate::import_plan::ImportPlanEstimateRequest,
+    responses((status = 200, description = "The estimate", body = crate::import_plan::ImportEstimate))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_plan_estimate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ImportPlan.baseName",
+    tag = "ImportPlan",
+    operation_id = "ImportPlan.baseName",
+    description = "The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.",
+    request_body = crate::import_plan::ImportPlanBaseNameRequest,
+    responses((status = 200, description = "The base name", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_plan_base_name() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/ImportPlan.fromAeProject",
+    tag = "ImportPlan",
+    operation_id = "ImportPlan.fromAeProject",
+    description = "Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).",
+    request_body = crate::import_plan::ImportPlanFromAeProjectRequest,
+    responses((status = 200, description = "The storyboard", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_plan_from_ae_project() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

@@ -554,6 +554,72 @@ fn linearized(keys: Vec<Key>, step: f64) -> Vec<Key> {
 }
 
 /// Applies the post-process to a stored 3D object and its children.
+/// Applies the post-process to every numeric channel of an After Effects
+/// project's layers, before they are baked (`ImportPlan.fromAeProject`). With
+/// `clip`, each layer's in/out points bound its keys.
+pub(crate) fn apply_ae_project(
+    project: &mut osb_runtime::after_effects::AeProject,
+    context: &ApplyContext,
+    clip: bool,
+) {
+    for layer in project
+        .items
+        .iter_mut()
+        .flat_map(|item| item.layers.iter_mut())
+    {
+        let range = if clip {
+            (Some(layer.start_time), Some(layer.end_time))
+        } else {
+            (None, None)
+        };
+        let numeric: Vec<usize> = layer
+            .channels
+            .iter()
+            .enumerate()
+            .filter(|(_, channel)| channel.keyframes.iter().all(|key| key.text.is_none()))
+            .map(|(index, _)| index)
+            .collect();
+        let mut channels = Channels(
+            numeric
+                .iter()
+                .map(|&index| {
+                    let channel = &layer.channels[index];
+                    let kind = match channel.property.as_str() {
+                        "position" => ChannelKind::Position,
+                        "scale" => ChannelKind::Scale,
+                        "rotation" => ChannelKind::Rotation,
+                        "opacity" => ChannelKind::Opacity,
+                        _ => ChannelKind::Other,
+                    };
+                    let keys = channel
+                        .keyframes
+                        .iter()
+                        .map(|key| Key {
+                            time: key.time,
+                            value: vec![key.value],
+                            easing: key.easing,
+                        })
+                        .collect();
+                    (kind, keys)
+                })
+                .collect(),
+        );
+        channels.apply(context, range);
+        for (&index, (_, keys)) in numeric.iter().zip(channels.0) {
+            let channel = &mut layer.channels[index];
+            channel.keyframes = keys
+                .into_iter()
+                .map(|key| osb_runtime::after_effects::AeKeyframe {
+                    time: key.time,
+                    value: key.value.first().copied().unwrap_or(0.0),
+                    easing: key.easing,
+                    ..Default::default()
+                })
+                .collect();
+        }
+    }
+}
+
 pub(crate) fn apply_node3d(
     node: &mut Node3d,
     context: &ApplyContext,
