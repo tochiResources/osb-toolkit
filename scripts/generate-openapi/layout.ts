@@ -21,6 +21,7 @@ export const categories = [
   'diagnostics',
   'easing',
   'image',
+  'interop',
   'io',
   'keyframe',
   'loops',
@@ -29,6 +30,7 @@ export const categories = [
   'orientation',
   'parsing',
   'procedural',
+  'project',
   'scene',
   'storyboard',
   'storyboarding',
@@ -62,6 +64,14 @@ export const coreTags = new Set([
 ]);
 
 const tagCategories: Record<string, Category> = {
+  Adapter: 'interop',
+  AfterEffects: 'interop',
+  Assets: 'project',
+  ImportPlan: 'interop',
+  Mask: 'storyboard',
+  Project: 'project',
+  Render: 'interop',
+  Scriptgen: 'interop',
   Animation: 'storyboard',
   Animation2d: 'storyboard',
   Animation3d: 'storyboard',
@@ -140,6 +150,15 @@ export function tagCategory(tag: string): Category {
 }
 
 const modelRules: [RegExp, Category][] = [
+  // After Effects projects, import plans, render bakes, script generation and adapters.
+  [
+    /^(?:Ae[A-Z]|Import(?:Plan|Layer|Audio|Structure|Estimate|Visibility)|VisibilityWindow|Bake(?:Plan|Format|Output)|LayerTreatment|RenderPlanBakes|Scriptgen|GeneratedFiles?$|StorybrewScriptOptions|SdkLanguage|Adapter)/,
+    'interop',
+  ],
+  // Project packages, archives and asset manifests.
+  [/^(?:Project(?!ion)|Archive|Asset)/, 'project'],
+  [/^Mask/, 'storyboard'],
+  [/^InjectOsuEvents/, 'io'],
   // The stateless core storyboarding helpers (origins and playfield geometry).
   [/^(?:Origin|OsuPlayfield|StoryboardField)/, 'storyboarding'],
   // Shared contract primitives/enums and generic wrappers.

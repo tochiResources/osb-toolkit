@@ -95,6 +95,14 @@ const cppOsbClientTags = [
   'StoryboardObjectScene3d',
   'TimelineContext',
   'Helpers',
+  'AfterEffects',
+  'ImportPlan',
+  'Assets',
+  'Project',
+  'Scriptgen',
+  'Mask',
+  'Render',
+  'Adapter',
 ] as const;
 
 /** The tags whose original hand-written C++ osb_client clients wrapped `osbtk_sdk.hpp`. */
@@ -651,6 +659,8 @@ const cppModelAliases = new Map([
   ['World', 'WorldModel'],
   ['Layer2d', 'Layer2dModel'],
   ['Layer3d', 'Layer3dModel'],
+  ['ImportPlan', 'ImportPlanModel'],
+  ['Mask', 'MaskModel'],
 ]);
 
 function cppModelName(name: string): string {

@@ -582,8 +582,10 @@ export function readOperations(spec: any): Map<string, Operation[]> {
  * *name* is a value prop and stays.
  */
 export function isBindingProperty(name: string, schema: any): boolean {
-  if (name === 'layerHandle' || name === 'sprite' || name === 'sample') return true;
-  return name === 'layer' && (schema?.type === 'integer' || schema?.type === 'number');
+  if (name === 'layerHandle') return true;
+  // Runtime handles are numeric; a `sprite`/`sample` model (e.g. `Mask.sprite`) is an option.
+  const numeric = schema?.type === 'integer' || schema?.type === 'number';
+  return (name === 'sprite' || name === 'sample' || name === 'layer') && numeric;
 }
 
 function primitive(type: string | undefined): string {
@@ -1028,6 +1030,11 @@ const preferredOrder: Record<string, string[]> = {
   SamplingColorRequest: ['algorithm', 'tolerance', 'timeStep'],
   SamplingRequest: ['algorithm', 'timeStep'],
   GeneratorGenerateRequest: ['options'],
+  ImportPlanFromAeProjectRequest: ['project', 'options', 'generate'],
+  ScriptgenStorybrewRequest: ['storyboard', 'options'],
+  ScriptgenAeBrewRequest: ['storyboard', 'options'],
+  ScriptgenSdkRequest: ['project', 'language', 'module'],
+  InjectOsuEventsRequest: ['osu', 'storyboard', 'layers'],
   SceneGenerateRequest: ['scene', 'options'],
   GenerateOptionsCreateRequest: ['sampling', 'timeStep'],
   CommandOffsetCreateRequest: ['offset', 'kinds'],
