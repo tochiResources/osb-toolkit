@@ -1,0 +1,87 @@
+{
+    "name": "@tochii/osb-sdk-wasm",
+    "version": "0.13.1",
+    "description": "wasm-bindgen binding of the osbTK runtime for JavaScript/TypeScript (browser + Node).",
+    "type": "module",
+    "license": "MIT",
+    "author": "T0chi",
+    "homepage": "https://osb-toolkit.tochi.moe",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tochiResources/osb-toolkit.git",
+        "directory": "packages/wasm"
+    },
+    "scripts": {
+        "build:dist": "vp pack",
+        "build:pkg": "yarn build:wasm && yarn build:dist",
+        "build:wasm": "node -e \"const fs=require('node:fs');fs.rmSync('wasm',{recursive:true,force:true})\" && tsx ../../scripts/cargo.ts build -p osb-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target nodejs --out-dir wasm --out-name osb_wasm ../../target/wasm32-unknown-unknown/release/osb_wasm.wasm && node -e \"require('node:fs').writeFileSync('wasm/package.json',JSON.stringify({type:'commonjs'}))\""
+    },
+    "devDependencies": {
+        "@deltabox/toolchain": "catalog:",
+        "@types/node": "catalog:",
+        "typescript": "catalog:"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist",
+        "wasm",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "default": "./dist/index.js"
+        },
+        "./runtime": {
+            "types": "./dist/runtime.d.ts",
+            "import": "./dist/runtime.js",
+            "default": "./dist/runtime.js"
+        },
+        "./node": {
+            "types": "./dist/node.d.ts",
+            "import": "./dist/node.js",
+            "default": "./dist/node.js"
+        },
+        "./browser": {
+            "types": "./dist/browser.d.ts",
+            "import": "./dist/browser.js",
+            "default": "./dist/browser.js"
+        },
+        "./types": {
+            "types": "./dist/types.d.ts",
+            "import": "./dist/types.js",
+            "default": "./dist/types.js"
+        },
+        "./types/node": {
+            "types": "./dist/types/node.d.ts",
+            "import": "./dist/types/node.js",
+            "default": "./dist/types/node.js"
+        },
+        "./types/browser": {
+            "types": "./dist/types/browser.d.ts",
+            "import": "./dist/types/browser.js",
+            "default": "./dist/types/browser.js"
+        },
+        "./types/runtime": {
+            "types": "./dist/types/runtime.d.ts",
+            "import": "./dist/types/runtime.js",
+            "default": "./dist/types/runtime.js"
+        },
+        "./types/stateless": {
+            "types": "./dist/types/stateless.d.ts",
+            "import": "./dist/types/stateless.js",
+            "default": "./dist/types/stateless.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "packageManager": "yarn@4.17.1",
+    "engines": {
+        "node": ">=22.5.0"
+    }
+}

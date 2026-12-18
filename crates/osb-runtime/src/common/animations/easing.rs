@@ -1,4 +1,6 @@
-use serde::{Deserialize, Serialize};
+use serde::de::{self, MapAccess, SeqAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
+use std::fmt;
 use utoipa::ToSchema;
 
 // Discriminants match osu!'s `.osb` easing ids so command records round-trip
@@ -6,7 +8,7 @@ use utoipa::ToSchema;
 /// The 35 osu! storyboard easing functions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, Serialize, Deserialize, ToSchema)]
 #[repr(u8)]
-pub enum Easing {
+pub enum OsbEasing {
     #[default]
     None = 0,
     Out = 1,
@@ -45,31 +47,215 @@ pub enum Easing {
     InOutBounce = 34,
 }
 
+/// The default intensity used to warp cubic-bezier easing time values.
+pub const DEFAULT_CUBIC_BEZIER_INTENSITY: f64 = 2.0;
+/// The default intensity used by named easing wrappers (`1` leaves the named
+/// easing unchanged).
+pub const DEFAULT_NAMED_EASING_INTENSITY: f64 = 1.0;
+
+fn default_cubic_bezier_intensity() -> f64 {
+    DEFAULT_CUBIC_BEZIER_INTENSITY
+}
+
+/// Warps a normalized time `t` by an easing intensity while keeping the
+/// endpoints fixed. An intensity of `1` leaves `t` unchanged.
+pub fn intensity_time(t: f64, intensity: f64) -> f64 {
+    let t = t.clamp(0.0, 1.0);
+    if t <= 0.0 || t >= 1.0 {
+        return t;
+    }
+    if t < 0.5 {
+        (2.0 * t).powf(intensity) / 2.0
+    } else {
+        1.0 - (2.0 * (1.0 - t)).powf(intensity) / 2.0
+    }
+}
+
+/// A CSS-style cubic-bezier easing with an intensity about linear.
+///
+/// The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`
+/// and `(x2, y2)`. `intensity` warps the curve's timing while keeping both
+/// endpoints fixed; the default is `2`.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct CubicBezierEasing {
+    /// The first control point's x coordinate.
+    pub x1: f64,
+    /// The first control point's y coordinate.
+    pub y1: f64,
+    /// The second control point's x coordinate.
+    pub x2: f64,
+    /// The second control point's y coordinate.
+    pub y2: f64,
+    /// How strong the easing should be (`>1` strengthens the deviation from
+    /// linear, `<1` relaxes it toward linear).
+    #[serde(
+        default = "default_cubic_bezier_intensity",
+        skip_serializing_if = "is_default_cubic_bezier_intensity"
+    )]
+    #[schema(default = 2.0)]
+    pub intensity: f64,
+}
+
+fn is_default_cubic_bezier_intensity(value: &f64) -> bool {
+    (*value - DEFAULT_CUBIC_BEZIER_INTENSITY).abs() < f64::EPSILON
+}
+
+impl Default for CubicBezierEasing {
+    fn default() -> Self {
+        CubicBezierEasing::new(0.0, 0.0, 1.0, 1.0)
+    }
+}
+
+impl CubicBezierEasing {
+    /// Creates a cubic-bezier easing from its four control-point coordinates.
+    pub fn new(x1: f64, y1: f64, x2: f64, y2: f64) -> Self {
+        CubicBezierEasing {
+            x1,
+            y1,
+            x2,
+            y2,
+            intensity: default_cubic_bezier_intensity(),
+        }
+    }
+
+    /// Creates a cubic-bezier easing with an explicit intensity.
+    pub fn with_intensity(x1: f64, y1: f64, x2: f64, y2: f64, intensity: f64) -> Self {
+        CubicBezierEasing {
+            x1,
+            y1,
+            x2,
+            y2,
+            intensity,
+        }
+    }
+
+    /// The four control-point coordinates as `[x1, y1, x2, y2]`.
+    pub fn points(self) -> [f64; 4] {
+        [self.x1, self.y1, self.x2, self.y2]
+    }
+
+    /// Applies this cubic-bezier easing to a normalized time in `0..=1`.
+    pub fn apply(self, t: f64) -> f64 {
+        let t = t.clamp(0.0, 1.0);
+        if t <= 0.0 {
+            return 0.0;
+        }
+        if t >= 1.0 {
+            return 1.0;
+        }
+        if self.x1 == 0.0
+            && self.y1 == 0.0
+            && ((self.x2 == 0.0 && self.y2 == 0.0) || (self.x2 == 1.0 && self.y2 == 1.0))
+        {
+            return t;
+        }
+        let u = intensity_time(t, self.intensity);
+        let omu = 1.0 - u;
+        // Cubic Bezier y component for P0=(0,0), P1=(x1,y1), P2=(x2,y2), P3=(1,1).
+        3.0 * omu * omu * u * self.y1 + 3.0 * omu * u * u * self.y2 + u * u * u
+    }
+}
+
+impl From<[f64; 4]> for CubicBezierEasing {
+    fn from(points: [f64; 4]) -> Self {
+        CubicBezierEasing::new(points[0], points[1], points[2], points[3])
+    }
+}
+
+impl<'de> Deserialize<'de> for CubicBezierEasing {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct CubicBezierVisitor;
+
+        impl<'de> Visitor<'de> for CubicBezierVisitor {
+            type Value = CubicBezierEasing;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+                formatter.write_str("a [x1, y1, x2, y2] array or cubic-bezier object")
+            }
+
+            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
+            where
+                A: SeqAccess<'de>,
+            {
+                let x1 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(0, &self))?;
+                let y1 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(1, &self))?;
+                let x2 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(2, &self))?;
+                let y2 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(3, &self))?;
+                Ok(CubicBezierEasing::new(x1, y1, x2, y2))
+            }
+
+            fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
+            where
+                A: MapAccess<'de>,
+            {
+                let mut x1 = None;
+                let mut y1 = None;
+                let mut x2 = None;
+                let mut y2 = None;
+                let mut intensity = None;
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "x1" => x1 = Some(map.next_value()?),
+                        "y1" => y1 = Some(map.next_value()?),
+                        "x2" => x2 = Some(map.next_value()?),
+                        "y2" => y2 = Some(map.next_value()?),
+                        "intensity" => intensity = map.next_value()?,
+                        _ => {
+                            let _: serde::de::IgnoredAny = map.next_value()?;
+                        }
+                    }
+                }
+                Ok(CubicBezierEasing {
+                    x1: x1.ok_or_else(|| de::Error::missing_field("x1"))?,
+                    y1: y1.ok_or_else(|| de::Error::missing_field("y1"))?,
+                    x2: x2.ok_or_else(|| de::Error::missing_field("x2"))?,
+                    y2: y2.ok_or_else(|| de::Error::missing_field("y2"))?,
+                    intensity: intensity.unwrap_or_else(default_cubic_bezier_intensity),
+                })
+            }
+        }
+
+        deserializer.deserialize_any(CubicBezierVisitor)
+    }
+}
+
 const PI: f32 = std::f32::consts::PI;
 
-impl Easing {
+impl OsbEasing {
     /// Applies the easing to a normalized `t` in `0.0..=1.0`.
     pub fn apply(self, t: f32) -> f32 {
         let t = t.clamp(0.0, 1.0);
         match self {
-            Easing::None => t,
-            Easing::Out => (t * PI / 2.0).sin(),
-            Easing::In => 1.0 - (t * PI / 2.0).cos(),
-            Easing::InQuad => t * t,
-            Easing::OutQuad => t * (2.0 - t),
-            Easing::InOutQuad => {
+            OsbEasing::None => t,
+            OsbEasing::Out => (t * PI / 2.0).sin(),
+            OsbEasing::In => 1.0 - (t * PI / 2.0).cos(),
+            OsbEasing::InQuad => t * t,
+            OsbEasing::OutQuad => t * (2.0 - t),
+            OsbEasing::InOutQuad => {
                 if t < 0.5 {
                     2.0 * t * t
                 } else {
                     -1.0 + (4.0 - 2.0 * t) * t
                 }
             }
-            Easing::InCubic => t * t * t,
-            Easing::OutCubic => {
+            OsbEasing::InCubic => t * t * t,
+            OsbEasing::OutCubic => {
                 let u = t - 1.0;
                 u * u * u + 1.0
             }
-            Easing::InOutCubic => {
+            OsbEasing::InOutCubic => {
                 if t < 0.5 {
                     4.0 * t * t * t
                 } else {
@@ -77,12 +263,12 @@ impl Easing {
                     (t - 1.0) * u * u + 1.0
                 }
             }
-            Easing::InQuart => t * t * t * t,
-            Easing::OutQuart => {
+            OsbEasing::InQuart => t * t * t * t,
+            OsbEasing::OutQuart => {
                 let u = t - 1.0;
                 1.0 - u * u * u * u
             }
-            Easing::InOutQuart => {
+            OsbEasing::InOutQuart => {
                 if t < 0.5 {
                     8.0 * t * t * t * t
                 } else {
@@ -90,12 +276,12 @@ impl Easing {
                     1.0 - 8.0 * u * u * u * u
                 }
             }
-            Easing::InQuint => t * t * t * t * t,
-            Easing::OutQuint => {
+            OsbEasing::InQuint => t * t * t * t * t,
+            OsbEasing::OutQuint => {
                 let u = t - 1.0;
                 u * u * u * u * u + 1.0
             }
-            Easing::InOutQuint => {
+            OsbEasing::InOutQuint => {
                 if t < 0.5 {
                     16.0 * t * t * t * t * t
                 } else {
@@ -103,40 +289,40 @@ impl Easing {
                     1.0 + 16.0 * u * u * u * u * u
                 }
             }
-            Easing::InSine => 1.0 - (t * PI / 2.0).cos(),
-            Easing::OutSine => (t * PI / 2.0).sin(),
-            Easing::InOutSine => 0.5 - 0.5 * (PI * t).cos(),
-            Easing::InExpo => 2.0f32.powf(10.0 * (t - 1.0)),
-            Easing::OutExpo => 1.0 - 2.0f32.powf(-10.0 * t),
-            Easing::InOutExpo => {
+            OsbEasing::InSine => 1.0 - (t * PI / 2.0).cos(),
+            OsbEasing::OutSine => (t * PI / 2.0).sin(),
+            OsbEasing::InOutSine => 0.5 - 0.5 * (PI * t).cos(),
+            OsbEasing::InExpo => 2.0f32.powf(10.0 * (t - 1.0)),
+            OsbEasing::OutExpo => 1.0 - 2.0f32.powf(-10.0 * t),
+            OsbEasing::InOutExpo => {
                 if t < 0.5 {
                     2.0f32.powf(20.0 * t - 10.0) / 2.0
                 } else {
                     (2.0 - 2.0f32.powf(-20.0 * t + 10.0)) / 2.0
                 }
             }
-            Easing::InCirc => 1.0 - (1.0 - t * t).sqrt(),
-            Easing::OutCirc => ((2.0 - t) * t).sqrt(),
-            Easing::InOutCirc => {
+            OsbEasing::InCirc => 1.0 - (1.0 - t * t).sqrt(),
+            OsbEasing::OutCirc => ((2.0 - t) * t).sqrt(),
+            OsbEasing::InOutCirc => {
                 if t < 0.5 {
                     (1.0 - (1.0 - 4.0 * t * t).sqrt()) / 2.0
                 } else {
                     ((-(2.0 * t - 3.0) * (2.0 * t - 1.0)).sqrt() + 1.0) / 2.0
                 }
             }
-            Easing::InElastic => {
+            OsbEasing::InElastic => {
                 -2.0f32.powf(10.0 * (t - 1.0)) * ((t - 1.075) * 2.0 * PI / 0.3).sin()
             }
-            Easing::OutElastic => {
+            OsbEasing::OutElastic => {
                 2.0f32.powf(-10.0 * t) * ((t - 0.075) * 2.0 * PI / 0.3).sin() + 1.0
             }
-            Easing::OutElasticHalf => {
+            OsbEasing::OutElasticHalf => {
                 2.0f32.powf(-10.0 * t) * ((0.5 * t - 0.075) * 2.0 * PI / 0.3).sin() + 1.0
             }
-            Easing::OutElasticQuarter => {
+            OsbEasing::OutElasticQuarter => {
                 2.0f32.powf(-10.0 * t) * ((0.25 * t - 0.075) * 2.0 * PI / 0.3).sin() + 1.0
             }
-            Easing::InOutElastic => {
+            OsbEasing::InOutElastic => {
                 if t < 0.5 {
                     -(2.0f32.powf(20.0 * t - 10.0) * ((20.0 * t - 11.125) * 2.0 * PI / 4.5).sin())
                         / 2.0
@@ -146,16 +332,16 @@ impl Easing {
                         + 1.0
                 }
             }
-            Easing::InBack => {
+            OsbEasing::InBack => {
                 const S: f32 = 1.70158;
                 t * t * ((S + 1.0) * t - S)
             }
-            Easing::OutBack => {
+            OsbEasing::OutBack => {
                 const S: f32 = 1.70158;
                 let u = t - 1.0;
                 u * u * ((S + 1.0) * u + S) + 1.0
             }
-            Easing::InOutBack => {
+            OsbEasing::InOutBack => {
                 const S: f32 = 1.70158 * 1.525;
                 if t < 0.5 {
                     let u = 2.0 * t;
@@ -165,9 +351,9 @@ impl Easing {
                     (u * u * ((S + 1.0) * u + S) + 2.0) / 2.0
                 }
             }
-            Easing::InBounce => 1.0 - out_bounce(1.0 - t),
-            Easing::OutBounce => out_bounce(t),
-            Easing::InOutBounce => {
+            OsbEasing::InBounce => 1.0 - out_bounce(1.0 - t),
+            OsbEasing::OutBounce => out_bounce(t),
+            OsbEasing::InOutBounce => {
                 if t < 0.5 {
                     (1.0 - out_bounce(1.0 - 2.0 * t)) / 2.0
                 } else {
@@ -177,9 +363,9 @@ impl Easing {
         }
     }
 
-    pub fn from_id(id: u8) -> Option<Easing> {
+    pub fn from_id(id: u8) -> Option<OsbEasing> {
         if id <= 34 {
-            Some(unsafe { std::mem::transmute::<u8, Easing>(id) })
+            Some(unsafe { std::mem::transmute::<u8, OsbEasing>(id) })
         } else {
             None
         }
@@ -255,7 +441,7 @@ mod tests {
     #[test]
     fn endpoints_are_fixed() {
         for id in 0..=34u8 {
-            let e = Easing::from_id(id).unwrap();
+            let e = OsbEasing::from_id(id).unwrap();
             assert!((e.apply(0.0) - 0.0).abs() < 0.02, "{e:?} at 0");
             assert!((e.apply(1.0) - 1.0).abs() < 0.02, "{e:?} at 1");
         }
@@ -263,8 +449,38 @@ mod tests {
 
     #[test]
     fn linear_and_quad() {
-        assert_eq!(Easing::None.apply(0.25), 0.25);
-        assert!((Easing::InQuad.apply(0.5) - 0.25).abs() < 1e-6);
-        assert!((Easing::OutQuad.apply(0.5) - 0.75).abs() < 1e-6);
+        assert_eq!(OsbEasing::None.apply(0.25), 0.25);
+        assert!((OsbEasing::InQuad.apply(0.5) - 0.25).abs() < 1e-6);
+        assert!((OsbEasing::OutQuad.apply(0.5) - 0.75).abs() < 1e-6);
+    }
+
+    #[test]
+    fn cubic_bezier_models_deserialize_and_intensity() {
+        let array: CubicBezierEasing =
+            serde_json::from_value(serde_json::json!([0.42, 0.0, 0.58, 1.0])).unwrap();
+        assert_eq!(array, CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0));
+        assert_eq!(array.intensity, 2.0);
+        assert_eq!(array.apply(0.0), 0.0);
+        assert_eq!(array.apply(1.0), 1.0);
+        assert_eq!(array.apply(-1.0), 0.0);
+        assert_eq!(array.apply(2.0), 1.0);
+        assert!((array.apply(0.5) - 0.5).abs() < 1e-9);
+
+        let intensified: CubicBezierEasing = serde_json::from_value(serde_json::json!({
+            "x1": 0.42, "y1": 0.0, "x2": 0.58, "y2": 1.0, "intensity": 2.0
+        }))
+        .unwrap();
+        assert_eq!(intensified.intensity, 2.0);
+        let warped = intensity_time(0.25, 2.0);
+        let expected = 3.0 * (1.0 - warped).powi(2) * warped * 0.0
+            + 3.0 * (1.0 - warped) * warped * warped * 1.0
+            + warped.powi(3);
+        assert!((intensified.apply(0.25) - expected).abs() < 1e-9);
+        assert!(
+            (array.apply(0.25)
+                - CubicBezierEasing::with_intensity(0.42, 0.0, 0.58, 1.0, 2.0).apply(0.25))
+            .abs()
+                < 1e-9
+        );
     }
 }

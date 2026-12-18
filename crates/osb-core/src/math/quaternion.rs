@@ -60,6 +60,37 @@ impl Quaternion {
         }
     }
 
+    /// Spherical linear interpolation between two rotations.
+    pub fn slerp(a: Quaternion, b: Quaternion, t: f64) -> Quaternion {
+        let a = a.normalized();
+        let mut b = b.normalized();
+        let mut dot = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
+        if dot < 0.0 {
+            b = Quaternion::new(-b.x, -b.y, -b.z, -b.w);
+            dot = -dot;
+        }
+        if dot > 0.9995 {
+            return Quaternion::new(
+                a.x + (b.x - a.x) * t,
+                a.y + (b.y - a.y) * t,
+                a.z + (b.z - a.z) * t,
+                a.w + (b.w - a.w) * t,
+            )
+            .normalized();
+        }
+        let theta = dot.clamp(-1.0, 1.0).acos();
+        let sin_theta = theta.sin();
+        let wa = ((1.0 - t) * theta).sin() / sin_theta;
+        let wb = (t * theta).sin() / sin_theta;
+        Quaternion::new(
+            a.x * wa + b.x * wb,
+            a.y * wa + b.y * wb,
+            a.z * wa + b.z * wb,
+            a.w * wa + b.w * wb,
+        )
+        .normalized()
+    }
+
     pub fn to_matrix(self) -> Matrix4 {
         let q = self.normalized();
         let (x, y, z, w) = (q.x, q.y, q.z, q.w);

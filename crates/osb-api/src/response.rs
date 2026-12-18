@@ -66,7 +66,7 @@ pub struct RandomResult {
 /// An easing function applied to a normalized time.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct EasingResult {
-    /// The eased value.
+    /// The eased progress at the requested time.
     pub value: f64,
 }
 
@@ -84,24 +84,57 @@ pub struct FftResult {
     pub magnitudes: Vec<f64>,
 }
 
+/// A single string value.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct StringResult {
+    /// The resulting string.
+    pub value: String,
+}
+
 /// A single scalar value.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct ScalarResult {
-    /// The value.
+    /// The resulting scalar.
     pub value: f64,
+}
+
+/// A single 64-bit integer value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IntResult {
+    /// The resulting integer.
+    pub value: i64,
+}
+
+/// A deterministic RNG seed value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct SeedResult {
+    /// The RNG seed.
+    pub seed: i64,
+}
+
+/// Image dimensions looked up from disk.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct BitmapInfo {
+    /// The image width in pixels (`0` when not found).
+    pub width: f64,
+    /// The image height in pixels (`0` when not found).
+    pub height: f64,
+    /// Whether the image file was found and decoded.
+    pub found: bool,
 }
 
 /// A single boolean value.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct BoolResult {
-    /// The value.
+    /// The resulting boolean.
     pub value: bool,
 }
 
-/// A segment's depth indexes and bounds.
+/// A group's depth indexes and bounds.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentIndexesResult {
+pub struct GroupIndexesResult {
     /// The recorded indexes, in insertion order.
     pub indexes: Vec<f64>,
     /// The lowest recorded index.
@@ -110,18 +143,18 @@ pub struct SegmentIndexesResult {
     pub highest: f64,
 }
 
-/// The result of cleaning a segment.
+/// The result of flushing a group.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentCleanResult {
+pub struct GroupFlushResult {
     /// The number of zero-duration sprites removed.
     pub removed: usize,
 }
 
-/// The result of discarding a segment.
+/// The result of discarding a group.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentDiscardResult {
+pub struct GroupDiscardResult {
     /// The number of remaining top-level layers.
     pub layer_count: usize,
 }

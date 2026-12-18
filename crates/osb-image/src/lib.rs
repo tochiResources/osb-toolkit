@@ -18,24 +18,55 @@ pub use types::{
 use image::imageops::FilterType;
 use image::DynamicImage;
 
+fn load_image(path: &str) -> Result<DynamicImage, String> {
+    let bytes = osb_core::io::read(path).map_err(|error| error.to_string())?;
+    image::load_from_memory(&bytes).map_err(|error| error.to_string())
+}
+
+fn save_image(image: &DynamicImage, output: &str) -> Result<(), String> {
+    let format = image::ImageFormat::from_path(output).map_err(|error| error.to_string())?;
+    let mut bytes = Vec::new();
+    image
+        .write_to(&mut std::io::Cursor::new(&mut bytes), format)
+        .map_err(|error| error.to_string())?;
+    osb_core::io::write(output, bytes)
+        .map(|_| ())
+        .map_err(|error| error.to_string())
+}
+
 /// Reads an image's metadata.
 pub fn image_info(path: &str) -> Result<ImageInfo, String> {
-    let image = image::open(path).map_err(|error| error.to_string())?;
+    let image = load_image(path)?;
     Ok(info(&image, path))
 }
 
 /// Reads `path`, applies `options`, writes `output`, and returns the result's
 /// metadata.
 pub fn process(path: &str, output: &str, options: &ImageOptions) -> Result<ImageInfo, String> {
-    let mut image = image::open(path).map_err(|error| error.to_string())?;
+    let mut image = load_image(path)?;
     image = apply(image, options);
     if let Some(parent) = std::path::Path::new(output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-    image.save(output).map_err(|error| error.to_string())?;
+    save_image(&image, output)?;
     Ok(info(&image, output))
+}
+
+/// Applies `options` to an in-memory image (the same pipeline as [`process`]).
+pub fn apply_options(image: DynamicImage, options: &ImageOptions) -> DynamicImage {
+    apply(image, options)
+}
+
+/// Writes an in-memory image to `output`, creating its folder (the extension selects the format).
+pub fn write_image(image: &DynamicImage, output: &str) -> Result<(), String> {
+    if let Some(parent) = std::path::Path::new(output).parent() {
+        if !parent.as_os_str().is_empty() {
+            osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
+        }
+    }
+    save_image(image, output)
 }
 
 fn apply(mut image: DynamicImage, options: &ImageOptions) -> DynamicImage {
@@ -563,11 +594,9 @@ fn info(image: &DynamicImage, path: &str) -> ImageInfo {
         .unwrap_or_default();
     let color = image.color();
     let frames = if format == "GIF" {
-        std::fs::File::open(path)
+        osb_core::io::read(path)
             .ok()
-            .and_then(|file| {
-                image::codecs::gif::GifDecoder::new(std::io::BufReader::new(file)).ok()
-            })
+            .and_then(|bytes| image::codecs::gif::GifDecoder::new(std::io::Cursor::new(bytes)).ok())
             .map(|decoder| {
                 use image::AnimationDecoder;
                 decoder.into_frames().count() as u32

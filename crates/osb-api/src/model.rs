@@ -27,6 +27,10 @@ pub struct SpriteState {
     /// Sampled origin offset in texture pixels, added to the enum anchor.
     /// Zero when the origin is not animated.
     pub anchor: Vector2,
+    /// Whether the sprite is horizontally flipped at this time.
+    pub flip_h: bool,
+    /// Whether the sprite is vertically flipped at this time.
+    pub flip_v: bool,
 }
 
 /// Frame-cycling metadata for an animation sprite.
@@ -55,6 +59,16 @@ impl From<RuntimeAnimationMeta> for AnimationMeta {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteInfo {
+    /// The layer index the sprite lives on.
+    pub layer: usize,
+    /// The sprite's zero-based index within its layer.
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
+    /// The sprite index within its layer.
+    pub sprite: usize,
+    /// The sprite's name (authoring metadata; empty by default).
+    pub name: String,
     /// The sprite's texture path (relative to the mapset).
     pub texture_path: String,
     /// The sprite anchor origin.
@@ -75,12 +89,48 @@ pub struct SpriteInfo {
     pub flip_h: bool,
     /// Whether the sprite starts vertically flipped.
     pub flip_v: bool,
+    /// Whether the sprite is excluded from output.
+    pub exclude: bool,
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    pub command_split_threshold: f64,
+    /// The effective in point (ms): the configured one, or the start of the
+    /// sprite's command set when none is set.
+    pub in_point: f64,
+    /// The effective out point (ms): the configured one, or the end of the
+    /// sprite's command set when none is set.
+    pub out_point: f64,
+    /// The earliest command/group time, or `0` when the sprite has none.
+    pub start_time: f64,
+    /// The latest command/group time, or `0` when the sprite has none.
+    pub end_time: f64,
     /// Animation metadata, or `null` for a plain sprite.
     pub animation: Option<AnimationMeta>,
     /// The number of loop groups on the sprite.
     pub loop_count: usize,
     /// The number of trigger groups on the sprite.
     pub trigger_count: usize,
+}
+
+/// A sprite's initial state and metadata for an animation sprite.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct AnimationInfo {
+    /// Shared sprite information.
+    #[serde(flatten)]
+    pub sprite: SpriteInfo,
+}
+
+/// A sprite's sampled state for an animation sprite.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct AnimationState {
+    /// Shared sprite state.
+    #[serde(flatten)]
+    pub sprite: SpriteState,
+    /// The active animation frame, when animated.
+    #[serde(default)]
+    pub animation_frame: Option<usize>,
+    /// The active animation frame texture path, when animated.
+    #[serde(default)]
+    pub animation_frame_texture_path: Option<String>,
 }
 
 /// A stable handle to a sprite in a runtime's storyboard.
@@ -97,4 +147,49 @@ pub struct Handle {
 pub struct LayerHandle {
     /// The layer index.
     pub layer: usize,
+}
+
+/// A stable handle to a sound sample in a runtime's storyboard.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleHandle {
+    /// The layer index the sample lives on.
+    pub layer: usize,
+    /// The sample index within its layer.
+    pub sample: usize,
+}
+
+/// A sound sample's state and identity.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleInfo {
+    /// The layer index the sample lives on.
+    pub layer: usize,
+    /// The sample index within its layer.
+    pub sample: usize,
+    /// The effective in point (ms): the configured one, or the sample's time
+    /// when none is set.
+    pub in_point: f64,
+    /// The effective out point (ms): the configured one, or the sample's time
+    /// when none is set.
+    pub out_point: f64,
+    /// The sample's storyboard data.
+    #[serde(flatten)]
+    pub base: crate::storyboard::StoryboardSample,
+}
+
+/// A list of sprites on a layer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpritesResult {
+    /// The sprites, in creation order.
+    pub sprites: Vec<SpriteInfo>,
+}
+
+/// A list of sound samples on a layer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplesResult {
+    /// The samples, in creation order.
+    pub samples: Vec<SampleInfo>,
 }

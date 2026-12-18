@@ -30,9 +30,7 @@ pub fn apply_stacking(objects: &mut [HitObject], stack_leniency: f64, approach_r
 
 /// The visual stack offset in osu! pixels for a given stack height and circle size.
 pub fn stack_offset(stack_height: i32, circle_size: f64) -> Vec2 {
-    let scale = (1.0 - 0.7 * (circle_size - 5.0) / 5.0) / 2.0;
-    let offset = stack_height as f64 * scale * -6.4;
-    Vec2::new(offset, offset)
+    crate::common::OsuPlayfield::hitobject_stacking_offset(stack_height, circle_size)
 }
 
 fn preempt_ms(approach_rate: f64) -> f64 {

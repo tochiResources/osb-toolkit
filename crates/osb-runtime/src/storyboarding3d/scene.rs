@@ -1,11 +1,13 @@
-use crate::animations::KeyframedValue;
+use crate::animations::{ChannelReducers, KeyframedValue, SceneSampling};
 use crate::math::{Color4, Vec2};
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
-use crate::storyboarding3d::camera::{CameraState, PerspectiveCamera};
-use crate::storyboarding3d::node::{state_of, LeafMeta, Object3d, Object3dState, SpriteState};
+use crate::storyboarding3d::camera::{Camera, CameraState};
+use crate::storyboarding3d::node::{
+    state_of, LeafMeta, Object3d, Object3dState, SorterType, SpriteState,
+};
 use crate::storyboarding3d::optimize::{
-    spans_1d, spans_2d, spans_color, BakedCommand, CommandKind,
+    position_spans, scale_spans, spans_1d, spans_color, BakedCommand, CommandKind,
 };
 
 /// Options controlling the bake.
@@ -21,6 +23,9 @@ pub struct BakeOptions {
     pub tolerance_1d: f64,
     /// Decimal places to round each simplified value to.
     pub decimals: u32,
+    /// Per-command-kind sampling; unset kinds use the tolerances above with
+    /// Douglas-Peucker.
+    pub sampling: SceneSampling,
     /// Sample times concurrently (default on).
     pub multithreaded: bool,
     /// Subdivide the time domain where projected motion exceeds
@@ -34,6 +39,18 @@ pub struct BakeOptions {
     pub depth_buckets: u8,
 }
 
+impl BakeOptions {
+    /// The channel reducers these options describe.
+    pub fn reducers(&self) -> ChannelReducers {
+        ChannelReducers {
+            tolerance_2d: self.tolerance_2d,
+            tolerance_1d: self.tolerance_1d,
+            decimals: self.decimals,
+            sampling: self.sampling,
+        }
+    }
+}
+
 impl Default for BakeOptions {
     fn default() -> Self {
         BakeOptions {
@@ -43,6 +60,7 @@ impl Default for BakeOptions {
             tolerance_2d: 0.1,
             tolerance_1d: 0.001,
             decimals: 3,
+            sampling: SceneSampling::default(),
             multithreaded: true,
             adaptive_sampling: true,
             adaptive_tolerance_px: 0.5,
@@ -79,8 +97,8 @@ impl BakedSprite {
     /// Flattens the simplified channels into `.osb`-compatible command spans.
     pub fn commands(&self) -> Vec<BakedCommand> {
         let mut commands = Vec::new();
-        commands.extend(spans_2d(CommandKind::Move, &self.position));
-        commands.extend(spans_2d(CommandKind::ScaleVec, &self.scale));
+        commands.extend(position_spans(&self.position));
+        commands.extend(scale_spans(&self.scale));
         commands.extend(spans_1d(CommandKind::Rotate, &self.rotation));
         commands.extend(spans_1d(CommandKind::Fade, &self.opacity));
         commands.extend(spans_color(&self.color));
@@ -92,6 +110,7 @@ impl BakedSprite {
                 end_time: end,
                 start: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
                 end: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
+                easing: crate::animations::OsbEasing::None,
             });
         }
         if self.flip_h {
@@ -101,6 +120,7 @@ impl BakedSprite {
                 end_time: end,
                 start: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
                 end: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
+                easing: crate::animations::OsbEasing::None,
             });
         }
         commands
@@ -114,10 +134,58 @@ impl BakedSprite {
 }
 
 fn time_bounds(sprite: &BakedSprite) -> (f64, f64) {
-    let keyframes = sprite.position.keyframes();
-    match (keyframes.first(), keyframes.last()) {
-        (Some(first), Some(last)) => (first.time, last.time),
-        _ => (0.0, 0.0),
+    let mut start = f64::INFINITY;
+    let mut end = f64::NEG_INFINITY;
+    let mut include = |bounds: Option<(f64, f64)>| {
+        if let Some((first, last)) = bounds {
+            start = start.min(first);
+            end = end.max(last);
+        }
+    };
+    include(
+        sprite
+            .position
+            .keyframes()
+            .first()
+            .zip(sprite.position.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .scale
+            .keyframes()
+            .first()
+            .zip(sprite.scale.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .rotation
+            .keyframes()
+            .first()
+            .zip(sprite.rotation.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .opacity
+            .keyframes()
+            .first()
+            .zip(sprite.opacity.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    include(
+        sprite
+            .color
+            .keyframes()
+            .first()
+            .zip(sprite.color.keyframes().last())
+            .map(|(first, last)| (first.time, last.time)),
+    );
+    if start.is_finite() && end.is_finite() {
+        (start, end)
+    } else {
+        (0.0, 0.0)
     }
 }
 
@@ -129,13 +197,9 @@ pub struct BakedStoryboard {
 
 /// Projects `root` through `camera` and simplifies the per-sprite screenspace
 /// channels.
-pub fn bake(
-    root: &dyn Object3d,
-    camera: &PerspectiveCamera,
-    options: &BakeOptions,
-) -> BakedStoryboard {
+pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> BakedStoryboard {
     let mut meta = Vec::new();
-    collect_leaves(root, &mut meta);
+    collect_leaves(root, None, &mut meta);
     if meta.is_empty() {
         return BakedStoryboard::default();
     }
@@ -154,7 +218,22 @@ pub fn bake(
         out
     };
 
-    let times = sample_times(options, &sample_all);
+    let mut times = sample_times(options, &sample_all);
+    // Sample exactly at every in/out point inside the range, so clipped
+    // sprites start and end on them.
+    if let (Some(&first), Some(&last)) = (times.first(), times.last()) {
+        let bounds: Vec<f64> = meta
+            .iter()
+            .flat_map(|leaf| [leaf.range.0, leaf.range.1])
+            .flatten()
+            .filter(|time| *time > first && *time < last)
+            .collect();
+        if !bounds.is_empty() {
+            times.extend(bounds);
+            times.sort_by(f64::total_cmp);
+            times.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
+        }
+    }
 
     let frames: Vec<Vec<SpriteState>> = if options.multithreaded && times.len() > 1 {
         use rayon::prelude::*;
@@ -172,7 +251,16 @@ pub fn bake(
         let mut color = KeyframedValue::new();
         let mut depth_sum = 0.0;
         let mut z_depth_sum = 0.0;
+        let (low, high) = (
+            leaf.range.0.unwrap_or(f64::NEG_INFINITY),
+            leaf.range.1.unwrap_or(f64::INFINITY),
+        );
+        let mut samples = 0usize;
         for (time_index, &time) in times.iter().enumerate() {
+            if time < low - 1e-9 || time > high + 1e-9 {
+                continue;
+            }
+            samples += 1;
             let state = frames[time_index][index];
             position.add(time, state.position);
             scale.add(time, state.scale);
@@ -182,18 +270,24 @@ pub fn bake(
             depth_sum += state.depth;
             z_depth_sum += state.z_depth;
         }
-        position.simplify_2d(options.tolerance_2d, options.decimals);
-        scale.simplify_2d(options.tolerance_2d, options.decimals);
-        rotation.simplify_1d(options.tolerance_1d, options.decimals);
-        opacity.simplify_1d(options.tolerance_1d, options.decimals);
+        if samples == 0 {
+            continue;
+        }
+        options.reducers().reduce(
+            &mut position,
+            &mut scale,
+            &mut rotation,
+            &mut opacity,
+            &mut color,
+        );
         sprites.push(BakedSprite {
             sprite_path: leaf.sprite_path.clone(),
             origin: leaf.origin,
             osb_layer: leaf.osb_layer,
             additive: leaf.additive,
             flip_h: leaf.flip_h,
-            depth: depth_sum / times.len() as f64,
-            z_depth: z_depth_sum / times.len() as f64,
+            depth: depth_sum / samples as f64,
+            z_depth: z_depth_sum / samples as f64,
             layer: 0,
             position,
             scale,
@@ -257,9 +351,12 @@ fn sample_times(options: &BakeOptions, sample_all: &impl Fn(f64) -> Vec<SpriteSt
     if !options.adaptive_sampling {
         let mut times = Vec::new();
         let mut time = start;
-        while time < end + 5.0 {
+        while time <= end + 1e-9 {
             times.push(time);
             time += step;
+        }
+        if times.last().is_none_or(|&last| last < end - 1e-9) {
+            times.push(end);
         }
         if times.is_empty() {
             times.push(start);
@@ -312,20 +409,134 @@ fn interval_error(a: &[SpriteState], b: &[SpriteState], mid: &[SpriteState]) -> 
         let dsy = sm.scale.y - lerp(sa.scale.y, sb.scale.y);
         let drot = (sm.rotation - lerp(sa.rotation, sb.rotation)).abs();
         let dop = (sm.opacity - lerp(sa.opacity, sb.opacity)).abs();
+        let dcol = (sm.color.r - lerp(sa.color.r, sb.color.r))
+            .abs()
+            .max((sm.color.g - lerp(sa.color.g, sb.color.g)).abs())
+            .max((sm.color.b - lerp(sa.color.b, sb.color.b)).abs());
         let candidate = (dx * dx + dy * dy).sqrt()
             + (dsx * dsx + dsy * dsy).sqrt()
             + drot * 100.0
-            + dop * 100.0;
+            + dop * 100.0
+            + dcol * 100.0;
         error = error.max(candidate);
     }
     error
 }
 
+/// The traversal order of a node's children according to its sorter strategy.
+fn child_order(object: &dyn Object3d) -> Vec<usize> {
+    let children = object.children();
+    let mut order: Vec<usize> = (0..children.len()).collect();
+    match object.sorter_type() {
+        SorterType::Default => {
+            let mut below = Vec::new();
+            let mut above = Vec::new();
+            for (index, child) in children.iter().enumerate() {
+                if child.draws_below_parent() {
+                    below.push(index);
+                } else {
+                    above.push(index);
+                }
+            }
+            below.extend(above);
+            below
+        }
+        SorterType::ByIndex => {
+            order.sort_by(|a, b| {
+                children[*b]
+                    .sort_index()
+                    .partial_cmp(&children[*a].sort_index())
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            order
+        }
+        SorterType::ByIndexReversed => {
+            order.sort_by(|a, b| {
+                children[*a]
+                    .sort_index()
+                    .partial_cmp(&children[*b].sort_index())
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            order
+        }
+        SorterType::First2dThen3d => {
+            order.sort_by_key(|index| children[*index].was_3d());
+            order
+        }
+        SorterType::First3dThen2d => {
+            order.sort_by_key(|index| !children[*index].was_3d());
+            order
+        }
+    }
+}
+
+fn child_inherited_layer(object: &dyn Object3d, inherited: Option<OsbLayer>) -> Option<OsbLayer> {
+    if object.children_inherit_layer() {
+        object.layer().or(inherited)
+    } else {
+        None
+    }
+}
+
 /// Collects every sprite leaf's identity, in traversal order.
-fn collect_leaves(object: &dyn Object3d, out: &mut Vec<LeafMeta>) {
-    object.leaves(out);
-    for child in object.children() {
-        collect_leaves(child.as_ref(), out);
+fn collect_leaves(object: &dyn Object3d, inherited: Option<OsbLayer>, out: &mut Vec<LeafMeta>) {
+    let first = out.len();
+    collect_object_leaves(object, inherited, out);
+    let node = object.base_node();
+    if node.in_point.is_some() || node.out_point.is_some() {
+        for leaf in &mut out[first..] {
+            let (start, end) = leaf.range;
+            leaf.range = (
+                match (start, node.in_point) {
+                    (Some(a), Some(b)) => Some(a.max(b)),
+                    (a, b) => a.or(b),
+                },
+                match (end, node.out_point) {
+                    (Some(a), Some(b)) => Some(a.min(b)),
+                    (a, b) => a.or(b),
+                },
+            );
+        }
+    }
+}
+
+fn collect_object_leaves(
+    object: &dyn Object3d,
+    inherited: Option<OsbLayer>,
+    out: &mut Vec<LeafMeta>,
+) {
+    let emit_own = |out: &mut Vec<LeafMeta>| {
+        let start = out.len();
+        object.leaves(out);
+        if inherited.is_some() {
+            for leaf in &mut out[start..] {
+                if leaf.osb_layer.is_none() {
+                    leaf.osb_layer = inherited;
+                }
+            }
+        }
+    };
+    let child_layer = child_inherited_layer(object, inherited);
+    let order = child_order(object);
+    if object.sorter_type() == SorterType::Default {
+        for &index in &order {
+            if object.children()[index].draws_below_parent() {
+                collect_leaves(object.children()[index].as_ref(), child_layer, out);
+            }
+        }
+        emit_own(out);
+        for &index in &order {
+            if !object.children()[index].draws_below_parent() {
+                collect_leaves(object.children()[index].as_ref(), child_layer, out);
+            }
+        }
+    } else {
+        if !object.is_scene() && !object.is_camera() {
+            emit_own(out);
+        }
+        for &index in &order {
+            collect_leaves(object.children()[index].as_ref(), child_layer, out);
+        }
     }
 }
 
@@ -339,9 +550,47 @@ fn sample_object(
     out: &mut Vec<SpriteState>,
 ) {
     let state = state_of(object, time, parent);
-    object.sample(time, animation_start, camera, &state, out);
-    for child in object.children() {
-        sample_object(child.as_ref(), time, animation_start, camera, &state, out);
+    let order = child_order(object);
+    if object.sorter_type() == SorterType::Default {
+        for &index in &order {
+            if object.children()[index].draws_below_parent() {
+                sample_object(
+                    object.children()[index].as_ref(),
+                    time,
+                    animation_start,
+                    camera,
+                    &state,
+                    out,
+                );
+            }
+        }
+        object.sample(time, animation_start, camera, &state, out);
+        for &index in &order {
+            if !object.children()[index].draws_below_parent() {
+                sample_object(
+                    object.children()[index].as_ref(),
+                    time,
+                    animation_start,
+                    camera,
+                    &state,
+                    out,
+                );
+            }
+        }
+    } else {
+        if !object.is_scene() && !object.is_camera() {
+            object.sample(time, animation_start, camera, &state, out);
+        }
+        for &index in &order {
+            sample_object(
+                object.children()[index].as_ref(),
+                time,
+                animation_start,
+                camera,
+                &state,
+                out,
+            );
+        }
     }
 }
 
@@ -448,7 +697,7 @@ mod tests {
         let moves = baked.sprites[0]
             .commands()
             .iter()
-            .filter(|c| c.kind == CommandKind::Move)
+            .filter(|c| matches!(c.kind, CommandKind::Move | CommandKind::MoveX))
             .count();
         // Perspective motion is non-linear in screenspace, so it may keep more
         // than one span; the direction is what matters here.

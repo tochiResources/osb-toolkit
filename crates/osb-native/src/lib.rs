@@ -11,15 +11,21 @@
 //! and `storyboarding3d` (scene bake); additional operations are added in
 //! [`exec`](exec::exec) alone, so the C surface stays small and versioned.
 
+mod apply;
 mod bake;
 mod exec;
 mod ffi;
+mod generate;
 mod helpers;
 mod json;
 mod math_ops;
+mod object3d_ops;
 mod runtime;
+mod runtime_object_ops;
 mod scene2d;
 mod scene3d;
+mod scene_ops;
+mod world_ops;
 
 pub use bake::{bake_scene_to_json, bake_to_json};
 pub use exec::exec;

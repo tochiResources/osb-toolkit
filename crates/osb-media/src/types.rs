@@ -1,5 +1,5 @@
 //! The media library wire types: media metadata, frame extraction/encoding and
-//! audio extraction. Media crosses the bridge by file path and is processed by
+//! audio selection. Media crosses the bridge by file path and is processed by
 //! the `ffmpeg`/`ffprobe` binaries.
 //!
 //! These live here - the media library is the source of truth - and the wire
@@ -7,6 +7,144 @@
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
+
+/// A video codec supported by the media encoder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum VideoCodec {
+    /// H.264 via `libx264` (the default).
+    #[serde(rename = "libx264")]
+    Libx264,
+    /// H.265/HEVC via `libx265`.
+    #[serde(rename = "libx265")]
+    Libx265,
+    /// VP8 via `libvpx`.
+    #[serde(rename = "libvpx")]
+    Libvpx,
+    /// VP9 via `libvpx-vp9`.
+    #[serde(rename = "libvpx-vp9")]
+    LibvpxVp9,
+    /// AV1 via `libaom-av1`.
+    #[serde(rename = "libaom-av1")]
+    LibaomAv1,
+    /// H.264 via the NVIDIA NVENC encoder.
+    #[serde(rename = "h264_nvenc")]
+    H264Nvenc,
+    /// H.265/HEVC via the NVIDIA NVENC encoder.
+    #[serde(rename = "hevc_nvenc")]
+    HevcNvenc,
+    /// AV1 via the NVIDIA NVENC encoder.
+    #[serde(rename = "av1_nvenc")]
+    Av1Nvenc,
+    /// H.264 via Intel Quick Sync.
+    #[serde(rename = "h264_qsv")]
+    H264Qsv,
+    /// H.265/HEVC via Intel Quick Sync.
+    #[serde(rename = "hevc_qsv")]
+    HevcQsv,
+    /// H.264 via AMD AMF.
+    #[serde(rename = "h264_amf")]
+    H264Amf,
+    /// H.265/HEVC via AMD AMF.
+    #[serde(rename = "hevc_amf")]
+    HevcAmf,
+    /// MPEG-4 Part 2.
+    #[serde(rename = "mpeg4")]
+    Mpeg4,
+    /// Apple ProRes via `prores_ks`.
+    #[serde(rename = "prores_ks")]
+    ProResKs,
+    /// Animated GIF.
+    #[serde(rename = "gif")]
+    Gif,
+}
+
+impl VideoCodec {
+    /// The ffmpeg codec name.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            VideoCodec::Libx264 => "libx264",
+            VideoCodec::Libx265 => "libx265",
+            VideoCodec::Libvpx => "libvpx",
+            VideoCodec::LibvpxVp9 => "libvpx-vp9",
+            VideoCodec::LibaomAv1 => "libaom-av1",
+            VideoCodec::H264Nvenc => "h264_nvenc",
+            VideoCodec::HevcNvenc => "hevc_nvenc",
+            VideoCodec::Av1Nvenc => "av1_nvenc",
+            VideoCodec::H264Qsv => "h264_qsv",
+            VideoCodec::HevcQsv => "hevc_qsv",
+            VideoCodec::H264Amf => "h264_amf",
+            VideoCodec::HevcAmf => "hevc_amf",
+            VideoCodec::Mpeg4 => "mpeg4",
+            VideoCodec::ProResKs => "prores_ks",
+            VideoCodec::Gif => "gif",
+        }
+    }
+}
+
+/// A pixel format accepted by the ffmpeg frame/video pipeline.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum PixelFormat {
+    /// 8-bit planar YUV 4:2:0 (the standard video default).
+    #[serde(rename = "yuv420p")]
+    Yuv420p,
+    /// 8-bit planar YUV 4:2:2.
+    #[serde(rename = "yuv422p")]
+    Yuv422p,
+    /// 8-bit planar YUV 4:4:4.
+    #[serde(rename = "yuv444p")]
+    Yuv444p,
+    /// 10-bit planar YUV 4:2:0.
+    #[serde(rename = "yuv420p10le")]
+    Yuv420p10le,
+    /// 10-bit planar YUV 4:2:2.
+    #[serde(rename = "yuv422p10le")]
+    Yuv422p10le,
+    /// 10-bit planar YUV 4:4:4.
+    #[serde(rename = "yuv444p10le")]
+    Yuv444p10le,
+    /// 8-bit semi-planar YUV 4:2:0.
+    #[serde(rename = "nv12")]
+    Nv12,
+    /// 8-bit packed RGB.
+    #[serde(rename = "rgb24")]
+    Rgb24,
+    /// 8-bit packed RGBA.
+    #[serde(rename = "rgba")]
+    Rgba,
+    /// 8-bit packed BGRA.
+    #[serde(rename = "bgra")]
+    Bgra,
+    /// 8-bit grayscale.
+    #[serde(rename = "gray")]
+    Gray,
+    /// 16-bit grayscale.
+    #[serde(rename = "gray16le")]
+    Gray16le,
+    /// PNG pixel format for frame extraction.
+    #[serde(rename = "png")]
+    Png,
+}
+
+impl PixelFormat {
+    /// The ffmpeg pixel-format name.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            PixelFormat::Yuv420p => "yuv420p",
+            PixelFormat::Yuv422p => "yuv422p",
+            PixelFormat::Yuv444p => "yuv444p",
+            PixelFormat::Yuv420p10le => "yuv420p10le",
+            PixelFormat::Yuv422p10le => "yuv422p10le",
+            PixelFormat::Yuv444p10le => "yuv444p10le",
+            PixelFormat::Nv12 => "nv12",
+            PixelFormat::Rgb24 => "rgb24",
+            PixelFormat::Rgba => "rgba",
+            PixelFormat::Bgra => "bgra",
+            PixelFormat::Gray => "gray",
+            PixelFormat::Gray16le => "gray16le",
+            PixelFormat::Png => "png",
+        }
+    }
+}
 
 /// Media metadata.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
@@ -47,7 +185,7 @@ pub struct ExtractFramesRequest {
     pub end: Option<f64>,
     /// The output pixel format (default `png` for frames).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<PixelFormat>,
     /// The maximum number of frames to extract.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub count: Option<u32>,
@@ -83,13 +221,13 @@ pub struct EncodeVideoRequest {
     pub fps: f64,
     /// The video codec (default `libx264`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub codec: Option<String>,
+    pub codec: Option<VideoCodec>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<u32>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<PixelFormat>,
 }
 
 /// A storyboard-to-video export request.
@@ -126,7 +264,7 @@ pub struct StoryboardVideoRequest {
     pub end: Option<f64>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<PixelFormat>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<u32>,

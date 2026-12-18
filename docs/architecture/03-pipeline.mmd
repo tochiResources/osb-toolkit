@@ -5,28 +5,48 @@ flowchart LR
     classDef sdk fill:#f3e8ff,stroke:#8b5cf6,color:#123
     classDef seam fill:#ffe8e8,stroke:#d64545,color:#123
 
-    api["crates/osb-api<br/>Rust types + doc comments<br/>(tags = classes, operationIds = methods)"]:::src
-    spec["bindings/openapi/osbtk.openapi.json<br/>OpenAPI 3.1"]:::gen
+    api["crates/osb-api<br/>typed wire models + doc comments<br/>tags = classes · operationIds = methods<br/>x-osbtk-constants / x-osbtk-runtime"]:::src
+    spec["packages/openapi/osbtk.openapi.json<br/>OpenAPI 3.1 contract"]:::gen
 
-    subgraph gen["openapi-generator (independent targets)"]
-        sdkgen["SDK clients<br/>generated as NORMAL OpenAPI clients<br/>(standard HTTP transport, nothing custom)"]:::gen
-        bindgen["Native bindings<br/>osb-native C ABI + include/osbtk.h<br/>+ per-language wrappers"]:::bind
-    end
+    gen["scripts/generate-openapi (yarn openapi)<br/>models · API clients · osbClient base + configurable/disposable supersets<br/>OsbSprite-ordered command overloads · stateless WASM noun classes"]:::gen
 
-    lib["SDK lib<br/>generated client (models + API classes)"]:::sdk
-    interceptor["SDK interceptor<br/>the ONLY hand-written file<br/>install fetch -> binding.exec"]:::seam
-    entrypoint["SDK entrypoint<br/>export osb + types/models"]:::sdk
-    core["SDK core<br/>export Core + types/models"]:::sdk
+    ts["@tochii/osb-sdk-js<br/>generated/{models,api,client}/&lt;category&gt; · options<br/>+ client / core / libraries / runtime"]:::sdk
+    rust["osb-sdk (Rust)<br/>models/&lt;category&gt; + osb_client<br/>+ runtime / generator / helpers / libraries"]:::sdk
+    binds["packages/{cpp,csharp,go,java,python}<br/>generated models, APIs and osbClient clients<br/>+ native/bridge runners"]:::bind
+    npkg["@tochii/osb-sdk-wasm<br/>runtime/stateless noun classes · runtime WASM loader<br/>node / browser host IO · types"]:::bind
 
-    exec["binding exec(request) -> response<br/>(JSON bridge)"]:::bind
+    native["crates/osb-native<br/>C ABI (osbtk_exec / osbtk_runtime_exec)<br/>+ stateless & stateful JSON dispatch"]:::bind
+    wasm["crates/osb-wasm<br/>wasm-bindgen exec + live Runtime"]:::bind
+    bridge["JSON bridge<br/>{op, ...} → response JSON<br/>stateless or live runtime handle"]:::bind
+
+    seam["Hand-written TypeScript transport seam<br/>packages/js/src/generated/bridge.ts + interceptor.ts"]:::seam
+    sdkdocs["packages/openapi/sdk/osbtk.&lt;sdk&gt;.openapi.json<br/>per-SDK OpenAPI documents"]:::gen
+    examples["examples/&lt;sdk&gt;<br/>runnable examples per SDK"]:::src
+    exdocs["scripts/generate-example-docs.ts (yarn docs:examples)<br/>docs/examples VitePress pages + sidebar"]:::gen
 
     api --> spec
-    spec --> sdkgen
-    spec --> bindgen
-    sdkgen --> lib
-    bindgen --> exec
-    lib --> interceptor
-    interceptor -->|intercepts fetch| exec
-    interceptor --> entrypoint
-    interceptor --> core
+    api --> native
+    spec --> gen
 
+    gen --> ts
+    gen --> rust
+    gen --> binds
+    gen --> npkg
+    gen --> sdkdocs
+    examples --> exdocs
+
+    native --> wasm
+    native --> rust
+    native --> binds
+    wasm --> npkg
+    npkg --> ts
+    ts --> seam
+    seam --> npkg
+
+    native --> bridge
+    wasm --> bridge
+    rust --> bridge
+    binds --> bridge
+    ts --> bridge
+
+    note["Only Generator is explicitly constructible among runtime clients; layers, groups, sprites, texts, animations, samples and scene objects are factory-created and disposable.<br/>Stateless clients are abstract static clients under libraries/&lt;category&gt;; runtime clients live under runtime/&lt;category&gt; and own or share a live runtime bridge.<br/>TS transport routing lives in generated/bridge.ts + interceptor.ts; Rust helpers/runtime and per-binding runners are hand-written."]

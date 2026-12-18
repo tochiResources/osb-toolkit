@@ -63,7 +63,10 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
         "-c:v",
         "libx264",
         "-pix_fmt",
-        request.pixel_format.as_deref().unwrap_or("yuv420p"),
+        request
+            .pixel_format
+            .map(crate::types::PixelFormat::as_str)
+            .unwrap_or("yuv420p"),
     ]);
     if let Some(crf) = request.crf {
         command.args(["-crf", &crf.to_string()]);
@@ -112,7 +115,7 @@ fn load_textures(storyboard: &Storyboard, resource_dir: &str) -> TextureStore {
     let mut textures = TextureStore::new();
     for path in paths {
         let candidate = Path::new(resource_dir).join(&path);
-        let resolved = if candidate.exists() {
+        let resolved = if osb_core::io::exists(&candidate) {
             candidate
         } else {
             Path::new(&path).to_path_buf()

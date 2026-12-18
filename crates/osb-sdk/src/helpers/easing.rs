@@ -2,10 +2,10 @@ use serde_json::{json, Value};
 
 use super::call;
 use crate::error::Error;
-use crate::models::Easing;
+use crate::models::OsbEasing;
 
 /// Applies `easing` to `t`, remapped onto `[from, to]` (stretch over a timeframe).
-pub fn stretch(easing: Easing, t: f64, from: f64, to: f64) -> Result<f64, Error> {
+pub fn stretch(easing: OsbEasing, t: f64, from: f64, to: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.stretchEasing",
         json!({ "easing": easing, "t": t, "from": from, "to": to }),
@@ -13,7 +13,7 @@ pub fn stretch(easing: Easing, t: f64, from: f64, to: f64) -> Result<f64, Error>
 }
 
 /// Amplifies an easing about linear by `amount` (`>1` stronger).
-pub fn amplify(easing: Easing, t: f64, amount: f64) -> Result<f64, Error> {
+pub fn amplify(easing: OsbEasing, t: f64, amount: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.amplifyEasing",
         json!({ "easing": easing, "t": t, "amount": amount }),
@@ -21,7 +21,7 @@ pub fn amplify(easing: Easing, t: f64, amount: f64) -> Result<f64, Error> {
 }
 
 /// Time-reverses an easing.
-pub fn reverse(easing: Easing, t: f64) -> Result<f64, Error> {
+pub fn reverse(easing: OsbEasing, t: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.reverseEasing",
         json!({ "easing": easing, "t": t }),
@@ -29,7 +29,7 @@ pub fn reverse(easing: Easing, t: f64) -> Result<f64, Error> {
 }
 
 /// Mirrors an easing about `t = 0.5`.
-pub fn mirror(easing: Easing, t: f64) -> Result<f64, Error> {
+pub fn mirror(easing: OsbEasing, t: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.mirrorEasing",
         json!({ "easing": easing, "t": t }),
@@ -37,7 +37,7 @@ pub fn mirror(easing: Easing, t: f64) -> Result<f64, Error> {
 }
 
 /// Ping-pongs an easing.
-pub fn ping_pong(easing: Easing, t: f64) -> Result<f64, Error> {
+pub fn ping_pong(easing: OsbEasing, t: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.pingPongEasing",
         json!({ "easing": easing, "t": t }),
@@ -45,7 +45,7 @@ pub fn ping_pong(easing: Easing, t: f64) -> Result<f64, Error> {
 }
 
 /// Tiles an easing `count` times.
-pub fn repeat(easing: Easing, t: f64, count: usize) -> Result<f64, Error> {
+pub fn repeat(easing: OsbEasing, t: f64, count: usize) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.repeatEasing",
         json!({ "easing": easing, "t": t, "count": count }),
@@ -53,7 +53,7 @@ pub fn repeat(easing: Easing, t: f64, count: usize) -> Result<f64, Error> {
 }
 
 /// Composes two easings: `outer(inner(t))`.
-pub fn compose(outer: Easing, inner: Easing, t: f64) -> Result<f64, Error> {
+pub fn compose(outer: OsbEasing, inner: OsbEasing, t: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.composeEasing",
         json!({ "outer": outer, "inner": inner, "t": t }),
@@ -61,7 +61,7 @@ pub fn compose(outer: Easing, inner: Easing, t: f64) -> Result<f64, Error> {
 }
 
 /// Blends two easings by `amount`.
-pub fn blend(a: Easing, b: Easing, t: f64, amount: f64) -> Result<f64, Error> {
+pub fn blend(a: OsbEasing, b: OsbEasing, t: f64, amount: f64) -> Result<f64, Error> {
     Ok(serde_json::from_value(call(
         "easing.blendEasing",
         json!({ "a": a, "b": b, "t": t, "amount": amount }),
@@ -92,7 +92,7 @@ pub fn amplify_bezier(
 }
 
 /// Samples an easing at `count` points in `[0, 1]`.
-pub fn sample(easing: Easing, count: usize) -> Result<Vec<f64>, Error> {
+pub fn sample(easing: OsbEasing, count: usize) -> Result<Vec<f64>, Error> {
     Ok(serde_json::from_value(call(
         "easing.sampleEasing",
         json!({ "easing": easing, "count": count }),

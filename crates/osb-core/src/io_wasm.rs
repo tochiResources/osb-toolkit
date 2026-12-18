@@ -1,17 +1,15 @@
-//! WASM-aware file operations for osbTK.
+//! WASM-aware view of the shared filesystem operations.
 //!
-//! On the OS these forward to [`osb_core::io`] (real filesystem). Compiled to
-//! `wasm32` there is no filesystem, so operations go through a host bridge the
-//! JavaScript side installs: under Node/Bun/Deno the bridge is backed by `fs`; in
-//! a browser nothing is installed, so operations return [`Error::Unsupported`].
-//! The host can be probed with [`environment`], and [`install_from_global`]
-//! picks up `globalThis.__osbtk_io` when the embedder provides one.
+//! All file operations in the toolkit route through [`crate::io`], whose global
+//! [`Host`] can be installed from JavaScript (`globalThis.__osbtk_io`) on WASM.
+//! This module keeps the environment probe and the JS host installer; the
+//! operations themselves delegate to `osb_core::io` so every class in the SDK
+//! shares the same host.
 
-#[cfg(target_arch = "wasm32")]
-use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+pub use crate::io::Host;
 use thiserror::Error;
 
 /// The environment a build is executing in.
@@ -27,6 +25,8 @@ pub enum Environment {
     Deno,
     /// A browser (or web worker) with no filesystem.
     Browser,
+    /// The selected in-memory filesystem context.
+    Memory,
     /// A WASM host that could not be identified.
     Unknown,
 }
@@ -40,6 +40,7 @@ impl Environment {
             Environment::Bun => "bun",
             Environment::Deno => "deno",
             Environment::Browser => "browser",
+            Environment::Memory => "memory",
             Environment::Unknown => "unknown",
         }
     }
@@ -56,6 +57,9 @@ impl Environment {
 /// Detects the environment the current build is running in (the OS).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn environment() -> Environment {
+    if crate::io::filesystem() == crate::io::FilesystemContext::Memory && !crate::io::has_host() {
+        return Environment::Memory;
+    }
     Environment::Native
 }
 
@@ -65,12 +69,24 @@ pub fn environment() -> Environment {
 pub fn environment() -> Environment {
     use js_sys::{global, Reflect};
     use wasm_bindgen::JsValue;
+    if crate::io::filesystem() == crate::io::FilesystemContext::Memory && !crate::io::has_host() {
+        return Environment::Memory;
+    }
     let global = global();
     let has = |name: &str| {
         Reflect::get(&global, &JsValue::from_str(name))
             .map(|value| !value.is_undefined() && !value.is_null())
             .unwrap_or(false)
     };
+    if let Ok(installed) = Reflect::get(&global, &JsValue::from_str("__osbtk_io_environment")) {
+        match installed.as_string().as_deref() {
+            Some("node") => return Environment::Node,
+            Some("bun") => return Environment::Bun,
+            Some("deno") => return Environment::Deno,
+            Some("browser") => return Environment::Browser,
+            _ => {}
+        }
+    }
     if has("Deno") {
         return Environment::Deno;
     }
@@ -95,7 +111,7 @@ pub enum Error {
     /// The host bridge reported an error.
     #[error("host I/O error: {0}")]
     Host(String),
-    /// A native filesystem error (`osb-io`).
+    /// A filesystem error (`osb-core::io`).
     #[error(transparent)]
     IO(#[from] crate::io::Error),
 }
@@ -103,245 +119,107 @@ pub enum Error {
 /// The result of a file operation.
 pub type Result<T> = std::result::Result<T, Error>;
 
-/// The host bridge the WASM module calls for real I/O.
-///
-/// The JavaScript side installs one (backed by `fs` under Node/Bun/Deno, or a
-/// virtual filesystem in the browser). Paths are passed as UTF-8 strings.
-pub trait Host {
-    fn read(&self, path: &str) -> std::result::Result<Vec<u8>, String>;
-    fn write(&self, path: &str, bytes: &[u8]) -> std::result::Result<(), String>;
-    fn exists(&self, path: &str) -> bool;
-    fn is_file(&self, path: &str) -> bool;
-    fn is_dir(&self, path: &str) -> bool;
-    fn file_size(&self, path: &str) -> std::result::Result<u64, String>;
-    fn list(&self, path: &str) -> std::result::Result<Vec<String>, String>;
-    fn create_dir_all(&self, path: &str) -> std::result::Result<(), String>;
-    fn remove_file(&self, path: &str) -> std::result::Result<(), String>;
-    fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String>;
-    fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String>;
-    fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String>;
-}
-
-#[cfg(target_arch = "wasm32")]
-thread_local! {
-    static HOST: RefCell<Option<Rc<dyn Host>>> = const { RefCell::new(None) };
-}
-
-/// Installs the host bridge. A no-op on the OS, where [`osb_core::io`] is used.
-#[cfg(target_arch = "wasm32")]
+/// Installs the global host used by every `osb_core::io` operation.
 pub fn install(host: Rc<dyn Host>) {
-    HOST.with(|slot| *slot.borrow_mut() = Some(host));
-}
-
-/// Installs the host bridge. A no-op on the OS, where [`osb_core::io`] is used.
-#[cfg(not(target_arch = "wasm32"))]
-pub fn install(_host: Rc<dyn Host>) {}
-
-#[cfg(target_arch = "wasm32")]
-fn host() -> Option<Rc<dyn Host>> {
-    HOST.with(|slot| slot.borrow().clone())
-}
-
-#[cfg(target_arch = "wasm32")]
-fn call<T>(f: impl FnOnce(&dyn Host) -> std::result::Result<T, String>) -> Result<T> {
-    match host() {
-        Some(host) => f(host.as_ref()).map_err(Error::Host),
-        None => Err(Error::Unsupported),
-    }
-}
-
-#[cfg(target_arch = "wasm32")]
-fn display(path: &Path) -> String {
-    path.to_string_lossy().into_owned()
+    crate::io::install_host(host);
 }
 
 /// Read a file into a byte vector.
 pub fn read(path: impl AsRef<Path>) -> Result<Vec<u8>> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::read(path).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.read(&display(path)))
-    }
+    crate::io::read(path).map_err(Error::IO)
 }
 
 /// Read a file into a UTF-8 string.
 pub fn read_string(path: impl AsRef<Path>) -> Result<String> {
-    String::from_utf8(read(path)?).map_err(|error| Error::Host(format!("invalid UTF-8: {error}")))
+    crate::io::read_string(path).map_err(Error::IO)
 }
 
 /// Write bytes to a file, creating or truncating it.
-pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::write(path, bytes).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.write(&display(path), bytes.as_ref()))
-    }
+pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<crate::io::WriteResult> {
+    crate::io::write(path, bytes).map_err(Error::IO)
 }
 
 /// Write a string to a file, creating or truncating it.
-pub fn write_string(path: impl AsRef<Path>, contents: impl AsRef<str>) -> Result<()> {
-    write(path, contents.as_ref().as_bytes())
+pub fn write_string(
+    path: impl AsRef<Path>,
+    contents: impl AsRef<str>,
+) -> Result<crate::io::WriteTextResult> {
+    crate::io::write_string(path, contents).map_err(Error::IO)
 }
 
 /// Whether a path exists (file or directory).
 pub fn exists(path: impl AsRef<Path>) -> bool {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::exists(path)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        host()
-            .map(|host| host.exists(&display(path)))
-            .unwrap_or(false)
-    }
+    crate::io::exists(path)
 }
 
 /// Whether a path is an existing regular file.
 pub fn is_file(path: impl AsRef<Path>) -> bool {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::is_file(path)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        host()
-            .map(|host| host.is_file(&display(path)))
-            .unwrap_or(false)
-    }
+    crate::io::is_file(path)
 }
 
 /// Whether a path is an existing directory.
 pub fn is_dir(path: impl AsRef<Path>) -> bool {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::is_dir(path)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        host()
-            .map(|host| host.is_dir(&display(path)))
-            .unwrap_or(false)
-    }
+    crate::io::is_dir(path)
 }
 
 /// The size of a file in bytes.
 pub fn file_size(path: impl AsRef<Path>) -> Result<u64> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::file_size(path).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.file_size(&display(path)))
-    }
+    crate::io::file_size(path).map_err(Error::IO)
 }
 
 /// List a directory's entry names, sorted.
 pub fn list(path: impl AsRef<Path>) -> Result<Vec<String>> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        Ok(crate::io::read_dir(path)
-            .map_err(Error::IO)?
-            .into_iter()
-            .map(|entry| entry.name)
-            .collect())
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.list(&display(path)))
-    }
+    Ok(crate::io::read_dir(path)
+        .map_err(Error::IO)?
+        .into_iter()
+        .map(|entry| entry.name)
+        .collect())
 }
 
 /// Create a directory and any missing parents.
 pub fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::create_dir_all(path).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.create_dir_all(&display(path)))
-    }
+    crate::io::create_dir_all(path).map_err(Error::IO)
 }
 
 /// Copy a file.
 pub fn copy(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<()> {
-    let (from, to) = (from.as_ref(), to.as_ref());
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::copy(from, to).map_err(Error::IO)?;
-        Ok(())
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.copy(&display(from), &display(to)))
-    }
+    crate::io::copy(from, to).map_err(Error::IO)?;
+    Ok(())
 }
 
 /// Rename (or move) a file.
 pub fn rename(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<()> {
-    let (from, to) = (from.as_ref(), to.as_ref());
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::rename(from, to).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.rename(&display(from), &display(to)))
-    }
+    crate::io::rename(from, to).map_err(Error::IO)
 }
 
 /// Remove a file.
 pub fn remove_file(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::remove_file(path).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.remove_file(&display(path)))
-    }
+    crate::io::remove_file(path).map_err(Error::IO)
 }
 
 /// Remove a directory and everything inside it.
 pub fn remove_dir_all(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        crate::io::remove_dir_all(path).map_err(Error::IO)
-    }
-    #[cfg(target_arch = "wasm32")]
-    {
-        call(|host| host.remove_dir_all(&display(path)))
-    }
+    crate::io::remove_dir_all(path).map_err(Error::IO)
 }
 
-/// The system temporary directory (native only; unsupported in WASM).
+/// The system temporary directory.
 pub fn temp_dir() -> Result<PathBuf> {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        Ok(crate::io::temp_dir())
-    }
+    Ok(crate::io::temp_dir())
+}
+
+/// Resolves the path returned for a written/exported file. In a browser the
+/// virtual filesystem has no meaningful directory prefix for consumers, so only
+/// the file's base name is returned; other environments return the path as-is.
+pub fn output_path(path: impl AsRef<Path>) -> String {
+    let path = path.as_ref();
+    let display = path.to_string_lossy().into_owned();
     #[cfg(target_arch = "wasm32")]
     {
-        Err(Error::Unsupported)
+        if environment() == Environment::Browser {
+            return crate::io::file_name(path).unwrap_or(display);
+        }
     }
+    display
 }
 
 /// Installs the host bridge from `globalThis.__osbtk_io` when the embedder
@@ -489,10 +367,17 @@ mod tests {
     }
 
     #[test]
+    fn native_output_path_is_unchanged() {
+        assert_eq!(output_path("a/b/c.txt"), "a/b/c.txt");
+    }
+
+    #[test]
     fn native_io_round_trips() {
         let dir = crate::io::temp_dir_create("osb-io-wasm").unwrap();
         let file = dir.join("a.txt");
-        write_string(&file, "hello").unwrap();
+        let written = write_string(&file, "hello").unwrap();
+        assert!(written.written);
+        assert_eq!(written.content, "hello");
         assert!(exists(&file));
         assert!(is_file(&file));
         assert!(!is_dir(&file));

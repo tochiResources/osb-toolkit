@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 /**
  * Makes the generated `<op>WithHttpInfo` raw helpers protected and `_`-prefixed,
- * leaving only the clean `<op>` method public.
+ * leaving only the osbClient `<op>` method public.
  */
 export function protectTransport(apiDir: string): void {
   for (const file of readdirSync(apiDir)) {

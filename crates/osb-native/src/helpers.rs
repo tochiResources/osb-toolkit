@@ -22,13 +22,14 @@ use osb_api::storyboard::{
 use osb_runtime::animations::easing_ops;
 use osb_runtime::animations::keyframes::Channel;
 use osb_runtime::animations::timeline::{Timeline, TimelineClip};
-use osb_runtime::animations::{color_ops, ColorSpace, ColorStop, Easing, KeyframedValue};
+use osb_runtime::animations::{color_ops, ColorSpace, ColorStop, KeyframedValue, OsbEasing};
 use osb_runtime::context::Rng;
 use osb_runtime::math::{Color4, Vec2, Vec3, Vec4};
 use osb_runtime::storyboarding::helpers as sb;
 use osb_runtime::storyboarding::{
-    Camera2d, Command, CommandType, CommandValue, Node2d, Object2d, ParameterTypeValue,
-    ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d,
+    Camera2d, Command, CommandType, CommandValue, Line2d, Mesh2d, MeshFace2d, Node2d, Object2d,
+    ParameterTypeValue, ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d,
+    Triangle2d,
 };
 use osb_runtime::storyboarding3d::helpers as h3;
 use osb_runtime::storyboarding3d::helpers::{Axis, FlattenMode};
@@ -36,6 +37,33 @@ use osb_runtime::storyboarding3d::{layout_text, GlyphAtlas, TextOptions};
 use serde_json::{json, Value};
 
 use crate::{error_json, to_json};
+
+/// Whether `op` is one of the typed per-namespace helper operations.
+pub fn is_typed_helper_op(op: &str) -> bool {
+    let Some((tag, name)) = op.split_once('.') else {
+        return false;
+    };
+    matches!(
+        tag,
+        "Keyframe" | "Timeline" | "Color" | "Command" | "Origin" | "Easing"
+    ) && name != "call"
+}
+
+/// Runs a typed helper operation (`Keyframe.flatten`, `Color.lighten`, ...).
+pub fn typed_helper_op(op: &str, value: &Value) -> String {
+    let Some((tag, name)) = op.split_once('.') else {
+        return error_json(&format!("unknown op: {op}"));
+    };
+    let mut input = value.clone();
+    if let Some(object) = input.as_object_mut() {
+        object.remove("op");
+    }
+    let normalized = format!("{}.{}", tag.to_ascii_lowercase(), name);
+    match dispatch(&normalized, &input) {
+        Ok(result) => to_json(&HelperResult { value: result }),
+        Err(message) => error_json(&message),
+    }
+}
 
 /// Runs a shared `helper` request.
 pub fn helper(value: &Value) -> String {
@@ -53,6 +81,23 @@ pub fn helper(value: &Value) -> String {
 /// `keyframe.*`/`scene3d.*` helper.
 pub fn storyboarding3d_helper(value: &Value) -> String {
     helper(value)
+}
+
+/// Runs a helper through a specific namespace. An unprefixed `name` is scoped to
+/// `prefix`; an already-scoped name is passed through unchanged.
+pub fn namespace_helper(value: &Value, prefix: &str) -> String {
+    let mut request = value.clone();
+    if let Some(object) = request.as_object_mut() {
+        let name = object
+            .get("name")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_string();
+        if !name.is_empty() && !name.contains('.') {
+            object.insert("name".to_string(), json!(format!("{prefix}.{name}")));
+        }
+    }
+    helper(&request)
 }
 
 /// The legacy `storyboardHelper` op: an unprefixed name is treated as a
@@ -199,8 +244,8 @@ fn parse_channel(value: &Value) -> Result<Channel, String> {
             .and_then(Value::as_f64)
             .unwrap_or(0.0)
     };
-    let easing = |key: &Value| -> Easing {
-        crate::json::enum_field::<osb_api::Easing>(key, "easing").unwrap_or(Easing::None)
+    let easing = |key: &Value| -> OsbEasing {
+        crate::json::enum_field::<osb_api::OsbEasing>(key, "easing").unwrap_or(OsbEasing::None)
     };
     match dimension {
         2 => {
@@ -256,8 +301,8 @@ fn parse_channel(value: &Value) -> Result<Channel, String> {
 }
 
 /// A keyframe JSON object, including its easing only when it is not linear.
-fn channel_key_json(time: f64, value: Value, easing: Easing) -> Value {
-    if easing == Easing::None {
+fn channel_key_json(time: f64, value: Value, easing: OsbEasing) -> Value {
+    if easing == OsbEasing::None {
         json!({ "time": time, "value": value })
     } else {
         json!({ "time": time, "value": value, "easing": easing })
@@ -309,7 +354,7 @@ enum KeyframeTarget {
 }
 
 fn read_keyframe_target(input: &Value) -> Result<(Channel, KeyframeTarget), String> {
-    if input.get("commands").is_some() {
+    if input.get("commands").and_then(Value::as_array).is_some() {
         let commands = parse_commands(input)?;
         let kind = kind_field(input)
             .ok_or_else(|| "`kind` is required when transforming a command channel".to_string())?;
@@ -334,7 +379,7 @@ fn write_keyframe_target(
         KeyframeTarget::Channel => Ok(channel_json(channel)),
         KeyframeTarget::Commands(kind) => {
             let commands = parse_commands(input)?;
-            // Easing preservation: the resolved segments keep the input easings.
+            // OsbEasing preservation: the resolved segments keep the input easings.
             let easings = sb::command_easings(&commands, kind);
             Ok(commands_json(&sb::apply_command_channel_eased(
                 &commands, kind, channel, &easings,
@@ -589,8 +634,9 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
             let world_value = input.get("world").unwrap_or(input);
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world_value.clone()).map_err(|error| error.to_string())?;
-            let (root, camera, options) =
-                osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+            let (mut root, camera, options) =
+                osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
+            crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             let world = osb_runtime::storyboarding3d::World3d {
                 root,
                 camera,
@@ -609,7 +655,7 @@ fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
 
 /// Builds a [`StoryboardScene`](osb_runtime::storyboarding3d::StoryboardScene) from
 /// a `{ worlds2d, worlds3d, options, options2d }` request, with its 2D/3D bake
-/// options. Shared by the `scene3d.bakeScene` helper and the `bakeScene` runtime op.
+/// options. Used by the `scene3d.bakeScene` helper.
 pub(crate) fn build_storyboard_scene(
     input: &Value,
 ) -> Result<
@@ -639,7 +685,9 @@ pub(crate) fn build_storyboard_scene(
         for world in worlds {
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
                 serde_json::from_value(world.clone()).map_err(|error| error.to_string())?;
-            let (root, camera, _) = osb_runtime::storyboarding3d::input::build_scene(&bake_input);
+            let (mut root, camera, _) =
+                osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
+            crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
             scene.worlds3d.push(osb_runtime::storyboarding3d::World3d {
                 root,
                 camera,
@@ -928,6 +976,15 @@ fn dispatch_color(name: &str, input: &Value) -> Result<Value, String> {
             number(input, "end", 1000.0),
             bool_field(input, "repeat", false),
         )),
+        "lighten" | "darken" | "saturate" | "desaturate" | "adjustHue" | "rotateHue"
+        | "complement" | "grayscale" | "invert" | "mix" | "tint" | "shade" | "opacify"
+        | "fadeIn" | "transparentize" | "fadeOut" | "withAlpha" | "fade" | "setComponent" => {
+            color_json(apply_named_color(
+                color_field(input, "color", Color4::WHITE),
+                name,
+                input,
+            )?)
+        }
         other => return Err(format!("unknown color helper: {other}")),
     })
 }
@@ -965,22 +1022,22 @@ fn apply_transform(node: &mut Node2d, value: Option<&Value>) -> Result<(), Strin
     let Some(value) = value else {
         return Ok(());
     };
-    if let Some(channel) = value.get("position") {
+    if let Some(channel) = value.get("position").filter(|value| !value.is_null()) {
         node.position = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("scale") {
+    if let Some(channel) = value.get("scale").filter(|value| !value.is_null()) {
         node.scale = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("rotation") {
+    if let Some(channel) = value.get("rotation").filter(|value| !value.is_null()) {
         node.rotation = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("opacity") {
+    if let Some(channel) = value.get("opacity").filter(|value| !value.is_null()) {
         node.opacity = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("color") {
+    if let Some(channel) = value.get("color").filter(|value| !value.is_null()) {
         node.color = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("anchor") {
+    if let Some(channel) = value.get("anchor").filter(|value| !value.is_null()) {
         node.anchor = parse_channel(channel)?;
     }
     Ok(())
@@ -1073,6 +1130,40 @@ fn sprite2d_json(sprite: &Sprite2d) -> Value {
     })
 }
 
+fn line2d_json(line: &Line2d) -> Value {
+    json!({
+        "texturePath": line.texture_path,
+        "origin": line.origin,
+        "start": channel_json(&line.start),
+        "end": channel_json(&line.end),
+        "thickness": channel_json(&line.thickness),
+        "bitmapSize": [line.bitmap_size.x, line.bitmap_size.y],
+    })
+}
+
+fn triangle2d_json(triangle: &Triangle2d) -> Value {
+    json!({
+        "texturePath": triangle.texture_path,
+        "origin": triangle.origin,
+        "points": triangle.points.iter().map(channel_json).collect::<Vec<Value>>(),
+        "bitmapSize": [triangle.bitmap_size.x, triangle.bitmap_size.y],
+    })
+}
+
+fn mesh2d_json(mesh: &Mesh2d) -> Value {
+    json!({
+        "texturePath": mesh.texture_path,
+        "origin": mesh.origin,
+        "vertices": mesh.vertices.iter().map(|point| json!({ "x": point.x, "y": point.y })).collect::<Vec<Value>>(),
+        "faces": mesh.faces.iter().map(|face| json!({
+            "indices": face.indices,
+            "material": face.material,
+        })).collect::<Vec<Value>>(),
+        "materials": mesh.materials,
+        "bitmapSize": [mesh.bitmap_size.x, mesh.bitmap_size.y],
+    })
+}
+
 /// Parses a node's common fields into a [`Node2d`] (transform, timeline, flags
 /// and its children), without attaching a sprite leaf.
 fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
@@ -1088,7 +1179,12 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
     node.inherits_opacity = bool_field(value, "inheritsOpacity", true);
     node.inherits_color = bool_field(value, "inheritsColor", true);
     node.inherits_transform = bool_field(value, "inheritsTransform", true);
-    if let Some(children) = value.get("children").and_then(Value::as_array) {
+    node.in_point = value.get("inPoint").and_then(Value::as_f64);
+    node.out_point = value.get("outPoint").and_then(Value::as_f64);
+    if let Some(children) = value.get("children").filter(|value| !value.is_null()) {
+        let children = children
+            .as_array()
+            .ok_or_else(|| "a scene2d node's `children` must be an array".to_string())?;
         for child in children {
             node.add(parse_node2d(child)?);
         }
@@ -1098,8 +1194,116 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
 
 /// Parses a scene-tree object: a [`Node2d`] group, or a [`Sprite2d`] when the
 /// object carries a `sprite` leaf.
-fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
-    let node = parse_node2d_base(value)?;
+pub(crate) fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
+    let mut node = parse_node2d_base(value)?;
+    if let Some(line) = value.get("line").filter(|value| !value.is_null()) {
+        let texture_path = line
+            .get("texturePath")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let origin = parse_origin(line.get("origin"))?;
+        let mut line2d = Line2d::new(texture_path, origin);
+        if let Some(channel) = line.get("start").filter(|value| !value.is_null()) {
+            line2d.start = parse_channel(channel)?;
+        }
+        if let Some(channel) = line.get("end").filter(|value| !value.is_null()) {
+            line2d.end = parse_channel(channel)?;
+        }
+        if let Some(channel) = line.get("thickness").filter(|value| !value.is_null()) {
+            line2d.thickness = parse_channel(channel)?;
+        }
+        if let Some(size) = line.get("bitmapSize").and_then(Value::as_array) {
+            line2d.bitmap_size = Vec2::new(
+                size.first().and_then(Value::as_f64).unwrap_or(1.0),
+                size.get(1).and_then(Value::as_f64).unwrap_or(1.0),
+            );
+        }
+        line2d.node = node;
+        return Ok(Box::new(line2d));
+    }
+    if let Some(triangle) = value.get("triangle").filter(|value| !value.is_null()) {
+        let texture_path = triangle
+            .get("texturePath")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let origin = parse_origin(triangle.get("origin"))?;
+        let mut triangle2d = Triangle2d::new(texture_path, origin);
+        if let Some(points) = triangle.get("points").and_then(Value::as_array) {
+            for (index, point) in points.iter().take(3).enumerate() {
+                triangle2d.points[index] = parse_channel(point)?;
+            }
+        }
+        if let Some(size) = triangle.get("bitmapSize").and_then(Value::as_array) {
+            triangle2d.bitmap_size = Vec2::new(
+                size.first().and_then(Value::as_f64).unwrap_or(1.0),
+                size.get(1).and_then(Value::as_f64).unwrap_or(1.0),
+            );
+        }
+        triangle2d.node = node;
+        return Ok(Box::new(triangle2d));
+    }
+    if let Some(mesh) = value.get("mesh").filter(|value| !value.is_null()) {
+        let texture_path = mesh
+            .get("texturePath")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let origin = parse_origin(mesh.get("origin"))?;
+        let mut mesh2d = Mesh2d::new();
+        mesh2d.texture_path = texture_path;
+        mesh2d.origin = origin;
+        if let Some(vertices) = mesh.get("vertices").and_then(Value::as_array) {
+            mesh2d.vertices = vertices
+                .iter()
+                .map(|vertex| {
+                    Vec2::new(
+                        vertex.get("x").and_then(Value::as_f64).unwrap_or(0.0),
+                        vertex.get("y").and_then(Value::as_f64).unwrap_or(0.0),
+                    )
+                })
+                .collect();
+        }
+        if let Some(faces) = mesh.get("faces").and_then(Value::as_array) {
+            mesh2d.faces = faces
+                .iter()
+                .map(|face| MeshFace2d {
+                    indices: face
+                        .get("indices")
+                        .and_then(Value::as_array)
+                        .map(|indices| {
+                            indices
+                                .iter()
+                                .filter_map(Value::as_u64)
+                                .map(|index| index as u32)
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                    material: face
+                        .get("material")
+                        .and_then(Value::as_str)
+                        .map(str::to_string),
+                })
+                .collect();
+        }
+        if let Some(materials) = mesh.get("materials").and_then(Value::as_object) {
+            mesh2d.materials = materials
+                .iter()
+                .filter_map(|(name, path)| {
+                    path.as_str().map(|path| (name.clone(), path.to_string()))
+                })
+                .collect();
+        }
+        if let Some(size) = mesh.get("bitmapSize").and_then(Value::as_array) {
+            mesh2d.bitmap_size = Vec2::new(
+                size.first().and_then(Value::as_f64).unwrap_or(1.0),
+                size.get(1).and_then(Value::as_f64).unwrap_or(1.0),
+            );
+        }
+        mesh2d.node = node;
+        return Ok(Box::new(mesh2d));
+    }
     match value.get("sprite").filter(|value| !value.is_null()) {
         Some(sprite) => {
             let texture_path = sprite
@@ -1108,6 +1312,11 @@ fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
                 .unwrap_or("")
                 .to_string();
             let origin = parse_origin(sprite.get("origin"))?;
+            // The helper-facing sprite shape carries a `transform` alongside
+            // `texturePath`/`origin`; honour it on the sprite's node.
+            if let Some(transform) = sprite.get("transform").filter(|value| !value.is_null()) {
+                apply_transform(&mut node, Some(transform))?;
+            }
             let mut sprite2d = Sprite2d::new(texture_path, origin);
             sprite2d.node = node;
             sprite2d.additive = bool_field(sprite, "additive", false);
@@ -1120,55 +1329,77 @@ fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
     }
 }
 
-fn node2d_json(object: &dyn Object2d) -> Value {
+fn node2d_json_at(object: &dyn Object2d, index: usize) -> Value {
     let node = object.node();
     let transform = node.map(transform_json).unwrap_or(Value::Null);
     let timeline = node
         .and_then(|node| node.timeline.as_ref())
         .map(transform_timeline2d_json);
     json!({
+        "index": index,
         "name": object.name(),
         "layer": object.layer(),
         "transform": transform,
         "timeline": timeline,
         "sprite": object.sprite().map(sprite2d_json),
-        "children": object.children().iter().map(|child| node2d_json(child.as_ref())).collect::<Vec<Value>>(),
+        "line": object.line().map(line2d_json),
+        "triangle": object.triangle().map(triangle2d_json),
+        "mesh": object.mesh().map(mesh2d_json),
+        "children": object.children().iter().enumerate().map(|(index, child)| node2d_json_at(child.as_ref(), index)).collect::<Vec<Value>>(),
         "inheritsOpacity": node.map(|node| node.inherits_opacity).unwrap_or(true),
         "inheritsColor": node.map(|node| node.inherits_color).unwrap_or(true),
         "inheritsTransform": node.map(|node| node.inherits_transform).unwrap_or(true),
     })
 }
 
-fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {
+fn node2d_json(object: &dyn Object2d) -> Value {
+    node2d_json_at(object, 0)
+}
+
+pub(crate) fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {
     let mut camera = Camera2d::identity();
-    let Some(value) = value else {
+    let Some(value) = value.filter(|value| !value.is_null()) else {
         return Ok(camera);
     };
-    if let Some(channel) = value.get("position") {
+    camera.name = value
+        .get("name")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    camera.index = value.get("index").and_then(Value::as_i64);
+    if let Some(channel) = value.get("position").filter(|value| !value.is_null()) {
         camera.position = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("zoom") {
+    if let Some(channel) = value.get("zoom").filter(|value| !value.is_null()) {
         camera.zoom = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("rotation") {
+    if let Some(channel) = value.get("rotation").filter(|value| !value.is_null()) {
         camera.rotation = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("anchor") {
+    if let Some(channel) = value.get("anchor").filter(|value| !value.is_null()) {
         camera.anchor = parse_channel(channel)?;
+    }
+    if let Some(channel) = value.get("opacity").filter(|value| !value.is_null()) {
+        camera.opacity = parse_channel(channel)?;
+    }
+    if let Some(channel) = value.get("color").filter(|value| !value.is_null()) {
+        camera.color = parse_channel(channel)?;
+    }
+    if let Some(timeline) = value.get("timeline").filter(|value| !value.is_null()) {
+        camera.timeline = Some(parse_transform_timeline2d(timeline)?);
+    }
+    if let Some(children) = value.get("children").and_then(Value::as_array) {
+        for child in children {
+            camera.children.push(parse_node2d(child)?);
+        }
     }
     Ok(camera)
 }
 
-fn camera2d_json(camera: &Camera2d) -> Value {
-    json!({
-        "position": channel_json(&camera.position),
-        "zoom": channel_json(&camera.zoom),
-        "rotation": channel_json(&camera.rotation),
-        "anchor": channel_json(&camera.anchor),
-    })
-}
-
 pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
+    if !value.is_object() && !value.is_null() {
+        return Err("a 2d scene must be an object".to_string());
+    }
     let root = value
         .get("root")
         .map(parse_node2d_base)
@@ -1180,8 +1411,8 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
             .and_then(Value::as_str)
             .unwrap_or("")
             .to_string(),
+        index: value.get("index").and_then(Value::as_i64),
         root,
-        camera: parse_camera2d(value.get("camera"))?,
         start_time: number(value, "startTime", 0.0),
         end_time: number(value, "endTime", 0.0),
     })
@@ -1190,8 +1421,8 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
 fn scene2d_json(scene: &Scene2d) -> Value {
     json!({
         "name": scene.name,
+        "index": scene.index,
         "root": node2d_json(&scene.root),
-        "camera": camera2d_json(&scene.camera),
         "startTime": scene.start_time,
         "endTime": scene.end_time,
     })
@@ -1205,6 +1436,7 @@ pub(crate) fn scene2d_options_from(options: &Value) -> Scene2dOptions {
         tolerance_2d: number(options, "tolerance2d", 0.1),
         tolerance_1d: number(options, "tolerance1d", 0.001),
         decimals: usize_field(options, "decimals", 3) as u32,
+        sampling: Default::default(),
     }
 }
 
@@ -1392,7 +1624,16 @@ fn command_to_api(kind: CommandType, command: Command) -> StoryboardCommand {
         kind: kind.into(),
         start_time: command.start_time,
         end_time: command.end_time,
-        easing: command.easing,
+        easing: match command.cubic_bezier {
+            Some(curve) => osb_api::EasingValue::CubicBezier(curve),
+            None if (command.easing_intensity - 1.0).abs() > f64::EPSILON => {
+                osb_api::EasingValue::Easing(osb_api::Easing::with_intensity(
+                    command.easing,
+                    command.easing_intensity,
+                ))
+            }
+            None => osb_api::EasingValue::OsbEasing(command.easing),
+        },
         start: command.start_value.into(),
         end: command.end_value.into(),
     }
@@ -1411,12 +1652,15 @@ fn parse_command_list(list: &[Value]) -> Result<Vec<sb::KindedCommand>, String> 
     for entry in list {
         let command: StoryboardCommand = serde_json::from_value(entry.clone())
             .map_err(|error| format!("invalid command: {error}"))?;
+        let (easing, easing_intensity, cubic_bezier) = command.easing.to_runtime();
         out.push((
             api_kind(command.kind),
             Command {
                 start_time: command.start_time,
                 end_time: command.end_time,
-                easing: command.easing,
+                easing,
+                easing_intensity,
+                cubic_bezier,
                 start_value: api_value_to_runtime(&command.start),
                 end_value: api_value_to_runtime(&command.end),
             },
@@ -1555,8 +1799,8 @@ fn dispatch_command(name: &str, input: &Value) -> Result<Value, String> {
 
 // -- easing dispatch --------------------------------------------------------
 
-fn easing_field(input: &Value, key: &str) -> Easing {
-    crate::json::enum_field::<osb_api::Easing>(input, key).unwrap_or(Easing::None)
+fn easing_field(input: &Value, key: &str) -> OsbEasing {
+    crate::json::enum_field::<osb_api::OsbEasing>(input, key).unwrap_or(OsbEasing::None)
 }
 
 fn dispatch_easing(name: &str, input: &Value) -> Result<Value, String> {
@@ -2015,15 +2259,22 @@ mod tests {
         let sprites = resolved["value"].as_array().unwrap();
         assert_eq!(sprites.len(), 1);
         assert_eq!(sprites[0]["texturePath"], "sb/dot.png");
-        // The resolved command set includes a Move, Scale, Rotate, Fade and Color.
+        // The resolved command set includes a move (or split moveX/moveY), a scale
+        // (uniform `scale` or per-axis `scaleVec`), rotate, fade and color.
         let kinds: Vec<&str> = sprites[0]["commands"]
             .as_array()
             .unwrap()
             .iter()
             .map(|c| c["kind"].as_str().unwrap())
             .collect();
-        assert!(kinds.contains(&"move"));
-        assert!(kinds.contains(&"scaleVec"));
+        assert!(
+            kinds.iter().any(|kind| kind.starts_with("move")),
+            "{kinds:?}"
+        );
+        assert!(
+            kinds.iter().any(|kind| kind.starts_with("scale")),
+            "{kinds:?}"
+        );
 
         // A top-down translate cascades into the nested leaf.
         let moved = run(
@@ -2046,6 +2297,36 @@ mod tests {
     }
 
     #[test]
+    fn scene2d_sprite_transform_is_applied() {
+        let scene = json!({
+            "root": {
+                "children": [{
+                    "sprite": {
+                        "texturePath": "sb/dot.png",
+                        "origin": "Centre",
+                        "transform": { "position": { "keys": [
+                            { "time": 0.0, "value": [0.0, 0.0] },
+                            { "time": 100.0, "value": [100.0, 0.0] } ] } }
+                    }
+                }]
+            }
+        });
+        let resolved = run(
+            "scene2d.resolve",
+            json!({ "scene": scene, "options": { "startTime": 0, "endTime": 100, "timeStep": 100 } }),
+        );
+        let move_command = resolved["value"][0]["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|command| command["kind"] == "moveX")
+            .unwrap();
+        // Only x changes, so the bake writes a moveX (plus an instant moveY).
+        assert_eq!(move_command["start"]["value"], 0.0);
+        assert_eq!(move_command["end"]["value"], 100.0);
+    }
+
+    #[test]
     fn scene2d_node_timeline_composes_and_round_trips() {
         // The root's timeline adds +40x in local space on top of its static +10x.
         let scene = json!({
@@ -2065,10 +2346,10 @@ mod tests {
             .as_array()
             .unwrap()
             .iter()
-            .find(|command| command["kind"] == "move")
+            .find(|command| command["kind"] == "moveX")
             .unwrap();
-        assert_eq!(move_command["start"]["value"]["x"], 10.0);
-        assert_eq!(move_command["end"]["value"]["x"], 50.0);
+        assert_eq!(move_command["start"]["value"], 10.0);
+        assert_eq!(move_command["end"]["value"], 50.0);
 
         // `scene2d.timeline` reads the root's timeline; `setTimeline` replaces it.
         let read = run("scene2d.timeline", json!({ "scene": scene.clone() }));
@@ -2303,5 +2584,44 @@ mod tests {
             json!({ "commands": commands, "kind": "fade", "easing": "InQuad", "samples": 4 }),
         );
         assert!(applied["value"].as_array().unwrap().len() > 1);
+    }
+
+    #[test]
+    fn scene3d_bake_helpers_embed_scene2d_subtrees() {
+        let world = json!({
+            "nodes": [{
+                "sprite": "sb/3d.png",
+                "scene2d": {
+                    "root": {
+                        "children": [{
+                            "sprite": { "texturePath": "sb/2d.png", "origin": "Centre" }
+                        }]
+                    }
+                }
+            }],
+            "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+            "options": { "endTime": 0 }
+        });
+        let baked = run("scene3d.bakeWorld", json!({ "world": world.clone() }));
+        let serialized = baked["value"].to_string();
+        assert!(serialized.contains("sb/3d.png"), "{serialized}");
+        assert!(serialized.contains("sb/2d.png"), "{serialized}");
+
+        let scene = run(
+            "scene3d.bakeScene",
+            json!({ "worlds3d": [world], "options": { "endTime": 0 } }),
+        );
+        let serialized = scene["value"].to_string();
+        assert!(serialized.contains("sb/2d.png"), "{serialized}");
+
+        let invalid = run(
+            "scene3d.bakeWorld",
+            json!({
+                "world": {
+                    "nodes": [{ "sprite": "sb/3d.png", "scene2d": { "root": { "children": "bad" } } }]
+                }
+            }),
+        );
+        assert!(invalid["error"].is_string(), "{invalid}");
     }
 }

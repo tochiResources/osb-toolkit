@@ -1,0 +1,53 @@
+package moe.tochi.osbtk.client.base.libraries;
+
+import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
+import moe.tochi.osbtk.api.OrientationAPI;
+import moe.tochi.osbtk.model.OrientationResolveRequest;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.ResolvedSpriteOutput;
+import moe.tochi.osbtk.model.SpriteOrientation;
+import moe.tochi.osbtk.client.OrientationResolveOptions;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The abstract stateless OsbClient `Orientation` base client.
+ */
+public abstract class Orientation {
+    /**
+     * Returns the stateless native bridge configuration resolved by the superset.
+     *
+     * @return the stateless API client
+     */
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
+    }
+
+    /**
+     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+     *
+     * @param orientation The orientation algorithm.
+     * @param context The projected sprite context.
+     *
+     * @return The resolved screen rotation and scale
+     */
+    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(SpriteOrientation orientation, ProjectionContext context) throws ApiException {
+        return resolve(OrientationResolveOptions.builder().orientation(orientation).context(context).build());
+    }
+
+    /**
+     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+     *
+     * @param options Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+     *
+     * @return The resolved screen rotation and scale
+     */
+    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(OrientationResolveOptions options) throws ApiException {
+        return new OrientationAPI(configuration()).resolve(new OrientationResolveRequest()
+            .context(options.context)
+            .orientation(options.orientation));
+    }
+}

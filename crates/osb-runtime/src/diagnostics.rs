@@ -12,7 +12,9 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::mapset::Beatmap;
-use crate::storyboarding::{Command, CommandType, Layer, Storyboard};
+use crate::storyboarding::{
+    Command, CommandType, CommandValue, Layer, ParameterTypeValue, Storyboard,
+};
 
 /// The severity of a diagnostic.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
@@ -169,8 +171,8 @@ const HIGH_COMMAND_COST: usize = 500;
 const SPLIT_RECOMMENDED_MS: f64 = 10_000.0;
 
 /// The osu! playfield bounds (the standard 512x384 play area).
-const PLAYFIELD_WIDTH: f64 = 512.0;
-const PLAYFIELD_HEIGHT: f64 = 384.0;
+const PLAYFIELD_WIDTH: f64 = crate::common::OsuPlayfield::SIZE.x;
+const PLAYFIELD_HEIGHT: f64 = crate::common::OsuPlayfield::SIZE.y;
 
 /// A stacking offset above this magnitude is suspicious.
 const MAX_STACK_HEIGHT: i32 = 10;
@@ -290,71 +292,107 @@ fn diagnose_timeline(
     out: &mut Vec<Diagnostic>,
 ) {
     for (kind, list) in commands {
-        for command in list {
-            if command.end_time < command.start_time {
-                out.push(finding(
-                    DiagnosticCode::CommandInvalidRange,
-                    DiagnosticSeverity::Error,
-                    format!("{kind:?} command ends before it starts"),
-                    Some(layer),
-                    Some(sprite),
-                    Some(command.start_time),
-                ));
-            } else if command.start_time == command.end_time
-                && command.start_value == command.end_value
-            {
-                out.push(finding(
-                    DiagnosticCode::CommandNoop,
-                    DiagnosticSeverity::Info,
-                    format!("{kind:?} command is a no-op (zero duration, unchanged value)"),
-                    Some(layer),
-                    Some(sprite),
-                    Some(command.start_time),
-                ));
+        if *kind == CommandType::Parameter {
+            // `P` commands with different parameter kinds (`A`/`H`/`V`) are
+            // independent channels and may legitimately overlap.
+            for tag in [0u8, 1, 2] {
+                let subset: Vec<Command> = list
+                    .iter()
+                    .copied()
+                    .filter(|command| parameter_tag(&command.start_value) == tag)
+                    .collect();
+                diagnose_commands(*kind, &subset, layer, sprite, out);
             }
-            if command.end_time - command.start_time > SPLIT_RECOMMENDED_MS {
-                out.push(finding(
-                    DiagnosticCode::CommandSplitRecommended,
-                    DiagnosticSeverity::Info,
-                    format!(
-                        "{kind:?} command spans {} ms; consider splitting it",
-                        command.end_time - command.start_time
-                    ),
-                    Some(layer),
-                    Some(sprite),
-                    Some(command.start_time),
-                ));
-            }
+        } else {
+            diagnose_commands(*kind, list, layer, sprite, out);
         }
+    }
+}
 
-        for (index, command) in list.iter().enumerate() {
-            if list[index + 1..].contains(command) {
-                out.push(finding(
-                    DiagnosticCode::CommandDuplicate,
-                    DiagnosticSeverity::Warning,
-                    format!("duplicate {kind:?} command"),
-                    Some(layer),
-                    Some(sprite),
-                    Some(command.start_time),
-                ));
-            }
+fn parameter_tag(value: &CommandValue) -> u8 {
+    match value {
+        CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(_)) => 0,
+        CommandValue::Parameter(ParameterTypeValue::FlipVertical(_)) => 1,
+        CommandValue::Parameter(ParameterTypeValue::Additive(_)) => 2,
+        _ => 3,
+    }
+}
+
+fn diagnose_commands(
+    kind: CommandType,
+    list: &[Command],
+    layer: usize,
+    sprite: usize,
+    out: &mut Vec<Diagnostic>,
+) {
+    for command in list {
+        if command.end_time < command.start_time {
+            out.push(finding(
+                DiagnosticCode::CommandInvalidRange,
+                DiagnosticSeverity::Error,
+                format!("{kind:?} command ends before it starts"),
+                Some(layer),
+                Some(sprite),
+                Some(command.start_time),
+            ));
+        } else if command.start_time == command.end_time && command.start_value == command.end_value
+        {
+            out.push(finding(
+                DiagnosticCode::CommandNoop,
+                DiagnosticSeverity::Info,
+                format!("{kind:?} command is a no-op (zero duration, unchanged value)"),
+                Some(layer),
+                Some(sprite),
+                Some(command.start_time),
+            ));
         }
+        if command.end_time - command.start_time > SPLIT_RECOMMENDED_MS {
+            out.push(finding(
+                DiagnosticCode::CommandSplitRecommended,
+                DiagnosticSeverity::Info,
+                format!(
+                    "{kind:?} command spans {} ms; consider splitting it",
+                    command.end_time - command.start_time
+                ),
+                Some(layer),
+                Some(sprite),
+                Some(command.start_time),
+            ));
+        }
+    }
 
-        let mut sorted: Vec<&Command> = list.iter().collect();
-        sorted.sort_by(|a, b| {
-            a.start_time
-                .partial_cmp(&b.start_time)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-        for pair in sorted.windows(2) {
-            if pair[0] != pair[1] && pair[1].start_time < pair[0].end_time {
+    for (index, command) in list.iter().enumerate() {
+        if list[index + 1..].contains(command) {
+            out.push(finding(
+                DiagnosticCode::CommandDuplicate,
+                DiagnosticSeverity::Warning,
+                format!("duplicate {kind:?} command"),
+                Some(layer),
+                Some(sprite),
+                Some(command.start_time),
+            ));
+        }
+    }
+
+    let mut sorted: Vec<&Command> = list.iter().collect();
+    sorted.sort_by(|a, b| {
+        a.start_time
+            .partial_cmp(&b.start_time)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    for (index, first) in sorted.iter().enumerate() {
+        for second in sorted.iter().skip(index + 1) {
+            if second.start_time >= first.end_time {
+                break;
+            }
+            if *first != *second {
                 out.push(finding(
                     DiagnosticCode::CommandOverlap,
                     DiagnosticSeverity::Warning,
                     format!("overlapping {kind:?} commands"),
                     Some(layer),
                     Some(sprite),
-                    Some(pair[1].start_time),
+                    Some(second.start_time),
                 ));
             }
         }
@@ -479,7 +517,9 @@ pub fn diagnose_osb_text(text: &str) -> Vec<Diagnostic> {
                 | "P"
                 | "T"
                 | "L"
-        );
+                | "Video"
+                | "Break"
+        ) || first.parse::<i64>().is_ok();
         if !known {
             diagnostics.push(finding(
                 DiagnosticCode::OsbMalformedLine,
@@ -535,7 +575,7 @@ fn finding(
 
 #[cfg(test)]
 mod tests {
-    use crate::animations::Easing;
+    use crate::animations::OsbEasing;
     use crate::math::Vec2;
     use crate::storyboarding::OsbOrigin;
 
@@ -555,10 +595,10 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None); // duplicate
-        sprite.fade(50.0, 150.0, 1.0, 0.0, Easing::None); // overlaps the first
-        sprite.move_(200.0, 200.0, Vec2::ZERO, Vec2::ZERO, Easing::None); // no-op
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None); // duplicate
+        sprite.fade(50.0, 150.0, 1.0, 0.0, OsbEasing::None); // overlaps the first
+        sprite.move_(200.0, 200.0, Vec2::ZERO, Vec2::ZERO, OsbEasing::None); // no-op
 
         let report = summarize(diagnose_storyboard(&storyboard));
         let codes = codes(&report);
@@ -575,7 +615,7 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("", OsbOrigin::Centre);
-        sprite.fade(100.0, 0.0, 0.0, 1.0, Easing::None);
+        sprite.fade(100.0, 0.0, 0.0, 1.0, OsbEasing::None);
 
         let report = summarize(diagnose_storyboard(&storyboard));
         let codes = codes(&report);
@@ -591,7 +631,7 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 20_000.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 20_000.0, 0.0, 1.0, OsbEasing::None);
         sprite.start_loop_group(0.0, 0.0);
         sprite.end_group();
         sprite.start_trigger_group("Passing", 100.0, 0.0, 0);
@@ -636,13 +676,13 @@ mod tests {
         let sprite = storyboard
             .layer("Foreground")
             .create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         sprite.move_(
             100.0,
             200.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
 
         let report = summarize(diagnose_storyboard(&storyboard));

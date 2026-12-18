@@ -1,0 +1,129 @@
+# Compiles and runs C++ SDK examples against the header-only bindings in
+# packages/cpp and the osb-native shared library in target/<profile>.
+#
+# Usage (from the repository root):
+#   .\examples\cpp\build.ps1 storyboard/simple_storyboard
+#   .\examples\cpp\build.ps1 -All
+#   .\examples\cpp\build.ps1 libraries/core -NoRun
+#   .\examples\cpp\build.ps1 -List
+param(
+    [Parameter(Position = 0)]
+    [string[]]$Example = @(),
+    [switch]$All,
+    [switch]$List,
+    [switch]$NoRun,
+    [switch]$Clean
+)
+
+$ErrorActionPreference = "Stop"
+$root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
+$categories = @("storyboard", "runtime", "libraries", "operations")
+
+if ($Clean) {
+    if (Test-Path $out) { Remove-Item -Recurse -Force $out }
+    Write-Host "cleaned $out"
+    if (-not $All -and $Example.Count -eq 0) { exit 0 }
+}
+
+$catalog = @()
+foreach ($category in $categories) {
+    $directory = Join-Path $PSScriptRoot $category
+    if (-not (Test-Path $directory)) { continue }
+    foreach ($file in Get-ChildItem -Path $directory -Filter *.cpp | Sort-Object Name) {
+        $catalog += [pscustomobject]@{
+            Category = $category
+            Name     = $file.BaseName
+            Relative = "$category/$($file.BaseName)"
+            Source   = $file.FullName
+        }
+    }
+}
+
+if ($List) {
+    foreach ($item in $catalog) { Write-Host $item.Relative }
+    exit 0
+}
+
+if ($All) {
+    $selected = $catalog
+} elseif ($Example.Count -gt 0) {
+    $selected = @()
+    foreach ($requested in $Example) {
+        $key = $requested -replace '\\', '/' -replace '\.cpp$', ''
+        $found = @($catalog | Where-Object {
+            $_.Relative -eq $key -or $_.Name -eq $key -or "$($_.Category)/$($_.Name)" -eq $key
+        })
+        if ($found.Count -eq 0) {
+            throw "Example not found: $requested (use -List to see available examples)"
+        }
+        $selected += $found
+    }
+} else {
+    Write-Host "Usage: .\examples\cpp\build.ps1 <category/example> [-NoRun] | -All | -List"
+    Write-Host "Available examples:"
+    foreach ($item in $catalog) { Write-Host "  $($item.Relative)" }
+    exit 1
+}
+
+New-Item -ItemType Directory -Force $out | Out-Null
+
+$dll = Join-Path $root "target\release\osb_native.dll"
+$so = Join-Path $root "target\release\libosb_native.so"
+$dylib = Join-Path $root "target\release\libosb_native.dylib"
+$hasLibrary = [bool]$env:OSBTK_NATIVE_LIB -or (Test-Path $dll) -or (Test-Path (Join-Path $root "target\debug\osb_native.dll")) -or
+    (Test-Path $so) -or (Test-Path $dylib) -or
+    (Test-Path (Join-Path $root "target\debug\libosb_native.so")) -or
+    (Test-Path (Join-Path $root "target\debug\libosb_native.dylib"))
+if (-not $hasLibrary) {
+    Push-Location $root
+    try { cargo build -p osb-native --release } finally { Pop-Location }
+}
+
+$onWindows = $IsWindows -or $env:OS -eq "Windows_NT"
+if ($onWindows) {
+    $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+    $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+    if (-not $vs) { throw "MSVC (VC.Tools.x86.x64) not found via vswhere" }
+    $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
+}
+
+$includeBinding = if ($env:OSBTK_CPP_INCLUDE) { $env:OSBTK_CPP_INCLUDE } else { Join-Path $root "packages\cpp" }
+$includeExamples = Join-Path $PSScriptRoot "shared"
+$failed = 0
+
+foreach ($item in $selected) {
+    $exeName = "$($item.Category)_$($item.Name)"
+    $exe = if ($onWindows) { Join-Path $out "$exeName.exe" } else { Join-Path $out $exeName }
+    $obj = Join-Path $out "$exeName.obj"
+    Write-Host "==> building $($item.Relative)"
+    $compileCode = 0
+    if ($onWindows) {
+        $command = "call `"$devcmd`" -arch=x64 -no_logo >nul && cl /nologo /std:c++17 /EHsc /I `"$includeBinding`" /I `"$includeExamples`" `"$($item.Source)`" /Fo:`"$obj`" /Fe:`"$exe`""
+        cmd /c $command
+        $compileCode = $LASTEXITCODE
+    } else {
+        c++ -std=c++17 -I "$includeBinding" -I "$includeExamples" "$($item.Source)" -o "$exe"
+        $compileCode = $LASTEXITCODE
+    }
+    if ($compileCode -ne 0) {
+        Write-Host "FAILED to build $($item.Relative)"
+        $failed += 1
+        continue
+    }
+    if (-not $NoRun) {
+        Write-Host "==> running $($item.Relative)"
+        Push-Location $root
+        try {
+            & $exe
+            if ($LASTEXITCODE -ne 0) {
+                Write-Host "FAILED to run $($item.Relative) (exit $LASTEXITCODE)"
+                $failed += 1
+            }
+        } finally { Pop-Location }
+    }
+}
+
+if ($failed -gt 0) {
+    throw "$failed example(s) failed"
+}

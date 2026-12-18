@@ -1,5 +1,5 @@
 use super::*;
-use crate::common::animations::{Easing, KeyframedValue};
+use crate::common::animations::{KeyframedValue, OsbEasing};
 use crate::math::{Color4, Vec2, Vec3};
 fn scalar(keys: &[(f64, f64)]) -> Channel {
     let mut kv = KeyframedValue::new();
@@ -143,11 +143,11 @@ fn scatter_is_seeded() {
 #[test]
 fn keyframe_easing_shapes_interpolation_and_survives_transforms() {
     let mut kv = KeyframedValue::new();
-    kv.add_eased(0.0, 0.0f64, Easing::InQuad);
+    kv.add_eased(0.0, 0.0f64, OsbEasing::InQuad);
     kv.add(100.0, 1.0f64);
     // InQuad(0.5) = 0.25.
     assert!((kv.value_at(50.0).unwrap() - 0.25).abs() < 1e-6);
-    assert_eq!(kv.easing_at(50.0), Easing::InQuad);
+    assert_eq!(kv.easing_at(50.0), OsbEasing::InQuad);
 
     // A value transform keeps the segment's easing.
     let channel = Channel::Scalar(kv);
@@ -156,15 +156,15 @@ fn keyframe_easing_shapes_interpolation_and_survives_transforms() {
         Channel::Scalar(kv) => kv,
         _ => unreachable!(),
     };
-    assert_eq!(inner.easing_at(50.0), Easing::InQuad);
+    assert_eq!(inner.easing_at(50.0), OsbEasing::InQuad);
     assert!((inner.value_at(50.0).unwrap() - 0.5).abs() < 1e-6);
 
     // A vector projection carries the easing through.
     let mut v2 = KeyframedValue::new();
-    v2.add_eased(0.0, Vec2::new(0.0, 0.0), Easing::OutQuad);
+    v2.add_eased(0.0, Vec2::new(0.0, 0.0), OsbEasing::OutQuad);
     v2.add(100.0, Vec2::new(1.0, 2.0));
     let projected = Channel::Vector2(v2).component(Axis::X).unwrap();
-    assert_eq!(projected.easing_at(50.0), Easing::OutQuad);
+    assert_eq!(projected.easing_at(50.0), OsbEasing::OutQuad);
 }
 
 #[test]

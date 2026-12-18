@@ -1,0 +1,1280 @@
+[
+  {
+    "text": "Overview",
+    "link": "/examples/"
+  },
+  {
+    "text": "TypeScript",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/typescript/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/typescript/storyboard/full-pipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/typescript/storyboard/simple-storyboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed Animation and Sample handles",
+            "link": "/examples/typescript/runtime/animations-and-samples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/typescript/runtime/beatmaps"
+          },
+          {
+            "text": "2D and 3D camera value clients",
+            "link": "/examples/typescript/runtime/cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/typescript/runtime/generator-context"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/typescript/runtime/generator-scene-and-files"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/typescript/runtime/layers-and-groups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/typescript/runtime/scene-values"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/typescript/runtime/sprites"
+          },
+          {
+            "text": "Sprites2d",
+            "link": "/examples/typescript/runtime/sprites2d"
+          },
+          {
+            "text": "Sprites3d",
+            "link": "/examples/typescript/runtime/sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/typescript/runtime/timeline-context"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/typescript/runtime/transactions"
+          },
+          {
+            "text": "Worlds and timelines",
+            "link": "/examples/typescript/runtime/worlds-and-timelines"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/typescript/libraries/audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/typescript/libraries/color"
+          },
+          {
+            "text": "Command",
+            "link": "/examples/typescript/libraries/command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/typescript/libraries/core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/typescript/libraries/curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/typescript/libraries/diagnostics"
+          },
+          {
+            "text": "Easing helper client",
+            "link": "/examples/typescript/libraries/easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/typescript/libraries/helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/typescript/libraries/image"
+          },
+          {
+            "text": "Filesystem IO library",
+            "link": "/examples/typescript/libraries/io"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/typescript/libraries/keyframe"
+          },
+          {
+            "text": "Loop library",
+            "link": "/examples/typescript/libraries/loop"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/typescript/libraries/media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/typescript/libraries/optimize"
+          },
+          {
+            "text": "Orientation library",
+            "link": "/examples/typescript/libraries/orientation"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/typescript/libraries/origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/typescript/libraries/parsing"
+          },
+          {
+            "text": "Procedural library",
+            "link": "/examples/typescript/libraries/procedural"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/typescript/libraries/scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/typescript/libraries/scene3d"
+          },
+          {
+            "text": "Subdivision library",
+            "link": "/examples/typescript/libraries/subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/typescript/libraries/text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/typescript/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/typescript/operations/all-operations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Python",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/python/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/python/storyboard/full_pipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/python/storyboard/simple_storyboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed Animation and Sample handles",
+            "link": "/examples/python/runtime/animations_and_samples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/python/runtime/beatmaps"
+          },
+          {
+            "text": "2D and 3D camera value clients",
+            "link": "/examples/python/runtime/cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/python/runtime/generator_context"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/python/runtime/generator_scene_and_files"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/python/runtime/layers_and_groups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/python/runtime/scene_values"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/python/runtime/sprites"
+          },
+          {
+            "text": "2D sprites and scene leaves",
+            "link": "/examples/python/runtime/sprites2d"
+          },
+          {
+            "text": "3D sprites and scene leaves",
+            "link": "/examples/python/runtime/sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/python/runtime/timeline_context"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/python/runtime/transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/python/libraries/audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/python/libraries/color"
+          },
+          {
+            "text": "Command",
+            "link": "/examples/python/libraries/command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/python/libraries/core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/python/libraries/curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/python/libraries/diagnostics"
+          },
+          {
+            "text": "OsbEasing helper client",
+            "link": "/examples/python/libraries/easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/python/libraries/helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/python/libraries/image"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/python/libraries/keyframe"
+          },
+          {
+            "text": "Loop library",
+            "link": "/examples/python/libraries/loop"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/python/libraries/media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/python/libraries/optimize"
+          },
+          {
+            "text": "Orientation library",
+            "link": "/examples/python/libraries/orientation"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/python/libraries/origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/python/libraries/parsing"
+          },
+          {
+            "text": "Procedural library",
+            "link": "/examples/python/libraries/procedural"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/python/libraries/scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/python/libraries/scene3d"
+          },
+          {
+            "text": "Subdivision library",
+            "link": "/examples/python/libraries/subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/python/libraries/text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/python/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/python/operations/all_operations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "C#",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/csharp/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/csharp/storyboard/FullPipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/csharp/storyboard/SimpleStoryboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed Animation and Sample handles",
+            "link": "/examples/csharp/runtime/AnimationsAndSamples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/csharp/runtime/Beatmaps"
+          },
+          {
+            "text": "2D and 3D camera value clients",
+            "link": "/examples/csharp/runtime/Cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/csharp/runtime/GeneratorContext"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/csharp/runtime/GeneratorSceneAndFiles"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/csharp/runtime/LayersAndGroups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/csharp/runtime/SceneValues"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/csharp/runtime/Sprites"
+          },
+          {
+            "text": "2D sprites and scene leaves",
+            "link": "/examples/csharp/runtime/Sprites2d"
+          },
+          {
+            "text": "3D sprites and scene leaves",
+            "link": "/examples/csharp/runtime/Sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/csharp/runtime/TimelineContext"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/csharp/runtime/Transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/csharp/libraries/Audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/csharp/libraries/Color"
+          },
+          {
+            "text": "Command",
+            "link": "/examples/csharp/libraries/Command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/csharp/libraries/Core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/csharp/libraries/Curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/csharp/libraries/Diagnostics"
+          },
+          {
+            "text": "Easing helper client",
+            "link": "/examples/csharp/libraries/Easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/csharp/libraries/Helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/csharp/libraries/Image"
+          },
+          {
+            "text": "Host filesystem I/O",
+            "link": "/examples/csharp/libraries/Io"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/csharp/libraries/Keyframe"
+          },
+          {
+            "text": "Loop library",
+            "link": "/examples/csharp/libraries/Loop"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/csharp/libraries/Media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/csharp/libraries/Optimize"
+          },
+          {
+            "text": "Orientation library",
+            "link": "/examples/csharp/libraries/Orientation"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/csharp/libraries/Origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/csharp/libraries/Parsing"
+          },
+          {
+            "text": "Procedural library",
+            "link": "/examples/csharp/libraries/Procedural"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/csharp/libraries/Scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/csharp/libraries/Scene3d"
+          },
+          {
+            "text": "Subdivision library",
+            "link": "/examples/csharp/libraries/Subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/csharp/libraries/Text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/csharp/libraries/Timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/csharp/operations/AllOperations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Java",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/java/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Full pipeline",
+            "link": "/examples/java/storyboard/FullPipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/java/storyboard/SimpleStoryboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Animations and samples",
+            "link": "/examples/java/runtime/AnimationsAndSamples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/java/runtime/Beatmaps"
+          },
+          {
+            "text": "Cameras",
+            "link": "/examples/java/runtime/Cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/java/runtime/GeneratorContext"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/java/runtime/GeneratorSceneAndFiles"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/java/runtime/LayersAndGroups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/java/runtime/SceneValues"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/java/runtime/Sprites"
+          },
+          {
+            "text": "Sprites2d",
+            "link": "/examples/java/runtime/Sprites2d"
+          },
+          {
+            "text": "Sprites3d",
+            "link": "/examples/java/runtime/Sprites3d"
+          },
+          {
+            "text": "Timeline context",
+            "link": "/examples/java/runtime/TimelineContext"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/java/runtime/Transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio",
+            "link": "/examples/java/libraries/Audio"
+          },
+          {
+            "text": "Color",
+            "link": "/examples/java/libraries/Color"
+          },
+          {
+            "text": "Command",
+            "link": "/examples/java/libraries/Command"
+          },
+          {
+            "text": "Core",
+            "link": "/examples/java/libraries/Core"
+          },
+          {
+            "text": "Curve",
+            "link": "/examples/java/libraries/Curve"
+          },
+          {
+            "text": "Diagnostics",
+            "link": "/examples/java/libraries/Diagnostics"
+          },
+          {
+            "text": "Easing",
+            "link": "/examples/java/libraries/Easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/java/libraries/Helpers"
+          },
+          {
+            "text": "Image",
+            "link": "/examples/java/libraries/Image"
+          },
+          {
+            "text": "Keyframe",
+            "link": "/examples/java/libraries/Keyframe"
+          },
+          {
+            "text": "Loop",
+            "link": "/examples/java/libraries/Loop"
+          },
+          {
+            "text": "Media",
+            "link": "/examples/java/libraries/Media"
+          },
+          {
+            "text": "Optimize",
+            "link": "/examples/java/libraries/Optimize"
+          },
+          {
+            "text": "Orientation",
+            "link": "/examples/java/libraries/Orientation"
+          },
+          {
+            "text": "Origin",
+            "link": "/examples/java/libraries/Origin"
+          },
+          {
+            "text": "Parsing",
+            "link": "/examples/java/libraries/Parsing"
+          },
+          {
+            "text": "Procedural",
+            "link": "/examples/java/libraries/Procedural"
+          },
+          {
+            "text": "Scene2d",
+            "link": "/examples/java/libraries/Scene2d"
+          },
+          {
+            "text": "Scene3d",
+            "link": "/examples/java/libraries/Scene3d"
+          },
+          {
+            "text": "Subdivision",
+            "link": "/examples/java/libraries/Subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/java/libraries/Text"
+          },
+          {
+            "text": "Timeline",
+            "link": "/examples/java/libraries/Timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/java/operations/AllOperations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Go",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/go/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/go/storyboard/full_pipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/go/storyboard/simple_storyboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed Animation and Sample handles",
+            "link": "/examples/go/runtime/animations_and_samples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/go/runtime/beatmaps"
+          },
+          {
+            "text": "2D and 3D camera value clients",
+            "link": "/examples/go/runtime/cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/go/runtime/generator_context"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/go/runtime/generator_scene_and_files"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/go/runtime/layers_and_groups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/go/runtime/scene_values"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/go/runtime/sprites"
+          },
+          {
+            "text": "2D sprites and scene leaves",
+            "link": "/examples/go/runtime/sprites2d"
+          },
+          {
+            "text": "2D sprites and scene leaves",
+            "link": "/examples/go/runtime/sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/go/runtime/timeline_context"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/go/runtime/transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/go/libraries/audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/go/libraries/color"
+          },
+          {
+            "text": "Command helper client",
+            "link": "/examples/go/libraries/command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/go/libraries/core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/go/libraries/curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/go/libraries/diagnostics"
+          },
+          {
+            "text": "Easing helper client",
+            "link": "/examples/go/libraries/easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/go/libraries/helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/go/libraries/image"
+          },
+          {
+            "text": "Filesystem IO library",
+            "link": "/examples/go/libraries/io"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/go/libraries/keyframe"
+          },
+          {
+            "text": "Loop library",
+            "link": "/examples/go/libraries/loop"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/go/libraries/media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/go/libraries/optimize"
+          },
+          {
+            "text": "Orientation library",
+            "link": "/examples/go/libraries/orientation"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/go/libraries/origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/go/libraries/parsing"
+          },
+          {
+            "text": "Procedural library",
+            "link": "/examples/go/libraries/procedural"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/go/libraries/scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/go/libraries/scene3d"
+          },
+          {
+            "text": "Subdivision library",
+            "link": "/examples/go/libraries/subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/go/libraries/text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/go/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/go/operations/all_operations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Rust",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/rust/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/rust/storyboard/full_pipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/rust/storyboard/simple_storyboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed animation and sample handles",
+            "link": "/examples/rust/runtime/animations_and_samples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/rust/runtime/beatmaps"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/rust/runtime/generator_context"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/rust/runtime/generator_scene_and_files"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/rust/runtime/layers_and_groups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/rust/runtime/scene_values"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/rust/runtime/sprites"
+          },
+          {
+            "text": "Sprites2d",
+            "link": "/examples/rust/runtime/sprites2d"
+          },
+          {
+            "text": "Sprites3d",
+            "link": "/examples/rust/runtime/sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/rust/runtime/timeline_context"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/rust/runtime/transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/rust/libraries/audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/rust/libraries/color"
+          },
+          {
+            "text": "Command",
+            "link": "/examples/rust/libraries/command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/rust/libraries/core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/rust/libraries/curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/rust/libraries/diagnostics"
+          },
+          {
+            "text": "Easing helper client",
+            "link": "/examples/rust/libraries/easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/rust/libraries/helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/rust/libraries/image"
+          },
+          {
+            "text": "Filesystem IO library",
+            "link": "/examples/rust/libraries/io"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/rust/libraries/keyframe"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/rust/libraries/media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/rust/libraries/optimize"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/rust/libraries/origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/rust/libraries/parsing"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/rust/libraries/scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/rust/libraries/scene3d"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/rust/libraries/text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/rust/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/rust/operations/all_operations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "C++",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/examples/cpp/"
+      },
+      {
+        "text": "Storyboard",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "End-to-end storyboard pipeline",
+            "link": "/examples/cpp/storyboard/full_pipeline"
+          },
+          {
+            "text": "Simple storyboard",
+            "link": "/examples/cpp/storyboard/simple_storyboard"
+          }
+        ]
+      },
+      {
+        "text": "Runtime",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Typed Animation and Sample handles",
+            "link": "/examples/cpp/runtime/animations_and_samples"
+          },
+          {
+            "text": "Beatmaps",
+            "link": "/examples/cpp/runtime/beatmaps"
+          },
+          {
+            "text": "2D and 3D camera value clients",
+            "link": "/examples/cpp/runtime/cameras"
+          },
+          {
+            "text": "Generator context",
+            "link": "/examples/cpp/runtime/generator_context"
+          },
+          {
+            "text": "Generator scene and files",
+            "link": "/examples/cpp/runtime/generator_scene_and_files"
+          },
+          {
+            "text": "Layers and groups",
+            "link": "/examples/cpp/runtime/layers_and_groups"
+          },
+          {
+            "text": "Scene values",
+            "link": "/examples/cpp/runtime/scene_values"
+          },
+          {
+            "text": "Sprites",
+            "link": "/examples/cpp/runtime/sprites"
+          },
+          {
+            "text": "2D sprites and scene leaves",
+            "link": "/examples/cpp/runtime/sprites2d"
+          },
+          {
+            "text": "3D sprites and scene leaves",
+            "link": "/examples/cpp/runtime/sprites3d"
+          },
+          {
+            "text": "Runtime timeline context",
+            "link": "/examples/cpp/runtime/timeline_context"
+          },
+          {
+            "text": "Transactions",
+            "link": "/examples/cpp/runtime/transactions"
+          }
+        ]
+      },
+      {
+        "text": "Libraries",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "Audio library",
+            "link": "/examples/cpp/libraries/audio"
+          },
+          {
+            "text": "Color helper client",
+            "link": "/examples/cpp/libraries/color"
+          },
+          {
+            "text": "Command helper client",
+            "link": "/examples/cpp/libraries/command"
+          },
+          {
+            "text": "Core concepts",
+            "link": "/examples/cpp/libraries/core"
+          },
+          {
+            "text": "Curve library",
+            "link": "/examples/cpp/libraries/curve"
+          },
+          {
+            "text": "Diagnostics library",
+            "link": "/examples/cpp/libraries/diagnostics"
+          },
+          {
+            "text": "Easing helper client",
+            "link": "/examples/cpp/libraries/easing"
+          },
+          {
+            "text": "Helpers",
+            "link": "/examples/cpp/libraries/helpers"
+          },
+          {
+            "text": "Image and ImageGen libraries",
+            "link": "/examples/cpp/libraries/image"
+          },
+          {
+            "text": "Keyframe helper client",
+            "link": "/examples/cpp/libraries/keyframe"
+          },
+          {
+            "text": "Loop library",
+            "link": "/examples/cpp/libraries/loop"
+          },
+          {
+            "text": "Media library",
+            "link": "/examples/cpp/libraries/media"
+          },
+          {
+            "text": "Optimize library",
+            "link": "/examples/cpp/libraries/optimize"
+          },
+          {
+            "text": "Orientation library",
+            "link": "/examples/cpp/libraries/orientation"
+          },
+          {
+            "text": "Origin helper client",
+            "link": "/examples/cpp/libraries/origin"
+          },
+          {
+            "text": "Parsing library",
+            "link": "/examples/cpp/libraries/parsing"
+          },
+          {
+            "text": "Procedural library",
+            "link": "/examples/cpp/libraries/procedural"
+          },
+          {
+            "text": "2D scene value library",
+            "link": "/examples/cpp/libraries/scene2d"
+          },
+          {
+            "text": "3D scene value library",
+            "link": "/examples/cpp/libraries/scene3d"
+          },
+          {
+            "text": "Subdivision library",
+            "link": "/examples/cpp/libraries/subdivision"
+          },
+          {
+            "text": "Text",
+            "link": "/examples/cpp/libraries/text"
+          },
+          {
+            "text": "Timeline helper client",
+            "link": "/examples/cpp/libraries/timeline"
+          }
+        ]
+      },
+      {
+        "text": "Operations",
+        "collapsed": true,
+        "items": [
+          {
+            "text": "All operations",
+            "link": "/examples/cpp/operations/all_operations"
+          }
+        ]
+      }
+    ]
+  }
+]

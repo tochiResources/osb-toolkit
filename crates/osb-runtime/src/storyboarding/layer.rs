@@ -1,28 +1,35 @@
 use super::sprite::{AnimationMeta, OsbSprite};
 use super::types::{OsbLayer, OsbLoopType, OsbOrigin};
 
-/// A sound sample attached to a segment.
+/// A sound sample attached to a layer or group.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct OsbSample {
     pub path: String,
     pub time: f64,
     pub volume: f64,
+    /// Whether the sample is excluded from output (`Discard`). */
+    pub exclude: bool,
+    /// The in point (ms): the sample is dropped from output when it plays before it.
+    pub in_point: Option<f64>,
+    /// The out point (ms): the sample is dropped from output when it plays after it.
+    pub out_point: Option<f64>,
 }
 
-/// One ordered child of a segment: a sprite, a sample or a nested segment.
+/// One ordered child of a layer or group: a sprite, a sample or a nested group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Entry {
     Sprite(usize),
     Sample(usize),
-    Segment(usize),
+    Group(usize),
 }
 
-/// A storyboard segment: an ordered container of sprites, samples and nested
-/// segments, with depth-ordering metadata.
+/// A storyboard layer or group: an ordered container of sprites, samples and
+/// nested groups, with depth-ordering metadata.
 ///
-/// The five standard layers are top-level segments; `GetLayer`/anonymous
-/// `CreateSegment` calls add more. A segment can be nested inside another and is
-/// emitted after its parent unless [`reverse_depth`](Self::reverse_depth) is set.
+/// The five standard layers are top-level containers; `GetLayer`/named layer
+/// creation adds more named layers, while `CreateGroup` adds anonymous child
+/// groups. A group also owns a sprite-like transform that resolves down to its
+/// descendant sprites using plain 2D vector math.
 #[derive(Debug, Clone, Default)]
 pub struct Layer {
     identifier: String,
@@ -36,6 +43,14 @@ pub struct Layer {
     lowest_index: f64,
     highest_index: f64,
     reverse_depth: bool,
+    /// The in point (ms) applied to every sprite and sample in the layer and its
+    /// groups (intersected with their own points).
+    pub in_point: Option<f64>,
+    /// The out point (ms) applied to every sprite and sample in the layer.
+    pub out_point: Option<f64>,
+    /// A group's own transform timeline (position/scale/rotation/opacity/color/
+    /// anchor plus commands). Named top-level layers leave this as `None`.
+    transform: Option<OsbSprite>,
 }
 
 impl Layer {
@@ -48,36 +63,52 @@ impl Layer {
         }
     }
 
-    /// An anonymous child segment owned by `parent`.
-    pub fn child(parent: usize, osb_layer: OsbLayer) -> Self {
+    /// An anonymous child group owned by `parent`.
+    pub fn group_child(parent: usize, osb_layer: OsbLayer) -> Self {
         Layer {
             osb_layer,
             parent: Some(parent),
+            transform: Some(OsbSprite::new(String::new(), OsbOrigin::Centre)),
             ..Layer::default()
         }
     }
 
-    /// The layer/segment identifier (`""` for an anonymous segment).
+    /// The layer/group identifier (`""` for an anonymous group).
     pub fn identifier(&self) -> &str {
         &self.identifier
     }
 
-    /// The osu! layer this segment belongs to.
+    /// The osu! layer this layer or group belongs to.
     pub fn osb_layer(&self) -> OsbLayer {
         self.osb_layer
     }
 
-    /// Sets the osu! layer this segment belongs to (`ChangePosition`).
+    /// Sets the osu! layer this layer or group belongs to (`ChangePosition`).
     pub fn set_osb_layer(&mut self, osb_layer: OsbLayer) {
         self.osb_layer = osb_layer;
     }
 
-    /// The parent segment id, or `None` for a top-level layer.
+    /// The parent group id, or `None` for a top-level layer.
     pub fn parent(&self) -> Option<usize> {
         self.parent
     }
 
-    /// The ids of this segment's nested child segments, in draw order.
+    /// Whether this container is a child group rather than a top-level layer.
+    pub fn is_group(&self) -> bool {
+        self.transform.is_some()
+    }
+
+    /// The group transform timeline, or `None` for a named top-level layer.
+    pub fn transform(&self) -> Option<&OsbSprite> {
+        self.transform.as_ref()
+    }
+
+    /// Mutable access to the group transform timeline.
+    pub fn transform_mut(&mut self) -> Option<&mut OsbSprite> {
+        self.transform.as_mut()
+    }
+
+    /// The ids of this container's nested child groups, in draw order.
     pub fn children(&self) -> &[usize] {
         &self.children
     }
@@ -135,6 +166,9 @@ impl Layer {
             path: path.into(),
             time,
             volume,
+            exclude: false,
+            in_point: None,
+            out_point: None,
         });
         let index = self.samples.len() - 1;
         self.entries.push(Entry::Sample(index));
@@ -148,6 +182,32 @@ impl Layer {
         self.sprites.last_mut().unwrap()
     }
 
+    /// Inserts `sprites` before the sprite at index `at` (appending when `at` is
+    /// past the end), keeping samples and groups where they are in the draw
+    /// order.
+    pub fn insert_sprites(&mut self, at: usize, sprites: Vec<OsbSprite>) {
+        let count = sprites.len();
+        if count == 0 {
+            return;
+        }
+        let at = at.min(self.sprites.len());
+        let position = self
+            .entries
+            .iter()
+            .position(|entry| matches!(entry, Entry::Sprite(index) if *index >= at))
+            .unwrap_or(self.entries.len());
+        for entry in &mut self.entries {
+            if let Entry::Sprite(index) = entry {
+                if *index >= at {
+                    *index += count;
+                }
+            }
+        }
+        self.entries
+            .splice(position..position, (at..at + count).map(Entry::Sprite));
+        self.sprites.splice(at..at, sprites);
+    }
+
     pub fn sprites(&self) -> &[OsbSprite] {
         &self.sprites
     }
@@ -158,7 +218,7 @@ impl Layer {
     }
 
     /// Replaces the layer's sprites while keeping its samples and nested
-    /// segments (sprite entries are rebuilt ahead of the remaining entries).
+    /// groups (sprite entries are rebuilt ahead of the remaining entries).
     pub fn replace_sprites(&mut self, sprites: Vec<OsbSprite>) {
         self.sprites = sprites;
         let mut entries: Vec<Entry> = (0..self.sprites.len()).map(Entry::Sprite).collect();
@@ -171,7 +231,7 @@ impl Layer {
         self.entries = entries;
     }
 
-    /// Removes and returns the layer's sprites, leaving the samples/segments.
+    /// Removes and returns the layer's sprites, leaving the samples/groups.
     pub fn take_sprites(&mut self) -> Vec<OsbSprite> {
         std::mem::take(&mut self.sprites)
     }
@@ -186,6 +246,11 @@ impl Layer {
         &self.samples
     }
 
+    /// Mutable access to the layer's sound samples.
+    pub fn samples_mut(&mut self) -> &mut [OsbSample] {
+        &mut self.samples
+    }
+
     pub fn len(&self) -> usize {
         self.sprites.len()
     }
@@ -194,7 +259,7 @@ impl Layer {
         self.sprites.is_empty()
     }
 
-    /// Whether this segment's children are emitted in reverse order.
+    /// Whether this container's children are emitted in reverse order.
     pub fn reverse_depth(&self) -> bool {
         self.reverse_depth
     }
@@ -204,7 +269,7 @@ impl Layer {
         self.reverse_depth = value;
     }
 
-    /// The segment's depth indexes, in insertion order.
+    /// The group's depth indexes, in insertion order.
     pub fn indexes(&self) -> &[f64] {
         &self.indexes
     }
@@ -230,7 +295,7 @@ impl Layer {
 
     /// Removes zero-duration sprites (`end - start <= 2ms`), returning how many
     /// were dropped. Sprites on a "Delete Beatmap BG" layer are kept.
-    pub fn clean(&mut self) -> usize {
+    pub fn flush(&mut self) -> usize {
         if self.identifier.contains("Delete Beatmap BG") {
             return 0;
         }
@@ -272,14 +337,14 @@ impl Layer {
 
     pub(crate) fn push_child(&mut self, id: usize) {
         self.children.push(id);
-        self.entries.push(Entry::Segment(id));
+        self.entries.push(Entry::Group(id));
     }
 
     pub(crate) fn children_mut(&mut self) -> &mut Vec<usize> {
         &mut self.children
     }
 
-    /// This segment's ordered children (`reverse_depth` applied).
+    /// This container's ordered children (`reverse_depth` applied).
     pub(crate) fn ordered_entries(&self) -> impl Iterator<Item = Entry> + '_ {
         let entries: Box<dyn Iterator<Item = &Entry>> = if self.reverse_depth {
             Box::new(self.entries.iter().rev())

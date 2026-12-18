@@ -2,7 +2,7 @@
 name: Toolchain sync
 on:
   push:
-    branches: [dev]
+    branches: [main, dev]
   pull_request: null
 jobs:
   sync:

@@ -5,48 +5,62 @@ flowchart TB
     classDef bind fill:#fff4e6,stroke:#c98a3b,color:#123
 
     subgraph foundation["Foundation"]
-        core["osb-core<br/>math · io / io-wasm · curve"]:::core
+        core["osb-core<br/>math · host-aware io (native / memory) · io-wasm · curve"]:::core
     end
 
     subgraph engine["Engine"]
-        runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d<br/>render · mapset · audio · diagnostics · optimize"]:::core
+        runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>context · host · instance · params"]:::core
     end
 
     subgraph contract["Contract"]
-        api["osb-api · the OpenAPI contract"]:::core
+        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>StoryboardField / OsuPlayfield conventions"]:::core
     end
 
     subgraph capabilities["Capability libraries"]
-        libs["osb-image · osb-image-gen · osb-media · osb-parser-ae"]:::lib
+        image["osb-image<br/>decode · encode · filters · effects"]:::lib
+        imagegen["osb-image-gen<br/>shapes · atlases · text rendering"]:::lib
+        media["osb-media<br/>ffmpeg probe · frames · encode"]:::lib
+        parser["osb-parser-ae<br/>standalone .aep parser"]:::lib
     end
 
     subgraph nativeg["Native"]
-        native["osb-native · C ABI + JSON bridge"]:::core
+        native["osb-native<br/>C ABI (osbtk_exec / osbtk_runtime_exec)<br/>+ stateless & stateful JSON bridge"]:::core
     end
 
     subgraph surfaces["Surfaces"]
-        rustsdk["osb-sdk (Rust)"]:::surf
-        wasm["osb-wasm"]:::surf
+        rustsdk["osb-sdk (Rust)<br/>generated models + runtime clients + osb_client"]:::surf
+        wasm["osb-wasm<br/>wasm-bindgen exec + Runtime"]:::surf
     end
 
     subgraph sdks["Generated SDKs & bindings"]
-        nbind["@tochii/osb-toolkit-native"]:::bind
-        ts["@tochii/osb-sdk-js"]:::bind
-        bindings["bindings/ C# · C++ · Go · Java · Python"]:::bind
+        nbind["@tochii/osb-sdk-wasm<br/>WASM runtime + generated stateless nouns<br/>node / browser IO hosts · types"]:::bind
+        ts["@tochii/osb-sdk-js<br/>generated osbClient models / APIs / supersets<br/>+ bridge / interceptor + client / core / libraries"]:::bind
+        bindings["packages/{cpp,csharp,go,java,python}<br/>generated osbClient + native bridge runners"]:::bind
     end
 
     core --> runtime
     runtime --> api
-    core --> libs
-    api --> libs
+    image --> api
+    media --> api
+    core --> image
+    core --> imagegen
+    image --> imagegen
+    api --> imagegen
+    core --> media
+    runtime --> media
+    core --> parser
 
     core --> native
     runtime --> native
     api --> native
-    libs --> native
+    image --> native
+    imagegen --> native
+    media --> native
 
     native --> rustsdk
+    core --> rustsdk
     native --> wasm
-    native --> bindings
+    core --> wasm
     wasm --> nbind
     nbind --> ts
+    native --> bindings

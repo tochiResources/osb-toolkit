@@ -2,8 +2,19 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { restructurePythonGenerated } from '../post-process/structure';
 import { runGenerator, targets } from '../shared';
-import { emitPythonClient, protectPythonTransport, relaxCommandValues } from './post-process';
+import {
+  addAllOfModelInheritance,
+  addCubicBezierConstructor,
+  addEasingConstructor,
+  addPythonMathConvenience,
+  addRequiredModelConstructors,
+  coerceChildUnionFields,
+  emitPythonClient,
+  protectPythonTransport,
+  defaultReadOnlyFields,
+} from './post-process';
 
 /** Generates the Python SDK (models + `*_api` modules + supporting files). */
 export function generatePython(): void {
@@ -35,7 +46,14 @@ export function generatePython(): void {
       cpSync(join(source, file), join(targets.python, file));
     }
     protectPythonTransport(join(targets.python, 'api'));
-    relaxCommandValues(join(targets.python, 'models'));
+    coerceChildUnionFields(join(targets.python, 'models'));
+    defaultReadOnlyFields(join(targets.python, 'models'));
+    addCubicBezierConstructor(join(targets.python, 'models'));
+    addEasingConstructor(join(targets.python, 'models'));
+    addRequiredModelConstructors(join(targets.python, 'models'));
+    addAllOfModelInheritance(join(targets.python, 'models'));
+    addPythonMathConvenience(join(targets.python, 'models'));
+    restructurePythonGenerated(targets.python);
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);
   } finally {

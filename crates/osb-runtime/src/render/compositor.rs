@@ -131,6 +131,8 @@ fn draw_sprite(
     let rotation = sprite.rotation_at(options.time);
     let color = sprite.color_at(options.time);
     let additive = sprite.additive_at(options.time);
+    let flip_h = sprite.flip_h_at(options.time);
+    let flip_v = sprite.flip_v_at(options.time);
 
     let size = Vec2::new(
         texture.width as f64 * scale.x,
@@ -205,7 +207,17 @@ fn draw_sprite(
             let Some(texel) = to_texel(x as f64 + 0.5, y as f64 + 0.5) else {
                 continue;
             };
-            let [r, g, b, a] = texture.sample(texel.x.floor(), texel.y.floor());
+            let sample_x = if flip_h {
+                texture.width as f64 - 1.0 - texel.x.floor()
+            } else {
+                texel.x
+            };
+            let sample_y = if flip_v {
+                texture.height as f64 - 1.0 - texel.y.floor()
+            } else {
+                texel.y
+            };
+            let [r, g, b, a] = texture.sample(sample_x.floor(), sample_y.floor());
             let alpha = (a as f64 / 255.0) * opacity * color.a;
             if alpha <= 0.0 {
                 continue;
@@ -250,7 +262,7 @@ mod tests {
         storyboard
             .layer(OsbLayer::Background)
             .create_sprite("sb/white.png", OsbOrigin::TopLeft)
-            .fade(0.0, 1.0, 1.0, 1.0, crate::animations::Easing::None);
+            .fade(0.0, 1.0, 1.0, 1.0, crate::animations::OsbEasing::None);
         let mut textures = TextureStore::new();
         textures.insert("sb/white.png", Texture::new(1, 1, vec![255, 0, 0, 255]));
         render(

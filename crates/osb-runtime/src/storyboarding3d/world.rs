@@ -3,7 +3,7 @@
 //! A [`World3d`] is a 3D root [`Node3d`] plus a [`PerspectiveCamera`] and a time
 //! range; [`World3d::bake`] projects it and materializes the result into a
 //! [`Storyboard`] (one sprite per baked sprite, written onto its osu! layer). A
-//! node can carry a 2D subtree (`Node3d::scene2d`), so 2D sprites/segments/layers
+//! node can carry a 2D subtree (`Node3d::scene2d`), so 2D sprites/groups/layers
 //! embed in a 3D scene: the subtree is resolved with an identity camera and each
 //! leaf becomes a 3D sprite in the node's local space, then the node's transform
 //! projects it.
@@ -11,14 +11,14 @@
 //! [`StoryboardScene`] holds several 2D worlds and 3D worlds and bakes them into
 //! **one** storyboard, so a generator can bake an entire storyboard in one call.
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::math::Vec3;
 use crate::storyboarding::{
     Camera2d, Command, CommandType, CommandValue, OsbLayer, ParameterTypeValue, ResolvedChannels2d,
     Scene2d, Scene2dOptions, Storyboard,
 };
 
-use super::camera::PerspectiveCamera;
+use super::camera::{Camera3d, PerspectiveCamera};
 use super::node::{Node3d, Object3d, RotationMode, Sprite3d};
 use super::optimize::{BakedCommand, BakedValue, CommandKind};
 use super::scene::{bake, BakeOptions, BakedStoryboard};
@@ -30,8 +30,8 @@ pub struct World3d {
     pub name: String,
     /// The world's root node.
     pub root: Node3d,
-    /// The world's camera.
-    pub camera: PerspectiveCamera,
+    /// The world's camera (perspective or orthographic).
+    pub camera: Camera3d,
     /// The world's start time (used when the bake options leave the range open).
     pub start_time: f64,
     /// The world's end time.
@@ -43,7 +43,7 @@ impl Default for World3d {
         World3d {
             name: String::new(),
             root: Node3d::default(),
-            camera: PerspectiveCamera::default(),
+            camera: Camera3d::default(),
             start_time: 0.0,
             end_time: 0.0,
         }
@@ -51,8 +51,18 @@ impl Default for World3d {
 }
 
 impl World3d {
-    /// A world rooted at `root` with `camera`.
+    /// A world rooted at `root` with a perspective `camera`.
     pub fn new(root: Node3d, camera: PerspectiveCamera) -> Self {
+        World3d {
+            root,
+            camera: camera.into(),
+            ..World3d::default()
+        }
+    }
+
+    /// A world rooted at `root` with an explicit (perspective or orthographic)
+    /// camera.
+    pub fn from_camera(root: Node3d, camera: Camera3d) -> Self {
         World3d {
             root,
             camera,
@@ -110,6 +120,7 @@ pub fn write_baked(storyboard: &mut Storyboard, baked: &BakedStoryboard) {
         let handle = storyboard.create_sprite(layer, sprite.sprite_path.clone(), sprite.origin);
         let target = storyboard.sprite_mut(handle);
         target.additive = sprite.additive;
+        target.flip_h = sprite.flip_h;
         let commands = target.commands_mut();
         for command in sprite.commands() {
             let (kind, command) = to_command(&command);
@@ -128,7 +139,7 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
             Command::new(
                 command.start_time,
                 command.end_time,
-                Easing::None,
+                OsbEasing::None,
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(start)),
                 CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(end)),
             ),
@@ -136,6 +147,9 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
     }
     let kind = match command.kind {
         CommandKind::Move => CommandType::Move,
+        CommandKind::MoveX => CommandType::MoveX,
+        CommandKind::MoveY => CommandType::MoveY,
+        CommandKind::Scale => CommandType::Scale,
         CommandKind::ScaleVec => CommandType::ScaleVec,
         CommandKind::Rotate => CommandType::Rotate,
         CommandKind::Fade => CommandType::Fade,
@@ -148,7 +162,7 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
         Command::new(
             command.start_time,
             command.end_time,
-            Easing::None,
+            command.easing,
             to_value(command.start, kind),
             to_value(command.end, kind),
         ),

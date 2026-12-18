@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
-use crate::animations::Easing;
-use crate::math::{Color4, Vec2};
+use crate::animations::{CubicBezierEasing, OsbEasing};
+use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
@@ -57,6 +57,8 @@ pub struct AnimationMeta {
 /// A storyboard sprite with its initial state and command timelines.
 #[derive(Debug, Clone, PartialEq)]
 pub struct OsbSprite {
+    /// The sprite's name (authoring metadata; empty by default).
+    pub name: String,
     pub texture_path: String,
     pub origin: OsbOrigin,
     /// An animatable origin offset in texture pixels, added to the enum
@@ -76,6 +78,12 @@ pub struct OsbSprite {
     pub command_split_threshold: f64,
     /// Animation frame-cycling metadata, or `None` for a plain sprite.
     pub animation: Option<AnimationMeta>,
+    /// The in point (ms): output drops commands before it and holds the state
+    /// there, so the sprite starts exactly at it (like an After Effects layer).
+    pub in_point: Option<f64>,
+    /// The out point (ms): output drops commands after it and keeps the sprite
+    /// active until it.
+    pub out_point: Option<f64>,
     commands: HashMap<CommandType, Vec<Command>>,
     loops: Vec<Loop>,
     triggers: Vec<Trigger>,
@@ -86,6 +94,7 @@ pub struct OsbSprite {
 impl OsbSprite {
     pub fn new(texture_path: impl Into<String>, origin: OsbOrigin) -> Self {
         OsbSprite {
+            name: String::new(),
             texture_path: texture_path.into(),
             origin,
             anchor_point: Vec2::ZERO,
@@ -100,6 +109,8 @@ impl OsbSprite {
             exclude: false,
             command_split_threshold: 0.0,
             animation: None,
+            in_point: None,
+            out_point: None,
             commands: HashMap::new(),
             loops: Vec::new(),
             triggers: Vec::new(),
@@ -165,6 +176,12 @@ impl OsbSprite {
                 self.commands.entry(kind).or_default().push(command);
             }
         }
+    }
+
+    /// Appends a command to the active group (or the top-level timeline),
+    /// used when converting a storyboard model back into the runtime model.
+    pub fn push_command(&mut self, kind: CommandType, command: Command) {
+        self.push(kind, command);
     }
 
     /// `StartLoopGroup(startTime, loopCount)`: subsequent commands are
@@ -245,8 +262,9 @@ impl OsbSprite {
             max.x = max.x.max(point.x);
             max.y = max.y.max(point.y);
         }
-        let bounds_min = Vec2::new(-107.0, 0.0);
-        let bounds_max = Vec2::new(747.0, 480.0);
+        let bounds = crate::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS;
+        let bounds_min = Vec2::new(bounds.min.x, bounds.min.y);
+        let bounds_max = Vec2::new(bounds.max.x, bounds.max.y);
         min.x <= bounds_max.x
             && max.x >= bounds_min.x
             && min.y <= bounds_max.y
@@ -259,7 +277,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Move,
@@ -280,7 +298,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::MoveX,
@@ -301,7 +319,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::MoveY,
@@ -322,7 +340,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Scale,
@@ -343,7 +361,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::ScaleVec,
@@ -364,7 +382,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Rotate,
@@ -385,7 +403,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Fade,
@@ -406,7 +424,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Color,
@@ -427,7 +445,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Color4,
         end: Color4,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::ColorHsb,
@@ -449,7 +467,7 @@ impl OsbSprite {
         parameter: ParameterType,
         start: f64,
         end: f64,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         let wrap = |value: f64| match parameter {
             ParameterType::FlipHorizontal => ParameterTypeValue::FlipHorizontal(value),
@@ -483,7 +501,7 @@ impl OsbSprite {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.push(
             CommandType::Anchor,
@@ -537,49 +555,146 @@ impl OsbSprite {
 
     /// Samples a command timeline for a value at `time`.
     fn sample(&self, kind: CommandType, time: f64) -> Option<CommandValue> {
-        if let Some(commands) = self.commands.get(&kind) {
-            if let Some(value) = sample_timeline(commands, time) {
-                return Some(value);
+        self.sample_kinds(&[kind], time).map(|(_, value)| value)
+    }
+
+    /// Samples several related command kinds (for example `Move` plus
+    /// `MoveX`) and returns the command kind that supplied the winning value.
+    fn sample_kinds(
+        &self,
+        kinds: &[CommandType],
+        time: f64,
+    ) -> Option<(CommandType, CommandValue)> {
+        let mut candidates = Vec::new();
+        self.gather_candidates(kinds, time, &mut candidates);
+        select_candidate(&candidates).map(|candidate| (candidate.kind, candidate.value))
+    }
+
+    fn gather_candidates(&self, kinds: &[CommandType], time: f64, out: &mut Vec<SampleCandidate>) {
+        for (kind_index, &kind) in kinds.iter().enumerate() {
+            let priority = kinds.len() - kind_index;
+            if let Some(commands) = self.commands.get(&kind) {
+                for command in commands {
+                    out.push(candidate_at(kind, command, time, time, 0.0, priority));
+                }
             }
         }
         for loop_group in &self.loops {
-            if time >= loop_group.start_time && time <= loop_group.end_time {
-                let iteration = loop_group.iteration_span();
-                if iteration > 0.0 {
-                    let local = loop_group.start_time + (time - loop_group.start_time) % iteration;
-                    if let Some(commands) = loop_group.commands.get(&kind) {
-                        if let Some(value) = sample_timeline(commands, local) {
-                            return Some(value);
-                        }
+            if time < loop_group.start_time || time > loop_group.end_time {
+                continue;
+            }
+            let span = loop_group.iteration_span();
+            if span <= 0.0 {
+                continue;
+            }
+            // Loop command times are relative to each iteration's start, so
+            // sample at the offset within the current iteration.
+            let local = (time - loop_group.start_time) % span;
+            let iteration_start = time - local;
+            for (kind_index, &kind) in kinds.iter().enumerate() {
+                let priority = kinds.len() - kind_index;
+                if let Some(commands) = loop_group.commands.get(&kind) {
+                    for command in commands {
+                        out.push(candidate_at(
+                            kind,
+                            command,
+                            local,
+                            local,
+                            iteration_start,
+                            priority,
+                        ));
                     }
                 }
             }
         }
-        None
+    }
+
+    /// Samples a `P` parameter while it is active (parameters do not persist
+    /// after their command's end time), matching `.osb` semantics.
+    fn parameter_at(&self, parameter: ParameterType, time: f64) -> Option<f64> {
+        let matches = |value: &CommandValue| {
+            matches!(
+                (parameter, value),
+                (
+                    ParameterType::FlipHorizontal,
+                    CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(_))
+                ) | (
+                    ParameterType::FlipVertical,
+                    CommandValue::Parameter(ParameterTypeValue::FlipVertical(_))
+                ) | (
+                    ParameterType::Additive,
+                    CommandValue::Parameter(ParameterTypeValue::Additive(_))
+                )
+            )
+        };
+        let mut best_start = f64::NEG_INFINITY;
+        let mut result = None;
+        let mut consider = |commands: &[Command], local: f64, offset: f64| {
+            for command in commands {
+                if !matches(&command.start_value)
+                    || !matches(&command.end_value)
+                    || local < command.start_time
+                    || local > command.end_time
+                {
+                    continue;
+                }
+                let start = offset + command.start_time;
+                if start >= best_start {
+                    if let CommandValue::Parameter(value) = command.value_at(local) {
+                        best_start = start;
+                        result = Some(value.value());
+                    }
+                }
+            }
+        };
+        if let Some(commands) = self.commands.get(&CommandType::Parameter) {
+            consider(commands, time, 0.0);
+        }
+        for loop_group in &self.loops {
+            if time < loop_group.start_time || time > loop_group.end_time {
+                continue;
+            }
+            let span = loop_group.iteration_span();
+            if span <= 0.0 {
+                continue;
+            }
+            let local = (time - loop_group.start_time) % span;
+            let offset = time - local;
+            if let Some(commands) = loop_group.commands.get(&CommandType::Parameter) {
+                consider(commands, local, offset);
+            }
+        }
+        result
     }
 
     pub fn position_at(&self, time: f64) -> Vec2 {
         let mut position = self.initial_position;
-        if let Some(value) = self.sample(CommandType::Move, time) {
-            position = value.as_vec2();
-        } else {
-            if let Some(value) = self.sample(CommandType::MoveX, time) {
-                position.x = value.as_scalar();
-            }
-            if let Some(value) = self.sample(CommandType::MoveY, time) {
-                position.y = value.as_scalar();
-            }
+        if let Some((kind, value)) =
+            self.sample_kinds(&[CommandType::Move, CommandType::MoveX], time)
+        {
+            position.x = if kind == CommandType::Move {
+                value.as_vec2().x
+            } else {
+                value.as_scalar()
+            };
+        }
+        if let Some((kind, value)) =
+            self.sample_kinds(&[CommandType::Move, CommandType::MoveY], time)
+        {
+            position.y = if kind == CommandType::Move {
+                value.as_vec2().y
+            } else {
+                value.as_scalar()
+            };
         }
         position
     }
 
     pub fn scale_at(&self, time: f64) -> Vec2 {
-        if let Some(value) = self.sample(CommandType::ScaleVec, time) {
+        if let Some((_, value)) =
+            self.sample_kinds(&[CommandType::ScaleVec, CommandType::Scale], time)
+        {
             return value.as_vec2();
-        }
-        if let Some(value) = self.sample(CommandType::Scale, time) {
-            let scalar = value.as_scalar();
-            return Vec2::new(scalar, scalar);
         }
         self.initial_scale
     }
@@ -597,52 +712,502 @@ impl OsbSprite {
     }
 
     pub fn color_at(&self, time: f64) -> Color4 {
-        self.sample(CommandType::Color, time)
-            .or_else(|| self.sample(CommandType::ColorHsb, time))
-            .map(|value| value.as_color())
-            .unwrap_or(self.initial_color)
+        match self.sample_kinds(&[CommandType::Color, CommandType::ColorHsb], time) {
+            Some((kind, value)) => {
+                let color = value.as_color();
+                if kind == CommandType::ColorHsb {
+                    Color4::from_hsb(color.r, color.g, color.b, color.a)
+                } else {
+                    color
+                }
+            }
+            None => self.initial_color,
+        }
     }
 
     pub fn additive_at(&self, time: f64) -> bool {
-        if let Some(CommandValue::Parameter(ParameterTypeValue::Additive(amount))) =
-            self.sample(CommandType::Parameter, time)
-        {
-            return amount >= 0.5;
+        self.parameter_at(ParameterType::Additive, time)
+            .map(|amount| amount >= 0.5)
+            .unwrap_or(self.additive)
+    }
+
+    pub fn flip_h_at(&self, time: f64) -> bool {
+        self.parameter_at(ParameterType::FlipHorizontal, time)
+            .map(|amount| amount >= 0.5)
+            .unwrap_or(self.flip_h)
+    }
+
+    pub fn flip_v_at(&self, time: f64) -> bool {
+        self.parameter_at(ParameterType::FlipVertical, time)
+            .map(|amount| amount >= 0.5)
+            .unwrap_or(self.flip_v)
+    }
+
+    /// The active animation frame at `time`, or `None` when the sprite is not
+    /// an animation with valid frame metadata.
+    pub fn animation_frame_at(&self, time: f64) -> Option<usize> {
+        let animation = self.animation?;
+        if animation.frame_count <= 0 || animation.frame_delay <= 0.0 {
+            return None;
         }
-        self.additive
+        let start = self.time_span().0;
+        let elapsed = (time - start).max(0.0);
+        let frame = (elapsed / animation.frame_delay).floor() as i64 % animation.frame_count as i64;
+        let frame = if animation.loop_type == OsbLoopType::LoopOnce {
+            frame.min(animation.frame_count as i64 - 1)
+        } else {
+            frame
+        };
+        Some(frame.max(0) as usize)
+    }
+
+    /// The time for one full animation cycle (`frames * frame_delay`), or
+    /// `None` when the sprite is not an animation.
+    pub fn animation_loop_duration(&self) -> Option<f64> {
+        let animation = self.animation?;
+        Some((animation.frame_count.max(0) as f64) * animation.frame_delay.max(0.0))
+    }
+
+    /// The animation's effective end time: the first loop's end for
+    /// `LoopOnce`, otherwise the sprite's command end time.
+    pub fn animation_end_time(&self) -> Option<f64> {
+        let animation = self.animation?;
+        let (start, end) = self.time_span();
+        Some(if animation.loop_type == OsbLoopType::LoopOnce {
+            start + self.animation_loop_duration().unwrap_or(0.0)
+        } else {
+            end
+        })
+    }
+
+    /// The frame-numbered texture path at `time` (the frame index is inserted
+    /// before the final file extension, matching `.osb` animation paths).
+    pub fn animation_texture_path_at(&self, time: f64) -> Option<String> {
+        let frame = self.animation_frame_at(time)?;
+        match self.texture_path.rfind('.') {
+            Some(index) => Some(format!(
+                "{}{}{}",
+                &self.texture_path[..index],
+                frame,
+                &self.texture_path[index..]
+            )),
+            None => Some(format!("{}{frame}", self.texture_path)),
+        }
+    }
+
+    /// The sprite's command time span, or `None` when it has no commands,
+    /// loops or triggers.
+    pub fn command_time_span(&self) -> Option<(f64, f64)> {
+        let mut start = f64::INFINITY;
+        let mut end = f64::NEG_INFINITY;
+        let mut include = |at_start: f64, at_end: f64| {
+            if at_start.is_finite() {
+                start = start.min(at_start);
+            }
+            if at_end.is_finite() {
+                end = end.max(at_end);
+            }
+        };
+        for command in self.commands.values().flatten() {
+            include(command.start_time, command.end_time);
+        }
+        for loop_group in &self.loops {
+            include(loop_group.start_time, loop_group.end_time);
+            for command in loop_group.commands().values().flatten() {
+                include(
+                    loop_group.start_time + command.start_time,
+                    loop_group.start_time + command.end_time,
+                );
+            }
+        }
+        for trigger in &self.triggers {
+            include(trigger.start_time, trigger.end_time);
+            for command in trigger.commands().values().flatten() {
+                include(
+                    trigger.start_time + command.start_time,
+                    trigger.start_time + command.end_time,
+                );
+            }
+        }
+        if start.is_finite() && end.is_finite() {
+            Some((start, end))
+        } else {
+            None
+        }
+    }
+
+    /// Whether any command is active at `time` (inclusive range).
+    pub fn is_active_at(&self, time: f64) -> bool {
+        self.command_time_span()
+            .is_some_and(|(start, end)| start <= time && time <= end)
+    }
+
+    /// The number of top-level commands, including loop/trigger groups as one
+    /// entry each (matching the source `CommandCount`).
+    pub fn command_count(&self) -> usize {
+        self.commands.values().map(Vec::len).sum::<usize>() + self.loops.len() + self.triggers.len()
+    }
+
+    /// The total command cost (one per leaf command, including nested loop and
+    /// trigger commands).
+    pub fn command_cost(&self) -> usize {
+        let nested: usize = self
+            .loops
+            .iter()
+            .map(|loop_group| loop_group.commands().values().map(Vec::len).sum::<usize>())
+            .sum::<usize>()
+            + self
+                .triggers
+                .iter()
+                .map(|trigger| trigger.commands().values().map(Vec::len).sum::<usize>())
+                .sum::<usize>();
+        self.commands.values().map(Vec::len).sum::<usize>() + nested
+    }
+
+    /// Whether move/X/Y or scale/scale-vec commands are mixed in a way that
+    /// makes deterministic sampling ambiguous.
+    pub fn has_incompatible_commands(&self) -> bool {
+        let has = |kind: CommandType| {
+            self.commands
+                .get(&kind)
+                .is_some_and(|commands| !commands.is_empty())
+        };
+        (has(CommandType::Move) && (has(CommandType::MoveX) || has(CommandType::MoveY)))
+            || (has(CommandType::Scale) && has(CommandType::ScaleVec))
+    }
+
+    /// Whether any per-kind command timeline has overlapping time ranges
+    /// (using rounded millisecond boundaries like the source writer).
+    pub fn has_overlapped_commands(&self) -> bool {
+        self.commands.values().any(|commands| {
+            let mut spans: Vec<(i64, i64)> = commands
+                .iter()
+                .map(|command| {
+                    (
+                        command.start_time.round() as i64,
+                        command.end_time.round() as i64,
+                    )
+                })
+                .collect();
+            spans.sort_unstable();
+            spans.windows(2).any(|pair| pair[1].0 < pair[0].1)
+        })
+    }
+
+    /// Whether the sprite has any command of `kind`.
+    pub fn has_command_kind(&self, kind: CommandType) -> bool {
+        self.commands
+            .get(&kind)
+            .is_some_and(|commands| !commands.is_empty())
+    }
+
+    /// Attaches a custom cubic-bezier easing to the most recently added
+    /// command of `kind` (top-level or in the active loop/trigger group).
+    pub fn set_last_cubic_bezier(
+        &mut self,
+        kind: CommandType,
+        cubic_bezier: Option<CubicBezierEasing>,
+    ) {
+        let map = match self.active_group {
+            Some(ActiveGroup::Loop(index)) => &mut self.loops[index].commands,
+            Some(ActiveGroup::Trigger(index)) => &mut self.triggers[index].commands,
+            None => &mut self.commands,
+        };
+        if let Some(command) = map.get_mut(&kind).and_then(|commands| commands.last_mut()) {
+            command.cubic_bezier = cubic_bezier;
+        }
+    }
+
+    /// Sets the named-easing intensity on the most recently added command of
+    /// `kind` (top-level or in the active loop/trigger group).
+    pub fn set_last_easing_intensity(&mut self, kind: CommandType, intensity: f64) {
+        let map = match self.active_group {
+            Some(ActiveGroup::Loop(index)) => &mut self.loops[index].commands,
+            Some(ActiveGroup::Trigger(index)) => &mut self.triggers[index].commands,
+            None => &mut self.commands,
+        };
+        if let Some(command) = map.get_mut(&kind).and_then(|commands| commands.last_mut()) {
+            command.easing_intensity = intensity;
+        }
+    }
+
+    /// Switches the sprite to another texture at `time` with a hard cut.
+    ///
+    /// This sprite keeps its commands up to `time + overlap` and the returned
+    /// copy, using `texture_path`, keeps them from `time` on: commands spanning
+    /// the cut are split there and inactive ones are removed, so the two never
+    /// draw at once (beyond `overlap`) while visually sharing one transform. The
+    /// copy starts from this sprite's state at `time`.
+    pub fn switch_texture(
+        &mut self,
+        time: f64,
+        overlap: f64,
+        texture_path: impl Into<String>,
+    ) -> OsbSprite {
+        let mut next = self.clone();
+        next.texture_path = texture_path.into();
+        next.initial_position = self.position_at(time);
+        next.initial_scale = self.scale_at(time);
+        next.initial_rotation = self.rotation_at(time);
+        next.initial_opacity = self.opacity_at(time);
+        next.initial_color = self.color_at(time);
+        next.anchor_point = self.anchor_at(time);
+        next.additive = self.additive_at(time);
+        next.flip_h = self.flip_h_at(time);
+        next.flip_v = self.flip_v_at(time);
+        next.clear_commands(None, None, Some(time), true);
+        self.clear_commands(None, Some(time + overlap.max(0.0)), None, true);
+        next
+    }
+
+    /// Clips the sprite's commands to `[in_point, out_point]` the way
+    /// [`switch_texture`](Self::switch_texture) cuts: commands crossing a point
+    /// are split there, the state at the in point is held by instant commands
+    /// for every animated kind, and the sprite stays active until the out point.
+    /// Returns `false` when nothing is left (the range is empty or after every
+    /// command).
+    pub fn clip_to(&mut self, in_point: Option<f64>, out_point: Option<f64>) -> bool {
+        if in_point
+            .zip(out_point)
+            .is_some_and(|(start, end)| start > end)
+        {
+            return false;
+        }
+        if let Some(start) = in_point {
+            let kinds: Vec<CommandType> = self
+                .commands
+                .iter()
+                .filter(|(_, commands)| !commands.is_empty())
+                .map(|(kind, _)| *kind)
+                .collect();
+            let held: Vec<(CommandType, CommandValue)> = kinds
+                .into_iter()
+                .filter_map(|kind| {
+                    crate::optimize::sprite_kind_value_at(&self.commands, kind, start)
+                        .map(|value| (kind, value))
+                })
+                .collect();
+            self.clear_commands(None, None, Some(start), true);
+            for (kind, value) in held {
+                let starts_there = self
+                    .commands
+                    .get(&kind)
+                    .is_some_and(|commands| commands.iter().any(|c| c.start_time <= start));
+                if !starts_there {
+                    self.commands.entry(kind).or_default().push(Command::new(
+                        start,
+                        start,
+                        OsbEasing::None,
+                        value,
+                        value,
+                    ));
+                }
+            }
+        }
+        if let Some(end) = out_point {
+            self.clear_commands(None, Some(end), None, true);
+            let last = self
+                .commands
+                .values()
+                .flatten()
+                .map(|command| command.end_time)
+                .fold(f64::NEG_INFINITY, f64::max);
+            if last.is_finite() && last < end {
+                // Hold the opacity until the out point so the lifetime reaches it.
+                let opacity = self.opacity_at(end);
+                self.commands
+                    .entry(CommandType::Fade)
+                    .or_default()
+                    .push(Command::new(
+                        end,
+                        end,
+                        OsbEasing::None,
+                        CommandValue::Scalar(opacity),
+                        CommandValue::Scalar(opacity),
+                    ));
+            }
+        }
+        for commands in self.commands.values_mut() {
+            commands.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+        }
+        self.command_count() > 0
+    }
+
+    /// Clears commands matching the optional kind filter and time range.
+    ///
+    /// With `clean_cut`, overlapping commands are split and trimmed at the cut
+    /// boundaries; otherwise any overlapping command is removed entirely.
+    pub fn clear_commands(
+        &mut self,
+        kinds: Option<&[CommandType]>,
+        from_time: Option<f64>,
+        to_time: Option<f64>,
+        clean_cut: bool,
+    ) -> bool {
+        if from_time.zip(to_time).is_some_and(|(from, to)| from > to) {
+            return false;
+        }
+        let clear_all = kinds.is_none();
+        let before = self.command_count();
+        clear_command_map(&mut self.commands, kinds, from_time, to_time, clean_cut);
+        if clear_all {
+            for loop_group in &mut self.loops {
+                clear_command_map(
+                    &mut loop_group.commands,
+                    None,
+                    from_time.map(|time| time - loop_group.start_time),
+                    to_time.map(|time| time - loop_group.start_time),
+                    clean_cut,
+                );
+            }
+            for trigger in &mut self.triggers {
+                clear_command_map(
+                    &mut trigger.commands,
+                    None,
+                    from_time.map(|time| time - trigger.start_time),
+                    to_time.map(|time| time - trigger.start_time),
+                    clean_cut,
+                );
+            }
+            if from_time.is_none() && to_time.is_none() {
+                self.loops.clear();
+                self.triggers.clear();
+                self.active_group = None;
+            } else {
+                self.loops.retain(|loop_group| {
+                    !loop_group
+                        .commands
+                        .values()
+                        .all(|commands| commands.is_empty())
+                });
+                self.triggers.retain(|trigger| {
+                    !trigger
+                        .commands
+                        .values()
+                        .all(|commands| commands.is_empty())
+                });
+            }
+        }
+        self.command_count() != before
+    }
+
+    /// Whether the sprite's sampled bounds at `time` intersect the screen (or a
+    /// custom storyboard `bounds` rectangle).
+    pub fn in_bounds_at(
+        &self,
+        time: f64,
+        size: Vec2,
+        origin_offset: Vec2,
+        bounds: Option<Box2>,
+    ) -> bool {
+        let position = self.position_at(time);
+        let scale = self.scale_at(time);
+        let rotation = self.rotation_at(time);
+        let (ox, oy) = self.origin.anchor();
+        let origin = Vec2::new(ox * size.x, oy * size.y) + self.anchor_at(time) + origin_offset;
+        let scaled_size = Vec2::new(size.x * scale.x.abs(), size.y * scale.y.abs());
+        let scaled_origin = Vec2::new(origin.x * scale.x.abs(), origin.y * scale.y.abs());
+        let (sin, cos) = rotation.sin_cos();
+        let corners = [
+            Vec2::new(-scaled_origin.x, -scaled_origin.y),
+            Vec2::new(scaled_size.x - scaled_origin.x, -scaled_origin.y),
+            Vec2::new(-scaled_origin.x, scaled_size.y - scaled_origin.y),
+            Vec2::new(
+                scaled_size.x - scaled_origin.x,
+                scaled_size.y - scaled_origin.y,
+            ),
+        ];
+        let mut min = Vec2::new(f64::MAX, f64::MAX);
+        let mut max = Vec2::new(f64::MIN, f64::MIN);
+        for corner in corners {
+            let rotated = Vec2::new(
+                corner.x * cos - corner.y * sin,
+                corner.x * sin + corner.y * cos,
+            );
+            let point = position + rotated;
+            min.x = min.x.min(point.x);
+            min.y = min.y.min(point.y);
+            max.x = max.x.max(point.x);
+            max.y = max.y.max(point.y);
+        }
+        let (bounds_min, bounds_max) = match bounds {
+            Some(bounds) => (
+                Vec2::new(bounds.min.x, bounds.min.y),
+                Vec2::new(bounds.max.x, bounds.max.y),
+            ),
+            None => {
+                let bounds = crate::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS;
+                (bounds.min, bounds.max)
+            }
+        };
+        min.x <= bounds_max.x
+            && max.x >= bounds_min.x
+            && min.y <= bounds_max.y
+            && max.y >= bounds_min.y
     }
 
     /// The overall time span of the sprite's commands (`(start, end)`), or
     /// `(0.0, 0.0)` when it has no commands.
     pub fn time_span(&self) -> (f64, f64) {
-        let mut start = f64::INFINITY;
-        let mut end = f64::NEG_INFINITY;
-        for command in self.commands.values().flatten() {
-            start = start.min(command.start_time);
-            end = end.max(command.end_time);
-        }
-        for loop_group in &self.loops {
-            start = start.min(loop_group.start_time);
-            end = end.max(loop_group.end_time);
-            for command in loop_group.commands().values().flatten() {
-                start = start.min(command.start_time);
-                end = end.max(command.end_time);
-            }
-        }
-        for trigger in &self.triggers {
-            start = start.min(trigger.start_time);
-            end = end.max(trigger.end_time);
-            for command in trigger.commands().values().flatten() {
-                start = start.min(command.start_time);
-                end = end.max(command.end_time);
-            }
-        }
-        if start.is_finite() && end.is_finite() {
-            (start, end)
-        } else {
-            (0.0, 0.0)
-        }
+        self.command_time_span().unwrap_or((0.0, 0.0))
     }
+}
+
+fn clear_command_map(
+    map: &mut HashMap<CommandType, Vec<Command>>,
+    kinds: Option<&[CommandType]>,
+    from_time: Option<f64>,
+    to_time: Option<f64>,
+    clean_cut: bool,
+) -> bool {
+    let mut changed = false;
+    let selected: Vec<CommandType> = match kinds {
+        Some(kinds) => kinds.to_vec(),
+        None => map.keys().copied().collect(),
+    };
+    for kind in selected {
+        let Some(commands) = map.get_mut(&kind) else {
+            continue;
+        };
+        if from_time.is_none() && to_time.is_none() {
+            if !commands.is_empty() {
+                commands.clear();
+                changed = true;
+            }
+            continue;
+        }
+        let lower = from_time.unwrap_or(f64::NEG_INFINITY);
+        let upper = to_time.unwrap_or(f64::INFINITY);
+        let mut retained = Vec::with_capacity(commands.len());
+        for command in commands.drain(..) {
+            let start = command.start_time;
+            let end = command.end_time;
+            let overlaps = start < upper && end > lower;
+            if !overlaps {
+                retained.push(command);
+                continue;
+            }
+            changed = true;
+            if !clean_cut {
+                continue;
+            }
+            if start < lower {
+                let mut left = command;
+                let value_at_cut = left.value_at(lower);
+                left.end_time = lower;
+                left.end_value = value_at_cut;
+                retained.push(left);
+            }
+            if end > upper {
+                let mut right = command;
+                right.start_time = upper;
+                right.start_value = command.value_at(upper);
+                retained.push(right);
+            }
+        }
+        *commands = retained;
+    }
+    changed
 }
 
 impl Loop {
@@ -671,7 +1236,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Move)
@@ -692,7 +1257,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Fade)
@@ -713,7 +1278,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Rotate)
@@ -734,7 +1299,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: impl Into<f64>,
         end: impl Into<f64>,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Scale)
@@ -756,7 +1321,7 @@ impl Loop {
         end_time: impl Into<f64>,
         start: Vec2,
         end: Vec2,
-        easing: Easing,
+        easing: OsbEasing,
     ) -> &mut Self {
         self.commands
             .entry(CommandType::Anchor)
@@ -772,24 +1337,150 @@ impl Loop {
     }
 }
 
-fn sample_timeline(commands: &[Command], time: f64) -> Option<CommandValue> {
-    if commands.is_empty() {
-        return None;
-    }
-    if time < commands[0].start_time {
-        return Some(commands[0].start_value);
-    }
-    for command in commands {
-        if time >= command.start_time && time <= command.end_time {
-            return Some(command.value_at(time));
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum SampleTier {
+    Before,
+    Ended,
+    Active,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct SampleCandidate {
+    kind: CommandType,
+    value: CommandValue,
+    start_time: f64,
+    end_time: f64,
+    tier: SampleTier,
+    /// Earlier kinds in the lookup list win ties (e.g. `Color` over `ColorHsb`).
+    priority: usize,
+}
+
+/// Evaluates one command against a local sample time. `offset` maps local
+/// command times to absolute storyboard time.
+fn candidate_at(
+    kind: CommandType,
+    command: &Command,
+    local: f64,
+    time: f64,
+    offset: f64,
+    priority: usize,
+) -> SampleCandidate {
+    let start_time = offset + command.start_time;
+    let end_time = offset + command.end_time;
+    if local >= command.start_time && local <= command.end_time {
+        SampleCandidate {
+            kind,
+            value: command.value_at(time),
+            start_time,
+            end_time,
+            tier: SampleTier::Active,
+            priority,
+        }
+    } else if local > command.end_time {
+        SampleCandidate {
+            kind,
+            value: command.end_value,
+            start_time,
+            end_time,
+            tier: SampleTier::Ended,
+            priority,
+        }
+    } else {
+        SampleCandidate {
+            kind,
+            value: command.start_value,
+            start_time,
+            end_time,
+            tier: SampleTier::Before,
+            priority,
         }
     }
-    commands.last().map(|command| command.end_value)
+}
+
+/// Chooses the winning command sample: the latest-started active command,
+/// otherwise the most recently ended command, otherwise the earliest upcoming
+/// command (matching the previous before-start fallback).
+fn select_candidate(candidates: &[SampleCandidate]) -> Option<SampleCandidate> {
+    let mut active: Option<SampleCandidate> = None;
+    for candidate in candidates
+        .iter()
+        .filter(|candidate| candidate.tier == SampleTier::Active)
+    {
+        if active.is_none_or(|best| {
+            candidate.start_time > best.start_time
+                || (candidate.start_time == best.start_time && candidate.priority >= best.priority)
+        }) {
+            active = Some(*candidate);
+        }
+    }
+    if active.is_some() {
+        return active;
+    }
+    let mut ended: Option<SampleCandidate> = None;
+    for candidate in candidates
+        .iter()
+        .filter(|candidate| candidate.tier == SampleTier::Ended)
+    {
+        if ended.is_none_or(|best| {
+            candidate.end_time > best.end_time
+                || (candidate.end_time == best.end_time
+                    && (candidate.start_time > best.start_time
+                        || (candidate.start_time == best.start_time
+                            && candidate.priority >= best.priority)))
+        }) {
+            ended = Some(*candidate);
+        }
+    }
+    if ended.is_some() {
+        return ended;
+    }
+    let mut before: Option<SampleCandidate> = None;
+    for candidate in candidates
+        .iter()
+        .filter(|candidate| candidate.tier == SampleTier::Before)
+    {
+        if before.is_none_or(|best| {
+            candidate.start_time < best.start_time
+                || (candidate.start_time == best.start_time && candidate.priority > best.priority)
+        }) {
+            before = Some(*candidate);
+        }
+    }
+    before
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn switch_texture_hard_cuts_commands() {
+        let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+        sprite.move_x(1500.0, 2000.0, 0.0, 100.0, OsbEasing::None);
+        let next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
+        let ends = |sprite: &OsbSprite| {
+            sprite
+                .commands()
+                .values()
+                .flatten()
+                .map(|command| (command.start_time, command.end_time))
+                .collect::<Vec<_>>()
+        };
+        assert!(
+            ends(&sprite).iter().all(|&(_, end)| end <= 500.0),
+            "{:?}",
+            ends(&sprite)
+        );
+        assert!(
+            ends(&next).iter().all(|&(start, _)| start >= 500.0),
+            "{:?}",
+            ends(&next)
+        );
+        assert_eq!(next.texture_path, "sb/b.png");
+        assert!((next.opacity_at(500.0) - 0.5).abs() < 1e-9);
+        assert!((sprite.opacity_at(500.0) - 0.5).abs() < 1e-9);
+    }
 
     #[test]
     fn samples_move_and_fade() {
@@ -799,9 +1490,9 @@ mod tests {
             100.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(100.0, 0.0),
-            Easing::None,
+            OsbEasing::None,
         );
-        sprite.fade(0.0, 100.0, 0.0, 1.0, Easing::None);
+        sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
         assert_eq!(sprite.position_at(0.0), Vec2::new(0.0, 0.0));
         assert!((sprite.position_at(50.0).x - 50.0).abs() < 1e-4);
         assert!((sprite.opacity_at(50.0) - 0.5).abs() < 1e-4);
@@ -818,7 +1509,7 @@ mod tests {
                 100.0,
                 Vec2::new(0.0, 0.0),
                 Vec2::new(10.0, 0.0),
-                Easing::None,
+                OsbEasing::None,
             );
         }
         assert!((sprite.position_at(50.0).x - 5.0).abs() < 1e-4);
@@ -836,7 +1527,7 @@ mod tests {
             100.0,
             Vec2::new(0.0, 0.0),
             Vec2::new(10.0, 20.0),
-            Easing::None,
+            OsbEasing::None,
         );
         assert_eq!(sprite.anchor_at(0.0), Vec2::new(0.0, 0.0));
         assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);
@@ -854,7 +1545,7 @@ mod tests {
                 100.0,
                 Vec2::new(0.0, 0.0),
                 Vec2::new(10.0, 0.0),
-                Easing::None,
+                OsbEasing::None,
             );
         }
         assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);

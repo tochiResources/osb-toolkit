@@ -1,9 +1,9 @@
 {
     "name": "@tochii/osb-toolkit-docs",
-    "version": "0.7.0",
+    "version": "0.14.1",
     "private": true,
     "type": "module",
-    "description": "osbTK documentation (VitePress).",
+    "description": "osbTK docs.",
     "scripts": {
         "dev": "vitepress dev",
         "preview": "vitepress preview --outDir dist"
@@ -12,7 +12,7 @@
         "@types/node": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vitepress": "^1.6.3"
+        "vitepress": "^1.6.4"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {

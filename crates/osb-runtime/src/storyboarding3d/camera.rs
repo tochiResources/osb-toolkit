@@ -1,10 +1,78 @@
-use crate::animations::KeyframedValue;
-use crate::math::{MathHelper, Matrix4, Vec2, Vec3, Vec4};
+use crate::animations::{Interpolate, KeyframedValue};
+use crate::common::transform::TransformTimeline3d;
+use crate::math::{Color4, MathHelper, Matrix4, Quaternion, Vec2, Vec3, Vec4};
 
-/// A perspective camera with keyframed position, target, up, field of view and
-/// clip planes.
+use super::node::Object3d;
+
+/// Whether a one-component camera channel carries an animated command at `time`.
+fn channel_active<T: Copy + Interpolate>(channel: &KeyframedValue<T>, time: Option<f64>) -> bool {
+    if channel.len() < 2 {
+        return false;
+    }
+    match (
+        channel.keyframes().first(),
+        channel.keyframes().last(),
+        time,
+    ) {
+        (Some(first), Some(last), Some(time)) => time >= first.time && time <= last.time,
+        (Some(_), Some(_), None) => true,
+        _ => false,
+    }
+}
+
+/// Whether a two-or-three-component camera channel is active at `time`.
+fn vector_channel_active<T: Copy + Interpolate>(
+    channel: &KeyframedValue<T>,
+    time: Option<f64>,
+) -> bool {
+    channel_active(channel, time)
+}
+
+/// Whether a camera node timeline overlaps `time`.
+fn timeline_active(timeline: &Option<TransformTimeline3d>, time: Option<f64>) -> bool {
+    timeline.as_ref().is_some_and(|timeline| {
+        timeline
+            .time_range()
+            .is_some_and(|(start, end)| match time {
+                Some(time) => time >= start && time <= end,
+                None => true,
+            })
+    })
+}
+
+/// The camera node's transform at `time`: applies the timeline translation and
+/// rotation to the camera position/target.
+fn apply_camera_node(
+    time: f64,
+    position: Vec3,
+    target: Vec3,
+    timeline: &Option<TransformTimeline3d>,
+) -> (Vec3, Vec3) {
+    let Some(timeline) = timeline else {
+        return (position, target);
+    };
+    let offset = timeline.position_at(time);
+    let position = position + offset;
+    let relative = target + offset - position;
+    let rotation = timeline.rotation_at(time);
+    let quaternion = timeline
+        .orientation_at(time)
+        .unwrap_or_else(|| Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z));
+    let rotated = quaternion
+        .to_matrix()
+        .transform_vec4(Vec4::new(relative.x, relative.y, relative.z, 0.0));
+    let target = position + Vec3::new(rotated.x, rotated.y, rotated.z);
+    (position, target)
+}
+
+/// A perspective camera node with keyframed position, target, up, field of view
+/// and clip planes plus node-level animation, timeline and children.
 #[derive(Debug, Clone)]
 pub struct PerspectiveCamera {
+    /// A label for debugging.
+    pub name: String,
+    /// The camera's explicit selection index (largest active index wins).
+    pub index: Option<i64>,
     pub resolution: Vec2,
     pub position_x: KeyframedValue<f64>,
     pub position_y: KeyframedValue<f64>,
@@ -27,11 +95,25 @@ pub struct PerspectiveCamera {
     pub dof_range: KeyframedValue<f64>,
     /// Blur radius in pixels at the edge of the DOF falloff.
     pub dof_max_blur: KeyframedValue<f64>,
+    /// Node-local scale keyframes.
+    pub scale: KeyframedValue<Vec3>,
+    /// Node-local depth offset keyframes.
+    pub z_depth: KeyframedValue<f64>,
+    /// Node-local tint keyframes.
+    pub color: KeyframedValue<Color4>,
+    /// Node-local opacity keyframes.
+    pub opacity: KeyframedValue<f64>,
+    /// The camera node's per-field transform timeline.
+    pub timeline: Option<TransformTimeline3d>,
+    /// Child nodes attached to the camera node.
+    pub children: Vec<Box<dyn Object3d>>,
 }
 
 impl Default for PerspectiveCamera {
     fn default() -> Self {
         PerspectiveCamera {
+            name: String::new(),
+            index: None,
             resolution: Vec2::new(1366.0, 768.0),
             position_x: KeyframedValue::new(),
             position_y: KeyframedValue::new(),
@@ -48,8 +130,51 @@ impl Default for PerspectiveCamera {
             dof_focus: KeyframedValue::new(),
             dof_range: KeyframedValue::new(),
             dof_max_blur: KeyframedValue::new(),
+            scale: KeyframedValue::new(),
+            z_depth: KeyframedValue::new(),
+            color: KeyframedValue::new(),
+            opacity: KeyframedValue::new(),
+            timeline: None,
+            children: Vec::new(),
         }
     }
+}
+
+impl PerspectiveCamera {
+    /// Whether the camera has active commands overlapping `time`.
+    pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
+        channel_active(&self.position_x, time)
+            || channel_active(&self.position_y, time)
+            || channel_active(&self.position_z, time)
+            || vector_channel_active(&self.target_position, time)
+            || vector_channel_active(&self.up, time)
+            || channel_active(&self.near_clip, time)
+            || channel_active(&self.near_fade, time)
+            || channel_active(&self.far_fade, time)
+            || channel_active(&self.far_clip, time)
+            || channel_active(&self.horizontal_fov, time)
+            || channel_active(&self.vertical_fov, time)
+            || channel_active(&self.roll, time)
+            || channel_active(&self.dof_focus, time)
+            || channel_active(&self.dof_range, time)
+            || channel_active(&self.dof_max_blur, time)
+            || vector_channel_active(&self.scale, time)
+            || channel_active(&self.z_depth, time)
+            || vector_channel_active(&self.color, time)
+            || channel_active(&self.opacity, time)
+            || timeline_active(&self.timeline, time)
+            || self
+                .children
+                .iter()
+                .any(|child| child_time_active(child.as_ref(), time))
+    }
+}
+
+fn child_time_active(object: &dyn Object3d, time: Option<f64>) -> bool {
+    // A child is active when its local transform contributes an animated key.
+    let local = object.local_transform_at(time.unwrap_or(0.0));
+    let identity = Matrix4::identity();
+    local.m != identity.m && time.is_some_and(|_| true)
 }
 
 /// The sampled state of a camera at one time.
@@ -75,6 +200,70 @@ pub struct DofSample {
     pub opacity: f64,
     /// Approximate blur radius in pixels.
     pub blur_px: f64,
+}
+
+/// A sampled 3D camera.
+pub trait Camera: Send + Sync {
+    /// Samples the camera at `time`.
+    fn state_at(&self, time: f64) -> CameraState;
+}
+
+impl Camera for PerspectiveCamera {
+    fn state_at(&self, time: f64) -> CameraState {
+        PerspectiveCamera::state_at(self, time)
+    }
+}
+
+impl Camera for OrthographicCamera {
+    fn state_at(&self, time: f64) -> CameraState {
+        OrthographicCamera::state_at(self, time)
+    }
+}
+
+/// A scene camera: perspective or orthographic.
+#[derive(Debug, Clone)]
+pub enum Camera3d {
+    /// A perspective camera.
+    Perspective(PerspectiveCamera),
+    /// An orthographic/axonometric camera.
+    Orthographic(OrthographicCamera),
+}
+
+impl Default for Camera3d {
+    fn default() -> Self {
+        Camera3d::Perspective(PerspectiveCamera::default())
+    }
+}
+
+impl From<PerspectiveCamera> for Camera3d {
+    fn from(camera: PerspectiveCamera) -> Self {
+        Camera3d::Perspective(camera)
+    }
+}
+
+impl From<OrthographicCamera> for Camera3d {
+    fn from(camera: OrthographicCamera) -> Self {
+        Camera3d::Orthographic(camera)
+    }
+}
+
+impl Camera for Camera3d {
+    fn state_at(&self, time: f64) -> CameraState {
+        match self {
+            Camera3d::Perspective(camera) => camera.state_at(time),
+            Camera3d::Orthographic(camera) => camera.state_at(time),
+        }
+    }
+}
+
+impl Camera3d {
+    /// Whether the selected camera has active commands overlapping `time`.
+    pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
+        match self {
+            Camera3d::Perspective(camera) => camera.has_active_commands_at(time),
+            Camera3d::Orthographic(camera) => camera.has_active_commands_at(time),
+        }
+    }
 }
 
 impl PerspectiveCamera {
@@ -104,12 +293,14 @@ impl PerspectiveCamera {
     /// Samples the camera at `time` into a [`CameraState`].
     pub fn state_at(&self, time: f64) -> CameraState {
         let aspect = self.aspect_ratio();
-        let camera_position = Vec3::new(
+        let base_position = Vec3::new(
             self.position_x.value_at(time).unwrap_or(0.0),
             self.position_y.value_at(time).unwrap_or(0.0),
             self.position_z.value_at(time).unwrap_or(0.0),
         );
-        let target_position = self.target_position.value_at(time).unwrap_or(Vec3::ZERO);
+        let base_target = self.target_position.value_at(time).unwrap_or(Vec3::ZERO);
+        let (camera_position, target_position) =
+            apply_camera_node(time, base_position, base_target, &self.timeline);
         let up = self
             .up
             .value_at(time)
@@ -177,10 +368,14 @@ impl PerspectiveCamera {
     }
 }
 
-/// An orthographic (axonometric) camera: keyframed position/target/up plus a
-/// keyframed view height in world units.
+/// An orthographic (axonometric) camera node: keyframed position/target/up plus
+/// a keyframed view height in world units, node animation, timeline and children.
 #[derive(Debug, Clone)]
 pub struct OrthographicCamera {
+    /// A label for debugging.
+    pub name: String,
+    /// The camera's explicit selection index (largest active index wins).
+    pub index: Option<i64>,
     pub resolution: Vec2,
     pub position_x: KeyframedValue<f64>,
     pub position_y: KeyframedValue<f64>,
@@ -196,11 +391,25 @@ pub struct OrthographicCamera {
     pub dof_focus: KeyframedValue<f64>,
     pub dof_range: KeyframedValue<f64>,
     pub dof_max_blur: KeyframedValue<f64>,
+    /// Node-local scale keyframes.
+    pub scale: KeyframedValue<Vec3>,
+    /// Node-local depth offset keyframes.
+    pub z_depth: KeyframedValue<f64>,
+    /// Node-local tint keyframes.
+    pub color: KeyframedValue<Color4>,
+    /// Node-local opacity keyframes.
+    pub opacity: KeyframedValue<f64>,
+    /// The camera node's per-field transform timeline.
+    pub timeline: Option<TransformTimeline3d>,
+    /// Child nodes attached to the camera node.
+    pub children: Vec<Box<dyn Object3d>>,
 }
 
 impl Default for OrthographicCamera {
     fn default() -> Self {
         OrthographicCamera {
+            name: String::new(),
+            index: None,
             resolution: Vec2::new(1366.0, 768.0),
             position_x: KeyframedValue::new(),
             position_y: KeyframedValue::new(),
@@ -214,7 +423,40 @@ impl Default for OrthographicCamera {
             dof_focus: KeyframedValue::new(),
             dof_range: KeyframedValue::new(),
             dof_max_blur: KeyframedValue::new(),
+            scale: KeyframedValue::new(),
+            z_depth: KeyframedValue::new(),
+            color: KeyframedValue::new(),
+            opacity: KeyframedValue::new(),
+            timeline: None,
+            children: Vec::new(),
         }
+    }
+}
+
+impl OrthographicCamera {
+    /// Whether the camera has active commands overlapping `time`.
+    pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
+        channel_active(&self.position_x, time)
+            || channel_active(&self.position_y, time)
+            || channel_active(&self.position_z, time)
+            || vector_channel_active(&self.target_position, time)
+            || vector_channel_active(&self.up, time)
+            || channel_active(&self.view_height, time)
+            || channel_active(&self.near_clip, time)
+            || channel_active(&self.far_clip, time)
+            || channel_active(&self.roll, time)
+            || channel_active(&self.dof_focus, time)
+            || channel_active(&self.dof_range, time)
+            || channel_active(&self.dof_max_blur, time)
+            || vector_channel_active(&self.scale, time)
+            || channel_active(&self.z_depth, time)
+            || vector_channel_active(&self.color, time)
+            || channel_active(&self.opacity, time)
+            || timeline_active(&self.timeline, time)
+            || self
+                .children
+                .iter()
+                .any(|child| child_time_active(child.as_ref(), time))
     }
 }
 
@@ -238,12 +480,14 @@ impl OrthographicCamera {
         let view_height = self.view_height.value_at(time).unwrap_or(self.resolution.y);
         let half_h = view_height * 0.5;
         let half_w = half_h * aspect;
-        let camera_position = Vec3::new(
+        let base_position = Vec3::new(
             self.position_x.value_at(time).unwrap_or(0.0),
             self.position_y.value_at(time).unwrap_or(0.0),
             self.position_z.value_at(time).unwrap_or(0.0),
         );
-        let target_position = self.target_position.value_at(time).unwrap_or(Vec3::ZERO);
+        let base_target = self.target_position.value_at(time).unwrap_or(Vec3::ZERO);
+        let (camera_position, target_position) =
+            apply_camera_node(time, base_position, base_target, &self.timeline);
         let up = self
             .up
             .value_at(time)
@@ -282,6 +526,18 @@ impl CameraState {
     /// `(x, y, depth, w)`.
     pub fn to_screen(&self, transform: &Matrix4, point: Vec3) -> Vec4 {
         self.clip_to_screen(transform.transform_vec4(Vec4::new(point.x, point.y, point.z, 1.0)))
+    }
+
+    /// Alias for [`CameraState::to_screen`] matching the reference
+    /// `To2dScreenSpace` helper.
+    pub fn to_screen_space(&self, transform: &Matrix4, point: Vec3) -> Vec4 {
+        self.to_screen(transform, point)
+    }
+
+    /// Converts a normalized device `z` depth into a linear view-space distance.
+    pub fn linearize_z(&self, z: f64) -> f64 {
+        (2.0 * self.near_clip)
+            / (self.far_clip + self.near_clip - z * (self.far_clip - self.near_clip))
     }
 
     /// Converts a clip-space point (the result of `wvp * (point, 1)`) to
@@ -394,5 +650,21 @@ mod tests {
         // 50mm on a 36mm sensor is ~39.6 degrees horizontal.
         let fov = camera.horizontal_fov_from_focal_length(50.0, 36.0);
         assert!((fov - 39.6).abs() < 0.1, "fov = {}", fov);
+    }
+
+    #[test]
+    fn camera_state_helper_operations_work() {
+        let mut camera = PerspectiveCamera::default();
+        camera.position_z.add(0.0, 5.0);
+        camera.near_clip.add(0.0, 1.0);
+        camera.far_clip.add(0.0, 10.0);
+        let state = camera.state_at(0.0);
+        let screen = state.to_screen_space(&state.view_projection, Vec3::ZERO);
+        let screen2 = state.to_screen(&state.view_projection, Vec3::ZERO);
+        assert!((screen.x - screen2.x).abs() < 1e-9);
+        let linear = state.linearize_z(0.5);
+        let expected = (2.0 * 1.0) / (10.0 + 1.0 - 0.5 * (10.0 - 1.0));
+        assert!((linear - expected).abs() < 1e-9);
+        assert_eq!(state.opacity_at(state.near_fade), 1.0);
     }
 }

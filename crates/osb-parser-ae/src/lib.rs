@@ -112,8 +112,8 @@ impl<'a> Iterator for Items<'a> {
 
 /// Open and parse an After Effects project file.
 pub fn open(path: impl AsRef<Path>) -> AeResult<Project> {
-    let file = osb_core::io::open(path).map_err(std::io::Error::from)?;
-    from_reader(file)
+    let bytes = osb_core::io::read(path).map_err(std::io::Error::from)?;
+    from_bytes(&bytes)
 }
 
 /// Parse an After Effects project from a reader.

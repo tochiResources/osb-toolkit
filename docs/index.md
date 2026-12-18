@@ -4,7 +4,7 @@ layout: home
 hero:
   name: osbTK
   text: osu! storyboarding toolkit
-  tagline: A Rust-first engine and typed SDKs for building osu! storyboards.
+  tagline: Typed SDKs for building osu! storyboards.
   actions:
     - theme: brand
       text: Get started
@@ -14,12 +14,20 @@ hero:
       link: /how-it-works
 
 features:
-  - title: Rust source of truth
-    details: The engine, wire contract and docs are written once in Rust; every SDK and binding is generated or thin.
-  - title: Seven SDKs
-    details: TypeScript, C#, Python, Go, Java, C++ and Rust share one OpenAPI contract and one native bridge.
-  - title: 2D and 3D scenes
-    details: Layers, sprites, nodes, cameras, meshes, keyframes, timelines, loops and triggers.
-  - title: Host plug-ins
-    details: The After Effects, Premiere Pro and DaVinci Resolve plug-ins consume this runtime.
+  - title: 7 SDKs
+    details: C# / Java / Python / JS/TS / Go / C++ / Rust / produced from the same OpenAPI contract and native bridge.
+  - title: Storyboarding API
+    details: Layers / sprites / commands / animations / scenes / nodes / cameras / keyframes / loops / triggers / beatmaps / and much more.
+  - title: Browser support
+    details: The JS/TS SDK is based on WASM and can be used in browser environments.
+  - title: 2D and 3D
+    details: All layers, sprites, scenes, nodes, commands etc. supports both 2D and 3D capabilities.
+  - title: Pipelines & operations
+    details: Runtime operations / generators / importers / exporters / storyboard to video / transactional error-handling / etc.
+  - title: Image processing
+    details: Manipulate and generate bitmaps with various effects such as masks, filters, patterns and transforms.
+  - title: Super Fast
+    details: Communicates with the native bridge for bare metal performance to speed up operations.
+  - title: Diagnostics & optimization
+    details: Insightful diagnostics such as overlapped commands, out-of-bounds sprites, and various optimization utilities.
 ---
