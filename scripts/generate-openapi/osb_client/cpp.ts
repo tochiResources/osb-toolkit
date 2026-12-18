@@ -2024,6 +2024,9 @@ function cppPositionalOverloads(
     const decls: string[] = [];
     const defs: string[] = [];
     for (const set of overloadSets(op, option)) {
+      // C++ has no trailing options parameter: the extra fields (`lockedAxes`, ...)
+      // are set through the options struct, so the rest form would repeat the last set.
+      if (set.rest) continue;
       const params = set
         .map(param => `${lookup.get(param.fields[0]!)!.type} ${cppIdentifier(snake(param.name))}`)
         .join(', ');

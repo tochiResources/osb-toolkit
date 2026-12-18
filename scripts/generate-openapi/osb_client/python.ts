@@ -924,7 +924,7 @@ function emitPython(contract: Contract): void {
           body = `        handle = self._api.${name}(${call})\n        return self._create_animation_client(handle.layer, handle.sprite)`;
         } else if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_sample_client(handle.layer, handle.sample)`;
-        } else if (isLayer && op.name === 'createGroup') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'groupObject') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_group_client(handle.layer)`;
         } else if (isSample && op.name === 'create') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_sample_client(handle.layer, handle.sample)`;

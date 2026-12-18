@@ -169,7 +169,7 @@ const modelRules: [RegExp, Category][] = [
   ],
   [/^Subdivision/, 'subdivision'],
   [/^Loop/, 'loops'],
-  [/^Text|^Glyph|^PlacedGlyph|^LayerTextCreateRequest/, 'text'],
+  [/^Text|^Glyph|^PlacedGlyph|^Layer(?:[23]d)?TextCreateRequest/, 'text'],
   [/^(?:Diagnostic|Diagnose)/, 'diagnostics'],
   [/^(?:Parse|ObjParse|ImportOsb)/, 'parsing'],
   [/^(?:ExportOsu|OszImport|OszExport|ExportOsb|ExportSettings|ExportStoryboard)/, 'io'],

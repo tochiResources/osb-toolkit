@@ -843,7 +843,7 @@ function emitCSharp(contract: Contract): void {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
-        } else if (isLayer && op.name === 'createGroup') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'groupObject') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
         } else if (tag === 'Generator' && info.kind === 'groupClient') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;

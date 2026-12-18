@@ -396,6 +396,8 @@ export function sceneValueFactoryTag(op: Operation): string | undefined {
 export function layerValueFactoryTag(op: Operation): string | undefined {
   if (op.tag !== 'Layer2d' && op.tag !== 'Layer3d') return undefined;
   const suffix = op.tag === 'Layer2d' ? '2d' : '3d';
+  // A text is a node holding one sprite child per unit.
+  if (op.name === 'createText') return `Node${suffix}`;
   const match = /^(?:create|get)(Sprite|Animation|Line|LineEx|Triangle|Mesh)$/.exec(op.name);
   if (!match) return undefined;
   const kind = match[1] === 'LineEx' ? 'Line' : match[1];
@@ -932,7 +934,9 @@ export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (layerBound && (op.name === 'createSample' || op.name === 'getSample'))
     return { kind: 'sample' };
   if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
-  if (layerBound && op.name === 'createGroup') return { kind: 'groupObject' };
+  // A created text is a group of unit sprites: callers get the group object back.
+  if (layerBound && (op.name === 'createGroup' || op.name === 'createText'))
+    return { kind: 'groupObject' };
   if (tag === 'Generator' && op.name === 'createAudio') return { kind: 'audioClient' };
   if (!op.result) return { kind: 'void' };
   if (op.resultArray) return { kind: 'raw', raw: op.result, array: true };
@@ -1015,6 +1019,8 @@ export function optionsDescription(option: OptionModel): string {
 /** The friendly positional order for the most-used options. */
 const preferredOrder: Record<string, string[]> = {
   LayerTextCreateRequest: ['text', 'position', 'unit', 'style'],
+  Layer2dTextCreateRequest: ['text', 'position', 'unit', 'style'],
+  Layer3dTextCreateRequest: ['text', 'position', 'unit', 'style'],
   TextMeasureRequest: ['text', 'style'],
   TextRenderRequest: ['text', 'output', 'style'],
   TextUnitsRequest: ['text', 'directory', 'unit', 'style'],
@@ -1244,8 +1250,13 @@ export interface OverloadParam {
   fields: string[];
 }
 
+/**
+ * Request bodies of storyboard commands: typed node commands, the generic `command`
+ * operations (sprite, group, node), object fade/color/additive, orientation and the
+ * `Command.create*` factories.
+ */
 const commandRequestPattern =
-  /^(?:Node|Object)[23]d(?:Scalar|Vector|Parameter|Toggle)CommandRequest$|^Object[23]d(?:Fade|Color)Request$|^Command(?:Scalar|Vector|Color|Parameter)?CreateRequest$/;
+  /^(?:Node|Object)[23]d(?:Scalar|Vector|Parameter|Toggle)?CommandRequest$|^Object[23]d(?:Fade|Color|Additive)Request$|^Node[23]dOrientationRequest$|^(?:Group)?CommandRequest$|^Command(?:Scalar|Vector|Color|Parameter)?CreateRequest$/;
 
 const commandValueNameTable: Record<string, string> = {
   move: 'position',
@@ -1268,6 +1279,7 @@ const commandValueNameTable: Record<string, string> = {
   fade: 'fade',
   color: 'color',
   colorHsb: 'color',
+  orientation: 'orientation',
 };
 
 /**
@@ -1301,29 +1313,54 @@ export function overloadSets(op: Operation, option: OptionModel): OverloadSet[] 
     };
     const time = param('time', 'startTime', ['endTime']);
     const span = [param('startTime', 'startTime'), param('endTime', 'endTime')];
-    // `Command.createCommand` takes the command kind first.
+    // Generic `command` operations and `Command.createCommand` take the command kind first.
     const lead = byName.has('kind') ? [param('kind', 'kind')] : [];
+    const used = new Set(['kind', 'easing', 'startTime', 'endTime']);
+    // Toggles (flipH, flipV, additive) only take a time or a span, like OsbSprite's
+    // `Additive(time)` / `Additive(startTime, endTime)`; their other fields stay in options.
+    // A parameter command's value is its parameter; a generic command (with a kind)
+    // takes start/end values and keeps `parameter` in its options.
+    const valueField =
+      byName.has('parameter') && !byName.has('kind')
+        ? 'parameter'
+        : byName.has('start')
+          ? 'start'
+          : null;
     const sets = ((): OverloadSet[] => {
-      if (!byName.has('start') && !byName.has('parameter')) return [[time], span];
-      const easing = param('easing', 'easing');
-      if (byName.has('parameter')) {
-        const parameter = param('parameter', 'parameter');
+      if (!valueField) return [[time], span];
+      const easing = byName.has('easing') ? [param('easing', 'easing')] : [];
+      if (valueField !== 'start') {
+        // One value for the whole span (parameter, additive): OsbSprite's `Parameter`.
+        used.add(valueField);
+        const value = param(valueField, valueField);
         return [
-          [time, parameter],
-          [...span, parameter],
-          [easing, ...span, parameter],
+          [time, value],
+          [...span, value],
+          ...(easing.length ? [[...easing, ...span, value]] : []),
         ];
       }
+      used.add('start').add('end');
       const command = op.name.replace(/^create(?=[A-Z])/, '');
       const names = commandValueNames(command.charAt(0).toLowerCase() + command.slice(1));
       const values = [param(names.start, 'start'), param(names.end, 'end')];
       return [
         [time, param(names.single, 'start', ['end'])],
         [...span, ...values],
-        [easing, ...span, ...values],
+        ...(easing.length ? [[...easing, ...span, ...values]] : []),
       ];
     })();
-    return sets.map(set => [...lead, ...set]);
+    // Fields no positional parameter covers (`parameter` on a generic command, an
+    // orientation's `lockedAxes`) go in a trailing options parameter on every overload.
+    const rest = option.properties.filter(
+      property => ['parameter', 'lockedAxes'].includes(property.name) && !used.has(property.name)
+    );
+    const full: OverloadSet[] = sets.map(set => [...lead, ...set]);
+    if (rest.length) {
+      const withRest: OverloadSet = [...full[full.length - 1]];
+      withRest.rest = rest;
+      full.push(withRest);
+    }
+    return full;
   }
   const order = orderedProperties(option);
   const requiredCount = order.filter(property => property.required).length;

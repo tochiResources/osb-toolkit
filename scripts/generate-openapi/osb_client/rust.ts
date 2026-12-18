@@ -193,6 +193,13 @@ function rustResultBody(
   if (info.kind === 'void') {
     return [`${indent}let _ = ${call('serde_json::Value')}?;`, `${indent}Ok(())`].join('\n');
   }
+  // A created group (or text) comes back as its layer handle, wrapped into a group client.
+  if (info.kind === 'groupObject') {
+    return [
+      `${indent}let handle = ${call('models::LayerHandle')}?;`,
+      `${indent}Ok(Group { sb: &mut *self.sb, handle })`,
+    ].join('\n');
+  }
   if (
     info.kind === 'raw' ||
     info.kind === 'point' ||
@@ -1338,15 +1345,24 @@ export function emitRustOsbClient(): void {
         ? `/// ${option.description.replace(/\s+/g, ' ').trim()}\n`
         : '';
       const required = orderedProperties(option).filter(property => property.required);
-      const hasOptional = required.length < option.properties.length;
+      // Instant-command fields (`endTime`, `end`) are set explicitly, so they do not
+      // count as optional fields left to `Default`.
+      const filled = new Set(instantCommandFields(option).map(([target]) => target));
+      const hasOptional =
+        option.properties.filter(property => !property.required && !filled.has(property.name))
+          .length > 0;
       const params = required
         .map(property => `${snake(property.name)}: ${rustTypeName(property)}`)
         .join(', ');
+      // Numbers and the math models are `Copy`; clone everything else.
+      const copyType =
+        /^(?:f64|f32|i32|i64|u32|usize|bool|models::(?:Vector[234]|Color4|Quaternion|Box2))$/;
       const instant = instantCommandFields(option)
-        .map(
-          ([target, source]) =>
-            `                ${snake(target)}: Some(${snake(source)}.clone()),\n`
-        )
+        .map(([target, source]) => {
+          const sourceProperty = option.properties.find(property => property.name === source);
+          const copy = sourceProperty && copyType.test(rustTypeName(sourceProperty));
+          return `                ${snake(target)}: Some(${snake(source)}${copy ? '' : '.clone()'}),\n`;
+        })
         .join('');
       const body =
         required.length === 0

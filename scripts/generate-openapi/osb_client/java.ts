@@ -918,7 +918,7 @@ function emitJava(contract: Contract): void {
       }
       if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') models.add('SampleHandle');
       if (isSample && op.name === 'create') models.add('SampleHandle');
-      if (isLayer && op.name === 'createGroup') models.add('LayerHandle');
+      if (isLayer && osbClientResultInfo(tag, op).kind === 'groupObject') models.add('LayerHandle');
       if (tag === 'Generator' && (op.name === 'getLayer' || op.name === 'createGroup')) {
         models.add('LayerHandle');
       }
@@ -966,7 +966,7 @@ function emitJava(contract: Contract): void {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        Handle handle = ${apiField}.${apiMethod}(${call});\n        return createAnimationClient(handle.getLayer(), handle.getSprite());\n    }`;
         } else if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        SampleHandle handle = ${apiField}.${apiMethod}(${call});\n        return createSampleClient(handle.getLayer(), handle.getSample());\n    }`;
-        } else if (isLayer && op.name === 'createGroup') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'groupObject') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        LayerHandle handle = ${apiField}.${apiMethod}(${call});\n        return createGroupClient(handle.getLayer());\n    }`;
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        SampleHandle handle = ${apiField}.${apiMethod}(${call});\n        return createSampleClient(handle.getLayer(), handle.getSample());\n    }`;
