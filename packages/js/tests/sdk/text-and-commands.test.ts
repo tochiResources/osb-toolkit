@@ -44,6 +44,34 @@ describe('storyboard texts', () => {
   });
 });
 
+describe('layer objects', () => {
+  it('writes Layer2d and Layer3d objects and their commands to the storyboard', async () => {
+    const layers = await createStoryboard(async generator => {
+      await generator.configureContext(null, { mapsetPath: mapset });
+      const layer = await generator.getLayer2d('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png');
+      await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 50 });
+      await sprite.fade(0, 500, 0, 1);
+      const text = await layer.createText('ab', { x: 100, y: 100 }, TextUnit.Letter, { size: 16 });
+      await text.move(1000, 2000, { x: 100, y: 100 }, { x: 300, y: 100 });
+      const layer3d = await generator.getLayer3d('Overlay');
+      const sprite3d = await layer3d.createSprite('sb/dot.png');
+      await sprite3d.move(0, 1000, { x: 0, y: 0, z: 0 }, { x: 50, y: 0, z: 0 });
+      return (await generator.storyboard()).layers;
+    });
+    const sprites = (osbLayer: string) =>
+      layers.filter(layer => layer.osbLayer === osbLayer).flatMap(layer => layer.sprites);
+    const foreground = sprites('Foreground');
+    expect(foreground).toHaveLength(3);
+    const move = foreground[0]!.commands.find(command => command.kind === 'move');
+    expect(move).toMatchObject({ startTime: 0, endTime: 1000, easing: 'OutQuad' });
+    expect(foreground.slice(1).every(sprite => sprite.texturePath.startsWith('sb/text/'))).toBe(
+      true
+    );
+    expect(sprites('Overlay')).toHaveLength(1);
+  });
+});
+
 describe('command forms', () => {
   it('writes instant, span and eased commands with OsbEasing.None by default', async () => {
     const commands = await createStoryboard(async generator => {

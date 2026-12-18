@@ -535,6 +535,16 @@ int main() {
     if (optimized.at("stats").at("deduplicated").number() != 1) {
         return fail("client optimize");
     }
+    const std::string osb_text =
+        "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n";
+    osbtk::osb_client::OptimizeRequestOptions flags;
+    flags.deduplicate = true;
+    osbtk::sdk::Json positional = osbtk::osb_client::Optimize::optimize_osb(osb_text, flags);
+    osbtk::sdk::Json plain = osbtk::osb_client::Optimize::optimize_osb(osb_text);
+    if (positional.at("stats").at("deduplicated").number() != 1 ||
+        plain.at("stats").at("deduplicated").number() != 0) {
+        return fail("client positional optimize");
+    }
 
     osbtk::sdk::Json scaled = osbtk::osb_client::Helpers::call(
         {"keyframe.scaleKeyframes",
