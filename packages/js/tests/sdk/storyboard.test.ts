@@ -228,11 +228,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       endTime: 100,
       timeStep: 100,
     });
-    const move = resolved[0]?.commands.find(command => command.kind === 'move');
-    const start = (move?.start as { value?: { x: number } } | undefined)?.value;
-    const end = (move?.end as { value?: { x: number } } | undefined)?.value;
-    expect(start?.x).toBeCloseTo(0, 6);
-    expect(end?.x).toBeCloseTo(100, 6);
+    // Only x changes, so the bake writes a moveX.
+    const move = resolved[0]?.commands.find(command => command.kind === 'moveX');
+    expect((move?.start as { value?: number } | undefined)?.value).toBeCloseTo(0, 6);
+    expect((move?.end as { value?: number } | undefined)?.value).toBeCloseTo(100, 6);
     const fade = resolved[0]?.commands.find(command => command.kind === 'fade');
     expect((fade?.start as { value?: number } | undefined)?.value).toBeCloseTo(1, 6);
     const color = resolved[0]?.commands.find(command => command.kind === 'color');

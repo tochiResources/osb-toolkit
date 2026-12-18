@@ -37,7 +37,7 @@ describe('storyboard texts', () => {
       const layer = await generator.getLayer2d('Foreground');
       const text = await layer.createText('ab', { x: 100, y: 100 }, TextUnit.Letter, { size: 16 });
       const child = await text.getChild(1);
-      return [text.value.children.length, child.value.sprite?.texturePath];
+      return [text.value.children?.length, child.value.sprite?.texturePath];
     });
     expect(units[0]).toBe(2);
     expect(units[1]).toMatch(/^sb\/text\/text-/);

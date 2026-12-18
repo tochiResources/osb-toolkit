@@ -248,9 +248,10 @@ class SdkTestsHelpers(unittest.TestCase):
             scene, {"startTime": 0.0, "endTime": 100.0, "timeStep": 100.0}
         )
         commands = resolved[0]["commands"]
-        move = next(command for command in commands if command["kind"] == "move")
-        self.assertAlmostEqual(move["start"]["value"]["x"], 0.0, 6)
-        self.assertAlmostEqual(move["end"]["value"]["x"], 100.0, 6)
+        # Only x changes, so the bake writes a moveX.
+        move = next(command for command in commands if command["kind"] == "moveX")
+        self.assertAlmostEqual(move["start"]["value"], 0.0, 6)
+        self.assertAlmostEqual(move["end"]["value"], 100.0, 6)
         fade = next(command for command in commands if command["kind"] == "fade")
         self.assertAlmostEqual(fade["start"]["value"], 1.0, 6)
 

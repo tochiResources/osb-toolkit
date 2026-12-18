@@ -241,14 +241,16 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     // Translating the root cascades into the nested leaf.
     const moved = await client.helpers.scene2d.translate(scene, [10, 20]);
     const after = await client.helpers.scene2d.resolve(moved);
-    const move = after[0]?.commands.find(c => c.kind === 'move');
-    expect(move).toBeTruthy();
-    if (!move) {
-      throw new Error('expected a move command');
-    }
-    const start = (move.start as { value?: { x: number; y: number } }).value;
-    expect(start?.x).toBeCloseTo(10, 6);
-    expect(start?.y).toBeCloseTo(20, 6);
+    // Only x changes, so the bake writes a moveX plus an instant moveY.
+    const first = (kind: string) => {
+      const command = after[0]?.commands.find(c => c.kind === kind);
+      if (!command) {
+        throw new Error(`expected a ${kind} command`);
+      }
+      return (command.start as { value?: number }).value;
+    };
+    expect(first('moveX')).toBeCloseTo(10, 6);
+    expect(first('moveY')).toBeCloseTo(20, 6);
 
     // A hierarchical timeline flushes its children too.
     const clip = (start: number): TimelineClipItem => ({
