@@ -128,6 +128,14 @@ pub struct Object3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub has3d: Option<Option<bool>>,
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    #[serde(
+        rename = "id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub id: Option<Option<i64>>,
     /// The node's zero-based index among its parent's children (`0` for a root node).
     #[serde(rename = "index")]
     pub index: i32,
@@ -364,6 +372,7 @@ impl Object3d {
             frame_delay: None,
             frames: None,
             has3d: None,
+            id: None,
             index,
             inherits_color: None,
             inherits_opacity: None,

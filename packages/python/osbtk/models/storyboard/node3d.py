@@ -57,6 +57,7 @@ class Node3d(BaseModel):
     frame_delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay between animation frames, in milliseconds.", alias="frameDelay")
     frames: Optional[List[StrictStr]] = Field(default=None, description="Animation frame paths (empty = a still sprite).")
     has3d: Optional[StrictBool] = Field(default=None, description="Whether this node carries 3D content.")
+    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's opacity.", alias="inheritsOpacity")
@@ -96,7 +97,7 @@ class Node3d(BaseModel):
     was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
+    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -339,6 +340,11 @@ class Node3d(BaseModel):
         if self.has3d is None and "has3d" in self.model_fields_set:
             _dict['has3d'] = None
 
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
         if self.inherits_color is None and "inherits_color" in self.model_fields_set:
@@ -464,6 +470,7 @@ class Node3d(BaseModel):
             "frameDelay": obj.get("frameDelay"),
             "frames": obj.get("frames"),
             "has3d": obj.get("has3d"),
+            "id": obj.get("id"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),

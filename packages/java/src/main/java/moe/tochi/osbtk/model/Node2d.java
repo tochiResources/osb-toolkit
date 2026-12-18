@@ -66,6 +66,11 @@ public class Node2d {
   @javax.annotation.Nullable
   private List<Node2d> children = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nullable
+  private Long id;
+
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
@@ -153,6 +158,26 @@ public class Node2d {
 
   public void setChildren(@javax.annotation.Nullable List<Node2d> children) {
     this.children = children;
+  }
+
+
+  public Node2d id(@javax.annotation.Nullable Long id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+   * minimum: 0
+   * @return id
+   */
+  @javax.annotation.Nullable
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(@javax.annotation.Nullable Long id) {
+    this.id = id;
   }
 
 
@@ -388,6 +413,7 @@ public class Node2d {
     }
     Node2d node2d = (Node2d) o;
     return Objects.equals(this.children, node2d.children) &&
+        Objects.equals(this.id, node2d.id) &&
         Objects.equals(this.index, node2d.index) &&
         Objects.equals(this.inheritsColor, node2d.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, node2d.inheritsOpacity) &&
@@ -408,7 +434,7 @@ public class Node2d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, index, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, sprite, timeline, transform, triangle);
+    return Objects.hash(children, id, index, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, sprite, timeline, transform, triangle);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -423,6 +449,7 @@ public class Node2d {
     StringBuilder sb = new StringBuilder();
     sb.append("class Node2d {\n");
     sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
@@ -453,7 +480,7 @@ public class Node2d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));

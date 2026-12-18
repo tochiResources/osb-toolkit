@@ -12929,6 +12929,15 @@
             },
             "type": "array"
           },
+          "id": {
+            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "index": {
             "default": 0,
             "description": "The node's zero-based index among its parent's children (`0` for a root node).",
@@ -13959,6 +13968,15 @@
             "description": "Whether this node carries 3D content.",
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
               "null"
             ]
           },

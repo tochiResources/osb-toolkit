@@ -1152,6 +1152,8 @@ struct Triangle2dModel {
 struct Node2dModel {
     /// Child nodes.
     std::optional<std::vector<Node2dModel>> children;
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether children inherit this node's tint.
@@ -1274,6 +1276,8 @@ struct Node3dModel {
     std::optional<std::vector<std::string>> frames;
     /// Whether this node carries 3D content.
     std::optional<bool> has3d;
+    /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+    std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether the node inherits its parent's tint.

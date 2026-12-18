@@ -50,6 +50,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Object2d" /> class.
         /// </summary>
         /// <param name="children">Child nodes..</param>
+        /// <param name="id">The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing..</param>
         /// <param name="inheritsColor">Whether children inherit this node&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether children inherit this node&#39;s opacity..</param>
         /// <param name="inheritsTransform">Whether children inherit this node&#39;s transform..</param>
@@ -61,9 +62,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="transform">The node&#39;s static transform channels..</param>
         /// <param name="triangle">A triangle leaf; absent for other node kinds..</param>
-        public Object2d(List<Node2d> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
+        public Object2d(List<Node2d> children = default, long? id = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
         {
             this.Children = children;
+            this.Id = id;
             this.InheritsColor = inheritsColor;
             this.InheritsOpacity = inheritsOpacity;
             this.InheritsTransform = inheritsTransform;
@@ -83,6 +85,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Child nodes.</value>
         [DataMember(Name = "children", EmitDefaultValue = false)]
         public List<Node2d> Children { get; set; }
+
+        /// <summary>
+        /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+        /// </summary>
+        /// <value>The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.</value>
+        [DataMember(Name = "id", EmitDefaultValue = true)]
+        public long? Id { get; set; }
 
         /// <summary>
         /// The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
@@ -178,6 +187,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Object2d {\n");
             sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
             sb.Append("  InheritsOpacity: ").Append(InheritsOpacity).Append("\n");
@@ -210,6 +220,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Id (long?) minimum
+            if (this.Id < (long?)0)
+            {
+                yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
+            }
+
             // Index (int) minimum
             if (this.Index < (int)0)
             {

@@ -184,6 +184,12 @@ export interface Object3d {
      */
     has3d?: boolean | null;
     /**
+     * The id a live runtime gives an object it stores (layer objects, created
+     * values and their children). Operations on a value with an id update and
+     * read the stored object, so the value never needs refreshing.
+     */
+    id?: number | null;
+    /**
      * The node's zero-based index among its parent's children (`0` for a root node).
      */
     readonly index: number;
@@ -385,6 +391,7 @@ export function Object3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] == null ? undefined : json['frames'],
         'has3d': json['has3d'] === undefined ? undefined : json['has3d'] === null ? null : json['has3d'],
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
@@ -462,6 +469,7 @@ export function Object3dToJSONTyped(value?: Omit<Object3d, 'index'> | null, igno
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
+        'id': value['id'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],

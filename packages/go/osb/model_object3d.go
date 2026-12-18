@@ -57,6 +57,8 @@ type Object3d struct {
 	Frames []string `json:"frames,omitempty"`
 	// Whether this node carries 3D content.
 	Has3d NullableBool `json:"has3d,omitempty"`
+	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+	Id NullableInt64 `json:"id,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
 	Index int32 `json:"index"`
 	// Whether the node inherits its parent's tint.
@@ -853,6 +855,49 @@ func (o *Object3d) SetHas3dNil() {
 // UnsetHas3d ensures that no value is present for Has3d, not even an explicit nil
 func (o *Object3d) UnsetHas3d() {
 	o.Has3d.Unset()
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Object3d) GetId() int64 {
+	if o == nil || IsNil(o.Id.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Object3d) GetIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *Object3d) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *Object3d) SetId(v int64) {
+	o.Id.Set(&v)
+}
+
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *Object3d) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *Object3d) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -2367,6 +2412,9 @@ func (o Object3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Has3d.IsSet() {
 		toSerialize["has3d"] = o.Has3d.Get()
+	}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	toSerialize["index"] = o.Index
 	if o.InheritsColor.IsSet() {

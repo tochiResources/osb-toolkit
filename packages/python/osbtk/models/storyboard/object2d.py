@@ -37,6 +37,7 @@ class Object2d(BaseModel):
     The base wire value for every 2D scene object.
     """ # noqa: E501
     children: Optional[List[Node2d]] = Field(default=None, description="Child nodes.")
+    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's opacity.", alias="inheritsOpacity")
@@ -49,7 +50,7 @@ class Object2d(BaseModel):
     timeline: Optional[TransformTimeline2d] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2d] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2d] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["children", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["children", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +117,11 @@ class Object2d(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of triangle
         if self.triangle:
             _dict['triangle'] = self.triangle.to_dict()
+        # set to None if id (nullable) is None
+        # and model_fields_set contains the field
+        if self.id is None and "id" in self.model_fields_set:
+            _dict['id'] = None
+
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
         if self.inherits_color is None and "inherits_color" in self.model_fields_set:
@@ -184,6 +190,7 @@ class Object2d(BaseModel):
 
         _obj = cls.model_validate({
             "children": [Node2d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "id": obj.get("id"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),

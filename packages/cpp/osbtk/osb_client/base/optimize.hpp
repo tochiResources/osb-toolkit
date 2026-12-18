@@ -23,6 +23,12 @@ public:
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
     static Json optimize_osb(const OptimizeRequestOptions& options);
 
+    /// Optimize .osb storyboard text and return the rewritten text with statistics.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json optimize_osb(T&& value);
+
+    /// Optimize .osb storyboard text and return the rewritten text with statistics.
+    static Json optimize_osb(std::string text, OptimizeRequestOptions positional_options);
+
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
     static Json optimize_osu(const OptimizeOsuOptions& options);
 

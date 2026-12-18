@@ -19,6 +19,17 @@ inline Json OptimizeBase::optimize_osb(const OptimizeRequestOptions& options) {
     return impl().optimize_osb_with_options(options.text, optimize);
 }
 
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json OptimizeBase::optimize_osb(T&& value) {
+    OptimizeRequestOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return OptimizeBase::optimize_osb(positional_options);
+}
+
+inline Json OptimizeBase::optimize_osb(std::string text, OptimizeRequestOptions positional_options) {
+    positional_options.text = text;
+    return OptimizeBase::optimize_osb(positional_options);
+}
+
 inline Json OptimizeBase::optimize_osu(const OptimizeOsuOptions& options) {
     return impl().optimize_osu(options.text);
 }

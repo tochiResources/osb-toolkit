@@ -159,6 +159,11 @@ public class Object3d {
   @javax.annotation.Nullable
   private Boolean has3d;
 
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nullable
+  private Long id;
+
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
@@ -759,6 +764,26 @@ public class Object3d {
 
   public void setHas3d(@javax.annotation.Nullable Boolean has3d) {
     this.has3d = has3d;
+  }
+
+
+  public Object3d id(@javax.annotation.Nullable Long id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+   * minimum: 0
+   * @return id
+   */
+  @javax.annotation.Nullable
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(@javax.annotation.Nullable Long id) {
+    this.id = id;
   }
 
 
@@ -1669,6 +1694,7 @@ public class Object3d {
         Objects.equals(this.frameDelay, object3d.frameDelay) &&
         Objects.equals(this.frames, object3d.frames) &&
         Objects.equals(this.has3d, object3d.has3d) &&
+        Objects.equals(this.id, object3d.id) &&
         Objects.equals(this.index, object3d.index) &&
         Objects.equals(this.inheritsColor, object3d.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, object3d.inheritsOpacity) &&
@@ -1716,7 +1742,7 @@ public class Object3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
+    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, id, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1748,6 +1774,7 @@ public class Object3d {
     sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
     sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
     sb.append("    has3d: ").append(toIndentedString(has3d)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
@@ -1805,7 +1832,7 @@ public class Object3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));

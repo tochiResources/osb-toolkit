@@ -88,6 +88,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="frameDelay">Delay between animation frames, in milliseconds..</param>
         /// <param name="frames">Animation frame paths (empty &#x3D; a still sprite)..</param>
         /// <param name="has3d">Whether this node carries 3D content..</param>
+        /// <param name="id">The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing..</param>
         /// <param name="inheritsColor">Whether the node inherits its parent&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether the node inherits its parent&#39;s opacity..</param>
         /// <param name="inheritsRotation">Whether the node inherits its parent&#39;s rotation..</param>
@@ -126,7 +127,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="was3d">Whether this node was authored as 3D (used by sorter strategies)..</param>
         /// <param name="withinComposition">Whether this object belongs to a composition group..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Object3d(bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
+        public Object3d(bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, long? id = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
         {
             this.Additive = additive;
             this.BitmapSize = bitmapSize;
@@ -146,6 +147,7 @@ namespace tochiRes.osbTK.Model
             this.FrameDelay = frameDelay;
             this.Frames = frames;
             this.Has3d = has3d;
+            this.Id = id;
             this.InheritsColor = inheritsColor;
             this.InheritsOpacity = inheritsOpacity;
             this.InheritsRotation = inheritsRotation;
@@ -311,6 +313,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether this node carries 3D content.</value>
         [DataMember(Name = "has3d", EmitDefaultValue = true)]
         public bool? Has3d { get; set; }
+
+        /// <summary>
+        /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+        /// </summary>
+        /// <value>The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.</value>
+        [DataMember(Name = "id", EmitDefaultValue = true)]
+        public long? Id { get; set; }
 
         /// <summary>
         /// The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
@@ -591,6 +600,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  FrameDelay: ").Append(FrameDelay).Append("\n");
             sb.Append("  Frames: ").Append(Frames).Append("\n");
             sb.Append("  Has3d: ").Append(Has3d).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
             sb.Append("  InheritsOpacity: ").Append(InheritsOpacity).Append("\n");
@@ -650,6 +660,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Id (long?) minimum
+            if (this.Id < (long?)0)
+            {
+                yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
+            }
+
             // Index (int) minimum
             if (this.Index < (int)0)
             {

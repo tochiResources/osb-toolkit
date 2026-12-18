@@ -23,6 +23,8 @@ var _ MappedNullable = &Node2d{}
 type Node2d struct {
 	// Child nodes.
 	Children []Node2d `json:"children,omitempty"`
+	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
+	Id NullableInt64 `json:"id,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
 	Index int32 `json:"index"`
 	// Whether children inherit this node's tint.
@@ -99,6 +101,49 @@ func (o *Node2d) HasChildren() bool {
 // SetChildren gets a reference to the given []Node2d and assigns it to the Children field.
 func (o *Node2d) SetChildren(v []Node2d) {
 	o.Children = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2d) GetId() int64 {
+	if o == nil || IsNil(o.Id.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Id.Get()
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2d) GetIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Id.Get(), o.Id.IsSet()
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *Node2d) HasId() bool {
+	if o != nil && o.Id.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
+func (o *Node2d) SetId(v int64) {
+	o.Id.Set(&v)
+}
+
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *Node2d) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *Node2d) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -605,6 +650,9 @@ func (o Node2d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Children) {
 		toSerialize["children"] = o.Children
+	}
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()

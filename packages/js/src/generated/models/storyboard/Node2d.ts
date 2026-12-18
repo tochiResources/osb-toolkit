@@ -74,6 +74,12 @@ export interface Node2d {
      */
     children?: Array<Node2d>;
     /**
+     * The id a live runtime gives an object it stores (layer objects, created
+     * values and their children). Operations on a value with an id update and
+     * read the stored object, so the value never needs refreshing.
+     */
+    id?: number | null;
+    /**
      * The node's zero-based index among its parent's children (`0` for a root node).
      */
     readonly index: number;
@@ -150,6 +156,7 @@ export function Node2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
     return {
         
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
+        'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
@@ -183,6 +190,7 @@ export function Node2dToJSONTyped(value?: Omit<Node2d, 'index'> | null, ignoreDi
     return {
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
+        'id': value['id'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],
