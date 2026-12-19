@@ -28,7 +28,7 @@ class StorybrewScriptOptions(BaseModel):
     Options for [`storybrew`].
     """ # noqa: E501
     class_name: Optional[StrictStr] = Field(default=None, description="The entry class name (`OsbScript`).", alias="className")
-    include_source: Optional[StrictBool] = Field(default=None, description="Emit the editable source files (default `true`).", alias="includeSource")
+    include_source: Optional[StrictBool] = Field(default=None, description="Emit the editable source files into `scriptslibrary/` (default `true`).", alias="includeSource")
     namespace: Optional[StrictStr] = Field(default=None, description="The entry namespace (`StorybrewScripts`).")
     source_class_name: Optional[StrictStr] = Field(default=None, description="The source class name (`OsbScriptSource`).", alias="sourceClassName")
     source_namespace: Optional[StrictStr] = Field(default=None, description="The source namespace (`OsbScripts.Generated`).", alias="sourceNamespace")

@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;2&#x60;.
+    /// A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;1&#x60;.
     /// </summary>
     [DataContract(Name = "CubicBezierEasing")]
     public partial class CubicBezierEasing : IValidatableObject

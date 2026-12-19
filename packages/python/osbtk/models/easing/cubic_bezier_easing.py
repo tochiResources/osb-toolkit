@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class CubicBezierEasing(BaseModel):
     """
-    A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `2`.
+    A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `1`.
     """ # noqa: E501
     intensity: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="How strong the easing should be (`>1` strengthens the deviation from linear, `<1` relaxes it toward linear).")
     x1: Union[StrictFloat, StrictInt] = Field(description="The first control point's x coordinate.")

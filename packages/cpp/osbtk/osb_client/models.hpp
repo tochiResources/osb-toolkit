@@ -2342,7 +2342,7 @@ struct AeBrewScriptOptions {
 struct StorybrewScriptOptions {
     /// The entry class name (`OsbScript`).
     std::optional<std::string> class_name;
-    /// Emit the editable source files (default `true`).
+    /// Emit the editable source files into `scriptslibrary/` (default `true`).
     std::optional<bool> include_source;
     /// The entry namespace (`StorybrewScripts`).
     std::optional<std::string> namespace_;

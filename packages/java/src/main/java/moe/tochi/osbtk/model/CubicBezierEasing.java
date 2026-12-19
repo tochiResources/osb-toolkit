@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;2&#x60;.
+ * A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from &#x60;(0, 0)&#x60; to &#x60;(1, 1)&#x60; through control points &#x60;(x1, y1)&#x60; and &#x60;(x2, y2)&#x60;. &#x60;intensity&#x60; warps the curve&#39;s timing while keeping both endpoints fixed; the default is &#x60;1&#x60;.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class CubicBezierEasing {

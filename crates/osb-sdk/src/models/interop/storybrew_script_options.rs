@@ -22,7 +22,7 @@ pub struct StorybrewScriptOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub class_name: Option<Option<String>>,
-    /// Emit the editable source files (default `true`).
+    /// Emit the editable source files into `scriptslibrary/` (default `true`).
     #[serde(
         rename = "includeSource",
         default,

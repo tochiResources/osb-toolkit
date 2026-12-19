@@ -279,14 +279,22 @@ fn emit_commands(sprite: &OsbSprite, name: &str, indent: &str) -> Vec<String> {
     out
 }
 
-fn layer_function(entry: &LayerEntry<'_>) -> Vec<String> {
+fn layer_function(entry: &LayerEntry<'_>, target: Target) -> Vec<String> {
     let identifier = &entry.identifier;
     let layer = entry.layer;
     let osb_layer = layer.osb_layer.name();
-    let get_layer = format!(
-        "    var layer = generator.GetLayer({}, OsbLayer.{osb_layer});",
-        string_literal(osb_layer)
-    );
+    // storybrew scripts only name a layer (its osu! layer is picked in the
+    // editor's layer list), so the name carries the osu! layer there.
+    let get_layer = match target {
+        Target::Storybrew => format!(
+            "    var layer = generator.GetLayer({});",
+            string_literal(osb_layer)
+        ),
+        Target::AeBrew => format!(
+            "    var layer = generator.GetLayer({}, OsbLayer.{osb_layer});",
+            string_literal(osb_layer)
+        ),
+    };
     let mut lines = Vec::new();
     match &layer.object {
         BakedObject::Sample(sample) => {
@@ -414,7 +422,7 @@ fn source_files(
         lines.push("        }".into());
         lines.push(String::new());
         for layer in &composition.layers {
-            for line in layer_function(layer) {
+            for line in layer_function(layer, target) {
                 lines.push(if line.is_empty() {
                     String::new()
                 } else {
@@ -450,13 +458,16 @@ pub struct StorybrewScriptOptions {
     /// The source namespace (`OsbScripts.Generated`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_namespace: Option<String>,
-    /// Emit the editable source files (default `true`).
+    /// Emit the editable source files into `scriptslibrary/` (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub include_source: Option<bool>,
 }
 
 /// Emit a storybrew effect: the entry `StoryboardObjectGenerator` and the
-/// editable source it calls.
+/// editable source it calls, in `scriptslibrary/` (storybrew compiles every
+/// effect at the project root with all of that folder). storybrew scripts can't choose an osu! layer, so
+/// each object goes to a layer named after its osu! layer (`Background`,
+/// `Foreground`, ...), to be set to that osu! layer in storybrew's layer list.
 pub fn storybrew(objects: &[BakedLayer], options: &StorybrewScriptOptions) -> Vec<GeneratedFile> {
     let class_name = options.class_name.as_deref().unwrap_or("OsbScript");
     let namespace = options.namespace.as_deref().unwrap_or("StorybrewScripts");
@@ -481,7 +492,7 @@ pub fn storybrew(objects: &[BakedLayer], options: &StorybrewScriptOptions) -> Ve
             Target::Storybrew,
             source_namespace,
             source_class,
-            "",
+            "scriptslibrary/",
         ));
     }
     files

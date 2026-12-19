@@ -18,7 +18,7 @@ import { mapValues } from '../../runtime';
  * 
  * The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`
  * and `(x2, y2)`. `intensity` warps the curve's timing while keeping both
- * endpoints fixed; the default is `2`.
+ * endpoints fixed; the default is `1`.
  * @export
  * @interface CubicBezierEasing
  */

@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="StorybrewScriptOptions" /> class.
         /// </summary>
         /// <param name="className">The entry class name (&#x60;OsbScript&#x60;)..</param>
-        /// <param name="includeSource">Emit the editable source files (default &#x60;true&#x60;)..</param>
+        /// <param name="includeSource">Emit the editable source files into &#x60;scriptslibrary/&#x60; (default &#x60;true&#x60;)..</param>
         /// <param name="varNamespace">The entry namespace (&#x60;StorybrewScripts&#x60;)..</param>
         /// <param name="sourceClassName">The source class name (&#x60;OsbScriptSource&#x60;)..</param>
         /// <param name="sourceNamespace">The source namespace (&#x60;OsbScripts.Generated&#x60;)..</param>
@@ -59,9 +59,9 @@ namespace tochiRes.osbTK.Model
         public string ClassName { get; set; }
 
         /// <summary>
-        /// Emit the editable source files (default &#x60;true&#x60;).
+        /// Emit the editable source files into &#x60;scriptslibrary/&#x60; (default &#x60;true&#x60;).
         /// </summary>
-        /// <value>Emit the editable source files (default &#x60;true&#x60;).</value>
+        /// <value>Emit the editable source files into &#x60;scriptslibrary/&#x60; (default &#x60;true&#x60;).</value>
         [DataMember(Name = "includeSource", EmitDefaultValue = true)]
         public bool? IncludeSource { get; set; }
 

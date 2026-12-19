@@ -19,7 +19,7 @@ import (
 // checks if the CubicBezierEasing type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CubicBezierEasing{}
 
-// CubicBezierEasing A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `2`.
+// CubicBezierEasing A CSS-style cubic-bezier easing with an intensity about linear.  The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. `intensity` warps the curve's timing while keeping both endpoints fixed; the default is `1`.
 type CubicBezierEasing struct {
 	// How strong the easing should be (`>1` strengthens the deviation from linear, `<1` relaxes it toward linear).
 	Intensity *float64 `json:"intensity,omitempty"`

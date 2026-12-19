@@ -7274,7 +7274,7 @@
         "type": "object"
       },
       "CubicBezierEasing": {
-        "description": "A CSS-style cubic-bezier easing with an intensity about linear.\n\nThe curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`\nand `(x2, y2)`. `intensity` warps the curve's timing while keeping both\nendpoints fixed; the default is `2`.",
+        "description": "A CSS-style cubic-bezier easing with an intensity about linear.\n\nThe curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`\nand `(x2, y2)`. `intensity` warps the curve's timing while keeping both\nendpoints fixed; the default is `1`.",
         "properties": {
           "intensity": {
             "default": 1,
@@ -28987,7 +28987,7 @@
           },
           "includeSource": {
             "default": null,
-            "description": "Emit the editable source files (default `true`).",
+            "description": "Emit the editable source files into `scriptslibrary/` (default `true`).",
             "type": [
               "boolean",
               "null"

@@ -24,7 +24,7 @@ export interface StorybrewScriptOptions {
      */
     className?: string | null;
     /**
-     * Emit the editable source files (default `true`).
+     * Emit the editable source files into `scriptslibrary/` (default `true`).
      */
     includeSource?: boolean | null;
     /**

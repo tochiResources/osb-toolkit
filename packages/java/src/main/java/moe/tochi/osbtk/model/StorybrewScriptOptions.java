@@ -105,7 +105,7 @@ public class StorybrewScriptOptions {
   }
 
   /**
-   * Emit the editable source files (default &#x60;true&#x60;).
+   * Emit the editable source files into &#x60;scriptslibrary/&#x60; (default &#x60;true&#x60;).
    * @return includeSource
    */
   @javax.annotation.Nullable
