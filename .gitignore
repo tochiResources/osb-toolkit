@@ -8,6 +8,7 @@ target/
 Thumbs.db
 .vite/
 coverage/
+docs/.vitepress/cache/
 
 # Stray compiler artifacts
 *.obj

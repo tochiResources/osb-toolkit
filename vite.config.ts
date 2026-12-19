@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-import { DEFAULT_FMT_IGNORE_PATTERNS } from '@deltabox/toolchain';
+import { DEFAULT_FMT_IGNORE_PATTERNS, DEFAULT_LINT_IGNORE_PATTERNS } from '@deltabox/toolchain';
 import type { CiChangelogConfig, GitHubWorkflowSetting } from '@deltabox/toolchain';
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
@@ -50,6 +50,21 @@ export default defineConfig({
                 lint: {
                     vscode,
                     oxc: {
+                        // Generated SDK sources are checked by their compilers and
+                        // tests, not linted.
+                        ignorePatterns: [
+                            ...DEFAULT_LINT_IGNORE_PATTERNS,
+                            '**/generated/**',
+                            '**/.generated/**',
+                            'packages/js/src/generated/**',
+                            'packages/wasm/src/runtime/stateless/**',
+                            'packages/wasm/wasm/**',
+                            'packages/python/osbtk/client/**',
+                            'packages/python/osbtk/models/**',
+                            'packages/python/osbtk/api/**',
+                            'docs/examples/**',
+                            '**/.vitepress/cache/**',
+                        ],
                         rules: {
                             eqeqeq: 'allow',
                         }
