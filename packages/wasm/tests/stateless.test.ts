@@ -75,11 +75,11 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
     expect(summary.spriteCount).toBe(1);
   });
 
-  it('runs the AeToOsb port: live rows -> storyboard, plans, scripts and adapters', () => {
+  it('runs the After Effects interop: live rows -> storyboard, plans, scripts and adapters', () => {
     const fixture = (name: string) =>
       readFileSync(
         fileURLToPath(
-          new URL(`../../../crates/osb-native/tests/fixtures/aetoosb/${name}`, import.meta.url)
+          new URL(`../../../crates/osb-native/tests/fixtures/conformance/${name}`, import.meta.url)
         ),
         'utf8'
       );
@@ -99,8 +99,8 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
       files: { path: string; contents: string }[];
     };
     expect(scripts.files.map(file => file.path)).toEqual([
-      'AeToOsb.cs',
-      'AeToOsbSource.cs',
+      'OsbScript.cs',
+      'OsbScriptSource.cs',
       'compositions/Main.cs',
     ]);
 

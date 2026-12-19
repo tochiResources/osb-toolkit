@@ -1,20 +1,19 @@
-//! Parse the real AeToOsb test project, when it is present.
+//! Parse a real After Effects test project, when `OSB_AE_TEST_PROJECT` names one.
 
-use osb_parser_ae::{Bpc, Property};
+use osb_ae::{Bpc, Property};
 
 fn test_project() -> Option<std::path::PathBuf> {
-    let path = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../templates/after-effects/2026/AeToOsb/AeToOsb-Test-Project.aep");
+    let path = std::path::PathBuf::from(std::env::var_os("OSB_AE_TEST_PROJECT")?);
     path.exists().then_some(path)
 }
 
 #[test]
-fn parses_the_aetoosb_test_project() {
+fn parses_the_test_project() {
     let Some(path) = test_project() else {
         eprintln!("skipping: test project not present");
         return;
     };
-    let project = osb_parser_ae::open(&path).expect("parse project");
+    let project = osb_ae::open(&path).expect("parse project");
 
     assert_eq!(project.expression_engine, "javascript-1.0");
     assert_eq!(project.depth, Bpc::Eight);
@@ -69,7 +68,7 @@ fn parses_keyframes_from_the_test_project() {
         eprintln!("skipping: test project not present");
         return;
     };
-    let project = osb_parser_ae::open(&path).expect("parse project");
+    let project = osb_ae::open(&path).expect("parse project");
 
     let comp = project
         .compositions()
@@ -113,7 +112,7 @@ fn parses_layer_timing_from_the_test_project() {
         eprintln!("skipping: test project not present");
         return;
     };
-    let project = osb_parser_ae::open(&path).expect("parse project");
+    let project = osb_ae::open(&path).expect("parse project");
 
     let comp = project
         .compositions()

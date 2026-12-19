@@ -24,7 +24,7 @@ pub struct AeParseAepRequest {
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeParseLiveRequest {
-    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    /// The rows (from `Project.snapshotAe` or a live extraction).
     pub snapshot: AeLiveSnapshot,
 }
 

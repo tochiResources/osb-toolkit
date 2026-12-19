@@ -41,7 +41,7 @@ pub const OSB_LAYER_ORDER: [OsbLayer; 5] = [
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ImportPlanOptions {
-    /// The composition (base) name; `AeToOsb Import` by default.
+    /// The composition (base) name; `Storyboard Import` by default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub composition: Option<String>,
     /// The composition width; 854 by default.
@@ -190,7 +190,7 @@ pub fn base_name(mapset: &str, artist: Option<&str>, title: Option<&str>) -> Str
     ) {
         (Some(artist), Some(title)) => format!("{artist} - {title}"),
         _ if !cleaned.is_empty() => cleaned.to_string(),
-        _ => "AeToOsb Import".to_string(),
+        _ => "Storyboard Import".to_string(),
     };
     if id.is_empty() {
         artist_title
@@ -590,7 +590,7 @@ pub fn plan(storyboard: &Storyboard, options: &ImportPlanOptions) -> ImportPlan 
     let composition = options
         .composition
         .clone()
-        .unwrap_or_else(|| "AeToOsb Import".to_string());
+        .unwrap_or_else(|| "Storyboard Import".to_string());
     let kinds: Vec<(ImportLayerKind, OsbLayer)> = layers
         .iter()
         .map(|layer| (layer.kind, layer.osb_layer))
@@ -1101,7 +1101,7 @@ mod tests {
             "37292 Chata - Remind"
         );
         assert_eq!(base_name("beatmap-x", None, None), "beatmap-x");
-        assert_eq!(base_name("", None, None), "AeToOsb Import");
+        assert_eq!(base_name("", None, None), "Storyboard Import");
     }
 
     #[test]

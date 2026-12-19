@@ -2,8 +2,8 @@
 //!
 //! [`AeProject`] is the one After Effects model the toolkit works with. It is built
 //! either from a statically parsed `.aep`/`.aepx` file ([`AeProject::from_parsed`],
-//! via `osb-parser-ae`) or from the rows a live After Effects extraction writes
-//! (AeToOsb's `compositions`/`layers`/`keyframes` tables, [`AeLiveSnapshot`]).
+//! via `osb-ae`) or from the rows a live After Effects extraction writes
+//! (the `compositions`/`layers`/`keyframes` tables of a project database, [`AeLiveSnapshot`]).
 //! Both are normalized to the same units, so everything downstream
 //! (`ImportPlan.fromAeProject`) is source-agnostic:
 //!
@@ -34,7 +34,7 @@ pub enum AeItemKind {
     Footage,
 }
 
-/// An After Effects layer type (AeToOsb's `layer_type` values).
+/// An After Effects layer type (the `layer_type` values of a project database).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
 pub enum AeLayerType {
     /// A nested composition.
@@ -387,7 +387,7 @@ pub struct AeKeyframeRow {
     pub hold: bool,
 }
 
-/// The rows of a live After Effects extraction (AeToOsb's project store).
+/// The rows of a live After Effects extraction (a project database).
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeLiveSnapshot {
@@ -520,7 +520,7 @@ fn live_channels(rows: &[&AeKeyframeRow]) -> Vec<AeChannel> {
 }
 
 // ---------------------------------------------------------------------------
-// Static projects (`osb-parser-ae`)
+// Static projects (`osb-ae`)
 // ---------------------------------------------------------------------------
 
 /// How composition pixels map onto storyboard coordinates.
@@ -548,7 +548,7 @@ impl Field {
 
 impl AeProject {
     /// Normalize a statically parsed `.aep`/`.aepx` project.
-    pub fn from_parsed(project: &osb_parser_ae::Project) -> Self {
+    pub fn from_parsed(project: &osb_ae::Project) -> Self {
         let mut items = Vec::new();
         let mut sources: HashMap<u32, (String, AeItemKind, bool)> = HashMap::new();
         collect_sources(&project.root_folder, &mut sources);
@@ -556,27 +556,27 @@ impl AeProject {
         AeProject {
             expression_engine: project.expression_engine.clone(),
             bit_depth: match project.depth {
-                osb_parser_ae::Bpc::Eight => 8,
-                osb_parser_ae::Bpc::Sixteen => 16,
-                osb_parser_ae::Bpc::ThirtyTwo => 32,
+                osb_ae::Bpc::Eight => 8,
+                osb_ae::Bpc::Sixteen => 16,
+                osb_ae::Bpc::ThirtyTwo => 32,
             },
             items,
         }
     }
 }
 
-fn item_kind(item: &osb_parser_ae::Item) -> Option<AeItemKind> {
+fn item_kind(item: &osb_ae::Item) -> Option<AeItemKind> {
     match item.item_type {
-        osb_parser_ae::ItemType::Folder => Some(AeItemKind::Folder),
-        osb_parser_ae::ItemType::Composition => Some(AeItemKind::Composition),
-        osb_parser_ae::ItemType::Footage => Some(AeItemKind::Footage),
-        osb_parser_ae::ItemType::Unknown => None,
+        osb_ae::ItemType::Folder => Some(AeItemKind::Folder),
+        osb_ae::ItemType::Composition => Some(AeItemKind::Composition),
+        osb_ae::ItemType::Footage => Some(AeItemKind::Footage),
+        osb_ae::ItemType::Unknown => None,
     }
 }
 
-fn collect_sources(item: &osb_parser_ae::Item, out: &mut HashMap<u32, (String, AeItemKind, bool)>) {
+fn collect_sources(item: &osb_ae::Item, out: &mut HashMap<u32, (String, AeItemKind, bool)>) {
     if let Some(kind) = item_kind(item) {
-        let solid = item.footage_type == osb_parser_ae::FootageType::Solid;
+        let solid = item.footage_type == osb_ae::FootageType::Solid;
         out.insert(item.id, (item.name.clone(), kind, solid));
     }
     for child in &item.folder_contents {
@@ -585,7 +585,7 @@ fn collect_sources(item: &osb_parser_ae::Item, out: &mut HashMap<u32, (String, A
 }
 
 fn flatten(
-    item: &osb_parser_ae::Item,
+    item: &osb_ae::Item,
     parent: Option<u32>,
     sources: &HashMap<u32, (String, AeItemKind, bool)>,
     out: &mut Vec<AeItem>,
@@ -607,7 +607,7 @@ fn flatten(
             height: u32::from(height),
             frame_rate: item.footage_framerate,
             duration: item.footage_seconds * 1000.0,
-            solid: item.footage_type == osb_parser_ae::FootageType::Solid,
+            solid: item.footage_type == osb_ae::FootageType::Solid,
             layers: item
                 .composition_layers
                 .iter()
@@ -622,7 +622,7 @@ fn flatten(
 }
 
 fn static_layer(
-    layer: &osb_parser_ae::Layer,
+    layer: &osb_ae::Layer,
     field: Field,
     sources: &HashMap<u32, (String, AeItemKind, bool)>,
 ) -> AeLayer {
@@ -683,9 +683,9 @@ fn is_video(name: &str) -> bool {
 }
 
 fn find_property<'a>(
-    properties: &'a [osb_parser_ae::Property],
+    properties: &'a [osb_ae::Property],
     match_name: &str,
-) -> Option<&'a osb_parser_ae::Property> {
+) -> Option<&'a osb_ae::Property> {
     for property in properties {
         if property.match_name == match_name {
             return Some(property);
@@ -708,7 +708,7 @@ struct AxisMap<'a> {
 }
 
 fn transform_channels(
-    properties: &[osb_parser_ae::Property],
+    properties: &[osb_ae::Property],
     field: Field,
     to_ms: &dyn Fn(f64) -> f64,
 ) -> Vec<AeChannel> {
@@ -816,7 +816,7 @@ fn transform_channels(
 }
 
 fn stream_channel(
-    stream: &osb_parser_ae::Stream,
+    stream: &osb_ae::Stream,
     axis: &AxisMap<'_>,
     to_ms: &dyn Fn(f64) -> f64,
 ) -> Option<AeChannel> {
@@ -826,10 +826,10 @@ fn stream_channel(
             .enumerate()
             .map(|(index, key)| {
                 let value = (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0));
-                let hold = key.out_interpolation == osb_parser_ae::Interpolation::Hold;
+                let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
                 let bezier = keys
                     .get(index + 1)
-                    .filter(|_| key.out_interpolation == osb_parser_ae::Interpolation::Bezier)
+                    .filter(|_| key.out_interpolation == osb_ae::Interpolation::Bezier)
                     .and_then(|next| segment_bezier(key, next, axis.dimension, stream.spatial));
                 AeKeyframe {
                     time: to_ms(key.time_seconds),
@@ -865,8 +865,8 @@ fn stream_channel(
 /// The cubic-bezier ease of the segment `key -> next` from After Effects'
 /// speed/influence pairs, or `None` when it is linear.
 fn segment_bezier(
-    key: &osb_parser_ae::Keyframe,
-    next: &osb_parser_ae::Keyframe,
+    key: &osb_ae::Keyframe,
+    next: &osb_ae::Keyframe,
     dimension: usize,
     spatial: bool,
 ) -> Option<CubicBezierEasing> {

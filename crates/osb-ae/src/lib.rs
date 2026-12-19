@@ -8,8 +8,8 @@
 //! statically and cheaply.
 //!
 //! ```
-//! # fn main() -> Result<(), osb_parser_ae::AeError> {
-//! let project = osb_parser_ae::from_bytes(b"not a project").unwrap_err();
+//! # fn main() -> Result<(), osb_ae::AeError> {
+//! let project = osb_ae::from_bytes(b"not a project").unwrap_err();
 //! # let _ = project;
 //! # Ok(())
 //! # }

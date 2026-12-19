@@ -67,12 +67,14 @@ const NATIVE_TARGETS: NativeTarget[] = [
 
 const RUST_PUBLISH_ORDER = [
   'osb-core',
+  'osb-ae',
   'osb-runtime',
   'osb-media',
   'osb-image',
+  'osb-project',
+  'osb-scriptgen',
   'osb-api',
   'osb-image-gen',
-  'osb-parser-ae',
   'osb-native',
   'osb-sdk',
   'osb-wasm',

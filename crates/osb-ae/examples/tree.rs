@@ -1,15 +1,13 @@
 //! Print a project's item tree (folders + items).
 
-use osb_parser_ae::{Item, ItemType};
+use osb_ae::{Item, ItemType};
 
 fn main() {
     let path = std::env::args().nth(1).unwrap_or_else(|| {
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../templates/after-effects/2026/AeToOsb/AeToOsb-Test-Project.aep")
-            .to_string_lossy()
-            .into_owned()
+        std::env::var("OSB_AE_TEST_PROJECT")
+            .expect("pass a project path or set `OSB_AE_TEST_PROJECT`")
     });
-    let project = osb_parser_ae::open(&path).expect("parse");
+    let project = osb_ae::open(&path).expect("parse");
     for item in &project.root_folder.folder_contents {
         print_item(item, 0);
     }

@@ -16,8 +16,9 @@ segment.
 `crates/osb-runtime` owns the storyboard model: layers, sprites, animations,
 timelines, loops and triggers, 3D scene baking, and render-time sampling.
 `crates/osb-core` provides math, I/O and curve primitives. The capability crates
-add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`) and
-After Effects script parsing (`osb-parser-ae`).
+add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`),
+After Effects project parsing (`osb-ae`), project archives (`osb-project`) and
+storybrew/AeBrew script generation (`osb-scriptgen`).
 
 ## 3. Native bridge
 

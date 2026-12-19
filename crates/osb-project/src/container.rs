@@ -2,8 +2,7 @@
 //!
 //! `MAGIC | u32 LE index length | index JSON | payload`, gzipped. The payload is
 //! the concatenated file bytes; the index maps each entry to its offset and size.
-//! This is the byte format AeToOsb's `.aeosb` archives use, so existing archives
-//! keep opening.
+//! `.aeosb` project archives use this format.
 
 use std::io::{Read, Write};
 
@@ -193,7 +192,7 @@ mod tests {
     }
 
     #[test]
-    fn writes_the_aetoosb_header() {
+    fn writes_the_archive_header() {
         let raw = build(&[entry("a", b"xy")]);
         assert_eq!(&raw[..6], b"AEOSB\x01");
         let index_length = u32::from_le_bytes([raw[6], raw[7], raw[8], raw[9]]) as usize;

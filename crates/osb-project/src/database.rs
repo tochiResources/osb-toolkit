@@ -76,7 +76,7 @@ fn table_rows(
 
 /// Read the `compositions`, `layers` and `keyframes` rows of a project database.
 #[cfg(not(target_arch = "wasm32"))]
-pub fn read_snapshot(path: &Path) -> ProjectResult<AeLiveSnapshot> {
+pub fn read_ae_snapshot(path: &Path) -> ProjectResult<AeLiveSnapshot> {
     let connection =
         rusqlite::Connection::open_with_flags(path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)
             .map_err(|error| crate::ProjectError::Database(error.to_string()))?;
@@ -91,7 +91,7 @@ pub fn read_snapshot(path: &Path) -> ProjectResult<AeLiveSnapshot> {
 
 /// Read the `compositions`, `layers` and `keyframes` rows of a project database.
 #[cfg(target_arch = "wasm32")]
-pub fn read_snapshot(_path: &Path) -> ProjectResult<AeLiveSnapshot> {
+pub fn read_ae_snapshot(_path: &Path) -> ProjectResult<AeLiveSnapshot> {
     Err(crate::ProjectError::Database(
         "reading the project database needs a native build; read the rows on the host and use AfterEffects.parseLive".into(),
     ))
@@ -118,7 +118,7 @@ mod tests {
                 )
                 .unwrap();
         }
-        let snapshot = read_snapshot(&path).unwrap();
+        let snapshot = read_ae_snapshot(&path).unwrap();
         assert_eq!(snapshot.compositions[0].name, "Main");
         assert!(snapshot.layers[0].additive);
         assert_eq!(snapshot.layers[0].path.as_deref(), Some("assets/bg.png"));

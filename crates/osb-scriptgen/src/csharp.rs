@@ -241,6 +241,12 @@ fn emit_command(
 }
 
 fn emit_commands(sprite: &OsbSprite, name: &str, indent: &str) -> Vec<String> {
+    // `S` and `V` conflict in osu!: fall back to axis scales.
+    if sprite.has_scale_conflict() {
+        let mut resolved = sprite.clone();
+        resolved.resolve_scale_conflict();
+        return emit_commands(&resolved, name, indent);
+    }
     let mut out = Vec::new();
     for (kind, command) in ordered(sprite.commands()) {
         emit_command(kind, command, name, indent, &mut out);
@@ -432,16 +438,16 @@ fn source_files(
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct StorybrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub class_name: Option<String>,
     /// The entry namespace (`StorybrewScripts`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_class_name: Option<String>,
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_namespace: Option<String>,
     /// Emit the editable source files (default `true`).
@@ -452,16 +458,16 @@ pub struct StorybrewScriptOptions {
 /// Emit a storybrew effect: the entry `StoryboardObjectGenerator` and the
 /// editable source it calls.
 pub fn storybrew(objects: &[BakedLayer], options: &StorybrewScriptOptions) -> Vec<GeneratedFile> {
-    let class_name = options.class_name.as_deref().unwrap_or("AeToOsb");
+    let class_name = options.class_name.as_deref().unwrap_or("OsbScript");
     let namespace = options.namespace.as_deref().unwrap_or("StorybrewScripts");
     let source_class = options
         .source_class_name
         .as_deref()
-        .unwrap_or("AeToOsbSource");
+        .unwrap_or("OsbScriptSource");
     let source_namespace = options
         .source_namespace
         .as_deref()
-        .unwrap_or("AeToOsbCore.Generated");
+        .unwrap_or("OsbScripts.Generated");
     let entry = format!(
         "using StorybrewCommon.Scripting;\nusing {source_namespace};\n\nnamespace {namespace}\n{{\n    public class {class_name} : StoryboardObjectGenerator\n    {{\n        public override void Generate()\n        {{\n            {source_class}.Generate(this);\n        }}\n    }}\n}}\n"
     );
@@ -481,7 +487,7 @@ pub fn storybrew(objects: &[BakedLayer], options: &StorybrewScriptOptions) -> Ve
     files
 }
 
-/// A composition the AeBrew entry selects through the AeToOsb data API.
+/// A composition the AeBrew entry selects through AeBrew's composition data API.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeBrewComposition {
@@ -495,44 +501,44 @@ pub struct AeBrewComposition {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AeBrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub class_name: Option<String>,
     /// The entry namespace (`AeBrewScripts`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub namespace: Option<String>,
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_class_name: Option<String>,
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_namespace: Option<String>,
     /// Emit the editable source files into `scriptslibrary/` (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub include_source: Option<bool>,
-    /// Emit a composition-selection region using the AeToOsb data API.
+    /// Emit a composition-selection region using AeBrew's composition data API.
     pub include_selection: bool,
     /// The compositions to select.
     pub compositions: Vec<AeBrewComposition>,
 }
 
-/// Emit an AeBrew effect: the entry `AeToOsbGenerator` (which keeps the AeToOsb
-/// data API, so JSON and project-database data sources both work) and the
+/// Emit an AeBrew effect: the entry `AeToOsbGenerator` subclass (AeBrew's
+/// composition data API, so JSON and project-database data sources both work) and the
 /// editable source in `scriptslibrary/`.
 pub fn aebrew(objects: &[BakedLayer], options: &AeBrewScriptOptions) -> Vec<GeneratedFile> {
-    let class_name = options.class_name.as_deref().unwrap_or("AeToOsb");
+    let class_name = options.class_name.as_deref().unwrap_or("OsbScript");
     let namespace = options.namespace.as_deref().unwrap_or("AeBrewScripts");
     let source_class = options
         .source_class_name
         .as_deref()
-        .unwrap_or("AeToOsbSource");
+        .unwrap_or("OsbScriptSource");
     let source_namespace = options
         .source_namespace
         .as_deref()
-        .unwrap_or("AeToOsbCore.Generated");
+        .unwrap_or("OsbScripts.Generated");
     let mut selection = String::new();
     if options.include_selection && !options.compositions.is_empty() {
-        selection.push_str("            // Generated composition selection (AeToOsb data API).\n");
+        selection.push_str("            // Generated composition selection (AeBrew data API).\n");
         for (index, composition) in options.compositions.iter().enumerate() {
             selection.push_str(&format!(
                 "            var comp{index} = GetAeComposition({}, {});\n",

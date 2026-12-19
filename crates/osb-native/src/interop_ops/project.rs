@@ -1,0 +1,173 @@
+//! `Project`, `Assets` and `Adapter` operations: archives, manifests, asset copies and the adapter registry.
+
+use serde_json::Value;
+
+use super::parse_request;
+use crate::{error_json, to_json};
+
+pub(super) fn adapter_get(value: &Value) -> String {
+    let request: osb_api::project::AdapterIdRequest = request!(value);
+    match osb_project::adapter::get(&request.id) {
+        Some(adapter) => to_json(&adapter),
+        None => error_json(&format!("no adapter `{}`", request.id)),
+    }
+}
+
+pub(super) fn adapter_register(value: &Value) -> String {
+    let request: osb_api::project::AdapterRegisterRequest = request!(value);
+    project_json(osb_project::adapter::register(request.adapter))
+}
+
+pub(super) fn adapter_unregister(value: &Value) -> String {
+    let request: osb_api::project::AdapterIdRequest = request!(value);
+    project_json(
+        osb_project::adapter::unregister(&request.id).map(|value| osb_api::BoolResult { value }),
+    )
+}
+
+pub(super) fn assets_manifest(value: &Value) -> String {
+    let request: osb_api::assets::AssetManifestRequest = request!(value);
+    to_json(&osb_api::assets::AssetManifest {
+        entries: osb_runtime::assets::manifest::manifest(
+            &request.assets,
+            request.sb_prefix.as_deref(),
+        ),
+    })
+}
+
+pub(super) fn assets_copy_plan(value: &Value) -> String {
+    let request: osb_api::assets::AssetCopyPlanRequest = request!(value);
+    to_json(&osb_api::assets::AssetCopyPlan {
+        entries: osb_runtime::assets::manifest::copy_plan(
+            &request.entries,
+            &request.project_root,
+            &request.mapset_root,
+        ),
+    })
+}
+
+pub(super) fn assets_copy(value: &Value) -> String {
+    let request: osb_api::assets::AssetCopyRequest = request!(value);
+    match osb_runtime::assets::manifest::copy(&request.entries) {
+        Ok(copied) => to_json(&osb_api::IntResult {
+            value: copied as i64,
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn project_json<T: serde::Serialize>(result: osb_project::ProjectResult<T>) -> String {
+    match result {
+        Ok(value) => to_json(&value),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn project_pack(value: &Value) -> String {
+    use osb_api::project::{ProjectArchive, ProjectPackRequest};
+    let request: ProjectPackRequest = request!(value);
+    project_json(
+        osb_project::container::pack(&request.entries, request.level)
+            .map(|bytes| ProjectArchive { bytes, path: None }),
+    )
+}
+
+pub(super) fn project_unpack(value: &Value) -> String {
+    use osb_api::project::{ProjectArchiveEntries, ProjectBytesRequest};
+    let request: ProjectBytesRequest = request!(value);
+    project_json(
+        osb_project::container::unpack(&request.bytes)
+            .map(|entries| ProjectArchiveEntries { entries }),
+    )
+}
+
+pub(super) fn project_list(value: &Value) -> String {
+    use osb_api::project::{ProjectArchiveListing, ProjectBytesRequest};
+    let request: ProjectBytesRequest = request!(value);
+    project_json(
+        osb_project::container::list(&request.bytes)
+            .map(|entries| ProjectArchiveListing { entries }),
+    )
+}
+
+pub(super) fn project_pack_folder(value: &Value) -> String {
+    use osb_api::project::{ProjectArchive, ProjectPackFolderRequest};
+    let request: ProjectPackFolderRequest = request!(value);
+    let packed = osb_project::package::pack(
+        std::path::Path::new(&request.root),
+        request.manifest_file.as_deref(),
+        request.level,
+        request.extra_entries,
+    );
+    project_json(packed.and_then(|bytes| match request.output {
+        Some(output) => {
+            if let Some(parent) = std::path::Path::new(&output).parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            std::fs::write(&output, &bytes)?;
+            Ok(ProjectArchive {
+                bytes: Vec::new(),
+                path: Some(output),
+            })
+        }
+        None => Ok(ProjectArchive { bytes, path: None }),
+    }))
+}
+
+pub(super) fn project_unpack_folder(value: &Value) -> String {
+    let request: osb_api::project::ProjectUnpackFolderRequest = request!(value);
+    let bytes = match &request.path {
+        Some(path) => match std::fs::read(path) {
+            Ok(bytes) => bytes,
+            Err(error) => return error_json(&error.to_string()),
+        },
+        None => request.bytes,
+    };
+    project_json(osb_project::package::unpack(
+        &bytes,
+        std::path::Path::new(&request.target),
+        request.manifest_file.as_deref(),
+    ))
+}
+
+pub(super) fn project_open(value: &Value) -> String {
+    let request: osb_api::project::ProjectFolderRequest = request!(value);
+    project_json(osb_project::package::open(
+        std::path::Path::new(&request.root),
+        request.manifest_file.as_deref(),
+    ))
+}
+
+pub(super) fn project_parse_manifest(value: &Value) -> String {
+    let Some(text) = value.get("text").and_then(Value::as_str) else {
+        return error_json("Project.parseManifest requires `text`");
+    };
+    project_json(osb_project::manifest::ProjectManifest::parse(text))
+}
+
+pub(super) fn project_write_manifest(value: &Value) -> String {
+    let request: osb_api::project::ProjectManifestRequest = request!(value);
+    project_json(
+        request
+            .manifest
+            .to_yaml()
+            .map(|value| osb_api::StringResult { value }),
+    )
+}
+
+pub(super) fn project_set_extension(value: &Value) -> String {
+    let request: osb_api::project::ProjectSetExtensionRequest = request!(value);
+    let mut manifest = request.manifest;
+    manifest.set_extension(&request.adapter_id, request.value);
+    to_json(&manifest)
+}
+
+pub(super) fn project_snapshot_ae(value: &Value) -> String {
+    let request: osb_api::project::ProjectFolderRequest = request!(value);
+    let root = std::path::Path::new(&request.root);
+    project_json(
+        osb_project::package::read_manifest(root, request.manifest_file.as_deref()).and_then(
+            |manifest| osb_project::database::read_ae_snapshot(&root.join(&manifest.db_file)),
+        ),
+    )
+}

@@ -2,20 +2,18 @@
 //! compositions.
 //!
 //! ```text
-//! cargo run -p osb-parser-ae --example keyframes -- path/to/project.aep [comp-substring]
+//! cargo run -p osb-ae --example keyframes -- path/to/project.aep [comp-substring]
 //! ```
 
-use osb_parser_ae::{Property, Stream};
+use osb_ae::{Property, Stream};
 
 fn main() {
     let path = std::env::args().nth(1).unwrap_or_else(|| {
-        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../templates/after-effects/2026/AeToOsb/AeToOsb-Test-Project.aep")
-            .to_string_lossy()
-            .into_owned()
+        std::env::var("OSB_AE_TEST_PROJECT")
+            .expect("pass a project path or set `OSB_AE_TEST_PROJECT`")
     });
     let filter = std::env::args().nth(2);
-    let project = osb_parser_ae::open(&path).expect("parse project");
+    let project = osb_ae::open(&path).expect("parse project");
 
     for comp in project.compositions() {
         if let Some(filter) = &filter {

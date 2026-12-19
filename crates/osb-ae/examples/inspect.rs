@@ -1,12 +1,12 @@
 //! Print a summary of an After Effects project.
 //!
 //! ```text
-//! cargo run -p osb-parser-ae --example inspect -- path/to/project.aep
+//! cargo run -p osb-ae --example inspect -- path/to/project.aep
 //! ```
 
 fn main() {
     let path = std::env::args().nth(1).unwrap_or_else(default_path);
-    let project = match osb_parser_ae::open(&path) {
+    let project = match osb_ae::open(&path) {
         Ok(project) => project,
         Err(error) => {
             eprintln!("failed to parse {path}: {error}");
@@ -51,9 +51,5 @@ fn main() {
 }
 
 fn default_path() -> String {
-    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    manifest
-        .join("../../templates/after-effects/2026/AeToOsb/AeToOsb-Test-Project.aep")
-        .to_string_lossy()
-        .into_owned()
+    std::env::var("OSB_AE_TEST_PROJECT").expect("pass a project path or set `OSB_AE_TEST_PROJECT`")
 }

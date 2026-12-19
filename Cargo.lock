@@ -704,6 +704,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "osb-ae"
+version = "0.15.0"
+dependencies = [
+ "osb-core",
+ "thiserror",
+]
+
+[[package]]
 name = "osb-api"
 version = "0.15.0"
 dependencies = [
@@ -770,25 +778,17 @@ dependencies = [
 name = "osb-native"
 version = "0.15.0"
 dependencies = [
+ "osb-ae",
  "osb-api",
  "osb-core",
  "osb-image",
  "osb-image-gen",
  "osb-media",
- "osb-parser-ae",
  "osb-project",
  "osb-runtime",
  "osb-scriptgen",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "osb-parser-ae"
-version = "0.15.0"
-dependencies = [
- "osb-core",
- "thiserror",
 ]
 
 [[package]]
@@ -811,8 +811,8 @@ name = "osb-runtime"
 version = "0.15.0"
 dependencies = [
  "image",
+ "osb-ae",
  "osb-core",
- "osb-parser-ae",
  "rayon",
  "rustfft",
  "serde",
@@ -836,6 +836,7 @@ dependencies = [
 name = "osb-sdk"
 version = "0.15.0"
 dependencies = [
+ "osb-ae",
  "osb-core",
  "osb-native",
  "serde",

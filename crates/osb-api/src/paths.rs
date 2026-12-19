@@ -416,7 +416,7 @@ pub(crate) fn after_effects_parse_aepx() {}
     path = "/bridge/AfterEffects.parseLive",
     tag = "AfterEffects",
     operation_id = "AfterEffects.parseLive",
-    description = "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
+    description = "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).",
     request_body = crate::after_effects::AeParseLiveRequest,
     responses((status = 200, description = "The project", body = crate::after_effects::AeProject))
 )]
@@ -617,15 +617,15 @@ pub(crate) fn project_set_extension() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Project.snapshot",
+    path = "/bridge/Project.snapshotAe",
     tag = "Project",
-    operation_id = "Project.snapshot",
+    operation_id = "Project.snapshotAe",
     description = "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).",
     request_body = crate::project::ProjectFolderRequest,
     responses((status = 200, description = "The rows", body = crate::after_effects::AeLiveSnapshot))
 )]
 #[allow(dead_code)]
-pub(crate) fn project_snapshot() {}
+pub(crate) fn project_snapshot_ae() {}
 
 #[utoipa::path(
     post,

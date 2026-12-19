@@ -34,6 +34,8 @@ pub use runtime::{
     Runtime, StoryboardOptions, Transaction,
 };
 
+/// The static After Effects project parser (`osb-ae`): `.aep`/`.aepx` files without After Effects.
+pub use osb_ae as ae;
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks
 /// to the filesystem. Re-exported so SDK consumers use the canonical paths,
 /// reads, writes and temp-file helpers rather than `std::fs`.

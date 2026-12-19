@@ -116,7 +116,7 @@ pub fn official_adapters() -> Vec<AdapterDescriptor> {
             vec![
                 capability(".aep", Import, "AfterEffects.parseAep", "Parse a binary project."),
                 capability(".aepx", Import, "AfterEffects.parseAepx", "Parse an XML project."),
-                capability("live", Import, "AfterEffects.parseLive", "Read live extraction rows (`Project.snapshot`)."),
+                capability("live", Import, "AfterEffects.parseLive", "Read live extraction rows (`Project.snapshotAe`)."),
                 capability("storyboard", Export, "ImportPlan.fromAeProject", "Bake a project into a storyboard."),
                 capability("bakes", Export, "Render.planBakes", "Plan the layers to render to frames."),
                 capability(".osb", Import, "ImportPlan.create", "Plan a storyboard's import into compositions."),
@@ -131,7 +131,7 @@ pub fn official_adapters() -> Vec<AdapterDescriptor> {
         adapter(
             "aebrew",
             "AeBrew",
-            "AeBrew effect scripts over the AeToOsb data API, and typed project accessors.",
+            "AeBrew effect scripts over AeBrew's composition data API, and typed project accessors.",
             vec![
                 capability(".cs", Export, "Scriptgen.aebrew", "Emit an editable AeBrew effect."),
                 capability("sdk", Export, "Scriptgen.sdk", "Emit typed composition and layer accessors."),

@@ -78,7 +78,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::paths::project_parse_manifest,
         crate::paths::project_write_manifest,
         crate::paths::project_set_extension,
-        crate::paths::project_snapshot,
+        crate::paths::project_snapshot_ae,
         crate::paths::scriptgen_storybrew,
         crate::paths::scriptgen_aebrew,
         crate::paths::scriptgen_sdk,

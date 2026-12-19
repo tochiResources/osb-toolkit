@@ -1,6 +1,6 @@
 [package]
-name = "osb-parser-ae"
-description = "Static parser for Adobe After Effects *.aep project files (RIFX): project depth, items, compositions, layers and properties, without a running After Effects."
+name = "osb-ae"
+description = "After Effects project parser for osb-toolkit: *.aep (RIFX) and *.aepx files: project depth, items, compositions, layers and properties, without a running After Effects."
 version = "0.15.0"
 edition = "2021"
 license = "MIT"

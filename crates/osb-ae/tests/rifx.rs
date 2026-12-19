@@ -1,7 +1,7 @@
 //! RIFX reader tests over hand-built chunks.
 
-use osb_parser_ae::rifx;
-use osb_parser_ae::AeError;
+use osb_ae::rifx;
+use osb_ae::AeError;
 
 fn block(id: &str, data: &[u8]) -> Vec<u8> {
     let mut out = Vec::new();
