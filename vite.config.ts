@@ -124,8 +124,9 @@ export default defineConfig({
                 ci: {
                     changelog: changelogWorkflow(),
                     release: releaseWorkflow(),
-                    sync: true,
+                    sync: { tokens: { setupVpVersion: 'v1.23.1' } },
                     ci: {
+                        tokens: { setupVpVersion: 'v1.23.1' },
                         pullRequestBranches: [
                             'main',
                             'dev',
@@ -146,7 +147,7 @@ export default defineConfig({
                                     },
                                 },
                                 {
-                                    uses: 'actions/setup-dotnet@v4',
+                                    uses: 'actions/setup-dotnet@v6',
                                     with: { 'dotnet-version': '10.0.x' },
                                 },
                                 {
@@ -213,7 +214,7 @@ function changelogWorkflow(): CiChangelogConfig {
                 steps: [
                     {
                         name: 'Checkout',
-                        uses: 'actions/checkout@v5',
+                        uses: 'actions/checkout@v7',
                         with: {
                             'fetch-depth': 0,
                             token: '${{ secrets.GITHUB_TOKEN }}',
@@ -221,7 +222,7 @@ function changelogWorkflow(): CiChangelogConfig {
                     },
                     {
                         name: 'Setup Vite+',
-                        uses: 'voidzero-dev/setup-vp@v1.22.0',
+                        uses: 'voidzero-dev/setup-vp@v1.23.1',
                         with: { 'node-version': '22', cache: true },
                     },
                     {
@@ -305,12 +306,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                     steps: [
                         {
                             name: 'Checkout',
-                            uses: 'actions/checkout@v5',
+                            uses: 'actions/checkout@v7',
                             with: { 'fetch-depth': 0 },
                         },
                         {
                             name: 'Setup Vite+',
-                            uses: 'voidzero-dev/setup-vp@v1.22.0',
+                            uses: 'voidzero-dev/setup-vp@v1.23.1',
                             with: { 'node-version': '22', cache: true },
                         },
                         { name: 'Install JavaScript dependencies', run: 'yarn install --immutable' },
@@ -334,13 +335,13 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup .NET',
                             if: "matrix.platform != 'wasm'",
-                            uses: 'actions/setup-dotnet@v4',
+                            uses: 'actions/setup-dotnet@v6',
                             with: { 'dotnet-version': '10.0.x' },
                         },
                         {
                             name: 'Setup Java',
                             if: "matrix.platform != 'wasm'",
-                            uses: 'actions/setup-java@v4',
+                            uses: 'actions/setup-java@v6',
                             with: { distribution: 'temurin', 'java-version': '25' },
                         },
                         {
@@ -352,7 +353,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup Python',
                             if: "matrix.platform != 'wasm'",
-                            uses: 'actions/setup-python@v5',
+                            uses: 'actions/setup-python@v7',
                             with: { 'python-version': '3.13' },
                         },
                         {
@@ -363,13 +364,13 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup Go',
                             if: "matrix.platform != 'wasm'",
-                            uses: 'actions/setup-go@v5',
+                            uses: 'actions/setup-go@v7',
                             with: { 'go-version': '1.25.x' },
                         },
                         { name: 'Build SDK artifacts', run: '${{ matrix.build }}' },
                         {
                             name: 'Upload built SDK artifacts',
-                            uses: 'actions/upload-artifact@v4',
+                            uses: 'actions/upload-artifact@v7',
                             with: {
                                 name: 'sdk-${{ matrix.name }}',
                                 path: 'dist/sdk',
@@ -398,7 +399,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                     steps: [
                         {
                             name: 'Checkout',
-                            uses: 'actions/checkout@v5',
+                            uses: 'actions/checkout@v7',
                             with: {
                                 ref: 'main',
                                 'fetch-depth': 0,
@@ -407,7 +408,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         },
                         {
                             name: 'Setup Node',
-                            uses: 'actions/setup-node@v5',
+                            uses: 'actions/setup-node@v7',
                             with: {
                                 'node-version': '22',
                                 'registry-url': 'https://registry.npmjs.org',
@@ -434,12 +435,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         },
                         {
                             name: 'Setup .NET',
-                            uses: 'actions/setup-dotnet@v4',
+                            uses: 'actions/setup-dotnet@v6',
                             with: { 'dotnet-version': '10.0.x' },
                         },
                         {
                             name: 'Setup Java',
-                            uses: 'actions/setup-java@v4',
+                            uses: 'actions/setup-java@v6',
                             with: { distribution: 'temurin', 'java-version': '25' },
                         },
                         {
@@ -449,7 +450,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         },
                         {
                             name: 'Setup Python',
-                            uses: 'actions/setup-python@v5',
+                            uses: 'actions/setup-python@v7',
                             with: { 'python-version': '3.13' },
                         },
                         {
@@ -458,7 +459,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         },
                         {
                             name: 'Download built SDK artifacts',
-                            uses: 'actions/download-artifact@v4',
+                            uses: 'actions/download-artifact@v8',
                             with: {
                                 pattern: 'sdk-*',
                                 path: 'dist/sdk',
@@ -618,12 +619,12 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                 steps: [
                     {
                         name: 'Checkout',
-                        uses: 'actions/checkout@v5',
+                        uses: 'actions/checkout@v7',
                         with: { 'fetch-depth': 0 },
                     },
                     {
                         name: 'Setup Vite+',
-                        uses: 'voidzero-dev/setup-vp@v1.22.0',
+                        uses: 'voidzero-dev/setup-vp@v1.23.1',
                         with: { 'node-version': '22', cache: true },
                     },
                     {
@@ -650,13 +651,13 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Setup .NET',
                         if: "matrix.platform != 'wasm'",
-                        uses: 'actions/setup-dotnet@v4',
+                        uses: 'actions/setup-dotnet@v6',
                         with: { 'dotnet-version': '10.0.x' },
                     },
                     {
                         name: 'Setup Java',
                         if: "matrix.platform != 'wasm'",
-                        uses: 'actions/setup-java@v4',
+                        uses: 'actions/setup-java@v6',
                         with: { distribution: 'temurin', 'java-version': '25' },
                     },
                     {
@@ -668,7 +669,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Setup Python',
                         if: "matrix.platform != 'wasm'",
-                        uses: 'actions/setup-python@v5',
+                        uses: 'actions/setup-python@v7',
                         with: { 'python-version': '3.13' },
                     },
                     {
@@ -679,7 +680,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Setup Go',
                         if: "matrix.platform != 'wasm'",
-                        uses: 'actions/setup-go@v5',
+                        uses: 'actions/setup-go@v7',
                         with: { 'go-version': '1.25.x' },
                     },
                     {
@@ -688,7 +689,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     },
                     {
                         name: 'Upload built SDK artifacts',
-                        uses: 'actions/upload-artifact@v4',
+                        uses: 'actions/upload-artifact@v7',
                         with: {
                             name: 'sdk-${{ matrix.name }}',
                             path: 'dist/sdk',
