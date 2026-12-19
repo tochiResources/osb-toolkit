@@ -167,9 +167,12 @@ pub(super) fn shift_sprite_time(sprite: &mut OsbSprite, shift: f64) {
 
 pub(super) fn reuse_key(layer: &ImportLayer) -> Option<String> {
     let sprite = layer.sprite.as_ref()?;
+    // Sprites only merge within one osu! layer: merging across layers would
+    // drop the other layer's group.
     Some(format!(
-        "{:?}:{}:{:?}:{}:{}",
+        "{:?}:{:?}:{}:{:?}:{}:{}",
         layer.kind,
+        layer.osb_layer,
         sprite.texture_path,
         sprite.origin,
         sprite.initial_position.x,

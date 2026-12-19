@@ -132,6 +132,31 @@ fn reuses_sprites_with_non_overlapping_windows() {
 }
 
 #[test]
+fn reuse_keeps_sprites_on_different_layers_apart() {
+    let mut storyboard = Storyboard::new();
+    for (layer, start) in [(OsbLayer::Background, 0.0), (OsbLayer::Foreground, 2000.0)] {
+        storyboard
+            .layer(layer)
+            .create_sprite_at(
+                "sb/dot.png",
+                crate::storyboarding::OsbOrigin::Centre,
+                Vec2::new(0.0, 0.0),
+            )
+            .fade(start, start + 1000.0, 0.0, 1.0, OsbEasing::None);
+    }
+    let plan = plan(
+        &storyboard,
+        &ImportPlanOptions {
+            reuse_sprites: true,
+            ..Default::default()
+        },
+    );
+    assert_eq!(plan.layers.len(), 2);
+    let groups: Vec<OsbLayer> = plan.structure.groups.iter().map(|g| g.osb_layer).collect();
+    assert_eq!(groups, [OsbLayer::Background, OsbLayer::Foreground]);
+}
+
+#[test]
 fn estimates_and_formats() {
     let layers: Vec<EstimateLayer<'_>> = (0..120)
         .map(|_| EstimateLayer {
