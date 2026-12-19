@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Triangle3dAPI } from '../../../api/storyboard/Triangle3dAPI';
 import { Triangle3d as Triangle3dBase } from '../../base/runtime/storyboard/Triangle3d';
 import type { GeneratorOptions } from '../../options';
 import type { Node3d as Node3dModel } from '../../../models/storyboard/Node3d';

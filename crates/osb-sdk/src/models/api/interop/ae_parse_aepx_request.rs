@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// AeParseAepxRequest : `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeParseAepxRequest {
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(
+        rename = "options",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub options: Option<Option<Box<models::AeParseOptions>>>,
     /// The `.aepx` file path (used when `text` is absent).
     #[serde(
         rename = "path",
@@ -36,6 +44,7 @@ impl AeParseAepxRequest {
     /// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
     pub fn new() -> AeParseAepxRequest {
         AeParseAepxRequest {
+            options: None,
             path: None,
             text: None,
         }

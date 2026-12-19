@@ -4,7 +4,6 @@ import type { Channel2d } from '../../../models/keyframe/Channel2d';
 import type { Color4 } from '../../../models/color/Color4';
 import type { ColorApplyOp } from '../../../models/color/ColorApplyOp';
 import type { ColorName } from '../../../models/color/ColorName';
-import type { ColorSpace } from '../../../models/color/ColorSpace';
 import type { ColorStop } from '../../../models/color/ColorStop';
 import type { RgbaColor } from '../../../models/color/RgbaColor';
 import type { Vector4 } from '../../../models/core/Vector4';

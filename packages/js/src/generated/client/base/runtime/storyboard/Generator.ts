@@ -3,11 +3,8 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import type { GeneratorAPI } from '../../../../api/storyboard/GeneratorAPI';
 import type { ActiveItemResult } from '../../../../models/api/timeline/ActiveItemResult';
 import type { Beatmap as BeatmapModel } from '../../../../models/beatmap/Beatmap';
-import type { BeatmapBreak } from '../../../../models/beatmap/BeatmapBreak';
 import type { BeatmapsResult } from '../../../../models/api/beatmap/BeatmapsResult';
 import type { BitmapInfo } from '../../../../models/image/BitmapInfo';
-import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { ColorSampling } from '../../../../models/storyboard/ColorSampling';
 import type { CommandLoop } from '../../../../models/storyboard/CommandLoop';
 import type { CommandOffset } from '../../../../models/storyboard/CommandOffset';
@@ -17,16 +14,11 @@ import type { ControlPointsResult } from '../../../../models/api/beatmap/Control
 import type { EasingIntensity } from '../../../../models/storyboard/EasingIntensity';
 import type { FadeSampling } from '../../../../models/storyboard/FadeSampling';
 import type { FftResult } from '../../../../models/api/audio/FftResult';
-import type { FilesystemContext } from '../../../../models/core/FilesystemContext';
 import type { GenerateFilter } from '../../../../models/storyboard/GenerateFilter';
 import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
 import type { GeneratorContextInfo } from '../../../../models/storyboard/GeneratorContextInfo';
-import type { HitObject } from '../../../../models/beatmap/HitObject';
 import type { HitObjectsResult } from '../../../../models/api/beatmap/HitObjectsResult';
 import type { IntResult } from '../../../../models/api/core/IntResult';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { Keyframe4 } from '../../../../models/keyframe/Keyframe4';
 import type { LoadBeatmapResult } from '../../../../models/api/beatmap/LoadBeatmapResult';
 import type { Mapset } from '../../../../models/timeline/Mapset';
 import type { MoveSampling } from '../../../../models/storyboard/MoveSampling';
@@ -37,7 +29,6 @@ import type { OptionalWorldResult } from '../../../../models/api/scene/OptionalW
 import type { OsbEasing } from '../../../../models/easing/OsbEasing';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { RotateSampling } from '../../../../models/storyboard/RotateSampling';
-import type { SampleSet } from '../../../../models/beatmap/SampleSet';
 import type { SamplingAlgorithm } from '../../../../models/storyboard/SamplingAlgorithm';
 import type { ScaleSampling } from '../../../../models/storyboard/ScaleSampling';
 import type { ScaleVecSampling } from '../../../../models/storyboard/ScaleVecSampling';
@@ -50,10 +41,6 @@ import type { TimelineContext } from '../../../../models/timeline/TimelineContex
 import type { TimelineContextInfo } from '../../../../models/timeline/TimelineContextInfo';
 import type { TimingPointsResult } from '../../../../models/api/beatmap/TimingPointsResult';
 import type { TimingTicksResult } from '../../../../models/api/beatmap/TimingTicksResult';
-import type { TransformTimeline3d } from '../../../../models/storyboard/TransformTimeline3d';
-import type { WorldSpace } from '../../../../models/scene/WorldSpace';
-import type { Animation2d } from '../../../runtime/storyboard/Animation2d';
-import type { Animation3d } from '../../../runtime/storyboard/Animation3d';
 import type { Audio } from '../../../runtime/Audio';
 import type { Beatmap } from '../../../runtime/beatmap/Beatmap';
 import type { Camera2d } from '../../../runtime/scene/Camera2d';
@@ -63,10 +50,6 @@ import type { Group } from '../../../runtime/storyboard/Group';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import type { Layer2d } from '../../../runtime/storyboard/Layer2d';
 import type { Layer3d } from '../../../runtime/storyboard/Layer3d';
-import type { Line2d } from '../../../runtime/storyboard/Line2d';
-import type { Line3d } from '../../../runtime/storyboard/Line3d';
-import type { Mesh2d } from '../../../runtime/storyboard/Mesh2d';
-import type { Mesh3d } from '../../../runtime/storyboard/Mesh3d';
 import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Object2d } from '../../../runtime/storyboard/Object2d';
@@ -74,18 +57,10 @@ import type { Object3d } from '../../../runtime/storyboard/Object3d';
 import type { Scene2d } from '../../../runtime/scene/Scene2d';
 import type { Scene3d } from '../../../runtime/scene/Scene3d';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
-import type { Sprite2d } from '../../../runtime/storyboard/Sprite2d';
-import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
-import type { StoryboardObjectGenerator } from '../../../runtime/storyboard/StoryboardObjectGenerator';
-import type { StoryboardObjectScene2d } from '../../../runtime/scene/StoryboardObjectScene2d';
-import type { StoryboardObjectScene3d } from '../../../runtime/scene/StoryboardObjectScene3d';
-import type { Triangle2d } from '../../../runtime/storyboard/Triangle2d';
-import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
 import type { World } from '../../../runtime/scene/World';
 import type { World2d } from '../../../runtime/scene/World2d';
 import type { World3d } from '../../../runtime/scene/World3d';
 import type { BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
-import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 import { isBeatmapCreateOptions, isBeatmapNameOptions, isCommandLoopCreateOptions, isCommandOffsetCreateOptions, isControlPointCreateOptions, isEasingIntensityCreateOptions, isFftFrequencyOptions, isGenerateFilterCreateOptions, isGenerateOptionsCreateOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorGenerateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSamplingColorOptions, isSamplingFadeOptions, isSamplingMoveOptions, isSamplingMoveXOptions, isSamplingMoveYOptions, isSamplingOptions, isSamplingRotateOptions, isSamplingScaleOptions, isSamplingScaleVecOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
 
 /**
@@ -121,7 +96,7 @@ export abstract class Generator implements Disposable {
     protected abstract createAudioClient(): Audio;
 
     /** Creates a public runtime value client from a factory result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 
@@ -609,7 +584,7 @@ export abstract class Generator implements Disposable {
      *
      * @param algorithm The default reduction algorithm for every kind.
      * @param timeStep The default sample step in milliseconds for every kind.
-     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -686,7 +661,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -765,7 +740,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -844,7 +819,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -923,7 +898,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1002,7 +977,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1081,7 +1056,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1160,7 +1135,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -1239,7 +1214,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The configured command sampling
      */
@@ -2189,7 +2164,7 @@ export abstract class Generator implements Disposable {
      *
      * @param algorithm The default reduction algorithm for every kind.
      * @param timeStep The default sample step in milliseconds for every kind.
-     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The command sampling
      */
@@ -2266,7 +2241,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `color` sampling
      */
@@ -2345,7 +2320,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `fade` sampling
      */
@@ -2424,7 +2399,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `move` sampling
      */
@@ -2503,7 +2478,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `moveX` sampling
      */
@@ -2582,7 +2557,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `moveY` sampling
      */
@@ -2661,7 +2636,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `rotate` sampling
      */
@@ -2740,7 +2715,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `scale` sampling
      */
@@ -2819,7 +2794,7 @@ export abstract class Generator implements Disposable {
      * @param algorithm The reduction algorithm.
      * @param tolerance The largest error a reduced command may have, in this kind's units.
      * @param timeStep The sample step in milliseconds.
-     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `smoothing`, `startThreshold`, `threshold`).
      *
      * @returns The `scaleVec` sampling
      */

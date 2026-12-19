@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Camera3dAPI } from '../../../api/scene/Camera3dAPI';
 import { Camera3d as Camera3dBase } from '../../base/runtime/scene/Camera3d';
 import type { GeneratorOptions } from '../../options';
 import type { Camera3d as Camera3dModel } from '../../../models/scene/Camera3d';

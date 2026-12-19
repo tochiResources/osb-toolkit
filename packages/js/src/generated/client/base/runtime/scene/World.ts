@@ -42,7 +42,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

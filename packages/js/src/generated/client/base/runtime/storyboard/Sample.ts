@@ -7,7 +7,7 @@ import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { SampleInfo } from '../../../../models/storyboard/SampleInfo';
 import type { Sample as SampleRuntime } from '../../../runtime/storyboard/Sample';
 import type { CreateSampleOptions, SampleConfigureOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../../options';
-import { isCreateSampleOptions, isSampleConfigureOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../../../options';
+import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Sample` base client.

@@ -1,6 +1,6 @@
 export { Box2 } from './Box2';
 export { Color } from './Color';
-export { Command } from './Command';
+export { Command } from './storyboarding/Command';
 export { Curve } from './Curve';
 export { Easing } from './Easing';
 export { Engine } from './Engine';
@@ -9,7 +9,7 @@ export { Math } from './Math';
 export { Matrix4 } from './Matrix4';
 export { Origin } from './storyboarding/Origin';
 export { OsuPlayfield } from './storyboarding/OsuPlayfield';
-export { Parsing } from './Parsing';
+export { Parsing } from './storyboarding/Parsing';
 export { Quaternion } from './Quaternion';
 export { StoryboardField } from './storyboarding/StoryboardField';
 export { Timeline } from './Timeline';

@@ -26,12 +26,16 @@ struct AdapterRegisterOptions {
 struct AeParseAepOptions {
     /// The `.aep` file bytes.
     std::optional<std::vector<int>> bytes;
+    /// How keyframes are parsed (custom easing intensity, ...).
+    std::optional<AeParseOptions> options;
     /// The `.aep` file path (used when `bytes` is empty).
     std::optional<std::string> path;
 };
 
 /// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
 struct AeParseAepxOptions {
+    /// How keyframes are parsed (custom easing intensity, ...).
+    std::optional<AeParseOptions> options;
     /// The `.aepx` file path (used when `text` is absent).
     std::optional<std::string> path;
     /// The `.aepx` document text.
@@ -40,7 +44,9 @@ struct AeParseAepxOptions {
 
 /// `AfterEffects.parseLive`: the live-extraction rows of a project database.
 struct AeParseLiveOptions {
-    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    /// How keyframes are parsed (custom easing intensity, ...).
+    std::optional<AeParseOptions> options;
+    /// The rows (from `Project.snapshotAe` or a live extraction).
     AeLiveSnapshot snapshot = {};
 };
 

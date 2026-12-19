@@ -26,7 +26,7 @@ type ProjectSetExtensionRequest struct {
 	// The manifest.
 	Manifest ProjectManifest `json:"manifest"`
 	// The adapter's data (`null` removes it).
-	Value map[string]interface{} `json:"value"`
+	Value interface{} `json:"value"`
 }
 
 type _ProjectSetExtensionRequest ProjectSetExtensionRequest
@@ -35,7 +35,7 @@ type _ProjectSetExtensionRequest ProjectSetExtensionRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewProjectSetExtensionRequest(adapterId string, manifest ProjectManifest, value map[string]interface{}) *ProjectSetExtensionRequest {
+func NewProjectSetExtensionRequest(adapterId string, manifest ProjectManifest, value interface{}) *ProjectSetExtensionRequest {
 	this := ProjectSetExtensionRequest{}
 	this.AdapterId = adapterId
 	this.Manifest = manifest
@@ -100,9 +100,10 @@ func (o *ProjectSetExtensionRequest) SetManifest(v ProjectManifest) {
 }
 
 // GetValue returns the Value field value
-func (o *ProjectSetExtensionRequest) GetValue() map[string]interface{} {
+// If the value is explicit nil, the zero value for interface{} will be returned
+func (o *ProjectSetExtensionRequest) GetValue() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 
@@ -111,15 +112,16 @@ func (o *ProjectSetExtensionRequest) GetValue() map[string]interface{} {
 
 // GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
-func (o *ProjectSetExtensionRequest) GetValueOk() (map[string]interface{}, bool) {
-	if o == nil {
-		return map[string]interface{}{}, false
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ProjectSetExtensionRequest) GetValueOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Value) {
+		return nil, false
 	}
-	return o.Value, true
+	return &o.Value, true
 }
 
 // SetValue sets field value
-func (o *ProjectSetExtensionRequest) SetValue(v map[string]interface{}) {
+func (o *ProjectSetExtensionRequest) SetValue(v interface{}) {
 	o.Value = v
 }
 
@@ -135,7 +137,9 @@ func (o ProjectSetExtensionRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["adapterId"] = o.AdapterId
 	toSerialize["manifest"] = o.Manifest
-	toSerialize["value"] = o.Value
+	if o.Value != nil {
+		toSerialize["value"] = o.Value
+	}
 	return toSerialize, nil
 }
 

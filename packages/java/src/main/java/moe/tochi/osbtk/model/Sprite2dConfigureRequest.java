@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Object2d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -55,6 +58,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Sprite2dConfigureRequest {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nullable
+  private List<ActiveSpan> activeSpans;
+
   public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
   @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
   @javax.annotation.Nullable
@@ -74,11 +82,6 @@ public class Sprite2dConfigureRequest {
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
   @javax.annotation.Nullable
   private Boolean exclude;
-
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nullable
-  private Double inPoint;
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
@@ -100,11 +103,6 @@ public class Sprite2dConfigureRequest {
   @javax.annotation.Nullable
   private String name;
 
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
-
   public static final String SERIALIZED_NAME_OBJECT = "object";
   @SerializedName(SERIALIZED_NAME_OBJECT)
   @javax.annotation.Nullable
@@ -122,6 +120,33 @@ public class Sprite2dConfigureRequest {
 
   public Sprite2dConfigureRequest() {
   }
+
+  public Sprite2dConfigureRequest activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public Sprite2dConfigureRequest addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+   * @return activeSpans
+   */
+  @javax.annotation.Nullable
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public Sprite2dConfigureRequest commandSplitThreshold(@javax.annotation.Nullable Double commandSplitThreshold) {
     this.commandSplitThreshold = commandSplitThreshold;
@@ -197,25 +222,6 @@ public class Sprite2dConfigureRequest {
 
   public void setExclude(@javax.annotation.Nullable Boolean exclude) {
     this.exclude = exclude;
-  }
-
-
-  public Sprite2dConfigureRequest inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-   * @return inPoint
-   */
-  @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
   }
 
 
@@ -296,25 +302,6 @@ public class Sprite2dConfigureRequest {
   }
 
 
-  public Sprite2dConfigureRequest outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms): sprites end exactly there. Children inherit it.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-  }
-
-
   public Sprite2dConfigureRequest _object(@javax.annotation.Nullable Object2d _object) {
     this._object = _object;
     return this;
@@ -382,16 +369,15 @@ public class Sprite2dConfigureRequest {
       return false;
     }
     Sprite2dConfigureRequest sprite2dConfigureRequest = (Sprite2dConfigureRequest) o;
-    return Objects.equals(this.commandSplitThreshold, sprite2dConfigureRequest.commandSplitThreshold) &&
+    return Objects.equals(this.activeSpans, sprite2dConfigureRequest.activeSpans) &&
+        Objects.equals(this.commandSplitThreshold, sprite2dConfigureRequest.commandSplitThreshold) &&
         Objects.equals(this.dofDisabled, sprite2dConfigureRequest.dofDisabled) &&
         Objects.equals(this.dofLevel, sprite2dConfigureRequest.dofLevel) &&
         Objects.equals(this.exclude, sprite2dConfigureRequest.exclude) &&
-        Objects.equals(this.inPoint, sprite2dConfigureRequest.inPoint) &&
         Objects.equals(this.layer, sprite2dConfigureRequest.layer) &&
         Objects.equals(this.lodDisabled, sprite2dConfigureRequest.lodDisabled) &&
         Objects.equals(this.lodLevel, sprite2dConfigureRequest.lodLevel) &&
         Objects.equals(this.name, sprite2dConfigureRequest.name) &&
-        Objects.equals(this.outPoint, sprite2dConfigureRequest.outPoint) &&
         Objects.equals(this._object, sprite2dConfigureRequest._object) &&
         Objects.equals(this.origin, sprite2dConfigureRequest.origin) &&
         Objects.equals(this.texturePath, sprite2dConfigureRequest.texturePath);
@@ -403,7 +389,7 @@ public class Sprite2dConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandSplitThreshold, dofDisabled, dofLevel, exclude, inPoint, layer, lodDisabled, lodLevel, name, outPoint, _object, origin, texturePath);
+    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, exclude, layer, lodDisabled, lodLevel, name, _object, origin, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -417,16 +403,15 @@ public class Sprite2dConfigureRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Sprite2dConfigureRequest {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
     sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    _object: ").append(toIndentedString(_object)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
@@ -448,7 +433,7 @@ public class Sprite2dConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "inPoint", "layer", "lodDisabled", "lodLevel", "name", "outPoint", "object", "origin", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object", "origin", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -475,6 +460,20 @@ public class Sprite2dConfigureRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));

@@ -14,25 +14,17 @@ use serde::{Deserialize, Serialize};
 /// LayerConfigureRequest : Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LayerConfigureRequest {
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
     #[serde(
-        rename = "inPoint",
+        rename = "activeSpans",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub in_point: Option<Option<f64>>,
+    pub active_spans: Option<Option<Vec<models::ActiveSpan>>>,
     /// The layer or group handle.
     #[serde(rename = "layer")]
     pub layer: i32,
-    /// The out point (ms); a negative value clears it.
-    #[serde(
-        rename = "outPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub out_point: Option<Option<f64>>,
     /// Whether children are emitted in reverse order.
     #[serde(
         rename = "reverseDepth",
@@ -47,9 +39,8 @@ impl LayerConfigureRequest {
     /// Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
     pub fn new(layer: i32) -> LayerConfigureRequest {
         LayerConfigureRequest {
-            in_point: None,
+            active_spans: None,
             layer,
-            out_point: None,
             reverse_depth: None,
         }
     }

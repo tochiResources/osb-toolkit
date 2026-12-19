@@ -43,6 +43,24 @@ public enum DiagnosticCode {
   
   OSB_COMMAND_SPLIT_RECOMMENDED("osb.command.split_recommended"),
   
+  OSB_COMMAND_SCALE_CONFLICT("osb.command.scale_conflict"),
+  
+  OSB_COMMAND_MOVE_CONFLICT("osb.command.move_conflict"),
+  
+  OSB_SPRITE_INVISIBLE("osb.sprite.invisible"),
+  
+  OSB_FRAME_SPRITES("osb.frame.sprites"),
+  
+  OSB_FRAME_BATCHES("osb.frame.batches"),
+  
+  OSB_FRAME_COMMANDS("osb.frame.commands"),
+  
+  OSB_FRAME_HIDDEN_COMMANDS("osb.frame.hidden_commands"),
+  
+  OSB_FRAME_SCREEN_FILL("osb.frame.screen_fill"),
+  
+  OSB_FRAME_TEXTURE_MEMORY("osb.frame.texture_memory"),
+  
   OSB_LAYER_EMPTY("osb.layer.empty"),
   
   OSB_LOOP_INVALID_COUNT("osb.loop.invalid_count"),

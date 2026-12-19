@@ -28,13 +28,13 @@ class AeBrewScriptOptions(BaseModel):
     """
     Options for [`aebrew`].
     """ # noqa: E501
-    class_name: Optional[StrictStr] = Field(default=None, description="The entry class name (`AeToOsb`).", alias="className")
+    class_name: Optional[StrictStr] = Field(default=None, description="The entry class name (`OsbScript`).", alias="className")
     compositions: Optional[List[AeBrewComposition]] = Field(default=None, description="The compositions to select.")
-    include_selection: Optional[StrictBool] = Field(default=False, description="Emit a composition-selection region using the AeToOsb data API.", alias="includeSelection")
+    include_selection: Optional[StrictBool] = Field(default=False, description="Emit a composition-selection region using AeBrew's composition data API.", alias="includeSelection")
     include_source: Optional[StrictBool] = Field(default=None, description="Emit the editable source files into `scriptslibrary/` (default `true`).", alias="includeSource")
     namespace: Optional[StrictStr] = Field(default=None, description="The entry namespace (`AeBrewScripts`).")
-    source_class_name: Optional[StrictStr] = Field(default=None, description="The source class name (`AeToOsbSource`).", alias="sourceClassName")
-    source_namespace: Optional[StrictStr] = Field(default=None, description="The source namespace (`AeToOsbCore.Generated`).", alias="sourceNamespace")
+    source_class_name: Optional[StrictStr] = Field(default=None, description="The source class name (`OsbScriptSource`).", alias="sourceClassName")
+    source_namespace: Optional[StrictStr] = Field(default=None, description="The source namespace (`OsbScripts.Generated`).", alias="sourceNamespace")
     __properties: ClassVar[List[str]] = ["className", "compositions", "includeSelection", "includeSource", "namespace", "sourceClassName", "sourceNamespace"]
 
     model_config = ConfigDict(

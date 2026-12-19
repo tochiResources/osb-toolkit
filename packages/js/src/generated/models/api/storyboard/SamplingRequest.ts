@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 import type { RotateSampling } from '../../storyboard/RotateSampling';
 import {
     RotateSamplingFromJSON,
@@ -139,6 +146,10 @@ export interface SamplingRequest {
      */
     scaleVec?: ScaleVecSampling | null;
     /**
+     * The default jitter smoothing for every kind (off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * The default start threshold (ms from the first keyframe kept as sampled).
      */
     startThreshold?: number | null;
@@ -189,6 +200,7 @@ export function SamplingRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : ScaleSamplingFromJSON(json['scale']),
         'scaleVec': json['scaleVec'] === undefined ? undefined : json['scaleVec'] === null ? null : ScaleVecSamplingFromJSON(json['scaleVec']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -224,6 +236,7 @@ export function SamplingRequestToJSONTyped(value?: SamplingRequest | null, ignor
         'sampling': CommandSamplingToJSON(value['sampling']),
         'scale': ScaleSamplingToJSON(value['scale']),
         'scaleVec': ScaleVecSamplingToJSON(value['scaleVec']),
+        'smoothing': MotionSmoothingToJSON(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,14 +32,13 @@ class SpriteConfigureRequest(BaseModel):
     """
     Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
     """ # noqa: E501
+    active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.", alias="activeSpans")
     command_split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command split threshold for `.osb` export.", alias="commandSplitThreshold")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the sprite is excluded from output.")
-    in_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The in point (ms); a negative value clears it.", alias="inPoint")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     name: Optional[StrictStr] = Field(default=None, description="The sprite's name.")
-    out_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The out point (ms); a negative value clears it.", alias="outPoint")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite handle.")
-    __properties: ClassVar[List[str]] = ["commandSplitThreshold", "exclude", "inPoint", "layer", "name", "outPoint", "sprite"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "exclude", "layer", "name", "sprite"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,6 +92,17 @@ class SpriteConfigureRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
+        # set to None if active_spans (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_spans is None and "active_spans" in self.model_fields_set:
+            _dict['activeSpans'] = None
+
         # set to None if command_split_threshold (nullable) is None
         # and model_fields_set contains the field
         if self.command_split_threshold is None and "command_split_threshold" in self.model_fields_set:
@@ -102,20 +113,10 @@ class SpriteConfigureRequest(BaseModel):
         if self.exclude is None and "exclude" in self.model_fields_set:
             _dict['exclude'] = None
 
-        # set to None if in_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.in_point is None and "in_point" in self.model_fields_set:
-            _dict['inPoint'] = None
-
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
-
-        # set to None if out_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.out_point is None and "out_point" in self.model_fields_set:
-            _dict['outPoint'] = None
 
         return _dict
 
@@ -129,12 +130,11 @@ class SpriteConfigureRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "commandSplitThreshold": obj.get("commandSplitThreshold"),
             "exclude": obj.get("exclude"),
-            "inPoint": obj.get("inPoint"),
             "layer": obj.get("layer"),
             "name": obj.get("name"),
-            "outPoint": obj.get("outPoint"),
             "sprite": obj.get("sprite")
         })
         return _obj

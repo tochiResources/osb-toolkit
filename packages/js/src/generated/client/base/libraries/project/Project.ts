@@ -276,7 +276,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshot(root: string): Promise<AeLiveSnapshot>;
+    static async snapshotAe(root: string): Promise<AeLiveSnapshot>;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -285,7 +285,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshot(root: string, options?: Omit<ProjectFolderOptions, 'root'>): Promise<AeLiveSnapshot>;
+    static async snapshotAe(root: string, options?: Omit<ProjectFolderOptions, 'root'>): Promise<AeLiveSnapshot>;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -293,7 +293,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshot(options: ProjectFolderOptions): Promise<AeLiveSnapshot>;
+    static async snapshotAe(options: ProjectFolderOptions): Promise<AeLiveSnapshot>;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -301,7 +301,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshot(...args: unknown[]): Promise<AeLiveSnapshot> {
+    static async snapshotAe(...args: unknown[]): Promise<AeLiveSnapshot> {
         const options: ProjectFolderOptions =
             args.length === 1 && isProjectFolderOptions(args[0])
             ? args[0]
@@ -310,9 +310,9 @@ export abstract class Project {
             : args.length === 2
             ? ({ ...(args[1] as object | undefined), root: args[0] } as ProjectFolderOptions)
             : (() => {
-                  throw new TypeError(`snapshot: unsupported arguments`);
+                  throw new TypeError(`snapshotAe: unsupported arguments`);
               })();
-        return new ProjectAPI(this.configuration).snapshot(options);
+        return new ProjectAPI(this.configuration).snapshotAe(options);
     }
 
     /**

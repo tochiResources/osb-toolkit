@@ -21,6 +21,8 @@ pub enum SamplingAlgorithm {
     DouglasPeucker,
     #[serde(rename = "Visvalingam")]
     Visvalingam,
+    #[serde(rename = "Optimal")]
+    Optimal,
     #[serde(rename = "EasingFit")]
     EasingFit,
 }
@@ -31,6 +33,7 @@ impl std::fmt::Display for SamplingAlgorithm {
             Self::Raw => write!(f, "Raw"),
             Self::DouglasPeucker => write!(f, "DouglasPeucker"),
             Self::Visvalingam => write!(f, "Visvalingam"),
+            Self::Optimal => write!(f, "Optimal"),
             Self::EasingFit => write!(f, "EasingFit"),
         }
     }

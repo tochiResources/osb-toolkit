@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
@@ -150,16 +151,15 @@ public abstract class Scene2d extends StoryboardObjectScene2d implements AutoClo
      */
     public moe.tochi.osbtk.model.Scene2dInfo configure(Scene2dConfigureOptions options) throws ApiException {
         return api.configure(new Scene2dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
-            .outPoint(options.outPoint)
             .scene(bindValue(moe.tochi.osbtk.model.Scene2d.class, this.value)));
     }
 

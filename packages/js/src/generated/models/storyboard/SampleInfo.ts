@@ -14,6 +14,14 @@
 
 import type { StoryboardSample } from './StoryboardSample';
 import { mapValues } from '../../runtime';
+import type { ActiveSpan } from './ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from './ActiveSpan';
+
 /**
  * A sound sample's state and identity.
  * @export
@@ -21,19 +29,15 @@ import { mapValues } from '../../runtime';
  */
 export interface SampleInfo extends StoryboardSample {
     /**
-     * The effective in point (ms): the configured one, or the sample's time
-     * when none is set.
+     * The effective active timespans: the configured in/out pairs resolved
+     * into ordered, merged spans, with open points filled by the sample's
+     * time (one span at it when none are set).
      */
-    inPoint: number;
+    activeSpans: Array<ActiveSpan>;
     /**
      * The layer index the sample lives on.
      */
     layer: number;
-    /**
-     * The effective out point (ms): the configured one, or the sample's time
-     * when none is set.
-     */
-    outPoint: number;
     /**
      * The sample index within its layer.
      */
@@ -48,9 +52,8 @@ export function instanceOfSampleInfo(value: object): value is SampleInfo {
     if (!('path' in value) || value['path'] === undefined) return false;
     if (!('time' in value) || value['time'] === undefined) return false;
     if (!('volume' in value) || value['volume'] === undefined) return false;
-    if (!('inPoint' in value) || value['inPoint'] === undefined) return false;
+    if (!('activeSpans' in value) || value['activeSpans'] === undefined) return false;
     if (!('layer' in value) || value['layer'] === undefined) return false;
-    if (!('outPoint' in value) || value['outPoint'] === undefined) return false;
     if (!('sample' in value) || value['sample'] === undefined) return false;
     return true;
 }
@@ -75,9 +78,8 @@ export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'path': json['path'],
         'time': json['time'],
         'volume': json['volume'],
-        'inPoint': json['inPoint'],
+        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'layer': json['layer'],
-        'outPoint': json['outPoint'],
         'sample': json['sample'],
     };
 }
@@ -103,9 +105,8 @@ export function SampleInfoToJSONTyped(value?: SampleInfo | null, ignoreDiscrimin
         'path': value['path'],
         'time': value['time'],
         'volume': value['volume'],
-        'inPoint': value['inPoint'],
+        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'layer': value['layer'],
-        'outPoint': value['outPoint'],
         'sample': value['sample'],
     };
 }

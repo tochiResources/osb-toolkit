@@ -38,6 +38,9 @@ pub struct OptimizeStats {
     /// Sprites removed as duplicates.
     #[serde(rename = "spritesDeduplicated")]
     pub sprites_deduplicated: i32,
+    /// Sprites removed because they are never drawn.
+    #[serde(rename = "spritesInvisible")]
+    pub sprites_invisible: i32,
     /// Sprites reordered by their earliest command time.
     #[serde(rename = "spritesSorted")]
     pub sprites_sorted: i32,
@@ -57,6 +60,7 @@ impl OptimizeStats {
         removed: i32,
         split: i32,
         sprites_deduplicated: i32,
+        sprites_invisible: i32,
         sprites_sorted: i32,
         triggers_flattened: i32,
     ) -> OptimizeStats {
@@ -69,6 +73,7 @@ impl OptimizeStats {
             removed,
             split,
             sprites_deduplicated,
+            sprites_invisible,
             sprites_sorted,
             triggers_flattened,
         }

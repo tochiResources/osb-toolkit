@@ -5,7 +5,6 @@ import type { AeStoryboardOptions } from '../../../../models/interop/AeStoryboar
 import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
 import type { ImportEstimate } from '../../../../models/interop/ImportEstimate';
 import type { ImportPlan as ImportPlanModel } from '../../../../models/interop/ImportPlan';
-import type { ImportPlanOptions } from '../../../../models/interop/ImportPlanOptions';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
 import type { ImportPlanBaseNameOptions, ImportPlanCreateOptions, ImportPlanEstimateOptions, ImportPlanFromAeProjectOptions } from '../../../options';
 import { isImportPlanBaseNameOptions, isImportPlanCreateOptions, isImportPlanEstimateOptions, isImportPlanFromAeProjectOptions } from '../../../options';

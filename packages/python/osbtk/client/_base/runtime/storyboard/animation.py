@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.client._base.runtime.storyboard.sprite import Sprite
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.animation_info import AnimationInfo
 from osbtk.models.storyboard.animation_state import AnimationState
 from osbtk.models.api.media.frame_index_result import FrameIndexResult

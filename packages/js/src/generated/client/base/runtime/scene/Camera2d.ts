@@ -9,12 +9,10 @@ import type { Color4 } from '../../../../models/color/Color4';
 import type { LodSampleResult } from '../../../../models/api/media/LodSampleResult';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
 import type { Camera2dConfigureOptions, Camera2dDistanceOptions, Camera2dStateOptions, Camera2dTimeOptions } from '../../../options';
-import { isCamera2dConfigureOptions, isCamera2dDistanceOptions, isCamera2dStateOptions, isCamera2dTimeOptions } from '../../../options';
+import { isCamera2dDistanceOptions, isCamera2dStateOptions, isCamera2dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Camera2d` base client.
@@ -41,7 +39,7 @@ export abstract class Camera2d extends Node2dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

@@ -64,7 +64,7 @@ public abstract class Scene2d : StoryboardObjectScene2d
     /// </summary>
     /// <param name="options">Set a 2D scene's static configuration and return its information.</param>
     /// <returns>Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
-    public Model.Scene2dInfo Configure(Scene2dConfigureOptions options) => (new Scene2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene2dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, inPoint: options.InPoint, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, outPoint: options.OutPoint, scene: BindModel<Model.Scene2d>(this.RawValue)));
+    public Model.Scene2dInfo Configure(Scene2dConfigureOptions options) => (new Scene2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene2dConfigureRequest(activeSpans: options.ActiveSpans, commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, scene: BindModel<Model.Scene2d>(this.RawValue)));
 
     /// <summary>
     /// Create a 2D camera value for the 2d scene.

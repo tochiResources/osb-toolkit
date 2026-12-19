@@ -19,19 +19,19 @@ var _ MappedNullable = &AeBrewScriptOptions{}
 
 // AeBrewScriptOptions Options for [`aebrew`].
 type AeBrewScriptOptions struct {
-	// The entry class name (`AeToOsb`).
+	// The entry class name (`OsbScript`).
 	ClassName NullableString `json:"className,omitempty"`
 	// The compositions to select.
 	Compositions []AeBrewComposition `json:"compositions,omitempty"`
-	// Emit a composition-selection region using the AeToOsb data API.
+	// Emit a composition-selection region using AeBrew's composition data API.
 	IncludeSelection *bool `json:"includeSelection,omitempty"`
 	// Emit the editable source files into `scriptslibrary/` (default `true`).
 	IncludeSource NullableBool `json:"includeSource,omitempty"`
 	// The entry namespace (`AeBrewScripts`).
 	Namespace NullableString `json:"namespace,omitempty"`
-	// The source class name (`AeToOsbSource`).
+	// The source class name (`OsbScriptSource`).
 	SourceClassName NullableString `json:"sourceClassName,omitempty"`
-	// The source namespace (`AeToOsbCore.Generated`).
+	// The source namespace (`OsbScripts.Generated`).
 	SourceNamespace NullableString `json:"sourceNamespace,omitempty"`
 }
 

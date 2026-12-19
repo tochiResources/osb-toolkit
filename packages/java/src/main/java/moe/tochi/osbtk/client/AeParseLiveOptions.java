@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.AeLiveSnapshot;
+import moe.tochi.osbtk.model.AeParseOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -9,11 +10,16 @@ import java.util.Map;
  */
 public final class AeParseLiveOptions {
     /**
-     * The rows (from `Project.snapshot`, or aetoosb's live store).
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    public final AeParseOptions options;
+    /**
+     * The rows (from `Project.snapshotAe` or a live extraction).
      */
     public final AeLiveSnapshot snapshot;
 
     private AeParseLiveOptions(Builder builder) {
+        this.options = builder.options;
         this.snapshot = builder.snapshot;
     }
 
@@ -22,6 +28,16 @@ public final class AeParseLiveOptions {
      */
     public AeParseLiveOptions(AeLiveSnapshot snapshot) {
         java.util.Objects.requireNonNull(snapshot, "snapshot");
+        this.options = null;
+        this.snapshot = snapshot;
+    }
+
+    /**
+     * Creates options for `AeParseLiveOptions` with positional values.
+     */
+    public AeParseLiveOptions(AeLiveSnapshot snapshot, AeParseOptions options) {
+        java.util.Objects.requireNonNull(snapshot, "snapshot");
+        this.options = options;
         this.snapshot = snapshot;
     }
 
@@ -38,10 +54,19 @@ public final class AeParseLiveOptions {
      * Builder for {@link AeParseLiveOptions}.
      */
     public static final class Builder {
+        private AeParseOptions options;
         private AeLiveSnapshot snapshot;
 
         /**
-         * The rows (from `Project.snapshot`, or aetoosb's live store).
+         * How keyframes are parsed (custom easing intensity, ...).
+         */
+        public Builder options(AeParseOptions value) {
+            this.options = value;
+            return this;
+        }
+
+        /**
+         * The rows (from `Project.snapshotAe` or a live extraction).
          */
         public Builder snapshot(AeLiveSnapshot value) {
             this.snapshot = value;

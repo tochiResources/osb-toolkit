@@ -259,9 +259,9 @@ func (r AfterEffectsAPIParseLiveRequest) Execute() (*AeProject, *http.Response, 
 }
 
 /*
-ParseLive Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+ParseLive Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
-Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AfterEffectsAPIParseLiveRequest

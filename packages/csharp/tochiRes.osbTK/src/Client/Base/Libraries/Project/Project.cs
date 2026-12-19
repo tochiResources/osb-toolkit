@@ -153,8 +153,8 @@ public abstract class Project
     /// </summary>
     /// <param name="root">The project root.</param>
     /// <returns>The rows</returns>
-    public static Model.AeLiveSnapshot Snapshot(string root) =>
-        Snapshot(new ProjectFolderOptions { Root = root });
+    public static Model.AeLiveSnapshot SnapshotAe(string root) =>
+        SnapshotAe(new ProjectFolderOptions { Root = root });
 
     /// <summary>
     /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
@@ -162,10 +162,10 @@ public abstract class Project
     /// <param name="root">The project root.</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The rows</returns>
-    public static Model.AeLiveSnapshot Snapshot(string root, ProjectFolderOptions options)
+    public static Model.AeLiveSnapshot SnapshotAe(string root, ProjectFolderOptions options)
     {
         options.Root = root;
-        return Snapshot(options);
+        return SnapshotAe(options);
     }
 
     /// <summary>
@@ -173,7 +173,7 @@ public abstract class Project
     /// </summary>
     /// <param name="options">A project folder.</param>
     /// <returns>The rows</returns>
-    public static Model.AeLiveSnapshot Snapshot(ProjectFolderOptions options) => Api.Snapshot(new Model.ProjectFolderRequest(manifestFile: options.ManifestFile, root: options.Root));
+    public static Model.AeLiveSnapshot SnapshotAe(ProjectFolderOptions options) => Api.SnapshotAe(new Model.ProjectFolderRequest(manifestFile: options.ManifestFile, root: options.Root));
 
     /// <summary>
     /// Unpack a project archive's files (unsafe paths are rejected).

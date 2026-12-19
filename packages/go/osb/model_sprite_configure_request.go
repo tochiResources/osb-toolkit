@@ -21,18 +21,16 @@ var _ MappedNullable = &SpriteConfigureRequest{}
 
 // SpriteConfigureRequest Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
 type SpriteConfigureRequest struct {
+	// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+	ActiveSpans []ActiveSpan `json:"activeSpans,omitempty"`
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold NullableFloat64 `json:"commandSplitThreshold,omitempty"`
 	// Whether the sprite is excluded from output.
 	Exclude NullableBool `json:"exclude,omitempty"`
-	// The in point (ms); a negative value clears it.
-	InPoint NullableFloat64 `json:"inPoint,omitempty"`
 	// The layer handle.
 	Layer int32 `json:"layer"`
 	// The sprite's name.
 	Name NullableString `json:"name,omitempty"`
-	// The out point (ms); a negative value clears it.
-	OutPoint NullableFloat64 `json:"outPoint,omitempty"`
 	// The sprite handle.
 	Sprite int32 `json:"sprite"`
 }
@@ -56,6 +54,39 @@ func NewSpriteConfigureRequest(layer int32, sprite int32) *SpriteConfigureReques
 func NewSpriteConfigureRequestWithDefaults() *SpriteConfigureRequest {
 	this := SpriteConfigureRequest{}
 	return &this
+}
+
+// GetActiveSpans returns the ActiveSpans field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpriteConfigureRequest) GetActiveSpans() []ActiveSpan {
+	if o == nil {
+		var ret []ActiveSpan
+		return ret
+	}
+	return o.ActiveSpans
+}
+
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SpriteConfigureRequest) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil || IsNil(o.ActiveSpans) {
+		return nil, false
+	}
+	return o.ActiveSpans, true
+}
+
+// HasActiveSpans returns a boolean if a field has been set.
+func (o *SpriteConfigureRequest) HasActiveSpans() bool {
+	if o != nil && !IsNil(o.ActiveSpans) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveSpans gets a reference to the given []ActiveSpan and assigns it to the ActiveSpans field.
+func (o *SpriteConfigureRequest) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetCommandSplitThreshold returns the CommandSplitThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -144,49 +175,6 @@ func (o *SpriteConfigureRequest) UnsetExclude() {
 	o.Exclude.Unset()
 }
 
-// GetInPoint returns the InPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SpriteConfigureRequest) GetInPoint() float64 {
-	if o == nil || IsNil(o.InPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.InPoint.Get()
-}
-
-// GetInPointOk returns a tuple with the InPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SpriteConfigureRequest) GetInPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InPoint.Get(), o.InPoint.IsSet()
-}
-
-// HasInPoint returns a boolean if a field has been set.
-func (o *SpriteConfigureRequest) HasInPoint() bool {
-	if o != nil && o.InPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInPoint gets a reference to the given NullableFloat64 and assigns it to the InPoint field.
-func (o *SpriteConfigureRequest) SetInPoint(v float64) {
-	o.InPoint.Set(&v)
-}
-
-// SetInPointNil sets the value for InPoint to be an explicit nil
-func (o *SpriteConfigureRequest) SetInPointNil() {
-	o.InPoint.Set(nil)
-}
-
-// UnsetInPoint ensures that no value is present for InPoint, not even an explicit nil
-func (o *SpriteConfigureRequest) UnsetInPoint() {
-	o.InPoint.Unset()
-}
-
 // GetLayer returns the Layer field value
 func (o *SpriteConfigureRequest) GetLayer() int32 {
 	if o == nil {
@@ -254,49 +242,6 @@ func (o *SpriteConfigureRequest) UnsetName() {
 	o.Name.Unset()
 }
 
-// GetOutPoint returns the OutPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SpriteConfigureRequest) GetOutPoint() float64 {
-	if o == nil || IsNil(o.OutPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OutPoint.Get()
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SpriteConfigureRequest) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OutPoint.Get(), o.OutPoint.IsSet()
-}
-
-// HasOutPoint returns a boolean if a field has been set.
-func (o *SpriteConfigureRequest) HasOutPoint() bool {
-	if o != nil && o.OutPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutPoint gets a reference to the given NullableFloat64 and assigns it to the OutPoint field.
-func (o *SpriteConfigureRequest) SetOutPoint(v float64) {
-	o.OutPoint.Set(&v)
-}
-
-// SetOutPointNil sets the value for OutPoint to be an explicit nil
-func (o *SpriteConfigureRequest) SetOutPointNil() {
-	o.OutPoint.Set(nil)
-}
-
-// UnsetOutPoint ensures that no value is present for OutPoint, not even an explicit nil
-func (o *SpriteConfigureRequest) UnsetOutPoint() {
-	o.OutPoint.Unset()
-}
-
 // GetSprite returns the Sprite field value
 func (o *SpriteConfigureRequest) GetSprite() int32 {
 	if o == nil {
@@ -331,21 +276,18 @@ func (o SpriteConfigureRequest) MarshalJSON() ([]byte, error) {
 
 func (o SpriteConfigureRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ActiveSpans != nil {
+		toSerialize["activeSpans"] = o.ActiveSpans
+	}
 	if o.CommandSplitThreshold.IsSet() {
 		toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold.Get()
 	}
 	if o.Exclude.IsSet() {
 		toSerialize["exclude"] = o.Exclude.Get()
 	}
-	if o.InPoint.IsSet() {
-		toSerialize["inPoint"] = o.InPoint.Get()
-	}
 	toSerialize["layer"] = o.Layer
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
-	}
-	if o.OutPoint.IsSet() {
-		toSerialize["outPoint"] = o.OutPoint.Get()
 	}
 	toSerialize["sprite"] = o.Sprite
 	return toSerialize, nil

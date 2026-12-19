@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,9 +28,10 @@ class AeParseAepxRequest(BaseModel):
     """
     `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
     """ # noqa: E501
+    options: Optional[AeParseOptions] = Field(default=None, description="How keyframes are parsed (custom easing intensity, ...).")
     path: Optional[StrictStr] = Field(default=None, description="The `.aepx` file path (used when `text` is absent).")
     text: Optional[StrictStr] = Field(default=None, description="The `.aepx` document text.")
-    __properties: ClassVar[List[str]] = ["path", "text"]
+    __properties: ClassVar[List[str]] = ["options", "path", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +72,14 @@ class AeParseAepxRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of options
+        if self.options:
+            _dict['options'] = self.options.to_dict()
+        # set to None if options (nullable) is None
+        # and model_fields_set contains the field
+        if self.options is None and "options" in self.model_fields_set:
+            _dict['options'] = None
+
         # set to None if path (nullable) is None
         # and model_fields_set contains the field
         if self.path is None and "path" in self.model_fields_set:
@@ -92,6 +102,7 @@ class AeParseAepxRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "options": AeParseOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "path": obj.get("path"),
             "text": obj.get("text")
         })

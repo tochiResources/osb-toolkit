@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ActiveSpan } from '../../storyboard/ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from '../../storyboard/ActiveSpan';
+
 /**
  * Set a layer's or group's static configuration: reverse depth and in/out
  * points applied to every sprite and sample in it (intersected with their own).
@@ -21,17 +29,16 @@ import { mapValues } from '../../../runtime';
  */
 export interface LayerConfigureRequest {
     /**
-     * The in point (ms); a negative value clears it.
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
      */
-    inPoint?: number | null;
+    activeSpans?: Array<ActiveSpan> | null;
     /**
      * The layer or group handle.
      */
     layer: number;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    outPoint?: number | null;
     /**
      * Whether children are emitted in reverse order.
      */
@@ -62,9 +69,8 @@ export function LayerConfigureRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'layer': json['layer'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'reverseDepth': json['reverseDepth'] === undefined ? undefined : json['reverseDepth'] === null ? null : json['reverseDepth'],
     };
 }
@@ -86,9 +92,8 @@ export function LayerConfigureRequestToJSONTyped(value?: LayerConfigureRequest |
 
     return {
         
-        'inPoint': value['inPoint'],
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'layer': value['layer'],
-        'outPoint': value['outPoint'],
         'reverseDepth': value['reverseDepth'],
     };
 }

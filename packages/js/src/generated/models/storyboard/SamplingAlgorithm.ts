@@ -21,6 +21,7 @@ export const SamplingAlgorithm = {
     Raw: 'Raw',
     DouglasPeucker: 'DouglasPeucker',
     Visvalingam: 'Visvalingam',
+    Optimal: 'Optimal',
     EasingFit: 'EasingFit',
 } as const;
 /**

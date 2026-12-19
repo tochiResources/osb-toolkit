@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.scene2d_api import Scene2dAPI
 from osbtk.client._base.runtime.scene.storyboard_object_scene2d import StoryboardObjectScene2d as StoryboardObjectScene2dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.color.color4 import Color4
 from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateRequest

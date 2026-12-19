@@ -3,19 +3,15 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Sprite2dAPI } from '../../../../api/storyboard/Sprite2dAPI';
 import { Node2d as Node2dBase } from './Node2d';
 import type { DOFSpriteInfo } from '../../../../models/storyboard/DOFSpriteInfo';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { ExportSettings } from '../../../../models/io/ExportSettings';
 import type { LODSpriteInfo } from '../../../../models/storyboard/LODSpriteInfo';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Sprite2dInfo } from '../../../../models/storyboard/Sprite2dInfo';
 import type { Sprite2dState } from '../../../../models/storyboard/Sprite2dState';
 import type { Object2dAdditiveOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, Sprite2dConfigureOptions } from '../../../options';
-import { isObject2dAdditiveOptions, isObject2dStateOptions, isObject2dTimeOptions, isObject2dWriteOsbOptions, isSprite2dConfigureOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../../options';
+import { isObject2dAdditiveOptions, isObject2dStateOptions, isObject2dTimeOptions, isObject2dWriteOsbOptions } from '../../../options';
+import { normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Sprite2d` base client.
@@ -42,7 +38,7 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

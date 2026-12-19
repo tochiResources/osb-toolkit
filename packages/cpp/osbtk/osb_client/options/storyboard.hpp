@@ -12,6 +12,8 @@ namespace osbtk::osb_client {
 
 /// Set a 2D animation's static configuration.
 struct Animation2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -20,8 +22,6 @@ struct Animation2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -32,14 +32,14 @@ struct Animation2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The sprite texture path.
     std::optional<std::string> texture_path;
 };
 
 /// Set a 3D animation's static configuration.
 struct Animation3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -48,8 +48,6 @@ struct Animation3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -60,8 +58,6 @@ struct Animation3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -664,10 +660,8 @@ struct Layer3dTriangleCreateOptions {
 
 /// Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
 struct LayerConfigureOptions {
-    /// The in point (ms); a negative value clears it.
-    std::optional<double> in_point;
-    /// The out point (ms); a negative value clears it.
-    std::optional<double> out_point;
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// Whether children are emitted in reverse order.
     std::optional<bool> reverse_depth;
 };
@@ -706,6 +700,8 @@ struct LayerTextCreateOptions {
 
 /// Set a 2D line's static configuration and geometry.
 struct Line2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The command split threshold for `.osb` export.
@@ -718,8 +714,6 @@ struct Line2dConfigureOptions {
     std::optional<Channel2d> end;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -730,8 +724,6 @@ struct Line2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The line start channel.
     std::optional<Channel2d> start;
     /// The sprite texture path.
@@ -742,6 +734,8 @@ struct Line2dConfigureOptions {
 
 /// Set a 3D line's static configuration and geometry.
 struct Line3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The extended-line cap overlap.
@@ -768,8 +762,6 @@ struct Line3dConfigureOptions {
     std::optional<std::vector<Keyframe1>> end_thickness;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -782,8 +774,6 @@ struct Line3dConfigureOptions {
     std::optional<bool> oriented_caps;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -826,6 +816,8 @@ struct MaskSpriteOptions {
 
 /// Set a 2D mesh's static configuration and geometry.
 struct Mesh2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The command split threshold for `.osb` export.
@@ -838,8 +830,6 @@ struct Mesh2dConfigureOptions {
     std::optional<bool> exclude;
     /// The mesh faces.
     std::optional<std::vector<MeshFace>> faces;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -852,8 +842,6 @@ struct Mesh2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The mesh point channels.
     std::optional<std::vector<Channel2d>> points;
     /// The sprite texture path.
@@ -872,6 +860,8 @@ struct Mesh2dRotationFlipOptions {
 
 /// Set a 3D mesh's static configuration and geometry.
 struct Mesh3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The command split threshold for `.osb` export.
@@ -884,8 +874,6 @@ struct Mesh3dConfigureOptions {
     std::optional<bool> exclude;
     /// The mesh faces.
     std::optional<std::vector<MeshFace>> faces;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -898,8 +886,6 @@ struct Mesh3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The mesh point channels.
@@ -968,6 +954,8 @@ struct Node2dCommandOptions {
 
 /// Set a 2D node's static configuration (the shared object configuration plus its origin).
 struct Node2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -976,8 +964,6 @@ struct Node2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -988,8 +974,6 @@ struct Node2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A node loop-group start request.
@@ -1130,6 +1114,8 @@ struct Node3dCommandOptions {
 
 /// Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
 struct Node3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -1138,8 +1124,6 @@ struct Node3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1150,8 +1134,6 @@ struct Node3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -1298,6 +1280,8 @@ struct Object2dColorOptions {
 
 /// Set a 2D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 struct Object2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -1306,8 +1290,6 @@ struct Object2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1316,8 +1298,6 @@ struct Object2dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A 2D object exclusion mutation request.
@@ -1420,6 +1400,8 @@ struct Object3dColorOptions {
 
 /// Set a 3D object's static configuration and return its information. Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 struct Object3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -1428,8 +1410,6 @@ struct Object3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1438,8 +1418,6 @@ struct Object3dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A 3D object exclusion mutation request.
@@ -1532,12 +1510,10 @@ struct RandomSeedOptions {
 
 /// Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
 struct SampleConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// Whether the sample is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms); a negative value clears it.
-    std::optional<double> in_point;
-    /// The out point (ms); a negative value clears it.
-    std::optional<double> out_point;
 };
 
 /// Set a sample's excluded flag.
@@ -1562,6 +1538,8 @@ struct SamplingColorOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<ColorSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1582,6 +1560,8 @@ struct SamplingFadeOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<FadeSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1602,6 +1582,8 @@ struct SamplingMoveOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<MoveSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1622,6 +1604,8 @@ struct SamplingMoveXOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<MoveXSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1642,6 +1626,8 @@ struct SamplingMoveYOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<MoveYSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1678,6 +1664,8 @@ struct SamplingOptions {
     std::optional<ScaleSampling> scale;
     /// `scaleVec` sampling.
     std::optional<ScaleVecSampling> scale_vec;
+    /// The default jitter smoothing for every kind (off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// The default start threshold (ms from the first keyframe kept as sampled).
     std::optional<double> start_threshold;
     /// The default start and end threshold (ms kept as sampled) for every kind.
@@ -1696,6 +1684,8 @@ struct SamplingRotateOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<RotateSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1716,6 +1706,8 @@ struct SamplingScaleOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<ScaleSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1736,6 +1728,8 @@ struct SamplingScaleVecOptions {
     std::optional<double> end_threshold;
     /// A sampling value to start from; the other fields override it.
     std::optional<ScaleVecSampling> sampling;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1764,6 +1758,8 @@ struct SceneGenerateOptions {
 
 /// Set a 2D sprite's static configuration (the node configuration plus its texture).
 struct Sprite2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -1772,8 +1768,6 @@ struct Sprite2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1784,14 +1778,14 @@ struct Sprite2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The sprite texture path.
     std::optional<std::string> texture_path;
 };
 
 /// Set a 3D sprite's static configuration (the node configuration plus its texture).
 struct Sprite3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -1800,8 +1794,6 @@ struct Sprite3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1812,8 +1804,6 @@ struct Sprite3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -1862,16 +1852,14 @@ struct SpriteClearOptions {
 
 /// Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
 struct SpriteConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether the sprite is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms); a negative value clears it.
-    std::optional<double> in_point;
     /// The sprite's name.
     std::optional<std::string> name;
-    /// The out point (ms); a negative value clears it.
-    std::optional<double> out_point;
 };
 
 /// Set a sprite's excluded flag.
@@ -1976,6 +1964,8 @@ struct TimingTickSpanOptions {
 
 /// Set a 2D triangle's static configuration and geometry.
 struct Triangle2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The command split threshold for `.osb` export.
@@ -1986,8 +1976,6 @@ struct Triangle2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1998,8 +1986,6 @@ struct Triangle2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The triangle point channels.
     std::optional<std::vector<Channel2d>> points;
     /// The sprite texture path.
@@ -2008,6 +1994,8 @@ struct Triangle2dConfigureOptions {
 
 /// Set a 3D triangle's static configuration and geometry.
 struct Triangle3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The command split threshold for `.osb` export.
@@ -2018,8 +2006,6 @@ struct Triangle3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -2030,8 +2016,6 @@ struct Triangle3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The triangle point channels.

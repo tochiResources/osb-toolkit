@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AeLiveSnapshot : The rows of a live After Effects extraction (AeToOsb's project store).
+/// AeLiveSnapshot : The rows of a live After Effects extraction (a project database).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeLiveSnapshot {
     /// The `compositions` rows.
@@ -26,7 +26,7 @@ pub struct AeLiveSnapshot {
 }
 
 impl AeLiveSnapshot {
-    /// The rows of a live After Effects extraction (AeToOsb's project store).
+    /// The rows of a live After Effects extraction (a project database).
     pub fn new(layers: Vec<models::AeLayerRow>) -> AeLiveSnapshot {
         AeLiveSnapshot {
             compositions: None,

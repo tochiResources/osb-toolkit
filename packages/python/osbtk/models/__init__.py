@@ -225,6 +225,8 @@ from osbtk.models.api.curve.simplify_request import SimplifyRequest
 from osbtk.models.api.curve.stroke_request import StrokeRequest
 from osbtk.models.api.diagnostics.diagnose_beatmap_request import DiagnoseBeatmapRequest
 from osbtk.models.api.diagnostics.diagnose_storyboard_request import DiagnoseStoryboardRequest
+from osbtk.models.api.diagnostics.frame_stats_request import FrameStatsRequest
+from osbtk.models.api.diagnostics.frame_stats_result import FrameStatsResult
 from osbtk.models.api.easing.apply_easing_request import ApplyEasingRequest
 from osbtk.models.api.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
 from osbtk.models.api.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
@@ -317,10 +319,15 @@ from osbtk.models.api.media.frame_index_result import FrameIndexResult
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.api.media.lod_sample_result import LodSampleResult
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
+from osbtk.models.api.optimize.keyframes_result import KeyframesResult
 from osbtk.models.api.optimize.optimize_osu_request import OptimizeOsuRequest
 from osbtk.models.api.optimize.optimize_osu_result import OptimizeOsuResult
+from osbtk.models.api.optimize.optimize_reduce_commands_request import OptimizeReduceCommandsRequest
+from osbtk.models.api.optimize.optimize_reduce_commands_result import OptimizeReduceCommandsResult
+from osbtk.models.api.optimize.optimize_reduce_keyframes_request import OptimizeReduceKeyframesRequest
 from osbtk.models.api.optimize.optimize_request import OptimizeRequest
 from osbtk.models.api.optimize.optimize_result import OptimizeResult
+from osbtk.models.api.optimize.optimize_smooth_keyframes_request import OptimizeSmoothKeyframesRequest
 from osbtk.models.api.optimize.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.api.orientation.orientation_resolve_request import OrientationResolveRequest
 from osbtk.models.api.parsing.import_osb_result import ImportOsbResult
@@ -659,6 +666,9 @@ from osbtk.models.diagnostics.diagnostic import Diagnostic
 from osbtk.models.diagnostics.diagnostic_code import DiagnosticCode
 from osbtk.models.diagnostics.diagnostic_report import DiagnosticReport
 from osbtk.models.diagnostics.diagnostic_severity import DiagnosticSeverity
+from osbtk.models.diagnostics.frame_stats import FrameStats
+from osbtk.models.diagnostics.frame_stats_options import FrameStatsOptions
+from osbtk.models.diagnostics.frame_stats_report import FrameStatsReport
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_segment import EasingSegment
@@ -699,6 +709,7 @@ from osbtk.models.interop.ae_layer import AeLayer
 from osbtk.models.interop.ae_layer_row import AeLayerRow
 from osbtk.models.interop.ae_layer_type import AeLayerType
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.interop.bake_format import BakeFormat
@@ -736,6 +747,7 @@ from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.media.pixel_format import PixelFormat
 from osbtk.models.media.video_codec import VideoCodec
+from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
 from osbtk.models.optimize.optimize_options import OptimizeOptions
 from osbtk.models.optimize.optimize_osu_stats import OptimizeOsuStats
 from osbtk.models.optimize.optimize_stats import OptimizeStats
@@ -802,6 +814,7 @@ from osbtk.models.scene.scene3d_info import Scene3dInfo
 from osbtk.models.scene.scene3d_state import Scene3dState
 from osbtk.models.scene.world import World
 from osbtk.models.scene.world_space import WorldSpace
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.animation_info import AnimationInfo
 from osbtk.models.storyboard.animation_meta import AnimationMeta
 from osbtk.models.storyboard.animation_state import AnimationState
@@ -841,6 +854,7 @@ from osbtk.models.storyboard.mesh2d_info import Mesh2dInfo
 from osbtk.models.storyboard.mesh2d_state import Mesh2dState
 from osbtk.models.storyboard.mesh3d_info import Mesh3dInfo
 from osbtk.models.storyboard.mesh3d_state import Mesh3dState
+from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.move_sampling import MoveSampling
 from osbtk.models.storyboard.move_x_sampling import MoveXSampling
 from osbtk.models.storyboard.move_y_sampling import MoveYSampling

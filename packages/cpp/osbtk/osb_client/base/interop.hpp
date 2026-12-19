@@ -33,16 +33,19 @@ public:
     static Json parse_aepx(const AeParseAepxOptions& options);
 
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json parse_aepx(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeParseOptions>, T>, int> = 0> static Json parse_aepx(T&& value);
 
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-    static Json parse_aepx(std::optional<std::string> path, AeParseAepxOptions positional_options);
+    static Json parse_aepx(std::optional<AeParseOptions> options, AeParseAepxOptions positional_options);
 
-    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     static Json parse_live(const AeParseLiveOptions& options);
 
-    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     template <typename T, std::enable_if_t<std::is_constructible_v<AeLiveSnapshot, T>, int> = 0> static Json parse_live(T&& value);
+
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+    static Json parse_live(AeLiveSnapshot snapshot, AeParseLiveOptions positional_options);
 
 protected:
     /// The shared stateless native bridge configuration.

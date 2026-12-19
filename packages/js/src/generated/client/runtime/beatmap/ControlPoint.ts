@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { ControlPointAPI } from '../../../api/beatmap/ControlPointAPI';
 import { ControlPoint as ControlPointBase } from '../../base/runtime/beatmap/ControlPoint';
 import type { GeneratorOptions } from '../../options';
 import type { ControlPoint as ControlPointModel } from '../../../models/beatmap/ControlPoint';

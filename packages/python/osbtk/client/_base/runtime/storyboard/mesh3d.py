@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.mesh3d_api import Mesh3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.api.storyboard.mesh3d_configure_request import Mesh3dConfigureRequest
 from osbtk.models.storyboard.mesh3d_info import Mesh3dInfo

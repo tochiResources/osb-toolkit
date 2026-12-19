@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Object3d;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -59,6 +60,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Triangle3dConfigureRequest {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nullable
+  private List<ActiveSpan> activeSpans;
+
   public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
   @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
   @javax.annotation.Nullable
@@ -79,11 +85,6 @@ public class Triangle3dConfigureRequest {
   @javax.annotation.Nullable
   private Boolean exclude;
 
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nullable
-  private Double inPoint;
-
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nullable
@@ -103,11 +104,6 @@ public class Triangle3dConfigureRequest {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
   private String name;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_OBJECT = "object";
   @SerializedName(SERIALIZED_NAME_OBJECT)
@@ -156,6 +152,33 @@ public class Triangle3dConfigureRequest {
 
   public Triangle3dConfigureRequest() {
   }
+
+  public Triangle3dConfigureRequest activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public Triangle3dConfigureRequest addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+   * @return activeSpans
+   */
+  @javax.annotation.Nullable
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public Triangle3dConfigureRequest commandSplitThreshold(@javax.annotation.Nullable Double commandSplitThreshold) {
     this.commandSplitThreshold = commandSplitThreshold;
@@ -234,25 +257,6 @@ public class Triangle3dConfigureRequest {
   }
 
 
-  public Triangle3dConfigureRequest inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-   * @return inPoint
-   */
-  @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-  }
-
-
   public Triangle3dConfigureRequest layer(@javax.annotation.Nullable OsbLayer layer) {
     this.layer = layer;
     return this;
@@ -327,25 +331,6 @@ public class Triangle3dConfigureRequest {
 
   public void setName(@javax.annotation.Nullable String name) {
     this.name = name;
-  }
-
-
-  public Triangle3dConfigureRequest outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms): sprites end exactly there. Children inherit it.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
   }
 
 
@@ -547,16 +532,15 @@ public class Triangle3dConfigureRequest {
       return false;
     }
     Triangle3dConfigureRequest triangle3dConfigureRequest = (Triangle3dConfigureRequest) o;
-    return Objects.equals(this.commandSplitThreshold, triangle3dConfigureRequest.commandSplitThreshold) &&
+    return Objects.equals(this.activeSpans, triangle3dConfigureRequest.activeSpans) &&
+        Objects.equals(this.commandSplitThreshold, triangle3dConfigureRequest.commandSplitThreshold) &&
         Objects.equals(this.dofDisabled, triangle3dConfigureRequest.dofDisabled) &&
         Objects.equals(this.dofLevel, triangle3dConfigureRequest.dofLevel) &&
         Objects.equals(this.exclude, triangle3dConfigureRequest.exclude) &&
-        Objects.equals(this.inPoint, triangle3dConfigureRequest.inPoint) &&
         Objects.equals(this.layer, triangle3dConfigureRequest.layer) &&
         Objects.equals(this.lodDisabled, triangle3dConfigureRequest.lodDisabled) &&
         Objects.equals(this.lodLevel, triangle3dConfigureRequest.lodLevel) &&
         Objects.equals(this.name, triangle3dConfigureRequest.name) &&
-        Objects.equals(this.outPoint, triangle3dConfigureRequest.outPoint) &&
         Objects.equals(this._object, triangle3dConfigureRequest._object) &&
         Objects.equals(this.origin, triangle3dConfigureRequest.origin) &&
         Objects.equals(this.pivot, triangle3dConfigureRequest.pivot) &&
@@ -574,7 +558,7 @@ public class Triangle3dConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandSplitThreshold, dofDisabled, dofLevel, exclude, inPoint, layer, lodDisabled, lodLevel, name, outPoint, _object, origin, pivot, sortIndex, sorter, zDepth, texturePath, bitmapSize, points);
+    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, exclude, layer, lodDisabled, lodLevel, name, _object, origin, pivot, sortIndex, sorter, zDepth, texturePath, bitmapSize, points);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -588,16 +572,15 @@ public class Triangle3dConfigureRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Triangle3dConfigureRequest {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
     sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    _object: ").append(toIndentedString(_object)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
@@ -625,7 +608,7 @@ public class Triangle3dConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "inPoint", "layer", "lodDisabled", "lodLevel", "name", "outPoint", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "points"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "points"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -652,6 +635,20 @@ public class Triangle3dConfigureRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));

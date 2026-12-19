@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,12 +32,11 @@ class SampleConfigureRequest(BaseModel):
     """
     Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
     """ # noqa: E501
+    active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.", alias="activeSpans")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the sample is excluded from output.")
-    in_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The in point (ms); a negative value clears it.", alias="inPoint")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
-    out_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The out point (ms); a negative value clears it.", alias="outPoint")
     sample: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sample handle.")
-    __properties: ClassVar[List[str]] = ["exclude", "inPoint", "layer", "outPoint", "sample"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "exclude", "layer", "sample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,20 +90,21 @@ class SampleConfigureRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
+        # set to None if active_spans (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_spans is None and "active_spans" in self.model_fields_set:
+            _dict['activeSpans'] = None
+
         # set to None if exclude (nullable) is None
         # and model_fields_set contains the field
         if self.exclude is None and "exclude" in self.model_fields_set:
             _dict['exclude'] = None
-
-        # set to None if in_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.in_point is None and "in_point" in self.model_fields_set:
-            _dict['inPoint'] = None
-
-        # set to None if out_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.out_point is None and "out_point" in self.model_fields_set:
-            _dict['outPoint'] = None
 
         return _dict
 
@@ -117,10 +118,9 @@ class SampleConfigureRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "exclude": obj.get("exclude"),
-            "inPoint": obj.get("inPoint"),
             "layer": obj.get("layer"),
-            "outPoint": obj.get("outPoint"),
             "sample": obj.get("sample")
         })
         return _obj

@@ -220,7 +220,7 @@ public abstract class Sprite : IDisposable
     /// </summary>
     /// <param name="options">Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.</param>
     /// <returns>The configured sprite information</returns>
-    public Model.SpriteInfo Configure(SpriteConfigureOptions options) => api.Configure(new Model.SpriteConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, exclude: options.Exclude, inPoint: options.InPoint, layer: this.layer, name: options.Name, outPoint: options.OutPoint, sprite: this.sprite));
+    public Model.SpriteInfo Configure(SpriteConfigureOptions options) => api.Configure(new Model.SpriteConfigureRequest(activeSpans: options.ActiveSpans, commandSplitThreshold: options.CommandSplitThreshold, exclude: options.Exclude, layer: this.layer, name: options.Name, sprite: this.sprite));
 
     /// <summary>
     /// Close the most recent loop or trigger command group on the sprite.

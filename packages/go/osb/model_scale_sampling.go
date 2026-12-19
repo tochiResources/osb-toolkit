@@ -25,6 +25,8 @@ type ScaleSampling struct {
 	Decimals NullableInt32 `json:"decimals,omitempty"`
 	// Milliseconds before the last keyframe kept as sampled (not reduced).
 	EndThreshold NullableFloat64 `json:"endThreshold,omitempty"`
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing NullableMotionSmoothing `json:"smoothing,omitempty"`
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold NullableFloat64 `json:"startThreshold,omitempty"`
 	// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -179,6 +181,49 @@ func (o *ScaleSampling) SetEndThresholdNil() {
 // UnsetEndThreshold ensures that no value is present for EndThreshold, not even an explicit nil
 func (o *ScaleSampling) UnsetEndThreshold() {
 	o.EndThreshold.Unset()
+}
+
+// GetSmoothing returns the Smoothing field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ScaleSampling) GetSmoothing() MotionSmoothing {
+	if o == nil || IsNil(o.Smoothing.Get()) {
+		var ret MotionSmoothing
+		return ret
+	}
+	return *o.Smoothing.Get()
+}
+
+// GetSmoothingOk returns a tuple with the Smoothing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ScaleSampling) GetSmoothingOk() (*MotionSmoothing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Smoothing.Get(), o.Smoothing.IsSet()
+}
+
+// HasSmoothing returns a boolean if a field has been set.
+func (o *ScaleSampling) HasSmoothing() bool {
+	if o != nil && o.Smoothing.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSmoothing gets a reference to the given NullableMotionSmoothing and assigns it to the Smoothing field.
+func (o *ScaleSampling) SetSmoothing(v MotionSmoothing) {
+	o.Smoothing.Set(&v)
+}
+
+// SetSmoothingNil sets the value for Smoothing to be an explicit nil
+func (o *ScaleSampling) SetSmoothingNil() {
+	o.Smoothing.Set(nil)
+}
+
+// UnsetSmoothing ensures that no value is present for Smoothing, not even an explicit nil
+func (o *ScaleSampling) UnsetSmoothing() {
+	o.Smoothing.Unset()
 }
 
 // GetStartThreshold returns the StartThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -371,6 +416,9 @@ func (o ScaleSampling) ToMap() (map[string]interface{}, error) {
 	}
 	if o.EndThreshold.IsSet() {
 		toSerialize["endThreshold"] = o.EndThreshold.Get()
+	}
+	if o.Smoothing.IsSet() {
+		toSerialize["smoothing"] = o.Smoothing.Get()
 	}
 	if o.StartThreshold.IsSet() {
 		toSerialize["startThreshold"] = o.StartThreshold.Get()

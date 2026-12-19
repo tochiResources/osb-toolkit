@@ -6,6 +6,7 @@ from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.core.box2 import Box2
 from osbtk.models.color.color4 import Color4
 from osbtk.models.api.command.command_request import CommandRequest

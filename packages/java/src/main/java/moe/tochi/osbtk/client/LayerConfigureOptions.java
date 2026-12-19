@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ActiveSpan;
 import java.util.List;
 import java.util.Map;
 
@@ -9,21 +10,19 @@ import java.util.Map;
  */
 public final class LayerConfigureOptions {
     /**
-     * The in point (ms); a negative value clears it.
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
      */
-    public final Double inPoint;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    public final Double outPoint;
+    public final List<ActiveSpan> activeSpans;
     /**
      * Whether children are emitted in reverse order.
      */
     public final Boolean reverseDepth;
 
     private LayerConfigureOptions(Builder builder) {
-        this.inPoint = builder.inPoint;
-        this.outPoint = builder.outPoint;
+        this.activeSpans = builder.activeSpans;
         this.reverseDepth = builder.reverseDepth;
     }
 
@@ -31,35 +30,23 @@ public final class LayerConfigureOptions {
      * Creates options for `LayerConfigureOptions` with positional values.
      */
     public LayerConfigureOptions() {
-        this.inPoint = null;
-        this.outPoint = null;
+        this.activeSpans = null;
         this.reverseDepth = null;
     }
 
     /**
      * Creates options for `LayerConfigureOptions` with positional values.
      */
-    public LayerConfigureOptions(Double inPoint) {
-        this.inPoint = inPoint;
-        this.outPoint = null;
+    public LayerConfigureOptions(List<ActiveSpan> activeSpans) {
+        this.activeSpans = activeSpans;
         this.reverseDepth = null;
     }
 
     /**
      * Creates options for `LayerConfigureOptions` with positional values.
      */
-    public LayerConfigureOptions(Double inPoint, Double outPoint) {
-        this.inPoint = inPoint;
-        this.outPoint = outPoint;
-        this.reverseDepth = null;
-    }
-
-    /**
-     * Creates options for `LayerConfigureOptions` with positional values.
-     */
-    public LayerConfigureOptions(Double inPoint, Double outPoint, Boolean reverseDepth) {
-        this.inPoint = inPoint;
-        this.outPoint = outPoint;
+    public LayerConfigureOptions(List<ActiveSpan> activeSpans, Boolean reverseDepth) {
+        this.activeSpans = activeSpans;
         this.reverseDepth = reverseDepth;
     }
 
@@ -76,23 +63,17 @@ public final class LayerConfigureOptions {
      * Builder for {@link LayerConfigureOptions}.
      */
     public static final class Builder {
-        private Double inPoint;
-        private Double outPoint;
+        private List<ActiveSpan> activeSpans;
         private Boolean reverseDepth;
 
         /**
-         * The in point (ms); a negative value clears it.
+         * The in/out point pairs the object is active in, replacing the current
+         * ones (an empty list clears them). Either point of a pair may be left
+         * open: it then runs to the first or last command. Pairs are resolved into
+         * ordered, merged timespans.
          */
-        public Builder inPoint(Double value) {
-            this.inPoint = value;
-            return this;
-        }
-
-        /**
-         * The out point (ms); a negative value clears it.
-         */
-        public Builder outPoint(Double value) {
-            this.outPoint = value;
+        public Builder activeSpans(List<ActiveSpan> value) {
+            this.activeSpans = value;
             return this;
         }
 

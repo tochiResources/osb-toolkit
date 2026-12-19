@@ -7,7 +7,7 @@ import type { FrameIndexResult } from '../../../../models/api/media/FrameIndexRe
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
 import { Sprite } from './Sprite';
 import type { SpriteConfigureOptions, SpriteTimeOptions } from '../../../options';
-import { isSpriteConfigureOptions, isSpriteTimeOptions } from '../../../options';
+import { isSpriteTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Animation` base client.

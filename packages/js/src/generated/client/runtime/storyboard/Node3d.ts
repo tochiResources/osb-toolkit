@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Node3dAPI } from '../../../api/storyboard/Node3dAPI';
 import { Node3d as Node3dBase } from '../../base/runtime/storyboard/Node3d';
 import type { GeneratorOptions } from '../../options';
 import type { Node3d as Node3dModel } from '../../../models/storyboard/Node3d';

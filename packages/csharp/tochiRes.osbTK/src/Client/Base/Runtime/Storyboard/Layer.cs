@@ -122,7 +122,7 @@ public abstract class Layer : IDisposable
     /// <param name="options">Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).</param>
     public LayerRuntime Configure(LayerConfigureOptions options)
     {
-        api.Configure(new Model.LayerConfigureRequest(inPoint: options.InPoint, layer: this.handle, outPoint: options.OutPoint, reverseDepth: options.ReverseDepth));
+        api.Configure(new Model.LayerConfigureRequest(activeSpans: options.ActiveSpans, layer: this.handle, reverseDepth: options.ReverseDepth));
         return (LayerRuntime)this;
     }
 

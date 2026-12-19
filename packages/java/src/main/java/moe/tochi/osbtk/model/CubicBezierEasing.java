@@ -54,7 +54,7 @@ public class CubicBezierEasing {
   public static final String SERIALIZED_NAME_INTENSITY = "intensity";
   @SerializedName(SERIALIZED_NAME_INTENSITY)
   @javax.annotation.Nullable
-  private Double intensity = 2d;
+  private Double intensity = 1d;
 
   public static final String SERIALIZED_NAME_X1 = "x1";
   @SerializedName(SERIALIZED_NAME_X1)
@@ -105,7 +105,7 @@ public class CubicBezierEasing {
     this.y1 = y1;
     this.x2 = x2;
     this.y2 = y2;
-    this.intensity = intensity == null ? 2.0 : intensity;
+    this.intensity = intensity == null ? 1.0 : intensity;
   }
 
   public CubicBezierEasing intensity(@javax.annotation.Nullable Double intensity) {

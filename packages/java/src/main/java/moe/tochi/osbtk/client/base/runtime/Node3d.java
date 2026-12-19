@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Node3dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Box2;
 import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.CommandValue;
@@ -701,18 +702,17 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Node3dInfo configure(Node3dConfigureOptions options) throws ApiException {
         return api.configure(new Node3dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .origin(options.origin)
-            .outPoint(options.outPoint)
             .pivot(options.pivot)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)

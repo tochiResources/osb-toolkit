@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// AnimationInfo : A sprite's initial state and metadata for an animation sprite.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AnimationInfo {
+    /// The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the start or end of the sprite's command set (one span over it when none are set).
+    #[serde(rename = "activeSpans")]
+    pub active_spans: Vec<models::ActiveSpan>,
     /// Whether the sprite starts additive.
     #[serde(rename = "additive")]
     pub additive: bool,
@@ -43,9 +46,6 @@ pub struct AnimationInfo {
     /// Whether the sprite starts vertically flipped.
     #[serde(rename = "flipV")]
     pub flip_v: bool,
-    /// The effective in point (ms): the configured one, or the start of the sprite's command set when none is set.
-    #[serde(rename = "inPoint")]
-    pub in_point: f64,
     /// The sprite's zero-based index within its layer.
     #[serde(rename = "index")]
     pub index: i32,
@@ -64,9 +64,6 @@ pub struct AnimationInfo {
     /// The sprite anchor origin.
     #[serde(rename = "origin")]
     pub origin: models::OsbOrigin,
-    /// The effective out point (ms): the configured one, or the end of the sprite's command set when none is set.
-    #[serde(rename = "outPoint")]
-    pub out_point: f64,
     /// The sprite's initial position.
     #[serde(rename = "position")]
     pub position: Box<models::Vector2>,
@@ -93,6 +90,7 @@ pub struct AnimationInfo {
 impl AnimationInfo {
     /// A sprite's initial state and metadata for an animation sprite.
     pub fn new(
+        active_spans: Vec<models::ActiveSpan>,
         additive: bool,
         color: models::Color4,
         command_split_threshold: f64,
@@ -100,14 +98,12 @@ impl AnimationInfo {
         exclude: bool,
         flip_h: bool,
         flip_v: bool,
-        in_point: f64,
         index: i32,
         layer: i32,
         loop_count: i32,
         name: String,
         opacity: f64,
         origin: models::OsbOrigin,
-        out_point: f64,
         position: models::Vector2,
         rotation: f64,
         scale: models::Vector2,
@@ -117,6 +113,7 @@ impl AnimationInfo {
         trigger_count: i32,
     ) -> AnimationInfo {
         AnimationInfo {
+            active_spans,
             additive,
             animation: None,
             color: Box::new(color),
@@ -125,14 +122,12 @@ impl AnimationInfo {
             exclude,
             flip_h,
             flip_v,
-            in_point,
             index,
             layer,
             loop_count,
             name,
             opacity,
             origin,
-            out_point,
             position: Box::new(position),
             rotation,
             scale: Box::new(scale),

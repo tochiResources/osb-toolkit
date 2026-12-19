@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.node2d_api import Node2dAPI
 from osbtk.client._base.runtime.storyboard.object2d import Object2d as Object2dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.core.box2 import Box2
 from osbtk.models.keyframe.channel_axis import ChannelAxis
 from osbtk.models.command.command_value import CommandValue

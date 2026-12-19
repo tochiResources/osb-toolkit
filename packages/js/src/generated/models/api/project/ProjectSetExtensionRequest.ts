@@ -38,7 +38,7 @@ export interface ProjectSetExtensionRequest {
     /**
      * The adapter's data (`null` removes it).
      */
-    value: object;
+    value: any | null;
 }
 
 /**

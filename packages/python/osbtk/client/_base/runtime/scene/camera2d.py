@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.camera2d_api import Camera2dAPI
 from osbtk.client._base.runtime.storyboard.node2d import Node2d as Node2dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.scene.camera2d import Camera2d as Camera2dModel
 from osbtk.models.api.scene.camera2d_configure_request import Camera2dConfigureRequest
 from osbtk.models.api.scene.camera2d_distance_request import Camera2dDistanceRequest

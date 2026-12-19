@@ -2,23 +2,20 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object3dAPI } from '../../../../api/storyboard/Object3dAPI';
 import type { Color4 } from '../../../../models/color/Color4';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node3dChild } from '../../../../models/storyboard/Node3dChild';
 import type { Object3d as Object3dModel } from '../../../../models/storyboard/Object3d';
 import type { Object3dInfo } from '../../../../models/storyboard/Object3dInfo';
 import type { Object3dState } from '../../../../models/storyboard/Object3dState';
 import type { OptionalObject3dResult } from '../../../../models/api/storyboard/OptionalObject3dResult';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { Scene2d } from '../../../../models/scene/Scene2d';
-import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Object3d as Object3dRuntime } from '../../../runtime/storyboard/Object3d';
 import type { Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dGetChildOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions } from '../../../options';
-import { isObject3dAddChildOptions, isObject3dAddChildrenOptions, isObject3dColorOptions, isObject3dConfigureOptions, isObject3dExcludeOptions, isObject3dFadeOptions, isObject3dGetChildOptions, isObject3dRemoveChildOptions, isObject3dRemoveChildrenOptions, isObject3dStateOptions, isObject3dTimeOptions, isParentOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../../options';
+import { isObject3dAddChildOptions, isObject3dAddChildrenOptions, isObject3dColorOptions, isObject3dExcludeOptions, isObject3dFadeOptions, isObject3dGetChildOptions, isObject3dRemoveChildOptions, isObject3dRemoveChildrenOptions, isObject3dStateOptions, isObject3dTimeOptions, isParentOptions } from '../../../options';
+import type { CommandEasing } from '../../../options';
+import { normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Object3d` base client.
@@ -41,7 +38,7 @@ export abstract class Object3d implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

@@ -99,18 +99,18 @@ func (c projectBase) SetExtension(ctx context.Context, options osbClient.Project
 	return c.api().SetExtension(ctx).ProjectSetExtensionRequest(*body).Execute()
 }
 
-// Snapshot: Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
+// SnapshotAe: Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 //
 // ctx: The request context.
 // options: A project folder.
 //
 // returns: The rows
-func (c projectBase) Snapshot(ctx context.Context, options osbClient.ProjectFolderOptions) (*osb.AeLiveSnapshot, *http.Response, error) {
+func (c projectBase) SnapshotAe(ctx context.Context, options osbClient.ProjectFolderOptions) (*osb.AeLiveSnapshot, *http.Response, error) {
 	body := osb.NewProjectFolderRequest(options.Root)
 	if options.ManifestFile != nil {
 		body.SetManifestFile(*options.ManifestFile)
 	}
-	return c.api().Snapshot(ctx).ProjectFolderRequest(*body).Execute()
+	return c.api().SnapshotAe(ctx).ProjectFolderRequest(*body).Execute()
 }
 
 // Unpack: Unpack a project archive's files (unsafe paths are rejected).

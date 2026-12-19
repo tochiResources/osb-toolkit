@@ -21,7 +21,9 @@ var _ MappedNullable = &AeParseLiveRequest{}
 
 // AeParseLiveRequest `AfterEffects.parseLive`: the live-extraction rows of a project database.
 type AeParseLiveRequest struct {
-	// The rows (from `Project.snapshot`, or aetoosb's live store).
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options NullableAeParseOptions `json:"options,omitempty"`
+	// The rows (from `Project.snapshotAe` or a live extraction).
 	Snapshot AeLiveSnapshot `json:"snapshot"`
 }
 
@@ -43,6 +45,49 @@ func NewAeParseLiveRequest(snapshot AeLiveSnapshot) *AeParseLiveRequest {
 func NewAeParseLiveRequestWithDefaults() *AeParseLiveRequest {
 	this := AeParseLiveRequest{}
 	return &this
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeParseLiveRequest) GetOptions() AeParseOptions {
+	if o == nil || IsNil(o.Options.Get()) {
+		var ret AeParseOptions
+		return ret
+	}
+	return *o.Options.Get()
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeParseLiveRequest) GetOptionsOk() (*AeParseOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Options.Get(), o.Options.IsSet()
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *AeParseLiveRequest) HasOptions() bool {
+	if o != nil && o.Options.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given NullableAeParseOptions and assigns it to the Options field.
+func (o *AeParseLiveRequest) SetOptions(v AeParseOptions) {
+	o.Options.Set(&v)
+}
+
+// SetOptionsNil sets the value for Options to be an explicit nil
+func (o *AeParseLiveRequest) SetOptionsNil() {
+	o.Options.Set(nil)
+}
+
+// UnsetOptions ensures that no value is present for Options, not even an explicit nil
+func (o *AeParseLiveRequest) UnsetOptions() {
+	o.Options.Unset()
 }
 
 // GetSnapshot returns the Snapshot field value
@@ -79,6 +124,9 @@ func (o AeParseLiveRequest) MarshalJSON() ([]byte, error) {
 
 func (o AeParseLiveRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Options.IsSet() {
+		toSerialize["options"] = o.Options.Get()
+	}
 	toSerialize["snapshot"] = o.Snapshot
 	return toSerialize, nil
 }

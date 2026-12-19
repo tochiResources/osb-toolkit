@@ -5,16 +5,28 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OptimizeAPI;
+import moe.tochi.osbtk.model.ChannelKeyframe;
+import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.ExportSettings;
+import moe.tochi.osbtk.model.KeyframeSampling;
+import moe.tochi.osbtk.model.KeyframesResult;
+import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeOsuRequest;
 import moe.tochi.osbtk.model.OptimizeOsuResult;
+import moe.tochi.osbtk.model.OptimizeReduceCommandsRequest;
+import moe.tochi.osbtk.model.OptimizeReduceCommandsResult;
+import moe.tochi.osbtk.model.OptimizeReduceKeyframesRequest;
 import moe.tochi.osbtk.model.OptimizeRequest;
 import moe.tochi.osbtk.model.OptimizeResult;
+import moe.tochi.osbtk.model.OptimizeSmoothKeyframesRequest;
 import moe.tochi.osbtk.model.OptimizeStoryboardRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.client.OptimizeOsuOptions;
+import moe.tochi.osbtk.client.OptimizeReduceCommandsOptions;
+import moe.tochi.osbtk.client.OptimizeReduceKeyframesOptions;
 import moe.tochi.osbtk.client.OptimizeRequestOptions;
+import moe.tochi.osbtk.client.OptimizeSmoothKeyframesOptions;
 import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
 import java.util.Map;
@@ -131,5 +143,114 @@ public abstract class Optimize {
             .exportSettings(options.exportSettings)
             .options(options.options)
             .storyboard(options.storyboard));
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model.
+     *
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard) throws ApiException {
+        return reduceCommands(OptimizeReduceCommandsOptions.builder().storyboard(storyboard).build());
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(Storyboard storyboard, OptimizeReduceCommandsOptions.Builder options) throws ApiException {
+        return reduceCommands(options.storyboard(storyboard).build());
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param options `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
+     *
+     * @return The reduced storyboard and counts
+     */
+    public static moe.tochi.osbtk.model.OptimizeReduceCommandsResult reduceCommands(OptimizeReduceCommandsOptions options) throws ApiException {
+        return new OptimizeAPI(configuration()).reduceCommands(new OptimizeReduceCommandsRequest()
+            .sampling(options.sampling)
+            .storyboard(options.storyboard)
+            .timeStep(options.timeStep));
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     *
+     * @return The reduced keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult reduceKeyframes(List<ChannelKeyframe> keyframes) throws ApiException {
+        return reduceKeyframes(OptimizeReduceKeyframesOptions.builder().keyframes(keyframes).build());
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The reduced keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult reduceKeyframes(List<ChannelKeyframe> keyframes, OptimizeReduceKeyframesOptions.Builder options) throws ApiException {
+        return reduceKeyframes(options.keyframes(keyframes).build());
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param options `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+     *
+     * @return The reduced keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult reduceKeyframes(OptimizeReduceKeyframesOptions options) throws ApiException {
+        return new OptimizeAPI(configuration()).reduceKeyframes(new OptimizeReduceKeyframesRequest()
+            .keyframes(options.keyframes)
+            .sampling(options.sampling));
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     *
+     * @return The smoothed keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult smoothKeyframes(List<ChannelKeyframe> keyframes) throws ApiException {
+        return smoothKeyframes(OptimizeSmoothKeyframesOptions.builder().keyframes(keyframes).build());
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The smoothed keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult smoothKeyframes(List<ChannelKeyframe> keyframes, OptimizeSmoothKeyframesOptions.Builder options) throws ApiException {
+        return smoothKeyframes(options.keyframes(keyframes).build());
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param options `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
+     *
+     * @return The smoothed keyframes
+     */
+    public static moe.tochi.osbtk.model.KeyframesResult smoothKeyframes(OptimizeSmoothKeyframesOptions options) throws ApiException {
+        return new OptimizeAPI(configuration()).smoothKeyframes(new OptimizeSmoothKeyframesRequest()
+            .keyframes(options.keyframes)
+            .smoothing(options.smoothing));
     }
 }

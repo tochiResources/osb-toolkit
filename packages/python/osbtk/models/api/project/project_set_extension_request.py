@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.project.project_manifest import ProjectManifest
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +33,7 @@ class ProjectSetExtensionRequest(BaseModel):
     """ # noqa: E501
     adapter_id: StrictStr = Field(description="The adapter id.", alias="adapterId")
     manifest: ProjectManifest = Field(description="The manifest.")
-    value: Dict[str, Any] = Field(description="The adapter's data (`null` removes it).")
+    value: Optional[Any] = Field(description="The adapter's data (`null` removes it).")
     __properties: ClassVar[List[str]] = ["adapterId", "manifest", "value"]
 
     model_config = ConfigDict(
@@ -48,7 +48,7 @@ class ProjectSetExtensionRequest(BaseModel):
         self,
         adapter_id: StrictStr = _MODEL_FIELD_UNSET,
         manifest: ProjectManifest = _MODEL_FIELD_UNSET,
-        value: Dict[str, Any] = _MODEL_FIELD_UNSET,
+        value: Optional[Any] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -94,6 +94,11 @@ class ProjectSetExtensionRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of manifest
         if self.manifest:
             _dict['manifest'] = self.manifest.to_dict()
+        # set to None if value (nullable) is None
+        # and model_fields_set contains the field
+        if self.value is None and "value" in self.model_fields_set:
+            _dict['value'] = None
+
         return _dict
 
     @classmethod

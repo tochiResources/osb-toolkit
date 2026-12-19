@@ -9,10 +9,14 @@ import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.DiagnoseBeatmapRequest;
 import moe.tochi.osbtk.model.DiagnoseStoryboardRequest;
 import moe.tochi.osbtk.model.DiagnosticReport;
+import moe.tochi.osbtk.model.FrameStatsOptions;
+import moe.tochi.osbtk.model.FrameStatsRequest;
+import moe.tochi.osbtk.model.FrameStatsResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.client.DiagnoseBeatmapOptions;
 import moe.tochi.osbtk.client.DiagnoseStoryboardOptions;
+import moe.tochi.osbtk.client.FrameStatsRequestOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 import java.util.Map;
@@ -119,6 +123,42 @@ public abstract class Diagnostics {
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
         return new DiagnosticsAPI(configuration()).diagnoseStoryboard(new DiagnoseStoryboardRequest()
+            .storyboard(options.storyboard));
+    }
+
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param storyboard The storyboard model.
+     *
+     * @return The worst frames and the frame-load findings
+     */
+    public static moe.tochi.osbtk.model.FrameStatsResult frameStats(Storyboard storyboard) throws ApiException {
+        return frameStats(FrameStatsRequestOptions.builder().storyboard(storyboard).build());
+    }
+
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param storyboard The storyboard model.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The worst frames and the frame-load findings
+     */
+    public static moe.tochi.osbtk.model.FrameStatsResult frameStats(Storyboard storyboard, FrameStatsRequestOptions.Builder options) throws ApiException {
+        return frameStats(options.storyboard(storyboard).build());
+    }
+
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param options A frame-load analysis request for the storyboard model.
+     *
+     * @return The worst frames and the frame-load findings
+     */
+    public static moe.tochi.osbtk.model.FrameStatsResult frameStats(FrameStatsRequestOptions options) throws ApiException {
+        return new DiagnosticsAPI(configuration()).frameStats(new FrameStatsRequest()
+            .options(options.options)
             .storyboard(options.storyboard));
     }
 }

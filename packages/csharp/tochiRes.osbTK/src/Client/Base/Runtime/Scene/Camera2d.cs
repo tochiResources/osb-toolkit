@@ -76,7 +76,7 @@ public abstract class Camera2d : Node2d
     /// </summary>
     /// <param name="options">Set a 2D camera's static configuration.</param>
     /// <returns>Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
-    public Model.Camera2dInfo Configure(Camera2dConfigureOptions options) => (new Camera2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Camera2dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, inPoint: options.InPoint, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object2d>(this.RawValue), origin: options.Origin, outPoint: options.OutPoint));
+    public Model.Camera2dInfo Configure(Camera2dConfigureOptions options) => (new Camera2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Camera2dConfigureRequest(activeSpans: options.ActiveSpans, commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object2d>(this.RawValue), origin: options.Origin));
 
     /// <summary>
     /// Sample depth-of-field opacity and blur for a 2d camera distance.

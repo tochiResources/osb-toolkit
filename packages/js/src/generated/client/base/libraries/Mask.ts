@@ -2,7 +2,6 @@ import type { Configuration } from '../../../runtime';
 import { MaskAPI } from '../../../api/storyboard/MaskAPI';
 import type { Mask as MaskModel } from '../../../models/storyboard/Mask';
 import type { MaskLayerResult } from '../../../models/api/storyboard/MaskLayerResult';
-import type { MaskOptions } from '../../../models/storyboard/MaskOptions';
 import type { MaskSpriteResult } from '../../../models/api/storyboard/MaskSpriteResult';
 import type { Storyboard } from '../../../models/storyboard/Storyboard';
 import type { StoryboardSprite } from '../../../models/storyboard/StoryboardSprite';

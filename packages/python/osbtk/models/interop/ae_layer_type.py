@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class AeLayerType(str, Enum):
     """
-    An After Effects layer type (AeToOsb's `layer_type` values).
+    An After Effects layer type (the `layer_type` values of a project database).
     """
 
     """

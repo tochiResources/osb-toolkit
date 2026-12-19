@@ -38,6 +38,14 @@ pub struct FadeSampling {
         skip_serializing_if = "Option::is_none"
     )]
     pub end_threshold: Option<Option<f64>>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(
+        rename = "smoothing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub smoothing: Option<Option<Box<models::MotionSmoothing>>>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(
         rename = "startThreshold",
@@ -79,6 +87,7 @@ impl FadeSampling {
             algorithm: None,
             decimals: None,
             end_threshold: None,
+            smoothing: None,
             start_threshold: None,
             threshold: None,
             time_step: None,

@@ -4,14 +4,13 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Layer3dAPI } from '../../../api/storyboard/Layer3dAPI';
 import { Layer3d as Layer3dBase } from '../../base/runtime/storyboard/Layer3d';
-import { Animation3d, Animation3dImpl } from './Animation3d';
-import { Line3d, Line3dImpl } from './Line3d';
-import { Mesh3d, Mesh3dImpl } from './Mesh3d';
-import { Node3d, Node3dImpl } from './Node3d';
-import { Sprite3d, Sprite3dImpl } from './Sprite3d';
-import { Triangle3d, Triangle3dImpl } from './Triangle3d';
+import { Animation3dImpl } from './Animation3d';
+import { Line3dImpl } from './Line3d';
+import { Mesh3dImpl } from './Mesh3d';
+import { Node3dImpl } from './Node3d';
+import { Sprite3dImpl } from './Sprite3d';
+import { Triangle3dImpl } from './Triangle3d';
 import type { GeneratorOptions } from '../../options';
 import type { Layer3d as Layer3dModel } from '../../../models/storyboard/Layer3d';
 

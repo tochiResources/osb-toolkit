@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Mesh3dAPI } from '../../../api/storyboard/Mesh3dAPI';
 import { Mesh3d as Mesh3dBase } from '../../base/runtime/storyboard/Mesh3d';
 import type { GeneratorOptions } from '../../options';
 import type { Node3d as Node3dModel } from '../../../models/storyboard/Node3d';

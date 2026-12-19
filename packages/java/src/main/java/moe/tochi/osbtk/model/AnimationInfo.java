@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -56,7 +59,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AnimationInfo extends SpriteInfo {
-
 
 
 
@@ -178,9 +180,6 @@ public class AnimationInfo extends SpriteInfo {
 
 
 
-
-
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -190,7 +189,8 @@ public class AnimationInfo extends SpriteInfo {
       return false;
     }
     AnimationInfo animationInfo = (AnimationInfo) o;
-    return Objects.equals(super.getAdditive(), animationInfo.getAdditive()) &&
+    return Objects.equals(super.getActiveSpans(), animationInfo.getActiveSpans()) &&
+        Objects.equals(super.getAdditive(), animationInfo.getAdditive()) &&
         Objects.equals(super.getAnimation(), animationInfo.getAnimation()) &&
         Objects.equals(super.getColor(), animationInfo.getColor()) &&
         Objects.equals(super.getCommandSplitThreshold(), animationInfo.getCommandSplitThreshold()) &&
@@ -198,14 +198,12 @@ public class AnimationInfo extends SpriteInfo {
         Objects.equals(super.getExclude(), animationInfo.getExclude()) &&
         Objects.equals(super.getFlipH(), animationInfo.getFlipH()) &&
         Objects.equals(super.getFlipV(), animationInfo.getFlipV()) &&
-        Objects.equals(super.getInPoint(), animationInfo.getInPoint()) &&
         Objects.equals(super.getIndex(), animationInfo.getIndex()) &&
         Objects.equals(super.getLayer(), animationInfo.getLayer()) &&
         Objects.equals(super.getLoopCount(), animationInfo.getLoopCount()) &&
         Objects.equals(super.getName(), animationInfo.getName()) &&
         Objects.equals(super.getOpacity(), animationInfo.getOpacity()) &&
         Objects.equals(super.getOrigin(), animationInfo.getOrigin()) &&
-        Objects.equals(super.getOutPoint(), animationInfo.getOutPoint()) &&
         Objects.equals(super.getPosition(), animationInfo.getPosition()) &&
         Objects.equals(super.getRotation(), animationInfo.getRotation()) &&
         Objects.equals(super.getScale(), animationInfo.getScale()) &&
@@ -221,7 +219,7 @@ public class AnimationInfo extends SpriteInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.getAdditive(), super.getAnimation(), super.getColor(), super.getCommandSplitThreshold(), super.getEndTime(), super.getExclude(), super.getFlipH(), super.getFlipV(), super.getInPoint(), super.getIndex(), super.getLayer(), super.getLoopCount(), super.getName(), super.getOpacity(), super.getOrigin(), super.getOutPoint(), super.getPosition(), super.getRotation(), super.getScale(), super.getSprite(), super.getStartTime(), super.getTexturePath(), super.getTriggerCount());
+    return Objects.hash(super.getActiveSpans(), super.getAdditive(), super.getAnimation(), super.getColor(), super.getCommandSplitThreshold(), super.getEndTime(), super.getExclude(), super.getFlipH(), super.getFlipV(), super.getIndex(), super.getLayer(), super.getLoopCount(), super.getName(), super.getOpacity(), super.getOrigin(), super.getPosition(), super.getRotation(), super.getScale(), super.getSprite(), super.getStartTime(), super.getTexturePath(), super.getTriggerCount());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -235,6 +233,7 @@ public class AnimationInfo extends SpriteInfo {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AnimationInfo {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(super.getActiveSpans())).append("\n");
     sb.append("    additive: ").append(toIndentedString(super.getAdditive())).append("\n");
     sb.append("    animation: ").append(toIndentedString(super.getAnimation())).append("\n");
     sb.append("    color: ").append(toIndentedString(super.getColor())).append("\n");
@@ -243,14 +242,12 @@ public class AnimationInfo extends SpriteInfo {
     sb.append("    exclude: ").append(toIndentedString(super.getExclude())).append("\n");
     sb.append("    flipH: ").append(toIndentedString(super.getFlipH())).append("\n");
     sb.append("    flipV: ").append(toIndentedString(super.getFlipV())).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(super.getInPoint())).append("\n");
     sb.append("    index: ").append(toIndentedString(super.getIndex())).append("\n");
     sb.append("    layer: ").append(toIndentedString(super.getLayer())).append("\n");
     sb.append("    loopCount: ").append(toIndentedString(super.getLoopCount())).append("\n");
     sb.append("    name: ").append(toIndentedString(super.getName())).append("\n");
     sb.append("    opacity: ").append(toIndentedString(super.getOpacity())).append("\n");
     sb.append("    origin: ").append(toIndentedString(super.getOrigin())).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(super.getOutPoint())).append("\n");
     sb.append("    position: ").append(toIndentedString(super.getPosition())).append("\n");
     sb.append("    rotation: ").append(toIndentedString(super.getRotation())).append("\n");
     sb.append("    scale: ").append(toIndentedString(super.getScale())).append("\n");
@@ -276,10 +273,10 @@ public class AnimationInfo extends SpriteInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "inPoint", "index", "layer", "loopCount", "name", "opacity", "origin", "outPoint", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "inPoint", "index", "layer", "loopCount", "name", "opacity", "origin", "outPoint", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
   }
 
   /**
@@ -310,6 +307,16 @@ public class AnimationInfo extends SpriteInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null) {
+        if (!jsonObj.get("activeSpans").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+        }
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        // validate the required field `activeSpans` (array)
+        for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+          ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+        }
+      }
       // validate the optional field `animation`
       if (jsonObj.get("animation") != null && !jsonObj.get("animation").isJsonNull()) {
         AnimationMeta.validateJsonElement(jsonObj.get("animation"));

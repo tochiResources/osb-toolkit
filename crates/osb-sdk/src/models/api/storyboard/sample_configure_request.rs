@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// SampleConfigureRequest : Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SampleConfigureRequest {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+    #[serde(
+        rename = "activeSpans",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_spans: Option<Option<Vec<models::ActiveSpan>>>,
     /// Whether the sample is excluded from output.
     #[serde(
         rename = "exclude",
@@ -22,25 +30,9 @@ pub struct SampleConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude: Option<Option<bool>>,
-    /// The in point (ms); a negative value clears it.
-    #[serde(
-        rename = "inPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub in_point: Option<Option<f64>>,
     /// The layer handle.
     #[serde(rename = "layer")]
     pub layer: i32,
-    /// The out point (ms); a negative value clears it.
-    #[serde(
-        rename = "outPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub out_point: Option<Option<f64>>,
     /// The sample handle.
     #[serde(rename = "sample")]
     pub sample: i32,
@@ -50,10 +42,9 @@ impl SampleConfigureRequest {
     /// Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
     pub fn new(layer: i32, sample: i32) -> SampleConfigureRequest {
         SampleConfigureRequest {
+            active_spans: None,
             exclude: None,
-            in_point: None,
             layer,
-            out_point: None,
             sample,
         }
     }

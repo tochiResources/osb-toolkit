@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// Node2d : A node in a plain 2D scene tree.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node2d {
+    /// The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+    #[serde(rename = "activeSpans", skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// Child nodes.
     #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<models::Node2d>>,
@@ -25,14 +28,6 @@ pub struct Node2d {
         skip_serializing_if = "Option::is_none"
     )]
     pub id: Option<Option<i64>>,
-    /// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-    #[serde(
-        rename = "inPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub in_point: Option<Option<f64>>,
     /// The node's zero-based index among its parent's children (`0` for a root node).
     #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
@@ -92,14 +87,6 @@ pub struct Node2d {
         skip_serializing_if = "Option::is_none"
     )]
     pub name: Option<Option<String>>,
-    /// The out point (ms): the object's sprites end exactly there.
-    #[serde(
-        rename = "outPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub out_point: Option<Option<f64>>,
     /// A sprite leaf; absent for a group node.
     #[serde(
         rename = "sprite",
@@ -138,9 +125,9 @@ impl Node2d {
     /// A node in a plain 2D scene tree.
     pub fn new() -> Node2d {
         Node2d {
+            active_spans: None,
             children: None,
             id: None,
-            in_point: None,
             index: 0,
             inherits_color: None,
             inherits_opacity: None,
@@ -149,7 +136,6 @@ impl Node2d {
             line: None,
             mesh: None,
             name: None,
-            out_point: None,
             sprite: None,
             timeline: None,
             transform: None,

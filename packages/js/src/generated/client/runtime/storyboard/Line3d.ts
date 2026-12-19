@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Line3dAPI } from '../../../api/storyboard/Line3dAPI';
 import { Line3d as Line3dBase } from '../../base/runtime/storyboard/Line3d';
 import type { GeneratorOptions } from '../../options';
 import type { Node3d as Node3dModel } from '../../../models/storyboard/Node3d';

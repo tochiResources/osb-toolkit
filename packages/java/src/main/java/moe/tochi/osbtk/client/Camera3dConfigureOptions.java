@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
@@ -10,6 +11,13 @@ import java.util.Map;
  * Set a 3D camera's static configuration.
  */
 public final class Camera3dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    public final List<ActiveSpan> activeSpans;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -26,11 +34,6 @@ public final class Camera3dConfigureOptions {
      * Whether the object is excluded from output.
      */
     public final Boolean exclude;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    public final Double inPoint;
     /**
      * The osu! layer assignment.
      */
@@ -52,10 +55,6 @@ public final class Camera3dConfigureOptions {
      */
     public final Integer origin;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    public final Double outPoint;
-    /**
      * The local pivot.
      */
     public final Vector3 pivot;
@@ -73,17 +72,16 @@ public final class Camera3dConfigureOptions {
     public final Double zDepth;
 
     private Camera3dConfigureOptions(Builder builder) {
+        this.activeSpans = builder.activeSpans;
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
-        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.origin = builder.origin;
-        this.outPoint = builder.outPoint;
         this.pivot = builder.pivot;
         this.sorter = builder.sorter;
         this.sortIndex = builder.sortIndex;
@@ -94,17 +92,16 @@ public final class Camera3dConfigureOptions {
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
     public Camera3dConfigureOptions() {
+        this.activeSpans = null;
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -114,18 +111,37 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans) {
+        this.activeSpans = activeSpans;
+        this.commandSplitThreshold = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.origin = null;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Camera3dConfigureOptions` with positional values.
+     */
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -135,18 +151,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -156,18 +171,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -177,18 +191,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -198,39 +211,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.origin = null;
-        this.outPoint = null;
-        this.pivot = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Camera3dConfigureOptions` with positional values.
-     */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer) {
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -240,18 +231,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -261,18 +251,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -282,18 +271,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -303,18 +291,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -324,39 +311,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
-        this.pivot = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Camera3dConfigureOptions` with positional values.
-     */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot) {
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = null;
         this.sortIndex = null;
@@ -366,18 +331,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = null;
@@ -387,18 +351,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -408,18 +371,17 @@ public final class Camera3dConfigureOptions {
     /**
      * Creates options for `Camera3dConfigureOptions` with positional values.
      */
-    public Camera3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, Double zDepth) {
+    public Camera3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, Double zDepth) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -439,21 +401,31 @@ public final class Camera3dConfigureOptions {
      * Builder for {@link Camera3dConfigureOptions}.
      */
     public static final class Builder {
+        private List<ActiveSpan> activeSpans;
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
-        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private Integer origin;
-        private Double outPoint;
         private Vector3 pivot;
         private SorterType sorter;
         private Double sortIndex;
         private Double zDepth;
+
+        /**
+         * The in/out point pairs the object is active in, replacing the current
+         * ones (an empty list clears them): its sprites start and end exactly at
+         * each resolved span, one sprite per span, like an After Effects layer.
+         * Children inherit them.
+         */
+        public Builder activeSpans(List<ActiveSpan> value) {
+            this.activeSpans = value;
+            return this;
+        }
 
         /**
          * The command split threshold for `.osb` export.
@@ -484,15 +456,6 @@ public final class Camera3dConfigureOptions {
          */
         public Builder exclude(Boolean value) {
             this.exclude = value;
-            return this;
-        }
-
-        /**
-         * The in point (ms): sprites start exactly there, like an After Effects
-         * layer. Children inherit it.
-         */
-        public Builder inPoint(Double value) {
-            this.inPoint = value;
             return this;
         }
 
@@ -533,14 +496,6 @@ public final class Camera3dConfigureOptions {
          */
         public Builder origin(Integer value) {
             this.origin = value;
-            return this;
-        }
-
-        /**
-         * The out point (ms): sprites end exactly there. Children inherit it.
-         */
-        public Builder outPoint(Double value) {
-            this.outPoint = value;
             return this;
         }
 

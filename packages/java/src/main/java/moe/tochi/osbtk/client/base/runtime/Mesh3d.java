@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh3dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Mesh3dConfigureRequest;
 import moe.tochi.osbtk.model.Mesh3dInfo;
@@ -97,13 +98,13 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Mesh3dInfo configure(Mesh3dConfigureOptions options) throws ApiException {
         return api.configure(new Mesh3dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .bitmapSize(options.bitmapSize)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
             .faces(options.faces)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
@@ -111,7 +112,6 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .origin(options.origin)
-            .outPoint(options.outPoint)
             .pivot(options.pivot)
             .points(options.points)
             .sortIndex(options.sortIndex)

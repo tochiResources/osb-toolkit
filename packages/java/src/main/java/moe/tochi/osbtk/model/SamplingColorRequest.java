@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.ColorSampling;
+import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.SamplingAlgorithm;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -73,6 +74,11 @@ public class SamplingColorRequest {
   @SerializedName(SERIALIZED_NAME_SAMPLING)
   @javax.annotation.Nullable
   private ColorSampling sampling;
+
+  public static final String SERIALIZED_NAME_SMOOTHING = "smoothing";
+  @SerializedName(SERIALIZED_NAME_SMOOTHING)
+  @javax.annotation.Nullable
+  private MotionSmoothing smoothing;
 
   public static final String SERIALIZED_NAME_START_THRESHOLD = "startThreshold";
   @SerializedName(SERIALIZED_NAME_START_THRESHOLD)
@@ -174,6 +180,25 @@ public class SamplingColorRequest {
   }
 
 
+  public SamplingColorRequest smoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
+    return this;
+  }
+
+  /**
+   * Removes jitter before reducing (inherits the sampling default; off by default).
+   * @return smoothing
+   */
+  @javax.annotation.Nullable
+  public MotionSmoothing getSmoothing() {
+    return smoothing;
+  }
+
+  public void setSmoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
+  }
+
+
   public SamplingColorRequest startThreshold(@javax.annotation.Nullable Double startThreshold) {
     this.startThreshold = startThreshold;
     return this;
@@ -264,6 +289,7 @@ public class SamplingColorRequest {
         Objects.equals(this.decimals, samplingColorRequest.decimals) &&
         Objects.equals(this.endThreshold, samplingColorRequest.endThreshold) &&
         Objects.equals(this.sampling, samplingColorRequest.sampling) &&
+        Objects.equals(this.smoothing, samplingColorRequest.smoothing) &&
         Objects.equals(this.startThreshold, samplingColorRequest.startThreshold) &&
         Objects.equals(this.threshold, samplingColorRequest.threshold) &&
         Objects.equals(this.timeStep, samplingColorRequest.timeStep) &&
@@ -276,7 +302,7 @@ public class SamplingColorRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, decimals, endThreshold, sampling, startThreshold, threshold, timeStep, tolerance);
+    return Objects.hash(algorithm, decimals, endThreshold, sampling, smoothing, startThreshold, threshold, timeStep, tolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -294,6 +320,7 @@ public class SamplingColorRequest {
     sb.append("    decimals: ").append(toIndentedString(decimals)).append("\n");
     sb.append("    endThreshold: ").append(toIndentedString(endThreshold)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
+    sb.append("    smoothing: ").append(toIndentedString(smoothing)).append("\n");
     sb.append("    startThreshold: ").append(toIndentedString(startThreshold)).append("\n");
     sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -316,7 +343,7 @@ public class SamplingColorRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "sampling", "startThreshold", "threshold", "timeStep", "tolerance"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "sampling", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -350,6 +377,10 @@ public class SamplingColorRequest {
       // validate the optional field `sampling`
       if (jsonObj.get("sampling") != null && !jsonObj.get("sampling").isJsonNull()) {
         ColorSampling.validateJsonElement(jsonObj.get("sampling"));
+      }
+      // validate the optional field `smoothing`
+      if (jsonObj.get("smoothing") != null && !jsonObj.get("smoothing").isJsonNull()) {
+        MotionSmoothing.validateJsonElement(jsonObj.get("smoothing"));
       }
   }
 

@@ -20,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../../core/OsbLayer';
+import type { ActiveSpan } from '../../storyboard/ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from '../../storyboard/ActiveSpan';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -42,6 +49,13 @@ import {
  */
 export interface Animation2dConfigureRequest {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: Array<ActiveSpan> | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -58,11 +72,6 @@ export interface Animation2dConfigureRequest {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -78,10 +87,6 @@ export interface Animation2dConfigureRequest {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The 2D object to update.
      */
@@ -121,16 +126,15 @@ export function Animation2dConfigureRequestFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object2dFromJSON(json['object']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
         'texturePath': json['texturePath'] === undefined ? undefined : json['texturePath'] === null ? null : json['texturePath'],
@@ -154,16 +158,15 @@ export function Animation2dConfigureRequestToJSONTyped(value?: Animation2dConfig
 
     return {
         
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'exclude': value['exclude'],
-        'inPoint': value['inPoint'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'name': value['name'],
-        'outPoint': value['outPoint'],
         'object': Object2dToJSON(value['object']),
         'origin': OsbOriginToJSON(value['origin']),
         'texturePath': value['texturePath'],

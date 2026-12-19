@@ -27,6 +27,13 @@ import {
     AnimationMetaToJSON,
     AnimationMetaToJSONTyped,
 } from './AnimationMeta';
+import type { ActiveSpan } from './ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from './ActiveSpan';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromJSON,
@@ -48,6 +55,12 @@ import {
  * @interface SpriteInfo
  */
 export interface SpriteInfo {
+    /**
+     * The effective active timespans: the configured in/out pairs resolved
+     * into ordered, merged spans, with open points filled by the start or end
+     * of the sprite's command set (one span over it when none are set).
+     */
+    activeSpans: Array<ActiveSpan>;
     /**
      * Whether the sprite starts additive.
      */
@@ -81,11 +94,6 @@ export interface SpriteInfo {
      */
     flipV: boolean;
     /**
-     * The effective in point (ms): the configured one, or the start of the
-     * sprite's command set when none is set.
-     */
-    inPoint: number;
-    /**
      * The sprite's zero-based index within its layer.
      */
     readonly index: number;
@@ -109,11 +117,6 @@ export interface SpriteInfo {
      * The sprite anchor origin.
      */
     origin: OsbOrigin;
-    /**
-     * The effective out point (ms): the configured one, or the end of the
-     * sprite's command set when none is set.
-     */
-    outPoint: number;
     /**
      * The sprite's initial position.
      */
@@ -150,6 +153,7 @@ export interface SpriteInfo {
  * Check if a given object implements the SpriteInfo interface.
  */
 export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
+    if (!('activeSpans' in value) || value['activeSpans'] === undefined) return false;
     if (!('additive' in value) || value['additive'] === undefined) return false;
     if (!('color' in value) || value['color'] === undefined) return false;
     if (!('commandSplitThreshold' in value) || value['commandSplitThreshold'] === undefined) return false;
@@ -157,14 +161,12 @@ export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;
     if (!('flipH' in value) || value['flipH'] === undefined) return false;
     if (!('flipV' in value) || value['flipV'] === undefined) return false;
-    if (!('inPoint' in value) || value['inPoint'] === undefined) return false;
     if (!('index' in value) || value['index'] === undefined) return false;
     if (!('layer' in value) || value['layer'] === undefined) return false;
     if (!('loopCount' in value) || value['loopCount'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
     if (!('origin' in value) || value['origin'] === undefined) return false;
-    if (!('outPoint' in value) || value['outPoint'] === undefined) return false;
     if (!('position' in value) || value['position'] === undefined) return false;
     if (!('rotation' in value) || value['rotation'] === undefined) return false;
     if (!('scale' in value) || value['scale'] === undefined) return false;
@@ -191,6 +193,7 @@ export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
+        'activeSpans': ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'additive': json['additive'],
         'animation': json['animation'] === undefined ? undefined : json['animation'] === null ? null : AnimationMetaFromJSON(json['animation']),
         'color': Color4FromJSON(json['color']),
@@ -199,14 +202,12 @@ export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'exclude': json['exclude'],
         'flipH': json['flipH'],
         'flipV': json['flipV'],
-        'inPoint': json['inPoint'],
         'index': json['index'],
         'layer': json['layer'],
         'loopCount': json['loopCount'],
         'name': json['name'],
         'opacity': json['opacity'],
         'origin': OsbOriginFromJSON(json['origin']),
-        'outPoint': json['outPoint'],
         'position': Vector2FromJSON(json['position']),
         'rotation': json['rotation'],
         'scale': Vector2FromJSON(json['scale']),
@@ -235,6 +236,7 @@ export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscrimin
     return {
         'index': value['index'],
         
+        'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
         'animation': AnimationMetaToJSON(value['animation']),
         'color': Color4ToJSON(value['color']),
@@ -243,13 +245,11 @@ export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscrimin
         'exclude': value['exclude'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
-        'inPoint': value['inPoint'],
         'layer': value['layer'],
         'loopCount': value['loopCount'],
         'name': value['name'],
         'opacity': value['opacity'],
         'origin': OsbOriginToJSON(value['origin']),
-        'outPoint': value['outPoint'],
         'position': Vector2ToJSON(value['position']),
         'rotation': value['rotation'],
         'scale': Vector2ToJSON(value['scale']),

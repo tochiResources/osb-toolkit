@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// StorybrewScriptOptions : Options for [`storybrew`].
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StorybrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     #[serde(
         rename = "className",
         default,
@@ -38,7 +38,7 @@ pub struct StorybrewScriptOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub namespace: Option<Option<String>>,
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     #[serde(
         rename = "sourceClassName",
         default,
@@ -46,7 +46,7 @@ pub struct StorybrewScriptOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_class_name: Option<Option<String>>,
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     #[serde(
         rename = "sourceNamespace",
         default,

@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -56,6 +59,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SpriteInfo {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nonnull
+  private List<ActiveSpan> activeSpans = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ADDITIVE = "additive";
   @SerializedName(SERIALIZED_NAME_ADDITIVE)
   @javax.annotation.Nonnull
@@ -96,11 +104,6 @@ public class SpriteInfo {
   @javax.annotation.Nonnull
   private Boolean flipV;
 
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nonnull
-  private Double inPoint;
-
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
@@ -130,11 +133,6 @@ public class SpriteInfo {
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nonnull
   private OsbOrigin origin;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nonnull
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
@@ -177,6 +175,7 @@ public class SpriteInfo {
   /**
    * Creates a new {@code SpriteInfo} with its required fields populated.
    *
+   * @param activeSpans the activeSpans value
    * @param additive the additive value
    * @param color the color value
    * @param commandSplitThreshold the commandSplitThreshold value
@@ -184,13 +183,11 @@ public class SpriteInfo {
    * @param exclude the exclude value
    * @param flipH the flipH value
    * @param flipV the flipV value
-   * @param inPoint the inPoint value
    * @param layer the layer value
    * @param loopCount the loopCount value
    * @param name the name value
    * @param opacity the opacity value
    * @param origin the origin value
-   * @param outPoint the outPoint value
    * @param position the position value
    * @param rotation the rotation value
    * @param scale the scale value
@@ -199,7 +196,8 @@ public class SpriteInfo {
    * @param texturePath the texturePath value
    * @param triggerCount the triggerCount value
    */
-  public SpriteInfo(Boolean additive, Color4 color, Double commandSplitThreshold, Double endTime, Boolean exclude, Boolean flipH, Boolean flipV, Double inPoint, Integer layer, Integer loopCount, String name, Double opacity, OsbOrigin origin, Double outPoint, Vector2 position, Double rotation, Vector2 scale, Integer sprite, Double startTime, String texturePath, Integer triggerCount) {
+  public SpriteInfo(List<ActiveSpan> activeSpans, Boolean additive, Color4 color, Double commandSplitThreshold, Double endTime, Boolean exclude, Boolean flipH, Boolean flipV, Integer layer, Integer loopCount, String name, Double opacity, OsbOrigin origin, Vector2 position, Double rotation, Vector2 scale, Integer sprite, Double startTime, String texturePath, Integer triggerCount) {
+    this.activeSpans = java.util.Objects.requireNonNull(activeSpans, "activeSpans");
     this.additive = java.util.Objects.requireNonNull(additive, "additive");
     this.color = java.util.Objects.requireNonNull(color, "color");
     this.commandSplitThreshold = java.util.Objects.requireNonNull(commandSplitThreshold, "commandSplitThreshold");
@@ -207,13 +205,11 @@ public class SpriteInfo {
     this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
     this.flipH = java.util.Objects.requireNonNull(flipH, "flipH");
     this.flipV = java.util.Objects.requireNonNull(flipV, "flipV");
-    this.inPoint = java.util.Objects.requireNonNull(inPoint, "inPoint");
     this.layer = java.util.Objects.requireNonNull(layer, "layer");
     this.loopCount = java.util.Objects.requireNonNull(loopCount, "loopCount");
     this.name = java.util.Objects.requireNonNull(name, "name");
     this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
     this.origin = java.util.Objects.requireNonNull(origin, "origin");
-    this.outPoint = java.util.Objects.requireNonNull(outPoint, "outPoint");
     this.position = java.util.Objects.requireNonNull(position, "position");
     this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
     this.scale = java.util.Objects.requireNonNull(scale, "scale");
@@ -222,6 +218,33 @@ public class SpriteInfo {
     this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
     this.triggerCount = java.util.Objects.requireNonNull(triggerCount, "triggerCount");
   }
+
+  public SpriteInfo activeSpans(@javax.annotation.Nonnull List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public SpriteInfo addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the start or end of the sprite&#39;s command set (one span over it when none are set).
+   * @return activeSpans
+   */
+  @javax.annotation.Nonnull
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nonnull List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public SpriteInfo additive(@javax.annotation.Nonnull Boolean additive) {
     this.additive = additive;
@@ -375,25 +398,6 @@ public class SpriteInfo {
   }
 
 
-  public SpriteInfo inPoint(@javax.annotation.Nonnull Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The effective in point (ms): the configured one, or the start of the sprite&#39;s command set when none is set.
-   * @return inPoint
-   */
-  @javax.annotation.Nonnull
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nonnull Double inPoint) {
-    this.inPoint = inPoint;
-  }
-
-
   /**
    * The sprite&#39;s zero-based index within its layer.
    * minimum: 0
@@ -500,25 +504,6 @@ public class SpriteInfo {
 
   public void setOrigin(@javax.annotation.Nonnull OsbOrigin origin) {
     this.origin = origin;
-  }
-
-
-  public SpriteInfo outPoint(@javax.annotation.Nonnull Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The effective out point (ms): the configured one, or the end of the sprite&#39;s command set when none is set.
-   * @return outPoint
-   */
-  @javax.annotation.Nonnull
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nonnull Double outPoint) {
-    this.outPoint = outPoint;
   }
 
 
@@ -671,7 +656,8 @@ public class SpriteInfo {
       return false;
     }
     SpriteInfo spriteInfo = (SpriteInfo) o;
-    return Objects.equals(this.additive, spriteInfo.additive) &&
+    return Objects.equals(this.activeSpans, spriteInfo.activeSpans) &&
+        Objects.equals(this.additive, spriteInfo.additive) &&
         Objects.equals(this.animation, spriteInfo.animation) &&
         Objects.equals(this.color, spriteInfo.color) &&
         Objects.equals(this.commandSplitThreshold, spriteInfo.commandSplitThreshold) &&
@@ -679,14 +665,12 @@ public class SpriteInfo {
         Objects.equals(this.exclude, spriteInfo.exclude) &&
         Objects.equals(this.flipH, spriteInfo.flipH) &&
         Objects.equals(this.flipV, spriteInfo.flipV) &&
-        Objects.equals(this.inPoint, spriteInfo.inPoint) &&
         Objects.equals(this.index, spriteInfo.index) &&
         Objects.equals(this.layer, spriteInfo.layer) &&
         Objects.equals(this.loopCount, spriteInfo.loopCount) &&
         Objects.equals(this.name, spriteInfo.name) &&
         Objects.equals(this.opacity, spriteInfo.opacity) &&
         Objects.equals(this.origin, spriteInfo.origin) &&
-        Objects.equals(this.outPoint, spriteInfo.outPoint) &&
         Objects.equals(this.position, spriteInfo.position) &&
         Objects.equals(this.rotation, spriteInfo.rotation) &&
         Objects.equals(this.scale, spriteInfo.scale) &&
@@ -702,7 +686,7 @@ public class SpriteInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, animation, color, commandSplitThreshold, endTime, exclude, flipH, flipV, inPoint, index, layer, loopCount, name, opacity, origin, outPoint, position, rotation, scale, sprite, startTime, texturePath, triggerCount);
+    return Objects.hash(activeSpans, additive, animation, color, commandSplitThreshold, endTime, exclude, flipH, flipV, index, layer, loopCount, name, opacity, origin, position, rotation, scale, sprite, startTime, texturePath, triggerCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -716,6 +700,7 @@ public class SpriteInfo {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SpriteInfo {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    animation: ").append(toIndentedString(animation)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
@@ -724,14 +709,12 @@ public class SpriteInfo {
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    loopCount: ").append(toIndentedString(loopCount)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
@@ -757,10 +740,10 @@ public class SpriteInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "inPoint", "index", "layer", "loopCount", "name", "opacity", "origin", "outPoint", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "inPoint", "index", "layer", "loopCount", "name", "opacity", "origin", "outPoint", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
   }
 
   /**
@@ -791,6 +774,16 @@ public class SpriteInfo {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null) {
+        if (!jsonObj.get("activeSpans").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+        }
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        // validate the required field `activeSpans` (array)
+        for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+          ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+        }
+      }
       // validate the optional field `animation`
       if (jsonObj.get("animation") != null && !jsonObj.get("animation").isJsonNull()) {
         AnimationMeta.validateJsonElement(jsonObj.get("animation"));

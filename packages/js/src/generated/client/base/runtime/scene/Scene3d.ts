@@ -3,7 +3,6 @@ import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Scene3dAPI } from '../../../../api/scene/Scene3dAPI';
 import { StoryboardObjectScene3d as StoryboardObjectScene3dBase } from './StoryboardObjectScene3d';
-import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
@@ -17,7 +16,7 @@ import type { Camera3d } from '../../../runtime/scene/Camera3d';
 import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Scene3d as Scene3dRuntime } from '../../../runtime/scene/Scene3d';
 import type { Node3dCreateOptions, RuntimeObjectLookupOptions, Scene3dAddTimelineOptions, Scene3dConfigureOptions, Scene3dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions } from '../../../options';
-import { isNode3dCreateOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dConfigureOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
+import { isNode3dCreateOptions, isRuntimeObjectLookupOptions, isScene3dAddTimelineOptions, isScene3dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Scene3d` base client.
@@ -44,7 +43,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

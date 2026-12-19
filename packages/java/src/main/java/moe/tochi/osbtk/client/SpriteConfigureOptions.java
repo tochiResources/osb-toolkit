@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ActiveSpan;
 import java.util.List;
 import java.util.Map;
 
@@ -11,6 +12,13 @@ import java.util.Map;
  */
 public final class SpriteConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
+     */
+    public final List<ActiveSpan> activeSpans;
+    /**
      * The command split threshold for `.osb` export.
      */
     public final Double commandSplitThreshold;
@@ -19,90 +27,65 @@ public final class SpriteConfigureOptions {
      */
     public final Boolean exclude;
     /**
-     * The in point (ms); a negative value clears it.
-     */
-    public final Double inPoint;
-    /**
      * The sprite's name.
      */
     public final String name;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    public final Double outPoint;
 
     private SpriteConfigureOptions(Builder builder) {
+        this.activeSpans = builder.activeSpans;
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.exclude = builder.exclude;
-        this.inPoint = builder.inPoint;
         this.name = builder.name;
-        this.outPoint = builder.outPoint;
     }
 
     /**
      * Creates options for `SpriteConfigureOptions` with positional values.
      */
     public SpriteConfigureOptions() {
+        this.activeSpans = null;
         this.commandSplitThreshold = null;
         this.exclude = null;
-        this.inPoint = null;
         this.name = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `SpriteConfigureOptions` with positional values.
      */
-    public SpriteConfigureOptions(Double inPoint) {
+    public SpriteConfigureOptions(List<ActiveSpan> activeSpans) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = null;
         this.exclude = null;
-        this.inPoint = inPoint;
         this.name = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `SpriteConfigureOptions` with positional values.
      */
-    public SpriteConfigureOptions(Double inPoint, Double outPoint) {
-        this.commandSplitThreshold = null;
-        this.exclude = null;
-        this.inPoint = inPoint;
-        this.name = null;
-        this.outPoint = outPoint;
-    }
-
-    /**
-     * Creates options for `SpriteConfigureOptions` with positional values.
-     */
-    public SpriteConfigureOptions(Double inPoint, Double outPoint, Double commandSplitThreshold) {
+    public SpriteConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.exclude = null;
-        this.inPoint = inPoint;
         this.name = null;
-        this.outPoint = outPoint;
     }
 
     /**
      * Creates options for `SpriteConfigureOptions` with positional values.
      */
-    public SpriteConfigureOptions(Double inPoint, Double outPoint, Double commandSplitThreshold, Boolean exclude) {
+    public SpriteConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean exclude) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.name = null;
-        this.outPoint = outPoint;
     }
 
     /**
      * Creates options for `SpriteConfigureOptions` with positional values.
      */
-    public SpriteConfigureOptions(Double inPoint, Double outPoint, Double commandSplitThreshold, Boolean exclude, String name) {
+    public SpriteConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean exclude, String name) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.name = name;
-        this.outPoint = outPoint;
     }
 
     /**
@@ -118,11 +101,21 @@ public final class SpriteConfigureOptions {
      * Builder for {@link SpriteConfigureOptions}.
      */
     public static final class Builder {
+        private List<ActiveSpan> activeSpans;
         private Double commandSplitThreshold;
         private Boolean exclude;
-        private Double inPoint;
         private String name;
-        private Double outPoint;
+
+        /**
+         * The in/out point pairs the object is active in, replacing the current
+         * ones (an empty list clears them). Either point of a pair may be left
+         * open: it then runs to the first or last command. Pairs are resolved into
+         * ordered, merged timespans.
+         */
+        public Builder activeSpans(List<ActiveSpan> value) {
+            this.activeSpans = value;
+            return this;
+        }
 
         /**
          * The command split threshold for `.osb` export.
@@ -141,26 +134,10 @@ public final class SpriteConfigureOptions {
         }
 
         /**
-         * The in point (ms); a negative value clears it.
-         */
-        public Builder inPoint(Double value) {
-            this.inPoint = value;
-            return this;
-        }
-
-        /**
          * The sprite's name.
          */
         public Builder name(String value) {
             this.name = value;
-            return this;
-        }
-
-        /**
-         * The out point (ms); a negative value clears it.
-         */
-        public Builder outPoint(Double value) {
-            this.outPoint = value;
             return this;
         }
 

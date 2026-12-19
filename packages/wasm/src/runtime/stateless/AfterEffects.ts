@@ -22,7 +22,7 @@ export class AfterEffects {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      */
     static parseLive(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'AfterEffects.parseLive' });

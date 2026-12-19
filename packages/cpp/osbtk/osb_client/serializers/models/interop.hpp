@@ -41,6 +41,20 @@ inline std::string json(const AdapterDescriptor& value) {
     return body;
 }
 
+inline std::string json(const AeParseOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.custom_easing) add("customEasing", (*value.custom_easing ? "true" : "false"));
+    if (value.easing_intensity) add("easingIntensity", sdk::detail::number(*value.easing_intensity));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const AeCompositionRow& value) {
     std::string body = "{";
     bool first = true;

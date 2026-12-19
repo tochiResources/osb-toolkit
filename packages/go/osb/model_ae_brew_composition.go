@@ -19,7 +19,7 @@ import (
 // checks if the AeBrewComposition type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AeBrewComposition{}
 
-// AeBrewComposition A composition the AeBrew entry selects through the AeToOsb data API.
+// AeBrewComposition A composition the AeBrew entry selects through AeBrew's composition data API.
 type AeBrewComposition struct {
 	// The composition id.
 	Id int64 `json:"id"`

@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.animation3d_api import Animation3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.api.storyboard.animation3d_configure_request import Animation3dConfigureRequest
 from osbtk.models.storyboard.animation3d_info import Animation3dInfo
 from osbtk.models.storyboard.animation3d_state import Animation3dState

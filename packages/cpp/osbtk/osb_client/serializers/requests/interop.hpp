@@ -42,6 +42,7 @@ inline std::string request_json(const AeParseAepOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.bytes) add("bytes", json(*value.bytes));
+    if (value.options) add("options", json(*value.options));
     if (value.path) add("path", sdk::detail::quote(*value.path));
     body += "}";
     return body;
@@ -55,6 +56,7 @@ inline std::string request_json(const AeParseAepxOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.options) add("options", json(*value.options));
     if (value.path) add("path", sdk::detail::quote(*value.path));
     if (value.text) add("text", sdk::detail::quote(*value.text));
     body += "}";
@@ -69,6 +71,7 @@ inline std::string request_json(const AeParseLiveOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.options) add("options", json(*value.options));
     add("snapshot", json(value.snapshot));
     body += "}";
     return body;

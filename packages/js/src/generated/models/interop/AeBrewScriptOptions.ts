@@ -28,7 +28,7 @@ import {
  */
 export interface AeBrewScriptOptions {
     /**
-     * The entry class name (`AeToOsb`).
+     * The entry class name (`OsbScript`).
      */
     className?: string | null;
     /**
@@ -36,7 +36,7 @@ export interface AeBrewScriptOptions {
      */
     compositions?: Array<AeBrewComposition>;
     /**
-     * Emit a composition-selection region using the AeToOsb data API.
+     * Emit a composition-selection region using AeBrew's composition data API.
      */
     includeSelection?: boolean;
     /**
@@ -48,11 +48,11 @@ export interface AeBrewScriptOptions {
      */
     namespace?: string | null;
     /**
-     * The source class name (`AeToOsbSource`).
+     * The source class name (`OsbScriptSource`).
      */
     sourceClassName?: string | null;
     /**
-     * The source namespace (`AeToOsbCore.Generated`).
+     * The source namespace (`OsbScripts.Generated`).
      */
     sourceNamespace?: string | null;
 }

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
@@ -69,6 +70,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Object3d {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nullable
+  private List<ActiveSpan> activeSpans = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ADDITIVE = "additive";
   @SerializedName(SERIALIZED_NAME_ADDITIVE)
   @javax.annotation.Nullable
@@ -164,11 +170,6 @@ public class Object3d {
   @javax.annotation.Nullable
   private Long id;
 
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nullable
-  private Double inPoint;
-
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
@@ -243,11 +244,6 @@ public class Object3d {
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nullable
   private Integer origin;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_PIVOT = "pivot";
   @SerializedName(SERIALIZED_NAME_PIVOT)
@@ -380,6 +376,33 @@ public class Object3d {
     this.id = id;
     this.index = index;
   }
+
+  public Object3d activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public Object3d addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+   * @return activeSpans
+   */
+  @javax.annotation.Nullable
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public Object3d additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
@@ -791,25 +814,6 @@ public class Object3d {
 
 
 
-  public Object3d inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The in point (ms): the object&#39;s sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-   * @return inPoint
-   */
-  @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-  }
-
-
   /**
    * The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
    * minimum: 0
@@ -1110,25 +1114,6 @@ public class Object3d {
 
   public void setOrigin(@javax.annotation.Nullable Integer origin) {
     this.origin = origin;
-  }
-
-
-  public Object3d outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms): the object&#39;s sprites end exactly there.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
   }
 
 
@@ -1718,7 +1703,8 @@ public class Object3d {
       return false;
     }
     Object3d object3d = (Object3d) o;
-    return Objects.equals(this.additive, object3d.additive) &&
+    return Objects.equals(this.activeSpans, object3d.activeSpans) &&
+        Objects.equals(this.additive, object3d.additive) &&
         Objects.equals(this.bitmapSize, object3d.bitmapSize) &&
         Objects.equals(this.capOverlap, object3d.capOverlap) &&
         Objects.equals(this.capSprite, object3d.capSprite) &&
@@ -1737,7 +1723,6 @@ public class Object3d {
         Objects.equals(this.frames, object3d.frames) &&
         Objects.equals(this.has3d, object3d.has3d) &&
         Objects.equals(this.id, object3d.id) &&
-        Objects.equals(this.inPoint, object3d.inPoint) &&
         Objects.equals(this.index, object3d.index) &&
         Objects.equals(this.inheritsColor, object3d.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, object3d.inheritsOpacity) &&
@@ -1753,7 +1738,6 @@ public class Object3d {
         Objects.equals(this.orientation, object3d.orientation) &&
         Objects.equals(this.orientedCaps, object3d.orientedCaps) &&
         Objects.equals(this.origin, object3d.origin) &&
-        Objects.equals(this.outPoint, object3d.outPoint) &&
         Objects.equals(this.pivot, object3d.pivot) &&
         Objects.equals(this.points, object3d.points) &&
         Objects.equals(this.position, object3d.position) &&
@@ -1786,7 +1770,7 @@ public class Object3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, id, inPoint, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientation, orientedCaps, origin, outPoint, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
+    return Objects.hash(activeSpans, additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, id, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1800,6 +1784,7 @@ public class Object3d {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Object3d {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    bitmapSize: ").append(toIndentedString(bitmapSize)).append("\n");
     sb.append("    capOverlap: ").append(toIndentedString(capOverlap)).append("\n");
@@ -1819,7 +1804,6 @@ public class Object3d {
     sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
     sb.append("    has3d: ").append(toIndentedString(has3d)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
@@ -1835,7 +1819,6 @@ public class Object3d {
     sb.append("    orientation: ").append(toIndentedString(orientation)).append("\n");
     sb.append("    orientedCaps: ").append(toIndentedString(orientedCaps)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
@@ -1878,7 +1861,7 @@ public class Object3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "inPoint", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "outPoint", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
@@ -1912,6 +1895,20 @@ public class Object3d {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("bitmapSize") != null && !jsonObj.get("bitmapSize").isJsonNull() && !jsonObj.get("bitmapSize").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bitmapSize` to be an array in the JSON string but got `%s`", jsonObj.get("bitmapSize").toString()));

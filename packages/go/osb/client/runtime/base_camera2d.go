@@ -97,6 +97,9 @@ func (c *camera2dBase) ColorAt(ctx context.Context, options osbClient.Camera2dTi
 // returns: Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2dConfigureOptions) (*osb.Camera2dInfo, *http.Response, error) {
 	body := osb.NewCamera2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -108,9 +111,6 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -129,9 +129,6 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Camera2dConfigureRequest(*body).Execute()
 }

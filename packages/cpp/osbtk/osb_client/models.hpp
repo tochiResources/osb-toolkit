@@ -42,6 +42,14 @@ struct AdapterDescriptor {
     std::string version = "";
 };
 
+/// How After Effects keyframes are turned into toolkit keyframes.
+struct AeParseOptions {
+    /// Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).
+    std::optional<bool> custom_easing;
+    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.
+    std::optional<double> easing_intensity;
+};
+
 /// A `compositions` row of a live After Effects extraction.
 struct AeCompositionRow {
     /// The After Effects item id.
@@ -130,7 +138,7 @@ struct AeLayerRow {
     std::optional<bool> visible;
 };
 
-/// The rows of a live After Effects extraction (AeToOsb's project store).
+/// The rows of a live After Effects extraction (a project database).
 struct AeLiveSnapshot {
     /// The `compositions` rows.
     std::optional<std::vector<AeCompositionRow>> compositions;
@@ -138,6 +146,14 @@ struct AeLiveSnapshot {
     std::optional<std::vector<AeKeyframeRow>> keyframes;
     /// The `layers` rows, in extraction order.
     std::vector<AeLayerRow> layers = {};
+};
+
+/// One in/out point pair in milliseconds; `None` leaves that side open.
+struct ActiveSpan {
+    /// The in point; `None` starts at the object's first command.
+    std::optional<double> in_point;
+    /// The out point; `None` ends at the object's last command.
+    std::optional<double> out_point;
 };
 
 /// One file copy.
@@ -812,6 +828,18 @@ struct ExportSettings {
     std::optional<bool> use_float_for_time;
 };
 
+/// How the frames are sampled.
+struct FrameStatsOptions {
+    /// The last sampled time (default: the storyboard's last command).
+    std::optional<double> end;
+    /// The sampling interval in milliseconds (default `100`).
+    std::optional<double> interval;
+    /// The first sampled time (default: the storyboard's first command).
+    std::optional<double> start;
+    /// Texture sizes in pixels by texture path. Without a sprite's size its commands count as effective, and it adds no screen fill or memory.
+    std::optional<std::string> texture_sizes;
+};
+
 /// Sets the easing intensity of generated commands.
 struct EasingIntensity {
     /// The easing intensity (`1` is the plain easing).
@@ -852,6 +880,16 @@ struct CommandOffset {
     double offset = 0.0;
 };
 
+/// A One Euro filter that removes jitter from sampled motion (such as tracking data) before it is reduced: an exponential smoother whose cutoff rises with the motion's speed, so slow motion is steadied and fast motion keeps up. It runs forward and then backward, so the smoothed motion does not lag.
+struct MotionSmoothing {
+    /// How fast the cutoff rises with speed (per value unit per second, default `0.01`): higher follows fast motion more closely.
+    std::optional<double> beta;
+    /// The cutoff of the speed estimate, in Hz (default `1`).
+    std::optional<double> derivative_cutoff;
+    /// The cutoff frequency at rest, in Hz (default `1`): lower removes more jitter from slow motion.
+    std::optional<double> min_cutoff;
+};
+
 /// Sampling for generated `color` commands; tolerance per color channel in `0..=1` (default `0.002`).
 struct ColorSampling {
     /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
@@ -860,6 +898,8 @@ struct ColorSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -878,6 +918,8 @@ struct FadeSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -896,6 +938,8 @@ struct MoveSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -914,6 +958,8 @@ struct MoveXSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -932,6 +978,8 @@ struct MoveYSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -950,6 +998,8 @@ struct RotateSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -968,6 +1018,8 @@ struct ScaleSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -986,6 +1038,8 @@ struct ScaleVecSampling {
     std::optional<int> decimals;
     /// Milliseconds before the last keyframe kept as sampled (not reduced).
     std::optional<double> end_threshold;
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     std::optional<double> start_threshold;
     /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
@@ -1020,6 +1074,8 @@ struct CommandSampling {
     std::optional<ScaleSampling> scale;
     /// `scaleVec` sampling.
     std::optional<ScaleVecSampling> scale_vec;
+    /// The default jitter smoothing for every kind (off by default).
+    std::optional<MotionSmoothing> smoothing;
     /// The default start threshold (ms from the first keyframe kept as sampled).
     std::optional<double> start_threshold;
     /// The default start and end threshold (ms kept as sampled) for every kind.
@@ -1198,7 +1254,7 @@ struct ImageOptions {
 struct ImportPlanOptions {
     /// The audio path (relative to the mapset), used with `includeAudio`.
     std::optional<std::string> audio_path;
-    /// The composition (base) name; `AeToOsb Import` by default.
+    /// The composition (base) name; `Storyboard Import` by default.
     std::optional<std::string> composition;
     /// The composition height; 480 by default.
     std::optional<double> height;
@@ -1664,6 +1720,24 @@ struct Object2dState {
     std::optional<sdk::Vector2> scale;
 };
 
+/// How a keyframe list is reduced (every field optional).
+struct KeyframeSampling {
+    /// The reduction algorithm (default `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places kept values are rounded to (default `3`; `7` or more skips rounding).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (default `0`).
+    std::optional<double> end_threshold;
+    /// Jitter smoothing applied before reducing (default: off).
+    std::optional<MotionSmoothing> smoothing;
+    /// Milliseconds from the first keyframe kept as sampled (default `0`).
+    std::optional<double> start_threshold;
+    /// Drop samples closer than this many milliseconds first (default: keep all).
+    std::optional<double> time_step;
+    /// The largest error a reduced segment may have, in the values' units (default `0.01`).
+    std::optional<double> tolerance;
+};
+
 /// The projected sprite context used by subdivision and orientation.
 struct ProjectionContext {
     /// The sampled camera.
@@ -1802,12 +1876,12 @@ struct Triangle2dModel {
 
 /// A node in a plain 2D scene tree.
 struct Node2dModel {
+    /// The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// Child nodes.
     std::optional<std::vector<Node2dModel>> children;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
-    /// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-    std::optional<double> in_point;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether children inherit this node's tint.
@@ -1824,8 +1898,6 @@ struct Node2dModel {
     std::optional<Mesh2dModel> mesh;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The out point (ms): the object's sprites end exactly there.
-    std::optional<double> out_point;
     /// A sprite leaf; absent for a group node.
     std::optional<Sprite2dModel> sprite;
     /// The node's per-field transform timeline.
@@ -1896,6 +1968,8 @@ struct TransformTimeline3d {
 
 /// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
 struct Node3dModel {
+    /// The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
     /// The sprite bitmap size used for primitive scale conversion.
@@ -1934,8 +2008,6 @@ struct Node3dModel {
     std::optional<bool> has3d;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
-    /// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-    std::optional<double> in_point;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether the node inherits its parent's tint.
@@ -1966,8 +2038,6 @@ struct Node3dModel {
     std::optional<bool> oriented_caps;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): the object's sprites end exactly there.
-    std::optional<double> out_point;
     /// The local pivot rotation/scale act about.
     std::optional<std::vector<Keyframe3>> pivot;
     /// The triangle points `[p0, p1, p2]`.
@@ -2242,7 +2312,7 @@ struct TimelineContextModel {
     std::optional<double> start_time;
 };
 
-/// A composition the AeBrew entry selects through the AeToOsb data API.
+/// A composition the AeBrew entry selects through AeBrew's composition data API.
 struct AeBrewComposition {
     /// The composition id.
     int id = 0;
@@ -2252,33 +2322,33 @@ struct AeBrewComposition {
 
 /// Options for [`aebrew`].
 struct AeBrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     std::optional<std::string> class_name;
     /// The compositions to select.
     std::optional<std::vector<AeBrewComposition>> compositions;
-    /// Emit a composition-selection region using the AeToOsb data API.
+    /// Emit a composition-selection region using AeBrew's composition data API.
     std::optional<bool> include_selection;
     /// Emit the editable source files into `scriptslibrary/` (default `true`).
     std::optional<bool> include_source;
     /// The entry namespace (`AeBrewScripts`).
     std::optional<std::string> namespace_;
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     std::optional<std::string> source_class_name;
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     std::optional<std::string> source_namespace;
 };
 
 /// Options for [`storybrew`].
 struct StorybrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     std::optional<std::string> class_name;
     /// Emit the editable source files (default `true`).
     std::optional<bool> include_source;
     /// The entry namespace (`StorybrewScripts`).
     std::optional<std::string> namespace_;
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     std::optional<std::string> source_class_name;
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     std::optional<std::string> source_namespace;
 };
 

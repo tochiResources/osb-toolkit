@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.color_sampling import ColorSampling
 from osbtk.models.storyboard.fade_sampling import FadeSampling
+from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.move_sampling import MoveSampling
 from osbtk.models.storyboard.move_x_sampling import MoveXSampling
 from osbtk.models.storyboard.move_y_sampling import MoveYSampling
@@ -48,10 +49,11 @@ class CommandSampling(BaseModel):
     rotate: Optional[RotateSampling] = Field(default=None, description="`rotate` sampling.")
     scale: Optional[ScaleSampling] = Field(default=None, description="`scale` sampling.")
     scale_vec: Optional[ScaleVecSampling] = Field(default=None, description="`scaleVec` sampling.", alias="scaleVec")
+    smoothing: Optional[MotionSmoothing] = Field(default=None, description="The default jitter smoothing for every kind (off by default).")
     start_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default start threshold (ms from the first keyframe kept as sampled).", alias="startThreshold")
     threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default start and end threshold (ms kept as sampled) for every kind.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The default sample step in milliseconds for every kind (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "scale", "scaleVec", "startThreshold", "threshold", "timeStep"]
+    __properties: ClassVar[List[str]] = ["algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +118,9 @@ class CommandSampling(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of scale_vec
         if self.scale_vec:
             _dict['scaleVec'] = self.scale_vec.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of smoothing
+        if self.smoothing:
+            _dict['smoothing'] = self.smoothing.to_dict()
         # set to None if algorithm (nullable) is None
         # and model_fields_set contains the field
         if self.algorithm is None and "algorithm" in self.model_fields_set:
@@ -171,6 +176,11 @@ class CommandSampling(BaseModel):
         if self.scale_vec is None and "scale_vec" in self.model_fields_set:
             _dict['scaleVec'] = None
 
+        # set to None if smoothing (nullable) is None
+        # and model_fields_set contains the field
+        if self.smoothing is None and "smoothing" in self.model_fields_set:
+            _dict['smoothing'] = None
+
         # set to None if start_threshold (nullable) is None
         # and model_fields_set contains the field
         if self.start_threshold is None and "start_threshold" in self.model_fields_set:
@@ -209,6 +219,7 @@ class CommandSampling(BaseModel):
             "rotate": RotateSampling.from_dict(obj["rotate"]) if obj.get("rotate") is not None else None,
             "scale": ScaleSampling.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
             "scaleVec": ScaleVecSampling.from_dict(obj["scaleVec"]) if obj.get("scaleVec") is not None else None,
+            "smoothing": MotionSmoothing.from_dict(obj["smoothing"]) if obj.get("smoothing") is not None else None,
             "startThreshold": obj.get("startThreshold"),
             "threshold": obj.get("threshold"),
             "timeStep": obj.get("timeStep")

@@ -34,4 +34,11 @@ export class Diagnostics {
     static diagnoseStoryboard(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'Diagnostics.diagnoseStoryboard' });
     }
+
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     */
+    static frameStats(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Diagnostics.frameStats' });
+    }
 }

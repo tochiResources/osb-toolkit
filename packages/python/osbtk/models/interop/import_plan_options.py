@@ -28,7 +28,7 @@ class ImportPlanOptions(BaseModel):
     Options for [`plan`].
     """ # noqa: E501
     audio_path: Optional[StrictStr] = Field(default=None, description="The audio path (relative to the mapset), used with `includeAudio`.", alias="audioPath")
-    composition: Optional[StrictStr] = Field(default=None, description="The composition (base) name; `AeToOsb Import` by default.")
+    composition: Optional[StrictStr] = Field(default=None, description="The composition (base) name; `Storyboard Import` by default.")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The composition height; 480 by default.")
     include_audio: Optional[StrictBool] = Field(default=False, description="Place the mapset audio so the storyboard can be synced.", alias="includeAudio")
     prefix_layer: Optional[StrictBool] = Field(default=False, description="Prefix each layer name with its storyboard layer (`[Background] bg`).", alias="prefixLayer")

@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.LayerAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
@@ -190,9 +191,8 @@ public abstract class Layer implements AutoCloseable {
      */
     public void configure(LayerConfigureOptions options) throws ApiException {
         api.configure(new LayerConfigureRequest()
-            .inPoint(options.inPoint)
+            .activeSpans(options.activeSpans)
             .layer(this.handle)
-            .outPoint(options.outPoint)
             .reverseDepth(options.reverseDepth));
     }
 

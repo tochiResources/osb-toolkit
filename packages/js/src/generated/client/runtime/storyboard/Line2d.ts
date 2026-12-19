@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Line2dAPI } from '../../../api/storyboard/Line2dAPI';
 import { Line2d as Line2dBase } from '../../base/runtime/storyboard/Line2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';

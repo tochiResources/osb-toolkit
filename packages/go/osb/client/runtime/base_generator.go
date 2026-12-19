@@ -324,6 +324,9 @@ func (c *generatorBase) ConfigureSampling(ctx context.Context, options osbClient
 	if options.ScaleVec != nil {
 		body.SetScaleVec(*options.ScaleVec)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -355,6 +358,9 @@ func (c *generatorBase) ConfigureSamplingColor(ctx context.Context, options osbC
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -391,6 +397,9 @@ func (c *generatorBase) ConfigureSamplingFade(ctx context.Context, options osbCl
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -425,6 +434,9 @@ func (c *generatorBase) ConfigureSamplingMove(ctx context.Context, options osbCl
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -461,6 +473,9 @@ func (c *generatorBase) ConfigureSamplingMoveX(ctx context.Context, options osbC
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -495,6 +510,9 @@ func (c *generatorBase) ConfigureSamplingMoveY(ctx context.Context, options osbC
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -531,6 +549,9 @@ func (c *generatorBase) ConfigureSamplingRotate(ctx context.Context, options osb
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -566,6 +587,9 @@ func (c *generatorBase) ConfigureSamplingScale(ctx context.Context, options osbC
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -600,6 +624,9 @@ func (c *generatorBase) ConfigureSamplingScaleVec(ctx context.Context, options o
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -1084,6 +1111,9 @@ func (c *generatorBase) CreateSampling(ctx context.Context, options osbClient.Sa
 	if options.ScaleVec != nil {
 		body.SetScaleVec(*options.ScaleVec)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -1115,6 +1145,9 @@ func (c *generatorBase) CreateSamplingColor(ctx context.Context, options osbClie
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -1151,6 +1184,9 @@ func (c *generatorBase) CreateSamplingFade(ctx context.Context, options osbClien
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -1185,6 +1221,9 @@ func (c *generatorBase) CreateSamplingMove(ctx context.Context, options osbClien
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -1221,6 +1260,9 @@ func (c *generatorBase) CreateSamplingMoveX(ctx context.Context, options osbClie
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -1255,6 +1297,9 @@ func (c *generatorBase) CreateSamplingMoveY(ctx context.Context, options osbClie
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
@@ -1291,6 +1336,9 @@ func (c *generatorBase) CreateSamplingRotate(ctx context.Context, options osbCli
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -1326,6 +1374,9 @@ func (c *generatorBase) CreateSamplingScale(ctx context.Context, options osbClie
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
 	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
+	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)
 	}
@@ -1360,6 +1411,9 @@ func (c *generatorBase) CreateSamplingScaleVec(ctx context.Context, options osbC
 	}
 	if options.Sampling != nil {
 		body.SetSampling(*options.Sampling)
+	}
+	if options.Smoothing != nil {
+		body.SetSmoothing(*options.Smoothing)
 	}
 	if options.StartThreshold != nil {
 		body.SetStartThreshold(*options.StartThreshold)

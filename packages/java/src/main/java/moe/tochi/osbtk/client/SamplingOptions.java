@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ColorSampling;
 import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.FadeSampling;
+import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.MoveSampling;
 import moe.tochi.osbtk.model.MoveXSampling;
 import moe.tochi.osbtk.model.MoveYSampling;
@@ -66,6 +67,10 @@ public final class SamplingOptions {
      */
     public final ScaleVecSampling scaleVec;
     /**
+     * The default jitter smoothing for every kind (off by default).
+     */
+    public final MotionSmoothing smoothing;
+    /**
      * The default start threshold (ms from the first keyframe kept as sampled).
      */
     public final Double startThreshold;
@@ -91,6 +96,7 @@ public final class SamplingOptions {
         this.sampling = builder.sampling;
         this.scale = builder.scale;
         this.scaleVec = builder.scaleVec;
+        this.smoothing = builder.smoothing;
         this.startThreshold = builder.startThreshold;
         this.threshold = builder.threshold;
         this.timeStep = builder.timeStep;
@@ -112,6 +118,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = null;
@@ -133,6 +140,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = null;
@@ -154,6 +162,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -175,6 +184,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -196,6 +206,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -217,6 +228,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -238,6 +250,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -259,6 +272,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -280,6 +294,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -301,6 +316,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -322,6 +338,7 @@ public final class SamplingOptions {
         this.sampling = null;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -343,6 +360,7 @@ public final class SamplingOptions {
         this.sampling = sampling;
         this.scale = null;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -364,6 +382,7 @@ public final class SamplingOptions {
         this.sampling = sampling;
         this.scale = scale;
         this.scaleVec = null;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -385,6 +404,7 @@ public final class SamplingOptions {
         this.sampling = sampling;
         this.scale = scale;
         this.scaleVec = scaleVec;
+        this.smoothing = null;
         this.startThreshold = null;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -393,7 +413,7 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, Double startThreshold) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
@@ -406,6 +426,29 @@ public final class SamplingOptions {
         this.sampling = sampling;
         this.scale = scale;
         this.scaleVec = scaleVec;
+        this.smoothing = smoothing;
+        this.startThreshold = null;
+        this.threshold = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `SamplingOptions` with positional values.
+     */
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold) {
+        this.algorithm = algorithm;
+        this.color = color;
+        this.decimals = decimals;
+        this.endThreshold = endThreshold;
+        this.fade = fade;
+        this.move = move;
+        this.moveX = moveX;
+        this.moveY = moveY;
+        this.rotate = rotate;
+        this.sampling = sampling;
+        this.scale = scale;
+        this.scaleVec = scaleVec;
+        this.smoothing = smoothing;
         this.startThreshold = startThreshold;
         this.threshold = null;
         this.timeStep = timeStep;
@@ -414,7 +457,7 @@ public final class SamplingOptions {
     /**
      * Creates options for `SamplingOptions` with positional values.
      */
-    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, Double startThreshold, Double threshold) {
+    public SamplingOptions(SamplingAlgorithm algorithm, Double timeStep, ColorSampling color, Integer decimals, Double endThreshold, FadeSampling fade, MoveSampling move, MoveXSampling moveX, MoveYSampling moveY, RotateSampling rotate, CommandSampling sampling, ScaleSampling scale, ScaleVecSampling scaleVec, MotionSmoothing smoothing, Double startThreshold, Double threshold) {
         this.algorithm = algorithm;
         this.color = color;
         this.decimals = decimals;
@@ -427,6 +470,7 @@ public final class SamplingOptions {
         this.sampling = sampling;
         this.scale = scale;
         this.scaleVec = scaleVec;
+        this.smoothing = smoothing;
         this.startThreshold = startThreshold;
         this.threshold = threshold;
         this.timeStep = timeStep;
@@ -457,6 +501,7 @@ public final class SamplingOptions {
         private CommandSampling sampling;
         private ScaleSampling scale;
         private ScaleVecSampling scaleVec;
+        private MotionSmoothing smoothing;
         private Double startThreshold;
         private Double threshold;
         private Double timeStep;
@@ -554,6 +599,14 @@ public final class SamplingOptions {
          */
         public Builder scaleVec(ScaleVecSampling value) {
             this.scaleVec = value;
+            return this;
+        }
+
+        /**
+         * The default jitter smoothing for every kind (off by default).
+         */
+        public Builder smoothing(MotionSmoothing value) {
+            this.smoothing = value;
             return this;
         }
 

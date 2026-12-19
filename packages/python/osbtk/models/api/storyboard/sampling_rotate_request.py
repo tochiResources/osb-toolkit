@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.rotate_sampling import RotateSampling
 from osbtk.models.storyboard.sampling_algorithm import SamplingAlgorithm
 from typing import Optional, Set
@@ -34,11 +35,12 @@ class SamplingRotateRequest(BaseModel):
     decimals: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Decimal places each value is rounded to.")
     end_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds before the last keyframe kept as sampled (not reduced).", alias="endThreshold")
     sampling: Optional[RotateSampling] = Field(default=None, description="A sampling value to start from; the other fields override it.")
+    smoothing: Optional[MotionSmoothing] = Field(default=None, description="Removes jitter before reducing (inherits the sampling default; off by default).")
     start_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds from the first keyframe kept as sampled (not reduced).", alias="startThreshold")
     threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds.", alias="timeStep")
     tolerance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The largest error a reduced command may have, in this kind's units.")
-    __properties: ClassVar[List[str]] = ["algorithm", "decimals", "endThreshold", "sampling", "startThreshold", "threshold", "timeStep", "tolerance"]
+    __properties: ClassVar[List[str]] = ["algorithm", "decimals", "endThreshold", "sampling", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +84,9 @@ class SamplingRotateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of smoothing
+        if self.smoothing:
+            _dict['smoothing'] = self.smoothing.to_dict()
         # set to None if algorithm (nullable) is None
         # and model_fields_set contains the field
         if self.algorithm is None and "algorithm" in self.model_fields_set:
@@ -101,6 +106,11 @@ class SamplingRotateRequest(BaseModel):
         # and model_fields_set contains the field
         if self.sampling is None and "sampling" in self.model_fields_set:
             _dict['sampling'] = None
+
+        # set to None if smoothing (nullable) is None
+        # and model_fields_set contains the field
+        if self.smoothing is None and "smoothing" in self.model_fields_set:
+            _dict['smoothing'] = None
 
         # set to None if start_threshold (nullable) is None
         # and model_fields_set contains the field
@@ -138,6 +148,7 @@ class SamplingRotateRequest(BaseModel):
             "decimals": obj.get("decimals"),
             "endThreshold": obj.get("endThreshold"),
             "sampling": RotateSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
+            "smoothing": MotionSmoothing.from_dict(obj["smoothing"]) if obj.get("smoothing") is not None else None,
             "startThreshold": obj.get("startThreshold"),
             "threshold": obj.get("threshold"),
             "timeStep": obj.get("timeStep"),

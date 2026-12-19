@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object2dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Node2dChild;
@@ -521,17 +522,16 @@ public abstract class Object2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Object2dInfo configure(Object2dConfigureOptions options) throws ApiException {
         return api.configure(new Object2dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
-            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
-            .outPoint(options.outPoint));
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value)));
     }
 
     /**

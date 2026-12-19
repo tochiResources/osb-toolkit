@@ -99,7 +99,7 @@ public class AeBrewScriptOptions {
   }
 
   /**
-   * The entry class name (&#x60;AeToOsb&#x60;).
+   * The entry class name (&#x60;OsbScript&#x60;).
    * @return className
    */
   @javax.annotation.Nullable
@@ -145,7 +145,7 @@ public class AeBrewScriptOptions {
   }
 
   /**
-   * Emit a composition-selection region using the AeToOsb data API.
+   * Emit a composition-selection region using AeBrew&#39;s composition data API.
    * @return includeSelection
    */
   @javax.annotation.Nullable
@@ -202,7 +202,7 @@ public class AeBrewScriptOptions {
   }
 
   /**
-   * The source class name (&#x60;AeToOsbSource&#x60;).
+   * The source class name (&#x60;OsbScriptSource&#x60;).
    * @return sourceClassName
    */
   @javax.annotation.Nullable
@@ -221,7 +221,7 @@ public class AeBrewScriptOptions {
   }
 
   /**
-   * The source namespace (&#x60;AeToOsbCore.Generated&#x60;).
+   * The source namespace (&#x60;OsbScripts.Generated&#x60;).
    * @return sourceNamespace
    */
   @javax.annotation.Nullable

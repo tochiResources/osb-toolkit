@@ -37,6 +37,8 @@ type OptimizeStats struct {
 	Split int32 `json:"split"`
 	// Sprites removed as duplicates.
 	SpritesDeduplicated int32 `json:"spritesDeduplicated"`
+	// Sprites removed because they are never drawn.
+	SpritesInvisible int32 `json:"spritesInvisible"`
 	// Sprites reordered by their earliest command time.
 	SpritesSorted int32 `json:"spritesSorted"`
 	// Trigger groups flattened into top-level commands.
@@ -49,7 +51,7 @@ type _OptimizeStats OptimizeStats
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32, spritesDeduplicated int32, spritesSorted int32, triggersFlattened int32) *OptimizeStats {
+func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated int32, loopsFlattened int32, merged int32, removed int32, split int32, spritesDeduplicated int32, spritesInvisible int32, spritesSorted int32, triggersFlattened int32) *OptimizeStats {
 	this := OptimizeStats{}
 	this.CommandsAfter = commandsAfter
 	this.CommandsBefore = commandsBefore
@@ -59,6 +61,7 @@ func NewOptimizeStats(commandsAfter int32, commandsBefore int32, deduplicated in
 	this.Removed = removed
 	this.Split = split
 	this.SpritesDeduplicated = spritesDeduplicated
+	this.SpritesInvisible = spritesInvisible
 	this.SpritesSorted = spritesSorted
 	this.TriggersFlattened = triggersFlattened
 	return &this
@@ -264,6 +267,30 @@ func (o *OptimizeStats) SetSpritesDeduplicated(v int32) {
 	o.SpritesDeduplicated = v
 }
 
+// GetSpritesInvisible returns the SpritesInvisible field value
+func (o *OptimizeStats) GetSpritesInvisible() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.SpritesInvisible
+}
+
+// GetSpritesInvisibleOk returns a tuple with the SpritesInvisible field value
+// and a boolean to check if the value has been set.
+func (o *OptimizeStats) GetSpritesInvisibleOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.SpritesInvisible, true
+}
+
+// SetSpritesInvisible sets field value
+func (o *OptimizeStats) SetSpritesInvisible(v int32) {
+	o.SpritesInvisible = v
+}
+
 // GetSpritesSorted returns the SpritesSorted field value
 func (o *OptimizeStats) GetSpritesSorted() int32 {
 	if o == nil {
@@ -330,6 +357,7 @@ func (o OptimizeStats) ToMap() (map[string]interface{}, error) {
 	toSerialize["removed"] = o.Removed
 	toSerialize["split"] = o.Split
 	toSerialize["spritesDeduplicated"] = o.SpritesDeduplicated
+	toSerialize["spritesInvisible"] = o.SpritesInvisible
 	toSerialize["spritesSorted"] = o.SpritesSorted
 	toSerialize["triggersFlattened"] = o.TriggersFlattened
 	return toSerialize, nil
@@ -348,6 +376,7 @@ func (o *OptimizeStats) UnmarshalJSON(data []byte) (err error) {
 		"removed",
 		"split",
 		"spritesDeduplicated",
+		"spritesInvisible",
 		"spritesSorted",
 		"triggersFlattened",
 	}

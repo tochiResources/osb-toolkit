@@ -4,10 +4,9 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { StoryboardObjectScene2dAPI } from '../../../api/scene/StoryboardObjectScene2dAPI';
 import { StoryboardObjectScene2d as StoryboardObjectScene2dBase } from '../../base/runtime/scene/StoryboardObjectScene2d';
-import { Layer2d, Layer2dImpl } from '../storyboard/Layer2d';
-import { Layer3d, Layer3dImpl } from '../storyboard/Layer3d';
+import { Layer2dImpl } from '../storyboard/Layer2d';
+import { Layer3dImpl } from '../storyboard/Layer3d';
 import type { GeneratorOptions } from '../../options';
 import type { Scene2d } from '../../../models/scene/Scene2d';
 import { Node2dImpl } from '../storyboard/Node2d';

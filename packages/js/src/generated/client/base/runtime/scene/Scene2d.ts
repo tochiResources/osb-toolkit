@@ -3,7 +3,6 @@ import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Scene2dAPI } from '../../../../api/scene/Scene2dAPI';
 import { StoryboardObjectScene2d as StoryboardObjectScene2dBase } from './StoryboardObjectScene2d';
-import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
@@ -17,7 +16,7 @@ import type { Camera3d } from '../../../runtime/scene/Camera3d';
 import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Scene2d as Scene2dRuntime } from '../../../runtime/scene/Scene2d';
 import type { Node2dCreateOptions, RuntimeObjectLookupOptions, Scene2dAddTimelineOptions, Scene2dConfigureOptions, Scene2dStateOptions, SceneCamera3dCreateOptions, SceneCameraCreateOptions, SceneCameraLookupOptions } from '../../../options';
-import { isNode2dCreateOptions, isRuntimeObjectLookupOptions, isScene2dAddTimelineOptions, isScene2dConfigureOptions, isScene2dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
+import { isNode2dCreateOptions, isRuntimeObjectLookupOptions, isScene2dAddTimelineOptions, isScene2dStateOptions, isSceneCamera3dCreateOptions, isSceneCameraCreateOptions, isSceneCameraLookupOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Scene2d` base client.
@@ -44,7 +43,7 @@ export abstract class Scene2d extends StoryboardObjectScene2dBase implements Dis
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

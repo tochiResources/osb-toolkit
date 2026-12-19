@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.object3d_api import Object3dAPI
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.color.color4 import Color4
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.node3d import Node3d

@@ -2,7 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Layer2dAPI } from '../../../../api/storyboard/Layer2dAPI';
 import type { Layer2d as Layer2dModel } from '../../../../models/storyboard/Layer2d';
-import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { TextStyle } from '../../../../models/text/TextStyle';
 import type { TextUnit } from '../../../../models/text/TextUnit';
@@ -37,7 +36,7 @@ export abstract class Layer2d implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

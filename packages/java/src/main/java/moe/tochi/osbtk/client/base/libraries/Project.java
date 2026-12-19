@@ -235,8 +235,8 @@ public abstract class Project {
      *
      * @return The rows
      */
-    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshot(String root) throws ApiException {
-        return snapshot(ProjectFolderOptions.builder().root(root).build());
+    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshotAe(String root) throws ApiException {
+        return snapshotAe(ProjectFolderOptions.builder().root(root).build());
     }
 
     /**
@@ -247,8 +247,8 @@ public abstract class Project {
      *
      * @return The rows
      */
-    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshot(String root, ProjectFolderOptions.Builder options) throws ApiException {
-        return snapshot(options.root(root).build());
+    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshotAe(String root, ProjectFolderOptions.Builder options) throws ApiException {
+        return snapshotAe(options.root(root).build());
     }
 
     /**
@@ -258,8 +258,8 @@ public abstract class Project {
      *
      * @return The rows
      */
-    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshot(ProjectFolderOptions options) throws ApiException {
-        return new ProjectAPI(configuration()).snapshot(new ProjectFolderRequest()
+    public static moe.tochi.osbtk.model.AeLiveSnapshot snapshotAe(ProjectFolderOptions options) throws ApiException {
+        return new ProjectAPI(configuration()).snapshotAe(new ProjectFolderRequest()
             .manifestFile(options.manifestFile)
             .root(options.root));
     }

@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;

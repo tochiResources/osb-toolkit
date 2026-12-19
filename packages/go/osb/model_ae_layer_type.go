@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// AeLayerType An After Effects layer type (AeToOsb's `layer_type` values).
+// AeLayerType An After Effects layer type (the `layer_type` values of a project database).
 type AeLayerType string
 
 // List of AeLayerType

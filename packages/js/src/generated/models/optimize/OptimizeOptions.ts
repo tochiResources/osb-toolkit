@@ -40,6 +40,11 @@ export interface OptimizeOptions {
      */
     mergeAdjacent?: boolean | null;
     /**
+     * Remove sprites that are never drawn (always transparent, zero-scaled or
+     * additive black; see `osb.sprite.invisible`).
+     */
+    removeInvisibleSprites?: boolean | null;
+    /**
      * Remove zero-duration commands whose value does not change.
      */
     removeRedundant?: boolean | null;
@@ -81,6 +86,7 @@ export function OptimizeOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'flattenLoops': json['flattenLoops'] === undefined ? undefined : json['flattenLoops'] === null ? null : json['flattenLoops'],
         'flattenTriggers': json['flattenTriggers'] === undefined ? undefined : json['flattenTriggers'] === null ? null : json['flattenTriggers'],
         'mergeAdjacent': json['mergeAdjacent'] === undefined ? undefined : json['mergeAdjacent'] === null ? null : json['mergeAdjacent'],
+        'removeInvisibleSprites': json['removeInvisibleSprites'] === undefined ? undefined : json['removeInvisibleSprites'] === null ? null : json['removeInvisibleSprites'],
         'removeRedundant': json['removeRedundant'] === undefined ? undefined : json['removeRedundant'] === null ? null : json['removeRedundant'],
         'sortSprites': json['sortSprites'] === undefined ? undefined : json['sortSprites'] === null ? null : json['sortSprites'],
         'splitThreshold': json['splitThreshold'] === undefined ? undefined : json['splitThreshold'] === null ? null : json['splitThreshold'],
@@ -109,6 +115,7 @@ export function OptimizeOptionsToJSONTyped(value?: OptimizeOptions | null, ignor
         'flattenLoops': value['flattenLoops'],
         'flattenTriggers': value['flattenTriggers'],
         'mergeAdjacent': value['mergeAdjacent'],
+        'removeInvisibleSprites': value['removeInvisibleSprites'],
         'removeRedundant': value['removeRedundant'],
         'sortSprites': value['sortSprites'],
         'splitThreshold': value['splitThreshold'],

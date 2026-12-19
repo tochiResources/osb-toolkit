@@ -19,6 +19,8 @@ var _ MappedNullable = &AeParseAepxRequest{}
 
 // AeParseAepxRequest `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
 type AeParseAepxRequest struct {
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options NullableAeParseOptions `json:"options,omitempty"`
 	// The `.aepx` file path (used when `text` is absent).
 	Path NullableString `json:"path,omitempty"`
 	// The `.aepx` document text.
@@ -40,6 +42,49 @@ func NewAeParseAepxRequest() *AeParseAepxRequest {
 func NewAeParseAepxRequestWithDefaults() *AeParseAepxRequest {
 	this := AeParseAepxRequest{}
 	return &this
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeParseAepxRequest) GetOptions() AeParseOptions {
+	if o == nil || IsNil(o.Options.Get()) {
+		var ret AeParseOptions
+		return ret
+	}
+	return *o.Options.Get()
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeParseAepxRequest) GetOptionsOk() (*AeParseOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Options.Get(), o.Options.IsSet()
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *AeParseAepxRequest) HasOptions() bool {
+	if o != nil && o.Options.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given NullableAeParseOptions and assigns it to the Options field.
+func (o *AeParseAepxRequest) SetOptions(v AeParseOptions) {
+	o.Options.Set(&v)
+}
+
+// SetOptionsNil sets the value for Options to be an explicit nil
+func (o *AeParseAepxRequest) SetOptionsNil() {
+	o.Options.Set(nil)
+}
+
+// UnsetOptions ensures that no value is present for Options, not even an explicit nil
+func (o *AeParseAepxRequest) UnsetOptions() {
+	o.Options.Unset()
 }
 
 // GetPath returns the Path field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -138,6 +183,9 @@ func (o AeParseAepxRequest) MarshalJSON() ([]byte, error) {
 
 func (o AeParseAepxRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.Options.IsSet() {
+		toSerialize["options"] = o.Options.Get()
+	}
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()
 	}

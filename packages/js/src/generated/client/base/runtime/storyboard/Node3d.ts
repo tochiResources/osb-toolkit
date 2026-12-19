@@ -2,27 +2,21 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Node3dAPI } from '../../../../api/storyboard/Node3dAPI';
 import { Object3d as Object3dBase } from './Object3d';
-import type { Box2 } from '../../../../models/core/Box2';
-import type { ChannelAxis } from '../../../../models/keyframe/ChannelAxis';
 import type { CommandValue } from '../../../../models/command/CommandValue';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node3d as Node3dModel } from '../../../../models/storyboard/Node3d';
 import type { Node3dInfo } from '../../../../models/storyboard/Node3dInfo';
 import type { Node3dState } from '../../../../models/storyboard/Node3dState';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { ParameterType } from '../../../../models/command/ParameterType';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { SpriteCommandStats } from '../../../../models/storyboard/SpriteCommandStats';
 import type { SpriteCommandsResult } from '../../../../models/api/storyboard/SpriteCommandsResult';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
-import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
 import type { Node3dBoundsOptions, Node3dClearOptions, Node3dCommandOptions, Node3dConfigureOptions, Node3dLoopOptions, Node3dNameOptions, Node3dOrientationOptions, Node3dParameterCommandOptions, Node3dScalarCommandOptions, Node3dToggleCommandOptions, Node3dTriggerOptions, Node3dVectorCommandOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dConfigureOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dToggleCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../../options';
+import { isNode3dBoundsOptions, isNode3dClearOptions, isNode3dCommandOptions, isNode3dLoopOptions, isNode3dNameOptions, isNode3dOrientationOptions, isNode3dParameterCommandOptions, isNode3dScalarCommandOptions, isNode3dToggleCommandOptions, isNode3dTriggerOptions, isNode3dVectorCommandOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import type { CommandEasing } from '../../../options';
+import { normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Node3d` base client.
@@ -49,7 +43,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

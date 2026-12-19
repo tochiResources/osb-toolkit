@@ -36,7 +36,7 @@ import {
 } from './AeKeyframeRow';
 
 /**
- * The rows of a live After Effects extraction (AeToOsb's project store).
+ * The rows of a live After Effects extraction (a project database).
  * @export
  * @interface AeLiveSnapshot
  */

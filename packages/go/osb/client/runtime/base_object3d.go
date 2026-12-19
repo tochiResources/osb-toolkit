@@ -245,6 +245,9 @@ func (c *object3dBase) ColorHsbAt(ctx context.Context, options osbClient.Object3
 // returns: Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Object3dInfo, *http.Response, error) {
 	body := osb.NewObject3dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -256,9 +259,6 @@ func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -274,9 +274,6 @@ func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3d
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Object3dConfigureRequest(*body).Execute()
 }

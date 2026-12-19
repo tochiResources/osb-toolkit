@@ -6,6 +6,8 @@ from importlib import import_module
 _EXPORTS = {
     "DiagnoseBeatmapRequest": "diagnose_beatmap_request",
     "DiagnoseStoryboardRequest": "diagnose_storyboard_request",
+    "FrameStatsRequest": "frame_stats_request",
+    "FrameStatsResult": "frame_stats_result",
 }
 
 

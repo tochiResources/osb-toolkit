@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe2 import Keyframe2
 from osbtk.models.keyframe.keyframe3 import Keyframe3
@@ -39,6 +40,7 @@ class Node3d(BaseModel):
     """
     An object node in a plain 3D scene tree.  A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
     """ # noqa: E501
+    active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.", alias="activeSpans")
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The sprite bitmap size used for primitive scale conversion.", alias="bitmapSize")
     cap_overlap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Cap overlap distance for Line3dEx.", alias="capOverlap")
@@ -58,7 +60,6 @@ class Node3d(BaseModel):
     frames: Optional[List[StrictStr]] = Field(default=None, description="Animation frame paths (empty = a still sprite).")
     has3d: Optional[StrictBool] = Field(default=None, description="Whether this node carries 3D content.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
-    in_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.", alias="inPoint")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's opacity.", alias="inheritsOpacity")
@@ -74,7 +75,6 @@ class Node3d(BaseModel):
     orientation: Optional[List[Keyframe4]] = Field(default=None, description="Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).")
     oriented_caps: Optional[StrictBool] = Field(default=None, description="Whether Line3dEx caps rotate with the line direction.", alias="orientedCaps")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sprite anchor origin id (`0..8`).")
-    out_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The out point (ms): the object's sprites end exactly there.", alias="outPoint")
     pivot: Optional[List[Keyframe3]] = Field(default=None, description="The local pivot rotation/scale act about.")
     points: Optional[List[List[Keyframe3]]] = Field(default=None, description="The triangle points `[p0, p1, p2]`.")
     position: Optional[List[Keyframe3]] = Field(default=None, description="World position keyframes.")
@@ -99,7 +99,7 @@ class Node3d(BaseModel):
     was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "inPoint", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "outPoint", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -144,6 +144,12 @@ class Node3d(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
         if self.children:
@@ -349,11 +355,6 @@ class Node3d(BaseModel):
         if self.id is None and "id" in self.model_fields_set:
             _dict['id'] = None
 
-        # set to None if in_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.in_point is None and "in_point" in self.model_fields_set:
-            _dict['inPoint'] = None
-
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
         if self.inherits_color is None and "inherits_color" in self.model_fields_set:
@@ -409,11 +410,6 @@ class Node3d(BaseModel):
         if self.origin is None and "origin" in self.model_fields_set:
             _dict['origin'] = None
 
-        # set to None if out_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.out_point is None and "out_point" in self.model_fields_set:
-            _dict['outPoint'] = None
-
         # set to None if rotation_mode (nullable) is None
         # and model_fields_set contains the field
         if self.rotation_mode is None and "rotation_mode" in self.model_fields_set:
@@ -466,6 +462,7 @@ class Node3d(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "additive": obj.get("additive"),
             "bitmapSize": obj.get("bitmapSize"),
             "capOverlap": obj.get("capOverlap"),
@@ -485,7 +482,6 @@ class Node3d(BaseModel):
             "frames": obj.get("frames"),
             "has3d": obj.get("has3d"),
             "id": obj.get("id"),
-            "inPoint": obj.get("inPoint"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),
@@ -501,7 +497,6 @@ class Node3d(BaseModel):
             "orientation": [Keyframe4.from_dict(_item) for _item in obj["orientation"]] if obj.get("orientation") is not None else None,
             "orientedCaps": obj.get("orientedCaps"),
             "origin": obj.get("origin"),
-            "outPoint": obj.get("outPoint"),
             "pivot": [Keyframe3.from_dict(_item) for _item in obj["pivot"]] if obj.get("pivot") is not None else None,
             "points": [
                     [Keyframe3.from_dict(_inner_item) for _inner_item in _item] if _item is not None else None

@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object3dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.EasingValue;
 import moe.tochi.osbtk.model.Node3dChild;
@@ -545,17 +546,16 @@ public abstract class Object3d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Object3dInfo configure(Object3dConfigureOptions options) throws ApiException {
         return api.configure(new Object3dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
-            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
-            .outPoint(options.outPoint));
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value)));
     }
 
     /**

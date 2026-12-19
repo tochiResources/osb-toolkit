@@ -21,6 +21,8 @@ var _ MappedNullable = &AnimationInfo{}
 
 // AnimationInfo A sprite's initial state and metadata for an animation sprite.
 type AnimationInfo struct {
+	// The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the start or end of the sprite's command set (one span over it when none are set).
+	ActiveSpans []ActiveSpan `json:"activeSpans"`
 	// Whether the sprite starts additive.
 	Additive bool `json:"additive"`
 	// Animation metadata, or `null` for a plain sprite.
@@ -37,8 +39,6 @@ type AnimationInfo struct {
 	FlipH bool `json:"flipH"`
 	// Whether the sprite starts vertically flipped.
 	FlipV bool `json:"flipV"`
-	// The effective in point (ms): the configured one, or the start of the sprite's command set when none is set.
-	InPoint float64 `json:"inPoint"`
 	// The sprite's zero-based index within its layer.
 	Index int32 `json:"index"`
 	// The layer index the sprite lives on.
@@ -51,8 +51,6 @@ type AnimationInfo struct {
 	Opacity float64 `json:"opacity"`
 	// The sprite anchor origin.
 	Origin OsbOrigin `json:"origin"`
-	// The effective out point (ms): the configured one, or the end of the sprite's command set when none is set.
-	OutPoint float64 `json:"outPoint"`
 	// The sprite's initial position.
 	Position Vector2 `json:"position"`
 	// The sprite's initial rotation in radians.
@@ -75,8 +73,9 @@ type _AnimationInfo AnimationInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnimationInfo(additive bool, color Color4, commandSplitThreshold float64, endTime float64, exclude bool, flipH bool, flipV bool, inPoint float64, index int32, layer int32, loopCount int32, name string, opacity float64, origin OsbOrigin, outPoint float64, position Vector2, rotation float64, scale Vector2, sprite int32, startTime float64, texturePath string, triggerCount int32) *AnimationInfo {
+func NewAnimationInfo(activeSpans []ActiveSpan, additive bool, color Color4, commandSplitThreshold float64, endTime float64, exclude bool, flipH bool, flipV bool, index int32, layer int32, loopCount int32, name string, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, startTime float64, texturePath string, triggerCount int32) *AnimationInfo {
 	this := AnimationInfo{}
+	this.ActiveSpans = activeSpans
 	this.Additive = additive
 	this.Color = color
 	this.CommandSplitThreshold = commandSplitThreshold
@@ -84,14 +83,12 @@ func NewAnimationInfo(additive bool, color Color4, commandSplitThreshold float64
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
-	this.InPoint = inPoint
 	this.Index = index
 	this.Layer = layer
 	this.LoopCount = loopCount
 	this.Name = name
 	this.Opacity = opacity
 	this.Origin = origin
-	this.OutPoint = outPoint
 	this.Position = position
 	this.Rotation = rotation
 	this.Scale = scale
@@ -108,6 +105,30 @@ func NewAnimationInfo(additive bool, color Color4, commandSplitThreshold float64
 func NewAnimationInfoWithDefaults() *AnimationInfo {
 	this := AnimationInfo{}
 	return &this
+}
+
+// GetActiveSpans returns the ActiveSpans field value
+func (o *AnimationInfo) GetActiveSpans() []ActiveSpan {
+	if o == nil {
+		var ret []ActiveSpan
+		return ret
+	}
+
+	return o.ActiveSpans
+}
+
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value
+// and a boolean to check if the value has been set.
+func (o *AnimationInfo) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ActiveSpans, true
+}
+
+// SetActiveSpans sets field value
+func (o *AnimationInfo) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetAdditive returns the Additive field value
@@ -321,30 +342,6 @@ func (o *AnimationInfo) SetFlipV(v bool) {
 	o.FlipV = v
 }
 
-// GetInPoint returns the InPoint field value
-func (o *AnimationInfo) GetInPoint() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.InPoint
-}
-
-// GetInPointOk returns a tuple with the InPoint field value
-// and a boolean to check if the value has been set.
-func (o *AnimationInfo) GetInPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.InPoint, true
-}
-
-// SetInPoint sets field value
-func (o *AnimationInfo) SetInPoint(v float64) {
-	o.InPoint = v
-}
-
 // GetIndex returns the Index field value
 func (o *AnimationInfo) GetIndex() int32 {
 	if o == nil {
@@ -487,30 +484,6 @@ func (o *AnimationInfo) GetOriginOk() (*OsbOrigin, bool) {
 // SetOrigin sets field value
 func (o *AnimationInfo) SetOrigin(v OsbOrigin) {
 	o.Origin = v
-}
-
-// GetOutPoint returns the OutPoint field value
-func (o *AnimationInfo) GetOutPoint() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.OutPoint
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value
-// and a boolean to check if the value has been set.
-func (o *AnimationInfo) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.OutPoint, true
-}
-
-// SetOutPoint sets field value
-func (o *AnimationInfo) SetOutPoint(v float64) {
-	o.OutPoint = v
 }
 
 // GetPosition returns the Position field value
@@ -691,6 +664,7 @@ func (o AnimationInfo) MarshalJSON() ([]byte, error) {
 
 func (o AnimationInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	toSerialize["activeSpans"] = o.ActiveSpans
 	toSerialize["additive"] = o.Additive
 	if o.Animation.IsSet() {
 		toSerialize["animation"] = o.Animation.Get()
@@ -701,14 +675,12 @@ func (o AnimationInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["exclude"] = o.Exclude
 	toSerialize["flipH"] = o.FlipH
 	toSerialize["flipV"] = o.FlipV
-	toSerialize["inPoint"] = o.InPoint
 	toSerialize["index"] = o.Index
 	toSerialize["layer"] = o.Layer
 	toSerialize["loopCount"] = o.LoopCount
 	toSerialize["name"] = o.Name
 	toSerialize["opacity"] = o.Opacity
 	toSerialize["origin"] = o.Origin
-	toSerialize["outPoint"] = o.OutPoint
 	toSerialize["position"] = o.Position
 	toSerialize["rotation"] = o.Rotation
 	toSerialize["scale"] = o.Scale
@@ -724,6 +696,7 @@ func (o *AnimationInfo) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"activeSpans",
 		"additive",
 		"color",
 		"commandSplitThreshold",
@@ -731,14 +704,12 @@ func (o *AnimationInfo) UnmarshalJSON(data []byte) (err error) {
 		"exclude",
 		"flipH",
 		"flipV",
-		"inPoint",
 		"index",
 		"layer",
 		"loopCount",
 		"name",
 		"opacity",
 		"origin",
-		"outPoint",
 		"position",
 		"rotation",
 		"scale",

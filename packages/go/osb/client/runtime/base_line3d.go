@@ -54,6 +54,9 @@ func (c *line3dBase) Closed() bool {
 // returns: Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *line3dBase) Configure(ctx context.Context, options osbClient.Line3dConfigureOptions) (*osb.Line3dInfo, *http.Response, error) {
 	body := osb.NewLine3dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
@@ -93,9 +96,6 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Line3dConf
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
-	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -116,9 +116,6 @@ func (c *line3dBase) Configure(ctx context.Context, options osbClient.Line3dConf
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)

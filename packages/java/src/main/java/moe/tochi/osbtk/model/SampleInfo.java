@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,20 +58,15 @@ public class SampleInfo extends StoryboardSample {
 
 
 
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
   @javax.annotation.Nonnull
-  private Double inPoint;
+  private List<ActiveSpan> activeSpans = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nonnull
   private Integer layer;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nonnull
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_SAMPLE = "sample";
   @SerializedName(SERIALIZED_NAME_SAMPLE)
@@ -94,22 +92,30 @@ public class SampleInfo extends StoryboardSample {
 
 
 
-  public SampleInfo inPoint(@javax.annotation.Nonnull Double inPoint) {
-    this.inPoint = inPoint;
+  public SampleInfo activeSpans(@javax.annotation.Nonnull List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public SampleInfo addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
     return this;
   }
 
   /**
-   * The effective in point (ms): the configured one, or the sample&#39;s time when none is set.
-   * @return inPoint
+   * The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the sample&#39;s time (one span at it when none are set).
+   * @return activeSpans
    */
   @javax.annotation.Nonnull
-  public Double getInPoint() {
-    return inPoint;
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
   }
 
-  public void setInPoint(@javax.annotation.Nonnull Double inPoint) {
-    this.inPoint = inPoint;
+  public void setActiveSpans(@javax.annotation.Nonnull List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
   }
 
 
@@ -130,25 +136,6 @@ public class SampleInfo extends StoryboardSample {
 
   public void setLayer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
-  }
-
-
-  public SampleInfo outPoint(@javax.annotation.Nonnull Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The effective out point (ms): the configured one, or the sample&#39;s time when none is set.
-   * @return outPoint
-   */
-  @javax.annotation.Nonnull
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nonnull Double outPoint) {
-    this.outPoint = outPoint;
   }
 
 
@@ -186,15 +173,14 @@ public class SampleInfo extends StoryboardSample {
         Objects.equals(super.getPath(), sampleInfo.getPath()) &&
         Objects.equals(super.getTime(), sampleInfo.getTime()) &&
         Objects.equals(super.getVolume(), sampleInfo.getVolume()) &&
-        Objects.equals(this.inPoint, sampleInfo.inPoint) &&
+        Objects.equals(this.activeSpans, sampleInfo.activeSpans) &&
         Objects.equals(this.layer, sampleInfo.layer) &&
-        Objects.equals(this.outPoint, sampleInfo.outPoint) &&
         Objects.equals(this.sample, sampleInfo.sample);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(super.getExclude(), super.getPath(), super.getTime(), super.getVolume(), inPoint, layer, outPoint, sample);
+    return Objects.hash(super.getExclude(), super.getPath(), super.getTime(), super.getVolume(), activeSpans, layer, sample);
   }
 
   @Override
@@ -205,9 +191,8 @@ public class SampleInfo extends StoryboardSample {
     sb.append("    path: ").append(toIndentedString(super.getPath())).append("\n");
     sb.append("    time: ").append(toIndentedString(super.getTime())).append("\n");
     sb.append("    volume: ").append(toIndentedString(super.getVolume())).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    sample: ").append(toIndentedString(sample)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -227,10 +212,10 @@ public class SampleInfo extends StoryboardSample {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume", "inPoint", "layer", "outPoint", "sample"));
+    openapiFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume", "activeSpans", "layer", "sample"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume", "inPoint", "layer", "outPoint", "sample"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("exclude", "path", "time", "volume", "activeSpans", "layer", "sample"));
   }
 
   /**
@@ -263,6 +248,16 @@ public class SampleInfo extends StoryboardSample {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
+      }
+      if (jsonObj.get("activeSpans") != null) {
+        if (!jsonObj.get("activeSpans").isJsonArray()) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+        }
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        // validate the required field `activeSpans` (array)
+        for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+          ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+        }
       }
   }
 

@@ -8,10 +8,8 @@ import type { IntResult } from '../../../../models/api/core/IntResult';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { OptionalStringResult } from '../../../../models/api/core/OptionalStringResult';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Animation2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions } from '../../../options';
-import { isAnimation2dConfigureOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
+import { isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Animation2d` base client.
@@ -38,7 +36,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

@@ -12,6 +12,8 @@ namespace osbtk::osb_client {
 
 /// Set a 2D camera's static configuration.
 struct Camera2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -20,8 +22,6 @@ struct Camera2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -32,8 +32,6 @@ struct Camera2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A 2D camera distance query for DOF/LOD sampling.
@@ -56,6 +54,8 @@ struct Camera2dTimeOptions {
 
 /// Set a 3D camera's static configuration.
 struct Camera3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -64,8 +64,6 @@ struct Camera3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -76,8 +74,6 @@ struct Camera3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -156,6 +152,8 @@ struct Scene2dAddTimelineOptions {
 
 /// Set a 2D scene's static configuration and return its information.
 struct Scene2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -164,8 +162,6 @@ struct Scene2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -174,8 +170,6 @@ struct Scene2dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A 2D scene sampling request.
@@ -192,6 +186,8 @@ struct Scene3dAddTimelineOptions {
 
 /// Set a 3D scene's static configuration and return its information.
 struct Scene3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    std::optional<std::vector<ActiveSpan>> active_spans;
     /// The command split threshold for `.osb` export.
     std::optional<double> command_split_threshold;
     /// Whether depth-of-field processing is disabled.
@@ -200,8 +196,6 @@ struct Scene3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -210,8 +204,6 @@ struct Scene3dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    std::optional<double> out_point;
 };
 
 /// A 3D scene sampling request.

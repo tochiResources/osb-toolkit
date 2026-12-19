@@ -25,20 +25,17 @@ func newAnimationBase(api *osb.AnimationService, session *osb.ClientSession, own
 // returns: The configured animation information
 func (c *animationBase) Configure(ctx context.Context, options osbClient.SpriteConfigureOptions) (*osb.AnimationInfo, *http.Response, error) {
 	body := osb.NewSpriteConfigureRequest(c.layer, c.sprite)
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
-	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).SpriteConfigureRequest(*body).Execute()
 }

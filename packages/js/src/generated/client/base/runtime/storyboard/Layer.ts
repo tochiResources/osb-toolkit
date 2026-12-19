@@ -15,7 +15,7 @@ import type { Group } from '../../../runtime/storyboard/Group';
 import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
 import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerConfigureOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerConfigureOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer` base client.

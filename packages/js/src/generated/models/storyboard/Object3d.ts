@@ -90,6 +90,13 @@ import {
     TransformTimeline3dToJSON,
     TransformTimeline3dToJSONTyped,
 } from './TransformTimeline3d';
+import type { ActiveSpan } from './ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from './ActiveSpan';
 import type { Node3d } from './Node3d';
 import {
     Node3dFromJSON,
@@ -111,6 +118,13 @@ import {
  * @interface Object3d
  */
 export interface Object3d {
+    /**
+     * The in/out point pairs the object is active in: its sprites start and
+     * end exactly at each resolved span, one sprite per span, like an After
+     * Effects layer (commands are clipped and the state there is held).
+     * Children inherit them.
+     */
+    activeSpans?: Array<ActiveSpan>;
     /**
      * Whether the sprite composites additively.
      */
@@ -190,12 +204,6 @@ export interface Object3d {
      */
     readonly id?: number | null;
     /**
-     * The in point (ms): the object's sprites start exactly there, like an After
-     * Effects layer (commands are clipped and the state there is held).
-     * Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The node's zero-based index among its parent's children (`0` for a root node).
      */
     readonly index: number;
@@ -255,10 +263,6 @@ export interface Object3d {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): the object's sprites end exactly there.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot rotation/scale act about.
      */
@@ -383,6 +387,7 @@ export function Object3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
+        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
         'capOverlap': json['capOverlap'] === undefined ? undefined : json['capOverlap'] === null ? null : json['capOverlap'],
@@ -402,7 +407,6 @@ export function Object3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'frames': json['frames'] == null ? undefined : json['frames'],
         'has3d': json['has3d'] === undefined ? undefined : json['has3d'] === null ? null : json['has3d'],
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
@@ -418,7 +422,6 @@ export function Object3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromJSON)),
         'orientedCaps': json['orientedCaps'] === undefined ? undefined : json['orientedCaps'] === null ? null : json['orientedCaps'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
         'points': json['points'] == null ? undefined : json['points'],
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
@@ -465,6 +468,7 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
         'id': value['id'] === undefined ? undefined : value['id'] === null ? null : value['id'],
         'index': value['index'],
         
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
         'bitmapSize': value['bitmapSize'],
         'capOverlap': value['capOverlap'],
@@ -483,7 +487,6 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
-        'inPoint': value['inPoint'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],
@@ -498,7 +501,6 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
         'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToJSON)),
         'orientedCaps': value['orientedCaps'],
         'origin': value['origin'],
-        'outPoint': value['outPoint'],
         'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
         'points': value['points'],
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),

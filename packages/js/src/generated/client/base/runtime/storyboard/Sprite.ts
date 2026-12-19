@@ -1,14 +1,10 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
-import type { Box2 } from '../../../../models/core/Box2';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandRequestKind } from '../../../../models/command/CommandRequestKind';
 import type { CommandValue } from '../../../../models/command/CommandValue';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { ExportSettings } from '../../../../models/io/ExportSettings';
 import type { Handle } from '../../../../models/storyboard/Handle';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { ParameterType } from '../../../../models/command/ParameterType';
 import type { SpriteCommandStats } from '../../../../models/storyboard/SpriteCommandStats';
 import type { SpriteCommandsResult } from '../../../../models/api/storyboard/SpriteCommandsResult';
@@ -18,8 +14,8 @@ import type { StoryboardCommandKind } from '../../../../models/command/Storyboar
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteConfigureOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteSwitchTextureOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../../../options';
-import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteConfigureOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteSwitchTextureOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteSwitchTextureOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../../../options';
+import type { CommandEasing } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**

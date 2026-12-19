@@ -3,6 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sample_api import SampleAPI
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.api.storyboard.sample_configure_request import SampleConfigureRequest

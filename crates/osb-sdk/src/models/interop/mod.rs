@@ -30,6 +30,8 @@ mod ae_layer_type;
 pub use self::ae_layer_type::AeLayerType;
 mod ae_live_snapshot;
 pub use self::ae_live_snapshot::AeLiveSnapshot;
+mod ae_parse_options;
+pub use self::ae_parse_options::AeParseOptions;
 mod ae_project;
 pub use self::ae_project::AeProject;
 mod ae_storyboard_options;

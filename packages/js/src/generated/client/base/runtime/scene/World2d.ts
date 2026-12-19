@@ -2,13 +2,8 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { World2dAPI } from '../../../../api/scene/World2dAPI';
 import { World as WorldBase } from './World';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
-import type { Keyframe4 } from '../../../../models/keyframe/Keyframe4';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
-import type { TransformTimeline3d } from '../../../../models/storyboard/TransformTimeline3d';
 import type { World } from '../../../../models/scene/World';
-import type { WorldSpace } from '../../../../models/scene/WorldSpace';
 import type { World2d as World2dRuntime } from '../../../runtime/scene/World2d';
 import type { WorldCreateOptions } from '../../../options';
 import { isWorldCreateOptions } from '../../../options';
@@ -38,7 +33,7 @@ export abstract class World2d extends WorldBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

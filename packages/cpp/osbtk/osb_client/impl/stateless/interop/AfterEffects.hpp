@@ -25,14 +25,14 @@ inline Json AfterEffectsBase::parse_aepx(const AeParseAepxOptions& options) {
     return detail::call(configuration(), "AfterEffects.parseAepx", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json AfterEffectsBase::parse_aepx(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<AeParseOptions>, T>, int>> inline Json AfterEffectsBase::parse_aepx(T&& value) {
     AeParseAepxOptions positional_options;
-    positional_options.path = std::forward<T>(value);
+    positional_options.options = std::forward<T>(value);
     return AfterEffectsBase::parse_aepx(positional_options);
 }
 
-inline Json AfterEffectsBase::parse_aepx(std::optional<std::string> path, AeParseAepxOptions positional_options) {
-    positional_options.path = path;
+inline Json AfterEffectsBase::parse_aepx(std::optional<AeParseOptions> options, AeParseAepxOptions positional_options) {
+    positional_options.options = options;
     return AfterEffectsBase::parse_aepx(positional_options);
 }
 
@@ -43,6 +43,11 @@ inline Json AfterEffectsBase::parse_live(const AeParseLiveOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<AeLiveSnapshot, T>, int>> inline Json AfterEffectsBase::parse_live(T&& value) {
     AeParseLiveOptions positional_options;
     positional_options.snapshot = std::forward<T>(value);
+    return AfterEffectsBase::parse_live(positional_options);
+}
+
+inline Json AfterEffectsBase::parse_live(AeLiveSnapshot snapshot, AeParseLiveOptions positional_options) {
+    positional_options.snapshot = snapshot;
     return AfterEffectsBase::parse_live(positional_options);
 }
 

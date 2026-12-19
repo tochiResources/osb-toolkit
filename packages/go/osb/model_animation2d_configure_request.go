@@ -19,6 +19,8 @@ var _ MappedNullable = &Animation2dConfigureRequest{}
 
 // Animation2dConfigureRequest Set a 2D animation's static configuration.
 type Animation2dConfigureRequest struct {
+	// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+	ActiveSpans []ActiveSpan `json:"activeSpans,omitempty"`
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold NullableFloat64 `json:"commandSplitThreshold,omitempty"`
 	// Whether depth-of-field processing is disabled.
@@ -27,8 +29,6 @@ type Animation2dConfigureRequest struct {
 	DofLevel NullableInt32 `json:"dofLevel,omitempty"`
 	// Whether the object is excluded from output.
 	Exclude NullableBool `json:"exclude,omitempty"`
-	// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-	InPoint NullableFloat64 `json:"inPoint,omitempty"`
 	// The osu! layer assignment.
 	Layer NullableOsbLayer `json:"layer,omitempty"`
 	// Whether level-of-detail processing is disabled.
@@ -37,8 +37,6 @@ type Animation2dConfigureRequest struct {
 	LodLevel NullableInt32 `json:"lodLevel,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint NullableFloat64 `json:"outPoint,omitempty"`
 	// The 2D object to update.
 	Object NullableObject2d `json:"object,omitempty"`
 	// The sprite anchor origin.
@@ -62,6 +60,39 @@ func NewAnimation2dConfigureRequest() *Animation2dConfigureRequest {
 func NewAnimation2dConfigureRequestWithDefaults() *Animation2dConfigureRequest {
 	this := Animation2dConfigureRequest{}
 	return &this
+}
+
+// GetActiveSpans returns the ActiveSpans field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Animation2dConfigureRequest) GetActiveSpans() []ActiveSpan {
+	if o == nil {
+		var ret []ActiveSpan
+		return ret
+	}
+	return o.ActiveSpans
+}
+
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Animation2dConfigureRequest) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil || IsNil(o.ActiveSpans) {
+		return nil, false
+	}
+	return o.ActiveSpans, true
+}
+
+// HasActiveSpans returns a boolean if a field has been set.
+func (o *Animation2dConfigureRequest) HasActiveSpans() bool {
+	if o != nil && !IsNil(o.ActiveSpans) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveSpans gets a reference to the given []ActiveSpan and assigns it to the ActiveSpans field.
+func (o *Animation2dConfigureRequest) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetCommandSplitThreshold returns the CommandSplitThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -236,49 +267,6 @@ func (o *Animation2dConfigureRequest) UnsetExclude() {
 	o.Exclude.Unset()
 }
 
-// GetInPoint returns the InPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Animation2dConfigureRequest) GetInPoint() float64 {
-	if o == nil || IsNil(o.InPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.InPoint.Get()
-}
-
-// GetInPointOk returns a tuple with the InPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Animation2dConfigureRequest) GetInPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InPoint.Get(), o.InPoint.IsSet()
-}
-
-// HasInPoint returns a boolean if a field has been set.
-func (o *Animation2dConfigureRequest) HasInPoint() bool {
-	if o != nil && o.InPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInPoint gets a reference to the given NullableFloat64 and assigns it to the InPoint field.
-func (o *Animation2dConfigureRequest) SetInPoint(v float64) {
-	o.InPoint.Set(&v)
-}
-
-// SetInPointNil sets the value for InPoint to be an explicit nil
-func (o *Animation2dConfigureRequest) SetInPointNil() {
-	o.InPoint.Set(nil)
-}
-
-// UnsetInPoint ensures that no value is present for InPoint, not even an explicit nil
-func (o *Animation2dConfigureRequest) UnsetInPoint() {
-	o.InPoint.Unset()
-}
-
 // GetLayer returns the Layer field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Animation2dConfigureRequest) GetLayer() OsbLayer {
 	if o == nil || IsNil(o.Layer.Get()) {
@@ -451,49 +439,6 @@ func (o *Animation2dConfigureRequest) UnsetName() {
 	o.Name.Unset()
 }
 
-// GetOutPoint returns the OutPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Animation2dConfigureRequest) GetOutPoint() float64 {
-	if o == nil || IsNil(o.OutPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OutPoint.Get()
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Animation2dConfigureRequest) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OutPoint.Get(), o.OutPoint.IsSet()
-}
-
-// HasOutPoint returns a boolean if a field has been set.
-func (o *Animation2dConfigureRequest) HasOutPoint() bool {
-	if o != nil && o.OutPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutPoint gets a reference to the given NullableFloat64 and assigns it to the OutPoint field.
-func (o *Animation2dConfigureRequest) SetOutPoint(v float64) {
-	o.OutPoint.Set(&v)
-}
-
-// SetOutPointNil sets the value for OutPoint to be an explicit nil
-func (o *Animation2dConfigureRequest) SetOutPointNil() {
-	o.OutPoint.Set(nil)
-}
-
-// UnsetOutPoint ensures that no value is present for OutPoint, not even an explicit nil
-func (o *Animation2dConfigureRequest) UnsetOutPoint() {
-	o.OutPoint.Unset()
-}
-
 // GetObject returns the Object field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Animation2dConfigureRequest) GetObject() Object2d {
 	if o == nil || IsNil(o.Object.Get()) {
@@ -633,6 +578,9 @@ func (o Animation2dConfigureRequest) MarshalJSON() ([]byte, error) {
 
 func (o Animation2dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.ActiveSpans != nil {
+		toSerialize["activeSpans"] = o.ActiveSpans
+	}
 	if o.CommandSplitThreshold.IsSet() {
 		toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold.Get()
 	}
@@ -645,9 +593,6 @@ func (o Animation2dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	if o.Exclude.IsSet() {
 		toSerialize["exclude"] = o.Exclude.Get()
 	}
-	if o.InPoint.IsSet() {
-		toSerialize["inPoint"] = o.InPoint.Get()
-	}
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
 	}
@@ -659,9 +604,6 @@ func (o Animation2dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
-	}
-	if o.OutPoint.IsSet() {
-		toSerialize["outPoint"] = o.OutPoint.Get()
 	}
 	if o.Object.IsSet() {
 		toSerialize["object"] = o.Object.Get()

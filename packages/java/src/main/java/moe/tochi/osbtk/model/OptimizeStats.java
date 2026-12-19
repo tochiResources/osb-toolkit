@@ -91,6 +91,11 @@ public class OptimizeStats {
   @javax.annotation.Nonnull
   private Integer spritesDeduplicated;
 
+  public static final String SERIALIZED_NAME_SPRITES_INVISIBLE = "spritesInvisible";
+  @SerializedName(SERIALIZED_NAME_SPRITES_INVISIBLE)
+  @javax.annotation.Nonnull
+  private Integer spritesInvisible;
+
   public static final String SERIALIZED_NAME_SPRITES_SORTED = "spritesSorted";
   @SerializedName(SERIALIZED_NAME_SPRITES_SORTED)
   @javax.annotation.Nonnull
@@ -115,10 +120,11 @@ public class OptimizeStats {
    * @param removed the removed value
    * @param split the split value
    * @param spritesDeduplicated the spritesDeduplicated value
+   * @param spritesInvisible the spritesInvisible value
    * @param spritesSorted the spritesSorted value
    * @param triggersFlattened the triggersFlattened value
    */
-  public OptimizeStats(Integer commandsAfter, Integer commandsBefore, Integer deduplicated, Integer loopsFlattened, Integer merged, Integer removed, Integer split, Integer spritesDeduplicated, Integer spritesSorted, Integer triggersFlattened) {
+  public OptimizeStats(Integer commandsAfter, Integer commandsBefore, Integer deduplicated, Integer loopsFlattened, Integer merged, Integer removed, Integer split, Integer spritesDeduplicated, Integer spritesInvisible, Integer spritesSorted, Integer triggersFlattened) {
     this.commandsAfter = java.util.Objects.requireNonNull(commandsAfter, "commandsAfter");
     this.commandsBefore = java.util.Objects.requireNonNull(commandsBefore, "commandsBefore");
     this.deduplicated = java.util.Objects.requireNonNull(deduplicated, "deduplicated");
@@ -127,6 +133,7 @@ public class OptimizeStats {
     this.removed = java.util.Objects.requireNonNull(removed, "removed");
     this.split = java.util.Objects.requireNonNull(split, "split");
     this.spritesDeduplicated = java.util.Objects.requireNonNull(spritesDeduplicated, "spritesDeduplicated");
+    this.spritesInvisible = java.util.Objects.requireNonNull(spritesInvisible, "spritesInvisible");
     this.spritesSorted = java.util.Objects.requireNonNull(spritesSorted, "spritesSorted");
     this.triggersFlattened = java.util.Objects.requireNonNull(triggersFlattened, "triggersFlattened");
   }
@@ -291,6 +298,26 @@ public class OptimizeStats {
   }
 
 
+  public OptimizeStats spritesInvisible(@javax.annotation.Nonnull Integer spritesInvisible) {
+    this.spritesInvisible = spritesInvisible;
+    return this;
+  }
+
+  /**
+   * Sprites removed because they are never drawn.
+   * minimum: 0
+   * @return spritesInvisible
+   */
+  @javax.annotation.Nonnull
+  public Integer getSpritesInvisible() {
+    return spritesInvisible;
+  }
+
+  public void setSpritesInvisible(@javax.annotation.Nonnull Integer spritesInvisible) {
+    this.spritesInvisible = spritesInvisible;
+  }
+
+
   public OptimizeStats spritesSorted(@javax.annotation.Nonnull Integer spritesSorted) {
     this.spritesSorted = spritesSorted;
     return this;
@@ -349,13 +376,14 @@ public class OptimizeStats {
         Objects.equals(this.removed, optimizeStats.removed) &&
         Objects.equals(this.split, optimizeStats.split) &&
         Objects.equals(this.spritesDeduplicated, optimizeStats.spritesDeduplicated) &&
+        Objects.equals(this.spritesInvisible, optimizeStats.spritesInvisible) &&
         Objects.equals(this.spritesSorted, optimizeStats.spritesSorted) &&
         Objects.equals(this.triggersFlattened, optimizeStats.triggersFlattened);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandsAfter, commandsBefore, deduplicated, loopsFlattened, merged, removed, split, spritesDeduplicated, spritesSorted, triggersFlattened);
+    return Objects.hash(commandsAfter, commandsBefore, deduplicated, loopsFlattened, merged, removed, split, spritesDeduplicated, spritesInvisible, spritesSorted, triggersFlattened);
   }
 
   @Override
@@ -370,6 +398,7 @@ public class OptimizeStats {
     sb.append("    removed: ").append(toIndentedString(removed)).append("\n");
     sb.append("    split: ").append(toIndentedString(split)).append("\n");
     sb.append("    spritesDeduplicated: ").append(toIndentedString(spritesDeduplicated)).append("\n");
+    sb.append("    spritesInvisible: ").append(toIndentedString(spritesInvisible)).append("\n");
     sb.append("    spritesSorted: ").append(toIndentedString(spritesSorted)).append("\n");
     sb.append("    triggersFlattened: ").append(toIndentedString(triggersFlattened)).append("\n");
     sb.append("}");
@@ -390,10 +419,10 @@ public class OptimizeStats {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesSorted", "triggersFlattened"));
+    openapiFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesInvisible", "spritesSorted", "triggersFlattened"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesSorted", "triggersFlattened"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("commandsAfter", "commandsBefore", "deduplicated", "loopsFlattened", "merged", "removed", "split", "spritesDeduplicated", "spritesInvisible", "spritesSorted", "triggersFlattened"));
   }
 
   /**

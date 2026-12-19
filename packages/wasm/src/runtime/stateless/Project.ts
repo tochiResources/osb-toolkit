@@ -52,8 +52,8 @@ export class Project {
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      */
-    static snapshot(request: StatelessRequest = {}): Json {
-        return invoke({ ...request, op: 'Project.snapshot' });
+    static snapshotAe(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Project.snapshotAe' });
     }
 
     /**

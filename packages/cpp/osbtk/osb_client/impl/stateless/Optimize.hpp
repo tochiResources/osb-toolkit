@@ -57,4 +57,49 @@ inline Json OptimizeBase::optimize_storyboard(std::string storyboard, std::strin
     return OptimizeBase::optimize_storyboard(positional_options);
 }
 
+inline Json OptimizeBase::reduce_commands(const OptimizeReduceCommandsOptions& options) {
+    return detail::call(configuration(), "Optimize.reduceCommands", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json OptimizeBase::reduce_commands(T&& value) {
+    OptimizeReduceCommandsOptions positional_options;
+    positional_options.storyboard = std::forward<T>(value);
+    return OptimizeBase::reduce_commands(positional_options);
+}
+
+inline Json OptimizeBase::reduce_commands(Storyboard storyboard, OptimizeReduceCommandsOptions positional_options) {
+    positional_options.storyboard = storyboard;
+    return OptimizeBase::reduce_commands(positional_options);
+}
+
+inline Json OptimizeBase::reduce_keyframes(const OptimizeReduceKeyframesOptions& options) {
+    return detail::call(configuration(), "Optimize.reduceKeyframes", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ChannelKeyframe>, T>, int>> inline Json OptimizeBase::reduce_keyframes(T&& value) {
+    OptimizeReduceKeyframesOptions positional_options;
+    positional_options.keyframes = std::forward<T>(value);
+    return OptimizeBase::reduce_keyframes(positional_options);
+}
+
+inline Json OptimizeBase::reduce_keyframes(std::vector<ChannelKeyframe> keyframes, OptimizeReduceKeyframesOptions positional_options) {
+    positional_options.keyframes = keyframes;
+    return OptimizeBase::reduce_keyframes(positional_options);
+}
+
+inline Json OptimizeBase::smooth_keyframes(const OptimizeSmoothKeyframesOptions& options) {
+    return detail::call(configuration(), "Optimize.smoothKeyframes", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ChannelKeyframe>, T>, int>> inline Json OptimizeBase::smooth_keyframes(T&& value) {
+    OptimizeSmoothKeyframesOptions positional_options;
+    positional_options.keyframes = std::forward<T>(value);
+    return OptimizeBase::smooth_keyframes(positional_options);
+}
+
+inline Json OptimizeBase::smooth_keyframes(std::vector<ChannelKeyframe> keyframes, OptimizeSmoothKeyframesOptions positional_options) {
+    positional_options.keyframes = keyframes;
+    return OptimizeBase::smooth_keyframes(positional_options);
+}
+
 } // namespace osbtk::osb_client::detail

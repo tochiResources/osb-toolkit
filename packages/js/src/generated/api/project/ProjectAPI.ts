@@ -131,7 +131,7 @@ export interface ApiProjectAPISetExtensionRequest {
     projectSetExtensionRequest: ProjectSetExtensionRequest;
 }
 
-export interface ApiProjectAPISnapshotRequest {
+export interface ApiProjectAPISnapshotAeRequest {
     /**
      * 
      */
@@ -459,13 +459,13 @@ export class ProjectAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for snapshot without sending the request
+     * Creates request options for snapshotAe without sending the request
      */
-    protected async _snapshotRequestOpts(requestParameters: ApiProjectAPISnapshotRequest): Promise<runtime.RequestOpts> {
+    protected async _snapshotAeRequestOpts(requestParameters: ApiProjectAPISnapshotAeRequest): Promise<runtime.RequestOpts> {
         if (requestParameters['projectFolderRequest'] == null) {
             throw new runtime.RequiredError(
                 'projectFolderRequest',
-                'Required parameter "projectFolderRequest" was null or undefined when calling snapshot().'
+                'Required parameter "projectFolderRequest" was null or undefined when calling snapshotAe().'
             );
         }
 
@@ -476,7 +476,7 @@ export class ProjectAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Project.snapshot`;
+        let urlPath = `/bridge/Project.snapshotAe`;
 
         return {
             path: urlPath,
@@ -491,8 +491,8 @@ export class ProjectAPI extends runtime.BaseAPI {
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
      */
-    protected async _snapshotRaw(requestParameters: ApiProjectAPISnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeLiveSnapshot>> {
-        const requestOptions = await this._snapshotRequestOpts(requestParameters);
+    protected async _snapshotAeRaw(requestParameters: ApiProjectAPISnapshotAeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeLiveSnapshot>> {
+        const requestOptions = await this._snapshotAeRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => AeLiveSnapshotFromJSON(jsonValue));
@@ -502,8 +502,8 @@ export class ProjectAPI extends runtime.BaseAPI {
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
      */
-    async snapshot(projectFolderRequest: ProjectFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeLiveSnapshot> {
-        const response = await this._snapshotRaw({ projectFolderRequest: projectFolderRequest }, initOverrides);
+    async snapshotAe(projectFolderRequest: ProjectFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeLiveSnapshot> {
+        const response = await this._snapshotAeRaw({ projectFolderRequest: projectFolderRequest }, initOverrides);
         return await response.value();
     }
 

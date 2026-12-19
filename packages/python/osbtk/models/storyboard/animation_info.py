@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.animation_meta import AnimationMeta
 from osbtk.models.color.color4 import Color4
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -33,7 +34,7 @@ class AnimationInfo(SpriteInfo):
     """
     A sprite's initial state and metadata for an animation sprite.
     """ # noqa: E501
-    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "inPoint", "index", "layer", "loopCount", "name", "opacity", "origin", "outPoint", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +77,12 @@ class AnimationInfo(SpriteInfo):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of animation
         if self.animation:
             _dict['animation'] = self.animation.to_dict()
@@ -105,6 +112,7 @@ class AnimationInfo(SpriteInfo):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "additive": obj.get("additive"),
             "animation": AnimationMeta.from_dict(obj["animation"]) if obj.get("animation") is not None else None,
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
@@ -113,14 +121,12 @@ class AnimationInfo(SpriteInfo):
             "exclude": obj.get("exclude"),
             "flipH": obj.get("flipH"),
             "flipV": obj.get("flipV"),
-            "inPoint": obj.get("inPoint"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "layer": obj.get("layer"),
             "loopCount": obj.get("loopCount"),
             "name": obj.get("name"),
             "opacity": obj.get("opacity"),
             "origin": obj.get("origin"),
-            "outPoint": obj.get("outPoint"),
             "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": obj.get("rotation"),
             "scale": Vector2.from_dict(obj["scale"]) if obj.get("scale") is not None else None,

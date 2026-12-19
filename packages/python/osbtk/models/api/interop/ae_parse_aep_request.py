@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +30,9 @@ class AeParseAepRequest(BaseModel):
     `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
     """ # noqa: E501
     bytes: Optional[List[Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="The `.aep` file bytes.")
+    options: Optional[AeParseOptions] = Field(default=None, description="How keyframes are parsed (custom easing intensity, ...).")
     path: Optional[StrictStr] = Field(default=None, description="The `.aep` file path (used when `bytes` is empty).")
-    __properties: ClassVar[List[str]] = ["bytes", "path"]
+    __properties: ClassVar[List[str]] = ["bytes", "options", "path"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,14 @@ class AeParseAepRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of options
+        if self.options:
+            _dict['options'] = self.options.to_dict()
+        # set to None if options (nullable) is None
+        # and model_fields_set contains the field
+        if self.options is None and "options" in self.model_fields_set:
+            _dict['options'] = None
+
         # set to None if path (nullable) is None
         # and model_fields_set contains the field
         if self.path is None and "path" in self.model_fields_set:
@@ -89,6 +99,7 @@ class AeParseAepRequest(BaseModel):
 
         _obj = cls.model_validate({
             "bytes": obj.get("bytes"),
+            "options": AeParseOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "path": obj.get("path")
         })
         return _obj

@@ -115,7 +115,7 @@ public class ImportPlanOptions {
   }
 
   /**
-   * The composition (base) name; &#x60;AeToOsb Import&#x60; by default.
+   * The composition (base) name; &#x60;Storyboard Import&#x60; by default.
    * @return composition
    */
   @javax.annotation.Nullable

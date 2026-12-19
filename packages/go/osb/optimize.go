@@ -353,3 +353,336 @@ func (a *OptimizeService) optimizeStoryboardExecute(r OptimizeAPIOptimizeStorybo
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
+
+type OptimizeAPIReduceCommandsRequest struct {
+	ctx                           context.Context
+	ApiService                    *OptimizeService
+	optimizeReduceCommandsRequest *OptimizeReduceCommandsRequest
+}
+
+func (r OptimizeAPIReduceCommandsRequest) OptimizeReduceCommandsRequest(optimizeReduceCommandsRequest OptimizeReduceCommandsRequest) OptimizeAPIReduceCommandsRequest {
+	r.optimizeReduceCommandsRequest = &optimizeReduceCommandsRequest
+	return r
+}
+
+func (r OptimizeAPIReduceCommandsRequest) Execute() (*OptimizeReduceCommandsResult, *http.Response, error) {
+	return r.ApiService.reduceCommandsExecute(r)
+}
+
+/*
+ReduceCommands Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+
+Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return OptimizeAPIReduceCommandsRequest
+*/
+func (a *OptimizeService) ReduceCommands(ctx context.Context) OptimizeAPIReduceCommandsRequest {
+	return OptimizeAPIReduceCommandsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OptimizeReduceCommandsResult
+func (a *OptimizeService) reduceCommandsExecute(r OptimizeAPIReduceCommandsRequest) (*OptimizeReduceCommandsResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OptimizeReduceCommandsResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeService.ReduceCommands")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Optimize.reduceCommands"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.optimizeReduceCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("optimizeReduceCommandsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.optimizeReduceCommandsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OptimizeAPIReduceKeyframesRequest struct {
+	ctx                            context.Context
+	ApiService                     *OptimizeService
+	optimizeReduceKeyframesRequest *OptimizeReduceKeyframesRequest
+}
+
+func (r OptimizeAPIReduceKeyframesRequest) OptimizeReduceKeyframesRequest(optimizeReduceKeyframesRequest OptimizeReduceKeyframesRequest) OptimizeAPIReduceKeyframesRequest {
+	r.optimizeReduceKeyframesRequest = &optimizeReduceKeyframesRequest
+	return r
+}
+
+func (r OptimizeAPIReduceKeyframesRequest) Execute() (*KeyframesResult, *http.Response, error) {
+	return r.ApiService.reduceKeyframesExecute(r)
+}
+
+/*
+ReduceKeyframes Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+
+Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return OptimizeAPIReduceKeyframesRequest
+*/
+func (a *OptimizeService) ReduceKeyframes(ctx context.Context) OptimizeAPIReduceKeyframesRequest {
+	return OptimizeAPIReduceKeyframesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return KeyframesResult
+func (a *OptimizeService) reduceKeyframesExecute(r OptimizeAPIReduceKeyframesRequest) (*KeyframesResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *KeyframesResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeService.ReduceKeyframes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Optimize.reduceKeyframes"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.optimizeReduceKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("optimizeReduceKeyframesRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.optimizeReduceKeyframesRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OptimizeAPISmoothKeyframesRequest struct {
+	ctx                            context.Context
+	ApiService                     *OptimizeService
+	optimizeSmoothKeyframesRequest *OptimizeSmoothKeyframesRequest
+}
+
+func (r OptimizeAPISmoothKeyframesRequest) OptimizeSmoothKeyframesRequest(optimizeSmoothKeyframesRequest OptimizeSmoothKeyframesRequest) OptimizeAPISmoothKeyframesRequest {
+	r.optimizeSmoothKeyframesRequest = &optimizeSmoothKeyframesRequest
+	return r
+}
+
+func (r OptimizeAPISmoothKeyframesRequest) Execute() (*KeyframesResult, *http.Response, error) {
+	return r.ApiService.smoothKeyframesExecute(r)
+}
+
+/*
+SmoothKeyframes Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+
+Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return OptimizeAPISmoothKeyframesRequest
+*/
+func (a *OptimizeService) SmoothKeyframes(ctx context.Context) OptimizeAPISmoothKeyframesRequest {
+	return OptimizeAPISmoothKeyframesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return KeyframesResult
+func (a *OptimizeService) smoothKeyframesExecute(r OptimizeAPISmoothKeyframesRequest) (*KeyframesResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *KeyframesResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OptimizeService.SmoothKeyframes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Optimize.smoothKeyframes"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.optimizeSmoothKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("optimizeSmoothKeyframesRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.optimizeSmoothKeyframesRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}

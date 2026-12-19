@@ -22,7 +22,7 @@ pub struct ImportPlanOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub audio_path: Option<Option<String>>,
-    /// The composition (base) name; `AeToOsb Import` by default.
+    /// The composition (base) name; `Storyboard Import` by default.
     #[serde(
         rename = "composition",
         default,

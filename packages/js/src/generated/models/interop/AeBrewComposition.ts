@@ -14,7 +14,7 @@
 
 import { mapValues } from '../../runtime';
 /**
- * A composition the AeBrew entry selects through the AeToOsb data API.
+ * A composition the AeBrew entry selects through AeBrew's composition data API.
  * @export
  * @interface AeBrewComposition
  */

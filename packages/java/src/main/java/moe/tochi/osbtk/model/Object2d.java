@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Line2d;
 import moe.tochi.osbtk.model.Mesh2d;
 import moe.tochi.osbtk.model.Node2d;
@@ -62,6 +63,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Object2d {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nullable
+  private List<ActiveSpan> activeSpans = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_CHILDREN = "children";
   @SerializedName(SERIALIZED_NAME_CHILDREN)
   @javax.annotation.Nullable
@@ -71,11 +77,6 @@ public class Object2d {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private Long id;
-
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nullable
-  private Double inPoint;
 
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
@@ -117,11 +118,6 @@ public class Object2d {
   @javax.annotation.Nullable
   private String name;
 
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
-
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
   @javax.annotation.Nullable
@@ -153,6 +149,33 @@ public class Object2d {
     this.id = id;
     this.index = index;
   }
+
+  public Object2d activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public Object2d addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+   * @return activeSpans
+   */
+  @javax.annotation.Nullable
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public Object2d children(@javax.annotation.Nullable List<Node2d> children) {
     this.children = children;
@@ -191,25 +214,6 @@ public class Object2d {
     return id;
   }
 
-
-
-  public Object2d inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The in point (ms): the object&#39;s sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-   * @return inPoint
-   */
-  @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-  }
 
 
   /**
@@ -357,25 +361,6 @@ public class Object2d {
   }
 
 
-  public Object2d outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms): the object&#39;s sprites end exactly there.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-  }
-
-
   public Object2d sprite(@javax.annotation.Nullable Sprite2d sprite) {
     this.sprite = sprite;
     return this;
@@ -462,9 +447,9 @@ public class Object2d {
       return false;
     }
     Object2d object2d = (Object2d) o;
-    return Objects.equals(this.children, object2d.children) &&
+    return Objects.equals(this.activeSpans, object2d.activeSpans) &&
+        Objects.equals(this.children, object2d.children) &&
         Objects.equals(this.id, object2d.id) &&
-        Objects.equals(this.inPoint, object2d.inPoint) &&
         Objects.equals(this.index, object2d.index) &&
         Objects.equals(this.inheritsColor, object2d.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, object2d.inheritsOpacity) &&
@@ -473,7 +458,6 @@ public class Object2d {
         Objects.equals(this.line, object2d.line) &&
         Objects.equals(this.mesh, object2d.mesh) &&
         Objects.equals(this.name, object2d.name) &&
-        Objects.equals(this.outPoint, object2d.outPoint) &&
         Objects.equals(this.sprite, object2d.sprite) &&
         Objects.equals(this.timeline, object2d.timeline) &&
         Objects.equals(this.transform, object2d.transform) &&
@@ -486,7 +470,7 @@ public class Object2d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, id, inPoint, index, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, outPoint, sprite, timeline, transform, triangle);
+    return Objects.hash(activeSpans, children, id, index, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, sprite, timeline, transform, triangle);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -500,9 +484,9 @@ public class Object2d {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Object2d {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    children: ").append(toIndentedString(children)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
@@ -511,7 +495,6 @@ public class Object2d {
     sb.append("    line: ").append(toIndentedString(line)).append("\n");
     sb.append("    mesh: ").append(toIndentedString(mesh)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    transform: ").append(toIndentedString(transform)).append("\n");
@@ -534,7 +517,7 @@ public class Object2d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "id", "inPoint", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "outPoint", "sprite", "timeline", "transform", "triangle"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "children", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
@@ -568,6 +551,20 @@ public class Object2d {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
       if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
         JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
         if (jsonArraychildren != null) {

@@ -28,7 +28,7 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class AeBrewComposition(BaseModel):
     """
-    A composition the AeBrew entry selects through the AeToOsb data API.
+    A composition the AeBrew entry selects through AeBrew's composition data API.
     """ # noqa: E501
     id: StrictInt = Field(description="The composition id.")
     name: StrictStr = Field(description="The composition name.")

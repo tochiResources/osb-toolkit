@@ -41,7 +41,7 @@ type _CubicBezierEasing CubicBezierEasing
 // will change when the set of required properties is changed
 func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intensity ...float64) *CubicBezierEasing {
 	this := CubicBezierEasing{}
-	value := 2.0
+	value := 1.0
 	if len(intensity) > 0 {
 		value = intensity[0]
 	}
@@ -58,7 +58,7 @@ func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intens
 // but it doesn't guarantee that properties required by API are set
 func NewCubicBezierEasingWithDefaults() *CubicBezierEasing {
 	this := CubicBezierEasing{}
-	var intensity float64 = 2
+	var intensity float64 = 1
 	this.Intensity = &intensity
 	return &this
 }

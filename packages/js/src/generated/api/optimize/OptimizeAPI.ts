@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type KeyframesResult,
+    KeyframesResultFromJSON,
+    KeyframesResultToJSON,
+} from '../../models/api/optimize/KeyframesResult';
+import {
     type OptimizeOsuRequest,
     OptimizeOsuRequestFromJSON,
     OptimizeOsuRequestToJSON,
@@ -24,6 +29,21 @@ import {
     OptimizeOsuResultToJSON,
 } from '../../models/api/optimize/OptimizeOsuResult';
 import {
+    type OptimizeReduceCommandsRequest,
+    OptimizeReduceCommandsRequestFromJSON,
+    OptimizeReduceCommandsRequestToJSON,
+} from '../../models/api/optimize/OptimizeReduceCommandsRequest';
+import {
+    type OptimizeReduceCommandsResult,
+    OptimizeReduceCommandsResultFromJSON,
+    OptimizeReduceCommandsResultToJSON,
+} from '../../models/api/optimize/OptimizeReduceCommandsResult';
+import {
+    type OptimizeReduceKeyframesRequest,
+    OptimizeReduceKeyframesRequestFromJSON,
+    OptimizeReduceKeyframesRequestToJSON,
+} from '../../models/api/optimize/OptimizeReduceKeyframesRequest';
+import {
     type OptimizeRequest,
     OptimizeRequestFromJSON,
     OptimizeRequestToJSON,
@@ -33,6 +53,11 @@ import {
     OptimizeResultFromJSON,
     OptimizeResultToJSON,
 } from '../../models/api/optimize/OptimizeResult';
+import {
+    type OptimizeSmoothKeyframesRequest,
+    OptimizeSmoothKeyframesRequestFromJSON,
+    OptimizeSmoothKeyframesRequestToJSON,
+} from '../../models/api/optimize/OptimizeSmoothKeyframesRequest';
 import {
     type OptimizeStoryboardRequest,
     OptimizeStoryboardRequestFromJSON,
@@ -58,6 +83,27 @@ export interface ApiOptimizeAPIOptimizeStoryboardOperationRequest {
      * 
      */
     optimizeStoryboardRequest: OptimizeStoryboardRequest;
+}
+
+export interface ApiOptimizeAPIReduceCommandsRequest {
+    /**
+     * 
+     */
+    optimizeReduceCommandsRequest: OptimizeReduceCommandsRequest;
+}
+
+export interface ApiOptimizeAPIReduceKeyframesRequest {
+    /**
+     * 
+     */
+    optimizeReduceKeyframesRequest: OptimizeReduceKeyframesRequest;
+}
+
+export interface ApiOptimizeAPISmoothKeyframesRequest {
+    /**
+     * 
+     */
+    optimizeSmoothKeyframesRequest: OptimizeSmoothKeyframesRequest;
 }
 
 /**
@@ -209,6 +255,153 @@ export class OptimizeAPI extends runtime.BaseAPI {
      */
     async optimizeStoryboard(optimizeStoryboardRequest: OptimizeStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeStoryboardRaw({ optimizeStoryboardRequest: optimizeStoryboardRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reduceCommands without sending the request
+     */
+    protected async _reduceCommandsRequestOpts(requestParameters: ApiOptimizeAPIReduceCommandsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['optimizeReduceCommandsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'optimizeReduceCommandsRequest',
+                'Required parameter "optimizeReduceCommandsRequest" was null or undefined when calling reduceCommands().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.reduceCommands`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OptimizeReduceCommandsRequestToJSON(requestParameters['optimizeReduceCommandsRequest']),
+        };
+    }
+
+    /**
+     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     */
+    protected async _reduceCommandsRaw(requestParameters: ApiOptimizeAPIReduceCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeReduceCommandsResult>> {
+        const requestOptions = await this._reduceCommandsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeReduceCommandsResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     */
+    async reduceCommands(optimizeReduceCommandsRequest: OptimizeReduceCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeReduceCommandsResult> {
+        const response = await this._reduceCommandsRaw({ optimizeReduceCommandsRequest: optimizeReduceCommandsRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for reduceKeyframes without sending the request
+     */
+    protected async _reduceKeyframesRequestOpts(requestParameters: ApiOptimizeAPIReduceKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['optimizeReduceKeyframesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'optimizeReduceKeyframesRequest',
+                'Required parameter "optimizeReduceKeyframesRequest" was null or undefined when calling reduceKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.reduceKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OptimizeReduceKeyframesRequestToJSON(requestParameters['optimizeReduceKeyframesRequest']),
+        };
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     */
+    protected async _reduceKeyframesRaw(requestParameters: ApiOptimizeAPIReduceKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KeyframesResult>> {
+        const requestOptions = await this._reduceKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => KeyframesResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     */
+    async reduceKeyframes(optimizeReduceKeyframesRequest: OptimizeReduceKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KeyframesResult> {
+        const response = await this._reduceKeyframesRaw({ optimizeReduceKeyframesRequest: optimizeReduceKeyframesRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for smoothKeyframes without sending the request
+     */
+    protected async _smoothKeyframesRequestOpts(requestParameters: ApiOptimizeAPISmoothKeyframesRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['optimizeSmoothKeyframesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'optimizeSmoothKeyframesRequest',
+                'Required parameter "optimizeSmoothKeyframesRequest" was null or undefined when calling smoothKeyframes().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Optimize.smoothKeyframes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: OptimizeSmoothKeyframesRequestToJSON(requestParameters['optimizeSmoothKeyframesRequest']),
+        };
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     */
+    protected async _smoothKeyframesRaw(requestParameters: ApiOptimizeAPISmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KeyframesResult>> {
+        const requestOptions = await this._smoothKeyframesRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => KeyframesResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     */
+    async smoothKeyframes(optimizeSmoothKeyframesRequest: OptimizeSmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KeyframesResult> {
+        const response = await this._smoothKeyframesRaw({ optimizeSmoothKeyframesRequest: optimizeSmoothKeyframesRequest }, initOverrides);
         return await response.value();
     }
 

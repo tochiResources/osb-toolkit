@@ -1688,7 +1688,7 @@ class ProjectAPI:
 
 
     @validate_call
-    def snapshot(
+    def snapshot_ae(
         self,
         project_folder_request: ProjectFolderRequest,
         _request_timeout: Union[
@@ -1732,7 +1732,7 @@ class ProjectAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._snapshot_serialize(
+        _param = self._snapshot_ae_serialize(
             project_folder_request=project_folder_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1755,7 +1755,7 @@ class ProjectAPI:
 
 
     @validate_call
-    def _snapshot_with_http_info(
+    def _snapshot_ae_with_http_info(
         self,
         project_folder_request: ProjectFolderRequest,
         _request_timeout: Union[
@@ -1799,7 +1799,7 @@ class ProjectAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._snapshot_serialize(
+        _param = self._snapshot_ae_serialize(
             project_folder_request=project_folder_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1822,7 +1822,7 @@ class ProjectAPI:
 
 
     @validate_call
-    def _snapshot_without_preload_content(
+    def _snapshot_ae_without_preload_content(
         self,
         project_folder_request: ProjectFolderRequest,
         _request_timeout: Union[
@@ -1866,7 +1866,7 @@ class ProjectAPI:
         :return: Returns the result object.
         """ # noqa: E501
 
-        _param = self._snapshot_serialize(
+        _param = self._snapshot_ae_serialize(
             project_folder_request=project_folder_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1884,7 +1884,7 @@ class ProjectAPI:
         return response_data.response
 
 
-    def _snapshot_serialize(
+    def _snapshot_ae_serialize(
         self,
         project_folder_request,
         _request_auth,
@@ -1944,7 +1944,7 @@ class ProjectAPI:
 
         return self.api_client.param_serialize(
             method='POST',
-            resource_path='/bridge/Project.snapshot',
+            resource_path='/bridge/Project.snapshotAe',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

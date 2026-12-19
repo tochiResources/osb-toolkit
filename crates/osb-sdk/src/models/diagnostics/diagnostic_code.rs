@@ -29,6 +29,24 @@ pub enum DiagnosticCode {
     OsbCommandOverlap,
     #[serde(rename = "osb.command.split_recommended")]
     OsbCommandSplitRecommended,
+    #[serde(rename = "osb.command.scale_conflict")]
+    OsbCommandScaleConflict,
+    #[serde(rename = "osb.command.move_conflict")]
+    OsbCommandMoveConflict,
+    #[serde(rename = "osb.sprite.invisible")]
+    OsbSpriteInvisible,
+    #[serde(rename = "osb.frame.sprites")]
+    OsbFrameSprites,
+    #[serde(rename = "osb.frame.batches")]
+    OsbFrameBatches,
+    #[serde(rename = "osb.frame.commands")]
+    OsbFrameCommands,
+    #[serde(rename = "osb.frame.hidden_commands")]
+    OsbFrameHiddenCommands,
+    #[serde(rename = "osb.frame.screen_fill")]
+    OsbFrameScreenFill,
+    #[serde(rename = "osb.frame.texture_memory")]
+    OsbFrameTextureMemory,
     #[serde(rename = "osb.layer.empty")]
     OsbLayerEmpty,
     #[serde(rename = "osb.loop.invalid_count")]
@@ -67,6 +85,15 @@ impl std::fmt::Display for DiagnosticCode {
             Self::OsbCommandDuplicate => write!(f, "osb.command.duplicate"),
             Self::OsbCommandOverlap => write!(f, "osb.command.overlap"),
             Self::OsbCommandSplitRecommended => write!(f, "osb.command.split_recommended"),
+            Self::OsbCommandScaleConflict => write!(f, "osb.command.scale_conflict"),
+            Self::OsbCommandMoveConflict => write!(f, "osb.command.move_conflict"),
+            Self::OsbSpriteInvisible => write!(f, "osb.sprite.invisible"),
+            Self::OsbFrameSprites => write!(f, "osb.frame.sprites"),
+            Self::OsbFrameBatches => write!(f, "osb.frame.batches"),
+            Self::OsbFrameCommands => write!(f, "osb.frame.commands"),
+            Self::OsbFrameHiddenCommands => write!(f, "osb.frame.hidden_commands"),
+            Self::OsbFrameScreenFill => write!(f, "osb.frame.screen_fill"),
+            Self::OsbFrameTextureMemory => write!(f, "osb.frame.texture_memory"),
             Self::OsbLayerEmpty => write!(f, "osb.layer.empty"),
             Self::OsbLoopInvalidCount => write!(f, "osb.loop.invalid_count"),
             Self::OsbLoopEmpty => write!(f, "osb.loop.empty"),

@@ -34,6 +34,13 @@ import {
     Transform2dToJSON,
     Transform2dToJSONTyped,
 } from './Transform2d';
+import type { ActiveSpan } from './ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from './ActiveSpan';
 import type { Mesh2d } from './Mesh2d';
 import {
     Mesh2dFromJSON,
@@ -77,6 +84,13 @@ import {
  */
 export interface Object2d {
     /**
+     * The in/out point pairs the object is active in: its sprites start and
+     * end exactly at each resolved span, one sprite per span, like an After
+     * Effects layer (commands are clipped and the state there is held).
+     * Children inherit them.
+     */
+    activeSpans?: Array<ActiveSpan>;
+    /**
      * Child nodes.
      */
     children?: Array<Node2d>;
@@ -86,12 +100,6 @@ export interface Object2d {
      * read the stored object, so the value never needs refreshing.
      */
     readonly id?: number | null;
-    /**
-     * The in point (ms): the object's sprites start exactly there, like an After
-     * Effects layer (commands are clipped and the state there is held).
-     * Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The node's zero-based index among its parent's children (`0` for a root node).
      */
@@ -124,10 +132,6 @@ export interface Object2d {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): the object's sprites end exactly there.
-     */
-    outPoint?: number | null;
     /**
      * A sprite leaf; absent for a group node.
      */
@@ -172,9 +176,9 @@ export function Object2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     }
     return {
         
+        'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
@@ -183,7 +187,6 @@ export function Object2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
         'line': json['line'] === undefined ? undefined : json['line'] === null ? null : Line2dFromJSON(json['line']),
         'mesh': json['mesh'] === undefined ? undefined : json['mesh'] === null ? null : Mesh2dFromJSON(json['mesh']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dFromJSON(json['sprite']),
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dFromJSON(json['timeline']),
         'transform': json['transform'] === undefined ? undefined : json['transform'] === null ? null : Transform2dFromJSON(json['transform']),
@@ -210,8 +213,8 @@ export function Object2dToJSONTyped(value?: Object2d | null, ignoreDiscriminator
         'id': value['id'] === undefined ? undefined : value['id'] === null ? null : value['id'],
         'index': value['index'],
         
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
-        'inPoint': value['inPoint'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],
@@ -219,7 +222,6 @@ export function Object2dToJSONTyped(value?: Object2d | null, ignoreDiscriminator
         'line': Line2dToJSON(value['line']),
         'mesh': Mesh2dToJSON(value['mesh']),
         'name': value['name'],
-        'outPoint': value['outPoint'],
         'sprite': Sprite2dToJSON(value['sprite']),
         'timeline': TransformTimeline2dToJSON(value['timeline']),
         'transform': Transform2dToJSON(value['transform']),

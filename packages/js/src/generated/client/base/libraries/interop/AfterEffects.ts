@@ -1,6 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { AfterEffectsAPI } from '../../../../api/interop/AfterEffectsAPI';
 import type { AeLiveSnapshot } from '../../../../models/interop/AeLiveSnapshot';
+import type { AeParseOptions } from '../../../../models/interop/AeParseOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions } from '../../../options';
 import { isAeParseAepOptions, isAeParseAepxOptions, isAeParseLiveOptions } from '../../../options';
@@ -37,7 +38,7 @@ export abstract class AfterEffects {
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
      * @param bytes The `.aep` file bytes.
-     * @param options The remaining options (`path`).
+     * @param options The remaining options (`options`, `path`).
      *
      * @returns The project
      */
@@ -82,20 +83,20 @@ export abstract class AfterEffects {
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
-     * @param path The `.aepx` file path (used when `text` is absent).
+     * @param options How keyframes are parsed (custom easing intensity, ...).
      *
      * @returns The project
      */
-    static async parseAepx(path: string | null): Promise<AeProject>;
+    static async parseAepx(options: AeParseOptions | null): Promise<AeProject>;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
-     * @param path The `.aepx` file path (used when `text` is absent).
-     * @param options The remaining options (`text`).
+     * @param options How keyframes are parsed (custom easing intensity, ...).
+     * @param moreOptions The remaining options (`path`, `text`).
      *
      * @returns The project
      */
-    static async parseAepx(path: string | null, options?: Omit<AeParseAepxOptions, 'path'>): Promise<AeProject>;
+    static async parseAepx(options: AeParseOptions | null, moreOptions?: Omit<AeParseAepxOptions, 'options'>): Promise<AeProject>;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
@@ -118,9 +119,9 @@ export abstract class AfterEffects {
             : args.length === 0
             ? ({  } as AeParseAepxOptions)
             : args.length === 1
-            ? ({ path: args[0] } as AeParseAepxOptions)
+            ? ({ options: args[0] } as AeParseAepxOptions)
             : args.length === 2
-            ? ({ ...(args[1] as object | undefined), path: args[0] } as AeParseAepxOptions)
+            ? ({ ...(args[1] as object | undefined), options: args[0] } as AeParseAepxOptions)
             : (() => {
                   throw new TypeError(`parseAepx: unsupported arguments`);
               })();
@@ -128,15 +129,24 @@ export abstract class AfterEffects {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
-     * @param snapshot The rows (from `Project.snapshot`, or aetoosb's live store).
+     * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
      *
      * @returns The project
      */
     static async parseLive(snapshot: AeLiveSnapshot): Promise<AeProject>;
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     *
+     * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
+     * @param options The remaining options (`options`).
+     *
+     * @returns The project
+     */
+    static async parseLive(snapshot: AeLiveSnapshot, options?: Omit<AeParseLiveOptions, 'snapshot'>): Promise<AeProject>;
+    /**
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param options `AfterEffects.parseLive`: the live-extraction rows of a project database.
      *
@@ -144,7 +154,7 @@ export abstract class AfterEffects {
      */
     static async parseLive(options: AeParseLiveOptions): Promise<AeProject>;
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param options `AfterEffects.parseLive`: the live-extraction rows of a project database.
      *
@@ -156,6 +166,8 @@ export abstract class AfterEffects {
             ? args[0]
             : args.length === 1
             ? ({ snapshot: args[0] } as AeParseLiveOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), snapshot: args[0] } as AeParseLiveOptions)
             : (() => {
                   throw new TypeError(`parseLive: unsupported arguments`);
               })();

@@ -35,6 +35,8 @@ public enum SamplingAlgorithm {
   
   VISVALINGAM("Visvalingam"),
   
+  OPTIMAL("Optimal"),
+  
   EASING_FIT("EasingFit");
 
   private String value;

@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Triangle2dAPI } from '../../../api/storyboard/Triangle2dAPI';
 import { Triangle2d as Triangle2dBase } from '../../base/runtime/storyboard/Triangle2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';

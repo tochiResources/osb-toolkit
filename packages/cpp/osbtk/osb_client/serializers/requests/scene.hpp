@@ -15,17 +15,16 @@ inline std::string request_json(const Camera2dConfigureOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
-    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
-    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -77,17 +76,16 @@ inline std::string request_json(const Camera3dConfigureOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
-    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
-    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
@@ -199,16 +197,15 @@ inline std::string request_json(const Scene2dConfigureOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
-    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -247,16 +244,15 @@ inline std::string request_json(const Scene3dConfigureOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
-    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }

@@ -687,31 +687,31 @@ func (a *ProjectService) setExtensionExecute(r ProjectAPISetExtensionRequest) (*
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ProjectAPISnapshotRequest struct {
+type ProjectAPISnapshotAeRequest struct {
 	ctx                  context.Context
 	ApiService           *ProjectService
 	projectFolderRequest *ProjectFolderRequest
 }
 
-func (r ProjectAPISnapshotRequest) ProjectFolderRequest(projectFolderRequest ProjectFolderRequest) ProjectAPISnapshotRequest {
+func (r ProjectAPISnapshotAeRequest) ProjectFolderRequest(projectFolderRequest ProjectFolderRequest) ProjectAPISnapshotAeRequest {
 	r.projectFolderRequest = &projectFolderRequest
 	return r
 }
 
-func (r ProjectAPISnapshotRequest) Execute() (*AeLiveSnapshot, *http.Response, error) {
-	return r.ApiService.snapshotExecute(r)
+func (r ProjectAPISnapshotAeRequest) Execute() (*AeLiveSnapshot, *http.Response, error) {
+	return r.ApiService.snapshotAeExecute(r)
 }
 
 /*
-Snapshot Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
+SnapshotAe Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
 Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ProjectAPISnapshotRequest
+	@return ProjectAPISnapshotAeRequest
 */
-func (a *ProjectService) Snapshot(ctx context.Context) ProjectAPISnapshotRequest {
-	return ProjectAPISnapshotRequest{
+func (a *ProjectService) SnapshotAe(ctx context.Context) ProjectAPISnapshotAeRequest {
+	return ProjectAPISnapshotAeRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -720,7 +720,7 @@ func (a *ProjectService) Snapshot(ctx context.Context) ProjectAPISnapshotRequest
 // Execute executes the request
 //
 //	@return AeLiveSnapshot
-func (a *ProjectService) snapshotExecute(r ProjectAPISnapshotRequest) (*AeLiveSnapshot, *http.Response, error) {
+func (a *ProjectService) snapshotAeExecute(r ProjectAPISnapshotAeRequest) (*AeLiveSnapshot, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
@@ -728,12 +728,12 @@ func (a *ProjectService) snapshotExecute(r ProjectAPISnapshotRequest) (*AeLiveSn
 		localVarReturnValue *AeLiveSnapshot
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProjectService.Snapshot")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProjectService.SnapshotAe")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Project.snapshot"
+	localVarPath := localBasePath + "/bridge/Project.snapshotAe"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

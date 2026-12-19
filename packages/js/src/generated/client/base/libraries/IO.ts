@@ -2,7 +2,6 @@ import type { Configuration } from '../../../runtime';
 import { IOAPI } from '../../../api/io/IOAPI';
 import type { Beatmap } from '../../../models/beatmap/Beatmap';
 import type { ExportOsuResult } from '../../../models/api/io/ExportOsuResult';
-import type { ExportSettings } from '../../../models/io/ExportSettings';
 import type { IoListResult } from '../../../models/api/io/IoListResult';
 import type { IoReadResult } from '../../../models/api/io/IoReadResult';
 import type { IoWriteResult } from '../../../models/api/io/IoWriteResult';

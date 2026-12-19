@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeParseOptions } from '../../interop/AeParseOptions';
+import {
+    AeParseOptionsFromJSON,
+    AeParseOptionsFromJSONTyped,
+    AeParseOptionsToJSON,
+    AeParseOptionsToJSONTyped,
+} from '../../interop/AeParseOptions';
 import type { AeLiveSnapshot } from '../../interop/AeLiveSnapshot';
 import {
     AeLiveSnapshotFromJSON,
@@ -28,7 +35,11 @@ import {
  */
 export interface AeParseLiveRequest {
     /**
-     * The rows (from `Project.snapshot`, or aetoosb's live store).
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
+    /**
+     * The rows (from `Project.snapshotAe` or a live extraction).
      */
     snapshot: AeLiveSnapshot;
 }
@@ -57,6 +68,7 @@ export function AeParseLiveRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
         'snapshot': AeLiveSnapshotFromJSON(json['snapshot']),
     };
 }
@@ -78,6 +90,7 @@ export function AeParseLiveRequestToJSONTyped(value?: AeParseLiveRequest | null,
 
     return {
         
+        'options': AeParseOptionsToJSON(value['options']),
         'snapshot': AeLiveSnapshotToJSON(value['snapshot']),
     };
 }

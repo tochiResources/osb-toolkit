@@ -20,6 +20,7 @@ _EXPORTS = {
     "AeLayerRow": "ae_layer_row",
     "AeLayerType": "ae_layer_type",
     "AeLiveSnapshot": "ae_live_snapshot",
+    "AeParseOptions": "ae_parse_options",
     "AeProject": "ae_project",
     "AeStoryboardOptions": "ae_storyboard_options",
     "BakeFormat": "bake_format",

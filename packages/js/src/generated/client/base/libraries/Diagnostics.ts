@@ -2,9 +2,10 @@ import type { Configuration } from '../../../runtime';
 import { DiagnosticsAPI } from '../../../api/diagnostics/DiagnosticsAPI';
 import type { Beatmap } from '../../../models/beatmap/Beatmap';
 import type { DiagnosticReport } from '../../../models/diagnostics/DiagnosticReport';
+import type { FrameStatsResult } from '../../../models/api/diagnostics/FrameStatsResult';
 import type { Storyboard } from '../../../models/storyboard/Storyboard';
-import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextRequestOptions } from '../../options';
-import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextRequestOptions } from '../../options';
+import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, FrameStatsRequestOptions, TextRequestOptions } from '../../options';
+import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isFrameStatsRequestOptions, isTextRequestOptions } from '../../options';
 
 /**
  * The stateless osbClient `Diagnostics` base client.
@@ -158,5 +159,51 @@ export abstract class Diagnostics {
                   throw new TypeError(`diagnoseStoryboard: unsupported arguments`);
               })();
         return new DiagnosticsAPI(this.configuration).diagnoseStoryboard(options);
+    }
+
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param storyboard The storyboard model.
+     *
+     * @returns The worst frames and the frame-load findings
+     */
+    static async frameStats(storyboard: Storyboard): Promise<FrameStatsResult>;
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param storyboard The storyboard model.
+     * @param options The remaining options (`options`).
+     *
+     * @returns The worst frames and the frame-load findings
+     */
+    static async frameStats(storyboard: Storyboard, options?: Omit<FrameStatsRequestOptions, 'storyboard'>): Promise<FrameStatsResult>;
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param options A frame-load analysis request for the storyboard model.
+     *
+     * @returns The worst frames and the frame-load findings
+     */
+    static async frameStats(options: FrameStatsRequestOptions): Promise<FrameStatsResult>;
+    /**
+     * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     *
+     * @param options A frame-load analysis request for the storyboard model.
+     *
+     * @returns The worst frames and the frame-load findings
+     */
+    static async frameStats(...args: unknown[]): Promise<FrameStatsResult> {
+        const options: FrameStatsRequestOptions =
+            args.length === 1 && isFrameStatsRequestOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ storyboard: args[0] } as FrameStatsRequestOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), storyboard: args[0] } as FrameStatsRequestOptions)
+            : (() => {
+                  throw new TypeError(`frameStats: unsupported arguments`);
+              })();
+        return new DiagnosticsAPI(this.configuration).frameStats(options);
     }
 }

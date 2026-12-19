@@ -1,12 +1,11 @@
 import type { Configuration } from '../../../runtime';
 import { EasingAPI } from '../../../api/easing/EasingAPI';
 import type { EasingSegment } from '../../../models/easing/EasingSegment';
-import type { EasingValue } from '../../../models/easing/EasingValue';
 import type { OsbEasing } from '../../../models/easing/OsbEasing';
 import type { ApplyEasingOptions, EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, EasingValueOptions, HelperOptions } from '../../options';
 import { isApplyEasingOptions, isEasingAmplifyBezierOptions, isEasingAmplifyEasingOptions, isEasingBezierValueOptions, isEasingBlendEasingOptions, isEasingComposeEasingOptions, isEasingMirrorEasingOptions, isEasingPingPongEasingOptions, isEasingRemapEasingOptions, isEasingRepeatEasingOptions, isEasingReverseEasingOptions, isEasingSampleBezierOptions, isEasingSampleEasingOptions, isEasingStaggerEasingOptions, isEasingStretchEasingOptions, isEasingValueOptions, isHelperOptions } from '../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../options';
+import type { CommandEasing } from '../../options';
+import { normalizeCommandEasing } from '../../options';
 
 /**
  * The stateless osbClient `Easing` base client.

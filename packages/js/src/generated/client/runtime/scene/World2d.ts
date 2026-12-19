@@ -4,7 +4,6 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { World2dAPI } from '../../../api/scene/World2dAPI';
 import { World2d as World2dBase } from '../../base/runtime/scene/World2d';
 import type { GeneratorOptions } from '../../options';
 import type { World as WorldModel } from '../../../models/scene/World';

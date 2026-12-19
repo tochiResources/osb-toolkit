@@ -849,7 +849,7 @@ public class ProjectAPI {
         return localVarCall;
     }
     /**
-     * Build call for snapshot
+     * Build call for snapshotAe
      * @param projectFolderRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -861,7 +861,7 @@ public class ProjectAPI {
         <tr><td> 200 </td><td> The rows </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call snapshotCall(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call snapshotAeCall(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -878,7 +878,7 @@ public class ProjectAPI {
         Object localVarPostBody = projectFolderRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Project.snapshot";
+        String localVarPath = "/bridge/Project.snapshotAe";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -907,13 +907,13 @@ public class ProjectAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call snapshotValidateBeforeCall(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call snapshotAeValidateBeforeCall(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'projectFolderRequest' is set
         if (projectFolderRequest == null) {
-            throw new ApiException("Missing the required parameter 'projectFolderRequest' when calling snapshot(Async)");
+            throw new ApiException("Missing the required parameter 'projectFolderRequest' when calling snapshotAe(Async)");
         }
 
-        return snapshotCall(projectFolderRequest, _callback);
+        return snapshotAeCall(projectFolderRequest, _callback);
 
     }
 
@@ -930,8 +930,8 @@ public class ProjectAPI {
         <tr><td> 200 </td><td> The rows </td><td>  -  </td></tr>
      </table>
      */
-    public AeLiveSnapshot snapshot(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest) throws ApiException {
-        ApiResponse<AeLiveSnapshot> localVarResp = _snapshotWithHttpInfo(projectFolderRequest);
+    public AeLiveSnapshot snapshotAe(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest) throws ApiException {
+        ApiResponse<AeLiveSnapshot> localVarResp = _snapshotAeWithHttpInfo(projectFolderRequest);
         return localVarResp.getData();
     }
 
@@ -948,8 +948,8 @@ public class ProjectAPI {
         <tr><td> 200 </td><td> The rows </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<AeLiveSnapshot> _snapshotWithHttpInfo(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest) throws ApiException {
-        okhttp3.Call localVarCall = snapshotValidateBeforeCall(projectFolderRequest, null);
+    protected ApiResponse<AeLiveSnapshot> _snapshotAeWithHttpInfo(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest) throws ApiException {
+        okhttp3.Call localVarCall = snapshotAeValidateBeforeCall(projectFolderRequest, null);
         Type localVarReturnType = new TypeToken<AeLiveSnapshot>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -968,9 +968,9 @@ public class ProjectAPI {
         <tr><td> 200 </td><td> The rows </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call snapshotAsync(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback<AeLiveSnapshot> _callback) throws ApiException {
+    public okhttp3.Call snapshotAeAsync(@javax.annotation.Nonnull ProjectFolderRequest projectFolderRequest, final ApiCallback<AeLiveSnapshot> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = snapshotValidateBeforeCall(projectFolderRequest, _callback);
+        okhttp3.Call localVarCall = snapshotAeValidateBeforeCall(projectFolderRequest, _callback);
         Type localVarReturnType = new TypeToken<AeLiveSnapshot>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

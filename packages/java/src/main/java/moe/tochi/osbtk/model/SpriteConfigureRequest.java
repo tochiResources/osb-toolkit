@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -52,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SpriteConfigureRequest {
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
+  @javax.annotation.Nullable
+  private List<ActiveSpan> activeSpans;
+
   public static final String SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD = "commandSplitThreshold";
   @SerializedName(SERIALIZED_NAME_COMMAND_SPLIT_THRESHOLD)
   @javax.annotation.Nullable
@@ -62,11 +70,6 @@ public class SpriteConfigureRequest {
   @javax.annotation.Nullable
   private Boolean exclude;
 
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
-  @javax.annotation.Nullable
-  private Double inPoint;
-
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nonnull
@@ -76,11 +79,6 @@ public class SpriteConfigureRequest {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
   private String name;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
@@ -100,6 +98,33 @@ public class SpriteConfigureRequest {
     this.layer = java.util.Objects.requireNonNull(layer, "layer");
     this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
   }
+
+  public SpriteConfigureRequest activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public SpriteConfigureRequest addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
+    return this;
+  }
+
+  /**
+   * The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+   * @return activeSpans
+   */
+  @javax.annotation.Nullable
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
+  }
+
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+  }
+
 
   public SpriteConfigureRequest commandSplitThreshold(@javax.annotation.Nullable Double commandSplitThreshold) {
     this.commandSplitThreshold = commandSplitThreshold;
@@ -136,25 +161,6 @@ public class SpriteConfigureRequest {
 
   public void setExclude(@javax.annotation.Nullable Boolean exclude) {
     this.exclude = exclude;
-  }
-
-
-  public SpriteConfigureRequest inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
-    return this;
-  }
-
-  /**
-   * The in point (ms); a negative value clears it.
-   * @return inPoint
-   */
-  @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
-  }
-
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
   }
 
 
@@ -197,25 +203,6 @@ public class SpriteConfigureRequest {
   }
 
 
-  public SpriteConfigureRequest outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms); a negative value clears it.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-  }
-
-
   public SpriteConfigureRequest sprite(@javax.annotation.Nonnull Integer sprite) {
     this.sprite = sprite;
     return this;
@@ -246,12 +233,11 @@ public class SpriteConfigureRequest {
       return false;
     }
     SpriteConfigureRequest spriteConfigureRequest = (SpriteConfigureRequest) o;
-    return Objects.equals(this.commandSplitThreshold, spriteConfigureRequest.commandSplitThreshold) &&
+    return Objects.equals(this.activeSpans, spriteConfigureRequest.activeSpans) &&
+        Objects.equals(this.commandSplitThreshold, spriteConfigureRequest.commandSplitThreshold) &&
         Objects.equals(this.exclude, spriteConfigureRequest.exclude) &&
-        Objects.equals(this.inPoint, spriteConfigureRequest.inPoint) &&
         Objects.equals(this.layer, spriteConfigureRequest.layer) &&
         Objects.equals(this.name, spriteConfigureRequest.name) &&
-        Objects.equals(this.outPoint, spriteConfigureRequest.outPoint) &&
         Objects.equals(this.sprite, spriteConfigureRequest.sprite);
   }
 
@@ -261,7 +247,7 @@ public class SpriteConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(commandSplitThreshold, exclude, inPoint, layer, name, outPoint, sprite);
+    return Objects.hash(activeSpans, commandSplitThreshold, exclude, layer, name, sprite);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -275,12 +261,11 @@ public class SpriteConfigureRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SpriteConfigureRequest {\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -300,7 +285,7 @@ public class SpriteConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("commandSplitThreshold", "exclude", "inPoint", "layer", "name", "outPoint", "sprite"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "exclude", "layer", "name", "sprite"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("layer", "sprite"));
@@ -334,6 +319,20 @@ public class SpriteConfigureRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }

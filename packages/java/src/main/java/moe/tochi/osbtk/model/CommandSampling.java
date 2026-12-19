@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.ColorSampling;
 import moe.tochi.osbtk.model.FadeSampling;
+import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.MoveSampling;
 import moe.tochi.osbtk.model.MoveXSampling;
 import moe.tochi.osbtk.model.MoveYSampling;
@@ -115,6 +116,11 @@ public class CommandSampling {
   @SerializedName(SERIALIZED_NAME_SCALE_VEC)
   @javax.annotation.Nullable
   private ScaleVecSampling scaleVec;
+
+  public static final String SERIALIZED_NAME_SMOOTHING = "smoothing";
+  @SerializedName(SERIALIZED_NAME_SMOOTHING)
+  @javax.annotation.Nullable
+  private MotionSmoothing smoothing;
 
   public static final String SERIALIZED_NAME_START_THRESHOLD = "startThreshold";
   @SerializedName(SERIALIZED_NAME_START_THRESHOLD)
@@ -344,6 +350,25 @@ public class CommandSampling {
   }
 
 
+  public CommandSampling smoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
+    return this;
+  }
+
+  /**
+   * The default jitter smoothing for every kind (off by default).
+   * @return smoothing
+   */
+  @javax.annotation.Nullable
+  public MotionSmoothing getSmoothing() {
+    return smoothing;
+  }
+
+  public void setSmoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
+  }
+
+
   public CommandSampling startThreshold(@javax.annotation.Nullable Double startThreshold) {
     this.startThreshold = startThreshold;
     return this;
@@ -422,6 +447,7 @@ public class CommandSampling {
         Objects.equals(this.rotate, commandSampling.rotate) &&
         Objects.equals(this.scale, commandSampling.scale) &&
         Objects.equals(this.scaleVec, commandSampling.scaleVec) &&
+        Objects.equals(this.smoothing, commandSampling.smoothing) &&
         Objects.equals(this.startThreshold, commandSampling.startThreshold) &&
         Objects.equals(this.threshold, commandSampling.threshold) &&
         Objects.equals(this.timeStep, commandSampling.timeStep);
@@ -433,7 +459,7 @@ public class CommandSampling {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, color, decimals, endThreshold, fade, move, moveX, moveY, rotate, scale, scaleVec, startThreshold, threshold, timeStep);
+    return Objects.hash(algorithm, color, decimals, endThreshold, fade, move, moveX, moveY, rotate, scale, scaleVec, smoothing, startThreshold, threshold, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -458,6 +484,7 @@ public class CommandSampling {
     sb.append("    rotate: ").append(toIndentedString(rotate)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    scaleVec: ").append(toIndentedString(scaleVec)).append("\n");
+    sb.append("    smoothing: ").append(toIndentedString(smoothing)).append("\n");
     sb.append("    startThreshold: ").append(toIndentedString(startThreshold)).append("\n");
     sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -479,7 +506,7 @@ public class CommandSampling {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "scale", "scaleVec", "startThreshold", "threshold", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "color", "decimals", "endThreshold", "fade", "move", "moveX", "moveY", "rotate", "scale", "scaleVec", "smoothing", "startThreshold", "threshold", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -541,6 +568,10 @@ public class CommandSampling {
       // validate the optional field `scaleVec`
       if (jsonObj.get("scaleVec") != null && !jsonObj.get("scaleVec").isJsonNull()) {
         ScaleVecSampling.validateJsonElement(jsonObj.get("scaleVec"));
+      }
+      // validate the optional field `smoothing`
+      if (jsonObj.get("smoothing") != null && !jsonObj.get("smoothing").isJsonNull()) {
+        MotionSmoothing.validateJsonElement(jsonObj.get("smoothing"));
       }
   }
 

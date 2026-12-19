@@ -29,6 +29,16 @@ import {
     DiagnosticReportToJSON,
 } from '../../models/diagnostics/DiagnosticReport';
 import {
+    type FrameStatsRequest,
+    FrameStatsRequestFromJSON,
+    FrameStatsRequestToJSON,
+} from '../../models/api/diagnostics/FrameStatsRequest';
+import {
+    type FrameStatsResult,
+    FrameStatsResultFromJSON,
+    FrameStatsResultToJSON,
+} from '../../models/api/diagnostics/FrameStatsResult';
+import {
     type TextRequest,
     TextRequestFromJSON,
     TextRequestToJSON,
@@ -60,6 +70,13 @@ export interface ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest {
      * 
      */
     diagnoseStoryboardRequest: DiagnoseStoryboardRequest;
+}
+
+export interface ApiDiagnosticsAPIFrameStatsOperationRequest {
+    /**
+     * 
+     */
+    frameStatsRequest: FrameStatsRequest;
 }
 
 /**
@@ -260,6 +277,55 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
      */
     async diagnoseStoryboard(diagnoseStoryboardRequest: DiagnoseStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseStoryboardRaw({ diagnoseStoryboardRequest: diagnoseStoryboardRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for frameStats without sending the request
+     */
+    protected async _frameStatsRequestOpts(requestParameters: ApiDiagnosticsAPIFrameStatsOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['frameStatsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'frameStatsRequest',
+                'Required parameter "frameStatsRequest" was null or undefined when calling frameStats().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Diagnostics.frameStats`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: FrameStatsRequestToJSON(requestParameters['frameStatsRequest']),
+        };
+    }
+
+    /**
+     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     */
+    protected async _frameStatsRaw(requestParameters: ApiDiagnosticsAPIFrameStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameStatsResult>> {
+        const requestOptions = await this._frameStatsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FrameStatsResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     */
+    async frameStats(frameStatsRequest: FrameStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameStatsResult> {
+        const response = await this._frameStatsRaw({ frameStatsRequest: frameStatsRequest }, initOverrides);
         return await response.value();
     }
 

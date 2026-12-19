@@ -4,14 +4,13 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Layer2dAPI } from '../../../api/storyboard/Layer2dAPI';
 import { Layer2d as Layer2dBase } from '../../base/runtime/storyboard/Layer2d';
-import { Animation2d, Animation2dImpl } from './Animation2d';
-import { Line2d, Line2dImpl } from './Line2d';
-import { Mesh2d, Mesh2dImpl } from './Mesh2d';
-import { Node2d, Node2dImpl } from './Node2d';
-import { Sprite2d, Sprite2dImpl } from './Sprite2d';
-import { Triangle2d, Triangle2dImpl } from './Triangle2d';
+import { Animation2dImpl } from './Animation2d';
+import { Line2dImpl } from './Line2d';
+import { Mesh2dImpl } from './Mesh2d';
+import { Node2dImpl } from './Node2d';
+import { Sprite2dImpl } from './Sprite2d';
+import { Triangle2dImpl } from './Triangle2d';
 import type { GeneratorOptions } from '../../options';
 import type { Layer2d as Layer2dModel } from '../../../models/storyboard/Layer2d';
 

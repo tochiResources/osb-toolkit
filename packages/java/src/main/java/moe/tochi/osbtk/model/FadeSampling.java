@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.MotionSmoothing;
 import moe.tochi.osbtk.model.SamplingAlgorithm;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -67,6 +68,11 @@ public class FadeSampling {
   @SerializedName(SERIALIZED_NAME_END_THRESHOLD)
   @javax.annotation.Nullable
   private Double endThreshold;
+
+  public static final String SERIALIZED_NAME_SMOOTHING = "smoothing";
+  @SerializedName(SERIALIZED_NAME_SMOOTHING)
+  @javax.annotation.Nullable
+  private MotionSmoothing smoothing;
 
   public static final String SERIALIZED_NAME_START_THRESHOLD = "startThreshold";
   @SerializedName(SERIALIZED_NAME_START_THRESHOLD)
@@ -146,6 +152,25 @@ public class FadeSampling {
 
   public void setEndThreshold(@javax.annotation.Nullable Double endThreshold) {
     this.endThreshold = endThreshold;
+  }
+
+
+  public FadeSampling smoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
+    return this;
+  }
+
+  /**
+   * Removes jitter before reducing (inherits the sampling default; off by default).
+   * @return smoothing
+   */
+  @javax.annotation.Nullable
+  public MotionSmoothing getSmoothing() {
+    return smoothing;
+  }
+
+  public void setSmoothing(@javax.annotation.Nullable MotionSmoothing smoothing) {
+    this.smoothing = smoothing;
   }
 
 
@@ -238,6 +263,7 @@ public class FadeSampling {
     return Objects.equals(this.algorithm, fadeSampling.algorithm) &&
         Objects.equals(this.decimals, fadeSampling.decimals) &&
         Objects.equals(this.endThreshold, fadeSampling.endThreshold) &&
+        Objects.equals(this.smoothing, fadeSampling.smoothing) &&
         Objects.equals(this.startThreshold, fadeSampling.startThreshold) &&
         Objects.equals(this.threshold, fadeSampling.threshold) &&
         Objects.equals(this.timeStep, fadeSampling.timeStep) &&
@@ -250,7 +276,7 @@ public class FadeSampling {
 
   @Override
   public int hashCode() {
-    return Objects.hash(algorithm, decimals, endThreshold, startThreshold, threshold, timeStep, tolerance);
+    return Objects.hash(algorithm, decimals, endThreshold, smoothing, startThreshold, threshold, timeStep, tolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -267,6 +293,7 @@ public class FadeSampling {
     sb.append("    algorithm: ").append(toIndentedString(algorithm)).append("\n");
     sb.append("    decimals: ").append(toIndentedString(decimals)).append("\n");
     sb.append("    endThreshold: ").append(toIndentedString(endThreshold)).append("\n");
+    sb.append("    smoothing: ").append(toIndentedString(smoothing)).append("\n");
     sb.append("    startThreshold: ").append(toIndentedString(startThreshold)).append("\n");
     sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -289,7 +316,7 @@ public class FadeSampling {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "startThreshold", "threshold", "timeStep", "tolerance"));
+    openapiFields = new HashSet<String>(Arrays.asList("algorithm", "decimals", "endThreshold", "smoothing", "startThreshold", "threshold", "timeStep", "tolerance"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -319,6 +346,10 @@ public class FadeSampling {
       // validate the optional field `algorithm`
       if (jsonObj.get("algorithm") != null && !jsonObj.get("algorithm").isJsonNull()) {
         SamplingAlgorithm.validateJsonElement(jsonObj.get("algorithm"));
+      }
+      // validate the optional field `smoothing`
+      if (jsonObj.get("smoothing") != null && !jsonObj.get("smoothing").isJsonNull()) {
+        MotionSmoothing.validateJsonElement(jsonObj.get("smoothing"));
       }
   }
 

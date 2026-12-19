@@ -188,8 +188,8 @@ export class AfterEffectsAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      */
     protected async _parseLiveRaw(requestParameters: ApiAfterEffectsAPIParseLiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeProject>> {
         const requestOptions = await this._parseLiveRequestOpts(requestParameters);
@@ -199,8 +199,8 @@ export class AfterEffectsAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      */
     async parseLive(aeParseLiveRequest: AeParseLiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeProject> {
         const response = await this._parseLiveRaw({ aeParseLiveRequest: aeParseLiveRequest }, initOverrides);

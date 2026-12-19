@@ -2,7 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { RenderAPI } from '../../../../api/interop/RenderAPI';
 import type { AeProject } from '../../../../models/interop/AeProject';
 import type { BakePlan } from '../../../../models/interop/BakePlan';
-import type { BakePlanOptions } from '../../../../models/interop/BakePlanOptions';
 import type { RenderPlanBakesOptions } from '../../../options';
 import { isRenderPlanBakesOptions } from '../../../options';
 

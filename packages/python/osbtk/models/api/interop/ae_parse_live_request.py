@@ -18,8 +18,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,8 +32,9 @@ class AeParseLiveRequest(BaseModel):
     """
     `AfterEffects.parseLive`: the live-extraction rows of a project database.
     """ # noqa: E501
-    snapshot: AeLiveSnapshot = Field(description="The rows (from `Project.snapshot`, or aetoosb's live store).")
-    __properties: ClassVar[List[str]] = ["snapshot"]
+    options: Optional[AeParseOptions] = Field(default=None, description="How keyframes are parsed (custom easing intensity, ...).")
+    snapshot: AeLiveSnapshot = Field(description="The rows (from `Project.snapshotAe` or a live extraction).")
+    __properties: ClassVar[List[str]] = ["options", "snapshot"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,9 +85,17 @@ class AeParseLiveRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of options
+        if self.options:
+            _dict['options'] = self.options.to_dict()
         # override the default output from pydantic by calling `to_dict()` of snapshot
         if self.snapshot:
             _dict['snapshot'] = self.snapshot.to_dict()
+        # set to None if options (nullable) is None
+        # and model_fields_set contains the field
+        if self.options is None and "options" in self.model_fields_set:
+            _dict['options'] = None
+
         return _dict
 
     @classmethod
@@ -98,6 +108,7 @@ class AeParseLiveRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "options": AeParseOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "snapshot": AeLiveSnapshot.from_dict(obj["snapshot"]) if obj.get("snapshot") is not None else None
         })
         return _obj

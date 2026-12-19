@@ -11,8 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AeLayerType : An After Effects layer type (AeToOsb's `layer_type` values).
-/// An After Effects layer type (AeToOsb's `layer_type` values).
+/// AeLayerType : An After Effects layer type (the `layer_type` values of a project database).
+/// An After Effects layer type (the `layer_type` values of a project database).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum AeLayerType {
     #[serde(rename = "Composition")]

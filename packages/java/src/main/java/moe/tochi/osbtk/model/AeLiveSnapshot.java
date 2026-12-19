@@ -52,7 +52,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The rows of a live After Effects extraction (AeToOsb&#39;s project store).
+ * The rows of a live After Effects extraction (a project database).
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeLiveSnapshot {

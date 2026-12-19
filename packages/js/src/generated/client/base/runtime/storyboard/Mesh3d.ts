@@ -2,21 +2,17 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Mesh3dAPI } from '../../../../api/storyboard/Mesh3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Mesh3dInfo } from '../../../../models/storyboard/Mesh3dInfo';
 import type { Mesh3dState } from '../../../../models/storyboard/Mesh3dState';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
 import type { MeshFacesResult } from '../../../../models/api/storyboard/MeshFacesResult';
 import type { MeshMaterialsResult } from '../../../../models/api/storyboard/MeshMaterialsResult';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { Object3dState } from '../../../../models/storyboard/Object3dState';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Mesh3dConfigureOptions, Mesh3dRotationFlipOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isMesh3dConfigureOptions, isMesh3dRotationFlipOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import { isMesh3dRotationFlipOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Mesh3d` base client.
@@ -43,7 +39,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

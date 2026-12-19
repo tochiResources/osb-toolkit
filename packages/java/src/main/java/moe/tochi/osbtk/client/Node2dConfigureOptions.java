@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
@@ -9,6 +10,13 @@ import java.util.Map;
  * Set a 2D node's static configuration (the shared object configuration plus its origin).
  */
 public final class Node2dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    public final List<ActiveSpan> activeSpans;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -25,11 +33,6 @@ public final class Node2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     public final Boolean exclude;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    public final Double inPoint;
     /**
      * The osu! layer assignment.
      */
@@ -50,227 +53,194 @@ public final class Node2dConfigureOptions {
      * The sprite anchor origin.
      */
     public final OsbOrigin origin;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    public final Double outPoint;
 
     private Node2dConfigureOptions(Builder builder) {
+        this.activeSpans = builder.activeSpans;
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
-        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.origin = builder.origin;
-        this.outPoint = builder.outPoint;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
     public Node2dConfigureOptions() {
+        this.activeSpans = null;
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans) {
+        this.activeSpans = activeSpans;
+        this.commandSplitThreshold = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.origin = null;
+    }
+
+    /**
+     * Creates options for `Node2dConfigureOptions` with positional values.
+     */
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.origin = null;
-        this.outPoint = null;
-    }
-
-    /**
-     * Creates options for `Node2dConfigureOptions` with positional values.
-     */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer) {
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = null;
-        this.outPoint = null;
     }
 
     /**
      * Creates options for `Node2dConfigureOptions` with positional values.
      */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
+    public Node2dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
+        this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = null;
-    }
-
-    /**
-     * Creates options for `Node2dConfigureOptions` with positional values.
-     */
-    public Node2dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint) {
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.origin = origin;
-        this.outPoint = outPoint;
     }
 
     /**
@@ -286,17 +256,27 @@ public final class Node2dConfigureOptions {
      * Builder for {@link Node2dConfigureOptions}.
      */
     public static final class Builder {
+        private List<ActiveSpan> activeSpans;
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
-        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private OsbOrigin origin;
-        private Double outPoint;
+
+        /**
+         * The in/out point pairs the object is active in, replacing the current
+         * ones (an empty list clears them): its sprites start and end exactly at
+         * each resolved span, one sprite per span, like an After Effects layer.
+         * Children inherit them.
+         */
+        public Builder activeSpans(List<ActiveSpan> value) {
+            this.activeSpans = value;
+            return this;
+        }
 
         /**
          * The command split threshold for `.osb` export.
@@ -327,15 +307,6 @@ public final class Node2dConfigureOptions {
          */
         public Builder exclude(Boolean value) {
             this.exclude = value;
-            return this;
-        }
-
-        /**
-         * The in point (ms): sprites start exactly there, like an After Effects
-         * layer. Children inherit it.
-         */
-        public Builder inPoint(Double value) {
-            this.inPoint = value;
             return this;
         }
 
@@ -376,14 +347,6 @@ public final class Node2dConfigureOptions {
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
-            return this;
-        }
-
-        /**
-         * The out point (ms): sprites end exactly there. Children inherit it.
-         */
-        public Builder outPoint(Double value) {
-            this.outPoint = value;
             return this;
         }
 

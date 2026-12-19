@@ -230,6 +230,9 @@ func (c *object2dBase) ColorHsbAt(ctx context.Context, options osbClient.Object2
 // returns: Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2dConfigureOptions) (*osb.Object2dInfo, *http.Response, error) {
 	body := osb.NewObject2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -241,9 +244,6 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -259,9 +259,6 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Object2dConfigureRequest(*body).Execute()
 }

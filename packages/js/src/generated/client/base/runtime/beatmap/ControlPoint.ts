@@ -4,7 +4,6 @@ import { ControlPointAPI } from '../../../../api/beatmap/ControlPointAPI';
 import type { ControlPoint as ControlPointModel } from '../../../../models/beatmap/ControlPoint';
 import type { ControlPoint as ControlPointRuntime } from '../../../runtime/beatmap/ControlPoint';
 import type { ControlPointConfigureOptions } from '../../../options';
-import { isControlPointConfigureOptions } from '../../../options';
 
 /**
  * The abstract osbClient `ControlPoint` base client.
@@ -27,7 +26,7 @@ export abstract class ControlPoint implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

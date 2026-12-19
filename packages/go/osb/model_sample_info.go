@@ -29,12 +29,10 @@ type SampleInfo struct {
 	Time float64 `json:"time"`
 	// The sample volume (`0..=100`).
 	Volume float64 `json:"volume"`
-	// The effective in point (ms): the configured one, or the sample's time when none is set.
-	InPoint float64 `json:"inPoint"`
+	// The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the sample's time (one span at it when none are set).
+	ActiveSpans []ActiveSpan `json:"activeSpans"`
 	// The layer index the sample lives on.
 	Layer int32 `json:"layer"`
-	// The effective out point (ms): the configured one, or the sample's time when none is set.
-	OutPoint float64 `json:"outPoint"`
 	// The sample index within its layer.
 	Sample int32 `json:"sample"`
 }
@@ -45,15 +43,14 @@ type _SampleInfo SampleInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSampleInfo(exclude bool, path string, time float64, volume float64, inPoint float64, layer int32, outPoint float64, sample int32) *SampleInfo {
+func NewSampleInfo(exclude bool, path string, time float64, volume float64, activeSpans []ActiveSpan, layer int32, sample int32) *SampleInfo {
 	this := SampleInfo{}
 	this.Exclude = exclude
 	this.Path = path
 	this.Time = time
 	this.Volume = volume
-	this.InPoint = inPoint
+	this.ActiveSpans = activeSpans
 	this.Layer = layer
-	this.OutPoint = outPoint
 	this.Sample = sample
 	return &this
 }
@@ -162,28 +159,28 @@ func (o *SampleInfo) SetVolume(v float64) {
 	o.Volume = v
 }
 
-// GetInPoint returns the InPoint field value
-func (o *SampleInfo) GetInPoint() float64 {
+// GetActiveSpans returns the ActiveSpans field value
+func (o *SampleInfo) GetActiveSpans() []ActiveSpan {
 	if o == nil {
-		var ret float64
+		var ret []ActiveSpan
 		return ret
 	}
 
-	return o.InPoint
+	return o.ActiveSpans
 }
 
-// GetInPointOk returns a tuple with the InPoint field value
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value
 // and a boolean to check if the value has been set.
-func (o *SampleInfo) GetInPointOk() (*float64, bool) {
+func (o *SampleInfo) GetActiveSpansOk() ([]ActiveSpan, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.InPoint, true
+	return o.ActiveSpans, true
 }
 
-// SetInPoint sets field value
-func (o *SampleInfo) SetInPoint(v float64) {
-	o.InPoint = v
+// SetActiveSpans sets field value
+func (o *SampleInfo) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetLayer returns the Layer field value
@@ -208,30 +205,6 @@ func (o *SampleInfo) GetLayerOk() (*int32, bool) {
 // SetLayer sets field value
 func (o *SampleInfo) SetLayer(v int32) {
 	o.Layer = v
-}
-
-// GetOutPoint returns the OutPoint field value
-func (o *SampleInfo) GetOutPoint() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.OutPoint
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value
-// and a boolean to check if the value has been set.
-func (o *SampleInfo) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.OutPoint, true
-}
-
-// SetOutPoint sets field value
-func (o *SampleInfo) SetOutPoint(v float64) {
-	o.OutPoint = v
 }
 
 // GetSample returns the Sample field value
@@ -272,9 +245,8 @@ func (o SampleInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["path"] = o.Path
 	toSerialize["time"] = o.Time
 	toSerialize["volume"] = o.Volume
-	toSerialize["inPoint"] = o.InPoint
+	toSerialize["activeSpans"] = o.ActiveSpans
 	toSerialize["layer"] = o.Layer
-	toSerialize["outPoint"] = o.OutPoint
 	toSerialize["sample"] = o.Sample
 	return toSerialize, nil
 }
@@ -288,9 +260,8 @@ func (o *SampleInfo) UnmarshalJSON(data []byte) (err error) {
 		"path",
 		"time",
 		"volume",
-		"inPoint",
+		"activeSpans",
 		"layer",
-		"outPoint",
 		"sample",
 	}
 

@@ -81,7 +81,7 @@ public abstract class Sample : IDisposable
     /// </summary>
     /// <param name="options">Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).</param>
     /// <returns>The configured sample information</returns>
-    public Model.SampleInfo Configure(SampleConfigureOptions options) => api.Configure(new Model.SampleConfigureRequest(exclude: options.Exclude, inPoint: options.InPoint, layer: this.layer, outPoint: options.OutPoint, sample: this.sample));
+    public Model.SampleInfo Configure(SampleConfigureOptions options) => api.Configure(new Model.SampleConfigureRequest(activeSpans: options.ActiveSpans, exclude: options.Exclude, layer: this.layer, sample: this.sample));
 
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.

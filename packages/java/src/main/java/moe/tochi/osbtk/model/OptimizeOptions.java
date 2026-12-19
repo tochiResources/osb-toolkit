@@ -77,6 +77,11 @@ public class OptimizeOptions {
   @javax.annotation.Nullable
   private Boolean mergeAdjacent;
 
+  public static final String SERIALIZED_NAME_REMOVE_INVISIBLE_SPRITES = "removeInvisibleSprites";
+  @SerializedName(SERIALIZED_NAME_REMOVE_INVISIBLE_SPRITES)
+  @javax.annotation.Nullable
+  private Boolean removeInvisibleSprites;
+
   public static final String SERIALIZED_NAME_REMOVE_REDUNDANT = "removeRedundant";
   @SerializedName(SERIALIZED_NAME_REMOVE_REDUNDANT)
   @javax.annotation.Nullable
@@ -190,6 +195,25 @@ public class OptimizeOptions {
   }
 
 
+  public OptimizeOptions removeInvisibleSprites(@javax.annotation.Nullable Boolean removeInvisibleSprites) {
+    this.removeInvisibleSprites = removeInvisibleSprites;
+    return this;
+  }
+
+  /**
+   * Remove sprites that are never drawn (always transparent, zero-scaled or additive black; see &#x60;osb.sprite.invisible&#x60;).
+   * @return removeInvisibleSprites
+   */
+  @javax.annotation.Nullable
+  public Boolean getRemoveInvisibleSprites() {
+    return removeInvisibleSprites;
+  }
+
+  public void setRemoveInvisibleSprites(@javax.annotation.Nullable Boolean removeInvisibleSprites) {
+    this.removeInvisibleSprites = removeInvisibleSprites;
+  }
+
+
   public OptimizeOptions removeRedundant(@javax.annotation.Nullable Boolean removeRedundant) {
     this.removeRedundant = removeRedundant;
     return this;
@@ -262,6 +286,7 @@ public class OptimizeOptions {
         Objects.equals(this.flattenLoops, optimizeOptions.flattenLoops) &&
         Objects.equals(this.flattenTriggers, optimizeOptions.flattenTriggers) &&
         Objects.equals(this.mergeAdjacent, optimizeOptions.mergeAdjacent) &&
+        Objects.equals(this.removeInvisibleSprites, optimizeOptions.removeInvisibleSprites) &&
         Objects.equals(this.removeRedundant, optimizeOptions.removeRedundant) &&
         Objects.equals(this.sortSprites, optimizeOptions.sortSprites) &&
         Objects.equals(this.splitThreshold, optimizeOptions.splitThreshold);
@@ -273,7 +298,7 @@ public class OptimizeOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(deduplicate, deduplicateSprites, flattenLoops, flattenTriggers, mergeAdjacent, removeRedundant, sortSprites, splitThreshold);
+    return Objects.hash(deduplicate, deduplicateSprites, flattenLoops, flattenTriggers, mergeAdjacent, removeInvisibleSprites, removeRedundant, sortSprites, splitThreshold);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -292,6 +317,7 @@ public class OptimizeOptions {
     sb.append("    flattenLoops: ").append(toIndentedString(flattenLoops)).append("\n");
     sb.append("    flattenTriggers: ").append(toIndentedString(flattenTriggers)).append("\n");
     sb.append("    mergeAdjacent: ").append(toIndentedString(mergeAdjacent)).append("\n");
+    sb.append("    removeInvisibleSprites: ").append(toIndentedString(removeInvisibleSprites)).append("\n");
     sb.append("    removeRedundant: ").append(toIndentedString(removeRedundant)).append("\n");
     sb.append("    sortSprites: ").append(toIndentedString(sortSprites)).append("\n");
     sb.append("    splitThreshold: ").append(toIndentedString(splitThreshold)).append("\n");
@@ -313,7 +339,7 @@ public class OptimizeOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeRedundant", "sortSprites", "splitThreshold"));
+    openapiFields = new HashSet<String>(Arrays.asList("deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeInvisibleSprites", "removeRedundant", "sortSprites", "splitThreshold"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

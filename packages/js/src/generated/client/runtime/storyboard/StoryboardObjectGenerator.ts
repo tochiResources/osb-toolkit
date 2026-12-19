@@ -4,10 +4,9 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { StoryboardObjectGeneratorAPI } from '../../../api/storyboard/StoryboardObjectGeneratorAPI';
 import { StoryboardObjectGenerator as StoryboardObjectGeneratorBase } from '../../base/runtime/storyboard/StoryboardObjectGenerator';
-import { Layer2d, Layer2dImpl } from './Layer2d';
-import { Layer3d, Layer3dImpl } from './Layer3d';
+import { Layer2dImpl } from './Layer2d';
+import { Layer3dImpl } from './Layer3d';
 import type { GeneratorOptions } from '../../options';
 import type { World } from '../../../models/scene/World';
 

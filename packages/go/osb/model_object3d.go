@@ -21,6 +21,8 @@ var _ MappedNullable = &Object3d{}
 
 // Object3d The base wire value for every 3D scene object.
 type Object3d struct {
+	// The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+	ActiveSpans []ActiveSpan `json:"activeSpans,omitempty"`
 	// Whether the sprite composites additively.
 	Additive NullableBool `json:"additive,omitempty"`
 	// The sprite bitmap size used for primitive scale conversion.
@@ -59,8 +61,6 @@ type Object3d struct {
 	Has3d NullableBool `json:"has3d,omitempty"`
 	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
 	Id NullableInt64 `json:"id,omitempty"`
-	// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-	InPoint NullableFloat64 `json:"inPoint,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
 	Index int32 `json:"index"`
 	// Whether the node inherits its parent's tint.
@@ -91,8 +91,6 @@ type Object3d struct {
 	OrientedCaps NullableBool `json:"orientedCaps,omitempty"`
 	// The sprite anchor origin id (`0..8`).
 	Origin NullableInt32 `json:"origin,omitempty"`
-	// The out point (ms): the object's sprites end exactly there.
-	OutPoint NullableFloat64 `json:"outPoint,omitempty"`
 	// The local pivot rotation/scale act about.
 	Pivot []Keyframe3 `json:"pivot,omitempty"`
 	// The triangle points `[p0, p1, p2]`.
@@ -161,6 +159,38 @@ func NewObject3d(index int32) *Object3d {
 func NewObject3dWithDefaults() *Object3d {
 	this := Object3d{}
 	return &this
+}
+
+// GetActiveSpans returns the ActiveSpans field value if set, zero value otherwise.
+func (o *Object3d) GetActiveSpans() []ActiveSpan {
+	if o == nil || IsNil(o.ActiveSpans) {
+		var ret []ActiveSpan
+		return ret
+	}
+	return o.ActiveSpans
+}
+
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3d) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil || IsNil(o.ActiveSpans) {
+		return nil, false
+	}
+	return o.ActiveSpans, true
+}
+
+// HasActiveSpans returns a boolean if a field has been set.
+func (o *Object3d) HasActiveSpans() bool {
+	if o != nil && !IsNil(o.ActiveSpans) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveSpans gets a reference to the given []ActiveSpan and assigns it to the ActiveSpans field.
+func (o *Object3d) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetAdditive returns the Additive field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -904,49 +934,6 @@ func (o *Object3d) UnsetId() {
 	o.Id.Unset()
 }
 
-// GetInPoint returns the InPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Object3d) GetInPoint() float64 {
-	if o == nil || IsNil(o.InPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.InPoint.Get()
-}
-
-// GetInPointOk returns a tuple with the InPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Object3d) GetInPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InPoint.Get(), o.InPoint.IsSet()
-}
-
-// HasInPoint returns a boolean if a field has been set.
-func (o *Object3d) HasInPoint() bool {
-	if o != nil && o.InPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInPoint gets a reference to the given NullableFloat64 and assigns it to the InPoint field.
-func (o *Object3d) SetInPoint(v float64) {
-	o.InPoint.Set(&v)
-}
-
-// SetInPointNil sets the value for InPoint to be an explicit nil
-func (o *Object3d) SetInPointNil() {
-	o.InPoint.Set(nil)
-}
-
-// UnsetInPoint ensures that no value is present for InPoint, not even an explicit nil
-func (o *Object3d) UnsetInPoint() {
-	o.InPoint.Unset()
-}
-
 // GetIndex returns the Index field value
 func (o *Object3d) GetIndex() int32 {
 	if o == nil {
@@ -1538,49 +1525,6 @@ func (o *Object3d) SetOriginNil() {
 // UnsetOrigin ensures that no value is present for Origin, not even an explicit nil
 func (o *Object3d) UnsetOrigin() {
 	o.Origin.Unset()
-}
-
-// GetOutPoint returns the OutPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Object3d) GetOutPoint() float64 {
-	if o == nil || IsNil(o.OutPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OutPoint.Get()
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Object3d) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OutPoint.Get(), o.OutPoint.IsSet()
-}
-
-// HasOutPoint returns a boolean if a field has been set.
-func (o *Object3d) HasOutPoint() bool {
-	if o != nil && o.OutPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutPoint gets a reference to the given NullableFloat64 and assigns it to the OutPoint field.
-func (o *Object3d) SetOutPoint(v float64) {
-	o.OutPoint.Set(&v)
-}
-
-// SetOutPointNil sets the value for OutPoint to be an explicit nil
-func (o *Object3d) SetOutPointNil() {
-	o.OutPoint.Set(nil)
-}
-
-// UnsetOutPoint ensures that no value is present for OutPoint, not even an explicit nil
-func (o *Object3d) UnsetOutPoint() {
-	o.OutPoint.Unset()
 }
 
 // GetPivot returns the Pivot field value if set, zero value otherwise.
@@ -2449,6 +2393,9 @@ func (o Object3d) MarshalJSON() ([]byte, error) {
 
 func (o Object3d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ActiveSpans) {
+		toSerialize["activeSpans"] = o.ActiveSpans
+	}
 	if o.Additive.IsSet() {
 		toSerialize["additive"] = o.Additive.Get()
 	}
@@ -2506,9 +2453,6 @@ func (o Object3d) ToMap() (map[string]interface{}, error) {
 	if o.Id.IsSet() {
 		toSerialize["id"] = o.Id.Get()
 	}
-	if o.InPoint.IsSet() {
-		toSerialize["inPoint"] = o.InPoint.Get()
-	}
 	toSerialize["index"] = o.Index
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()
@@ -2551,9 +2495,6 @@ func (o Object3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Origin.IsSet() {
 		toSerialize["origin"] = o.Origin.Get()
-	}
-	if o.OutPoint.IsSet() {
-		toSerialize["outPoint"] = o.OutPoint.Get()
 	}
 	if !IsNil(o.Pivot) {
 		toSerialize["pivot"] = o.Pivot

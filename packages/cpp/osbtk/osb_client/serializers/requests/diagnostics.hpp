@@ -33,6 +33,20 @@ inline std::string request_json(const DiagnoseStoryboardOptions& value) {
     return body;
 }
 
+inline std::string request_json(const FrameStatsRequestOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.options) add("options", json(*value.options));
+    add("storyboard", json(value.storyboard));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const TextRequestOptions& value) {
     std::string body = "{";
     bool first = true;

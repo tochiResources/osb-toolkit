@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationMeta;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Line2d;

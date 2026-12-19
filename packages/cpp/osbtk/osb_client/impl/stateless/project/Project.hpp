@@ -83,19 +83,19 @@ inline Json ProjectBase::set_extension(ProjectManifest manifest, std::string ada
     return ProjectBase::set_extension(positional_options);
 }
 
-inline Json ProjectBase::snapshot(const ProjectFolderOptions& options) {
-    return detail::call(configuration(), "Project.snapshot", request_json(options));
+inline Json ProjectBase::snapshot_ae(const ProjectFolderOptions& options) {
+    return detail::call(configuration(), "Project.snapshotAe", request_json(options));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ProjectBase::snapshot(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ProjectBase::snapshot_ae(T&& value) {
     ProjectFolderOptions positional_options;
     positional_options.root = std::forward<T>(value);
-    return ProjectBase::snapshot(positional_options);
+    return ProjectBase::snapshot_ae(positional_options);
 }
 
-inline Json ProjectBase::snapshot(std::string root, ProjectFolderOptions positional_options) {
+inline Json ProjectBase::snapshot_ae(std::string root, ProjectFolderOptions positional_options) {
     positional_options.root = root;
-    return ProjectBase::snapshot(positional_options);
+    return ProjectBase::snapshot_ae(positional_options);
 }
 
 inline Json ProjectBase::unpack(const ProjectBytesOptions& options) {

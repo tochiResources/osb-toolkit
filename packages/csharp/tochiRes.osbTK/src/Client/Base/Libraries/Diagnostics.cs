@@ -79,4 +79,31 @@ public abstract class Diagnostics
     /// <param name="options">A diagnostics request for the storyboard model.</param>
     /// <returns>Diagnostics for the storyboard model</returns>
     public static Model.DiagnosticReport DiagnoseStoryboard(DiagnoseStoryboardOptions options) => Api.DiagnoseStoryboard(new Model.DiagnoseStoryboardRequest(storyboard: options.Storyboard));
+
+    /// <summary>
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model.</param>
+    /// <returns>The worst frames and the frame-load findings</returns>
+    public static Model.FrameStatsResult FrameStats(Model.Storyboard storyboard) =>
+        FrameStats(new FrameStatsRequestOptions { Storyboard = storyboard });
+
+    /// <summary>
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The worst frames and the frame-load findings</returns>
+    public static Model.FrameStatsResult FrameStats(Model.Storyboard storyboard, FrameStatsRequestOptions options)
+    {
+        options.Storyboard = storyboard;
+        return FrameStats(options);
+    }
+
+    /// <summary>
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    /// </summary>
+    /// <param name="options">A frame-load analysis request for the storyboard model.</param>
+    /// <returns>The worst frames and the frame-load findings</returns>
+    public static Model.FrameStatsResult FrameStats(FrameStatsRequestOptions options) => Api.FrameStats(new Model.FrameStatsRequest(options: options.Options, storyboard: options.Storyboard));
 }

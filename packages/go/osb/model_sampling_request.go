@@ -43,6 +43,8 @@ type SamplingRequest struct {
 	Scale NullableScaleSampling `json:"scale,omitempty"`
 	// `scaleVec` sampling.
 	ScaleVec NullableScaleVecSampling `json:"scaleVec,omitempty"`
+	// The default jitter smoothing for every kind (off by default).
+	Smoothing NullableMotionSmoothing `json:"smoothing,omitempty"`
 	// The default start threshold (ms from the first keyframe kept as sampled).
 	StartThreshold NullableFloat64 `json:"startThreshold,omitempty"`
 	// The default start and end threshold (ms kept as sampled) for every kind.
@@ -584,6 +586,49 @@ func (o *SamplingRequest) UnsetScaleVec() {
 	o.ScaleVec.Unset()
 }
 
+// GetSmoothing returns the Smoothing field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SamplingRequest) GetSmoothing() MotionSmoothing {
+	if o == nil || IsNil(o.Smoothing.Get()) {
+		var ret MotionSmoothing
+		return ret
+	}
+	return *o.Smoothing.Get()
+}
+
+// GetSmoothingOk returns a tuple with the Smoothing field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SamplingRequest) GetSmoothingOk() (*MotionSmoothing, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Smoothing.Get(), o.Smoothing.IsSet()
+}
+
+// HasSmoothing returns a boolean if a field has been set.
+func (o *SamplingRequest) HasSmoothing() bool {
+	if o != nil && o.Smoothing.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSmoothing gets a reference to the given NullableMotionSmoothing and assigns it to the Smoothing field.
+func (o *SamplingRequest) SetSmoothing(v MotionSmoothing) {
+	o.Smoothing.Set(&v)
+}
+
+// SetSmoothingNil sets the value for Smoothing to be an explicit nil
+func (o *SamplingRequest) SetSmoothingNil() {
+	o.Smoothing.Set(nil)
+}
+
+// UnsetSmoothing ensures that no value is present for Smoothing, not even an explicit nil
+func (o *SamplingRequest) UnsetSmoothing() {
+	o.Smoothing.Unset()
+}
+
 // GetStartThreshold returns the StartThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SamplingRequest) GetStartThreshold() float64 {
 	if o == nil || IsNil(o.StartThreshold.Get()) {
@@ -758,6 +803,9 @@ func (o SamplingRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ScaleVec.IsSet() {
 		toSerialize["scaleVec"] = o.ScaleVec.Get()
+	}
+	if o.Smoothing.IsSet() {
+		toSerialize["smoothing"] = o.Smoothing.Get()
 	}
 	if o.StartThreshold.IsSet() {
 		toSerialize["startThreshold"] = o.StartThreshold.Get()

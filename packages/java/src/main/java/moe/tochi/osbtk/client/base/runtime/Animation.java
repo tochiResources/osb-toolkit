@@ -6,6 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AnimationAPI;
 import moe.tochi.osbtk.api.SpriteAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.AnimationInfo;
 import moe.tochi.osbtk.model.AnimationState;
 import moe.tochi.osbtk.model.FrameIndexResult;
@@ -46,12 +47,11 @@ public abstract class Animation extends Sprite implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.AnimationInfo configure(SpriteConfigureOptions options) throws ApiException {
         return animationApi.configure(new SpriteConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(this.layer)
             .name(options.name)
-            .outPoint(options.outPoint)
             .sprite(this.sprite));
     }
 

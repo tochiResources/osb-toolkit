@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.AeLiveSnapshot;
 import moe.tochi.osbtk.model.AeParseAepRequest;
 import moe.tochi.osbtk.model.AeParseAepxRequest;
 import moe.tochi.osbtk.model.AeParseLiveRequest;
+import moe.tochi.osbtk.model.AeParseOptions;
 import moe.tochi.osbtk.model.AeProject;
 import moe.tochi.osbtk.client.AeParseAepOptions;
 import moe.tochi.osbtk.client.AeParseAepxOptions;
@@ -71,6 +72,7 @@ public abstract class AfterEffects {
     public static moe.tochi.osbtk.model.AeProject parseAep(AeParseAepOptions options) throws ApiException {
         return new AfterEffectsAPI(configuration()).parseAep(new AeParseAepRequest()
             .bytes(options.bytes)
+            .options(options.options)
             .path(options.path));
     }
 
@@ -86,24 +88,24 @@ public abstract class AfterEffects {
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
-     * @param path The `.aepx` file path (used when `text` is absent).
+     * @param options How keyframes are parsed (custom easing intensity, ...).
      *
      * @return The project
      */
-    public static moe.tochi.osbtk.model.AeProject parseAepx(String path) throws ApiException {
-        return parseAepx(AeParseAepxOptions.builder().path(path).build());
+    public static moe.tochi.osbtk.model.AeProject parseAepx(AeParseOptions options) throws ApiException {
+        return parseAepx(AeParseAepxOptions.builder().options(options).build());
     }
 
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
-     * @param path The `.aepx` file path (used when `text` is absent).
-     * @param options A builder holding the remaining options; the positional values above take precedence.
+     * @param options How keyframes are parsed (custom easing intensity, ...).
+     * @param moreOptions A builder holding the remaining options; the positional values above take precedence.
      *
      * @return The project
      */
-    public static moe.tochi.osbtk.model.AeProject parseAepx(String path, AeParseAepxOptions.Builder options) throws ApiException {
-        return parseAepx(options.path(path).build());
+    public static moe.tochi.osbtk.model.AeProject parseAepx(AeParseOptions options, AeParseAepxOptions.Builder moreOptions) throws ApiException {
+        return parseAepx(moreOptions.options(options).build());
     }
 
     /**
@@ -115,14 +117,15 @@ public abstract class AfterEffects {
      */
     public static moe.tochi.osbtk.model.AeProject parseAepx(AeParseAepxOptions options) throws ApiException {
         return new AfterEffectsAPI(configuration()).parseAepx(new AeParseAepxRequest()
+            .options(options.options)
             .path(options.path)
             .text(options.text));
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
-     * @param snapshot The rows (from `Project.snapshot`, or aetoosb's live store).
+     * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
      *
      * @return The project
      */
@@ -131,7 +134,19 @@ public abstract class AfterEffects {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     *
+     * @param snapshot The rows (from `Project.snapshotAe` or a live extraction).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The project
+     */
+    public static moe.tochi.osbtk.model.AeProject parseLive(AeLiveSnapshot snapshot, AeParseLiveOptions.Builder options) throws ApiException {
+        return parseLive(options.snapshot(snapshot).build());
+    }
+
+    /**
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
      * @param options `AfterEffects.parseLive`: the live-extraction rows of a project database.
      *
@@ -139,6 +154,7 @@ public abstract class AfterEffects {
      */
     public static moe.tochi.osbtk.model.AeProject parseLive(AeParseLiveOptions options) throws ApiException {
         return new AfterEffectsAPI(configuration()).parseLive(new AeParseLiveRequest()
+            .options(options.options)
             .snapshot(options.snapshot));
     }
 }

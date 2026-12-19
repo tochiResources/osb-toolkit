@@ -1,9 +1,11 @@
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 import type { Configuration } from '../runtime';
 import type { Layer } from './runtime/storyboard/Layer';
+import type { ActiveSpan } from '../models/storyboard/ActiveSpan';
 import type { AdapterDescriptor } from '../models/interop/AdapterDescriptor';
 import type { AeBrewScriptOptions } from '../models/interop/AeBrewScriptOptions';
 import type { AeLiveSnapshot } from '../models/interop/AeLiveSnapshot';
+import type { AeParseOptions } from '../models/interop/AeParseOptions';
 import type { AeProject } from '../models/interop/AeProject';
 import type { AeStoryboardOptions } from '../models/interop/AeStoryboardOptions';
 import type { ArchiveEntry } from '../models/project/ArchiveEntry';
@@ -20,6 +22,7 @@ import type { Camera3dKind } from '../models/scene/Camera3dKind';
 import type { Camera3dState } from '../models/scene/Camera3dState';
 import type { Channel2d } from '../models/keyframe/Channel2d';
 import type { ChannelAxis } from '../models/keyframe/ChannelAxis';
+import type { ChannelKeyframe } from '../models/keyframe/ChannelKeyframe';
 import type { Color4 } from '../models/color/Color4';
 import type { ColorApplyOp } from '../models/color/ColorApplyOp';
 import type { ColorName } from '../models/color/ColorName';
@@ -37,11 +40,11 @@ import type { CurveSpec } from '../models/curve/CurveSpec';
 import type { Easing } from '../models/easing/Easing';
 import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
 import type { EasingSegment } from '../models/easing/EasingSegment';
-import type { EasingValue } from '../models/easing/EasingValue';
 import type { ExportSettings } from '../models/io/ExportSettings';
 import type { FadeSampling } from '../models/storyboard/FadeSampling';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
 import type { FlattenMode } from '../models/keyframe/FlattenMode';
+import type { FrameStatsOptions } from '../models/diagnostics/FrameStatsOptions';
 import type { GenerateFilter } from '../models/storyboard/GenerateFilter';
 import type { GenerateOptions } from '../models/storyboard/GenerateOptions';
 import type { GlyphAtlas } from '../models/text/GlyphAtlas';
@@ -54,12 +57,14 @@ import type { ImportPlanOptions } from '../models/interop/ImportPlanOptions';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../models/keyframe/Keyframe4';
+import type { KeyframeSampling } from '../models/optimize/KeyframeSampling';
 import type { LoopSample } from '../models/loops/LoopSample';
 import type { Mapset } from '../models/timeline/Mapset';
 import type { Mask } from '../models/storyboard/Mask';
 import type { MaskOptions } from '../models/storyboard/MaskOptions';
 import type { Matrix4 } from '../models/core/Matrix4';
 import type { MeshFace } from '../models/storyboard/MeshFace';
+import type { MotionSmoothing } from '../models/storyboard/MotionSmoothing';
 import type { MoveSampling } from '../models/storyboard/MoveSampling';
 import type { MoveXSampling } from '../models/storyboard/MoveXSampling';
 import type { MoveYSampling } from '../models/storyboard/MoveYSampling';
@@ -154,6 +159,10 @@ export interface AeParseAepOptions {
      */
     bytes?: number[];
     /**
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
+    /**
      * The `.aep` file path (used when `bytes` is empty).
      */
     path?: string | null;
@@ -161,13 +170,17 @@ export interface AeParseAepOptions {
 
 /** Type guard for {@link AeParseAepOptions}. */
 export function isAeParseAepOptions(value: unknown): value is AeParseAepOptions {
-    return typeof value === 'object' && value !== null && ('bytes' in value || 'path' in value);
+    return typeof value === 'object' && value !== null && ('bytes' in value || 'options' in value || 'path' in value);
 }
 
 /**
  * `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
  */
 export interface AeParseAepxOptions {
+    /**
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
     /**
      * The `.aepx` file path (used when `text` is absent).
      */
@@ -180,7 +193,7 @@ export interface AeParseAepxOptions {
 
 /** Type guard for {@link AeParseAepxOptions}. */
 export function isAeParseAepxOptions(value: unknown): value is AeParseAepxOptions {
-    return typeof value === 'object' && value !== null && ('path' in value || 'text' in value);
+    return typeof value === 'object' && value !== null && ('options' in value || 'path' in value || 'text' in value);
 }
 
 /**
@@ -188,7 +201,11 @@ export function isAeParseAepxOptions(value: unknown): value is AeParseAepxOption
  */
 export interface AeParseLiveOptions {
     /**
-     * The rows (from `Project.snapshot`, or aetoosb's live store).
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
+    /**
+     * The rows (from `Project.snapshotAe` or a live extraction).
      */
     snapshot: AeLiveSnapshot;
 }
@@ -202,6 +219,13 @@ export function isAeParseLiveOptions(value: unknown): value is AeParseLiveOption
  * Set a 2D animation's static configuration.
  */
 export interface Animation2dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -218,11 +242,6 @@ export interface Animation2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -244,10 +263,6 @@ export interface Animation2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The sprite texture path.
      */
     texturePath?: string | null;
@@ -255,13 +270,20 @@ export interface Animation2dConfigureOptions {
 
 /** Type guard for {@link Animation2dConfigureOptions}. */
 export function isAnimation2dConfigureOptions(value: unknown): value is Animation2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
  * Set a 3D animation's static configuration.
  */
 export interface Animation3dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -278,11 +300,6 @@ export interface Animation3dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -303,10 +320,6 @@ export interface Animation3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -331,7 +344,7 @@ export interface Animation3dConfigureOptions {
 
 /** Type guard for {@link Animation3dConfigureOptions}. */
 export function isAnimation3dConfigureOptions(value: unknown): value is Animation3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -720,6 +733,13 @@ export function isBox2SizeOptions(value: unknown): value is Box2SizeOptions {
  */
 export interface Camera2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -735,11 +755,6 @@ export interface Camera2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -760,15 +775,11 @@ export interface Camera2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Camera2dConfigureOptions}. */
 export function isCamera2dConfigureOptions(value: unknown): value is Camera2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -821,6 +832,13 @@ export function isCamera2dTimeOptions(value: unknown): value is Camera2dTimeOpti
  */
 export interface Camera3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -836,11 +854,6 @@ export interface Camera3dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -862,10 +875,6 @@ export interface Camera3dConfigureOptions {
      */
     origin?: number | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The local pivot.
      */
     pivot?: Vector3 | null;
@@ -885,7 +894,7 @@ export interface Camera3dConfigureOptions {
 
 /** Type guard for {@link Camera3dConfigureOptions}. */
 export function isCamera3dConfigureOptions(value: unknown): value is Camera3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -3496,6 +3505,25 @@ export function isFitOptions(value: unknown): value is FitOptions {
 }
 
 /**
+ * A frame-load analysis request for the storyboard model.
+ */
+export interface FrameStatsRequestOptions {
+    /**
+     * How the frames are sampled (every 100ms over the storyboard by default).
+     */
+    options?: FrameStatsOptions | null;
+    /**
+     * The storyboard model.
+     */
+    storyboard: Storyboard;
+}
+
+/** Type guard for {@link FrameStatsRequestOptions}. */
+export function isFrameStatsRequestOptions(value: unknown): value is FrameStatsRequestOptions {
+    return typeof value === 'object' && value !== null && ('storyboard' in value);
+}
+
+/**
  * `Generator.createGenerateFilter`: build an include or exclude filter.
  */
 export interface GenerateFilterCreateOptions {
@@ -5732,13 +5760,12 @@ export function isLayer3dTriangleCreateOptions(value: unknown): value is Layer3d
  */
 export interface LayerConfigureOptions {
     /**
-     * The in point (ms); a negative value clears it.
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
      */
-    inPoint?: number | null;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    outPoint?: number | null;
+    activeSpans?: ActiveSpan[] | null;
     /**
      * Whether children are emitted in reverse order.
      */
@@ -5747,7 +5774,7 @@ export interface LayerConfigureOptions {
 
 /** Type guard for {@link LayerConfigureOptions}. */
 export function isLayerConfigureOptions(value: unknown): value is LayerConfigureOptions {
-    return typeof value === 'object' && value !== null && ('inPoint' in value || 'outPoint' in value || 'reverseDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'reverseDepth' in value);
 }
 
 /**
@@ -5834,6 +5861,13 @@ export function isLayerTextCreateOptions(value: unknown): value is LayerTextCrea
  */
 export interface Line2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
@@ -5858,11 +5892,6 @@ export interface Line2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -5883,10 +5912,6 @@ export interface Line2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The line start channel.
      */
     start?: Channel2d | null;
@@ -5902,7 +5927,7 @@ export interface Line2dConfigureOptions {
 
 /** Type guard for {@link Line2dConfigureOptions}. */
 export function isLine2dConfigureOptions(value: unknown): value is Line2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
 }
 
 /**
@@ -5936,6 +5961,13 @@ export function isLine2dCreateOptions(value: unknown): value is Line2dCreateOpti
  * Set a 3D line's static configuration and geometry.
  */
 export interface Line3dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
     /**
      * The texture size used for scale conversion.
      */
@@ -5989,11 +6021,6 @@ export interface Line3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -6017,10 +6044,6 @@ export interface Line3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -6057,7 +6080,7 @@ export interface Line3dConfigureOptions {
 
 /** Type guard for {@link Line3dConfigureOptions}. */
 export function isLine3dConfigureOptions(value: unknown): value is Line3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
 }
 
 /**
@@ -7054,6 +7077,13 @@ export function isMatrix4TransposeOptions(value: unknown): value is Matrix4Trans
  */
 export interface Mesh2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
@@ -7077,11 +7107,6 @@ export interface Mesh2dConfigureOptions {
      * The mesh faces.
      */
     faces?: MeshFace[];
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -7107,10 +7132,6 @@ export interface Mesh2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The mesh point channels.
      */
     points?: Channel2d[];
@@ -7126,7 +7147,7 @@ export interface Mesh2dConfigureOptions {
 
 /** Type guard for {@link Mesh2dConfigureOptions}. */
 export function isMesh2dConfigureOptions(value: unknown): value is Mesh2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
 }
 
 /**
@@ -7180,6 +7201,13 @@ export function isMesh2dRotationFlipOptions(value: unknown): value is Mesh2dRota
  */
 export interface Mesh3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
@@ -7204,11 +7232,6 @@ export interface Mesh3dConfigureOptions {
      */
     faces?: MeshFace[];
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -7232,10 +7255,6 @@ export interface Mesh3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -7268,7 +7287,7 @@ export interface Mesh3dConfigureOptions {
 
 /** Type guard for {@link Mesh3dConfigureOptions}. */
 export function isMesh3dConfigureOptions(value: unknown): value is Mesh3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
 }
 
 /**
@@ -7443,6 +7462,13 @@ export function isNode2dCommandOptions(value: unknown): value is Node2dCommandOp
  */
 export interface Node2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -7458,11 +7484,6 @@ export interface Node2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -7483,15 +7504,11 @@ export interface Node2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Node2dConfigureOptions}. */
 export function isNode2dConfigureOptions(value: unknown): value is Node2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -7878,6 +7895,13 @@ export function isNode3dCommandOptions(value: unknown): value is Node3dCommandOp
  */
 export interface Node3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -7893,11 +7917,6 @@ export interface Node3dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -7919,10 +7938,6 @@ export interface Node3dConfigureOptions {
      */
     origin?: number | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The local pivot.
      */
     pivot?: Vector3 | null;
@@ -7942,7 +7957,7 @@ export interface Node3dConfigureOptions {
 
 /** Type guard for {@link Node3dConfigureOptions}. */
 export function isNode3dConfigureOptions(value: unknown): value is Node3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -8290,6 +8305,13 @@ export function isObject2dColorOptions(value: unknown): value is Object2dColorOp
  */
 export interface Object2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -8306,11 +8328,6 @@ export interface Object2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -8326,15 +8343,11 @@ export interface Object2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Object2dConfigureOptions}. */
 export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -8576,6 +8589,13 @@ export function isObject3dColorOptions(value: unknown): value is Object3dColorOp
  */
 export interface Object3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -8592,11 +8612,6 @@ export interface Object3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -8612,15 +8627,11 @@ export interface Object3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Object3dConfigureOptions}. */
 export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -8798,6 +8809,49 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
 }
 
 /**
+ * `Optimize.reduceCommands`: resample and simplify an existing storyboard's
+ * commands with the generate sampling (per kind; loops and triggers kept).
+ */
+export interface OptimizeReduceCommandsOptions {
+    /**
+     * The per-kind sampling (the generate defaults when absent).
+     */
+    sampling?: CommandSampling | null;
+    /**
+     * The storyboard model.
+     */
+    storyboard: Storyboard;
+    /**
+     * The sample step in milliseconds when the sampling sets none (default `16`).
+     */
+    timeStep?: number | null;
+}
+
+/** Type guard for {@link OptimizeReduceCommandsOptions}. */
+export function isOptimizeReduceCommandsOptions(value: unknown): value is OptimizeReduceCommandsOptions {
+    return typeof value === 'object' && value !== null && ('storyboard' in value);
+}
+
+/**
+ * `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+ */
+export interface OptimizeReduceKeyframesOptions {
+    /**
+     * The keyframes (any number of value components).
+     */
+    keyframes: ChannelKeyframe[];
+    /**
+     * How they are reduced.
+     */
+    sampling?: KeyframeSampling | null;
+}
+
+/** Type guard for {@link OptimizeReduceKeyframesOptions}. */
+export function isOptimizeReduceKeyframesOptions(value: unknown): value is OptimizeReduceKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('keyframes' in value);
+}
+
+/**
  * An `.osb` optimization request.
  */
 export interface OptimizeRequestOptions {
@@ -8818,6 +8872,26 @@ export interface OptimizeRequestOptions {
 /** Type guard for {@link OptimizeRequestOptions}. */
 export function isOptimizeRequestOptions(value: unknown): value is OptimizeRequestOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
+}
+
+/**
+ * `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
+ * reducing it.
+ */
+export interface OptimizeSmoothKeyframesOptions {
+    /**
+     * The keyframes (any number of value components).
+     */
+    keyframes: ChannelKeyframe[];
+    /**
+     * The One Euro filter settings (defaults when absent).
+     */
+    smoothing?: MotionSmoothing | null;
+}
+
+/** Type guard for {@link OptimizeSmoothKeyframesOptions}. */
+export function isOptimizeSmoothKeyframesOptions(value: unknown): value is OptimizeSmoothKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('keyframes' in value);
 }
 
 /**
@@ -9540,22 +9614,21 @@ export function isRuntimeObjectLookupOptions(value: unknown): value is RuntimeOb
  */
 export interface SampleConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * Whether the sample is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms); a negative value clears it.
-     */
-    inPoint?: number | null;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link SampleConfigureOptions}. */
 export function isSampleConfigureOptions(value: unknown): value is SampleConfigureOptions {
-    return typeof value === 'object' && value !== null && ('exclude' in value || 'inPoint' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'exclude' in value);
 }
 
 /**
@@ -9609,6 +9682,10 @@ export interface SamplingColorOptions {
      */
     sampling?: ColorSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9630,7 +9707,7 @@ export interface SamplingColorOptions {
 
 /** Type guard for {@link SamplingColorOptions}. */
 export function isSamplingColorOptions(value: unknown): value is SamplingColorOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9654,6 +9731,10 @@ export interface SamplingFadeOptions {
      */
     sampling?: FadeSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9675,7 +9756,7 @@ export interface SamplingFadeOptions {
 
 /** Type guard for {@link SamplingFadeOptions}. */
 export function isSamplingFadeOptions(value: unknown): value is SamplingFadeOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9699,6 +9780,10 @@ export interface SamplingMoveOptions {
      */
     sampling?: MoveSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9720,7 +9805,7 @@ export interface SamplingMoveOptions {
 
 /** Type guard for {@link SamplingMoveOptions}. */
 export function isSamplingMoveOptions(value: unknown): value is SamplingMoveOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9744,6 +9829,10 @@ export interface SamplingMoveXOptions {
      */
     sampling?: MoveXSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9765,7 +9854,7 @@ export interface SamplingMoveXOptions {
 
 /** Type guard for {@link SamplingMoveXOptions}. */
 export function isSamplingMoveXOptions(value: unknown): value is SamplingMoveXOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9789,6 +9878,10 @@ export interface SamplingMoveYOptions {
      */
     sampling?: MoveYSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9810,7 +9903,7 @@ export interface SamplingMoveYOptions {
 
 /** Type guard for {@link SamplingMoveYOptions}. */
 export function isSamplingMoveYOptions(value: unknown): value is SamplingMoveYOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9866,6 +9959,10 @@ export interface SamplingOptions {
      */
     scaleVec?: ScaleVecSampling | null;
     /**
+     * The default jitter smoothing for every kind (off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * The default start threshold (ms from the first keyframe kept as sampled).
      */
     startThreshold?: number | null;
@@ -9881,7 +9978,7 @@ export interface SamplingOptions {
 
 /** Type guard for {@link SamplingOptions}. */
 export function isSamplingOptions(value: unknown): value is SamplingOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'color' in value || 'decimals' in value || 'endThreshold' in value || 'fade' in value || 'move' in value || 'moveX' in value || 'moveY' in value || 'rotate' in value || 'sampling' in value || 'scale' in value || 'scaleVec' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'color' in value || 'decimals' in value || 'endThreshold' in value || 'fade' in value || 'move' in value || 'moveX' in value || 'moveY' in value || 'rotate' in value || 'sampling' in value || 'scale' in value || 'scaleVec' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value);
 }
 
 /**
@@ -9905,6 +10002,10 @@ export interface SamplingRotateOptions {
      */
     sampling?: RotateSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9926,7 +10027,7 @@ export interface SamplingRotateOptions {
 
 /** Type guard for {@link SamplingRotateOptions}. */
 export function isSamplingRotateOptions(value: unknown): value is SamplingRotateOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9950,6 +10051,10 @@ export interface SamplingScaleOptions {
      */
     sampling?: ScaleSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -9971,7 +10076,7 @@ export interface SamplingScaleOptions {
 
 /** Type guard for {@link SamplingScaleOptions}. */
 export function isSamplingScaleOptions(value: unknown): value is SamplingScaleOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -9995,6 +10100,10 @@ export interface SamplingScaleVecOptions {
      */
     sampling?: ScaleVecSampling | null;
     /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
+    /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
     startThreshold?: number | null;
@@ -10016,7 +10125,7 @@ export interface SamplingScaleVecOptions {
 
 /** Type guard for {@link SamplingScaleVecOptions}. */
 export function isSamplingScaleVecOptions(value: unknown): value is SamplingScaleVecOptions {
-    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'smoothing' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -10078,6 +10187,13 @@ export function isScene2dAddTimelineOptions(value: unknown): value is Scene2dAdd
  */
 export interface Scene2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -10094,11 +10210,6 @@ export interface Scene2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -10114,15 +10225,11 @@ export interface Scene2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Scene2dConfigureOptions}. */
 export function isScene2dConfigureOptions(value: unknown): value is Scene2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -10248,6 +10355,13 @@ export function isScene3dAddTimelineOptions(value: unknown): value is Scene3dAdd
  */
 export interface Scene3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -10264,11 +10378,6 @@ export interface Scene3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -10284,15 +10393,11 @@ export interface Scene3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link Scene3dConfigureOptions}. */
 export function isScene3dConfigureOptions(value: unknown): value is Scene3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
 }
 
 /**
@@ -10577,6 +10682,13 @@ export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
  */
 export interface Sprite2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -10592,11 +10704,6 @@ export interface Sprite2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -10618,10 +10725,6 @@ export interface Sprite2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The sprite texture path.
      */
     texturePath?: string | null;
@@ -10629,7 +10732,7 @@ export interface Sprite2dConfigureOptions {
 
 /** Type guard for {@link Sprite2dConfigureOptions}. */
 export function isSprite2dConfigureOptions(value: unknown): value is Sprite2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
@@ -10676,6 +10779,13 @@ export function isSprite2dCreateOptions(value: unknown): value is Sprite2dCreate
  */
 export interface Sprite3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -10691,11 +10801,6 @@ export interface Sprite3dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -10716,10 +10821,6 @@ export interface Sprite3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -10744,7 +10845,7 @@ export interface Sprite3dConfigureOptions {
 
 /** Type guard for {@link Sprite3dConfigureOptions}. */
 export function isSprite3dConfigureOptions(value: unknown): value is Sprite3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -10871,6 +10972,13 @@ export function isSpriteClearOptions(value: unknown): value is SpriteClearOption
  */
 export interface SpriteConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -10879,22 +10987,14 @@ export interface SpriteConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms); a negative value clears it.
-     */
-    inPoint?: number | null;
-    /**
      * The sprite's name.
      */
     name?: string | null;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    outPoint?: number | null;
 }
 
 /** Type guard for {@link SpriteConfigureOptions}. */
 export function isSpriteConfigureOptions(value: unknown): value is SpriteConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'exclude' in value || 'inPoint' in value || 'name' in value || 'outPoint' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'exclude' in value || 'name' in value);
 }
 
 /**
@@ -11930,6 +12030,13 @@ export function isTimingTickSpanOptions(value: unknown): value is TimingTickSpan
  */
 export interface Triangle2dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
@@ -11949,11 +12056,6 @@ export interface Triangle2dConfigureOptions {
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
-    /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
     /**
      * The osu! layer assignment.
      */
@@ -11975,10 +12077,6 @@ export interface Triangle2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
-    /**
      * The triangle point channels.
      */
     points?: Channel2d[];
@@ -11990,7 +12088,7 @@ export interface Triangle2dConfigureOptions {
 
 /** Type guard for {@link Triangle2dConfigureOptions}. */
 export function isTriangle2dConfigureOptions(value: unknown): value is Triangle2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'points' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
 }
 
 /**
@@ -12025,6 +12123,13 @@ export function isTriangle2dCreateOptions(value: unknown): value is Triangle2dCr
  */
 export interface Triangle3dConfigureOptions {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: ActiveSpan[] | null;
+    /**
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
@@ -12045,11 +12150,6 @@ export interface Triangle3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -12069,10 +12169,6 @@ export interface Triangle3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -12101,7 +12197,7 @@ export interface Triangle3dConfigureOptions {
 
 /** Type guard for {@link Triangle3dConfigureOptions}. */
 export function isTriangle3dConfigureOptions(value: unknown): value is Triangle3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -12912,7 +13008,7 @@ export function isCommandEasing(value: unknown): value is CommandEasing {
 
 function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
     if (Array.isArray(value)) {
-        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 2 };
+        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 1 };
     }
     return value as CubicBezierEasing;
 }

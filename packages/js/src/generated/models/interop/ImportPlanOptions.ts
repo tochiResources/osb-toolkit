@@ -24,7 +24,7 @@ export interface ImportPlanOptions {
      */
     audioPath?: string | null;
     /**
-     * The composition (base) name; `AeToOsb Import` by default.
+     * The composition (base) name; `Storyboard Import` by default.
      */
     composition?: string | null;
     /**

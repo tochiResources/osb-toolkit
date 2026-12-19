@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Animation3dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Animation3dConfigureRequest;
 import moe.tochi.osbtk.model.Animation3dInfo;
 import moe.tochi.osbtk.model.Animation3dState;
@@ -139,18 +140,17 @@ public abstract class Animation3d extends Sprite3d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Animation3dInfo configure(Animation3dConfigureOptions options) throws ApiException {
         return api.configure(new Animation3dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .origin(options.origin)
-            .outPoint(options.outPoint)
             .pivot(options.pivot)
             .sortIndex(options.sortIndex)
             .sorter(options.sorter)

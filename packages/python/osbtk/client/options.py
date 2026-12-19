@@ -4,9 +4,11 @@ from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Union
 from osbtk.api_client import ApiClient
 
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
 from osbtk.models.project.archive_entry import ArchiveEntry
@@ -23,6 +25,7 @@ from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.scene.camera3d_state import Camera3dState
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.keyframe.channel_axis import ChannelAxis
+from osbtk.models.keyframe.channel_keyframe import ChannelKeyframe
 from osbtk.models.color.color4 import Color4
 from osbtk.models.color.color_apply_op import ColorApplyOp
 from osbtk.models.color.color_name import ColorName
@@ -50,6 +53,7 @@ from osbtk.models.io.export_settings import ExportSettings
 from osbtk.models.storyboard.fade_sampling import FadeSampling
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.keyframe.flatten_mode import FlattenMode
+from osbtk.models.diagnostics.frame_stats_options import FrameStatsOptions
 from osbtk.models.storyboard.generate_filter import GenerateFilter
 from osbtk.models.storyboard.generate_options import GenerateOptions
 from osbtk.models.text.glyph_atlas import GlyphAtlas
@@ -62,12 +66,14 @@ from osbtk.models.interop.import_plan_options import ImportPlanOptions
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
+from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.timeline.mapset import Mapset
 from osbtk.models.storyboard.mask import Mask
 from osbtk.models.storyboard.mask_options import MaskOptions
 from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.storyboard.mesh_face import MeshFace
+from osbtk.models.storyboard.motion_smoothing import MotionSmoothing
 from osbtk.models.storyboard.move_sampling import MoveSampling
 from osbtk.models.storyboard.move_x_sampling import MoveXSampling
 from osbtk.models.storyboard.move_y_sampling import MoveYSampling
@@ -142,12 +148,16 @@ class AeParseAepOptions:
     """`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes."""
     # The `.aep` file bytes.
     bytes: Optional[List[int]] = None
+    # How keyframes are parsed (custom easing intensity, ...).
+    options: Optional[AeParseOptions] = None
     # The `.aep` file path (used when `bytes` is empty).
     path: Optional[str] = None
 
 @dataclass
 class AeParseAepxOptions:
     """`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text."""
+    # How keyframes are parsed (custom easing intensity, ...).
+    options: Optional[AeParseOptions] = None
     # The `.aepx` file path (used when `text` is absent).
     path: Optional[str] = None
     # The `.aepx` document text.
@@ -156,12 +166,19 @@ class AeParseAepxOptions:
 @dataclass
 class AeParseLiveOptions:
     """`AfterEffects.parseLive`: the live-extraction rows of a project database."""
-    # The rows (from `Project.snapshot`, or aetoosb's live store).
+    # The rows (from `Project.snapshotAe` or a live extraction).
     snapshot: AeLiveSnapshot
+    # How keyframes are parsed (custom easing intensity, ...).
+    options: Optional[AeParseOptions] = None
 
 @dataclass
 class Animation2dConfigureOptions:
     """Set a 2D animation's static configuration."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -170,9 +187,6 @@ class Animation2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -183,14 +197,17 @@ class Animation2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
 
 @dataclass
 class Animation3dConfigureOptions:
     """Set a 3D animation's static configuration."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -199,9 +216,6 @@ class Animation3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -212,8 +226,6 @@ class Animation3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The child ordering strategy.
@@ -396,6 +408,11 @@ class Box2SizeOptions:
 @dataclass
 class Camera2dConfigureOptions:
     """Set a 2D camera's static configuration."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -404,9 +421,6 @@ class Camera2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -417,8 +431,6 @@ class Camera2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Camera2dDistanceOptions:
@@ -441,6 +453,11 @@ class Camera2dTimeOptions:
 @dataclass
 class Camera3dConfigureOptions:
     """Set a 3D camera's static configuration."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -449,9 +466,6 @@ class Camera3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -462,8 +476,6 @@ class Camera3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The child ordering strategy.
@@ -1614,6 +1626,14 @@ class FitOptions:
     tolerance: float
 
 @dataclass
+class FrameStatsRequestOptions:
+    """A frame-load analysis request for the storyboard model."""
+    # The storyboard model.
+    storyboard: Storyboard
+    # How the frames are sampled (every 100ms over the storyboard by default).
+    options: Optional[FrameStatsOptions] = None
+
+@dataclass
 class GenerateFilterCreateOptions:
     """`Generator.createGenerateFilter`: build an include or exclude filter."""
     # Sprite or object names.
@@ -2615,10 +2635,11 @@ class Layer3dTriangleCreateOptions:
 class LayerConfigureOptions:
     """Set a layer's or group's static configuration: reverse depth and in/out
 points applied to every sprite and sample in it (intersected with their own)."""
-    # The in point (ms); a negative value clears it.
-    inPoint: Optional[float] = None
-    # The out point (ms); a negative value clears it.
-    outPoint: Optional[float] = None
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them). Either point of a pair may be left
+    # open: it then runs to the first or last command. Pairs are resolved into
+    # ordered, merged timespans.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # Whether children are emitted in reverse order.
     reverseDepth: Optional[bool] = None
 
@@ -2663,6 +2684,11 @@ whole text and sprite commands move single units."""
 @dataclass
 class Line2dConfigureOptions:
     """Set a 2D line's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The command split threshold for `.osb` export.
@@ -2675,9 +2701,6 @@ class Line2dConfigureOptions:
     end: Optional[Channel2d] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -2688,8 +2711,6 @@ class Line2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The line start channel.
     start: Optional[Channel2d] = None
     # The sprite texture path.
@@ -2712,6 +2733,11 @@ class Line2dCreateOptions:
 @dataclass
 class Line3dConfigureOptions:
     """Set a 3D line's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The extended-line cap overlap.
@@ -2738,9 +2764,6 @@ class Line3dConfigureOptions:
     endThickness: Optional[List[Keyframe1]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -2753,8 +2776,6 @@ class Line3dConfigureOptions:
     orientedCaps: Optional[bool] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The child ordering strategy.
@@ -3193,6 +3214,11 @@ class Matrix4TransposeOptions:
 @dataclass
 class Mesh2dConfigureOptions:
     """Set a 2D mesh's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The command split threshold for `.osb` export.
@@ -3205,9 +3231,6 @@ class Mesh2dConfigureOptions:
     exclude: Optional[bool] = None
     # The mesh faces.
     faces: Optional[List[MeshFace]] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3220,8 +3243,6 @@ class Mesh2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The mesh point channels.
     points: Optional[List[Channel2d]] = None
     # The sprite texture path.
@@ -3252,6 +3273,11 @@ class Mesh2dRotationFlipOptions:
 @dataclass
 class Mesh3dConfigureOptions:
     """Set a 3D mesh's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The command split threshold for `.osb` export.
@@ -3264,9 +3290,6 @@ class Mesh3dConfigureOptions:
     exclude: Optional[bool] = None
     # The mesh faces.
     faces: Optional[List[MeshFace]] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3279,8 +3302,6 @@ class Mesh3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The mesh point channels.
@@ -3373,6 +3394,11 @@ class Node2dCommandOptions:
 @dataclass
 class Node2dConfigureOptions:
     """Set a 2D node's static configuration (the shared object configuration plus its origin)."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3381,9 +3407,6 @@ class Node2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3394,8 +3417,6 @@ class Node2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Node2dCreateOptions:
@@ -3568,6 +3589,11 @@ class Node3dCommandOptions:
 @dataclass
 class Node3dConfigureOptions:
     """Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting)."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3576,9 +3602,6 @@ class Node3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3589,8 +3612,6 @@ class Node3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The child ordering strategy.
@@ -3753,6 +3774,11 @@ class Object2dConfigureOptions:
     """Set a 2D object's static configuration and return its information.
 
 Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3761,9 +3787,6 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3772,8 +3795,6 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Object2dExcludeOptions:
@@ -3878,6 +3899,11 @@ class Object3dConfigureOptions:
     """Set a 3D object's static configuration and return its information.
 
 Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -3886,9 +3912,6 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -3897,8 +3920,6 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Object3dExcludeOptions:
@@ -3973,6 +3994,25 @@ class OptimizeOsuOptions:
     text: str
 
 @dataclass
+class OptimizeReduceCommandsOptions:
+    """`Optimize.reduceCommands`: resample and simplify an existing storyboard's
+commands with the generate sampling (per kind; loops and triggers kept)."""
+    # The storyboard model.
+    storyboard: Storyboard
+    # The per-kind sampling (the generate defaults when absent).
+    sampling: Optional[CommandSampling] = None
+    # The sample step in milliseconds when the sampling sets none (default `16`).
+    timeStep: Optional[float] = None
+
+@dataclass
+class OptimizeReduceKeyframesOptions:
+    """`Optimize.reduceKeyframes`: simplify a keyframe list on its own."""
+    # The keyframes (any number of value components).
+    keyframes: List[ChannelKeyframe]
+    # How they are reduced.
+    sampling: Optional[KeyframeSampling] = None
+
+@dataclass
 class OptimizeRequestOptions:
     """An `.osb` optimization request."""
     # The `.osb` storyboard text.
@@ -3981,6 +4021,15 @@ class OptimizeRequestOptions:
     options: OptimizeOptions
     # Optional writer/export settings for the optimized `.osb` text.
     exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class OptimizeSmoothKeyframesOptions:
+    """`Optimize.smoothKeyframes`: remove jitter from a keyframe list without
+reducing it."""
+    # The keyframes (any number of value components).
+    keyframes: List[ChannelKeyframe]
+    # The One Euro filter settings (defaults when absent).
+    smoothing: Optional[MotionSmoothing] = None
 
 @dataclass
 class OptimizeStoryboardOptions:
@@ -4291,10 +4340,11 @@ class RuntimeObjectLookupOptions:
 class SampleConfigureOptions:
     """Set a sample's static configuration: export flag and in/out points (a
 sample playing outside them is dropped from output)."""
-    # The in point (ms); a negative value clears it.
-    inPoint: Optional[float] = None
-    # The out point (ms); a negative value clears it.
-    outPoint: Optional[float] = None
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them). Either point of a pair may be left
+    # open: it then runs to the first or last command. Pairs are resolved into
+    # ordered, merged timespans.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # Whether the sample is excluded from output.
     exclude: Optional[bool] = None
 
@@ -4325,6 +4375,8 @@ class SamplingColorOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[ColorSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4347,6 +4399,8 @@ class SamplingFadeOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[FadeSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4369,6 +4423,8 @@ class SamplingMoveOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[MoveSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4391,6 +4447,8 @@ class SamplingMoveXOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[MoveXSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4413,6 +4471,8 @@ class SamplingMoveYOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[MoveYSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4449,6 +4509,8 @@ class SamplingOptions:
     scale: Optional[ScaleSampling] = None
     # `scaleVec` sampling.
     scaleVec: Optional[ScaleVecSampling] = None
+    # The default jitter smoothing for every kind (off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # The default start threshold (ms from the first keyframe kept as sampled).
     startThreshold: Optional[float] = None
     # The default start and end threshold (ms kept as sampled) for every kind.
@@ -4469,6 +4531,8 @@ class SamplingRotateOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[RotateSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4491,6 +4555,8 @@ class SamplingScaleOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[ScaleSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4513,6 +4579,8 @@ class SamplingScaleVecOptions:
     endThreshold: Optional[float] = None
     # A sampling value to start from; the other fields override it.
     sampling: Optional[ScaleVecSampling] = None
+    # Removes jitter before reducing (inherits the sampling default; off by default).
+    smoothing: Optional[MotionSmoothing] = None
     # Milliseconds from the first keyframe kept as sampled (not reduced).
     startThreshold: Optional[float] = None
     # Milliseconds at the start of the command set kept as sampled (not
@@ -4546,6 +4614,11 @@ class Scene2dAddTimelineOptions:
 @dataclass
 class Scene2dConfigureOptions:
     """Set a 2D scene's static configuration and return its information."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4554,9 +4627,6 @@ class Scene2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4565,8 +4635,6 @@ class Scene2dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Scene2dCreateNodeOptions:
@@ -4620,6 +4688,11 @@ class Scene3dAddTimelineOptions:
 @dataclass
 class Scene3dConfigureOptions:
     """Set a 3D scene's static configuration and return its information."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4628,9 +4701,6 @@ class Scene3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4639,8 +4709,6 @@ class Scene3dConfigureOptions:
     lodLevel: Optional[int] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
 
 @dataclass
 class Scene3dGenerateOptions:
@@ -4765,6 +4833,11 @@ class SimplifyOptions:
 @dataclass
 class Sprite2dConfigureOptions:
     """Set a 2D sprite's static configuration (the node configuration plus its texture)."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4773,9 +4846,6 @@ class Sprite2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4786,8 +4856,6 @@ class Sprite2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The sprite texture path.
     texturePath: Optional[str] = None
 
@@ -4812,6 +4880,11 @@ class Sprite2dCreateOptions:
 @dataclass
 class Sprite3dConfigureOptions:
     """Set a 3D sprite's static configuration (the node configuration plus its texture)."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether depth-of-field processing is disabled.
@@ -4820,9 +4893,6 @@ class Sprite3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -4833,8 +4903,6 @@ class Sprite3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The child ordering strategy.
@@ -4904,10 +4972,11 @@ class SpriteConfigureOptions:
 After Effects-style in/out points. Output clips the commands to the points:
 commands crossing a point are split there and the state at the in point is
 held, like a texture switch, so motion stays continuous."""
-    # The in point (ms); a negative value clears it.
-    inPoint: Optional[float] = None
-    # The out point (ms); a negative value clears it.
-    outPoint: Optional[float] = None
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them). Either point of a pair may be left
+    # open: it then runs to the first or last command. Pairs are resolved into
+    # ordered, merged timespans.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The command split threshold for `.osb` export.
     commandSplitThreshold: Optional[float] = None
     # Whether the sprite is excluded from output.
@@ -5366,6 +5435,11 @@ class TimingTickSpanOptions:
 @dataclass
 class Triangle2dConfigureOptions:
     """Set a 2D triangle's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The command split threshold for `.osb` export.
@@ -5376,9 +5450,6 @@ class Triangle2dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -5389,8 +5460,6 @@ class Triangle2dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin.
     origin: Optional[OsbOrigin] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The triangle point channels.
     points: Optional[List[Channel2d]] = None
     # The sprite texture path.
@@ -5411,6 +5480,11 @@ class Triangle2dCreateOptions:
 @dataclass
 class Triangle3dConfigureOptions:
     """Set a 3D triangle's static configuration and geometry."""
+    # The in/out point pairs the object is active in, replacing the current
+    # ones (an empty list clears them): its sprites start and end exactly at
+    # each resolved span, one sprite per span, like an After Effects layer.
+    # Children inherit them.
+    activeSpans: Optional[List[ActiveSpan]] = None
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
     # The command split threshold for `.osb` export.
@@ -5421,9 +5495,6 @@ class Triangle3dConfigureOptions:
     dofLevel: Optional[int] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
-    # The in point (ms): sprites start exactly there, like an After Effects
-    # layer. Children inherit it.
-    inPoint: Optional[float] = None
     # The osu! layer assignment.
     layer: Optional[OsbLayer] = None
     # Whether level-of-detail processing is disabled.
@@ -5434,8 +5505,6 @@ class Triangle3dConfigureOptions:
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
     origin: Optional[int] = None
-    # The out point (ms): sprites end exactly there. Children inherit it.
-    outPoint: Optional[float] = None
     # The local pivot.
     pivot: Optional[Vector3] = None
     # The triangle point channels.

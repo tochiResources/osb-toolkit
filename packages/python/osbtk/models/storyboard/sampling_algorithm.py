@@ -29,6 +29,7 @@ class SamplingAlgorithm(str, Enum):
     RAW = 'Raw'
     DOUGLASPEUCKER = 'DouglasPeucker'
     VISVALINGAM = 'Visvalingam'
+    OPTIMAL = 'Optimal'
     EASINGFIT = 'EasingFit'
 
     @classmethod

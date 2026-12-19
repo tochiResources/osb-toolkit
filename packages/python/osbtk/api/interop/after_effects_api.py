@@ -601,9 +601,9 @@ class AfterEffectsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AeProject:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
-        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         :param ae_parse_live_request: (required)
         :type ae_parse_live_request: AeParseLiveRequest
@@ -668,9 +668,9 @@ class AfterEffectsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AeProject]:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
-        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         :param ae_parse_live_request: (required)
         :type ae_parse_live_request: AeParseLiveRequest
@@ -735,9 +735,9 @@ class AfterEffectsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
-        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         :param ae_parse_live_request: (required)
         :type ae_parse_live_request: AeParseLiveRequest

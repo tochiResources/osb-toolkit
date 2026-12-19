@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.client._base.runtime.storyboard.node2d import Node2d as Node2dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.io.export_settings import ExportSettings

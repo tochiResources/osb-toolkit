@@ -32,10 +32,11 @@ class OptimizeOptions(BaseModel):
     flatten_loops: Optional[StrictBool] = Field(default=None, description="Expand loop groups into repeated top-level commands.", alias="flattenLoops")
     flatten_triggers: Optional[StrictBool] = Field(default=None, description="Expand trigger groups into top-level commands.", alias="flattenTriggers")
     merge_adjacent: Optional[StrictBool] = Field(default=None, description="Merge a command with the next when they are continuous.", alias="mergeAdjacent")
+    remove_invisible_sprites: Optional[StrictBool] = Field(default=None, description="Remove sprites that are never drawn (always transparent, zero-scaled or additive black; see `osb.sprite.invisible`).", alias="removeInvisibleSprites")
     remove_redundant: Optional[StrictBool] = Field(default=None, description="Remove zero-duration commands whose value does not change.", alias="removeRedundant")
     sort_sprites: Optional[StrictBool] = Field(default=None, description="Stable-sort each layer's sprites by their earliest command time.", alias="sortSprites")
     split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Split commands longer than this many milliseconds (into linear pieces).", alias="splitThreshold")
-    __properties: ClassVar[List[str]] = ["deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeRedundant", "sortSprites", "splitThreshold"]
+    __properties: ClassVar[List[str]] = ["deduplicate", "deduplicateSprites", "flattenLoops", "flattenTriggers", "mergeAdjacent", "removeInvisibleSprites", "removeRedundant", "sortSprites", "splitThreshold"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,6 +102,11 @@ class OptimizeOptions(BaseModel):
         if self.merge_adjacent is None and "merge_adjacent" in self.model_fields_set:
             _dict['mergeAdjacent'] = None
 
+        # set to None if remove_invisible_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.remove_invisible_sprites is None and "remove_invisible_sprites" in self.model_fields_set:
+            _dict['removeInvisibleSprites'] = None
+
         # set to None if remove_redundant (nullable) is None
         # and model_fields_set contains the field
         if self.remove_redundant is None and "remove_redundant" in self.model_fields_set:
@@ -133,6 +139,7 @@ class OptimizeOptions(BaseModel):
             "flattenLoops": obj.get("flattenLoops"),
             "flattenTriggers": obj.get("flattenTriggers"),
             "mergeAdjacent": obj.get("mergeAdjacent"),
+            "removeInvisibleSprites": obj.get("removeInvisibleSprites"),
             "removeRedundant": obj.get("removeRedundant"),
             "sortSprites": obj.get("sortSprites"),
             "splitThreshold": obj.get("splitThreshold")

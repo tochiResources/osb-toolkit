@@ -46,4 +46,19 @@ template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, i
     return DiagnosticsBase::diagnose_storyboard(positional_options);
 }
 
+inline Json DiagnosticsBase::frame_stats(const FrameStatsRequestOptions& options) {
+    return detail::call(configuration(), "Diagnostics.frameStats", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json DiagnosticsBase::frame_stats(T&& value) {
+    FrameStatsRequestOptions positional_options;
+    positional_options.storyboard = std::forward<T>(value);
+    return DiagnosticsBase::frame_stats(positional_options);
+}
+
+inline Json DiagnosticsBase::frame_stats(Storyboard storyboard, FrameStatsRequestOptions positional_options) {
+    positional_options.storyboard = storyboard;
+    return DiagnosticsBase::frame_stats(positional_options);
+}
+
 } // namespace osbtk::osb_client::detail

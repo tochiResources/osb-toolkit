@@ -1,12 +1,14 @@
 import type { Configuration } from '../../../runtime';
 import { OptimizeAPI } from '../../../api/optimize/OptimizeAPI';
-import type { ExportSettings } from '../../../models/io/ExportSettings';
+import type { ChannelKeyframe } from '../../../models/keyframe/ChannelKeyframe';
+import type { KeyframesResult } from '../../../models/api/optimize/KeyframesResult';
 import type { OptimizeOptions } from '../../../models/optimize/OptimizeOptions';
 import type { OptimizeOsuResult } from '../../../models/api/optimize/OptimizeOsuResult';
+import type { OptimizeReduceCommandsResult } from '../../../models/api/optimize/OptimizeReduceCommandsResult';
 import type { OptimizeResult } from '../../../models/api/optimize/OptimizeResult';
 import type { Storyboard } from '../../../models/storyboard/Storyboard';
-import type { OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions } from '../../options';
-import { isOptimizeOsuOptions, isOptimizeRequestOptions, isOptimizeStoryboardOptions } from '../../options';
+import type { OptimizeOsuOptions, OptimizeReduceCommandsOptions, OptimizeReduceKeyframesOptions, OptimizeRequestOptions, OptimizeSmoothKeyframesOptions, OptimizeStoryboardOptions } from '../../options';
+import { isOptimizeOsuOptions, isOptimizeReduceCommandsOptions, isOptimizeReduceKeyframesOptions, isOptimizeRequestOptions, isOptimizeSmoothKeyframesOptions, isOptimizeStoryboardOptions } from '../../options';
 
 /**
  * The stateless osbClient `Optimize` base client.
@@ -151,5 +153,143 @@ export abstract class Optimize {
                   throw new TypeError(`optimizeStoryboard: unsupported arguments`);
               })();
         return new OptimizeAPI(this.configuration).optimizeStoryboard(options);
+    }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model.
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static async reduceCommands(storyboard: Storyboard): Promise<OptimizeReduceCommandsResult>;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param storyboard The storyboard model.
+     * @param options The remaining options (`sampling`, `timeStep`).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static async reduceCommands(storyboard: Storyboard, options?: Omit<OptimizeReduceCommandsOptions, 'storyboard'>): Promise<OptimizeReduceCommandsResult>;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param options `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static async reduceCommands(options: OptimizeReduceCommandsOptions): Promise<OptimizeReduceCommandsResult>;
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     *
+     * @param options `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
+     *
+     * @returns The reduced storyboard and counts
+     */
+    static async reduceCommands(...args: unknown[]): Promise<OptimizeReduceCommandsResult> {
+        const options: OptimizeReduceCommandsOptions =
+            args.length === 1 && isOptimizeReduceCommandsOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ storyboard: args[0] } as OptimizeReduceCommandsOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), storyboard: args[0] } as OptimizeReduceCommandsOptions)
+            : (() => {
+                  throw new TypeError(`reduceCommands: unsupported arguments`);
+              })();
+        return new OptimizeAPI(this.configuration).reduceCommands(options);
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     *
+     * @returns The reduced keyframes
+     */
+    static async reduceKeyframes(keyframes: ChannelKeyframe[]): Promise<KeyframesResult>;
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     * @param options The remaining options (`sampling`).
+     *
+     * @returns The reduced keyframes
+     */
+    static async reduceKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeReduceKeyframesOptions, 'keyframes'>): Promise<KeyframesResult>;
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param options `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+     *
+     * @returns The reduced keyframes
+     */
+    static async reduceKeyframes(options: OptimizeReduceKeyframesOptions): Promise<KeyframesResult>;
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     *
+     * @param options `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+     *
+     * @returns The reduced keyframes
+     */
+    static async reduceKeyframes(...args: unknown[]): Promise<KeyframesResult> {
+        const options: OptimizeReduceKeyframesOptions =
+            args.length === 1 && isOptimizeReduceKeyframesOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ keyframes: args[0] } as OptimizeReduceKeyframesOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), keyframes: args[0] } as OptimizeReduceKeyframesOptions)
+            : (() => {
+                  throw new TypeError(`reduceKeyframes: unsupported arguments`);
+              })();
+        return new OptimizeAPI(this.configuration).reduceKeyframes(options);
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     *
+     * @returns The smoothed keyframes
+     */
+    static async smoothKeyframes(keyframes: ChannelKeyframe[]): Promise<KeyframesResult>;
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param keyframes The keyframes (any number of value components).
+     * @param options The remaining options (`smoothing`).
+     *
+     * @returns The smoothed keyframes
+     */
+    static async smoothKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeSmoothKeyframesOptions, 'keyframes'>): Promise<KeyframesResult>;
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param options `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
+     *
+     * @returns The smoothed keyframes
+     */
+    static async smoothKeyframes(options: OptimizeSmoothKeyframesOptions): Promise<KeyframesResult>;
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     *
+     * @param options `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
+     *
+     * @returns The smoothed keyframes
+     */
+    static async smoothKeyframes(...args: unknown[]): Promise<KeyframesResult> {
+        const options: OptimizeSmoothKeyframesOptions =
+            args.length === 1 && isOptimizeSmoothKeyframesOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ keyframes: args[0] } as OptimizeSmoothKeyframesOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), keyframes: args[0] } as OptimizeSmoothKeyframesOptions)
+            : (() => {
+                  throw new TypeError(`smoothKeyframes: unsupported arguments`);
+              })();
+        return new OptimizeAPI(this.configuration).smoothKeyframes(options);
     }
 }

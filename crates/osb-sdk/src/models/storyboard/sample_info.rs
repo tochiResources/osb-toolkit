@@ -26,15 +26,12 @@ pub struct SampleInfo {
     /// The sample volume (`0..=100`).
     #[serde(rename = "volume")]
     pub volume: f64,
-    /// The effective in point (ms): the configured one, or the sample's time when none is set.
-    #[serde(rename = "inPoint")]
-    pub in_point: f64,
+    /// The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the sample's time (one span at it when none are set).
+    #[serde(rename = "activeSpans")]
+    pub active_spans: Vec<models::ActiveSpan>,
     /// The layer index the sample lives on.
     #[serde(rename = "layer")]
     pub layer: i32,
-    /// The effective out point (ms): the configured one, or the sample's time when none is set.
-    #[serde(rename = "outPoint")]
-    pub out_point: f64,
     /// The sample index within its layer.
     #[serde(rename = "sample")]
     pub sample: i32,
@@ -47,9 +44,8 @@ impl SampleInfo {
         path: String,
         time: f64,
         volume: f64,
-        in_point: f64,
+        active_spans: Vec<models::ActiveSpan>,
         layer: i32,
-        out_point: f64,
         sample: i32,
     ) -> SampleInfo {
         SampleInfo {
@@ -57,9 +53,8 @@ impl SampleInfo {
             path,
             time,
             volume,
-            in_point,
+            active_spans,
             layer,
-            out_point,
             sample,
         }
     }

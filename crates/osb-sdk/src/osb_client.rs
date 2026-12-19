@@ -72,6 +72,9 @@ pub struct AeParseAepOptions {
     /// The `.aep` file bytes.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bytes: Option<Vec<i32>>,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeParseOptions>,
     /// The `.aep` file path (used when `bytes` is empty).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -88,6 +91,9 @@ impl AeParseAepOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AeParseAepxOptions {
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeParseOptions>,
     /// The `.aepx` file path (used when `text` is absent).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
@@ -107,26 +113,38 @@ impl AeParseAepxOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AeParseLiveOptions {
-    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    /// The rows (from `Project.snapshotAe` or a live extraction).
     pub snapshot: models::AeLiveSnapshot,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::AeParseOptions>,
 }
 
 impl AeParseLiveOptions {
     /// Creates options with its required fields populated.
     pub fn new(snapshot: models::AeLiveSnapshot) -> Self {
-        Self { snapshot }
+        Self {
+            snapshot,
+            ..Self::default()
+        }
     }
 }
 
 impl From<models::AeLiveSnapshot> for AeParseLiveOptions {
     fn from(value: models::AeLiveSnapshot) -> Self {
-        Self { snapshot: value }
+        Self {
+            snapshot: value,
+            ..Self::default()
+        }
     }
 }
 
 impl From<(models::AeLiveSnapshot,)> for AeParseLiveOptions {
     fn from(value: (models::AeLiveSnapshot,)) -> Self {
-        Self { snapshot: value.0 }
+        Self {
+            snapshot: value.0,
+            ..Self::default()
+        }
     }
 }
 
@@ -134,6 +152,9 @@ impl From<(models::AeLiveSnapshot,)> for AeParseLiveOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Animation2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -146,9 +167,6 @@ pub struct Animation2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -164,9 +182,6 @@ pub struct Animation2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The sprite texture path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub texture_path: Option<String>,
@@ -183,6 +198,9 @@ impl Animation2dConfigureOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Animation3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -195,9 +213,6 @@ pub struct Animation3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -213,9 +228,6 @@ pub struct Animation3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -785,6 +797,9 @@ impl From<(models::Box2,)> for Box2SizeOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -797,9 +812,6 @@ pub struct Camera2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -815,9 +827,6 @@ pub struct Camera2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Camera2dConfigureOptions {
@@ -912,6 +921,9 @@ impl From<(f64,)> for Camera2dTimeOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -924,9 +936,6 @@ pub struct Camera3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -942,9 +951,6 @@ pub struct Camera3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -4925,6 +4931,45 @@ impl From<(Vec<models::Vector2>, f64)> for FitOptions {
     }
 }
 
+/// A frame-load analysis request for the storyboard model.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FrameStatsRequestOptions {
+    /// The storyboard model.
+    pub storyboard: models::Storyboard,
+    /// How the frames are sampled (every 100ms over the storyboard by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::FrameStatsOptions>,
+}
+
+impl FrameStatsRequestOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(storyboard: models::Storyboard) -> Self {
+        Self {
+            storyboard,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Storyboard> for FrameStatsRequestOptions {
+    fn from(value: models::Storyboard) -> Self {
+        Self {
+            storyboard: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Storyboard,)> for FrameStatsRequestOptions {
+    fn from(value: (models::Storyboard,)) -> Self {
+        Self {
+            storyboard: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// `Generator.createGenerateFilter`: build an include or exclude filter.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -7801,12 +7846,9 @@ impl From<(String,)> for Layer3dTriangleCreateOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LayerConfigureOptions {
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// Whether children are emitted in reverse order.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reverse_depth: Option<bool>,
@@ -7986,6 +8028,9 @@ impl From<(String,)> for LayerTextCreateOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -8004,9 +8049,6 @@ pub struct Line2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -8022,9 +8064,6 @@ pub struct Line2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The line start channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Channel2d>,
@@ -8047,6 +8086,9 @@ impl Line2dConfigureOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -8086,9 +8128,6 @@ pub struct Line3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -8107,9 +8146,6 @@ pub struct Line3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -9635,6 +9671,9 @@ impl From<(models::Matrix4,)> for Matrix4TransposeOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Mesh2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -9653,9 +9692,6 @@ pub struct Mesh2dConfigureOptions {
     /// The mesh faces.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faces: Option<Vec<models::MeshFace>>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9674,9 +9710,6 @@ pub struct Mesh2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The mesh point channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub points: Option<Vec<models::Channel2d>>,
@@ -9738,6 +9771,9 @@ impl From<(models::Object2dState,)> for Mesh2dRotationFlipOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Mesh3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -9756,9 +9792,6 @@ pub struct Mesh3dConfigureOptions {
     /// The mesh faces.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faces: Option<Vec<models::MeshFace>>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9777,9 +9810,6 @@ pub struct Mesh3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -9951,6 +9981,9 @@ impl Node2dCommandOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -9963,9 +9996,6 @@ pub struct Node2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9981,9 +10011,6 @@ pub struct Node2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Node2dConfigureOptions {
@@ -10360,6 +10387,9 @@ impl Node3dCommandOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -10372,9 +10402,6 @@ pub struct Node3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -10390,9 +10417,6 @@ pub struct Node3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -10808,6 +10832,9 @@ impl From<f64> for Object2dColorOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -10820,9 +10847,6 @@ pub struct Object2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -10835,9 +10859,6 @@ pub struct Object2dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Object2dConfigureOptions {
@@ -11200,6 +11221,9 @@ impl From<f64> for Object3dColorOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -11212,9 +11236,6 @@ pub struct Object3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -11227,9 +11248,6 @@ pub struct Object3dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Object3dConfigureOptions {
@@ -11490,6 +11508,87 @@ impl From<(String,)> for OptimizeOsuOptions {
     }
 }
 
+/// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeReduceCommandsOptions {
+    /// The storyboard model.
+    pub storyboard: models::Storyboard,
+    /// The per-kind sampling (the generate defaults when absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::CommandSampling>,
+    /// The sample step in milliseconds when the sampling sets none (default `16`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+}
+
+impl OptimizeReduceCommandsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(storyboard: models::Storyboard) -> Self {
+        Self {
+            storyboard,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Storyboard> for OptimizeReduceCommandsOptions {
+    fn from(value: models::Storyboard) -> Self {
+        Self {
+            storyboard: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Storyboard,)> for OptimizeReduceCommandsOptions {
+    fn from(value: (models::Storyboard,)) -> Self {
+        Self {
+            storyboard: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeReduceKeyframesOptions {
+    /// The keyframes (any number of value components).
+    pub keyframes: Vec<models::ChannelKeyframe>,
+    /// How they are reduced.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::KeyframeSampling>,
+}
+
+impl OptimizeReduceKeyframesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(keyframes: Vec<models::ChannelKeyframe>) -> Self {
+        Self {
+            keyframes,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<Vec<models::ChannelKeyframe>> for OptimizeReduceKeyframesOptions {
+    fn from(value: Vec<models::ChannelKeyframe>) -> Self {
+        Self {
+            keyframes: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(Vec<models::ChannelKeyframe>,)> for OptimizeReduceKeyframesOptions {
+    fn from(value: (Vec<models::ChannelKeyframe>,)) -> Self {
+        Self {
+            keyframes: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// An `.osb` optimization request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -11521,6 +11620,45 @@ impl From<(String, models::OptimizeOptions)> for OptimizeRequestOptions {
         Self {
             text: value0,
             options: value1,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeSmoothKeyframesOptions {
+    /// The keyframes (any number of value components).
+    pub keyframes: Vec<models::ChannelKeyframe>,
+    /// The One Euro filter settings (defaults when absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
+}
+
+impl OptimizeSmoothKeyframesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(keyframes: Vec<models::ChannelKeyframe>) -> Self {
+        Self {
+            keyframes,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<Vec<models::ChannelKeyframe>> for OptimizeSmoothKeyframesOptions {
+    fn from(value: Vec<models::ChannelKeyframe>) -> Self {
+        Self {
+            keyframes: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(Vec<models::ChannelKeyframe>,)> for OptimizeSmoothKeyframesOptions {
+    fn from(value: (Vec<models::ChannelKeyframe>,)) -> Self {
+        Self {
+            keyframes: value.0,
             ..Self::default()
         }
     }
@@ -12700,12 +12838,9 @@ impl RuntimeObjectLookupOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SampleConfigureOptions {
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// Whether the sample is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -12783,6 +12918,9 @@ pub struct SamplingColorOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::ColorSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -12820,6 +12958,9 @@ pub struct SamplingFadeOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::FadeSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -12857,6 +12998,9 @@ pub struct SamplingMoveOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::MoveSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -12894,6 +13038,9 @@ pub struct SamplingMoveXOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::MoveXSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -12931,6 +13078,9 @@ pub struct SamplingMoveYOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::MoveYSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -12989,6 +13139,9 @@ pub struct SamplingOptions {
     /// `scaleVec` sampling.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub scale_vec: Option<models::ScaleVecSampling>,
+    /// The default jitter smoothing for every kind (off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// The default start threshold (ms from the first keyframe kept as sampled).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -13026,6 +13179,9 @@ pub struct SamplingRotateOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::RotateSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -13063,6 +13219,9 @@ pub struct SamplingScaleOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::ScaleSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -13100,6 +13259,9 @@ pub struct SamplingScaleVecOptions {
     /// A sampling value to start from; the other fields override it.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<models::ScaleVecSampling>,
+    /// Removes jitter before reducing (inherits the sampling default; off by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<models::MotionSmoothing>,
     /// Milliseconds from the first keyframe kept as sampled (not reduced).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start_threshold: Option<f64>,
@@ -13146,6 +13308,9 @@ impl From<(models::TimelineContext,)> for Scene2dAddTimelineOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -13158,9 +13323,6 @@ pub struct Scene2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13173,9 +13335,6 @@ pub struct Scene2dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Scene2dConfigureOptions {
@@ -13243,6 +13402,9 @@ impl From<(models::TimelineContext,)> for Scene3dAddTimelineOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -13255,9 +13417,6 @@ pub struct Scene3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13270,9 +13429,6 @@ pub struct Scene3dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
 }
 
 impl Scene3dConfigureOptions {
@@ -13557,6 +13713,9 @@ impl From<(Vec<models::Vector2>, f64)> for SimplifyOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sprite2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -13569,9 +13728,6 @@ pub struct Sprite2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13587,9 +13743,6 @@ pub struct Sprite2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The sprite texture path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub texture_path: Option<String>,
@@ -13606,6 +13759,9 @@ impl Sprite2dConfigureOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Sprite3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -13618,9 +13774,6 @@ pub struct Sprite3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13636,9 +13789,6 @@ pub struct Sprite3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -13773,12 +13923,9 @@ impl SpriteClearOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteConfigureOptions {
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The command split threshold for `.osb` export.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
@@ -15371,6 +15518,9 @@ impl From<(f64, f64, i32)> for TimingTickSpanOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle2dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -15386,9 +15536,6 @@ pub struct Triangle2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -15404,9 +15551,6 @@ pub struct Triangle2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The triangle point channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub points: Option<Vec<models::Channel2d>>,
@@ -15426,6 +15570,9 @@ impl Triangle2dConfigureOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle3dConfigureOptions {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_spans: Option<Vec<models::ActiveSpan>>,
     /// The texture size used for scale conversion.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub bitmap_size: Option<Vec<f64>>,
@@ -15441,9 +15588,6 @@ pub struct Triangle3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -15459,9 +15603,6 @@ pub struct Triangle3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -31889,7 +32030,7 @@ impl AfterEffects {
         crate::client::call::<models::AeProject>(request)
     }
 
-    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     pub fn parse_live(options: impl Into<AeParseLiveOptions>) -> Result<models::AeProject, Error> {
         let options: AeParseLiveOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -33274,6 +33415,18 @@ impl Diagnostics {
             map.insert("op".to_string(), json!("Diagnostics.diagnoseStoryboard"));
         }
         crate::client::call::<models::DiagnosticReport>(request)
+    }
+
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    pub fn frame_stats(
+        options: impl Into<FrameStatsRequestOptions>,
+    ) -> Result<models::FrameStatsResult, Error> {
+        let options: FrameStatsRequestOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Diagnostics.frameStats"));
+        }
+        crate::client::call::<models::FrameStatsResult>(request)
     }
 }
 
@@ -35386,6 +35539,42 @@ impl Optimize {
         let options: OptimizeStoryboardOptions = options.into();
         crate::Client::optimize_storyboard(options.storyboard, options.options)
     }
+
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    pub fn reduce_commands(
+        options: impl Into<OptimizeReduceCommandsOptions>,
+    ) -> Result<models::OptimizeReduceCommandsResult, Error> {
+        let options: OptimizeReduceCommandsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Optimize.reduceCommands"));
+        }
+        crate::client::call::<models::OptimizeReduceCommandsResult>(request)
+    }
+
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    pub fn reduce_keyframes(
+        options: impl Into<OptimizeReduceKeyframesOptions>,
+    ) -> Result<models::KeyframesResult, Error> {
+        let options: OptimizeReduceKeyframesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Optimize.reduceKeyframes"));
+        }
+        crate::client::call::<models::KeyframesResult>(request)
+    }
+
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    pub fn smooth_keyframes(
+        options: impl Into<OptimizeSmoothKeyframesOptions>,
+    ) -> Result<models::KeyframesResult, Error> {
+        let options: OptimizeSmoothKeyframesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Optimize.smoothKeyframes"));
+        }
+        crate::client::call::<models::KeyframesResult>(request)
+    }
 }
 
 /// The stateless osb_client `Orientation` client. Call its associated functions directly; it has no instance state and does not need disposal.
@@ -35824,13 +36013,13 @@ impl Project {
     }
 
     /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
-    pub fn snapshot(
+    pub fn snapshot_ae(
         options: impl Into<ProjectFolderOptions>,
     ) -> Result<models::AeLiveSnapshot, Error> {
         let options: ProjectFolderOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Project.snapshot"));
+            map.insert("op".to_string(), json!("Project.snapshotAe"));
         }
         crate::client::call::<models::AeLiveSnapshot>(request)
     }

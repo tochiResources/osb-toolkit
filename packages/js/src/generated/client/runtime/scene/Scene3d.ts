@@ -4,11 +4,10 @@ import {
     resolveRuntimeConfiguration,
     type Disposable,
 } from '../../../bridge';
-import { Scene3dAPI } from '../../../api/scene/Scene3dAPI';
 import { Scene3d as Scene3dBase } from '../../base/runtime/scene/Scene3d';
-import { Camera2d, Camera2dImpl } from './Camera2d';
-import { Camera3d, Camera3dImpl } from './Camera3d';
-import { Node3d, Node3dImpl } from '../storyboard/Node3d';
+import { Camera2dImpl } from './Camera2d';
+import { Camera3dImpl } from './Camera3d';
+import { Node3dImpl } from '../storyboard/Node3d';
 import type { GeneratorOptions } from '../../options';
 import type { Scene3d as Scene3dModel } from '../../../models/scene/Scene3d';
 import { Layer2dImpl } from '../storyboard/Layer2d';

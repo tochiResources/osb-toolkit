@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ActiveSpan } from '../../storyboard/ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from '../../storyboard/ActiveSpan';
+
 /**
  * Set a sprite's (or animation's) static configuration: name, export flags and
  * After Effects-style in/out points. Output clips the commands to the points:
@@ -23,6 +31,13 @@ import { mapValues } from '../../../runtime';
  */
 export interface SpriteConfigureRequest {
     /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them). Either point of a pair may be left
+     * open: it then runs to the first or last command. Pairs are resolved into
+     * ordered, merged timespans.
+     */
+    activeSpans?: Array<ActiveSpan> | null;
+    /**
      * The command split threshold for `.osb` export.
      */
     commandSplitThreshold?: number | null;
@@ -31,10 +46,6 @@ export interface SpriteConfigureRequest {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms); a negative value clears it.
-     */
-    inPoint?: number | null;
-    /**
      * The layer handle.
      */
     layer: number;
@@ -42,10 +53,6 @@ export interface SpriteConfigureRequest {
      * The sprite's name.
      */
     name?: string | null;
-    /**
-     * The out point (ms); a negative value clears it.
-     */
-    outPoint?: number | null;
     /**
      * The sprite handle.
      */
@@ -77,12 +84,11 @@ export function SpriteConfigureRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
         'layer': json['layer'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'sprite': json['sprite'],
     };
 }
@@ -104,12 +110,11 @@ export function SpriteConfigureRequestToJSONTyped(value?: SpriteConfigureRequest
 
     return {
         
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'exclude': value['exclude'],
-        'inPoint': value['inPoint'],
         'layer': value['layer'],
         'name': value['name'],
-        'outPoint': value['outPoint'],
         'sprite': value['sprite'],
     };
 }

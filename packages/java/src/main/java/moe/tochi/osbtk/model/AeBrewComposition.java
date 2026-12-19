@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A composition the AeBrew entry selects through the AeToOsb data API.
+ * A composition the AeBrew entry selects through AeBrew&#39;s composition data API.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeBrewComposition {

@@ -8,6 +8,28 @@
 
 namespace osbtk::osb_client {
 
+/// The abstract stateless osb_client `Parsing` client. Call its static methods directly; it cannot be initialized explicitly.
+class Parsing : public detail::ParsingBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Parsing() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Parsing::~Parsing() = default;
+
+/// The abstract stateless osb_client `Command` client. Call its static methods directly; it cannot be initialized explicitly.
+class Command : public detail::CommandBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Command() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Command::~Command() = default;
+
 /// The abstract stateless osb_client `Origin` client. Call its static methods directly; it cannot be initialized explicitly.
 class Origin : public detail::OriginBase {
 public:

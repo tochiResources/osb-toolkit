@@ -4,6 +4,7 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "ActiveSpan": "active_span",
     "Animation2dInfo": "animation2d_info",
     "Animation2dState": "animation2d_state",
     "Animation3dInfo": "animation3d_info",
@@ -43,6 +44,7 @@ _EXPORTS = {
     "Mesh3dInfo": "mesh3d_info",
     "Mesh3dState": "mesh3d_state",
     "MeshFace": "mesh_face",
+    "MotionSmoothing": "motion_smoothing",
     "MoveSampling": "move_sampling",
     "MoveXSampling": "move_x_sampling",
     "MoveYSampling": "move_y_sampling",

@@ -2,17 +2,13 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Triangle3dAPI } from '../../../../api/storyboard/Triangle3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Triangle3dInfo } from '../../../../models/storyboard/Triangle3dInfo';
 import type { Triangle3dState } from '../../../../models/storyboard/Triangle3dState';
-import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Object3dStateOptions, Object3dTimeOptions, Triangle3dConfigureOptions } from '../../../options';
-import { isObject3dStateOptions, isObject3dTimeOptions, isTriangle3dConfigureOptions } from '../../../options';
+import { isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Triangle3d` base client.
@@ -39,7 +35,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

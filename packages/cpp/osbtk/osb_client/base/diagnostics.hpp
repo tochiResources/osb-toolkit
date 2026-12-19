@@ -44,6 +44,15 @@ public:
     /// Diagnose a storyboard model for command, timing and overlap issues.
     template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json diagnose_storyboard(T&& value);
 
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    static Json frame_stats(const FrameStatsRequestOptions& options);
+
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json frame_stats(T&& value);
+
+    /// Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+    static Json frame_stats(Storyboard storyboard, FrameStatsRequestOptions positional_options);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }

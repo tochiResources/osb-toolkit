@@ -20,7 +20,7 @@ pub struct CubicBezierEasing {
 }
 
 fn default_cubic_bezier_intensity() -> f64 {
-    2.0
+    1.0
 }
 
 fn is_default_cubic_bezier_intensity(value: &f64) -> bool {
@@ -34,7 +34,7 @@ impl Default for CubicBezierEasing {
 }
 
 impl CubicBezierEasing {
-    /// Creates a cubic-bezier easing from its four control-point coordinates with intensity 2.
+    /// Creates a cubic-bezier easing from its four control-point coordinates with intensity 1.
     pub fn new(x1: f64, y1: f64, x2: f64, y2: f64) -> Self {
         Self {
             intensity: default_cubic_bezier_intensity(),

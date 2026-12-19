@@ -16,6 +16,24 @@ struct OptimizeOsuOptions {
     std::string text = "";
 };
 
+/// `Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).
+struct OptimizeReduceCommandsOptions {
+    /// The per-kind sampling (the generate defaults when absent).
+    std::optional<CommandSampling> sampling;
+    /// The storyboard model.
+    Storyboard storyboard = {};
+    /// The sample step in milliseconds when the sampling sets none (default `16`).
+    std::optional<double> time_step;
+};
+
+/// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+struct OptimizeReduceKeyframesOptions {
+    /// The keyframes (any number of value components).
+    std::vector<ChannelKeyframe> keyframes = {};
+    /// How they are reduced.
+    std::optional<KeyframeSampling> sampling;
+};
+
 /// An `.osb` optimization request.
 struct OptimizeRequestOptions {
     /// The storyboard text.
@@ -36,6 +54,14 @@ struct OptimizeRequestOptions {
     bool deduplicate_sprites = false;
     /// Sort sprites by their earliest command time.
     bool sort_sprites = false;
+};
+
+/// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.
+struct OptimizeSmoothKeyframesOptions {
+    /// The keyframes (any number of value components).
+    std::vector<ChannelKeyframe> keyframes = {};
+    /// The One Euro filter settings (defaults when absent).
+    std::optional<MotionSmoothing> smoothing;
 };
 
 /// A live-model optimization/export request.

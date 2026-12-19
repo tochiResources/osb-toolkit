@@ -24,7 +24,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 /**
- * An After Effects layer type (AeToOsb&#39;s &#x60;layer_type&#x60; values).
+ * An After Effects layer type (the &#x60;layer_type&#x60; values of a project database).
  */
 @JsonAdapter(AeLayerType.Adapter.class)
 public enum AeLayerType {

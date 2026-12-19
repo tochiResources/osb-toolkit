@@ -52,7 +52,7 @@ public abstract class AfterEffects
     /// </summary>
     /// <param name="options">`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseAep(AeParseAepOptions options) => Api.ParseAep(new Model.AeParseAepRequest(bytes: options.Bytes, path: options.Path));
+    public static Model.AeProject ParseAep(AeParseAepOptions options) => Api.ParseAep(new Model.AeParseAepRequest(bytes: options.Bytes, options: options.Options, path: options.Path));
 
     /// <summary>
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
@@ -64,21 +64,21 @@ public abstract class AfterEffects
     /// <summary>
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
     /// </summary>
-    /// <param name="path">The `.aepx` file path (used when `text` is absent).</param>
+    /// <param name="options">How keyframes are parsed (custom easing intensity, ...).</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseAepx(string path) =>
-        ParseAepx(new AeParseAepxOptions { Path = path });
+    public static Model.AeProject ParseAepx(Model.AeParseOptions options) =>
+        ParseAepx(new AeParseAepxOptions { Options = options });
 
     /// <summary>
     /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
     /// </summary>
-    /// <param name="path">The `.aepx` file path (used when `text` is absent).</param>
-    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <param name="options">How keyframes are parsed (custom easing intensity, ...).</param>
+    /// <param name="moreOptions">The remaining options; the positional values above take precedence.</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseAepx(string path, AeParseAepxOptions options)
+    public static Model.AeProject ParseAepx(Model.AeParseOptions options, AeParseAepxOptions moreOptions)
     {
-        options.Path = path;
-        return ParseAepx(options);
+        moreOptions.Options = options;
+        return ParseAepx(moreOptions);
     }
 
     /// <summary>
@@ -86,20 +86,32 @@ public abstract class AfterEffects
     /// </summary>
     /// <param name="options">`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseAepx(AeParseAepxOptions options) => Api.ParseAepx(new Model.AeParseAepxRequest(path: options.Path, text: options.Text));
+    public static Model.AeProject ParseAepx(AeParseAepxOptions options) => Api.ParseAepx(new Model.AeParseAepxRequest(options: options.Options, path: options.Path, text: options.Text));
 
     /// <summary>
-    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     /// </summary>
-    /// <param name="snapshot">The rows (from `Project.snapshot`, or aetoosb's live store).</param>
+    /// <param name="snapshot">The rows (from `Project.snapshotAe` or a live extraction).</param>
     /// <returns>The project</returns>
     public static Model.AeProject ParseLive(Model.AeLiveSnapshot snapshot) =>
         ParseLive(new AeParseLiveOptions { Snapshot = snapshot });
 
     /// <summary>
-    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+    /// </summary>
+    /// <param name="snapshot">The rows (from `Project.snapshotAe` or a live extraction).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseLive(Model.AeLiveSnapshot snapshot, AeParseLiveOptions options)
+    {
+        options.Snapshot = snapshot;
+        return ParseLive(options);
+    }
+
+    /// <summary>
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
     /// </summary>
     /// <param name="options">`AfterEffects.parseLive`: the live-extraction rows of a project database.</param>
     /// <returns>The project</returns>
-    public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(snapshot: options.Snapshot));
+    public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(options: options.Options, snapshot: options.Snapshot));
 }

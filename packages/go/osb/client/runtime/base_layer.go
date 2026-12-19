@@ -76,11 +76,8 @@ func (c *layerBase) ChangePosition(ctx context.Context, options osbClient.GroupC
 // returns: The layer configuration was updated
 func (c *layerBase) Configure(ctx context.Context, options osbClient.LayerConfigureOptions) (*http.Response, error) {
 	body := osb.NewLayerConfigureRequest(c.handle)
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
 	}
 	if options.ReverseDepth != nil {
 		body.SetReverseDepth(*options.ReverseDepth)

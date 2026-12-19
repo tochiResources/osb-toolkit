@@ -21,8 +21,8 @@ pub struct ProjectSetExtensionRequest {
     #[serde(rename = "manifest")]
     pub manifest: Box<models::ProjectManifest>,
     /// The adapter's data (`null` removes it).
-    #[serde(rename = "value")]
-    pub value: serde_json::Value,
+    #[serde(rename = "value", deserialize_with = "Option::deserialize")]
+    pub value: Option<serde_json::Value>,
 }
 
 impl ProjectSetExtensionRequest {
@@ -30,7 +30,7 @@ impl ProjectSetExtensionRequest {
     pub fn new(
         adapter_id: String,
         manifest: models::ProjectManifest,
-        value: serde_json::Value,
+        value: Option<serde_json::Value>,
     ) -> ProjectSetExtensionRequest {
         ProjectSetExtensionRequest {
             adapter_id,

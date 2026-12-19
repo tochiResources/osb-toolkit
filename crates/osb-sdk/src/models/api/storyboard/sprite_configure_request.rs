@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// SpriteConfigureRequest : Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SpriteConfigureRequest {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+    #[serde(
+        rename = "activeSpans",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_spans: Option<Option<Vec<models::ActiveSpan>>>,
     /// The command split threshold for `.osb` export.
     #[serde(
         rename = "commandSplitThreshold",
@@ -30,14 +38,6 @@ pub struct SpriteConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude: Option<Option<bool>>,
-    /// The in point (ms); a negative value clears it.
-    #[serde(
-        rename = "inPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub in_point: Option<Option<f64>>,
     /// The layer handle.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -49,14 +49,6 @@ pub struct SpriteConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub name: Option<Option<String>>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(
-        rename = "outPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub out_point: Option<Option<f64>>,
     /// The sprite handle.
     #[serde(rename = "sprite")]
     pub sprite: i32,
@@ -66,12 +58,11 @@ impl SpriteConfigureRequest {
     /// Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
     pub fn new(layer: i32, sprite: i32) -> SpriteConfigureRequest {
         SpriteConfigureRequest {
+            active_spans: None,
             command_split_threshold: None,
             exclude: None,
-            in_point: None,
             layer,
             name: None,
-            out_point: None,
             sprite,
         }
     }

@@ -94,4 +94,85 @@ public abstract class Optimize
     /// <param name="options">A live-model optimization/export request.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
     public static Model.OptimizeResult OptimizeStoryboard(OptimizeStoryboardOptions options) => Api.OptimizeStoryboard(new Model.OptimizeStoryboardRequest(exportSettings: options.ExportSettings, options: options.Options, storyboard: options.Storyboard));
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model.</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard) =>
+        ReduceCommands(new OptimizeReduceCommandsOptions { Storyboard = storyboard });
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="storyboard">The storyboard model.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(Model.Storyboard storyboard, OptimizeReduceCommandsOptions options)
+    {
+        options.Storyboard = storyboard;
+        return ReduceCommands(options);
+    }
+
+    /// <summary>
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    /// </summary>
+    /// <param name="options">`Optimize.reduceCommands`: resample and simplify an existing storyboard's commands with the generate sampling (per kind; loops and triggers kept).</param>
+    /// <returns>The reduced storyboard and counts</returns>
+    public static Model.OptimizeReduceCommandsResult ReduceCommands(OptimizeReduceCommandsOptions options) => Api.ReduceCommands(new Model.OptimizeReduceCommandsRequest(sampling: options.Sampling, storyboard: options.Storyboard, timeStep: options.TimeStep));
+
+    /// <summary>
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    /// </summary>
+    /// <param name="keyframes">The keyframes (any number of value components).</param>
+    /// <returns>The reduced keyframes</returns>
+    public static Model.KeyframesResult ReduceKeyframes(List<Model.ChannelKeyframe> keyframes) =>
+        ReduceKeyframes(new OptimizeReduceKeyframesOptions { Keyframes = keyframes });
+
+    /// <summary>
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    /// </summary>
+    /// <param name="keyframes">The keyframes (any number of value components).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The reduced keyframes</returns>
+    public static Model.KeyframesResult ReduceKeyframes(List<Model.ChannelKeyframe> keyframes, OptimizeReduceKeyframesOptions options)
+    {
+        options.Keyframes = keyframes;
+        return ReduceKeyframes(options);
+    }
+
+    /// <summary>
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    /// </summary>
+    /// <param name="options">`Optimize.reduceKeyframes`: simplify a keyframe list on its own.</param>
+    /// <returns>The reduced keyframes</returns>
+    public static Model.KeyframesResult ReduceKeyframes(OptimizeReduceKeyframesOptions options) => Api.ReduceKeyframes(new Model.OptimizeReduceKeyframesRequest(keyframes: options.Keyframes, sampling: options.Sampling));
+
+    /// <summary>
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    /// </summary>
+    /// <param name="keyframes">The keyframes (any number of value components).</param>
+    /// <returns>The smoothed keyframes</returns>
+    public static Model.KeyframesResult SmoothKeyframes(List<Model.ChannelKeyframe> keyframes) =>
+        SmoothKeyframes(new OptimizeSmoothKeyframesOptions { Keyframes = keyframes });
+
+    /// <summary>
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    /// </summary>
+    /// <param name="keyframes">The keyframes (any number of value components).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The smoothed keyframes</returns>
+    public static Model.KeyframesResult SmoothKeyframes(List<Model.ChannelKeyframe> keyframes, OptimizeSmoothKeyframesOptions options)
+    {
+        options.Keyframes = keyframes;
+        return SmoothKeyframes(options);
+    }
+
+    /// <summary>
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    /// </summary>
+    /// <param name="options">`Optimize.smoothKeyframes`: remove jitter from a keyframe list without reducing it.</param>
+    /// <returns>The smoothed keyframes</returns>
+    public static Model.KeyframesResult SmoothKeyframes(OptimizeSmoothKeyframesOptions options) => Api.SmoothKeyframes(new Model.OptimizeSmoothKeyframesRequest(keyframes: options.Keyframes, smoothing: options.Smoothing));
 }

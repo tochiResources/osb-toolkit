@@ -23,6 +23,7 @@ const (
 	SAMPLINGALGORITHM_RAW             SamplingAlgorithm = "Raw"
 	SAMPLINGALGORITHM_DOUGLAS_PEUCKER SamplingAlgorithm = "DouglasPeucker"
 	SAMPLINGALGORITHM_VISVALINGAM     SamplingAlgorithm = "Visvalingam"
+	SAMPLINGALGORITHM_OPTIMAL         SamplingAlgorithm = "Optimal"
 	SAMPLINGALGORITHM_EASING_FIT      SamplingAlgorithm = "EasingFit"
 )
 
@@ -31,6 +32,7 @@ var AllowedSamplingAlgorithmEnumValues = []SamplingAlgorithm{
 	"Raw",
 	"DouglasPeucker",
 	"Visvalingam",
+	"Optimal",
 	"EasingFit",
 }
 

@@ -20,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../../core/OsbLayer';
+import type { ActiveSpan } from '../../storyboard/ActiveSpan';
+import {
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from '../../storyboard/ActiveSpan';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
     Scene3dFromJSON,
@@ -34,6 +41,13 @@ import {
  * @interface Scene3dConfigureRequest
  */
 export interface Scene3dConfigureRequest {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    activeSpans?: Array<ActiveSpan> | null;
     /**
      * The command split threshold for `.osb` export.
      */
@@ -51,11 +65,6 @@ export interface Scene3dConfigureRequest {
      */
     exclude?: boolean | null;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    inPoint?: number | null;
-    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -71,10 +80,6 @@ export interface Scene3dConfigureRequest {
      * A label for debugging.
      */
     name?: string | null;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    outPoint?: number | null;
     /**
      * The 3D scene to update.
      */
@@ -106,16 +111,15 @@ export function Scene3dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
+        'activeSpans': json['activeSpans'] === undefined ? undefined : json['activeSpans'] === null ? null : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
-        'inPoint': json['inPoint'] === undefined ? undefined : json['inPoint'] === null ? null : json['inPoint'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'outPoint': json['outPoint'] === undefined ? undefined : json['outPoint'] === null ? null : json['outPoint'],
         'scene': json['scene'] === undefined ? undefined : json['scene'] === null ? null : Scene3dFromJSON(json['scene']),
     };
 }
@@ -137,16 +141,15 @@ export function Scene3dConfigureRequestToJSONTyped(value?: Scene3dConfigureReque
 
     return {
         
+        'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'exclude': value['exclude'],
-        'inPoint': value['inPoint'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
         'name': value['name'],
-        'outPoint': value['outPoint'],
         'scene': Scene3dToJSON(value['scene']),
     };
 }

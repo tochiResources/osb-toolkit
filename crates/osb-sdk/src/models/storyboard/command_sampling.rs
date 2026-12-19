@@ -102,6 +102,14 @@ pub struct CommandSampling {
         skip_serializing_if = "Option::is_none"
     )]
     pub scale_vec: Option<Option<Box<models::ScaleVecSampling>>>,
+    /// The default jitter smoothing for every kind (off by default).
+    #[serde(
+        rename = "smoothing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub smoothing: Option<Option<Box<models::MotionSmoothing>>>,
     /// The default start threshold (ms from the first keyframe kept as sampled).
     #[serde(
         rename = "startThreshold",
@@ -143,6 +151,7 @@ impl CommandSampling {
             rotate: None,
             scale: None,
             scale_vec: None,
+            smoothing: None,
             start_threshold: None,
             threshold: None,
             time_step: None,

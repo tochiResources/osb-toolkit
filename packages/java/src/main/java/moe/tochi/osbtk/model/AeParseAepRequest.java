@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.AeParseOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -59,6 +60,11 @@ public class AeParseAepRequest {
   @javax.annotation.Nullable
   private List<Integer> bytes = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_OPTIONS = "options";
+  @SerializedName(SERIALIZED_NAME_OPTIONS)
+  @javax.annotation.Nullable
+  private AeParseOptions options;
+
   public static final String SERIALIZED_NAME_PATH = "path";
   @SerializedName(SERIALIZED_NAME_PATH)
   @javax.annotation.Nullable
@@ -94,6 +100,25 @@ public class AeParseAepRequest {
   }
 
 
+  public AeParseAepRequest options(@javax.annotation.Nullable AeParseOptions options) {
+    this.options = options;
+    return this;
+  }
+
+  /**
+   * How keyframes are parsed (custom easing intensity, ...).
+   * @return options
+   */
+  @javax.annotation.Nullable
+  public AeParseOptions getOptions() {
+    return options;
+  }
+
+  public void setOptions(@javax.annotation.Nullable AeParseOptions options) {
+    this.options = options;
+  }
+
+
   public AeParseAepRequest path(@javax.annotation.Nullable String path) {
     this.path = path;
     return this;
@@ -124,6 +149,7 @@ public class AeParseAepRequest {
     }
     AeParseAepRequest aeParseAepRequest = (AeParseAepRequest) o;
     return Objects.equals(this.bytes, aeParseAepRequest.bytes) &&
+        Objects.equals(this.options, aeParseAepRequest.options) &&
         Objects.equals(this.path, aeParseAepRequest.path);
   }
 
@@ -133,7 +159,7 @@ public class AeParseAepRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(bytes, path);
+    return Objects.hash(bytes, options, path);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -148,6 +174,7 @@ public class AeParseAepRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeParseAepRequest {\n");
     sb.append("    bytes: ").append(toIndentedString(bytes)).append("\n");
+    sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -167,7 +194,7 @@ public class AeParseAepRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bytes", "path"));
+    openapiFields = new HashSet<String>(Arrays.asList("bytes", "options", "path"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -197,6 +224,10 @@ public class AeParseAepRequest {
       // ensure the optional json data is an array if present
       if (jsonObj.get("bytes") != null && !jsonObj.get("bytes").isJsonNull() && !jsonObj.get("bytes").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bytes` to be an array in the JSON string but got `%s`", jsonObj.get("bytes").toString()));
+      }
+      // validate the optional field `options`
+      if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
+        AeParseOptions.validateJsonElement(jsonObj.get("options"));
       }
       if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));

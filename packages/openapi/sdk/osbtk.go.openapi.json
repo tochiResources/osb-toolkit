@@ -75,6 +75,30 @@
         ],
         "type": "object"
       },
+      "ActiveSpan": {
+        "description": "One in/out point pair in milliseconds; `None` leaves that side open.",
+        "properties": {
+          "inPoint": {
+            "description": "The in point; `None` starts at the object's first command.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "InPoint"
+          },
+          "outPoint": {
+            "description": "The out point; `None` ends at the object's last command.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "OutPoint"
+          }
+        },
+        "type": "object"
+      },
       "AdapterCapability": {
         "description": "One format an adapter reads or writes.",
         "properties": {
@@ -213,7 +237,7 @@
         "type": "object"
       },
       "AeBrewComposition": {
-        "description": "A composition the AeBrew entry selects through the AeToOsb data API.",
+        "description": "A composition the AeBrew entry selects through AeBrew's composition data API.",
         "properties": {
           "id": {
             "description": "The composition id.",
@@ -238,7 +262,7 @@
         "properties": {
           "className": {
             "default": null,
-            "description": "The entry class name (`AeToOsb`).",
+            "description": "The entry class name (`OsbScript`).",
             "type": [
               "string",
               "null"
@@ -256,7 +280,7 @@
           },
           "includeSelection": {
             "default": false,
-            "description": "Emit a composition-selection region using the AeToOsb data API.",
+            "description": "Emit a composition-selection region using AeBrew's composition data API.",
             "type": "boolean",
             "x-osbtk-sdk-name": "IncludeSelection"
           },
@@ -280,7 +304,7 @@
           },
           "sourceClassName": {
             "default": null,
-            "description": "The source class name (`AeToOsbSource`).",
+            "description": "The source class name (`OsbScriptSource`).",
             "type": [
               "string",
               "null"
@@ -289,7 +313,7 @@
           },
           "sourceNamespace": {
             "default": null,
-            "description": "The source namespace (`AeToOsbCore.Generated`).",
+            "description": "The source namespace (`OsbScripts.Generated`).",
             "type": [
               "string",
               "null"
@@ -921,7 +945,7 @@
         "type": "object"
       },
       "AeLayerType": {
-        "description": "An After Effects layer type (AeToOsb's `layer_type` values).",
+        "description": "An After Effects layer type (the `layer_type` values of a project database).",
         "enum": [
           "Composition",
           "Shape",
@@ -947,7 +971,7 @@
         "type": "string"
       },
       "AeLiveSnapshot": {
-        "description": "The rows of a live After Effects extraction (AeToOsb's project store).",
+        "description": "The rows of a live After Effects extraction (a project database).",
         "properties": {
           "compositions": {
             "description": "The `compositions` rows.",
@@ -992,6 +1016,19 @@
             "type": "array",
             "x-osbtk-sdk-name": "Bytes"
           },
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeParseOptions",
+                "description": "How keyframes are parsed (custom easing intensity, ...)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How keyframes are parsed (custom easing intensity, ...).",
+            "x-osbtk-sdk-name": "Options"
+          },
           "path": {
             "description": "The `.aep` file path (used when `bytes` is empty).",
             "type": [
@@ -1006,6 +1043,19 @@
       "AeParseAepxRequest": {
         "description": "`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.",
         "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeParseOptions",
+                "description": "How keyframes are parsed (custom easing intensity, ...)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How keyframes are parsed (custom easing intensity, ...).",
+            "x-osbtk-sdk-name": "Options"
+          },
           "path": {
             "description": "The `.aepx` file path (used when `text` is absent).",
             "type": [
@@ -1028,15 +1078,51 @@
       "AeParseLiveRequest": {
         "description": "`AfterEffects.parseLive`: the live-extraction rows of a project database.",
         "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeParseOptions",
+                "description": "How keyframes are parsed (custom easing intensity, ...)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How keyframes are parsed (custom easing intensity, ...).",
+            "x-osbtk-sdk-name": "Options"
+          },
           "snapshot": {
             "$ref": "#/components/schemas/AeLiveSnapshot",
-            "description": "The rows (from `Project.snapshot`, or aetoosb's live store).",
+            "description": "The rows (from `Project.snapshotAe` or a live extraction).",
             "x-osbtk-sdk-name": "Snapshot"
           }
         },
         "required": [
           "snapshot"
         ],
+        "type": "object"
+      },
+      "AeParseOptions": {
+        "description": "How After Effects keyframes are turned into toolkit keyframes.",
+        "properties": {
+          "customEasing": {
+            "description": "Whether segments keep their exact After Effects curve (`true` by\ndefault); `false` uses the named easing instead (linear when none).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "CustomEasing"
+          },
+          "easingIntensity": {
+            "description": "The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by\ndefault. `1` keeps the plain bezier curve.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "EasingIntensity"
+          }
+        },
         "type": "object"
       },
       "AeProject": {
@@ -4946,6 +5032,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -6369,6 +6468,19 @@
             "description": "`scaleVec` sampling.",
             "x-osbtk-sdk-name": "ScaleVec"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "The default jitter smoothing for every kind (off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The default jitter smoothing for every kind (off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "The default start threshold (ms from the first keyframe kept as sampled).",
             "format": "double",
@@ -7165,7 +7277,7 @@
         "description": "A CSS-style cubic-bezier easing with an intensity about linear.\n\nThe curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`\nand `(x2, y2)`. `intensity` warps the curve's timing while keeping both\nendpoints fixed; the default is `2`.",
         "properties": {
           "intensity": {
-            "default": 2,
+            "default": 1,
             "description": "How strong the easing should be (`>1` strengthens the deviation from\nlinear, `<1` relaxes it toward linear).",
             "format": "double",
             "type": "number",
@@ -7489,6 +7601,15 @@
           "osb.command.duplicate",
           "osb.command.overlap",
           "osb.command.split_recommended",
+          "osb.command.scale_conflict",
+          "osb.command.move_conflict",
+          "osb.sprite.invisible",
+          "osb.frame.sprites",
+          "osb.frame.batches",
+          "osb.frame.commands",
+          "osb.frame.hidden_commands",
+          "osb.frame.screen_fill",
+          "osb.frame.texture_memory",
           "osb.layer.empty",
           "osb.loop.invalid_count",
           "osb.loop.empty",
@@ -8584,6 +8705,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -8861,6 +8995,214 @@
           "count",
           "outputDir",
           "pattern"
+        ],
+        "type": "object"
+      },
+      "FrameStats": {
+        "description": "The load of one frame.",
+        "properties": {
+          "batches": {
+            "description": "Draw batches.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Batches"
+          },
+          "commands": {
+            "description": "The command cost of the active sprites.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Commands"
+          },
+          "effectiveCommands": {
+            "description": "The command cost of the sprites that reach the screen.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "EffectiveCommands"
+          },
+          "incompatibleCommands": {
+            "description": "Whether an active sprite mixes incompatible commands.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "IncompatibleCommands"
+          },
+          "overlappedCommands": {
+            "description": "Whether an active sprite has overlapping commands.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "OverlappedCommands"
+          },
+          "screenFill": {
+            "description": "The drawn area over the widescreen area (overdraw, in screens).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "ScreenFill"
+          },
+          "sprites": {
+            "description": "Active sprites.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Sprites"
+          },
+          "textureMemoryMb": {
+            "description": "The memory of the textures the frame draws, in MB (RGBA).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "TextureMemoryMb"
+          },
+          "time": {
+            "description": "The frame time in milliseconds.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Time"
+          }
+        },
+        "required": [
+          "time",
+          "sprites",
+          "batches",
+          "commands",
+          "effectiveCommands",
+          "screenFill",
+          "textureMemoryMb",
+          "overlappedCommands",
+          "incompatibleCommands"
+        ],
+        "type": "object"
+      },
+      "FrameStatsOptions": {
+        "description": "How the frames are sampled.",
+        "properties": {
+          "end": {
+            "description": "The last sampled time (default: the storyboard's last command).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "End"
+          },
+          "interval": {
+            "description": "The sampling interval in milliseconds (default `100`).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Interval"
+          },
+          "start": {
+            "description": "The first sampled time (default: the storyboard's first command).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Start"
+          },
+          "textureSizes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "description": "Texture sizes in pixels by texture path. Without a sprite's size its\ncommands count as effective, and it adds no screen fill or memory.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object",
+            "x-osbtk-sdk-name": "TextureSizes"
+          }
+        },
+        "type": "object"
+      },
+      "FrameStatsReport": {
+        "description": "The sampled frames' worst values.",
+        "properties": {
+          "frames": {
+            "description": "The number of frames sampled.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Frames"
+          },
+          "peakBatches": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the most draw batches.",
+            "x-osbtk-sdk-name": "PeakBatches"
+          },
+          "peakCommands": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the highest command cost.",
+            "x-osbtk-sdk-name": "PeakCommands"
+          },
+          "peakHiddenCommands": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the most commands on hidden sprites.",
+            "x-osbtk-sdk-name": "PeakHiddenCommands"
+          },
+          "peakScreenFill": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the most overdraw.",
+            "x-osbtk-sdk-name": "PeakScreenFill"
+          },
+          "peakSprites": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the most active sprites.",
+            "x-osbtk-sdk-name": "PeakSprites"
+          },
+          "peakTextureMemory": {
+            "$ref": "#/components/schemas/FrameStats",
+            "description": "The frame with the most texture memory.",
+            "x-osbtk-sdk-name": "PeakTextureMemory"
+          }
+        },
+        "required": [
+          "frames",
+          "peakSprites",
+          "peakBatches",
+          "peakCommands",
+          "peakHiddenCommands",
+          "peakScreenFill",
+          "peakTextureMemory"
+        ],
+        "type": "object"
+      },
+      "FrameStatsRequest": {
+        "description": "A frame-load analysis request for the storyboard model.",
+        "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FrameStatsOptions",
+                "description": "How the frames are sampled (every 100ms over the storyboard by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How the frames are sampled (every 100ms over the storyboard by default).",
+            "x-osbtk-sdk-name": "Options"
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard model.",
+            "x-osbtk-sdk-name": "Storyboard"
+          }
+        },
+        "required": [
+          "storyboard"
+        ],
+        "type": "object"
+      },
+      "FrameStatsResult": {
+        "description": "The worst sampled frames plus the findings above the load limits.",
+        "properties": {
+          "diagnostics": {
+            "$ref": "#/components/schemas/DiagnosticReport",
+            "description": "The frame findings (`osb.frame.*`).",
+            "x-osbtk-sdk-name": "Diagnostics"
+          },
+          "report": {
+            "$ref": "#/components/schemas/FrameStatsReport",
+            "description": "The worst frame of each measure.",
+            "x-osbtk-sdk-name": "Report"
+          }
+        },
+        "required": [
+          "report",
+          "diagnostics"
         ],
         "type": "object"
       },
@@ -11985,7 +12327,7 @@
           },
           "composition": {
             "default": null,
-            "description": "The composition (base) name; `AeToOsb Import` by default.",
+            "description": "The composition (base) name; `Storyboard Import` by default.",
             "type": [
               "string",
               "null"
@@ -13258,6 +13600,84 @@
         },
         "type": "object"
       },
+      "KeyframeSampling": {
+        "description": "How a keyframe list is reduced (every field optional).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (default `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (default `DouglasPeucker`).",
+            "x-osbtk-sdk-name": "Algorithm"
+          },
+          "decimals": {
+            "description": "Decimal places kept values are rounded to (default `3`; `7` or more skips rounding).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Decimals"
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (default `0`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "EndThreshold"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Jitter smoothing applied before reducing (default: off)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Jitter smoothing applied before reducing (default: off).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (default `0`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "StartThreshold"
+          },
+          "timeStep": {
+            "description": "Drop samples closer than this many milliseconds first (default: keep all).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TimeStep"
+          },
+          "tolerance": {
+            "description": "The largest error a reduced segment may have, in the values' units\n(default `0.01`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Tolerance"
+          }
+        },
+        "type": "object"
+      },
       "KeyframeScaleKeyframesRequest": {
         "description": "Multiply keyframe values by a scaling factor.",
         "properties": {
@@ -13535,6 +13955,23 @@
             "type": "array"
           }
         ]
+      },
+      "KeyframesResult": {
+        "description": "The processed keyframes.",
+        "properties": {
+          "keyframes": {
+            "description": "The keyframes.",
+            "items": {
+              "$ref": "#/components/schemas/ChannelKeyframe"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Keyframes"
+          }
+        },
+        "required": [
+          "keyframes"
+        ],
+        "type": "object"
       },
       "LODSpriteInfo": {
         "description": "Level-of-detail fallback sprite metadata.",
@@ -13969,29 +14406,22 @@
       "LayerConfigureRequest": {
         "description": "Set a layer's or group's static configuration: reverse depth and in/out\npoints applied to every sprite and sample in it (intersected with their own).",
         "properties": {
-          "inPoint": {
-            "description": "The in point (ms); a negative value clears it.",
-            "format": "double",
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in, replacing the current\nones (an empty list clears them). Either point of a pair may be left\nopen: it then runs to the first or last command. Pairs are resolved into\nordered, merged timespans.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
             "type": [
-              "number",
+              "array",
               "null"
             ],
-            "x-osbtk-sdk-name": "InPoint"
+            "x-osbtk-sdk-name": "ActiveSpans"
           },
           "layer": {
             "description": "The layer or group handle.",
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "Layer"
-          },
-          "outPoint": {
-            "description": "The out point (ms); a negative value clears it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "reverseDepth": {
             "description": "Whether children are emitted in reverse order.",
@@ -17067,6 +17497,33 @@
         ],
         "type": "object"
       },
+      "MotionSmoothing": {
+        "description": "A One Euro filter that removes jitter from sampled motion (such as tracking\ndata) before it is reduced: an exponential smoother whose cutoff rises with\nthe motion's speed, so slow motion is steadied and fast motion keeps up. It\nruns forward and then backward, so the smoothed motion does not lag.",
+        "properties": {
+          "beta": {
+            "default": 0.01,
+            "description": "How fast the cutoff rises with speed (per value unit per second, default\n`0.01`): higher follows fast motion more closely.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "Beta"
+          },
+          "derivativeCutoff": {
+            "default": 1,
+            "description": "The cutoff of the speed estimate, in Hz (default `1`).",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "DerivativeCutoff"
+          },
+          "minCutoff": {
+            "default": 1,
+            "description": "The cutoff frequency at rest, in Hz (default `1`): lower removes more\njitter from slow motion.",
+            "format": "double",
+            "type": "number",
+            "x-osbtk-sdk-name": "MinCutoff"
+          }
+        },
+        "type": "object"
+      },
       "MoveSampling": {
         "description": "Sampling for generated `move` commands; tolerance in storyboard pixels\n(default `0.1`).",
         "properties": {
@@ -17101,6 +17558,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "EndThreshold"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -17176,6 +17646,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -17250,6 +17733,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -17292,6 +17788,14 @@
       "Node2d": {
         "description": "A node in a plain 2D scene tree.",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in: its sprites start and\nend exactly at each resolved span, one sprite per span, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit them.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "children": {
             "description": "Child nodes.",
             "items": {
@@ -17310,15 +17814,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Id"
-          },
-          "inPoint": {
-            "description": "The in point (ms): the object's sprites start exactly there, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
           },
           "index": {
             "default": 0,
@@ -17398,15 +17893,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Name"
-          },
-          "outPoint": {
-            "description": "The out point (ms): the object's sprites end exactly there.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "sprite": {
             "oneOf": [
@@ -18272,6 +18758,14 @@
       "Node3d": {
         "description": "An object node in a plain 3D scene tree.\n\nA sprite-only node (`sprite` plus optional sprite fields) remains the\ncompatibility shape. Set `kind` or the corresponding primitive fields to\nbuild a group, line, triangle or mesh.",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in: its sprites start and\nend exactly at each resolved span, one sprite per span, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit them.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "additive": {
             "description": "Whether the sprite composites additively.",
             "type": [
@@ -18434,15 +18928,6 @@
             ],
             "x-osbtk-sdk-name": "Id"
           },
-          "inPoint": {
-            "description": "The in point (ms): the object's sprites start exactly there, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
-          },
           "index": {
             "default": 0,
             "description": "The node's zero-based index among its parent's children (`0` for a root node).",
@@ -18577,15 +19062,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Origin"
-          },
-          "outPoint": {
-            "description": "The out point (ms): the object's sprites end exactly there.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "pivot": {
             "description": "The local pivot rotation/scale act about.",
@@ -19971,6 +20447,17 @@
       "Object2dConfiguration": {
         "description": "The static (non-animated) configuration shared by every 2D object and scene.\n\nStatic properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in, replacing the current\nones (an empty list clears them): its sprites start and end exactly at\neach resolved span, one sprite per span, like an After Effects layer.\nChildren inherit them.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "commandSplitThreshold": {
             "description": "The command split threshold for `.osb` export.",
             "format": "double",
@@ -20004,15 +20491,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Exclude"
-          },
-          "inPoint": {
-            "description": "The in point (ms): sprites start exactly there, like an After Effects\nlayer. Children inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
           },
           "layer": {
             "oneOf": [
@@ -20051,15 +20529,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Name"
-          },
-          "outPoint": {
-            "description": "The out point (ms): sprites end exactly there. Children inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           }
         },
         "type": "object"
@@ -20646,6 +21115,17 @@
       "Object3dConfiguration": {
         "description": "The static (non-animated) configuration shared by every 3D object and scene.\n\nStatic properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in, replacing the current\nones (an empty list clears them): its sprites start and end exactly at\neach resolved span, one sprite per span, like an After Effects layer.\nChildren inherit them.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "commandSplitThreshold": {
             "description": "The command split threshold for `.osb` export.",
             "format": "double",
@@ -20679,15 +21159,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Exclude"
-          },
-          "inPoint": {
-            "description": "The in point (ms): sprites start exactly there, like an After Effects\nlayer. Children inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
           },
           "layer": {
             "oneOf": [
@@ -20726,15 +21197,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Name"
-          },
-          "outPoint": {
-            "description": "The out point (ms): sprites end exactly there. Children inherit it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           }
         },
         "type": "object"
@@ -21251,6 +21713,14 @@
             ],
             "x-osbtk-sdk-name": "MergeAdjacent"
           },
+          "removeInvisibleSprites": {
+            "description": "Remove sprites that are never drawn (always transparent, zero-scaled or\nadditive black; see `osb.sprite.invisible`).",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "RemoveInvisibleSprites"
+          },
           "removeRedundant": {
             "description": "Remove zero-duration commands whose value does not change.",
             "type": [
@@ -21342,6 +21812,107 @@
         ],
         "type": "object"
       },
+      "OptimizeReduceCommandsRequest": {
+        "description": "`Optimize.reduceCommands`: resample and simplify an existing storyboard's\ncommands with the generate sampling (per kind; loops and triggers kept).",
+        "properties": {
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandSampling",
+                "description": "The per-kind sampling (the generate defaults when absent)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The per-kind sampling (the generate defaults when absent).",
+            "x-osbtk-sdk-name": "Sampling"
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard model.",
+            "x-osbtk-sdk-name": "Storyboard"
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds when the sampling sets none (default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "TimeStep"
+          }
+        },
+        "required": [
+          "storyboard"
+        ],
+        "type": "object"
+      },
+      "OptimizeReduceCommandsResult": {
+        "description": "The reduced storyboard plus what changed.",
+        "properties": {
+          "channelsReduced": {
+            "description": "Sprite command kinds that were reduced.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "ChannelsReduced"
+          },
+          "commandsAfter": {
+            "description": "Commands after.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "CommandsAfter"
+          },
+          "commandsBefore": {
+            "description": "Commands before.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "CommandsBefore"
+          },
+          "storyboard": {
+            "$ref": "#/components/schemas/Storyboard",
+            "description": "The storyboard with reduced commands.",
+            "x-osbtk-sdk-name": "Storyboard"
+          }
+        },
+        "required": [
+          "storyboard",
+          "commandsBefore",
+          "commandsAfter",
+          "channelsReduced"
+        ],
+        "type": "object"
+      },
+      "OptimizeReduceKeyframesRequest": {
+        "description": "`Optimize.reduceKeyframes`: simplify a keyframe list on its own.",
+        "properties": {
+          "keyframes": {
+            "description": "The keyframes (any number of value components).",
+            "items": {
+              "$ref": "#/components/schemas/ChannelKeyframe"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Keyframes"
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/KeyframeSampling",
+                "description": "How they are reduced."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How they are reduced.",
+            "x-osbtk-sdk-name": "Sampling"
+          }
+        },
+        "required": [
+          "keyframes"
+        ],
+        "type": "object"
+      },
       "OptimizeRequest": {
         "description": "An `.osb` optimization request.",
         "properties": {
@@ -21392,6 +21963,36 @@
         "required": [
           "osb",
           "stats"
+        ],
+        "type": "object"
+      },
+      "OptimizeSmoothKeyframesRequest": {
+        "description": "`Optimize.smoothKeyframes`: remove jitter from a keyframe list without\nreducing it.",
+        "properties": {
+          "keyframes": {
+            "description": "The keyframes (any number of value components).",
+            "items": {
+              "$ref": "#/components/schemas/ChannelKeyframe"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "Keyframes"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "The One Euro filter settings (defaults when absent)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The One Euro filter settings (defaults when absent).",
+            "x-osbtk-sdk-name": "Smoothing"
+          }
+        },
+        "required": [
+          "keyframes"
         ],
         "type": "object"
       },
@@ -21446,6 +22047,12 @@
             "type": "integer",
             "x-osbtk-sdk-name": "SpritesDeduplicated"
           },
+          "spritesInvisible": {
+            "description": "Sprites removed because they are never drawn.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "SpritesInvisible"
+          },
           "spritesSorted": {
             "description": "Sprites reordered by their earliest command time.",
             "minimum": 0,
@@ -21469,7 +22076,8 @@
           "loopsFlattened",
           "triggersFlattened",
           "spritesDeduplicated",
-          "spritesSorted"
+          "spritesSorted",
+          "spritesInvisible"
         ],
         "type": "object"
       },
@@ -22593,7 +23201,6 @@
           },
           "value": {
             "description": "The adapter's data (`null` removes it).",
-            "type": "object",
             "x-osbtk-sdk-name": "Value"
           }
         },
@@ -23233,6 +23840,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -23324,6 +23944,17 @@
       "SampleConfigureRequest": {
         "description": "Set a sample's static configuration: export flag and in/out points (a\nsample playing outside them is dropped from output).",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in, replacing the current\nones (an empty list clears them). Either point of a pair may be left\nopen: it then runs to the first or last command. Pairs are resolved into\nordered, merged timespans.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "exclude": {
             "description": "Whether the sample is excluded from output.",
             "type": [
@@ -23332,29 +23963,11 @@
             ],
             "x-osbtk-sdk-name": "Exclude"
           },
-          "inPoint": {
-            "description": "The in point (ms); a negative value clears it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
-          },
           "layer": {
             "description": "The layer handle.",
             "minimum": 0,
             "type": "integer",
             "x-osbtk-sdk-name": "Layer"
-          },
-          "outPoint": {
-            "description": "The out point (ms); a negative value clears it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "sample": {
             "description": "The sample handle.",
@@ -23449,20 +24062,17 @@
           },
           {
             "properties": {
-              "inPoint": {
-                "description": "The effective in point (ms): the configured one, or the sample's time\nwhen none is set.",
-                "format": "double",
-                "type": "number"
+              "activeSpans": {
+                "description": "The effective active timespans: the configured in/out pairs resolved\ninto ordered, merged spans, with open points filled by the sample's\ntime (one span at it when none are set).",
+                "items": {
+                  "$ref": "#/components/schemas/ActiveSpan"
+                },
+                "type": "array"
               },
               "layer": {
                 "description": "The layer index the sample lives on.",
                 "minimum": 0,
                 "type": "integer"
-              },
-              "outPoint": {
-                "description": "The effective out point (ms): the configured one, or the sample's time\nwhen none is set.",
-                "format": "double",
-                "type": "number"
               },
               "sample": {
                 "description": "The sample index within its layer.",
@@ -23473,8 +24083,7 @@
             "required": [
               "layer",
               "sample",
-              "inPoint",
-              "outPoint"
+              "activeSpans"
             ],
             "type": "object"
           }
@@ -23549,6 +24158,7 @@
           "Raw",
           "DouglasPeucker",
           "Visvalingam",
+          "Optimal",
           "EasingFit"
         ],
         "type": "string"
@@ -23600,6 +24210,19 @@
             ],
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -23688,6 +24311,19 @@
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -23774,6 +24410,19 @@
             ],
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -23862,6 +24511,19 @@
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -23948,6 +24610,19 @@
             ],
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -24140,6 +24815,19 @@
             "description": "`scaleVec` sampling.",
             "x-osbtk-sdk-name": "ScaleVec"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "The default jitter smoothing for every kind (off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The default jitter smoothing for every kind (off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "The default start threshold (ms from the first keyframe kept as sampled).",
             "format": "double",
@@ -24217,6 +24905,19 @@
             ],
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -24305,6 +25006,19 @@
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -24391,6 +25105,19 @@
             ],
             "description": "A sampling value to start from; the other fields override it.",
             "x-osbtk-sdk-name": "Sampling"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -24481,6 +25208,19 @@
             ],
             "x-osbtk-sdk-name": "EndThreshold"
           },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
+          },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
             "format": "double",
@@ -24554,6 +25294,19 @@
               "null"
             ],
             "x-osbtk-sdk-name": "EndThreshold"
+          },
+          "smoothing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MotionSmoothing",
+                "description": "Removes jitter before reducing (inherits the sampling default; off by default)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Removes jitter before reducing (inherits the sampling default; off by default).",
+            "x-osbtk-sdk-name": "Smoothing"
           },
           "startThreshold": {
             "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
@@ -26735,6 +27488,17 @@
       "SpriteConfigureRequest": {
         "description": "Set a sprite's (or animation's) static configuration: name, export flags and\nAfter Effects-style in/out points. Output clips the commands to the points:\ncommands crossing a point are split there and the state at the in point is\nheld, like a texture switch, so motion stays continuous.",
         "properties": {
+          "activeSpans": {
+            "description": "The in/out point pairs the object is active in, replacing the current\nones (an empty list clears them). Either point of a pair may be left\nopen: it then runs to the first or last command. Pairs are resolved into\nordered, merged timespans.",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "commandSplitThreshold": {
             "description": "The command split threshold for `.osb` export.",
             "format": "double",
@@ -26752,15 +27516,6 @@
             ],
             "x-osbtk-sdk-name": "Exclude"
           },
-          "inPoint": {
-            "description": "The in point (ms); a negative value clears it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "InPoint"
-          },
           "layer": {
             "description": "The layer handle.",
             "minimum": 0,
@@ -26774,15 +27529,6 @@
               "null"
             ],
             "x-osbtk-sdk-name": "Name"
-          },
-          "outPoint": {
-            "description": "The out point (ms); a negative value clears it.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ],
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "sprite": {
             "description": "The sprite handle.",
@@ -26891,6 +27637,14 @@
       "SpriteInfo": {
         "description": "A sprite's initial state and metadata.",
         "properties": {
+          "activeSpans": {
+            "description": "The effective active timespans: the configured in/out pairs resolved\ninto ordered, merged spans, with open points filled by the start or end\nof the sprite's command set (one span over it when none are set).",
+            "items": {
+              "$ref": "#/components/schemas/ActiveSpan"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "ActiveSpans"
+          },
           "additive": {
             "description": "Whether the sprite starts additive.",
             "type": "boolean",
@@ -26941,12 +27695,6 @@
             "type": "boolean",
             "x-osbtk-sdk-name": "FlipV"
           },
-          "inPoint": {
-            "description": "The effective in point (ms): the configured one, or the start of the\nsprite's command set when none is set.",
-            "format": "double",
-            "type": "number",
-            "x-osbtk-sdk-name": "InPoint"
-          },
           "index": {
             "default": 0,
             "description": "The sprite's zero-based index within its layer.",
@@ -26982,12 +27730,6 @@
             "$ref": "#/components/schemas/OsbOrigin",
             "description": "The sprite anchor origin.",
             "x-osbtk-sdk-name": "Origin"
-          },
-          "outPoint": {
-            "description": "The effective out point (ms): the configured one, or the end of the\nsprite's command set when none is set.",
-            "format": "double",
-            "type": "number",
-            "x-osbtk-sdk-name": "OutPoint"
           },
           "position": {
             "$ref": "#/components/schemas/Vector2",
@@ -27046,8 +27788,7 @@
           "flipV",
           "exclude",
           "commandSplitThreshold",
-          "inPoint",
-          "outPoint",
+          "activeSpans",
           "startTime",
           "endTime",
           "loopCount",
@@ -28237,7 +28978,7 @@
         "properties": {
           "className": {
             "default": null,
-            "description": "The entry class name (`AeToOsb`).",
+            "description": "The entry class name (`OsbScript`).",
             "type": [
               "string",
               "null"
@@ -28264,7 +29005,7 @@
           },
           "sourceClassName": {
             "default": null,
-            "description": "The source class name (`AeToOsbSource`).",
+            "description": "The source class name (`OsbScriptSource`).",
             "type": [
               "string",
               "null"
@@ -28273,7 +29014,7 @@
           },
           "sourceNamespace": {
             "default": null,
-            "description": "The source namespace (`AeToOsbCore.Generated`).",
+            "description": "The source namespace (`OsbScripts.Generated`).",
             "type": [
               "string",
               "null"
@@ -32367,7 +33108,7 @@
     },
     "/bridge/AfterEffects.parseLive": {
       "post": {
-        "description": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
+        "description": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).",
         "operationId": "AfterEffects.parseLive",
         "requestBody": {
           "content": {
@@ -32394,7 +33135,7 @@
         "tags": [
           "AfterEffects"
         ],
-        "summary": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
+        "summary": "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).",
         "x-osbtk-sdk-method": {
           "class": "AfterEffects",
           "method": "ParseLive",
@@ -37852,6 +38593,52 @@
           "options": "DiagnoseStoryboardOptions",
           "constructor": {
             "call": "NewDiagnoseStoryboardOptions(required fields...)",
+            "parameters": [
+              "storyboard"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/bridge/Diagnostics.frameStats": {
+      "post": {
+        "description": "Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.",
+        "operationId": "Diagnostics.frameStats",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrameStatsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameStatsResult"
+                }
+              }
+            },
+            "description": "The worst frames and the frame-load findings"
+          }
+        },
+        "tags": [
+          "Diagnostics"
+        ],
+        "summary": "Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.",
+        "x-osbtk-sdk-method": {
+          "class": "Diagnostics",
+          "method": "FrameStats",
+          "static": true,
+          "runtime": false,
+          "options": "FrameStatsRequestOptions",
+          "constructor": {
+            "call": "NewFrameStatsRequestOptions(required fields...)",
             "parameters": [
               "storyboard"
             ],
@@ -44794,6 +45581,144 @@
         }
       }
     },
+    "/bridge/Optimize.reduceCommands": {
+      "post": {
+        "description": "Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.",
+        "operationId": "Optimize.reduceCommands",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeReduceCommandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptimizeReduceCommandsResult"
+                }
+              }
+            },
+            "description": "The reduced storyboard and counts"
+          }
+        },
+        "tags": [
+          "Optimize"
+        ],
+        "summary": "Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.",
+        "x-osbtk-sdk-method": {
+          "class": "Optimize",
+          "method": "ReduceCommands",
+          "static": true,
+          "runtime": false,
+          "options": "OptimizeReduceCommandsOptions",
+          "constructor": {
+            "call": "NewOptimizeReduceCommandsOptions(required fields...)",
+            "parameters": [
+              "storyboard"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/bridge/Optimize.reduceKeyframes": {
+      "post": {
+        "description": "Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.",
+        "operationId": "Optimize.reduceKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeReduceKeyframesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyframesResult"
+                }
+              }
+            },
+            "description": "The reduced keyframes"
+          }
+        },
+        "tags": [
+          "Optimize"
+        ],
+        "summary": "Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.",
+        "x-osbtk-sdk-method": {
+          "class": "Optimize",
+          "method": "ReduceKeyframes",
+          "static": true,
+          "runtime": false,
+          "options": "OptimizeReduceKeyframesOptions",
+          "constructor": {
+            "call": "NewOptimizeReduceKeyframesOptions(required fields...)",
+            "parameters": [
+              "keyframes"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/bridge/Optimize.smoothKeyframes": {
+      "post": {
+        "description": "Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.",
+        "operationId": "Optimize.smoothKeyframes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeSmoothKeyframesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyframesResult"
+                }
+              }
+            },
+            "description": "The smoothed keyframes"
+          }
+        },
+        "tags": [
+          "Optimize"
+        ],
+        "summary": "Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.",
+        "x-osbtk-sdk-method": {
+          "class": "Optimize",
+          "method": "SmoothKeyframes",
+          "static": true,
+          "runtime": false,
+          "options": "OptimizeSmoothKeyframesOptions",
+          "constructor": {
+            "call": "NewOptimizeSmoothKeyframesOptions(required fields...)",
+            "parameters": [
+              "keyframes"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/bridge/Orientation.resolve": {
       "post": {
         "description": "Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.",
@@ -45967,10 +46892,10 @@
         }
       }
     },
-    "/bridge/Project.snapshot": {
+    "/bridge/Project.snapshotAe": {
       "post": {
         "description": "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).",
-        "operationId": "Project.snapshot",
+        "operationId": "Project.snapshotAe",
         "requestBody": {
           "content": {
             "application/json": {
@@ -45999,7 +46924,7 @@
         "summary": "Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).",
         "x-osbtk-sdk-method": {
           "class": "Project",
-          "method": "Snapshot",
+          "method": "SnapshotAe",
           "static": true,
           "runtime": false,
           "options": "ProjectFolderOptions",

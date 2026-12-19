@@ -58,3 +58,17 @@ func (c diagnosticsBase) DiagnoseStoryboard(ctx context.Context, options osbClie
 	body := osb.NewDiagnoseStoryboardRequest(options.Storyboard)
 	return c.api().DiagnoseStoryboard(ctx).DiagnoseStoryboardRequest(*body).Execute()
 }
+
+// FrameStats: Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+//
+// ctx: The request context.
+// options: A frame-load analysis request for the storyboard model.
+//
+// returns: The worst frames and the frame-load findings
+func (c diagnosticsBase) FrameStats(ctx context.Context, options osbClient.FrameStatsRequestOptions) (*osb.FrameStatsResult, *http.Response, error) {
+	body := osb.NewFrameStatsRequest(options.Storyboard)
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	return c.api().FrameStats(ctx).FrameStatsRequest(*body).Execute()
+}

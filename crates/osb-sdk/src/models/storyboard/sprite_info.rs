@@ -14,6 +14,9 @@ use serde::{Deserialize, Serialize};
 /// SpriteInfo : A sprite's initial state and metadata.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SpriteInfo {
+    /// The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the start or end of the sprite's command set (one span over it when none are set).
+    #[serde(rename = "activeSpans")]
+    pub active_spans: Vec<models::ActiveSpan>,
     /// Whether the sprite starts additive.
     #[serde(rename = "additive")]
     pub additive: bool,
@@ -43,9 +46,6 @@ pub struct SpriteInfo {
     /// Whether the sprite starts vertically flipped.
     #[serde(rename = "flipV")]
     pub flip_v: bool,
-    /// The effective in point (ms): the configured one, or the start of the sprite's command set when none is set.
-    #[serde(rename = "inPoint")]
-    pub in_point: f64,
     /// The sprite's zero-based index within its layer.
     #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
@@ -64,9 +64,6 @@ pub struct SpriteInfo {
     /// The sprite anchor origin.
     #[serde(rename = "origin")]
     pub origin: models::OsbOrigin,
-    /// The effective out point (ms): the configured one, or the end of the sprite's command set when none is set.
-    #[serde(rename = "outPoint")]
-    pub out_point: f64,
     /// The sprite's initial position.
     #[serde(rename = "position")]
     pub position: Box<models::Vector2>,
@@ -93,6 +90,7 @@ pub struct SpriteInfo {
 impl SpriteInfo {
     /// A sprite's initial state and metadata.
     pub fn new(
+        active_spans: Vec<models::ActiveSpan>,
         additive: bool,
         color: models::Color4,
         command_split_threshold: f64,
@@ -100,13 +98,11 @@ impl SpriteInfo {
         exclude: bool,
         flip_h: bool,
         flip_v: bool,
-        in_point: f64,
         layer: i32,
         loop_count: i32,
         name: String,
         opacity: f64,
         origin: models::OsbOrigin,
-        out_point: f64,
         position: models::Vector2,
         rotation: f64,
         scale: models::Vector2,
@@ -116,6 +112,7 @@ impl SpriteInfo {
         trigger_count: i32,
     ) -> SpriteInfo {
         SpriteInfo {
+            active_spans,
             additive,
             animation: None,
             color: Box::new(color),
@@ -124,14 +121,12 @@ impl SpriteInfo {
             exclude,
             flip_h,
             flip_v,
-            in_point,
             index: 0,
             layer,
             loop_count,
             name,
             opacity,
             origin,
-            out_point,
             position: Box::new(position),
             rotation,
             scale: Box::new(scale),

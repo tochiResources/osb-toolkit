@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 import type { FadeSampling } from '../../storyboard/FadeSampling';
 import {
     FadeSamplingFromJSON,
@@ -50,6 +57,10 @@ export interface SamplingFadeRequest {
      * A sampling value to start from; the other fields override it.
      */
     sampling?: FadeSampling | null;
+    /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
     /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
@@ -99,6 +110,7 @@ export function SamplingFadeRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : FadeSamplingFromJSON(json['sampling']),
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -127,6 +139,7 @@ export function SamplingFadeRequestToJSONTyped(value?: SamplingFadeRequest | nul
         'decimals': value['decimals'],
         'endThreshold': value['endThreshold'],
         'sampling': FadeSamplingToJSON(value['sampling']),
+        'smoothing': MotionSmoothingToJSON(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

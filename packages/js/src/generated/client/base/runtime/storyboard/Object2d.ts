@@ -2,23 +2,20 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Object2dAPI } from '../../../../api/storyboard/Object2dAPI';
 import type { Color4 } from '../../../../models/color/Color4';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { Node2dChild } from '../../../../models/storyboard/Node2dChild';
 import type { Object2d as Object2dModel } from '../../../../models/storyboard/Object2d';
 import type { Object2dInfo } from '../../../../models/storyboard/Object2dInfo';
 import type { Object2dState } from '../../../../models/storyboard/Object2dState';
 import type { OptionalObject2dResult } from '../../../../models/api/storyboard/OptionalObject2dResult';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { Scene2d } from '../../../../models/scene/Scene2d';
-import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Object2d as Object2dRuntime } from '../../../runtime/storyboard/Object2d';
 import type { Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dGetChildOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions } from '../../../options';
-import { isObject2dAddChildOptions, isObject2dAddChildrenOptions, isObject2dColorOptions, isObject2dConfigureOptions, isObject2dExcludeOptions, isObject2dFadeOptions, isObject2dGetChildOptions, isObject2dRemoveChildOptions, isObject2dRemoveChildrenOptions, isObject2dStateOptions, isObject2dTimeOptions, isParentOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../../options';
+import { isObject2dAddChildOptions, isObject2dAddChildrenOptions, isObject2dColorOptions, isObject2dExcludeOptions, isObject2dFadeOptions, isObject2dGetChildOptions, isObject2dRemoveChildOptions, isObject2dRemoveChildrenOptions, isObject2dStateOptions, isObject2dTimeOptions, isParentOptions } from '../../../options';
+import type { CommandEasing } from '../../../options';
+import { normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Object2d` base client.
@@ -41,7 +38,7 @@ export abstract class Object2d implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

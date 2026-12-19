@@ -27,10 +27,15 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.KeyframesResult;
 import moe.tochi.osbtk.model.OptimizeOsuRequest;
 import moe.tochi.osbtk.model.OptimizeOsuResult;
+import moe.tochi.osbtk.model.OptimizeReduceCommandsRequest;
+import moe.tochi.osbtk.model.OptimizeReduceCommandsResult;
+import moe.tochi.osbtk.model.OptimizeReduceKeyframesRequest;
 import moe.tochi.osbtk.model.OptimizeRequest;
 import moe.tochi.osbtk.model.OptimizeResult;
+import moe.tochi.osbtk.model.OptimizeSmoothKeyframesRequest;
 import moe.tochi.osbtk.model.OptimizeStoryboardRequest;
 
 import java.lang.reflect.Type;
@@ -454,6 +459,387 @@ public class OptimizeAPI {
 
         okhttp3.Call localVarCall = optimizeStoryboardValidateBeforeCall(optimizeStoryboardRequest, _callback);
         Type localVarReturnType = new TypeToken<OptimizeResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for reduceCommands
+     * @param optimizeReduceCommandsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced storyboard and counts </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reduceCommandsCall(@javax.annotation.Nonnull OptimizeReduceCommandsRequest optimizeReduceCommandsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = optimizeReduceCommandsRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Optimize.reduceCommands";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call reduceCommandsValidateBeforeCall(@javax.annotation.Nonnull OptimizeReduceCommandsRequest optimizeReduceCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'optimizeReduceCommandsRequest' is set
+        if (optimizeReduceCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'optimizeReduceCommandsRequest' when calling reduceCommands(Async)");
+        }
+
+        return reduceCommandsCall(optimizeReduceCommandsRequest, _callback);
+
+    }
+
+    /**
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * @param optimizeReduceCommandsRequest  (required)
+     * @return OptimizeReduceCommandsResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced storyboard and counts </td><td>  -  </td></tr>
+     </table>
+     */
+    public OptimizeReduceCommandsResult reduceCommands(@javax.annotation.Nonnull OptimizeReduceCommandsRequest optimizeReduceCommandsRequest) throws ApiException {
+        ApiResponse<OptimizeReduceCommandsResult> localVarResp = _reduceCommandsWithHttpInfo(optimizeReduceCommandsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * @param optimizeReduceCommandsRequest  (required)
+     * @return ApiResponse&lt;OptimizeReduceCommandsResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced storyboard and counts </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OptimizeReduceCommandsResult> _reduceCommandsWithHttpInfo(@javax.annotation.Nonnull OptimizeReduceCommandsRequest optimizeReduceCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = reduceCommandsValidateBeforeCall(optimizeReduceCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<OptimizeReduceCommandsResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept. (asynchronously)
+     * Resample and simplify an existing storyboard&#39;s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * @param optimizeReduceCommandsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced storyboard and counts </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reduceCommandsAsync(@javax.annotation.Nonnull OptimizeReduceCommandsRequest optimizeReduceCommandsRequest, final ApiCallback<OptimizeReduceCommandsResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = reduceCommandsValidateBeforeCall(optimizeReduceCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<OptimizeReduceCommandsResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for reduceKeyframes
+     * @param optimizeReduceKeyframesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reduceKeyframesCall(@javax.annotation.Nonnull OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = optimizeReduceKeyframesRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Optimize.reduceKeyframes";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call reduceKeyframesValidateBeforeCall(@javax.annotation.Nonnull OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'optimizeReduceKeyframesRequest' is set
+        if (optimizeReduceKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'optimizeReduceKeyframesRequest' when calling reduceKeyframes(Async)");
+        }
+
+        return reduceKeyframesCall(optimizeReduceKeyframesRequest, _callback);
+
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * @param optimizeReduceKeyframesRequest  (required)
+     * @return KeyframesResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public KeyframesResult reduceKeyframes(@javax.annotation.Nonnull OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframesResult> localVarResp = _reduceKeyframesWithHttpInfo(optimizeReduceKeyframesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * @param optimizeReduceKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframesResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<KeyframesResult> _reduceKeyframesWithHttpInfo(@javax.annotation.Nonnull OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = reduceKeyframesValidateBeforeCall(optimizeReduceKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframesResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding. (asynchronously)
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * @param optimizeReduceKeyframesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The reduced keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call reduceKeyframesAsync(@javax.annotation.Nonnull OptimizeReduceKeyframesRequest optimizeReduceKeyframesRequest, final ApiCallback<KeyframesResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = reduceKeyframesValidateBeforeCall(optimizeReduceKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframesResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for smoothKeyframes
+     * @param optimizeSmoothKeyframesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call smoothKeyframesCall(@javax.annotation.Nonnull OptimizeSmoothKeyframesRequest optimizeSmoothKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = optimizeSmoothKeyframesRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Optimize.smoothKeyframes";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call smoothKeyframesValidateBeforeCall(@javax.annotation.Nonnull OptimizeSmoothKeyframesRequest optimizeSmoothKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'optimizeSmoothKeyframesRequest' is set
+        if (optimizeSmoothKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'optimizeSmoothKeyframesRequest' when calling smoothKeyframes(Async)");
+        }
+
+        return smoothKeyframesCall(optimizeSmoothKeyframesRequest, _callback);
+
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * @param optimizeSmoothKeyframesRequest  (required)
+     * @return KeyframesResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public KeyframesResult smoothKeyframes(@javax.annotation.Nonnull OptimizeSmoothKeyframesRequest optimizeSmoothKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframesResult> localVarResp = _smoothKeyframesWithHttpInfo(optimizeSmoothKeyframesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * @param optimizeSmoothKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframesResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<KeyframesResult> _smoothKeyframesWithHttpInfo(@javax.annotation.Nonnull OptimizeSmoothKeyframesRequest optimizeSmoothKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(optimizeSmoothKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframesResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints. (asynchronously)
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * @param optimizeSmoothKeyframesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The smoothed keyframes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call smoothKeyframesAsync(@javax.annotation.Nonnull OptimizeSmoothKeyframesRequest optimizeSmoothKeyframesRequest, final ApiCallback<KeyframesResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(optimizeSmoothKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframesResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

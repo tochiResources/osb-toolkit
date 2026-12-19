@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle2dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dStateRequest;
@@ -90,19 +91,18 @@ public abstract class Triangle2d extends Sprite2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Triangle2dInfo configure(Triangle2dConfigureOptions options) throws ApiException {
         return api.configure(new Triangle2dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .bitmapSize(options.bitmapSize)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .origin(options.origin)
-            .outPoint(options.outPoint)
             .points(options.points)
             .texturePath(options.texturePath));
     }

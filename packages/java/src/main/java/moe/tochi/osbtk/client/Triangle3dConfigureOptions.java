@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
@@ -11,6 +12,13 @@ import java.util.Map;
  * Set a 3D triangle's static configuration and geometry.
  */
 public final class Triangle3dConfigureOptions {
+    /**
+     * The in/out point pairs the object is active in, replacing the current
+     * ones (an empty list clears them): its sprites start and end exactly at
+     * each resolved span, one sprite per span, like an After Effects layer.
+     * Children inherit them.
+     */
+    public final List<ActiveSpan> activeSpans;
     /**
      * The texture size used for scale conversion.
      */
@@ -32,11 +40,6 @@ public final class Triangle3dConfigureOptions {
      */
     public final Boolean exclude;
     /**
-     * The in point (ms): sprites start exactly there, like an After Effects
-     * layer. Children inherit it.
-     */
-    public final Double inPoint;
-    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -56,10 +59,6 @@ public final class Triangle3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     public final Integer origin;
-    /**
-     * The out point (ms): sprites end exactly there. Children inherit it.
-     */
-    public final Double outPoint;
     /**
      * The local pivot.
      */
@@ -86,18 +85,17 @@ public final class Triangle3dConfigureOptions {
     public final Double zDepth;
 
     private Triangle3dConfigureOptions(Builder builder) {
+        this.activeSpans = builder.activeSpans;
         this.bitmapSize = builder.bitmapSize;
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
-        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.origin = builder.origin;
-        this.outPoint = builder.outPoint;
         this.pivot = builder.pivot;
         this.points = builder.points;
         this.sorter = builder.sorter;
@@ -110,18 +108,17 @@ public final class Triangle3dConfigureOptions {
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
     public Triangle3dConfigureOptions() {
+        this.activeSpans = null;
         this.bitmapSize = null;
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -133,19 +130,41 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans) {
+        this.activeSpans = activeSpans;
+        this.bitmapSize = null;
+        this.commandSplitThreshold = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.origin = null;
+        this.pivot = null;
+        this.points = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.texturePath = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Triangle3dConfigureOptions` with positional values.
+     */
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -157,19 +176,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -181,19 +199,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -205,19 +222,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -229,19 +245,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -253,43 +268,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = null;
-        this.lodDisabled = null;
-        this.lodLevel = null;
-        this.name = null;
-        this.origin = null;
-        this.outPoint = null;
-        this.pivot = null;
-        this.points = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.texturePath = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Triangle3dConfigureOptions` with positional values.
-     */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer) {
-        this.bitmapSize = bitmapSize;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -301,19 +291,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -325,19 +314,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -349,19 +337,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = null;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -373,19 +360,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = null;
         this.pivot = null;
         this.points = null;
         this.sorter = null;
@@ -397,43 +383,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
-        this.pivot = null;
-        this.points = null;
-        this.sorter = null;
-        this.sortIndex = null;
-        this.texturePath = null;
-        this.zDepth = null;
-    }
-
-    /**
-     * Creates options for `Triangle3dConfigureOptions` with positional values.
-     */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot) {
-        this.bitmapSize = bitmapSize;
-        this.commandSplitThreshold = commandSplitThreshold;
-        this.dofDisabled = dofDisabled;
-        this.dofLevel = dofLevel;
-        this.exclude = exclude;
-        this.inPoint = inPoint;
-        this.layer = layer;
-        this.lodDisabled = lodDisabled;
-        this.lodLevel = lodLevel;
-        this.name = name;
-        this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = null;
         this.sorter = null;
@@ -445,19 +406,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, List<List<Keyframe3>> points) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = points;
         this.sorter = null;
@@ -469,19 +429,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = points;
         this.sorter = sorter;
@@ -493,19 +452,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = points;
         this.sorter = sorter;
@@ -517,19 +475,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = points;
         this.sorter = sorter;
@@ -541,19 +498,18 @@ public final class Triangle3dConfigureOptions {
     /**
      * Creates options for `Triangle3dConfigureOptions` with positional values.
      */
-    public Triangle3dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Double outPoint, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, Double zDepth) {
+    public Triangle3dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, List<List<Keyframe3>> points, SorterType sorter, Double sortIndex, String texturePath, Double zDepth) {
+        this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
-        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
-        this.outPoint = outPoint;
         this.pivot = pivot;
         this.points = points;
         this.sorter = sorter;
@@ -575,24 +531,34 @@ public final class Triangle3dConfigureOptions {
      * Builder for {@link Triangle3dConfigureOptions}.
      */
     public static final class Builder {
+        private List<ActiveSpan> activeSpans;
         private List<Double> bitmapSize;
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
-        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private Integer origin;
-        private Double outPoint;
         private Vector3 pivot;
         private List<List<Keyframe3>> points;
         private SorterType sorter;
         private Double sortIndex;
         private String texturePath;
         private Double zDepth;
+
+        /**
+         * The in/out point pairs the object is active in, replacing the current
+         * ones (an empty list clears them): its sprites start and end exactly at
+         * each resolved span, one sprite per span, like an After Effects layer.
+         * Children inherit them.
+         */
+        public Builder activeSpans(List<ActiveSpan> value) {
+            this.activeSpans = value;
+            return this;
+        }
 
         /**
          * The texture size used for scale conversion.
@@ -635,15 +601,6 @@ public final class Triangle3dConfigureOptions {
         }
 
         /**
-         * The in point (ms): sprites start exactly there, like an After Effects
-         * layer. Children inherit it.
-         */
-        public Builder inPoint(Double value) {
-            this.inPoint = value;
-            return this;
-        }
-
-        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -680,14 +637,6 @@ public final class Triangle3dConfigureOptions {
          */
         public Builder origin(Integer value) {
             this.origin = value;
-            return this;
-        }
-
-        /**
-         * The out point (ms): sprites end exactly there. Children inherit it.
-         */
-        public Builder outPoint(Double value) {
-            this.outPoint = value;
             return this;
         }
 

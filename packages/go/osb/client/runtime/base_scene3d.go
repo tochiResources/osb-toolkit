@@ -85,6 +85,9 @@ func (c *scene3dBase) ColorAt(ctx context.Context, options osbClient.Scene3dStat
 // returns: Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dConfigureOptions) (*osb.Scene3dInfo, *http.Response, error) {
 	body := osb.NewScene3dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -97,9 +100,6 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dCo
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
-	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -111,9 +111,6 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dCo
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if c.value != nil {
 		body.SetScene(runtimeBindingValue[osb.Scene3d](c.value))

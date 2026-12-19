@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AeBrewComposition : A composition the AeBrew entry selects through the AeToOsb data API.
+/// AeBrewComposition : A composition the AeBrew entry selects through AeBrew's composition data API.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeBrewComposition {
     /// The composition id.
@@ -23,7 +23,7 @@ pub struct AeBrewComposition {
 }
 
 impl AeBrewComposition {
-    /// A composition the AeBrew entry selects through the AeToOsb data API.
+    /// A composition the AeBrew entry selects through AeBrew's composition data API.
     pub fn new(id: i64, name: String) -> AeBrewComposition {
         AeBrewComposition { id, name }
     }

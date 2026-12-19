@@ -14,7 +14,15 @@ use serde::{Deserialize, Serialize};
 /// AeParseLiveRequest : `AfterEffects.parseLive`: the live-extraction rows of a project database.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeParseLiveRequest {
-    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(
+        rename = "options",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub options: Option<Option<Box<models::AeParseOptions>>>,
+    /// The rows (from `Project.snapshotAe` or a live extraction).
     #[serde(rename = "snapshot")]
     pub snapshot: Box<models::AeLiveSnapshot>,
 }
@@ -23,6 +31,7 @@ impl AeParseLiveRequest {
     /// `AfterEffects.parseLive`: the live-extraction rows of a project database.
     pub fn new(snapshot: models::AeLiveSnapshot) -> AeParseLiveRequest {
         AeParseLiveRequest {
+            options: None,
             snapshot: Box::new(snapshot),
         }
     }

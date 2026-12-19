@@ -17,6 +17,14 @@ pub struct AeParseAepRequest {
     /// The `.aep` file bytes.
     #[serde(rename = "bytes", skip_serializing_if = "Option::is_none")]
     pub bytes: Option<Vec<i32>>,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(
+        rename = "options",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub options: Option<Option<Box<models::AeParseOptions>>>,
     /// The `.aep` file path (used when `bytes` is empty).
     #[serde(
         rename = "path",
@@ -32,6 +40,7 @@ impl AeParseAepRequest {
     pub fn new() -> AeParseAepRequest {
         AeParseAepRequest {
             bytes: None,
+            options: None,
             path: None,
         }
     }

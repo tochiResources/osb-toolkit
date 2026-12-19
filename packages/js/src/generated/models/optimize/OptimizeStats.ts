@@ -52,6 +52,10 @@ export interface OptimizeStats {
      */
     spritesDeduplicated: number;
     /**
+     * Sprites removed because they are never drawn.
+     */
+    spritesInvisible: number;
+    /**
      * Sprites reordered by their earliest command time.
      */
     spritesSorted: number;
@@ -73,6 +77,7 @@ export function instanceOfOptimizeStats(value: object): value is OptimizeStats {
     if (!('removed' in value) || value['removed'] === undefined) return false;
     if (!('split' in value) || value['split'] === undefined) return false;
     if (!('spritesDeduplicated' in value) || value['spritesDeduplicated'] === undefined) return false;
+    if (!('spritesInvisible' in value) || value['spritesInvisible'] === undefined) return false;
     if (!('spritesSorted' in value) || value['spritesSorted'] === undefined) return false;
     if (!('triggersFlattened' in value) || value['triggersFlattened'] === undefined) return false;
     return true;
@@ -102,6 +107,7 @@ export function OptimizeStatsFromJSONTyped(json: any, ignoreDiscriminator: boole
         'removed': json['removed'],
         'split': json['split'],
         'spritesDeduplicated': json['spritesDeduplicated'],
+        'spritesInvisible': json['spritesInvisible'],
         'spritesSorted': json['spritesSorted'],
         'triggersFlattened': json['triggersFlattened'],
     };
@@ -132,6 +138,7 @@ export function OptimizeStatsToJSONTyped(value?: OptimizeStats | null, ignoreDis
         'removed': value['removed'],
         'split': value['split'],
         'spritesDeduplicated': value['spritesDeduplicated'],
+        'spritesInvisible': value['spritesInvisible'],
         'spritesSorted': value['spritesSorted'],
         'triggersFlattened': value['triggersFlattened'],
     };

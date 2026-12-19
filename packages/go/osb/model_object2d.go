@@ -21,12 +21,12 @@ var _ MappedNullable = &Object2d{}
 
 // Object2d The base wire value for every 2D scene object.
 type Object2d struct {
+	// The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.
+	ActiveSpans []ActiveSpan `json:"activeSpans,omitempty"`
 	// Child nodes.
 	Children []Node2d `json:"children,omitempty"`
 	// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
 	Id NullableInt64 `json:"id,omitempty"`
-	// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
-	InPoint NullableFloat64 `json:"inPoint,omitempty"`
 	// The node's zero-based index among its parent's children (`0` for a root node).
 	Index int32 `json:"index"`
 	// Whether children inherit this node's tint.
@@ -43,8 +43,6 @@ type Object2d struct {
 	Mesh NullableMesh2d `json:"mesh,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
-	// The out point (ms): the object's sprites end exactly there.
-	OutPoint NullableFloat64 `json:"outPoint,omitempty"`
 	// A sprite leaf; absent for a group node.
 	Sprite NullableSprite2d `json:"sprite,omitempty"`
 	// The node's per-field transform timeline.
@@ -73,6 +71,38 @@ func NewObject2d(index int32) *Object2d {
 func NewObject2dWithDefaults() *Object2d {
 	this := Object2d{}
 	return &this
+}
+
+// GetActiveSpans returns the ActiveSpans field value if set, zero value otherwise.
+func (o *Object2d) GetActiveSpans() []ActiveSpan {
+	if o == nil || IsNil(o.ActiveSpans) {
+		var ret []ActiveSpan
+		return ret
+	}
+	return o.ActiveSpans
+}
+
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object2d) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil || IsNil(o.ActiveSpans) {
+		return nil, false
+	}
+	return o.ActiveSpans, true
+}
+
+// HasActiveSpans returns a boolean if a field has been set.
+func (o *Object2d) HasActiveSpans() bool {
+	if o != nil && !IsNil(o.ActiveSpans) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveSpans gets a reference to the given []ActiveSpan and assigns it to the ActiveSpans field.
+func (o *Object2d) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetChildren returns the Children field value if set, zero value otherwise.
@@ -148,49 +178,6 @@ func (o *Object2d) SetIdNil() {
 // UnsetId ensures that no value is present for Id, not even an explicit nil
 func (o *Object2d) UnsetId() {
 	o.Id.Unset()
-}
-
-// GetInPoint returns the InPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Object2d) GetInPoint() float64 {
-	if o == nil || IsNil(o.InPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.InPoint.Get()
-}
-
-// GetInPointOk returns a tuple with the InPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Object2d) GetInPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.InPoint.Get(), o.InPoint.IsSet()
-}
-
-// HasInPoint returns a boolean if a field has been set.
-func (o *Object2d) HasInPoint() bool {
-	if o != nil && o.InPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetInPoint gets a reference to the given NullableFloat64 and assigns it to the InPoint field.
-func (o *Object2d) SetInPoint(v float64) {
-	o.InPoint.Set(&v)
-}
-
-// SetInPointNil sets the value for InPoint to be an explicit nil
-func (o *Object2d) SetInPointNil() {
-	o.InPoint.Set(nil)
-}
-
-// UnsetInPoint ensures that no value is present for InPoint, not even an explicit nil
-func (o *Object2d) UnsetInPoint() {
-	o.InPoint.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -518,49 +505,6 @@ func (o *Object2d) UnsetName() {
 	o.Name.Unset()
 }
 
-// GetOutPoint returns the OutPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Object2d) GetOutPoint() float64 {
-	if o == nil || IsNil(o.OutPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OutPoint.Get()
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Object2d) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OutPoint.Get(), o.OutPoint.IsSet()
-}
-
-// HasOutPoint returns a boolean if a field has been set.
-func (o *Object2d) HasOutPoint() bool {
-	if o != nil && o.OutPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutPoint gets a reference to the given NullableFloat64 and assigns it to the OutPoint field.
-func (o *Object2d) SetOutPoint(v float64) {
-	o.OutPoint.Set(&v)
-}
-
-// SetOutPointNil sets the value for OutPoint to be an explicit nil
-func (o *Object2d) SetOutPointNil() {
-	o.OutPoint.Set(nil)
-}
-
-// UnsetOutPoint ensures that no value is present for OutPoint, not even an explicit nil
-func (o *Object2d) UnsetOutPoint() {
-	o.OutPoint.Unset()
-}
-
 // GetSprite returns the Sprite field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Object2d) GetSprite() Sprite2d {
 	if o == nil || IsNil(o.Sprite.Get()) {
@@ -743,14 +687,14 @@ func (o Object2d) MarshalJSON() ([]byte, error) {
 
 func (o Object2d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ActiveSpans) {
+		toSerialize["activeSpans"] = o.ActiveSpans
+	}
 	if !IsNil(o.Children) {
 		toSerialize["children"] = o.Children
 	}
 	if o.Id.IsSet() {
 		toSerialize["id"] = o.Id.Get()
-	}
-	if o.InPoint.IsSet() {
-		toSerialize["inPoint"] = o.InPoint.Get()
 	}
 	toSerialize["index"] = o.Index
 	if o.InheritsColor.IsSet() {
@@ -773,9 +717,6 @@ func (o Object2d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
-	}
-	if o.OutPoint.IsSet() {
-		toSerialize["outPoint"] = o.OutPoint.Get()
 	}
 	if o.Sprite.IsSet() {
 		toSerialize["sprite"] = o.Sprite.Get()

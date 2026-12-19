@@ -218,6 +218,12 @@ inline std::string json(const std::vector<Channel2d>& value) {
     });
 }
 
+inline std::string json(const std::vector<ActiveSpan>& value) {
+    return detail::array_json(value, [](const ActiveSpan& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<Node2dModel>& value) {
     return detail::array_json(value, [](const Node2dModel& item) {
         return json(item);

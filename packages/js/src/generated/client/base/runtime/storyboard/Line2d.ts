@@ -2,16 +2,13 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Line2dAPI } from '../../../../api/storyboard/Line2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
-import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { Line2dInfo } from '../../../../models/storyboard/Line2dInfo';
 import type { Line2dState } from '../../../../models/storyboard/Line2dState';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Line2dConfigureOptions, Object2dStateOptions, Object2dTimeOptions } from '../../../options';
-import { isLine2dConfigureOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
+import { isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Line2d` base client.
@@ -38,7 +35,7 @@ export abstract class Line2d extends Sprite2dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

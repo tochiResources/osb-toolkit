@@ -3,20 +3,15 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Sprite3dAPI } from '../../../../api/storyboard/Sprite3dAPI';
 import { Node3d as Node3dBase } from './Node3d';
 import type { DOFSpriteInfo } from '../../../../models/storyboard/DOFSpriteInfo';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { ExportSettings } from '../../../../models/io/ExportSettings';
 import type { LODSpriteInfo } from '../../../../models/storyboard/LODSpriteInfo';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Sprite3dInfo } from '../../../../models/storyboard/Sprite3dInfo';
 import type { Sprite3dState } from '../../../../models/storyboard/Sprite3dState';
-import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Object3dAdditiveOptions, Object3dStateOptions, Object3dTimeOptions, Object3dWriteOsbOptions, Sprite3dConfigureOptions } from '../../../options';
-import { isObject3dAdditiveOptions, isObject3dStateOptions, isObject3dTimeOptions, isObject3dWriteOsbOptions, isSprite3dConfigureOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../../options';
+import { isObject3dAdditiveOptions, isObject3dStateOptions, isObject3dTimeOptions, isObject3dWriteOsbOptions } from '../../../options';
+import { normalizeCommandEasing } from '../../../options';
 
 /**
  * The abstract osbClient `Sprite3d` base client.
@@ -43,7 +38,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

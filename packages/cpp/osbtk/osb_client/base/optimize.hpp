@@ -44,6 +44,33 @@ public:
     /// Optimize a storyboard model and return the rewritten .osb text with statistics.
     static Json optimize_storyboard(std::string storyboard, std::string options, OptimizeStoryboardOptions positional_options);
 
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    static Json reduce_commands(const OptimizeReduceCommandsOptions& options);
+
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json reduce_commands(T&& value);
+
+    /// Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+    static Json reduce_commands(Storyboard storyboard, OptimizeReduceCommandsOptions positional_options);
+
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    static Json reduce_keyframes(const OptimizeReduceKeyframesOptions& options);
+
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ChannelKeyframe>, T>, int> = 0> static Json reduce_keyframes(T&& value);
+
+    /// Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+    static Json reduce_keyframes(std::vector<ChannelKeyframe> keyframes, OptimizeReduceKeyframesOptions positional_options);
+
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    static Json smooth_keyframes(const OptimizeSmoothKeyframesOptions& options);
+
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ChannelKeyframe>, T>, int> = 0> static Json smooth_keyframes(T&& value);
+
+    /// Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+    static Json smooth_keyframes(std::vector<ChannelKeyframe> keyframes, OptimizeSmoothKeyframesOptions positional_options);
+
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }

@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Animation2dAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Animation2dConfigureRequest;
 import moe.tochi.osbtk.model.Animation2dInfo;
 import moe.tochi.osbtk.model.Animation2dState;
@@ -138,18 +139,17 @@ public abstract class Animation2d extends Sprite2d implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Animation2dInfo configure(Animation2dConfigureOptions options) throws ApiException {
         return api.configure(new Animation2dConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .origin(options.origin)
-            .outPoint(options.outPoint)
             .texturePath(options.texturePath));
     }
 

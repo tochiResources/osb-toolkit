@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeParseOptions } from '../../interop/AeParseOptions';
+import {
+    AeParseOptionsFromJSON,
+    AeParseOptionsFromJSONTyped,
+    AeParseOptionsToJSON,
+    AeParseOptionsToJSONTyped,
+} from '../../interop/AeParseOptions';
+
 /**
  * `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
  * @export
@@ -23,6 +31,10 @@ export interface AeParseAepRequest {
      * The `.aep` file bytes.
      */
     bytes?: Array<number>;
+    /**
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
     /**
      * The `.aep` file path (used when `bytes` is empty).
      */
@@ -53,6 +65,7 @@ export function AeParseAepRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'bytes': json['bytes'] == null ? undefined : json['bytes'],
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
     };
 }
@@ -75,6 +88,7 @@ export function AeParseAepRequestToJSONTyped(value?: AeParseAepRequest | null, i
     return {
         
         'bytes': value['bytes'],
+        'options': AeParseOptionsToJSON(value['options']),
         'path': value['path'],
     };
 }

@@ -58,14 +58,11 @@ func (c *sampleBase) Sample() int32 {
 // returns: The configured sample information
 func (c *sampleBase) Configure(ctx context.Context, options osbClient.SampleConfigureOptions) (*osb.SampleInfo, *http.Response, error) {
 	body := osb.NewSampleConfigureRequest(c.layer, c.sample)
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).SampleConfigureRequest(*body).Execute()
 }

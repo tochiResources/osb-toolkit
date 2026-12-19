@@ -10,7 +10,7 @@ import type { TimingTicksResult } from '../../../../models/api/beatmap/TimingTic
 import type { Beatmap as BeatmapRuntime } from '../../../runtime/beatmap/Beatmap';
 import type { ControlPoint } from '../../../runtime/beatmap/ControlPoint';
 import type { BeatmapConfigureOptions, BeatmapTimeOptions, DifficultyRangeOptions, TimingTickOptions } from '../../../options';
-import { isBeatmapConfigureOptions, isBeatmapTimeOptions, isDifficultyRangeOptions, isTimingTickOptions } from '../../../options';
+import { isBeatmapTimeOptions, isDifficultyRangeOptions, isTimingTickOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Beatmap` base client.
@@ -33,7 +33,7 @@ export abstract class Beatmap implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

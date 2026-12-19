@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,11 +30,10 @@ class SampleInfo(StoryboardSample):
     """
     A sound sample's state and identity.
     """ # noqa: E501
-    in_point: Union[StrictFloat, StrictInt] = Field(description="The effective in point (ms): the configured one, or the sample's time when none is set.", alias="inPoint")
+    active_spans: List[ActiveSpan] = Field(description="The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the sample's time (one span at it when none are set).", alias="activeSpans")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer index the sample lives on.")
-    out_point: Union[StrictFloat, StrictInt] = Field(description="The effective out point (ms): the configured one, or the sample's time when none is set.", alias="outPoint")
     sample: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sample index within its layer.")
-    __properties: ClassVar[List[str]] = ["exclude", "path", "time", "volume", "inPoint", "layer", "outPoint", "sample"]
+    __properties: ClassVar[List[str]] = ["exclude", "path", "time", "volume", "activeSpans", "layer", "sample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -74,6 +74,12 @@ class SampleInfo(StoryboardSample):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
         return _dict
 
     @classmethod
@@ -90,9 +96,8 @@ class SampleInfo(StoryboardSample):
             "path": obj.get("path"),
             "time": obj.get("time"),
             "volume": obj.get("volume"),
-            "inPoint": obj.get("inPoint"),
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "layer": obj.get("layer"),
-            "outPoint": obj.get("outPoint"),
             "sample": obj.get("sample")
         })
         return _obj

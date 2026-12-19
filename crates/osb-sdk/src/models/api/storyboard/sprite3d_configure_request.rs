@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// Sprite3dConfigureRequest : Set a 3D sprite's static configuration (the node configuration plus its texture).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Sprite3dConfigureRequest {
+    /// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.
+    #[serde(
+        rename = "activeSpans",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub active_spans: Option<Option<Vec<models::ActiveSpan>>>,
     /// The command split threshold for `.osb` export.
     #[serde(
         rename = "commandSplitThreshold",
@@ -46,14 +54,6 @@ pub struct Sprite3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub exclude: Option<Option<bool>>,
-    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
-    #[serde(
-        rename = "inPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub in_point: Option<Option<f64>>,
     /// The osu! layer assignment.
     #[serde(
         rename = "layer",
@@ -86,14 +86,6 @@ pub struct Sprite3dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub name: Option<Option<String>>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(
-        rename = "outPoint",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub out_point: Option<Option<f64>>,
     /// The 3D object to update.
     #[serde(
         rename = "object",
@@ -156,16 +148,15 @@ impl Sprite3dConfigureRequest {
     /// Set a 3D sprite's static configuration (the node configuration plus its texture).
     pub fn new() -> Sprite3dConfigureRequest {
         Sprite3dConfigureRequest {
+            active_spans: None,
             command_split_threshold: None,
             dof_disabled: None,
             dof_level: None,
             exclude: None,
-            in_point: None,
             layer: None,
             lod_disabled: None,
             lod_level: None,
             name: None,
-            out_point: None,
             object: None,
             origin: None,
             pivot: None,

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { MotionSmoothing } from './MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from './MotionSmoothing';
 import type { SamplingAlgorithm } from './SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -40,6 +47,10 @@ export interface MoveSampling {
      * Milliseconds before the last keyframe kept as sampled (not reduced).
      */
     endThreshold?: number | null;
+    /**
+     * Removes jitter before reducing (inherits the sampling default; off by default).
+     */
+    smoothing?: MotionSmoothing | null;
     /**
      * Milliseconds from the first keyframe kept as sampled (not reduced).
      */
@@ -89,6 +100,7 @@ export function MoveSamplingFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'algorithm': json['algorithm'] === undefined ? undefined : json['algorithm'] === null ? null : SamplingAlgorithmFromJSON(json['algorithm']),
         'decimals': json['decimals'] === undefined ? undefined : json['decimals'] === null ? null : json['decimals'],
         'endThreshold': json['endThreshold'] === undefined ? undefined : json['endThreshold'] === null ? null : json['endThreshold'],
+        'smoothing': json['smoothing'] === undefined ? undefined : json['smoothing'] === null ? null : MotionSmoothingFromJSON(json['smoothing']),
         'startThreshold': json['startThreshold'] === undefined ? undefined : json['startThreshold'] === null ? null : json['startThreshold'],
         'threshold': json['threshold'] === undefined ? undefined : json['threshold'] === null ? null : json['threshold'],
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -116,6 +128,7 @@ export function MoveSamplingToJSONTyped(value?: MoveSampling | null, ignoreDiscr
         'algorithm': SamplingAlgorithmToJSON(value['algorithm']),
         'decimals': value['decimals'],
         'endThreshold': value['endThreshold'],
+        'smoothing': MotionSmoothingToJSON(value['smoothing']),
         'startThreshold': value['startThreshold'],
         'threshold': value['threshold'],
         'timeStep': value['timeStep'],

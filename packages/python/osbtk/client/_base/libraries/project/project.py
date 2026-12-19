@@ -296,7 +296,7 @@ class Project(ABC):
 
     @overload
     @classmethod
-    def snapshot(cls, root: str) -> AeLiveSnapshot:
+    def snapshot_ae(cls, root: str) -> AeLiveSnapshot:
         """Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
         Args:
@@ -309,7 +309,7 @@ class Project(ABC):
 
     @overload
     @classmethod
-    def snapshot(cls, root: str, *, manifestFile: Optional[str] = None) -> AeLiveSnapshot:
+    def snapshot_ae(cls, root: str, *, manifestFile: Optional[str] = None) -> AeLiveSnapshot:
         """Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
         Args:
@@ -322,7 +322,7 @@ class Project(ABC):
 
     @overload
     @classmethod
-    def snapshot(cls, options: ProjectFolderOptions) -> AeLiveSnapshot:
+    def snapshot_ae(cls, options: ProjectFolderOptions) -> AeLiveSnapshot:
         """Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
         Args:
@@ -334,14 +334,14 @@ class Project(ABC):
         ...
 
     @classmethod
-    def snapshot(cls, *args: object, **kwargs: object) -> AeLiveSnapshot:
+    def snapshot_ae(cls, *args: object, **kwargs: object) -> AeLiveSnapshot:
         """Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
 
         Returns:
             The rows
         """
         options = args[0] if args and isinstance(args[0], ProjectFolderOptions) else ProjectFolderOptions(*args, **kwargs)
-        return ProjectAPI(cls._configuration()).snapshot(ProjectFolderRequest(**to_kwargs(options)))
+        return ProjectAPI(cls._configuration()).snapshot_ae(ProjectFolderRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

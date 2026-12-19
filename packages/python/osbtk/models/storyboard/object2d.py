@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.line2d import Line2d
 from osbtk.models.storyboard.mesh2d import Mesh2d
 from osbtk.models.storyboard.node2d import Node2d
@@ -36,9 +37,9 @@ class Object2d(BaseModel):
     """
     The base wire value for every 2D scene object.
     """ # noqa: E501
+    active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.", alias="activeSpans")
     children: Optional[List[Node2d]] = Field(default=None, description="Child nodes.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
-    in_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.", alias="inPoint")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's opacity.", alias="inheritsOpacity")
@@ -47,12 +48,11 @@ class Object2d(BaseModel):
     line: Optional[Line2d] = Field(default=None, description="A line leaf; absent for other node kinds.")
     mesh: Optional[Mesh2d] = Field(default=None, description="A mesh leaf; absent for other node kinds.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
-    out_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The out point (ms): the object's sprites end exactly there.", alias="outPoint")
     sprite: Optional[Sprite2d] = Field(default=None, description="A sprite leaf; absent for a group node.")
     timeline: Optional[TransformTimeline2d] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2d] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2d] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["children", "id", "inPoint", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "outPoint", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "children", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +97,12 @@ class Object2d(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in children (list)
         _items = []
         if self.children:
@@ -125,11 +131,6 @@ class Object2d(BaseModel):
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
             _dict['id'] = None
-
-        # set to None if in_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.in_point is None and "in_point" in self.model_fields_set:
-            _dict['inPoint'] = None
 
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
@@ -166,11 +167,6 @@ class Object2d(BaseModel):
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
 
-        # set to None if out_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.out_point is None and "out_point" in self.model_fields_set:
-            _dict['outPoint'] = None
-
         # set to None if sprite (nullable) is None
         # and model_fields_set contains the field
         if self.sprite is None and "sprite" in self.model_fields_set:
@@ -203,9 +199,9 @@ class Object2d(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "children": [Node2d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
             "id": obj.get("id"),
-            "inPoint": obj.get("inPoint"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),
@@ -214,7 +210,6 @@ class Object2d(BaseModel):
             "line": Line2d.from_dict(obj["line"]) if obj.get("line") is not None else None,
             "mesh": Mesh2d.from_dict(obj["mesh"]) if obj.get("mesh") is not None else None,
             "name": obj.get("name"),
-            "outPoint": obj.get("outPoint"),
             "sprite": Sprite2d.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
             "timeline": TransformTimeline2d.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
             "transform": Transform2d.from_dict(obj["transform"]) if obj.get("transform") is not None else None,

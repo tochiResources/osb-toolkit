@@ -2,8 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { ScriptgenAPI } from '../../../../api/interop/ScriptgenAPI';
 import type { AeBrewScriptOptions } from '../../../../models/interop/AeBrewScriptOptions';
 import type { AeProject } from '../../../../models/interop/AeProject';
-import type { AeStoryboardOptions } from '../../../../models/interop/AeStoryboardOptions';
-import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
 import type { GeneratedFile } from '../../../../models/interop/GeneratedFile';
 import type { GeneratedFiles } from '../../../../models/interop/GeneratedFiles';
 import type { SdkLanguage } from '../../../../models/interop/SdkLanguage';

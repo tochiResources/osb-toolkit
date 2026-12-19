@@ -27,4 +27,25 @@ export class Optimize {
     static optimizeStoryboard(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'Optimize.optimizeStoryboard' });
     }
+
+    /**
+     * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     */
+    static reduceCommands(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.reduceCommands' });
+    }
+
+    /**
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     */
+    static reduceKeyframes(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.reduceKeyframes' });
+    }
+
+    /**
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     */
+    static smoothKeyframes(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Optimize.smoothKeyframes' });
+    }
 }

@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// AeBrewScriptOptions : Options for [`aebrew`].
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeBrewScriptOptions {
-    /// The entry class name (`AeToOsb`).
+    /// The entry class name (`OsbScript`).
     #[serde(
         rename = "className",
         default,
@@ -25,7 +25,7 @@ pub struct AeBrewScriptOptions {
     /// The compositions to select.
     #[serde(rename = "compositions", skip_serializing_if = "Option::is_none")]
     pub compositions: Option<Vec<models::AeBrewComposition>>,
-    /// Emit a composition-selection region using the AeToOsb data API.
+    /// Emit a composition-selection region using AeBrew's composition data API.
     #[serde(rename = "includeSelection", skip_serializing_if = "Option::is_none")]
     pub include_selection: Option<bool>,
     /// Emit the editable source files into `scriptslibrary/` (default `true`).
@@ -44,7 +44,7 @@ pub struct AeBrewScriptOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub namespace: Option<Option<String>>,
-    /// The source class name (`AeToOsbSource`).
+    /// The source class name (`OsbScriptSource`).
     #[serde(
         rename = "sourceClassName",
         default,
@@ -52,7 +52,7 @@ pub struct AeBrewScriptOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub source_class_name: Option<Option<String>>,
-    /// The source namespace (`AeToOsbCore.Generated`).
+    /// The source namespace (`OsbScripts.Generated`).
     #[serde(
         rename = "sourceNamespace",
         default,

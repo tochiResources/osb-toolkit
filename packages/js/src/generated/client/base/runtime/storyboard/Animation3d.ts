@@ -8,11 +8,8 @@ import type { IntResult } from '../../../../models/api/core/IntResult';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { OptionalStringResult } from '../../../../models/api/core/OptionalStringResult';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
-import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Animation3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isAnimation3dConfigureOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import { isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Animation3d` base client.
@@ -39,7 +36,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

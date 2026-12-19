@@ -2,17 +2,13 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Line3dAPI } from '../../../../api/storyboard/Line3dAPI';
 import { Sprite3d as Sprite3dBase } from './Sprite3d';
-import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
-import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Line3dInfo } from '../../../../models/storyboard/Line3dInfo';
 import type { Line3dState } from '../../../../models/storyboard/Line3dState';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Line3dConfigureOptions, Object3dStateOptions, Object3dTimeOptions } from '../../../options';
-import { isLine3dConfigureOptions, isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
+import { isObject3dStateOptions, isObject3dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Line3d` base client.
@@ -39,7 +35,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

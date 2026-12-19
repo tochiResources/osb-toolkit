@@ -4,6 +4,7 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "KeyframeSampling": "keyframe_sampling",
     "OptimizeOptions": "optimize_options",
     "OptimizeOsuStats": "optimize_osu_stats",
     "OptimizeStats": "optimize_stats",

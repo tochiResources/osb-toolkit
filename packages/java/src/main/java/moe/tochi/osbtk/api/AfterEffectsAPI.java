@@ -399,8 +399,8 @@ public class AfterEffectsAPI {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      * @param aeParseLiveRequest  (required)
      * @return AeProject
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -417,8 +417,8 @@ public class AfterEffectsAPI {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      * @param aeParseLiveRequest  (required)
      * @return ApiResponse&lt;AeProject&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -436,8 +436,8 @@ public class AfterEffectsAPI {
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store). (asynchronously)
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database). (asynchronously)
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      * @param aeParseLiveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

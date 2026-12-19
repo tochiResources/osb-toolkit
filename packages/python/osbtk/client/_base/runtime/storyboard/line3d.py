@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.line3d_api import Line3dAPI
 from osbtk.client._base.runtime.storyboard.sprite3d import Sprite3d as Sprite3dBase
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.api.storyboard.line3d_configure_request import Line3dConfigureRequest

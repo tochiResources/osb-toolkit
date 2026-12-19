@@ -21,6 +21,8 @@ var _ MappedNullable = &AeParseAepRequest{}
 type AeParseAepRequest struct {
 	// The `.aep` file bytes.
 	Bytes []int32 `json:"bytes,omitempty"`
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options NullableAeParseOptions `json:"options,omitempty"`
 	// The `.aep` file path (used when `bytes` is empty).
 	Path NullableString `json:"path,omitempty"`
 }
@@ -72,6 +74,49 @@ func (o *AeParseAepRequest) HasBytes() bool {
 // SetBytes gets a reference to the given []int32 and assigns it to the Bytes field.
 func (o *AeParseAepRequest) SetBytes(v []int32) {
 	o.Bytes = v
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeParseAepRequest) GetOptions() AeParseOptions {
+	if o == nil || IsNil(o.Options.Get()) {
+		var ret AeParseOptions
+		return ret
+	}
+	return *o.Options.Get()
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeParseAepRequest) GetOptionsOk() (*AeParseOptions, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Options.Get(), o.Options.IsSet()
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *AeParseAepRequest) HasOptions() bool {
+	if o != nil && o.Options.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given NullableAeParseOptions and assigns it to the Options field.
+func (o *AeParseAepRequest) SetOptions(v AeParseOptions) {
+	o.Options.Set(&v)
+}
+
+// SetOptionsNil sets the value for Options to be an explicit nil
+func (o *AeParseAepRequest) SetOptionsNil() {
+	o.Options.Set(nil)
+}
+
+// UnsetOptions ensures that no value is present for Options, not even an explicit nil
+func (o *AeParseAepRequest) UnsetOptions() {
+	o.Options.Unset()
 }
 
 // GetPath returns the Path field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -129,6 +174,9 @@ func (o AeParseAepRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Bytes) {
 		toSerialize["bytes"] = o.Bytes
+	}
+	if o.Options.IsSet() {
+		toSerialize["options"] = o.Options.Get()
 	}
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()

@@ -123,6 +123,9 @@ func (c *camera3dBase) ColorAt(ctx context.Context, options osbClient.Camera3dTi
 // returns: Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3dConfigureOptions) (*osb.Camera3dInfo, *http.Response, error) {
 	body := osb.NewCamera3dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -134,9 +137,6 @@ func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -155,9 +155,6 @@ func (c *camera3dBase) Configure(ctx context.Context, options osbClient.Camera3d
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)

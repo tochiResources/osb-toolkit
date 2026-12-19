@@ -13,7 +13,7 @@ from osbtk.api.core.box2_api import Box2API
 from osbtk.api.scene.camera2d_api import Camera2dAPI
 from osbtk.api.scene.camera3d_api import Camera3dAPI
 from osbtk.api.color.color_api import ColorAPI
-from osbtk.api.command.command_api import CommandAPI
+from osbtk.api.storyboarding.command_api import CommandAPI
 from osbtk.api.beatmap.control_point_api import ControlPointAPI
 from osbtk.api.curve.curve_api import CurveAPI
 from osbtk.api.diagnostics.diagnostics_api import DiagnosticsAPI
@@ -47,7 +47,7 @@ from osbtk.api.optimize.optimize_api import OptimizeAPI
 from osbtk.api.orientation.orientation_api import OrientationAPI
 from osbtk.api.storyboarding.origin_api import OriginAPI
 from osbtk.api.storyboarding.osu_playfield_api import OsuPlayfieldAPI
-from osbtk.api.parsing.parsing_api import ParsingAPI
+from osbtk.api.storyboarding.parsing_api import ParsingAPI
 from osbtk.api.procedural.procedural_api import ProceduralAPI
 from osbtk.api.project.project_api import ProjectAPI
 from osbtk.api.core.quaternion_api import QuaternionAPI

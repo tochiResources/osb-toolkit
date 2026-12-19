@@ -8,6 +8,9 @@ _EXPORTS = {
     "DiagnosticCode": "diagnostic_code",
     "DiagnosticReport": "diagnostic_report",
     "DiagnosticSeverity": "diagnostic_severity",
+    "FrameStats": "frame_stats",
+    "FrameStatsOptions": "frame_stats_options",
+    "FrameStatsReport": "frame_stats_report",
 }
 
 

@@ -30,12 +30,16 @@ func NewAdapterRegisterOptions(adapter osb.AdapterDescriptor) AdapterRegisterOpt
 type AeParseAepOptions struct {
 	// The `.aep` file bytes.
 	Bytes []int32
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options *osb.AeParseOptions
 	// The `.aep` file path (used when `bytes` is empty).
 	Path *string
 }
 
 // `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
 type AeParseAepxOptions struct {
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options *osb.AeParseOptions
 	// The `.aepx` file path (used when `text` is absent).
 	Path *string
 	// The `.aepx` document text.
@@ -44,7 +48,9 @@ type AeParseAepxOptions struct {
 
 // `AfterEffects.parseLive`: the live-extraction rows of a project database.
 type AeParseLiveOptions struct {
-	// The rows (from `Project.snapshot`, or aetoosb's live store).
+	// How keyframes are parsed (custom easing intensity, ...).
+	Options *osb.AeParseOptions
+	// The rows (from `Project.snapshotAe` or a live extraction).
 	Snapshot osb.AeLiveSnapshot
 }
 
@@ -55,6 +61,11 @@ func NewAeParseLiveOptions(snapshot osb.AeLiveSnapshot) AeParseLiveOptions {
 
 // Set a 2D animation's static configuration.
 type Animation2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -63,9 +74,6 @@ type Animation2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -76,14 +84,17 @@ type Animation2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The sprite texture path.
 	TexturePath *string
 }
 
 // Set a 3D animation's static configuration.
 type Animation3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -92,9 +103,6 @@ type Animation3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -105,8 +113,6 @@ type Animation3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -354,6 +360,11 @@ func NewBox2SizeOptions(value osb.Box2) Box2SizeOptions {
 
 // Set a 2D camera's static configuration.
 type Camera2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -362,9 +373,6 @@ type Camera2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -375,8 +383,6 @@ type Camera2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // A 2D camera distance query for DOF/LOD sampling.
@@ -414,6 +420,11 @@ func NewCamera2dTimeOptions(time float64) Camera2dTimeOptions {
 
 // Set a 3D camera's static configuration.
 type Camera3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -422,9 +433,6 @@ type Camera3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -435,8 +443,6 @@ type Camera3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -2112,6 +2118,19 @@ func NewFitOptions(points []osb.Vector2, tolerance float64) FitOptions {
 	return FitOptions{Points: points, Tolerance: tolerance}
 }
 
+// A frame-load analysis request for the storyboard model.
+type FrameStatsRequestOptions struct {
+	// How the frames are sampled (every 100ms over the storyboard by default).
+	Options *osb.FrameStatsOptions
+	// The storyboard model.
+	Storyboard osb.Storyboard
+}
+
+// NewFrameStatsRequestOptions creates FrameStatsRequestOptions with its required fields populated.
+func NewFrameStatsRequestOptions(storyboard osb.Storyboard) FrameStatsRequestOptions {
+	return FrameStatsRequestOptions{Storyboard: storyboard}
+}
+
 // `Generator.createGenerateFilter`: build an include or exclude filter.
 type GenerateFilterCreateOptions struct {
 	// Stored object ids.
@@ -3378,10 +3397,11 @@ func NewLayer3dTriangleCreateOptions(texturePath string) Layer3dTriangleCreateOp
 // Set a layer's or group's static configuration: reverse depth and in/out
 // points applied to every sprite and sample in it (intersected with their own).
 type LayerConfigureOptions struct {
-	// The in point (ms); a negative value clears it.
-	InPoint *float64
-	// The out point (ms); a negative value clears it.
-	OutPoint *float64
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them). Either point of a pair may be left
+	// open: it then runs to the first or last command. Pairs are resolved into
+	// ordered, merged timespans.
+	ActiveSpans []osb.ActiveSpan
 	// Whether children are emitted in reverse order.
 	ReverseDepth *bool
 }
@@ -3436,6 +3456,11 @@ func NewLayerTextCreateOptions(text string) LayerTextCreateOptions {
 
 // Set a 2D line's static configuration and geometry.
 type Line2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The command split threshold for `.osb` export.
@@ -3448,9 +3473,6 @@ type Line2dConfigureOptions struct {
 	End *osb.Channel2d
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3461,8 +3483,6 @@ type Line2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The line start channel.
 	Start *osb.Channel2d
 	// The sprite texture path.
@@ -3490,6 +3510,11 @@ func NewLine2dCreateOptions(texturePath string) Line2dCreateOptions {
 
 // Set a 3D line's static configuration and geometry.
 type Line3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The extended-line cap overlap.
@@ -3516,9 +3541,6 @@ type Line3dConfigureOptions struct {
 	EndThickness []osb.Keyframe1
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3531,8 +3553,6 @@ type Line3dConfigureOptions struct {
 	OrientedCaps *bool
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -4226,6 +4246,11 @@ func NewMatrix4TransposeOptions(value osb.Matrix4) Matrix4TransposeOptions {
 
 // Set a 2D mesh's static configuration and geometry.
 type Mesh2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The command split threshold for `.osb` export.
@@ -4238,9 +4263,6 @@ type Mesh2dConfigureOptions struct {
 	Exclude *bool
 	// The mesh faces.
 	Faces []osb.MeshFace
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4253,8 +4275,6 @@ type Mesh2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The mesh point channels.
 	Points []osb.Channel2d
 	// The sprite texture path.
@@ -4290,6 +4310,11 @@ func NewMesh2dRotationFlipOptions(state osb.Object2dState) Mesh2dRotationFlipOpt
 
 // Set a 3D mesh's static configuration and geometry.
 type Mesh3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The command split threshold for `.osb` export.
@@ -4302,9 +4327,6 @@ type Mesh3dConfigureOptions struct {
 	Exclude *bool
 	// The mesh faces.
 	Faces []osb.MeshFace
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4317,8 +4339,6 @@ type Mesh3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The mesh point channels.
@@ -4431,6 +4451,11 @@ type Node2dCommandOptions struct {
 
 // Set a 2D node's static configuration (the shared object configuration plus its origin).
 type Node2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -4439,9 +4464,6 @@ type Node2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4452,8 +4474,6 @@ type Node2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -4666,6 +4686,11 @@ type Node3dCommandOptions struct {
 
 // Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).
 type Node3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -4674,9 +4699,6 @@ type Node3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4687,8 +4709,6 @@ type Node3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -4891,6 +4911,11 @@ func NewObject2dColorOptions(startTime float64) Object2dColorOptions {
 //
 // Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 type Object2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -4899,9 +4924,6 @@ type Object2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4910,8 +4932,6 @@ type Object2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // A 2D object exclusion mutation request.
@@ -5066,6 +5086,11 @@ func NewObject3dColorOptions(startTime float64) Object3dColorOptions {
 //
 // Static properties only: animated state (position, scale, rotation, opacity, color, flips, additive) is driven by the command operations.
 type Object3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -5074,9 +5099,6 @@ type Object3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5085,8 +5107,6 @@ type Object3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // A 3D object exclusion mutation request.
@@ -5206,6 +5226,35 @@ func NewOptimizeOsuOptions(text string) OptimizeOsuOptions {
 	return OptimizeOsuOptions{Text: text}
 }
 
+// `Optimize.reduceCommands`: resample and simplify an existing storyboard's
+// commands with the generate sampling (per kind; loops and triggers kept).
+type OptimizeReduceCommandsOptions struct {
+	// The per-kind sampling (the generate defaults when absent).
+	Sampling *osb.CommandSampling
+	// The storyboard model.
+	Storyboard osb.Storyboard
+	// The sample step in milliseconds when the sampling sets none (default `16`).
+	TimeStep *float64
+}
+
+// NewOptimizeReduceCommandsOptions creates OptimizeReduceCommandsOptions with its required fields populated.
+func NewOptimizeReduceCommandsOptions(storyboard osb.Storyboard) OptimizeReduceCommandsOptions {
+	return OptimizeReduceCommandsOptions{Storyboard: storyboard}
+}
+
+// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+type OptimizeReduceKeyframesOptions struct {
+	// The keyframes (any number of value components).
+	Keyframes []osb.ChannelKeyframe
+	// How they are reduced.
+	Sampling *osb.KeyframeSampling
+}
+
+// NewOptimizeReduceKeyframesOptions creates OptimizeReduceKeyframesOptions with its required fields populated.
+func NewOptimizeReduceKeyframesOptions(keyframes []osb.ChannelKeyframe) OptimizeReduceKeyframesOptions {
+	return OptimizeReduceKeyframesOptions{Keyframes: keyframes}
+}
+
 // An `.osb` optimization request.
 type OptimizeRequestOptions struct {
 	// Optional writer/export settings for the optimized `.osb` text.
@@ -5219,6 +5268,20 @@ type OptimizeRequestOptions struct {
 // NewOptimizeRequestOptions creates OptimizeRequestOptions with its required fields populated.
 func NewOptimizeRequestOptions(text string, options osb.OptimizeOptions) OptimizeRequestOptions {
 	return OptimizeRequestOptions{Text: text, Options: options}
+}
+
+// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
+// reducing it.
+type OptimizeSmoothKeyframesOptions struct {
+	// The keyframes (any number of value components).
+	Keyframes []osb.ChannelKeyframe
+	// The One Euro filter settings (defaults when absent).
+	Smoothing *osb.MotionSmoothing
+}
+
+// NewOptimizeSmoothKeyframesOptions creates OptimizeSmoothKeyframesOptions with its required fields populated.
+func NewOptimizeSmoothKeyframesOptions(keyframes []osb.ChannelKeyframe) OptimizeSmoothKeyframesOptions {
+	return OptimizeSmoothKeyframesOptions{Keyframes: keyframes}
 }
 
 // A live-model optimization/export request.
@@ -5461,11 +5524,11 @@ type ProjectSetExtensionOptions struct {
 	// The manifest.
 	Manifest osb.ProjectManifest
 	// The adapter's data (`null` removes it).
-	Value map[string]interface{}
+	Value interface{}
 }
 
 // NewProjectSetExtensionOptions creates ProjectSetExtensionOptions with its required fields populated.
-func NewProjectSetExtensionOptions(manifest osb.ProjectManifest, adapterId string, value map[string]interface{}) ProjectSetExtensionOptions {
+func NewProjectSetExtensionOptions(manifest osb.ProjectManifest, adapterId string, value interface{}) ProjectSetExtensionOptions {
 	return ProjectSetExtensionOptions{Manifest: manifest, AdapterId: adapterId, Value: value}
 }
 
@@ -5694,12 +5757,13 @@ type RuntimeObjectLookupOptions struct {
 // Set a sample's static configuration: export flag and in/out points (a
 // sample playing outside them is dropped from output).
 type SampleConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them). Either point of a pair may be left
+	// open: it then runs to the first or last command. Pairs are resolved into
+	// ordered, merged timespans.
+	ActiveSpans []osb.ActiveSpan
 	// Whether the sample is excluded from output.
 	Exclude *bool
-	// The in point (ms); a negative value clears it.
-	InPoint *float64
-	// The out point (ms); a negative value clears it.
-	OutPoint *float64
 }
 
 // Set a sample's excluded flag.
@@ -5729,6 +5793,8 @@ type SamplingColorOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.ColorSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5751,6 +5817,8 @@ type SamplingFadeOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.FadeSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5773,6 +5841,8 @@ type SamplingMoveOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.MoveSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5795,6 +5865,8 @@ type SamplingMoveXOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.MoveXSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5817,6 +5889,8 @@ type SamplingMoveYOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.MoveYSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5855,6 +5929,8 @@ type SamplingOptions struct {
 	Scale *osb.ScaleSampling
 	// `scaleVec` sampling.
 	ScaleVec *osb.ScaleVecSampling
+	// The default jitter smoothing for every kind (off by default).
+	Smoothing *osb.MotionSmoothing
 	// The default start threshold (ms from the first keyframe kept as sampled).
 	StartThreshold *float64
 	// The default start and end threshold (ms kept as sampled) for every kind.
@@ -5873,6 +5949,8 @@ type SamplingRotateOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.RotateSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5895,6 +5973,8 @@ type SamplingScaleOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.ScaleSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5917,6 +5997,8 @@ type SamplingScaleVecOptions struct {
 	EndThreshold *float64
 	// A sampling value to start from; the other fields override it.
 	Sampling *osb.ScaleVecSampling
+	// Removes jitter before reducing (inherits the sampling default; off by default).
+	Smoothing *osb.MotionSmoothing
 	// Milliseconds from the first keyframe kept as sampled (not reduced).
 	StartThreshold *float64
 	// Milliseconds at the start of the command set kept as sampled (not
@@ -5969,6 +6051,11 @@ func NewScene2dAddTimelineOptions(timeline osb.TimelineContext) Scene2dAddTimeli
 
 // Set a 2D scene's static configuration and return its information.
 type Scene2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -5977,9 +6064,6 @@ type Scene2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5988,8 +6072,6 @@ type Scene2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -6073,6 +6155,11 @@ func NewScene3dAddTimelineOptions(timeline osb.TimelineContext) Scene3dAddTimeli
 
 // Set a 3D scene's static configuration and return its information.
 type Scene3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -6081,9 +6168,6 @@ type Scene3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6092,8 +6176,6 @@ type Scene3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -6248,6 +6330,11 @@ func NewSimplifyOptions(points []osb.Vector2, tolerance float64) SimplifyOptions
 
 // Set a 2D sprite's static configuration (the node configuration plus its texture).
 type Sprite2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -6256,9 +6343,6 @@ type Sprite2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6269,8 +6353,6 @@ type Sprite2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The sprite texture path.
 	TexturePath *string
 }
@@ -6300,6 +6382,11 @@ func NewSprite2dCreateOptions(texturePath string) Sprite2dCreateOptions {
 
 // Set a 3D sprite's static configuration (the node configuration plus its texture).
 type Sprite3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether depth-of-field processing is disabled.
@@ -6308,9 +6395,6 @@ type Sprite3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6321,8 +6405,6 @@ type Sprite3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -6407,16 +6489,17 @@ type SpriteClearOptions struct {
 // commands crossing a point are split there and the state at the in point is
 // held, like a texture switch, so motion stays continuous.
 type SpriteConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them). Either point of a pair may be left
+	// open: it then runs to the first or last command. Pairs are resolved into
+	// ordered, merged timespans.
+	ActiveSpans []osb.ActiveSpan
 	// The command split threshold for `.osb` export.
 	CommandSplitThreshold *float64
 	// Whether the sprite is excluded from output.
 	Exclude *bool
-	// The in point (ms); a negative value clears it.
-	InPoint *float64
 	// The sprite's name.
 	Name *string
-	// The out point (ms); a negative value clears it.
-	OutPoint *float64
 }
 
 // Set a sprite's excluded flag.
@@ -7069,6 +7152,11 @@ func NewTimingTickSpanOptions(startTime float64, endTime float64, snapDivisor in
 
 // Set a 2D triangle's static configuration and geometry.
 type Triangle2dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The command split threshold for `.osb` export.
@@ -7079,9 +7167,6 @@ type Triangle2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -7092,8 +7177,6 @@ type Triangle2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The triangle point channels.
 	Points []osb.Channel2d
 	// The sprite texture path.
@@ -7119,6 +7202,11 @@ func NewTriangle2dCreateOptions(texturePath string) Triangle2dCreateOptions {
 
 // Set a 3D triangle's static configuration and geometry.
 type Triangle3dConfigureOptions struct {
+	// The in/out point pairs the object is active in, replacing the current
+	// ones (an empty list clears them): its sprites start and end exactly at
+	// each resolved span, one sprite per span, like an After Effects layer.
+	// Children inherit them.
+	ActiveSpans []osb.ActiveSpan
 	// The texture size used for scale conversion.
 	BitmapSize []float64
 	// The command split threshold for `.osb` export.
@@ -7129,9 +7217,6 @@ type Triangle3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
-	// The in point (ms): sprites start exactly there, like an After Effects
-	// layer. Children inherit it.
-	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -7142,8 +7227,6 @@ type Triangle3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
-	// The out point (ms): sprites end exactly there. Children inherit it.
-	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The triangle point channels.

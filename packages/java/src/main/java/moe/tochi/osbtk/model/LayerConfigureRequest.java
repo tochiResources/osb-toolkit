@@ -20,7 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.ActiveSpan;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -52,20 +55,15 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class LayerConfigureRequest {
-  public static final String SERIALIZED_NAME_IN_POINT = "inPoint";
-  @SerializedName(SERIALIZED_NAME_IN_POINT)
+  public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
+  @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
   @javax.annotation.Nullable
-  private Double inPoint;
+  private List<ActiveSpan> activeSpans;
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nonnull
   private Integer layer;
-
-  public static final String SERIALIZED_NAME_OUT_POINT = "outPoint";
-  @SerializedName(SERIALIZED_NAME_OUT_POINT)
-  @javax.annotation.Nullable
-  private Double outPoint;
 
   public static final String SERIALIZED_NAME_REVERSE_DEPTH = "reverseDepth";
   @SerializedName(SERIALIZED_NAME_REVERSE_DEPTH)
@@ -84,22 +82,30 @@ public class LayerConfigureRequest {
     this.layer = java.util.Objects.requireNonNull(layer, "layer");
   }
 
-  public LayerConfigureRequest inPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
+  public LayerConfigureRequest activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
+    return this;
+  }
+
+  public LayerConfigureRequest addActiveSpansItem(ActiveSpan activeSpansItem) {
+    if (this.activeSpans == null) {
+      this.activeSpans = new ArrayList<>();
+    }
+    this.activeSpans.add(activeSpansItem);
     return this;
   }
 
   /**
-   * The in point (ms); a negative value clears it.
-   * @return inPoint
+   * The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+   * @return activeSpans
    */
   @javax.annotation.Nullable
-  public Double getInPoint() {
-    return inPoint;
+  public List<ActiveSpan> getActiveSpans() {
+    return activeSpans;
   }
 
-  public void setInPoint(@javax.annotation.Nullable Double inPoint) {
-    this.inPoint = inPoint;
+  public void setActiveSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
+    this.activeSpans = activeSpans;
   }
 
 
@@ -120,25 +126,6 @@ public class LayerConfigureRequest {
 
   public void setLayer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
-  }
-
-
-  public LayerConfigureRequest outPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
-    return this;
-  }
-
-  /**
-   * The out point (ms); a negative value clears it.
-   * @return outPoint
-   */
-  @javax.annotation.Nullable
-  public Double getOutPoint() {
-    return outPoint;
-  }
-
-  public void setOutPoint(@javax.annotation.Nullable Double outPoint) {
-    this.outPoint = outPoint;
   }
 
 
@@ -171,9 +158,8 @@ public class LayerConfigureRequest {
       return false;
     }
     LayerConfigureRequest layerConfigureRequest = (LayerConfigureRequest) o;
-    return Objects.equals(this.inPoint, layerConfigureRequest.inPoint) &&
+    return Objects.equals(this.activeSpans, layerConfigureRequest.activeSpans) &&
         Objects.equals(this.layer, layerConfigureRequest.layer) &&
-        Objects.equals(this.outPoint, layerConfigureRequest.outPoint) &&
         Objects.equals(this.reverseDepth, layerConfigureRequest.reverseDepth);
   }
 
@@ -183,7 +169,7 @@ public class LayerConfigureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(inPoint, layer, outPoint, reverseDepth);
+    return Objects.hash(activeSpans, layer, reverseDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -197,9 +183,8 @@ public class LayerConfigureRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LayerConfigureRequest {\n");
-    sb.append("    inPoint: ").append(toIndentedString(inPoint)).append("\n");
+    sb.append("    activeSpans: ").append(toIndentedString(activeSpans)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
-    sb.append("    outPoint: ").append(toIndentedString(outPoint)).append("\n");
     sb.append("    reverseDepth: ").append(toIndentedString(reverseDepth)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -219,7 +204,7 @@ public class LayerConfigureRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("inPoint", "layer", "outPoint", "reverseDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "layer", "reverseDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("layer"));
@@ -253,6 +238,20 @@ public class LayerConfigureRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("activeSpans") != null && !jsonObj.get("activeSpans").isJsonNull()) {
+        JsonArray jsonArrayactiveSpans = jsonObj.getAsJsonArray("activeSpans");
+        if (jsonArrayactiveSpans != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("activeSpans").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeSpans` to be an array in the JSON string but got `%s`", jsonObj.get("activeSpans").toString()));
+          }
+
+          // validate the optional field `activeSpans` (array)
+          for (int i = 0; i < jsonArrayactiveSpans.size(); i++) {
+            ActiveSpan.validateJsonElement(jsonArrayactiveSpans.get(i));
+          };
+        }
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

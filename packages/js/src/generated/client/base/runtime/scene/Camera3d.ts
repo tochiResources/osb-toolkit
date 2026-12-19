@@ -10,13 +10,11 @@ import type { LodSampleResult } from '../../../../models/api/media/LodSampleResu
 import type { Matrix4 } from '../../../../models/core/Matrix4';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { Object3d } from '../../../../models/storyboard/Object3d';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { SorterType } from '../../../../models/storyboard/SorterType';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
 import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
 import type { Camera3dConfigureOptions, Camera3dDistanceOptions, Camera3dLinearizeZOptions, Camera3dStateOptions, Camera3dTimeOptions, Camera3dToScreenSpaceOptions } from '../../../options';
-import { isCamera3dConfigureOptions, isCamera3dDistanceOptions, isCamera3dLinearizeZOptions, isCamera3dStateOptions, isCamera3dTimeOptions, isCamera3dToScreenSpaceOptions } from '../../../options';
+import { isCamera3dDistanceOptions, isCamera3dLinearizeZOptions, isCamera3dStateOptions, isCamera3dTimeOptions, isCamera3dToScreenSpaceOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Camera3d` base client.
@@ -43,7 +41,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

@@ -5,6 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.SampleAPI;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.SampleConfigureRequest;
@@ -118,10 +119,9 @@ public abstract class Sample implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.SampleInfo configure(SampleConfigureOptions options) throws ApiException {
         return api.configure(new SampleConfigureRequest()
+            .activeSpans(options.activeSpans)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(this.layer)
-            .outPoint(options.outPoint)
             .sample(this.sample));
     }
 

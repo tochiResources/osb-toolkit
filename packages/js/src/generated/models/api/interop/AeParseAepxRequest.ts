@@ -13,12 +13,24 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeParseOptions } from '../../interop/AeParseOptions';
+import {
+    AeParseOptionsFromJSON,
+    AeParseOptionsFromJSONTyped,
+    AeParseOptionsToJSON,
+    AeParseOptionsToJSONTyped,
+} from '../../interop/AeParseOptions';
+
 /**
  * `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
  * @export
  * @interface AeParseAepxRequest
  */
 export interface AeParseAepxRequest {
+    /**
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    options?: AeParseOptions | null;
     /**
      * The `.aepx` file path (used when `text` is absent).
      */
@@ -52,6 +64,7 @@ export function AeParseAepxRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'options': json['options'] === undefined ? undefined : json['options'] === null ? null : AeParseOptionsFromJSON(json['options']),
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'text': json['text'] === undefined ? undefined : json['text'] === null ? null : json['text'],
     };
@@ -74,6 +87,7 @@ export function AeParseAepxRequestToJSONTyped(value?: AeParseAepxRequest | null,
 
     return {
         
+        'options': AeParseOptionsToJSON(value['options']),
         'path': value['path'],
         'text': value['text'],
     };

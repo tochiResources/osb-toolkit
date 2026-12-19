@@ -22,6 +22,14 @@ struct DiagnoseStoryboardOptions {
     Storyboard storyboard = {};
 };
 
+/// A frame-load analysis request for the storyboard model.
+struct FrameStatsRequestOptions {
+    /// How the frames are sampled (every 100ms over the storyboard by default).
+    std::optional<FrameStatsOptions> options;
+    /// The storyboard model.
+    Storyboard storyboard = {};
+};
+
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 struct TextRequestOptions {
     /// The text payload.

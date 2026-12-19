@@ -260,6 +260,9 @@ func (c *node2dBase) Commands(ctx context.Context) (*osb.SpriteCommandsResult, *
 // returns: Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConfigureOptions) (*osb.Node2dInfo, *http.Response, error) {
 	body := osb.NewNode2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -271,9 +274,6 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -292,9 +292,6 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Node2dConfigureRequest(*body).Execute()
 }

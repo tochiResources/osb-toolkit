@@ -2,21 +2,16 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Mesh2dAPI } from '../../../../api/storyboard/Mesh2dAPI';
 import { Sprite2d as Sprite2dBase } from './Sprite2d';
-import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { Mesh2dInfo } from '../../../../models/storyboard/Mesh2dInfo';
 import type { Mesh2dState } from '../../../../models/storyboard/Mesh2dState';
-import type { MeshFace } from '../../../../models/storyboard/MeshFace';
 import type { MeshFacesResult } from '../../../../models/api/storyboard/MeshFacesResult';
 import type { MeshMaterialsResult } from '../../../../models/api/storyboard/MeshMaterialsResult';
 import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { Object2dState } from '../../../../models/storyboard/Object2dState';
-import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
-import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Mesh2dConfigureOptions, Mesh2dRotationFlipOptions, Object2dStateOptions, Object2dTimeOptions } from '../../../options';
-import { isMesh2dConfigureOptions, isMesh2dRotationFlipOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
+import { isMesh2dRotationFlipOptions, isObject2dStateOptions, isObject2dTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Mesh2d` base client.
@@ -43,7 +38,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

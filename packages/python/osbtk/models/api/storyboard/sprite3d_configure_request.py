@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.object3d import Object3d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
@@ -32,16 +33,15 @@ class Sprite3dConfigureRequest(BaseModel):
     """
     Set a 3D sprite's static configuration (the node configuration plus its texture).
     """ # noqa: E501
+    active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in, replacing the current ones (an empty list clears them): its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer. Children inherit them.", alias="activeSpans")
     command_split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command split threshold for `.osb` export.", alias="commandSplitThreshold")
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field processing is disabled.", alias="dofDisabled")
     dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level.", alias="dofLevel")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the object is excluded from output.")
-    in_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.", alias="inPoint")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer assignment.")
     lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail processing is disabled.", alias="lodDisabled")
     lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level.", alias="lodLevel")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
-    out_point: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The out point (ms): sprites end exactly there. Children inherit it.", alias="outPoint")
     object: Optional[Object3d] = Field(default=None, description="The 3D object to update.")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sprite anchor origin id (`0..8`).")
     pivot: Optional[Vector3] = Field(default=None, description="The local pivot.")
@@ -49,7 +49,7 @@ class Sprite3dConfigureRequest(BaseModel):
     sorter: Optional[SorterType] = Field(default=None, description="The child ordering strategy.")
     z_depth: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The painter's-algorithm depth.", alias="zDepth")
     texture_path: Optional[StrictStr] = Field(default=None, description="The texture path.", alias="texturePath")
-    __properties: ClassVar[List[str]] = ["commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "inPoint", "layer", "lodDisabled", "lodLevel", "name", "outPoint", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,12 +90,23 @@ class Sprite3dConfigureRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in active_spans (list)
+        _items = []
+        if self.active_spans:
+            for _item_active_spans in self.active_spans:
+                _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
+            _dict['activeSpans'] = _items
         # override the default output from pydantic by calling `to_dict()` of object
         if self.object:
             _dict['object'] = self.object.to_dict()
         # override the default output from pydantic by calling `to_dict()` of pivot
         if self.pivot:
             _dict['pivot'] = self.pivot.to_dict()
+        # set to None if active_spans (nullable) is None
+        # and model_fields_set contains the field
+        if self.active_spans is None and "active_spans" in self.model_fields_set:
+            _dict['activeSpans'] = None
+
         # set to None if command_split_threshold (nullable) is None
         # and model_fields_set contains the field
         if self.command_split_threshold is None and "command_split_threshold" in self.model_fields_set:
@@ -116,11 +127,6 @@ class Sprite3dConfigureRequest(BaseModel):
         if self.exclude is None and "exclude" in self.model_fields_set:
             _dict['exclude'] = None
 
-        # set to None if in_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.in_point is None and "in_point" in self.model_fields_set:
-            _dict['inPoint'] = None
-
         # set to None if layer (nullable) is None
         # and model_fields_set contains the field
         if self.layer is None and "layer" in self.model_fields_set:
@@ -140,11 +146,6 @@ class Sprite3dConfigureRequest(BaseModel):
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
-
-        # set to None if out_point (nullable) is None
-        # and model_fields_set contains the field
-        if self.out_point is None and "out_point" in self.model_fields_set:
-            _dict['outPoint'] = None
 
         # set to None if object (nullable) is None
         # and model_fields_set contains the field
@@ -193,16 +194,15 @@ class Sprite3dConfigureRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "commandSplitThreshold": obj.get("commandSplitThreshold"),
             "dofDisabled": obj.get("dofDisabled"),
             "dofLevel": obj.get("dofLevel"),
             "exclude": obj.get("exclude"),
-            "inPoint": obj.get("inPoint"),
             "layer": obj.get("layer"),
             "lodDisabled": obj.get("lodDisabled"),
             "lodLevel": obj.get("lodLevel"),
             "name": obj.get("name"),
-            "outPoint": obj.get("outPoint"),
             "object": Object3d.from_dict(obj["object"]) if obj.get("object") is not None else None,
             "origin": obj.get("origin"),
             "pivot": Vector3.from_dict(obj["pivot"]) if obj.get("pivot") is not None else None,

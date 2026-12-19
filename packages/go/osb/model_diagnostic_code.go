@@ -27,6 +27,15 @@ const (
 	DIAGNOSTICCODE_OSB_COMMAND_DUPLICATE         DiagnosticCode = "osb.command.duplicate"
 	DIAGNOSTICCODE_OSB_COMMAND_OVERLAP           DiagnosticCode = "osb.command.overlap"
 	DIAGNOSTICCODE_OSB_COMMAND_SPLIT_RECOMMENDED DiagnosticCode = "osb.command.split_recommended"
+	DIAGNOSTICCODE_OSB_COMMAND_SCALE_CONFLICT    DiagnosticCode = "osb.command.scale_conflict"
+	DIAGNOSTICCODE_OSB_COMMAND_MOVE_CONFLICT     DiagnosticCode = "osb.command.move_conflict"
+	DIAGNOSTICCODE_OSB_SPRITE_INVISIBLE          DiagnosticCode = "osb.sprite.invisible"
+	DIAGNOSTICCODE_OSB_FRAME_SPRITES             DiagnosticCode = "osb.frame.sprites"
+	DIAGNOSTICCODE_OSB_FRAME_BATCHES             DiagnosticCode = "osb.frame.batches"
+	DIAGNOSTICCODE_OSB_FRAME_COMMANDS            DiagnosticCode = "osb.frame.commands"
+	DIAGNOSTICCODE_OSB_FRAME_HIDDEN_COMMANDS     DiagnosticCode = "osb.frame.hidden_commands"
+	DIAGNOSTICCODE_OSB_FRAME_SCREEN_FILL         DiagnosticCode = "osb.frame.screen_fill"
+	DIAGNOSTICCODE_OSB_FRAME_TEXTURE_MEMORY      DiagnosticCode = "osb.frame.texture_memory"
 	DIAGNOSTICCODE_OSB_LAYER_EMPTY               DiagnosticCode = "osb.layer.empty"
 	DIAGNOSTICCODE_OSB_LOOP_INVALID_COUNT        DiagnosticCode = "osb.loop.invalid_count"
 	DIAGNOSTICCODE_OSB_LOOP_EMPTY                DiagnosticCode = "osb.loop.empty"
@@ -51,6 +60,15 @@ var AllowedDiagnosticCodeEnumValues = []DiagnosticCode{
 	"osb.command.duplicate",
 	"osb.command.overlap",
 	"osb.command.split_recommended",
+	"osb.command.scale_conflict",
+	"osb.command.move_conflict",
+	"osb.sprite.invisible",
+	"osb.frame.sprites",
+	"osb.frame.batches",
+	"osb.frame.commands",
+	"osb.frame.hidden_commands",
+	"osb.frame.screen_fill",
+	"osb.frame.texture_memory",
 	"osb.layer.empty",
 	"osb.loop.invalid_count",
 	"osb.loop.empty",

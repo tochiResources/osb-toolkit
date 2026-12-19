@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.AeParseOptions;
 import java.util.List;
 import java.util.Map;
 
@@ -12,12 +13,17 @@ public final class AeParseAepOptions {
      */
     public final List<Integer> bytes;
     /**
+     * How keyframes are parsed (custom easing intensity, ...).
+     */
+    public final AeParseOptions options;
+    /**
      * The `.aep` file path (used when `bytes` is empty).
      */
     public final String path;
 
     private AeParseAepOptions(Builder builder) {
         this.bytes = builder.bytes;
+        this.options = builder.options;
         this.path = builder.path;
     }
 
@@ -26,6 +32,7 @@ public final class AeParseAepOptions {
      */
     public AeParseAepOptions() {
         this.bytes = null;
+        this.options = null;
         this.path = null;
     }
 
@@ -34,14 +41,25 @@ public final class AeParseAepOptions {
      */
     public AeParseAepOptions(List<Integer> bytes) {
         this.bytes = bytes;
+        this.options = null;
         this.path = null;
     }
 
     /**
      * Creates options for `AeParseAepOptions` with positional values.
      */
-    public AeParseAepOptions(List<Integer> bytes, String path) {
+    public AeParseAepOptions(List<Integer> bytes, AeParseOptions options) {
         this.bytes = bytes;
+        this.options = options;
+        this.path = null;
+    }
+
+    /**
+     * Creates options for `AeParseAepOptions` with positional values.
+     */
+    public AeParseAepOptions(List<Integer> bytes, AeParseOptions options, String path) {
+        this.bytes = bytes;
+        this.options = options;
         this.path = path;
     }
 
@@ -59,6 +77,7 @@ public final class AeParseAepOptions {
      */
     public static final class Builder {
         private List<Integer> bytes;
+        private AeParseOptions options;
         private String path;
 
         /**
@@ -66,6 +85,14 @@ public final class AeParseAepOptions {
          */
         public Builder bytes(List<Integer> value) {
             this.bytes = value;
+            return this;
+        }
+
+        /**
+         * How keyframes are parsed (custom easing intensity, ...).
+         */
+        public Builder options(AeParseOptions value) {
+            this.options = value;
             return this;
         }
 

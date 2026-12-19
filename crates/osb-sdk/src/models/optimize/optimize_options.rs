@@ -54,6 +54,14 @@ pub struct OptimizeOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub merge_adjacent: Option<Option<bool>>,
+    /// Remove sprites that are never drawn (always transparent, zero-scaled or additive black; see `osb.sprite.invisible`).
+    #[serde(
+        rename = "removeInvisibleSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub remove_invisible_sprites: Option<Option<bool>>,
     /// Remove zero-duration commands whose value does not change.
     #[serde(
         rename = "removeRedundant",
@@ -89,6 +97,7 @@ impl OptimizeOptions {
             flatten_loops: None,
             flatten_triggers: None,
             merge_adjacent: None,
+            remove_invisible_sprites: None,
             remove_redundant: None,
             sort_sprites: None,
             split_threshold: None,

@@ -20,7 +20,7 @@ import { mapValues } from '../../runtime';
  */
 export interface StorybrewScriptOptions {
     /**
-     * The entry class name (`AeToOsb`).
+     * The entry class name (`OsbScript`).
      */
     className?: string | null;
     /**
@@ -32,11 +32,11 @@ export interface StorybrewScriptOptions {
      */
     namespace?: string | null;
     /**
-     * The source class name (`AeToOsbSource`).
+     * The source class name (`OsbScriptSource`).
      */
     sourceClassName?: string | null;
     /**
-     * The source namespace (`AeToOsbCore.Generated`).
+     * The source namespace (`OsbScripts.Generated`).
      */
     sourceNamespace?: string | null;
 }

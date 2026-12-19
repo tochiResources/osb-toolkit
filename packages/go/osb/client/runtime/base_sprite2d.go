@@ -96,6 +96,9 @@ func (c *sprite2dBase) AdditiveAt(ctx context.Context, options osbClient.Object2
 // returns: Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2dConfigureOptions) (*osb.Sprite2dInfo, *http.Response, error) {
 	body := osb.NewSprite2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.CommandSplitThreshold != nil {
 		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
 	}
@@ -107,9 +110,6 @@ func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2d
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -128,9 +128,6 @@ func (c *sprite2dBase) Configure(ctx context.Context, options osbClient.Sprite2d
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)

@@ -2,8 +2,6 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Layer3dAPI } from '../../../../api/storyboard/Layer3dAPI';
 import type { Layer3d as Layer3dModel } from '../../../../models/storyboard/Layer3d';
-import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
-import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { TextStyle } from '../../../../models/text/TextStyle';
 import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { Vector3 } from '../../../../models/core/Vector3';
@@ -37,7 +35,7 @@ export abstract class Layer3d implements Disposable {
     }
 
     /** Creates a public runtime value client from an operation result. */
-    protected createValueClient(tag: string, value: unknown): unknown {
+    protected createValueClient(tag: string, _value: unknown): unknown {
         throw new Error(`Unsupported runtime value client: ${tag}`);
     }
 

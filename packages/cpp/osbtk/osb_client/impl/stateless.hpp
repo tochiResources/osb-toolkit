@@ -6,7 +6,7 @@
 
 #include "stateless/core/Engine.hpp"
 #include "stateless/Curve.hpp"
-#include "stateless/Parsing.hpp"
+#include "stateless/storyboarding/Parsing.hpp"
 #include "stateless/IO.hpp"
 #include "stateless/Keyframe.hpp"
 #include "stateless/timeline/Timeline.hpp"
@@ -18,7 +18,7 @@
 #include "stateless/core/Matrix4.hpp"
 #include "stateless/core/Quaternion.hpp"
 #include "stateless/core/Box2.hpp"
-#include "stateless/Command.hpp"
+#include "stateless/storyboarding/Command.hpp"
 #include "stateless/storyboarding/Origin.hpp"
 #include "stateless/Easing.hpp"
 #include "stateless/storyboarding/StoryboardField.hpp"

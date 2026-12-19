@@ -29,6 +29,8 @@ type OptimizeOptions struct {
 	FlattenTriggers NullableBool `json:"flattenTriggers,omitempty"`
 	// Merge a command with the next when they are continuous.
 	MergeAdjacent NullableBool `json:"mergeAdjacent,omitempty"`
+	// Remove sprites that are never drawn (always transparent, zero-scaled or additive black; see `osb.sprite.invisible`).
+	RemoveInvisibleSprites NullableBool `json:"removeInvisibleSprites,omitempty"`
 	// Remove zero-duration commands whose value does not change.
 	RemoveRedundant NullableBool `json:"removeRedundant,omitempty"`
 	// Stable-sort each layer's sprites by their earliest command time.
@@ -269,6 +271,49 @@ func (o *OptimizeOptions) UnsetMergeAdjacent() {
 	o.MergeAdjacent.Unset()
 }
 
+// GetRemoveInvisibleSprites returns the RemoveInvisibleSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeOptions) GetRemoveInvisibleSprites() bool {
+	if o == nil || IsNil(o.RemoveInvisibleSprites.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.RemoveInvisibleSprites.Get()
+}
+
+// GetRemoveInvisibleSpritesOk returns a tuple with the RemoveInvisibleSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizeOptions) GetRemoveInvisibleSpritesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RemoveInvisibleSprites.Get(), o.RemoveInvisibleSprites.IsSet()
+}
+
+// HasRemoveInvisibleSprites returns a boolean if a field has been set.
+func (o *OptimizeOptions) HasRemoveInvisibleSprites() bool {
+	if o != nil && o.RemoveInvisibleSprites.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoveInvisibleSprites gets a reference to the given NullableBool and assigns it to the RemoveInvisibleSprites field.
+func (o *OptimizeOptions) SetRemoveInvisibleSprites(v bool) {
+	o.RemoveInvisibleSprites.Set(&v)
+}
+
+// SetRemoveInvisibleSpritesNil sets the value for RemoveInvisibleSprites to be an explicit nil
+func (o *OptimizeOptions) SetRemoveInvisibleSpritesNil() {
+	o.RemoveInvisibleSprites.Set(nil)
+}
+
+// UnsetRemoveInvisibleSprites ensures that no value is present for RemoveInvisibleSprites, not even an explicit nil
+func (o *OptimizeOptions) UnsetRemoveInvisibleSprites() {
+	o.RemoveInvisibleSprites.Unset()
+}
+
 // GetRemoveRedundant returns the RemoveRedundant field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizeOptions) GetRemoveRedundant() bool {
 	if o == nil || IsNil(o.RemoveRedundant.Get()) {
@@ -422,6 +467,9 @@ func (o OptimizeOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MergeAdjacent.IsSet() {
 		toSerialize["mergeAdjacent"] = o.MergeAdjacent.Get()
+	}
+	if o.RemoveInvisibleSprites.IsSet() {
+		toSerialize["removeInvisibleSprites"] = o.RemoveInvisibleSprites.Get()
 	}
 	if o.RemoveRedundant.IsSet() {
 		toSerialize["removeRedundant"] = o.RemoveRedundant.Get()

@@ -26,6 +26,9 @@ func (c afterEffectsBase) ParseAep(ctx context.Context, options osbClient.AePars
 	if options.Bytes != nil {
 		body.SetBytes(options.Bytes)
 	}
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
 	if options.Path != nil {
 		body.SetPath(*options.Path)
 	}
@@ -40,6 +43,9 @@ func (c afterEffectsBase) ParseAep(ctx context.Context, options osbClient.AePars
 // returns: The project
 func (c afterEffectsBase) ParseAepx(ctx context.Context, options osbClient.AeParseAepxOptions) (*osb.AeProject, *http.Response, error) {
 	body := osb.NewAeParseAepxRequest()
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
 	if options.Path != nil {
 		body.SetPath(*options.Path)
 	}
@@ -49,7 +55,7 @@ func (c afterEffectsBase) ParseAepx(ctx context.Context, options osbClient.AePar
 	return c.api().ParseAepx(ctx).AeParseAepxRequest(*body).Execute()
 }
 
-// ParseLive: Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+// ParseLive: Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 //
 // ctx: The request context.
 // options: `AfterEffects.parseLive`: the live-extraction rows of a project database.
@@ -57,5 +63,8 @@ func (c afterEffectsBase) ParseAepx(ctx context.Context, options osbClient.AePar
 // returns: The project
 func (c afterEffectsBase) ParseLive(ctx context.Context, options osbClient.AeParseLiveOptions) (*osb.AeProject, *http.Response, error) {
 	body := osb.NewAeParseLiveRequest(options.Snapshot)
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
 	return c.api().ParseLive(ctx).AeParseLiveRequest(*body).Execute()
 }

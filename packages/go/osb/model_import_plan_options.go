@@ -21,7 +21,7 @@ var _ MappedNullable = &ImportPlanOptions{}
 type ImportPlanOptions struct {
 	// The audio path (relative to the mapset), used with `includeAudio`.
 	AudioPath NullableString `json:"audioPath,omitempty"`
-	// The composition (base) name; `AeToOsb Import` by default.
+	// The composition (base) name; `Storyboard Import` by default.
 	Composition NullableString `json:"composition,omitempty"`
 	// The composition height; 480 by default.
 	Height NullableFloat64 `json:"height,omitempty"`

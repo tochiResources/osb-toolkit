@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Box2;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CommandRequest;
@@ -385,12 +386,11 @@ public abstract class Sprite implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.SpriteInfo configure(SpriteConfigureOptions options) throws ApiException {
         return api.configure(new SpriteConfigureRequest()
+            .activeSpans(options.activeSpans)
             .commandSplitThreshold(options.commandSplitThreshold)
             .exclude(options.exclude)
-            .inPoint(options.inPoint)
             .layer(this.layer)
             .name(options.name)
-            .outPoint(options.outPoint)
             .sprite(this.sprite));
     }
 

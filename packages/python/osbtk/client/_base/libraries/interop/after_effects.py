@@ -7,6 +7,7 @@ from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
 from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
 from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
 from osbtk.models.api.interop.ae_parse_live_request import AeParseLiveRequest
+from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
 from osbtk.client.options import AeParseAepOptions, AeParseAepxOptions, AeParseLiveOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
@@ -52,7 +53,7 @@ class AfterEffects(ABC):
 
     @overload
     @classmethod
-    def parse_aep(cls, bytes: Optional[List[int]], *, path: Optional[str] = None) -> AeProject:
+    def parse_aep(cls, bytes: Optional[List[int]], *, options: Optional[AeParseOptions] = None, path: Optional[str] = None) -> AeProject:
         """Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
 
         Args:
@@ -98,11 +99,11 @@ class AfterEffects(ABC):
 
     @overload
     @classmethod
-    def parse_aepx(cls, path: Optional[str]) -> AeProject:
+    def parse_aepx(cls, options: Optional[AeParseOptions]) -> AeProject:
         """Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
 
         Args:
-            path: The `.aepx` file path (used when `text` is absent).
+            options: How keyframes are parsed (custom easing intensity, ...).
 
         Returns:
             The project
@@ -111,11 +112,11 @@ class AfterEffects(ABC):
 
     @overload
     @classmethod
-    def parse_aepx(cls, path: Optional[str], *, text: Optional[str] = None) -> AeProject:
+    def parse_aepx(cls, options: Optional[AeParseOptions], *, path: Optional[str] = None, text: Optional[str] = None) -> AeProject:
         """Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
 
         Args:
-            path: The `.aepx` file path (used when `text` is absent).
+            options: How keyframes are parsed (custom easing intensity, ...).
 
         Returns:
             The project
@@ -148,10 +149,23 @@ class AfterEffects(ABC):
     @overload
     @classmethod
     def parse_live(cls, snapshot: AeLiveSnapshot) -> AeProject:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         Args:
-            snapshot: The rows (from `Project.snapshot`, or aetoosb's live store).
+            snapshot: The rows (from `Project.snapshotAe` or a live extraction).
+
+        Returns:
+            The project
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_live(cls, snapshot: AeLiveSnapshot, *, options: Optional[AeParseOptions] = None) -> AeProject:
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+
+        Args:
+            snapshot: The rows (from `Project.snapshotAe` or a live extraction).
 
         Returns:
             The project
@@ -161,7 +175,7 @@ class AfterEffects(ABC):
     @overload
     @classmethod
     def parse_live(cls, options: AeParseLiveOptions) -> AeProject:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         Args:
             options: `AfterEffects.parseLive`: the live-extraction rows of a project database.
@@ -173,7 +187,7 @@ class AfterEffects(ABC):
 
     @classmethod
     def parse_live(cls, *args: object, **kwargs: object) -> AeProject:
-        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).
+        """Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
 
         Returns:
             The project

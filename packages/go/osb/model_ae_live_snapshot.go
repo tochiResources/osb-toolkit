@@ -19,7 +19,7 @@ import (
 // checks if the AeLiveSnapshot type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AeLiveSnapshot{}
 
-// AeLiveSnapshot The rows of a live After Effects extraction (AeToOsb's project store).
+// AeLiveSnapshot The rows of a live After Effects extraction (a project database).
 type AeLiveSnapshot struct {
 	// The `compositions` rows.
 	Compositions []AeCompositionRow `json:"compositions,omitempty"`

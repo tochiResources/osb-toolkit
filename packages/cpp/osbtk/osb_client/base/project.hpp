@@ -98,13 +98,13 @@ public:
     static Json set_extension(ProjectManifest manifest, std::string adapter_id, std::string value);
 
     /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
-    static Json snapshot(const ProjectFolderOptions& options);
+    static Json snapshot_ae(const ProjectFolderOptions& options);
 
     /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json snapshot(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json snapshot_ae(T&& value);
 
     /// Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
-    static Json snapshot(std::string root, ProjectFolderOptions positional_options);
+    static Json snapshot_ae(std::string root, ProjectFolderOptions positional_options);
 
     /// Unpack a project archive's files (unsafe paths are rejected).
     static Json unpack(const ProjectBytesOptions& options);

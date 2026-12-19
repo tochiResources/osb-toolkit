@@ -54,6 +54,9 @@ func (c *mesh2dBase) Closed() bool {
 // returns: Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Mesh2dConfigureOptions) (*osb.Mesh2dInfo, *http.Response, error) {
 	body := osb.NewMesh2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
@@ -71,9 +74,6 @@ func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Mesh2dConf
 	}
 	if options.Faces != nil {
 		body.SetFaces(options.Faces)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -95,9 +95,6 @@ func (c *mesh2dBase) Configure(ctx context.Context, options osbClient.Mesh2dConf
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.Points != nil {
 		body.SetPoints(options.Points)

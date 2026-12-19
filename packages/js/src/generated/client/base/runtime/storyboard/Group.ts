@@ -2,11 +2,8 @@ import type { Configuration } from '../../../../runtime';
 import type { Layer } from '../../../runtime/storyboard/Layer';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { GroupAPI } from '../../../../api/storyboard/GroupAPI';
-import type { Box2 } from '../../../../models/core/Box2';
-import type { Color4 } from '../../../../models/color/Color4';
 import type { CommandRequestKind } from '../../../../models/command/CommandRequestKind';
 import type { CommandValue } from '../../../../models/command/CommandValue';
-import type { EasingValue } from '../../../../models/easing/EasingValue';
 import type { GroupIndexesResult } from '../../../../models/api/storyboard/GroupIndexesResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
@@ -28,7 +25,7 @@ import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
 import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
 import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
+import type { CommandEasing } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
 /**

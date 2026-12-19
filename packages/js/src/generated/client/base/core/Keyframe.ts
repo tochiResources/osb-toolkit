@@ -2,17 +2,12 @@ import type { Configuration } from '../../../runtime';
 import { KeyframeAPI } from '../../../api/keyframe/KeyframeAPI';
 import type { Channel2d } from '../../../models/keyframe/Channel2d';
 import type { ChannelAxis } from '../../../models/keyframe/ChannelAxis';
-import type { EasingValue } from '../../../models/easing/EasingValue';
-import type { FlattenMode } from '../../../models/keyframe/FlattenMode';
 import type { KeyframeTransformValue } from '../../../models/keyframe/KeyframeTransformValue';
-import type { StoryboardCommand } from '../../../models/command/StoryboardCommand';
-import type { StoryboardCommandKind } from '../../../models/command/StoryboardCommandKind';
 import type { Vector3 } from '../../../models/core/Vector3';
-import type { Vector4 } from '../../../models/core/Vector4';
 import type { HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions } from '../../options';
 import { isHelperOptions, isKeyframeAlignKeyframesOptions, isKeyframeEaseKeyframesOptions, isKeyframeFlattenOptions, isKeyframeLoopKeyframesOptions, isKeyframeMergeKeyframesOptions, isKeyframeMirrorOptions, isKeyframeOffsetKeyframesOptions, isKeyframePulseOptions, isKeyframeRandomizeOptions, isKeyframeRepeatKeyframesOptions, isKeyframeResampleKeyframesOptions, isKeyframeReverseKeyframesOptions, isKeyframeScaleKeyframesOptions, isKeyframeScatterOptions, isKeyframeSimplifyKeyframesOptions, isKeyframeSmoothKeyframesOptions, isKeyframeStaggerOptions } from '../../options';
-import type { CommandEasing, CubicBezierEasingInput } from '../../options';
-import { isCommandEasing, normalizeCommandEasing } from '../../options';
+import type { CommandEasing } from '../../options';
+import { normalizeCommandEasing } from '../../options';
 
 /**
  * The stateless osbClient `Keyframe` base client.

@@ -21,12 +21,10 @@ var _ MappedNullable = &LayerConfigureRequest{}
 
 // LayerConfigureRequest Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
 type LayerConfigureRequest struct {
-	// The in point (ms); a negative value clears it.
-	InPoint NullableFloat64 `json:"inPoint,omitempty"`
+	// The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans.
+	ActiveSpans []ActiveSpan `json:"activeSpans,omitempty"`
 	// The layer or group handle.
 	Layer int32 `json:"layer"`
-	// The out point (ms); a negative value clears it.
-	OutPoint NullableFloat64 `json:"outPoint,omitempty"`
 	// Whether children are emitted in reverse order.
 	ReverseDepth NullableBool `json:"reverseDepth,omitempty"`
 }
@@ -51,47 +49,37 @@ func NewLayerConfigureRequestWithDefaults() *LayerConfigureRequest {
 	return &this
 }
 
-// GetInPoint returns the InPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *LayerConfigureRequest) GetInPoint() float64 {
-	if o == nil || IsNil(o.InPoint.Get()) {
-		var ret float64
+// GetActiveSpans returns the ActiveSpans field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LayerConfigureRequest) GetActiveSpans() []ActiveSpan {
+	if o == nil {
+		var ret []ActiveSpan
 		return ret
 	}
-	return *o.InPoint.Get()
+	return o.ActiveSpans
 }
 
-// GetInPointOk returns a tuple with the InPoint field value if set, nil otherwise
+// GetActiveSpansOk returns a tuple with the ActiveSpans field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *LayerConfigureRequest) GetInPointOk() (*float64, bool) {
-	if o == nil {
+func (o *LayerConfigureRequest) GetActiveSpansOk() ([]ActiveSpan, bool) {
+	if o == nil || IsNil(o.ActiveSpans) {
 		return nil, false
 	}
-	return o.InPoint.Get(), o.InPoint.IsSet()
+	return o.ActiveSpans, true
 }
 
-// HasInPoint returns a boolean if a field has been set.
-func (o *LayerConfigureRequest) HasInPoint() bool {
-	if o != nil && o.InPoint.IsSet() {
+// HasActiveSpans returns a boolean if a field has been set.
+func (o *LayerConfigureRequest) HasActiveSpans() bool {
+	if o != nil && !IsNil(o.ActiveSpans) {
 		return true
 	}
 
 	return false
 }
 
-// SetInPoint gets a reference to the given NullableFloat64 and assigns it to the InPoint field.
-func (o *LayerConfigureRequest) SetInPoint(v float64) {
-	o.InPoint.Set(&v)
-}
-
-// SetInPointNil sets the value for InPoint to be an explicit nil
-func (o *LayerConfigureRequest) SetInPointNil() {
-	o.InPoint.Set(nil)
-}
-
-// UnsetInPoint ensures that no value is present for InPoint, not even an explicit nil
-func (o *LayerConfigureRequest) UnsetInPoint() {
-	o.InPoint.Unset()
+// SetActiveSpans gets a reference to the given []ActiveSpan and assigns it to the ActiveSpans field.
+func (o *LayerConfigureRequest) SetActiveSpans(v []ActiveSpan) {
+	o.ActiveSpans = v
 }
 
 // GetLayer returns the Layer field value
@@ -116,49 +104,6 @@ func (o *LayerConfigureRequest) GetLayerOk() (*int32, bool) {
 // SetLayer sets field value
 func (o *LayerConfigureRequest) SetLayer(v int32) {
 	o.Layer = v
-}
-
-// GetOutPoint returns the OutPoint field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *LayerConfigureRequest) GetOutPoint() float64 {
-	if o == nil || IsNil(o.OutPoint.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.OutPoint.Get()
-}
-
-// GetOutPointOk returns a tuple with the OutPoint field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *LayerConfigureRequest) GetOutPointOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.OutPoint.Get(), o.OutPoint.IsSet()
-}
-
-// HasOutPoint returns a boolean if a field has been set.
-func (o *LayerConfigureRequest) HasOutPoint() bool {
-	if o != nil && o.OutPoint.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetOutPoint gets a reference to the given NullableFloat64 and assigns it to the OutPoint field.
-func (o *LayerConfigureRequest) SetOutPoint(v float64) {
-	o.OutPoint.Set(&v)
-}
-
-// SetOutPointNil sets the value for OutPoint to be an explicit nil
-func (o *LayerConfigureRequest) SetOutPointNil() {
-	o.OutPoint.Set(nil)
-}
-
-// UnsetOutPoint ensures that no value is present for OutPoint, not even an explicit nil
-func (o *LayerConfigureRequest) UnsetOutPoint() {
-	o.OutPoint.Unset()
 }
 
 // GetReverseDepth returns the ReverseDepth field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -214,13 +159,10 @@ func (o LayerConfigureRequest) MarshalJSON() ([]byte, error) {
 
 func (o LayerConfigureRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.InPoint.IsSet() {
-		toSerialize["inPoint"] = o.InPoint.Get()
+	if o.ActiveSpans != nil {
+		toSerialize["activeSpans"] = o.ActiveSpans
 	}
 	toSerialize["layer"] = o.Layer
-	if o.OutPoint.IsSet() {
-		toSerialize["outPoint"] = o.OutPoint.Get()
-	}
 	if o.ReverseDepth.IsSet() {
 		toSerialize["reverseDepth"] = o.ReverseDepth.Get()
 	}

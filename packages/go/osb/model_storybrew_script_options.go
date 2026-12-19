@@ -19,15 +19,15 @@ var _ MappedNullable = &StorybrewScriptOptions{}
 
 // StorybrewScriptOptions Options for [`storybrew`].
 type StorybrewScriptOptions struct {
-	// The entry class name (`AeToOsb`).
+	// The entry class name (`OsbScript`).
 	ClassName NullableString `json:"className,omitempty"`
 	// Emit the editable source files (default `true`).
 	IncludeSource NullableBool `json:"includeSource,omitempty"`
 	// The entry namespace (`StorybrewScripts`).
 	Namespace NullableString `json:"namespace,omitempty"`
-	// The source class name (`AeToOsbSource`).
+	// The source class name (`OsbScriptSource`).
 	SourceClassName NullableString `json:"sourceClassName,omitempty"`
-	// The source namespace (`AeToOsbCore.Generated`).
+	// The source namespace (`OsbScripts.Generated`).
 	SourceNamespace NullableString `json:"sourceNamespace,omitempty"`
 }
 

@@ -1,3 +1,5 @@
+mod active_span;
+pub use self::active_span::ActiveSpan;
 mod animation_info;
 pub use self::animation_info::AnimationInfo;
 mod animation_meta;
@@ -76,6 +78,8 @@ mod mesh3d_info;
 pub use self::mesh3d_info::Mesh3dInfo;
 mod mesh3d_state;
 pub use self::mesh3d_state::Mesh3dState;
+mod motion_smoothing;
+pub use self::motion_smoothing::MotionSmoothing;
 mod move_sampling;
 pub use self::move_sampling::MoveSampling;
 mod move_x_sampling;

@@ -86,7 +86,7 @@ public class StorybrewScriptOptions {
   }
 
   /**
-   * The entry class name (&#x60;AeToOsb&#x60;).
+   * The entry class name (&#x60;OsbScript&#x60;).
    * @return className
    */
   @javax.annotation.Nullable
@@ -143,7 +143,7 @@ public class StorybrewScriptOptions {
   }
 
   /**
-   * The source class name (&#x60;AeToOsbSource&#x60;).
+   * The source class name (&#x60;OsbScriptSource&#x60;).
    * @return sourceClassName
    */
   @javax.annotation.Nullable
@@ -162,7 +162,7 @@ public class StorybrewScriptOptions {
   }
 
   /**
-   * The source namespace (&#x60;AeToOsbCore.Generated&#x60;).
+   * The source namespace (&#x60;OsbScripts.Generated&#x60;).
    * @return sourceNamespace
    */
   @javax.annotation.Nullable

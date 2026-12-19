@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.AeLiveSnapshot;
+import moe.tochi.osbtk.model.AeParseOptions;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,6 +54,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeParseLiveRequest {
+  public static final String SERIALIZED_NAME_OPTIONS = "options";
+  @SerializedName(SERIALIZED_NAME_OPTIONS)
+  @javax.annotation.Nullable
+  private AeParseOptions options;
+
   public static final String SERIALIZED_NAME_SNAPSHOT = "snapshot";
   @SerializedName(SERIALIZED_NAME_SNAPSHOT)
   @javax.annotation.Nonnull
@@ -69,13 +76,32 @@ public class AeParseLiveRequest {
     this.snapshot = java.util.Objects.requireNonNull(snapshot, "snapshot");
   }
 
+  public AeParseLiveRequest options(@javax.annotation.Nullable AeParseOptions options) {
+    this.options = options;
+    return this;
+  }
+
+  /**
+   * How keyframes are parsed (custom easing intensity, ...).
+   * @return options
+   */
+  @javax.annotation.Nullable
+  public AeParseOptions getOptions() {
+    return options;
+  }
+
+  public void setOptions(@javax.annotation.Nullable AeParseOptions options) {
+    this.options = options;
+  }
+
+
   public AeParseLiveRequest snapshot(@javax.annotation.Nonnull AeLiveSnapshot snapshot) {
     this.snapshot = snapshot;
     return this;
   }
 
   /**
-   * The rows (from &#x60;Project.snapshot&#x60;, or aetoosb&#39;s live store).
+   * The rows (from &#x60;Project.snapshotAe&#x60; or a live extraction).
    * @return snapshot
    */
   @javax.annotation.Nonnull
@@ -98,18 +124,31 @@ public class AeParseLiveRequest {
       return false;
     }
     AeParseLiveRequest aeParseLiveRequest = (AeParseLiveRequest) o;
-    return Objects.equals(this.snapshot, aeParseLiveRequest.snapshot);
+    return Objects.equals(this.options, aeParseLiveRequest.options) &&
+        Objects.equals(this.snapshot, aeParseLiveRequest.snapshot);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(snapshot);
+    return Objects.hash(options, snapshot);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeParseLiveRequest {\n");
+    sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    snapshot: ").append(toIndentedString(snapshot)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -129,7 +168,7 @@ public class AeParseLiveRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("snapshot"));
+    openapiFields = new HashSet<String>(Arrays.asList("options", "snapshot"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("snapshot"));
@@ -163,6 +202,10 @@ public class AeParseLiveRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `options`
+      if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
+        AeParseOptions.validateJsonElement(jsonObj.get("options"));
+      }
       // validate the required field `snapshot`
       AeLiveSnapshot.validateJsonElement(jsonObj.get("snapshot"));
   }

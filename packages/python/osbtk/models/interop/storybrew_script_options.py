@@ -27,11 +27,11 @@ class StorybrewScriptOptions(BaseModel):
     """
     Options for [`storybrew`].
     """ # noqa: E501
-    class_name: Optional[StrictStr] = Field(default=None, description="The entry class name (`AeToOsb`).", alias="className")
+    class_name: Optional[StrictStr] = Field(default=None, description="The entry class name (`OsbScript`).", alias="className")
     include_source: Optional[StrictBool] = Field(default=None, description="Emit the editable source files (default `true`).", alias="includeSource")
     namespace: Optional[StrictStr] = Field(default=None, description="The entry namespace (`StorybrewScripts`).")
-    source_class_name: Optional[StrictStr] = Field(default=None, description="The source class name (`AeToOsbSource`).", alias="sourceClassName")
-    source_namespace: Optional[StrictStr] = Field(default=None, description="The source namespace (`AeToOsbCore.Generated`).", alias="sourceNamespace")
+    source_class_name: Optional[StrictStr] = Field(default=None, description="The source class name (`OsbScriptSource`).", alias="sourceClassName")
+    source_namespace: Optional[StrictStr] = Field(default=None, description="The source namespace (`OsbScripts.Generated`).", alias="sourceNamespace")
     __properties: ClassVar[List[str]] = ["className", "includeSource", "namespace", "sourceClassName", "sourceNamespace"]
 
     model_config = ConfigDict(

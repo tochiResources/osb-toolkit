@@ -54,6 +54,9 @@ func (c *triangle2dBase) Closed() bool {
 // returns: Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
 func (c *triangle2dBase) Configure(ctx context.Context, options osbClient.Triangle2dConfigureOptions) (*osb.Triangle2dInfo, *http.Response, error) {
 	body := osb.NewTriangle2dConfigureRequest()
+	if options.ActiveSpans != nil {
+		body.SetActiveSpans(options.ActiveSpans)
+	}
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
@@ -68,9 +71,6 @@ func (c *triangle2dBase) Configure(ctx context.Context, options osbClient.Triang
 	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
-	}
-	if options.InPoint != nil {
-		body.SetInPoint(*options.InPoint)
 	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -89,9 +89,6 @@ func (c *triangle2dBase) Configure(ctx context.Context, options osbClient.Triang
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
-	}
-	if options.OutPoint != nil {
-		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.Points != nil {
 		body.SetPoints(options.Points)

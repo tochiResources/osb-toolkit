@@ -31,7 +31,7 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class AeLiveSnapshot(BaseModel):
     """
-    The rows of a live After Effects extraction (AeToOsb's project store).
+    The rows of a live After Effects extraction (a project database).
     """ # noqa: E501
     compositions: Optional[List[AeCompositionRow]] = Field(default=None, description="The `compositions` rows.")
     keyframes: Optional[List[AeKeyframeRow]] = Field(default=None, description="The `keyframes` rows.")

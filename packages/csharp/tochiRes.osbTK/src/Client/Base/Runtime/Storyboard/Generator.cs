@@ -398,7 +398,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of every generated command kind.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSampling(SamplingOptions options) => api.ConfigureSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
+    public Model.CommandSampling ConfigureSampling(SamplingOptions options) => api.ConfigureSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
 
     /// <summary>
     /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
@@ -455,7 +455,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `color` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingColor(SamplingColorOptions options) => api.ConfigureSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingColor(SamplingColorOptions options) => api.ConfigureSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
@@ -512,7 +512,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `fade` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingFade(SamplingFadeOptions options) => api.ConfigureSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingFade(SamplingFadeOptions options) => api.ConfigureSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
@@ -569,7 +569,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `move` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingMove(SamplingMoveOptions options) => api.ConfigureSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingMove(SamplingMoveOptions options) => api.ConfigureSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
@@ -626,7 +626,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `moveX` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingMoveX(SamplingMoveXOptions options) => api.ConfigureSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingMoveX(SamplingMoveXOptions options) => api.ConfigureSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
@@ -683,7 +683,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `moveY` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingMoveY(SamplingMoveYOptions options) => api.ConfigureSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingMoveY(SamplingMoveYOptions options) => api.ConfigureSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
@@ -740,7 +740,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `rotate` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingRotate(SamplingRotateOptions options) => api.ConfigureSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingRotate(SamplingRotateOptions options) => api.ConfigureSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
@@ -797,7 +797,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `scale` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingScale(SamplingScaleOptions options) => api.ConfigureSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingScale(SamplingScaleOptions options) => api.ConfigureSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
@@ -854,7 +854,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `scaleVec` commands.</param>
     /// <returns>The configured command sampling</returns>
-    public Model.CommandSampling ConfigureSamplingScaleVec(SamplingScaleVecOptions options) => api.ConfigureSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.CommandSampling ConfigureSamplingScaleVec(SamplingScaleVecOptions options) => api.ConfigureSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Return the generator context metadata, log and tracked dependencies.
@@ -1414,7 +1414,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of every generated command kind.</param>
     /// <returns>The command sampling</returns>
-    public Model.CommandSampling CreateSampling(SamplingOptions options) => api.CreateSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
+    public Model.CommandSampling CreateSampling(SamplingOptions options) => api.CreateSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
 
     /// <summary>
     /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1471,7 +1471,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `color` commands.</param>
     /// <returns>The `color` sampling</returns>
-    public Model.ColorSampling CreateSamplingColor(SamplingColorOptions options) => api.CreateSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.ColorSampling CreateSamplingColor(SamplingColorOptions options) => api.CreateSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1528,7 +1528,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `fade` commands.</param>
     /// <returns>The `fade` sampling</returns>
-    public Model.FadeSampling CreateSamplingFade(SamplingFadeOptions options) => api.CreateSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.FadeSampling CreateSamplingFade(SamplingFadeOptions options) => api.CreateSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1585,7 +1585,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `move` commands.</param>
     /// <returns>The `move` sampling</returns>
-    public Model.MoveSampling CreateSamplingMove(SamplingMoveOptions options) => api.CreateSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.MoveSampling CreateSamplingMove(SamplingMoveOptions options) => api.CreateSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1642,7 +1642,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `moveX` commands.</param>
     /// <returns>The `moveX` sampling</returns>
-    public Model.MoveXSampling CreateSamplingMoveX(SamplingMoveXOptions options) => api.CreateSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.MoveXSampling CreateSamplingMoveX(SamplingMoveXOptions options) => api.CreateSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1699,7 +1699,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `moveY` commands.</param>
     /// <returns>The `moveY` sampling</returns>
-    public Model.MoveYSampling CreateSamplingMoveY(SamplingMoveYOptions options) => api.CreateSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.MoveYSampling CreateSamplingMoveY(SamplingMoveYOptions options) => api.CreateSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1756,7 +1756,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `rotate` commands.</param>
     /// <returns>The `rotate` sampling</returns>
-    public Model.RotateSampling CreateSamplingRotate(SamplingRotateOptions options) => api.CreateSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.RotateSampling CreateSamplingRotate(SamplingRotateOptions options) => api.CreateSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1813,7 +1813,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `scale` commands.</param>
     /// <returns>The `scale` sampling</returns>
-    public Model.ScaleSampling CreateSamplingScale(SamplingScaleOptions options) => api.CreateSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.ScaleSampling CreateSamplingScale(SamplingScaleOptions options) => api.CreateSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
@@ -1870,7 +1870,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create or configure the sampling of generated `scaleVec` commands.</param>
     /// <returns>The `scaleVec` sampling</returns>
-    public Model.ScaleVecSampling CreateSamplingScaleVec(SamplingScaleVecOptions options) => api.CreateSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+    public Model.ScaleVecSampling CreateSamplingScaleVec(SamplingScaleVecOptions options) => api.CreateSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, smoothing: options.Smoothing, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create an empty 2D scene value for building a baked storyboard.
