@@ -352,7 +352,7 @@ fn emits_scripts_from_a_storyboard_and_sdk_accessors() {
         "options": { "includeSource": true }
     }));
     let files = generated_files(&response);
-    assert_eq!(files[2].0, "compositions/Storyboard.cs");
+    assert_eq!(files[2].0, "scriptslibrary/compositions/Storyboard.cs");
     assert!(files[2]
         .1
         .contains("sprite.Move(OsbEasing.OutQuad, 0, 1000, 0, 0, 100, 50);"));
