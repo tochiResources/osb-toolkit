@@ -76,7 +76,7 @@ pub fn intensity_time(t: f64, intensity: f64) -> f64 {
 ///
 /// The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`
 /// and `(x2, y2)`. `intensity` warps the curve's timing while keeping both
-/// endpoints fixed; the default is `2`.
+/// endpoints fixed; the default is `1`.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CubicBezierEasing {
@@ -240,10 +240,9 @@ impl OsbEasing {
         let t = t.clamp(0.0, 1.0);
         match self {
             OsbEasing::None => t,
-            OsbEasing::Out => (t * PI / 2.0).sin(),
-            OsbEasing::In => 1.0 - (t * PI / 2.0).cos(),
-            OsbEasing::InQuad => t * t,
-            OsbEasing::OutQuad => t * (2.0 - t),
+            // osu! defines `In`/`Out` as the quadratic easings.
+            OsbEasing::In | OsbEasing::InQuad => t * t,
+            OsbEasing::Out | OsbEasing::OutQuad => t * (2.0 - t),
             OsbEasing::InOutQuad => {
                 if t < 0.5 {
                     2.0 * t * t
@@ -438,6 +437,14 @@ fn out_bounce(t: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn in_and_out_are_the_quadratic_easings() {
+        for t in [0.1f32, 0.3, 0.5, 0.7, 0.9] {
+            assert_eq!(OsbEasing::In.apply(t), OsbEasing::InQuad.apply(t));
+            assert_eq!(OsbEasing::Out.apply(t), OsbEasing::OutQuad.apply(t));
+        }
+    }
 
     #[test]
     fn endpoints_are_fixed() {
