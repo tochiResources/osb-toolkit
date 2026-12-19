@@ -20,6 +20,20 @@ The main entry point imports none of `/node`, `/browser` or `/compat`, so a bund
 ships only the hosts and the WASM build of the entry point it imports. A process
 runs one WASM build: import `/compat` before the first SDK call.
 
+## Module formats
+
+Every entry point ships as ESM (`dist/*.js`, through `import`) and CommonJS
+(`dist/*.cjs`, through `require`), each with its own type declarations
+(`.d.ts` / `.d.cts`). Tools that match neither condition get the ESM build. The
+CommonJS build bundles `@tochii/errors`, which is ESM-only, so it also loads on
+Node versions that cannot `require` an ES module. The CommonJS build `require`s
+`@tochii/osb-sdk-wasm`, and the ESM build imports it.
+
+Load the package through one format per process. An app that both `import`s and
+`require`s it gets two copies, each with its own WASM runtime and IO hosts, and
+the CommonJS build's `TochiResError` is its own copy of the class, so
+`instanceof` checks against an imported `@tochii/errors` do not match it.
+
 ## WASM builds
 
 `@tochii/osb-sdk-js` runs on `@tochii/osb-sdk-wasm`, which ships two builds of the
@@ -29,6 +43,20 @@ same engine with the same API:
 | ------------------ | ------------------------------------------------------------------------------------ | -------------------------------- |
 | full (default)     | reference types, multi-value, bulk memory, sign extension, non-trapping float-to-int | Node 17+ (V8 9.6+)               |
 | compat (`/compat`) | WebAssembly 1.0 (MVP) only                                                           | Node 12+, e.g. Adobe CEP 10 / 11 |
+
+### Integers and memory
+
+Both builds target `wasm32`, which describes the address width, not the integer width:
+
+- 64-bit integers (`i64`/`u64`) and doubles work normally inside both builds;
+  64-bit integer instructions are part of WebAssembly 1.0.
+- Every call crosses between JavaScript and WebAssembly as a JSON string, so no
+  raw 64-bit integer crosses that boundary and neither build needs BigInt support.
+  Numbers in that JSON are JavaScript numbers in both builds: integers are exact up
+  to 2^53 (`Number.MAX_SAFE_INTEGER`).
+- Pointers are 32-bit, so the engine's memory is capped at 4 GiB in both builds.
+  Node 12's V8 caps a WebAssembly memory at 2 GiB (4 GiB arrived in V8 8.3), so
+  the compat build on Node 12 has the lower cap.
 
 ### Speed
 
@@ -52,7 +80,7 @@ host supports it.
 
 ## Node version
 
-- **Node 22.5 or newer** (`engines`) runs the published ESM build as is.
+- **Node 22.5 or newer** (`engines`) runs the published ESM and CommonJS builds as is.
 - **Older Node hosts** work when both packages are bundled and transpiled for the
   host: Node 17+ with the default entry points, Node 12+ with `/compat` (such as
   Adobe CEP panels with Node enabled). The runtime then loads through the host's

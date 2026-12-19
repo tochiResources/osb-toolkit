@@ -1,5 +1,24 @@
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
+import type { PackUserConfig } from 'vite-plus/pack';
+
+const pack = {
+  entry: {
+    index: 'src/index.ts',
+    core: 'src/core/index.ts',
+    node: 'src/node/index.ts',
+    browser: 'src/browser/index.ts',
+    compat: 'src/compat/index.ts',
+  },
+  platform: 'node',
+  fixedExtension: false,
+  dts: { tsconfig: 'tsconfig.dts.json', sourcemap: false },
+  sourcemap: false,
+  target: 'es2022',
+  tsconfig: 'tsconfig.build.json',
+} satisfies PackUserConfig;
+
+const neverBundle = [/^node:/, /^@tochii\/osb-sdk-wasm(\/|$)/];
 
 export default defineConfig({
   plugins: [
@@ -17,24 +36,18 @@ export default defineConfig({
     }),
   ],
   resolve: { tsconfigPaths: true },
-  pack: {
-    entry: {
-      index: 'src/index.ts',
-      core: 'src/core/index.ts',
-      node: 'src/node/index.ts',
-      browser: 'src/browser/index.ts',
-      compat: 'src/compat/index.ts',
+  // ESM (`import`) and CommonJS (`require`) builds of every entry point; the ESM
+  // build runs first and cleans `dist/`. `@tochii/errors` is ESM-only, so the
+  // CommonJS build bundles it for hosts that cannot `require` ES modules.
+  pack: [
+    { ...pack, format: ['esm'], clean: true, deps: { neverBundle } },
+    {
+      ...pack,
+      format: ['cjs'],
+      clean: false,
+      deps: { neverBundle, alwaysBundle: [/^@tochii\/errors(\/|$)/] },
     },
-    format: ['esm'],
-    platform: 'node',
-    fixedExtension: false,
-    deps: { neverBundle: [/^node:/, /^@tochii\/osb-sdk-wasm(\/|$)/] },
-    dts: { tsconfig: 'tsconfig.dts.json', sourcemap: false },
-    clean: true,
-    sourcemap: false,
-    target: 'es2022',
-    tsconfig: 'tsconfig.build.json',
-  },
+  ],
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
   run: {
     tasks: {
@@ -43,7 +56,7 @@ export default defineConfig({
         cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
       },
       test: {
-        command: 'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp test run',
+        command: 'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp pack && vp test run',
         cache: { input: [{ auto: true }], output: [] },
       },
       typecheck: {
