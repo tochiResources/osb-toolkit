@@ -888,7 +888,7 @@ impl OsbSprite {
                 .is_some_and(|commands| !commands.is_empty())
         };
         (has(CommandType::Move) && (has(CommandType::MoveX) || has(CommandType::MoveY)))
-            || self.has_scale_conflict()
+            || self.has_axis_conflict()
     }
 
     /// Every command timeline of the sprite: top level, loops and triggers.
@@ -898,36 +898,86 @@ impl OsbSprite {
             .chain(self.triggers.iter().map(Trigger::commands))
     }
 
+    /// Whether any command timeline (top level, loops or triggers) has `kind`.
+    fn has_any_command_kind(&self, kind: CommandType) -> bool {
+        self.command_maps()
+            .any(|map| map.get(&kind).is_some_and(|commands| !commands.is_empty()))
+    }
+
     /// Whether the sprite mixes uniform `Scale` (`S`) and per-axis `ScaleVec`
     /// (`V`) commands anywhere (top level, loops or triggers). osu! drives both
     /// from one scale, so the two conflict on the same object.
     pub fn has_scale_conflict(&self) -> bool {
-        let has = |kind: CommandType| {
-            self.command_maps()
-                .any(|map| map.get(&kind).is_some_and(|commands| !commands.is_empty()))
-        };
-        has(CommandType::Scale) && has(CommandType::ScaleVec)
+        self.has_any_command_kind(CommandType::Scale)
+            && self.has_any_command_kind(CommandType::ScaleVec)
     }
 
-    /// Resolves a scale conflict by falling back to axis scales: every `Scale`
-    /// command becomes a `ScaleVec` with equal axes. Returns whether anything
-    /// changed (`false` when there is no conflict).
-    pub fn resolve_scale_conflict(&mut self) -> bool {
-        if !self.has_scale_conflict() {
+    /// Whether the sprite mixes axis-locked `Move` (`M`) and per-axis `MoveX`/
+    /// `MoveY` (`MX`/`MY`) commands anywhere (top level, loops or triggers).
+    /// osu! drives all of them from one position, so they conflict on the same
+    /// object.
+    pub fn has_move_conflict(&self) -> bool {
+        self.has_any_command_kind(CommandType::Move)
+            && (self.has_any_command_kind(CommandType::MoveX)
+                || self.has_any_command_kind(CommandType::MoveY))
+    }
+
+    /// Whether the sprite mixes axis-locked and per-axis commands of one
+    /// transform (move or scale; the only transforms osu! splits by axis).
+    pub fn has_axis_conflict(&self) -> bool {
+        self.has_move_conflict() || self.has_scale_conflict()
+    }
+
+    /// Resolves axis conflicts by falling back to per-axis commands: every
+    /// `Scale` becomes a `ScaleVec` with equal axes, and every `Move` becomes a
+    /// `MoveX` and `MoveY` pair over the same span and easing. Returns whether
+    /// anything changed (`false` when there is no conflict).
+    pub fn resolve_axis_conflicts(&mut self) -> bool {
+        let scale = self.has_scale_conflict();
+        let moves = self.has_move_conflict();
+        if !scale && !moves {
             return false;
         }
-        fn convert(map: &mut HashMap<CommandType, Vec<Command>>) {
-            let Some(scales) = map.remove(&CommandType::Scale) else {
-                return;
-            };
-            let vectors = map.entry(CommandType::ScaleVec).or_default();
-            vectors.extend(scales.into_iter().map(|mut command| {
-                command.start_value = CommandValue::Vector2(command.start_value.as_vec2());
-                command.end_value = CommandValue::Vector2(command.end_value.as_vec2());
-                command
-            }));
-            vectors.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+        fn by_start(commands: &mut [Command]) {
+            commands.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
         }
+        let convert = |map: &mut HashMap<CommandType, Vec<Command>>| {
+            if scale {
+                if let Some(scales) = map.remove(&CommandType::Scale) {
+                    let vectors = map.entry(CommandType::ScaleVec).or_default();
+                    vectors.extend(scales.into_iter().map(|mut command| {
+                        command.start_value = CommandValue::Vector2(command.start_value.as_vec2());
+                        command.end_value = CommandValue::Vector2(command.end_value.as_vec2());
+                        command
+                    }));
+                    by_start(vectors);
+                }
+            }
+            if moves {
+                if let Some(positions) = map.remove(&CommandType::Move) {
+                    let mut xs = Vec::with_capacity(positions.len());
+                    let mut ys = Vec::with_capacity(positions.len());
+                    for command in positions {
+                        let (start, end) =
+                            (command.start_value.as_vec2(), command.end_value.as_vec2());
+                        let mut x = command;
+                        x.start_value = CommandValue::Scalar(start.x);
+                        x.end_value = CommandValue::Scalar(end.x);
+                        let mut y = command;
+                        y.start_value = CommandValue::Scalar(start.y);
+                        y.end_value = CommandValue::Scalar(end.y);
+                        xs.push(x);
+                        ys.push(y);
+                    }
+                    let list = map.entry(CommandType::MoveX).or_default();
+                    list.extend(xs);
+                    by_start(list);
+                    let list = map.entry(CommandType::MoveY).or_default();
+                    list.extend(ys);
+                    by_start(list);
+                }
+            }
+        };
         convert(&mut self.commands);
         for group in &mut self.loops {
             convert(group.commands_mut());
@@ -936,6 +986,54 @@ impl OsbSprite {
             convert(group.commands_mut());
         }
         true
+    }
+
+    /// Every command of `kind` (top level, loops and triggers).
+    fn commands_of(&self, kind: CommandType) -> impl Iterator<Item = &Command> {
+        self.command_maps()
+            .filter_map(move |map| map.get(&kind))
+            .flat_map(|commands| commands.iter())
+    }
+
+    /// Whether the sprite is never drawn whatever the time: every fade value is
+    /// zero, every scale value collapses an axis, or it is additive for its whole
+    /// life and every color is black (adding black changes nothing).
+    pub fn is_never_drawn(&self) -> bool {
+        let values = |kind: CommandType| {
+            self.commands_of(kind)
+                .flat_map(|command| [command.start_value, command.end_value])
+                .collect::<Vec<_>>()
+        };
+        let fades = values(CommandType::Fade);
+        if !fades.is_empty() && fades.iter().all(|value| value.as_scalar() <= 0.0) {
+            return true;
+        }
+        let mut scales = values(CommandType::Scale);
+        scales.extend(values(CommandType::ScaleVec));
+        if !scales.is_empty()
+            && scales.iter().all(|value| {
+                let scale = value.as_vec2();
+                scale.x == 0.0 || scale.y == 0.0
+            })
+        {
+            return true;
+        }
+        // osu! applies a `P` command for its span only, unless it is instant.
+        let always_additive = self.additive
+            || self.commands_of(CommandType::Parameter).any(|command| {
+                command.start_time == command.end_time
+                    && matches!(
+                        command.start_value,
+                        CommandValue::Parameter(ParameterTypeValue::Additive(_))
+                    )
+            });
+        let colors = values(CommandType::Color);
+        always_additive
+            && !colors.is_empty()
+            && colors.iter().all(|value| {
+                let color = value.as_color();
+                color.r <= 0.0 && color.g <= 0.0 && color.b <= 0.0
+            })
     }
 
     /// Whether any per-kind command timeline has overlapping time ranges

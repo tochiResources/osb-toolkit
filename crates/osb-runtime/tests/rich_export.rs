@@ -86,7 +86,13 @@ fn rich_storyboard_exports_cleanly_and_stably() {
         s.start_loop_group(3000.0, 2);
         s.fade(0.0, 250.0, 0.2, 1.0, OsbEasing::OutQuad);
         s.fade(250.0, 500.0, 1.0, 0.2, OsbEasing::InQuad);
-        s.scale(0.0, 500.0, 0.5, 1.5, OsbEasing::OutQuad);
+        s.scale_vec(
+            0.0,
+            500.0,
+            Vec2::new(0.5, 0.5),
+            Vec2::new(1.5, 1.5),
+            OsbEasing::OutQuad,
+        );
         s.end_group();
         s.start_trigger_group("Passing", 1000.0, 2000.0, 1);
         s.fade(0.0, 100.0, 1.0, 0.0, OsbEasing::None);
@@ -167,7 +173,7 @@ fn rich_storyboard_exports_cleanly_and_stably() {
     assert!(text.contains("P,4,0,1000,V"), "{text}");
     let report = summarize(diagnose_storyboard(&sb));
     assert_eq!(report.error_count, 0);
-    assert_eq!(report.warning_count, 0);
+    assert_eq!(report.warning_count, 0, "{:?}", report.diagnostics);
     let diagnostics = diagnose_osb_text(&text);
     assert!(diagnostics.is_empty(), "{diagnostics:?}");
 

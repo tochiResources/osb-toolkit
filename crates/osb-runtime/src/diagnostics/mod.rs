@@ -11,6 +11,13 @@ use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
+pub mod frames;
+
+pub use frames::{
+    analyze_frames, diagnose_frames, frame_stats_at, FrameStats, FrameStatsOptions,
+    FrameStatsReport,
+};
+
 use crate::mapset::Beatmap;
 use crate::storyboarding::{
     Command, CommandType, CommandValue, Layer, ParameterTypeValue, Storyboard,
@@ -58,6 +65,30 @@ pub enum DiagnosticCode {
     /// commands, which conflict in osu!; exports fall back to axis scales.
     #[serde(rename = "osb.command.scale_conflict")]
     CommandScaleConflict,
+    /// A sprite mixes axis-locked `Move` and per-axis `MoveX`/`MoveY` commands.
+    #[serde(rename = "osb.command.move_conflict")]
+    CommandMoveConflict,
+    /// A sprite is never drawn (always transparent, zero-scaled, or additive black).
+    #[serde(rename = "osb.sprite.invisible")]
+    SpriteInvisible,
+    /// A frame has many active sprites.
+    #[serde(rename = "osb.frame.sprites")]
+    FrameSprites,
+    /// A frame has many draw batches.
+    #[serde(rename = "osb.frame.batches")]
+    FrameBatches,
+    /// A frame has many active commands.
+    #[serde(rename = "osb.frame.commands")]
+    FrameCommands,
+    /// A frame has many commands on sprites outside the screen.
+    #[serde(rename = "osb.frame.hidden_commands")]
+    FrameHiddenCommands,
+    /// A frame draws over the screen many times.
+    #[serde(rename = "osb.frame.screen_fill")]
+    FrameScreenFill,
+    /// A frame keeps much texture memory loaded.
+    #[serde(rename = "osb.frame.texture_memory")]
+    FrameTextureMemory,
     /// A layer has no sprites and no samples.
     #[serde(rename = "osb.layer.empty")]
     LayerEmpty,
@@ -111,6 +142,14 @@ impl DiagnosticCode {
             DiagnosticCode::CommandOverlap => "osb.command.overlap",
             DiagnosticCode::CommandSplitRecommended => "osb.command.split_recommended",
             DiagnosticCode::CommandScaleConflict => "osb.command.scale_conflict",
+            DiagnosticCode::CommandMoveConflict => "osb.command.move_conflict",
+            DiagnosticCode::SpriteInvisible => "osb.sprite.invisible",
+            DiagnosticCode::FrameSprites => "osb.frame.sprites",
+            DiagnosticCode::FrameBatches => "osb.frame.batches",
+            DiagnosticCode::FrameCommands => "osb.frame.commands",
+            DiagnosticCode::FrameHiddenCommands => "osb.frame.hidden_commands",
+            DiagnosticCode::FrameScreenFill => "osb.frame.screen_fill",
+            DiagnosticCode::FrameTextureMemory => "osb.frame.texture_memory",
             DiagnosticCode::LayerEmpty => "osb.layer.empty",
             DiagnosticCode::LoopInvalidCount => "osb.loop.invalid_count",
             DiagnosticCode::LoopEmpty => "osb.loop.empty",
@@ -232,7 +271,32 @@ fn diagnose_layer(layer: &Layer, layer_index: usize, out: &mut Vec<Diagnostic>) 
                 None,
             ));
         }
-        let cost = command_cost(sprite.commands());
+        if sprite.has_move_conflict() {
+            out.push(finding(
+                DiagnosticCode::CommandMoveConflict,
+                DiagnosticSeverity::Warning,
+                format!(
+                    "sprite {sprite_index} on layer {layer_index} mixes Move (M) and MoveX/MoveY (MX/MY) commands, which conflict in osu!; exports write every M as an MX and MY pair"
+                ),
+                Some(layer_index),
+                Some(sprite_index),
+                None,
+            ));
+        }
+        if sprite.is_never_drawn() {
+            out.push(finding(
+                DiagnosticCode::SpriteInvisible,
+                DiagnosticSeverity::Warning,
+                format!(
+                    "sprite {sprite_index} on layer {layer_index} is never drawn (always transparent, zero-scaled or additive black); its commands only cost load time"
+                ),
+                Some(layer_index),
+                Some(sprite_index),
+                None,
+            ));
+        }
+        // Loop and trigger commands cost as much as top-level ones.
+        let cost = sprite.command_cost();
         if cost > HIGH_COMMAND_COST {
             out.push(finding(
                 DiagnosticCode::SpriteHighCommandCost,
@@ -296,10 +360,6 @@ fn diagnose_layer(layer: &Layer, layer_index: usize, out: &mut Vec<Diagnostic>) 
             diagnose_timeline(trigger.commands(), layer_index, sprite_index, out);
         }
     }
-}
-
-fn command_cost(commands: &HashMap<CommandType, Vec<Command>>) -> usize {
-    commands.values().map(Vec::len).sum()
 }
 
 fn diagnose_timeline(
@@ -633,6 +693,52 @@ mod tests {
             .scale(0.0, 100.0, 1.0, 2.0, OsbEasing::None);
         let report = summarize(diagnose_storyboard(&clean));
         assert!(!codes(&report).contains(&DiagnosticCode::CommandScaleConflict));
+    }
+
+    #[test]
+    fn warns_about_mixed_move_commands_and_exports_axis_moves() {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.move_(
+            0.0,
+            100.0,
+            Vec2::new(10.0, 20.0),
+            Vec2::new(30.0, 40.0),
+            OsbEasing::None,
+        );
+        sprite.move_x(100.0, 200.0, 30.0, 50.0, OsbEasing::None);
+        let report = summarize(diagnose_storyboard(&storyboard));
+        assert!(codes(&report).contains(&DiagnosticCode::CommandMoveConflict));
+        let text = crate::optimize::export_osb(&storyboard);
+        assert!(text.contains(" MX,0,0,100,10,30"), "{text}");
+        assert!(text.contains(" MY,0,0,100,20,40"), "{text}");
+        assert!(!text.contains(" M,"), "{text}");
+    }
+
+    #[test]
+    fn flags_sprites_that_are_never_drawn() {
+        let mut storyboard = Storyboard::new();
+        let layer = storyboard.layer("Foreground");
+        layer
+            .create_sprite("sb/hidden.png", OsbOrigin::Centre)
+            .fade(0.0, 100.0, 0.0, 0.0, OsbEasing::None);
+        layer.create_sprite("sb/shown.png", OsbOrigin::Centre).fade(
+            0.0,
+            100.0,
+            0.0,
+            1.0,
+            OsbEasing::None,
+        );
+        let report = summarize(diagnose_storyboard(&storyboard));
+        let invisible: Vec<_> = report
+            .diagnostics
+            .iter()
+            .filter(|finding| finding.code == DiagnosticCode::SpriteInvisible)
+            .collect();
+        assert_eq!(invisible.len(), 1);
+        assert_eq!(invisible[0].sprite, Some(0));
     }
 
     #[test]

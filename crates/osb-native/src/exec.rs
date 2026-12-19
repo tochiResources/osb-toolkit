@@ -254,6 +254,7 @@ pub fn exec(request: &str) -> String {
         "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
         "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
         "Diagnostics.diagnoseStoryboard" => diagnose_storyboard_model_op(&value),
+        "Diagnostics.frameStats" => frame_stats_op(&value),
         "Diagnostics.diagnoseBeatmap" => diagnose_beatmap_model_op(&value),
         "Beatmap.timingPointAt" => beatmap_timing_point_at(&value),
         "Beatmap.controlPointAt" => beatmap_control_point_at(&value),
@@ -1187,6 +1188,22 @@ fn diagnose_storyboard_model_op(value: &Value) -> String {
     to_json(&osb_runtime::diagnostics::summarize(diagnostics))
 }
 
+fn frame_stats_op(value: &Value) -> String {
+    let request: osb_api::runtime_classes::FrameStatsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let storyboard = request.storyboard.to_runtime();
+    let options = request.options.unwrap_or_default();
+    let report = osb_runtime::diagnostics::analyze_frames(&storyboard, &options);
+    let diagnostics =
+        osb_runtime::diagnostics::summarize(osb_runtime::diagnostics::diagnose_frames(&report));
+    to_json(&osb_api::runtime_classes::FrameStatsResult {
+        report,
+        diagnostics,
+    })
+}
+
 fn diagnose_beatmap_model_op(value: &Value) -> String {
     let request: osb_api::runtime_classes::DiagnoseBeatmapRequest = match parse_request(value) {
         Ok(request) => request,
@@ -1422,6 +1439,7 @@ fn optimize_options(options: &OptimizeOptions) -> osb_runtime::optimize::Optimiz
         flatten_triggers: options.flatten_triggers.unwrap_or(false),
         deduplicate_sprites: options.deduplicate_sprites.unwrap_or(false),
         sort_sprites: options.sort_sprites.unwrap_or(false),
+        remove_invisible_sprites: options.remove_invisible_sprites.unwrap_or(false),
     }
 }
 

@@ -131,9 +131,9 @@ use crate::runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapNameRequest, BeatmapTimeRequest,
     BeatmapValueRequest, BeatmapsResult, ControlPointBpmResult, ControlPointInheritedResult,
     ControlPointValueRequest, ControlPointsResult, DiagnoseBeatmapRequest,
-    DiagnoseStoryboardRequest, DifficultyRangeRequest, FrameIndexResult, GeneratorContextInfo,
-    HitObjectsResult, OptionalControlPointResult, TimingPointsResult, TimingTickRequest,
-    TimingTickSpanRequest, TimingTicksResult,
+    DiagnoseStoryboardRequest, DifficultyRangeRequest, FrameIndexResult, FrameStatsRequest,
+    FrameStatsResult, GeneratorContextInfo, HitObjectsResult, OptionalControlPointResult,
+    TimingPointsResult, TimingTickRequest, TimingTickSpanRequest, TimingTicksResult,
 };
 use crate::sampling::*;
 use crate::scene_ops::{
@@ -4355,6 +4355,18 @@ pub(crate) fn curve_flatten() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn diagnose_storyboard_model() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Diagnostics.frameStats",
+    tag = "Diagnostics",
+    operation_id = "Diagnostics.frameStats",
+    description = "Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.",
+    request_body = FrameStatsRequest,
+    responses((status = 200, description = "The worst frames and the frame-load findings", body = FrameStatsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn diagnostics_frame_stats() {}
 
 #[utoipa::path(
     post,

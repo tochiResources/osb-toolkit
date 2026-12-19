@@ -39,6 +39,8 @@ pub struct OptimizeOptions {
     pub deduplicate_sprites: bool,
     /// Stable-sort each layer's sprites by their earliest command time.
     pub sort_sprites: bool,
+    /// Remove sprites that are never drawn (see [`OsbSprite::is_never_drawn`]).
+    pub remove_invisible_sprites: bool,
 }
 
 /// The effect of an optimization pass.
@@ -65,6 +67,8 @@ pub struct OptimizeStats {
     pub sprites_deduplicated: usize,
     /// Sprites reordered by their earliest command time.
     pub sprites_sorted: usize,
+    /// Sprites removed because they are never drawn.
+    pub sprites_invisible: usize,
 }
 
 /// Optimizes every command timeline in `storyboard`, returning the stats.
@@ -94,6 +98,16 @@ pub fn optimize_storyboard(
                     flatten_trigger(sprite, &trigger, &mut stats);
                 }
             }
+        }
+        if options.remove_invisible_sprites {
+            let sprites = layer.take_sprites();
+            let before = sprites.len();
+            let kept: Vec<OsbSprite> = sprites
+                .into_iter()
+                .filter(|sprite| !sprite.is_never_drawn())
+                .collect();
+            stats.sprites_invisible += before - kept.len();
+            layer.replace_sprites(kept);
         }
         if options.deduplicate_sprites {
             let mut kept: Vec<OsbSprite> = Vec::new();
@@ -638,11 +652,12 @@ fn export_sample_text(
 }
 
 fn export_sprite_text(layer: &str, sprite: &OsbSprite, formatter: &Formatter<'_>) -> String {
-    // osu! drives `S` and `V` from one scale: fall back to axis scales
-    // (diagnosed as `osb.command.scale_conflict`).
-    if sprite.has_scale_conflict() {
+    // osu! drives `S`/`V` from one scale and `M`/`MX`/`MY` from one position:
+    // fall back to per-axis commands (diagnosed as `osb.command.scale_conflict`
+    // and `osb.command.move_conflict`).
+    if sprite.has_axis_conflict() {
         let mut resolved = sprite.clone();
-        resolved.resolve_scale_conflict();
+        resolved.resolve_axis_conflicts();
         return export_sprite_text(layer, &resolved, formatter);
     }
     let threshold = sprite.command_split_threshold;

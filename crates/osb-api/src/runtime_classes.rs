@@ -4,10 +4,31 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::diagnostics::DiagnosticReport;
+use crate::diagnostics::{DiagnosticReport, FrameStatsOptions, FrameStatsReport};
 use crate::mapset::{Beatmap, ControlPoint, HitObject};
 use crate::response::{BoolResult, ScalarResult};
 use crate::storyboard::Storyboard;
+
+/// A frame-load analysis request for the storyboard model.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct FrameStatsRequest {
+    /// The storyboard model.
+    pub storyboard: Storyboard,
+    /// How the frames are sampled (every 100ms over the storyboard by default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<FrameStatsOptions>,
+}
+
+/// The worst sampled frames plus the findings above the load limits.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct FrameStatsResult {
+    /// The worst frame of each measure.
+    pub report: FrameStatsReport,
+    /// The frame findings (`osb.frame.*`).
+    pub diagnostics: DiagnosticReport,
+}
 
 /// A diagnostics request for the storyboard model.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]

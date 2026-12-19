@@ -241,10 +241,10 @@ fn emit_command(
 }
 
 fn emit_commands(sprite: &OsbSprite, name: &str, indent: &str) -> Vec<String> {
-    // `S` and `V` conflict in osu!: fall back to axis scales.
-    if sprite.has_scale_conflict() {
+    // `S`/`V` and `M`/`MX`/`MY` conflict in osu!: fall back to per-axis commands.
+    if sprite.has_axis_conflict() {
         let mut resolved = sprite.clone();
-        resolved.resolve_scale_conflict();
+        resolved.resolve_axis_conflicts();
         return emit_commands(&resolved, name, indent);
     }
     let mut out = Vec::new();

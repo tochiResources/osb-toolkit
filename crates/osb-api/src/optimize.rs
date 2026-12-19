@@ -138,6 +138,10 @@ pub struct OptimizeOptions {
     /// Stable-sort each layer's sprites by their earliest command time.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sort_sprites: Option<bool>,
+    /// Remove sprites that are never drawn (always transparent, zero-scaled or
+    /// additive black; see `osb.sprite.invisible`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub remove_invisible_sprites: Option<bool>,
 }
 
 /// The optimized `.osb` text plus the stats.
