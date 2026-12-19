@@ -18,6 +18,16 @@ No entry point imports `/compat`, so a bundle that does not use it never ships i
 The WASM binary loads on the first runtime call, and a process uses one build:
 import `/compat` before that first call.
 
+## Module formats
+
+Every entry point ships as ESM (`dist/*.js`, through `import`) and CommonJS
+(`dist/*.cjs`, through `require`), each with its own type declarations
+(`.d.ts` / `.d.cts`). Tools that match neither condition get the ESM build.
+
+Load the package through one format per process. An app that both `import`s and
+`require`s it gets two copies, each with its own WASM runtime, and selecting
+`/compat` in one does not affect the other.
+
 ## WASM builds
 
 The package ships two builds of the same Rust engine, with the same API:
@@ -29,8 +39,21 @@ The package ships two builds of the same Rust engine, with the same API:
 
 The compat build is compiled with `-C target-cpu=mvp` on nightly Rust with
 `-Zbuild-std`, because the prebuilt standard library already uses the newer
-features. It passes no 64-bit integers between JavaScript and WebAssembly, so it
-needs no BigInt integration either.
+features.
+
+### Integers and memory
+
+Both builds target `wasm32`, which describes the address width, not the integer width:
+
+- 64-bit integers (`i64`/`u64`) and doubles work normally inside both builds;
+  64-bit integer instructions are part of WebAssembly 1.0.
+- Every call crosses between JavaScript and WebAssembly as a JSON string, so no
+  raw 64-bit integer crosses that boundary and neither build needs BigInt support.
+  Numbers in that JSON are JavaScript numbers in both builds: integers are exact up
+  to 2^53 (`Number.MAX_SAFE_INTEGER`).
+- Pointers are 32-bit, so the engine's memory is capped at 4 GiB in both builds.
+  Node 12's V8 caps a WebAssembly memory at 2 GiB (4 GiB arrived in V8 8.3), so
+  the compat build on Node 12 has the lower cap.
 
 ### Speed
 
@@ -54,7 +77,7 @@ run-to-run noise. Use the full build wherever the host supports it.
 
 ## Node version
 
-- **Node 22.5 or newer** (`engines`) runs the published ESM build as is. The loader
+- **Node 22.5 or newer** (`engines`) runs the published ESM and CommonJS builds as is. The loader
   reaches `node:module`/`node:fs` through `process.getBuiltinModule` (Node 22.3+),
   so there is no static `node:` import.
 - **Older Node hosts** load the runtime when the package is bundled and transpiled

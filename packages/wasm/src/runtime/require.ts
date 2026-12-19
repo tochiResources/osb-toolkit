@@ -48,9 +48,11 @@ export function nodeBuiltin<T>(id: string): T | undefined {
 
 /**
  * A `require` resolving relative to `url` (this module), or the host's own
- * `require` when `module.createRequire` is unavailable.
+ * `require` when there is no module URL (the CommonJS build, where it is the
+ * module's own `require`) or `module.createRequire` is unavailable.
  */
-export function nodeRequire(url: string): NodeRequire | undefined {
+export function nodeRequire(url: string | undefined): NodeRequire | undefined {
+  if (!url) return hostRequire();
   const moduleApi = nodeBuiltin<NodeModuleApi>('node:module');
   return moduleApi?.createRequire?.(url) ?? hostRequire();
 }

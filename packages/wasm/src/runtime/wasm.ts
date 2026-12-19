@@ -52,7 +52,9 @@ export function wasmBuild(): WasmBuild {
 function loadWasm(build: WasmBuild): typeof Wasm {
   const scope = globalThis as WasmScope;
   if (scope.__osbtk_wasm) return scope.__osbtk_wasm;
-  const require = nodeRequire(import.meta.url);
+  // `import.meta` is empty in the CommonJS build, where the module's own
+  // `require` already resolves relative to this file.
+  const require = nodeRequire((import.meta as { url?: string }).url);
   if (!require) {
     throw new Error(
       'The WASM runtime requires a Node host (Node 17+ for the full build; Node 12+ for `@tochii/osb-sdk-wasm/compat`, including an Adobe CEP panel with Node enabled).'
