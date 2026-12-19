@@ -7,12 +7,15 @@ flowchart BT
 
     core["osb-core<br/>math · host-aware io · io-wasm · curve"]:::base
 
-    runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>context · host · instance · params"]:::core
-    api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata<br/>command factories · text · image effects · conventions"]:::core
+    ae["osb-ae<br/>.aep / .aepx reader"]:::base
+
+    runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>import · after_effects · context · host · instance · params"]:::core
+    api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata<br/>command factories · text · image effects · conventions<br/>interop · project"]:::core
     image["osb-image"]:::lib
     imagegen["osb-image-gen<br/>shapes · atlases · text"]:::lib
     media["osb-media"]:::lib
-    parser["osb-parser-ae<br/>(standalone)"]:::lib
+    project["osb-project<br/>containers · manifests · database · adapters"]:::lib
+    scriptgen["osb-scriptgen<br/>C# / SDK scripts"]:::lib
 
     native["osb-native<br/>C ABI + JSON bridge"]:::entry
     sdk["osb-sdk<br/>models + osb_client + runtime/generator/helpers"]:::surf
@@ -32,7 +35,15 @@ flowchart BT
     image --> imagegen
     api --> imagegen
 
-    core --> parser
+    core --> ae
+    ae --> runtime
+
+    core --> project
+    runtime --> project
+    project --> api
+
+    runtime --> scriptgen
+    scriptgen --> api
 
     core --> native
     runtime --> native
@@ -40,9 +51,13 @@ flowchart BT
     image --> native
     imagegen --> native
     media --> native
+    ae --> native
+    project --> native
+    scriptgen --> native
 
     native --> sdk
     core --> sdk
+    ae --> sdk
 
     native --> wasm
     core --> wasm

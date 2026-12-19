@@ -6,21 +6,23 @@ flowchart TB
 
     subgraph foundation["Foundation"]
         core["osb-core<br/>math · host-aware io (native / memory) · io-wasm · curve"]:::core
+        ae["osb-ae<br/>After Effects .aep / .aepx reader"]:::core
     end
 
     subgraph engine["Engine"]
-        runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>context · host · instance · params"]:::core
+        runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics (+ frame load) · optimize<br/>import plans · After Effects baking · context · host · instance · params"]:::core
     end
 
     subgraph contract["Contract"]
-        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>StoryboardField / OsuPlayfield conventions"]:::core
+        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>interop (After Effects · import plans · scriptgen · masks) · project<br/>StoryboardField / OsuPlayfield conventions"]:::core
     end
 
     subgraph capabilities["Capability libraries"]
         image["osb-image<br/>decode · encode · filters · effects"]:::lib
         imagegen["osb-image-gen<br/>shapes · atlases · text rendering"]:::lib
         media["osb-media<br/>ffmpeg probe · frames · encode"]:::lib
-        parser["osb-parser-ae<br/>standalone .aep parser"]:::lib
+        project["osb-project<br/>project containers · manifests · database · adapters"]:::lib
+        scriptgen["osb-scriptgen<br/>storybrew / AeBrew C# + SDK script generation"]:::lib
     end
 
     subgraph nativeg["Native"]
@@ -28,7 +30,7 @@ flowchart TB
     end
 
     subgraph surfaces["Surfaces"]
-        rustsdk["osb-sdk (Rust)<br/>generated models + runtime clients + osb_client"]:::surf
+        rustsdk["osb-sdk (Rust)<br/>generated models + runtime clients + osb_client<br/>re-exports osb-ae as ae"]:::surf
         wasm["osb-wasm<br/>wasm-bindgen exec + Runtime"]:::surf
     end
 
@@ -48,7 +50,13 @@ flowchart TB
     api --> imagegen
     core --> media
     runtime --> media
-    core --> parser
+    core --> ae
+    ae --> runtime
+    core --> project
+    runtime --> project
+    runtime --> scriptgen
+    project --> api
+    scriptgen --> api
 
     core --> native
     runtime --> native
@@ -56,9 +64,13 @@ flowchart TB
     image --> native
     imagegen --> native
     media --> native
+    ae --> native
+    project --> native
+    scriptgen --> native
 
     native --> rustsdk
     core --> rustsdk
+    ae --> rustsdk
     native --> wasm
     core --> wasm
     wasm --> nbind

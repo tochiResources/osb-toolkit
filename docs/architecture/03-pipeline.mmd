@@ -8,7 +8,7 @@ flowchart LR
     api["crates/osb-api<br/>typed wire models + doc comments<br/>tags = classes · operationIds = methods<br/>x-osbtk-constants / x-osbtk-runtime"]:::src
     spec["packages/openapi/osbtk.openapi.json<br/>OpenAPI 3.1 contract"]:::gen
 
-    gen["scripts/generate-openapi (yarn openapi)<br/>models · API clients · osbClient base + configurable/disposable supersets<br/>OsbSprite-ordered command overloads · stateless WASM noun classes"]:::gen
+    gen["scripts/generate-openapi (yarn openapi)<br/>models · API clients · osbClient base + configurable/disposable supersets<br/>OsbSprite-ordered command overloads · stateless WASM noun classes<br/>models aliased (&lt;Name&gt;Model) only where they collide with a client class"]:::gen
 
     ts["@tochii/osb-sdk-js<br/>generated/{models,api,client}/&lt;category&gt; · options<br/>+ client / core / libraries / runtime"]:::sdk
     rust["osb-sdk (Rust)<br/>models/&lt;category&gt; + osb_client<br/>+ runtime / generator / helpers / libraries"]:::sdk

@@ -1251,6 +1251,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Diagnostics.frameStats',
+    tag: 'Diagnostics',
+    client: 'client',
+    method: 'frameStats',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Easing.amplifyBezier',
     tag: 'Easing',
     client: 'client',
@@ -5185,6 +5192,27 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Optimize.reduceCommands',
+    tag: 'Optimize',
+    client: 'client',
+    method: 'reduceCommands',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Optimize.reduceKeyframes',
+    tag: 'Optimize',
+    client: 'client',
+    method: 'reduceKeyframes',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Optimize.smoothKeyframes',
+    tag: 'Optimize',
+    client: 'client',
+    method: 'smoothKeyframes',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Orientation.resolve',
     tag: 'Orientation',
     client: 'client',
@@ -5388,10 +5416,10 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
-    operation: 'Project.snapshot',
+    operation: 'Project.snapshotAe',
     tag: 'Project',
     client: 'client',
-    method: 'snapshot',
+    method: 'snapshotAe',
     call: 'await client.method(options)',
   },
   {
