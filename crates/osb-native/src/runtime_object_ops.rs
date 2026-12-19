@@ -645,8 +645,7 @@ pub(crate) fn configure_2d(value: &Value) -> Result<Value, String> {
         "dofLevel",
         "lodLevel",
         "origin",
-        "inPoint",
-        "outPoint",
+        "activeSpans",
     ] {
         if let Some(field) = value.get(key) {
             object.insert(key.to_string(), field.clone());
@@ -711,8 +710,7 @@ pub(crate) fn configure_3d(value: &Value) -> Result<Value, String> {
         "sorter",
         "drawBelowParent",
         "childrenInheritLayer",
-        "inPoint",
-        "outPoint",
+        "activeSpans",
         "dofLevel",
         "lodLevel",
         "start",

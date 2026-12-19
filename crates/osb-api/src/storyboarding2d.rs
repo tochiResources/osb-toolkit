@@ -9,6 +9,7 @@ use utoipa::ToSchema;
 
 use crate::enums::{OsbEasing, OsbLayer, OsbOrigin};
 use crate::math::Vector2;
+use crate::model::ActiveSpan;
 use crate::storyboard::{StoryboardCommand, StoryboardLayer, StoryboardSprite};
 use crate::storyboarding3d::MeshFace;
 
@@ -256,14 +257,12 @@ pub struct Node2d {
     /// Whether children inherit this node's tint.
     #[serde(default)]
     pub inherits_color: Option<bool>,
-    /// The in point (ms): the object's sprites start exactly there, like an After
+    /// The in/out point pairs the object is active in: its sprites start and
+    /// end exactly at each resolved span, one sprite per span, like an After
     /// Effects layer (commands are clipped and the state there is held).
-    /// Children inherit it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms): the object's sprites end exactly there.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    /// Children inherit them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub active_spans: Vec<ActiveSpan>,
 }
 
 impl Node2d {

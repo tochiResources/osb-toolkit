@@ -4,6 +4,7 @@ use crate::animations::{CubicBezierEasing, OsbEasing};
 use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
+use super::spans::{ActiveSpan, Activity};
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
 
 /// A group of commands repeated over a time range.
@@ -78,12 +79,11 @@ pub struct OsbSprite {
     pub command_split_threshold: f64,
     /// Animation frame-cycling metadata, or `None` for a plain sprite.
     pub animation: Option<AnimationMeta>,
-    /// The in point (ms): output drops commands before it and holds the state
-    /// there, so the sprite starts exactly at it (like an After Effects layer).
-    pub in_point: Option<f64>,
-    /// The out point (ms): output drops commands after it and keeps the sprite
-    /// active until it.
-    pub out_point: Option<f64>,
+    /// The in/out point pairs the sprite is active in (see [`ActiveSpan`]):
+    /// output keeps one sprite per resolved span, drops commands outside it and
+    /// holds the state at its edges (like an After Effects layer). Empty: active
+    /// for the whole command span.
+    pub active_spans: Vec<ActiveSpan>,
     commands: HashMap<CommandType, Vec<Command>>,
     loops: Vec<Loop>,
     triggers: Vec<Trigger>,
@@ -109,8 +109,7 @@ impl OsbSprite {
             exclude: false,
             command_split_threshold: 0.0,
             animation: None,
-            in_point: None,
-            out_point: None,
+            active_spans: Vec::new(),
             commands: HashMap::new(),
             loops: Vec::new(),
             triggers: Vec::new(),
@@ -1091,13 +1090,22 @@ impl OsbSprite {
         }
     }
 
-    /// Switches the sprite to another texture at `time` with a hard cut.
-    ///
-    /// This sprite keeps its commands up to `time + overlap` and the returned
-    /// copy, using `texture_path`, keeps them from `time` on: commands spanning
-    /// the cut are split there and inactive ones are removed, so the two never
-    /// draw at once (beyond `overlap`) while visually sharing one transform. The
-    /// copy starts from this sprite's state at `time`.
+    /// Restricts the sprite's activity to `span` (intersected with its own
+    /// active spans).
+    pub fn restrict_to(&mut self, span: ActiveSpan) {
+        self.active_spans = match Activity::of(&self.active_spans).within(&[span]) {
+            Activity::Always => Vec::new(),
+            Activity::Spans(spans) if spans.is_empty() => vec![ActiveSpan::between(1.0, 0.0)],
+            Activity::Spans(spans) => spans,
+        };
+    }
+
+    /// Switches the sprite to another texture at `time` with a hard cut, using
+    /// active spans: this sprite stays active until `time + overlap` and the
+    /// returned copy, using `texture_path`, from `time` on. Output cuts both at
+    /// those points (commands crossing them are split and the state is held), so
+    /// the two never draw at once (beyond `overlap`) while visually sharing one
+    /// transform. The copy starts from this sprite's state at `time`.
     pub fn switch_texture(
         &mut self,
         time: f64,
@@ -1115,9 +1123,26 @@ impl OsbSprite {
         next.additive = self.additive_at(time);
         next.flip_h = self.flip_h_at(time);
         next.flip_v = self.flip_v_at(time);
-        next.clear_commands(None, None, Some(time), true);
-        self.clear_commands(None, Some(time + overlap.max(0.0)), None, true);
+        next.restrict_to(ActiveSpan::new(Some(time), None));
+        self.restrict_to(ActiveSpan::new(None, Some(time + overlap.max(0.0))));
         next
+    }
+
+    /// Cuts the sprite to `spans` (resolved, ordered and disjoint): this sprite
+    /// is clipped to the first span that keeps commands and a copy is returned
+    /// for each later one (see [`clip_to`](Self::clip_to)). Returns `None` when
+    /// no span keeps anything. The active spans are cleared.
+    pub fn split_to(&mut self, spans: &[ActiveSpan]) -> Option<Vec<OsbSprite>> {
+        self.active_spans.clear();
+        let original = self.clone();
+        let mut pieces = spans.iter().filter_map(|span| {
+            let mut piece = original.clone();
+            piece
+                .clip_to(span.in_point, span.out_point)
+                .then_some(piece)
+        });
+        *self = pieces.next()?;
+        Some(pieces.collect())
     }
 
     /// Clips the sprite's commands to `[in_point, out_point]` the way
@@ -1618,7 +1643,17 @@ mod tests {
         let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
         sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
         sprite.move_x(1500.0, 2000.0, 0.0, 100.0, OsbEasing::None);
-        let next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
+        let mut next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
+        assert_eq!(
+            sprite.active_spans,
+            vec![ActiveSpan::new(None, Some(500.0))]
+        );
+        assert_eq!(next.active_spans, vec![ActiveSpan::new(Some(500.0), None)]);
+        // Output applies the spans.
+        for piece in [&mut sprite, &mut next] {
+            let spans = crate::storyboarding::spans::resolve(&piece.active_spans);
+            assert!(piece.split_to(&spans).is_some_and(|rest| rest.is_empty()));
+        }
         let ends = |sprite: &OsbSprite| {
             sprite
                 .commands()

@@ -1058,6 +1058,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         storyboard::StoryboardSample,
         storyboard::StoryboardLayer,
         storyboard::Storyboard,
+        model::ActiveSpan,
         enums::OsbOrigin,
         enums::OsbLayer,
         enums::OsbLoopType,

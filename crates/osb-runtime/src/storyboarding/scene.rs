@@ -19,6 +19,7 @@ use crate::animations::timeline::Timeline;
 use crate::math::{Color4, Vec2};
 
 use super::helpers::apply_command_channel;
+use super::spans::{ActiveSpan, Activity};
 use super::{
     CommandType, KindedCommand, OsbLayer, OsbOrigin, ParameterTypeValue, SpriteTarget, Storyboard,
 };
@@ -239,11 +240,11 @@ pub struct Node2d {
     pub inherits_opacity: bool,
     /// Whether children inherit this node's tint.
     pub inherits_color: bool,
-    /// The in point (ms): the node's sprites are sampled from it, so they start
-    /// exactly there (like an After Effects layer). Children inherit it.
-    pub in_point: Option<f64>,
-    /// The out point (ms): the node's sprites are sampled until it.
-    pub out_point: Option<f64>,
+    /// The in/out point pairs the node is active in (see [`ActiveSpan`]): its
+    /// sprites are sampled inside each resolved span, one sprite per span, so
+    /// they start and end exactly there (like an After Effects layer). Children
+    /// inherit them.
+    pub active_spans: Vec<ActiveSpan>,
 }
 
 impl Default for Node2d {
@@ -262,8 +263,7 @@ impl Default for Node2d {
             inherits_transform: true,
             inherits_opacity: true,
             inherits_color: true,
-            in_point: None,
-            out_point: None,
+            active_spans: Vec::new(),
         }
     }
 }
@@ -1127,11 +1127,11 @@ impl Scene2d {
         leaves
             .into_iter()
             .flat_map(|(chain, leaf, layer)| {
-                let times = clip_times(&times, chain_range(&chain));
-                if times.is_empty() {
-                    return Vec::new();
-                }
-                resolve_leaf(camera, &chain, leaf, layer, &times, options)
+                // One sprite per active span, sampled exactly inside it.
+                span_times(&times, &chain_activity(&chain))
+                    .into_iter()
+                    .flat_map(|times| resolve_leaf(camera, &chain, leaf, layer, &times, options))
+                    .collect::<Vec<_>>()
             })
             .collect()
     }
@@ -1312,21 +1312,24 @@ fn collect_leaves<'a>(
     chain.pop();
 }
 
-/// The intersection of the in/out points along `chain`.
-fn chain_range(chain: &[&dyn Object2d]) -> (Option<f64>, Option<f64>) {
-    chain.iter().fold((None, None), |(start, end), object| {
-        let node = object.base_node();
-        (
-            match (start, node.in_point) {
-                (Some(a), Some(b)) => Some(f64::max(a, b)),
-                (a, b) => a.or(b),
-            },
-            match (end, node.out_point) {
-                (Some(a), Some(b)) => Some(f64::min(a, b)),
-                (a, b) => a.or(b),
-            },
-        )
+/// When a leaf is active: the active spans intersected along `chain`.
+fn chain_activity(chain: &[&dyn Object2d]) -> Activity {
+    chain.iter().fold(Activity::Always, |activity, object| {
+        activity.within(&object.base_node().active_spans)
     })
+}
+
+/// The sample times of each active span (all of `times` when always active;
+/// nothing when never active).
+pub(crate) fn span_times(times: &[f64], activity: &Activity) -> Vec<Vec<f64>> {
+    match activity.spans() {
+        None => vec![times.to_vec()],
+        Some(spans) => spans
+            .iter()
+            .map(|span| clip_times(times, (span.in_point, span.out_point)))
+            .filter(|times| !times.is_empty())
+            .collect(),
+    }
 }
 
 /// The sample times inside `[start, end]`, with the in and out points added
@@ -2203,11 +2206,11 @@ mod tests {
     fn node_in_and_out_points_clip_the_sampled_range() {
         let mut root = Node2d {
             position: ramp_position(Vec2::ZERO, Vec2::new(100.0, 0.0), 100.0),
-            in_point: Some(25.0),
+            active_spans: vec![ActiveSpan::new(Some(25.0), None)],
             ..Node2d::default()
         };
         let mut child = Sprite2d::new("sb/dot.png", OsbOrigin::Centre);
-        child.node.out_point = Some(75.0);
+        child.node.active_spans = vec![ActiveSpan::new(None, Some(75.0))];
         root.add(Box::new(child));
         let scene = Scene2d::from_root(root);
         let resolved = scene.resolve(&Scene2dOptions::default());
@@ -2224,6 +2227,37 @@ mod tests {
         assert_eq!((start, end), (25.0, 75.0));
         // The cut keeps the motion: the position at the in point is the ramp's.
         assert!((sample_move(&resolved[0].commands, 25.0).x - 25.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn several_node_spans_resolve_to_one_sprite_each() {
+        let mut root = Node2d {
+            position: ramp_position(Vec2::ZERO, Vec2::new(100.0, 0.0), 100.0),
+            active_spans: vec![
+                ActiveSpan::between(60.0, 90.0),
+                ActiveSpan::between(10.0, 30.0),
+            ],
+            ..Node2d::default()
+        };
+        root.add(Box::new(Sprite2d::new("sb/dot.png", OsbOrigin::Centre)));
+        let resolved = Scene2d::from_root(root).resolve(&Scene2dOptions::default());
+        let ranges: Vec<(f64, f64)> = resolved
+            .iter()
+            .map(|sprite| {
+                let start = sprite
+                    .commands
+                    .iter()
+                    .map(|(_, c)| c.start_time)
+                    .fold(f64::INFINITY, f64::min);
+                let end = sprite
+                    .commands
+                    .iter()
+                    .map(|(_, c)| c.end_time)
+                    .fold(f64::NEG_INFINITY, f64::max);
+                (start, end)
+            })
+            .collect();
+        assert_eq!(ranges, vec![(10.0, 30.0), (60.0, 90.0)]);
     }
 
     #[test]

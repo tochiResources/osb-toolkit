@@ -1,6 +1,7 @@
 //! Wire value types for the storyboard model. The math types live in
 //! [`crate::math`].
 
+pub use osb_runtime::storyboarding::ActiveSpan;
 use osb_runtime::storyboarding::AnimationMeta as RuntimeAnimationMeta;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -93,12 +94,10 @@ pub struct SpriteInfo {
     pub exclude: bool,
     /// The command split threshold for `.osb` export (`0` disables splitting).
     pub command_split_threshold: f64,
-    /// The effective in point (ms): the configured one, or the start of the
-    /// sprite's command set when none is set.
-    pub in_point: f64,
-    /// The effective out point (ms): the configured one, or the end of the
-    /// sprite's command set when none is set.
-    pub out_point: f64,
+    /// The effective active timespans: the configured in/out pairs resolved
+    /// into ordered, merged spans, with open points filled by the start or end
+    /// of the sprite's command set (one span over it when none are set).
+    pub active_spans: Vec<ActiveSpan>,
     /// The earliest command/group time, or `0` when the sprite has none.
     pub start_time: f64,
     /// The latest command/group time, or `0` when the sprite has none.
@@ -167,12 +166,10 @@ pub struct SampleInfo {
     pub layer: usize,
     /// The sample index within its layer.
     pub sample: usize,
-    /// The effective in point (ms): the configured one, or the sample's time
-    /// when none is set.
-    pub in_point: f64,
-    /// The effective out point (ms): the configured one, or the sample's time
-    /// when none is set.
-    pub out_point: f64,
+    /// The effective active timespans: the configured in/out pairs resolved
+    /// into ordered, merged spans, with open points filled by the sample's
+    /// time (one span at it when none are set).
+    pub active_spans: Vec<ActiveSpan>,
     /// The sample's storyboard data.
     #[serde(flatten)]
     pub base: crate::storyboard::StoryboardSample,

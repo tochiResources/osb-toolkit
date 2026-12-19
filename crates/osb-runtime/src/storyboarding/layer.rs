@@ -1,3 +1,4 @@
+use super::spans::ActiveSpan;
 use super::sprite::{AnimationMeta, OsbSprite};
 use super::types::{OsbLayer, OsbLoopType, OsbOrigin};
 
@@ -9,10 +10,9 @@ pub struct OsbSample {
     pub volume: f64,
     /// Whether the sample is excluded from output (`Discard`). */
     pub exclude: bool,
-    /// The in point (ms): the sample is dropped from output when it plays before it.
-    pub in_point: Option<f64>,
-    /// The out point (ms): the sample is dropped from output when it plays after it.
-    pub out_point: Option<f64>,
+    /// The in/out point pairs the sample is active in (see [`ActiveSpan`]): it
+    /// is dropped from output when it plays outside them. Empty: always.
+    pub active_spans: Vec<ActiveSpan>,
 }
 
 /// One ordered child of a layer or group: a sprite, a sample or a nested group.
@@ -43,11 +43,9 @@ pub struct Layer {
     lowest_index: f64,
     highest_index: f64,
     reverse_depth: bool,
-    /// The in point (ms) applied to every sprite and sample in the layer and its
-    /// groups (intersected with their own points).
-    pub in_point: Option<f64>,
-    /// The out point (ms) applied to every sprite and sample in the layer.
-    pub out_point: Option<f64>,
+    /// The in/out point pairs applied to every sprite and sample in the layer
+    /// and its groups (intersected with their own; see [`ActiveSpan`]).
+    pub active_spans: Vec<ActiveSpan>,
     /// A group's own transform timeline (position/scale/rotation/opacity/color/
     /// anchor plus commands). Named top-level layers leave this as `None`.
     transform: Option<OsbSprite>,
@@ -167,8 +165,7 @@ impl Layer {
             time,
             volume,
             exclude: false,
-            in_point: None,
-            out_point: None,
+            active_spans: Vec::new(),
         });
         let index = self.samples.len() - 1;
         self.entries.push(Entry::Sample(index));
@@ -180,6 +177,26 @@ impl Layer {
         let index = self.sprites.len() - 1;
         self.entries.push(Entry::Sprite(index));
         self.sprites.last_mut().unwrap()
+    }
+
+    /// Appends `sprites` and draws them right after the sprite at `index`
+    /// (existing sprite indices are kept).
+    pub fn append_after(&mut self, index: usize, sprites: Vec<OsbSprite>) {
+        if sprites.is_empty() {
+            return;
+        }
+        let first = self.sprites.len();
+        let count = sprites.len();
+        self.sprites.extend(sprites);
+        let position = self
+            .entries
+            .iter()
+            .position(|entry| matches!(entry, Entry::Sprite(i) if *i == index))
+            .map_or(self.entries.len(), |position| position + 1);
+        self.entries.splice(
+            position..position,
+            (first..first + count).map(Entry::Sprite),
+        );
     }
 
     /// Inserts `sprites` before the sprite at index `at` (appending when `at` is
@@ -210,6 +227,14 @@ impl Layer {
 
     pub fn sprites(&self) -> &[OsbSprite] {
         &self.sprites
+    }
+
+    /// The layer's own sprites in draw order (nested groups excluded).
+    pub fn sprites_in_draw_order(&self) -> impl Iterator<Item = &OsbSprite> {
+        self.entries.iter().filter_map(|entry| match entry {
+            Entry::Sprite(index) => self.sprites.get(*index),
+            _ => None,
+        })
     }
 
     /// Mutable access to the layer's sprites, in draw order.

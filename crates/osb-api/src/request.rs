@@ -9,6 +9,7 @@ use crate::enums::{
     OsbOrigin, ParameterType,
 };
 use crate::math::{Box2, Color4, Vector2};
+use crate::model::ActiveSpan;
 use crate::storyboard::{CommandValue, StoryboardCommandKind};
 use crate::storyboarding3d::Scene3d;
 
@@ -842,12 +843,12 @@ pub struct SpriteConfigureRequest {
     /// The command split threshold for `.osb` export.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub command_split_threshold: Option<f64>,
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current
+    /// ones (an empty list clears them). Either point of a pair may be left
+    /// open: it then runs to the first or last command. Pairs are resolved into
+    /// ordered, merged timespans.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<ActiveSpan>>,
 }
 
 /// Set a sample's static configuration: export flag and in/out points (a
@@ -862,12 +863,12 @@ pub struct SampleConfigureRequest {
     /// Whether the sample is excluded from output.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current
+    /// ones (an empty list clears them). Either point of a pair may be left
+    /// open: it then runs to the first or last command. Pairs are resolved into
+    /// ordered, merged timespans.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<ActiveSpan>>,
 }
 
 /// Set a layer's or group's static configuration: reverse depth and in/out
@@ -880,10 +881,10 @@ pub struct LayerConfigureRequest {
     /// Whether children are emitted in reverse order.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reverse_depth: Option<bool>,
-    /// The in point (ms); a negative value clears it.
+    /// The in/out point pairs the object is active in, replacing the current
+    /// ones (an empty list clears them). Either point of a pair may be left
+    /// open: it then runs to the first or last command. Pairs are resolved into
+    /// ordered, merged timespans.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms); a negative value clears it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<ActiveSpan>>,
 }

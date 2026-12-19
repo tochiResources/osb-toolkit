@@ -526,6 +526,16 @@ impl<'a> Formatter<'a> {
 
 /// Exports a storyboard to `.osb` text with explicit writer settings.
 pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettings) -> String {
+    // Active spans (in/out points, texture switches) are cut on a copy.
+    let applied;
+    let storyboard = if storyboard.has_active_spans() {
+        let mut copy = storyboard.clone();
+        copy.apply_in_out_points();
+        applied = copy;
+        &applied
+    } else {
+        storyboard
+    };
     let formatter = Formatter::new(settings);
     let mut out = String::from("osu file format v14\n\n[Events]\n");
     for item in storyboard.resolved_export_items() {

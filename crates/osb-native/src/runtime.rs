@@ -29,9 +29,10 @@ use osb_api::{
 use osb_runtime::context::Context;
 use osb_runtime::mapset::{parse_osu, parse_osu_file};
 use osb_runtime::math::{Color4, Vec2};
+use osb_runtime::storyboarding::spans;
 use osb_runtime::storyboarding::{
-    CommandType, LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin, OsbSprite,
-    ParameterType, SpriteHandle, Storyboard,
+    ActiveSpan, CommandType, LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
+    OsbSprite, ParameterType, SpriteHandle, Storyboard,
 };
 use serde_json::Value;
 
@@ -2194,8 +2195,7 @@ fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
         .map(|(index, sample)| SampleInfo {
             layer: handle.0,
             sample: index,
-            in_point: sample.in_point.unwrap_or(sample.time),
-            out_point: sample.out_point.unwrap_or(sample.time),
+            active_spans: spans::effective(&sample.active_spans, sample.time, sample.time),
             base: osb_api::StoryboardSample {
                 path: sample.path.clone(),
                 time: sample.time,
@@ -2224,8 +2224,7 @@ fn sample_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     to_json(&SampleInfo {
         layer: handle.layer,
         sample: handle.sample,
-        in_point: sample.in_point.unwrap_or(sample.time),
-        out_point: sample.out_point.unwrap_or(sample.time),
+        active_spans: spans::effective(&sample.active_spans, sample.time, sample.time),
         base: osb_api::StoryboardSample {
             path: sample.path.clone(),
             time: sample.time,
@@ -2867,8 +2866,7 @@ fn sprite_info_value(
         flip_v: sprite.flip_v,
         exclude: sprite.exclude,
         command_split_threshold: sprite.command_split_threshold,
-        in_point: sprite.in_point.unwrap_or(start_time),
-        out_point: sprite.out_point.unwrap_or(end_time),
+        active_spans: spans::effective(&sprite.active_spans, start_time, end_time),
         start_time,
         end_time,
         animation: sprite.animation.map(AnimationMeta::from),
@@ -3311,9 +3309,9 @@ fn sprite_set_exclude(runtime: &mut OsbTKRuntime, value: &Value) -> String {
 }
 
 /// An in/out point update: a negative value clears the point.
-fn point_update(current: &mut Option<f64>, update: Option<f64>) {
-    if let Some(value) = update {
-        *current = (value >= 0.0).then_some(value);
+fn spans_update(current: &mut Vec<ActiveSpan>, update: Option<Vec<ActiveSpan>>) {
+    if let Some(spans) = update {
+        *current = spans;
     }
 }
 
@@ -3341,8 +3339,7 @@ fn sprite_configure(runtime: &mut OsbTKRuntime, value: &Value, animation: bool) 
     if let Some(threshold) = request.command_split_threshold {
         sprite.command_split_threshold = threshold;
     }
-    point_update(&mut sprite.in_point, request.in_point);
-    point_update(&mut sprite.out_point, request.out_point);
+    spans_update(&mut sprite.active_spans, request.active_spans);
     let info = sprite_info_value(handle.layer, handle.sprite, sprite);
     if animation {
         to_json(&osb_api::AnimationInfo { sprite: info })
@@ -3365,8 +3362,7 @@ fn sample_configure(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     if let Some(exclude) = request.exclude {
         sample.exclude = exclude;
     }
-    point_update(&mut sample.in_point, request.in_point);
-    point_update(&mut sample.out_point, request.out_point);
+    spans_update(&mut sample.active_spans, request.active_spans);
     sample_info(runtime, value)
 }
 
@@ -3382,8 +3378,7 @@ fn layer_configure(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     if let Some(reverse) = request.reverse_depth {
         layer.set_reverse_depth(reverse);
     }
-    point_update(&mut layer.in_point, request.in_point);
-    point_update(&mut layer.out_point, request.out_point);
+    spans_update(&mut layer.active_spans, request.active_spans);
     to_json(&OkResult { ok: true })
 }
 
@@ -3654,7 +3649,8 @@ mod tests {
         // The text starts at its in point (an After Effects-style layer cut).
         let configured = run(
             &mut runtime,
-            serde_json::json!({ "op": "Object2d.configure", "object": text, "inPoint": 250 }),
+            serde_json::json!({ "op": "Object2d.configure", "object": text,
+                "activeSpans": [{ "inPoint": 250 }] }),
         );
         assert!(configured.get("error").is_none(), "{configured}");
 
@@ -3764,7 +3760,7 @@ mod tests {
         let configured = run(
             &mut runtime,
             serde_json::json!({ "op": "Object2d.configure", "object": text,
-                "inPoint": 250, "outPoint": 750 }),
+                "activeSpans": [{ "inPoint": 250, "outPoint": 750 }] }),
         );
         assert!(configured.get("error").is_none(), "{configured}");
         let applied = run(
@@ -3793,7 +3789,7 @@ mod tests {
             .keys;
         let times: Vec<f64> = keys.iter().map(|key| key.time).collect();
         assert_eq!(times, vec![1250.0, 1750.0, 2250.0], "{keys:?}");
-        assert_eq!(node.in_point, Some(1250.0));
+        assert_eq!(node.active_spans, vec![ActiveSpan::between(1250.0, 1750.0)]);
         assert!((keys[0].value[0] - 150.0).abs() < 1e-6, "{keys:?}");
     }
 

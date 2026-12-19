@@ -8,6 +8,7 @@ use crate::math::{Color4, Vec2};
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
 use super::group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};
 use super::layer::{Entry, Layer, OsbSample};
+use super::spans::Activity;
 use super::sprite::OsbSprite;
 use super::types::{
     LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SampleHandle, SpriteHandle,
@@ -859,60 +860,70 @@ impl Storyboard {
         }
     }
 
-    /// Applies every in/out point: each sprite is clipped to its own points
-    /// intersected with its layer's and the layer's ancestors' (see
-    /// [`OsbSprite::clip_to`]), sprites left without commands are excluded, and
-    /// samples playing outside their range are excluded. The points are cleared
-    /// afterwards, so applying twice changes nothing.
+    /// Applies every active span: each sprite's spans are intersected with its
+    /// layer's and the layer's ancestors' (see [`Activity`]) and the sprite is
+    /// cut to them, one sprite per resolved span drawn in its place (see
+    /// [`OsbSprite::split_to`]); a sprite left without commands is excluded, and
+    /// so is a sample playing outside its spans. The spans are cleared
+    /// afterwards, so applying twice changes nothing. Existing sprite indices
+    /// are kept (the extra pieces are appended).
     pub fn apply_in_out_points(&mut self) {
-        fn intersect(
-            (a_in, a_out): (Option<f64>, Option<f64>),
-            (b_in, b_out): (Option<f64>, Option<f64>),
-        ) -> (Option<f64>, Option<f64>) {
-            let max = |a: Option<f64>, b: Option<f64>| match (a, b) {
-                (Some(a), Some(b)) => Some(a.max(b)),
-                (a, b) => a.or(b),
-            };
-            let min = |a: Option<f64>, b: Option<f64>| match (a, b) {
-                (Some(a), Some(b)) => Some(a.min(b)),
-                (a, b) => a.or(b),
-            };
-            (max(a_in, b_in), min(a_out, b_out))
-        }
-        let ranges: Vec<(Option<f64>, Option<f64>)> = (0..self.layers.len())
+        let activities: Vec<Activity> = (0..self.layers.len())
             .map(|id| {
-                let mut range = (None, None);
+                let mut chain = Vec::new();
                 let mut current = Some(id);
                 while let Some(index) = current {
-                    let layer = &self.layers[index];
-                    range = intersect(range, (layer.in_point, layer.out_point));
-                    current = layer.parent();
+                    chain.push(index);
+                    current = self.layers[index].parent();
                 }
-                range
+                chain
+                    .iter()
+                    .rev()
+                    .fold(Activity::Always, |activity, index| {
+                        activity.within(&self.layers[*index].active_spans)
+                    })
             })
             .collect();
-        for (layer, layer_range) in self.layers.iter_mut().zip(ranges) {
-            layer.in_point = None;
-            layer.out_point = None;
-            for sprite in layer.sprites_mut() {
-                let (start, end) = intersect(layer_range, (sprite.in_point, sprite.out_point));
-                sprite.in_point = None;
-                sprite.out_point = None;
-                if (start.is_some() || end.is_some()) && !sprite.clip_to(start, end) {
-                    sprite.exclude = true;
+        for (layer, layer_activity) in self.layers.iter_mut().zip(activities) {
+            layer.active_spans.clear();
+            let mut pieces: Vec<(usize, Vec<OsbSprite>)> = Vec::new();
+            for (index, sprite) in layer.sprites_mut().iter_mut().enumerate() {
+                let activity = layer_activity.within(&sprite.active_spans);
+                sprite.active_spans.clear();
+                let Some(spans) = activity.spans() else {
+                    continue;
+                };
+                match sprite.split_to(spans) {
+                    Some(rest) => pieces.push((index, rest)),
+                    None => sprite.exclude = true,
                 }
             }
+            for (index, rest) in pieces {
+                layer.append_after(index, rest);
+            }
             for sample in layer.samples_mut() {
-                let (start, end) = intersect(layer_range, (sample.in_point, sample.out_point));
-                sample.in_point = None;
-                sample.out_point = None;
-                if start.is_some_and(|start| sample.time < start)
-                    || end.is_some_and(|end| sample.time > end)
-                {
+                let activity = layer_activity.within(&sample.active_spans);
+                sample.active_spans.clear();
+                if !activity.contains(sample.time) {
                     sample.exclude = true;
                 }
             }
         }
+    }
+
+    /// Whether any layer, sprite or sample has active spans to apply.
+    pub fn has_active_spans(&self) -> bool {
+        self.layers.iter().any(|layer| {
+            !layer.active_spans.is_empty()
+                || layer
+                    .sprites()
+                    .iter()
+                    .any(|sprite| !sprite.active_spans.is_empty())
+                || layer
+                    .samples()
+                    .iter()
+                    .any(|sample| !sample.active_spans.is_empty())
+        })
     }
 
     /// The export units (sprites and samples) in draw order, excluding discarded
@@ -1474,16 +1485,54 @@ mod tests {
 mod in_out_tests {
     use super::*;
     use crate::math::Vec2;
+    use crate::storyboarding::ActiveSpan;
+
+    #[test]
+    fn several_spans_cut_one_sprite_into_pieces() {
+        let mut storyboard = Storyboard::new();
+        let layer = storyboard.layer("Foreground");
+        let sprite = layer.create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.active_spans = vec![
+            ActiveSpan::between(600.0, 800.0),
+            ActiveSpan::new(None, Some(200.0)),
+        ];
+        sprite.move_x(0.0, 1000.0, 0.0, 1000.0, OsbEasing::None);
+        layer.create_sprite("sb/after.png", OsbOrigin::Centre).fade(
+            0.0,
+            100.0,
+            0.0,
+            1.0,
+            OsbEasing::None,
+        );
+        storyboard.apply_in_out_points();
+        let layer = storyboard.layer("Foreground");
+        let spans: Vec<(String, f64, f64)> = layer
+            .sprites_in_draw_order()
+            .map(|sprite| {
+                let (start, end) = sprite.command_time_span().unwrap();
+                (sprite.texture_path.clone(), start, end)
+            })
+            .collect();
+        assert_eq!(
+            spans,
+            vec![
+                ("sb/dot.png".to_string(), 0.0, 200.0),
+                ("sb/dot.png".to_string(), 600.0, 800.0),
+                ("sb/after.png".to_string(), 0.0, 100.0),
+            ]
+        );
+        assert!(!storyboard.has_active_spans());
+    }
 
     #[test]
     fn layer_and_sprite_points_clip_like_a_texture_switch() {
         let mut storyboard = Storyboard::new();
         let layer = storyboard.layer("Foreground");
-        layer.in_point = Some(100.0);
+        layer.active_spans = vec![ActiveSpan::new(Some(100.0), None)];
         layer.create_sample("hit.wav", 50.0, 100.0);
         layer.create_sample("hit.wav", 150.0, 100.0);
         let sprite = layer.create_sprite("sb/dot.png", OsbOrigin::Centre);
-        sprite.out_point = Some(300.0);
+        sprite.active_spans = vec![ActiveSpan::new(None, Some(300.0))];
         sprite.move_(
             0.0,
             200.0,

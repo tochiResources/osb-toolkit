@@ -14,7 +14,7 @@ use std::collections::BTreeMap;
 use crate::animations::KeyframedValue;
 
 use crate::math::{Color4, Matrix4, Quaternion, Vec2, Vec3};
-use crate::storyboarding::{Node2d, OsbLayer, OsbOrigin};
+use crate::storyboarding::{ActiveSpan, Activity, Node2d, OsbLayer, OsbOrigin};
 
 use super::camera::CameraState;
 use super::mesh::{Face, LineSegment, Quad, Triangle};
@@ -74,8 +74,8 @@ pub struct LeafMeta {
     pub additive: bool,
     /// Whether the leaf is drawn mirrored horizontally (mesh faces from behind).
     pub flip_h: bool,
-    /// The leaf's in/out points, intersected along its ancestors.
-    pub range: (Option<f64>, Option<f64>),
+    /// When the leaf is active, intersected along its ancestors.
+    pub activity: Activity,
 }
 
 /// The base of every 3D scene object.
@@ -333,11 +333,10 @@ pub struct Node3d {
     pub inherits_z_depth: bool,
     /// A 2D subtree drawn in this node's local space (2D content in a 3D scene).
     pub scene2d: Option<Box<Node2d>>,
-    /// The in point (ms): the node's sprites are written from it, so they start
-    /// exactly there (like an After Effects layer). Children inherit it.
-    pub in_point: Option<f64>,
-    /// The out point (ms): the node's sprites are written until it.
-    pub out_point: Option<f64>,
+    /// The in/out point pairs the node is active in (see [`ActiveSpan`]): its
+    /// sprites are written inside each resolved span, one sprite per span.
+    /// Children inherit them.
+    pub active_spans: Vec<ActiveSpan>,
 }
 
 impl Default for Node3d {
@@ -372,8 +371,7 @@ impl Default for Node3d {
             inherits_rotation: true,
             inherits_z_depth: true,
             scene2d: None,
-            in_point: None,
-            out_point: None,
+            active_spans: Vec::new(),
         }
     }
 }
@@ -561,7 +559,7 @@ impl Sprite3d {
             osb_layer: self.node.layer,
             additive: self.additive,
             flip_h: false,
-            range: (None, None),
+            activity: Activity::Always,
         }
     }
 
@@ -722,7 +720,7 @@ impl Object3d for Line3d {
             osb_layer: self.node.layer,
             additive: false,
             flip_h: false,
-            range: (None, None),
+            activity: Activity::Always,
         });
     }
 
@@ -830,7 +828,7 @@ impl Object3d for Line3dEx {
             osb_layer: self.node.layer,
             additive: false,
             flip_h,
-            range: (None, None),
+            activity: Activity::Always,
         };
         out.push(meta(self.body_path.clone(), false));
         if let Some(edge) = &self.edge_path {
@@ -1025,7 +1023,7 @@ impl Object3d for Triangle3d {
                 osb_layer: self.node.layer,
                 additive: false,
                 flip_h,
-                range: (None, None),
+                activity: Activity::Always,
             });
         }
     }
@@ -1125,7 +1123,7 @@ impl Object3d for Mesh3d {
                     osb_layer: self.node.layer,
                     additive: false,
                     flip_h: index == 1,
-                    range: (None, None),
+                    activity: Activity::Always,
                 });
             }
         }

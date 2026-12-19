@@ -327,8 +327,7 @@ fn configure_stored(
                 .map_err(|error| error.to_string())?;
         if let Some(handle) = backing_sprite(runtime, id) {
             let sprite = runtime.storyboard.sprite_mut(handle);
-            sprite.in_point = configured.in_point;
-            sprite.out_point = configured.out_point;
+            sprite.active_spans = configured.active_spans.clone();
             sprite.name = configured.name.clone().unwrap_or_default();
         }
         let stored = stored2d(runtime, id).ok_or("unknown object id")?;
@@ -1069,7 +1068,11 @@ pub(super) fn output_storyboard<'a>(
         .iter()
         .filter(|object| object.sprite.is_none())
         .collect();
-    if plain && baked2d.is_empty() && runtime.layer_nodes3d.is_empty() && !has_points(runtime) {
+    if plain
+        && baked2d.is_empty()
+        && runtime.layer_nodes3d.is_empty()
+        && !runtime.storyboard.has_active_spans()
+    {
         return Ok(Cow::Borrowed(&runtime.storyboard));
     }
     let sampling = crate::generate::bake_sampling(&runtime.sampling, options);
@@ -1176,8 +1179,7 @@ pub(super) fn apply_generate(
     let layer_range = |runtime: &OsbTKRuntime, layer: usize| {
         let group = runtime.storyboard.group(RuntimeLayerHandle(layer));
         (
-            group.in_point,
-            group.out_point,
+            osb_runtime::storyboarding::Activity::of(&group.active_spans),
             group.identifier().to_string(),
         )
     };
@@ -1198,7 +1200,7 @@ pub(super) fn apply_generate(
             kept2d.push(object);
             continue;
         }
-        let (in_point, out_point, identifier) = layer_range(runtime, object.layer);
+        let (activity, identifier) = layer_range(runtime, object.layer);
         let Some(node) = runtime.generator_nodes2d.get(object.index) else {
             continue;
         };
@@ -1208,7 +1210,7 @@ pub(super) fn apply_generate(
         let Some(mut node) = crate::generate::filter_node(node, options)? else {
             continue;
         };
-        crate::apply::apply_node2d(&mut node, &context, (in_point, out_point));
+        crate::apply::apply_node2d(&mut node, &context, &activity);
         runtime.generator_nodes2d[object.index] = node;
         kept2d.push(object);
     }
@@ -1217,7 +1219,7 @@ pub(super) fn apply_generate(
     let objects3d = std::mem::take(&mut runtime.layer_nodes3d);
     let mut kept3d = Vec::with_capacity(objects3d.len());
     for object in objects3d {
-        let (in_point, out_point, identifier) = layer_range(runtime, object.layer);
+        let (activity, identifier) = layer_range(runtime, object.layer);
         let Some(node) = runtime.generator_nodes3d.get(object.index) else {
             continue;
         };
@@ -1227,7 +1229,7 @@ pub(super) fn apply_generate(
         let Some(mut node) = crate::generate::filter_node(node, options)? else {
             continue;
         };
-        crate::apply::apply_node3d(&mut node, &context, (in_point, out_point));
+        crate::apply::apply_node3d(&mut node, &context, &activity);
         runtime.generator_nodes3d[object.index] = node;
         kept3d.push(object);
     }
@@ -1259,8 +1261,7 @@ pub(super) fn apply_generate(
         };
         mirror_sprite_commands(runtime, id, handle);
         if let Some(node) = stored2d(runtime, id) {
-            node.in_point = None;
-            node.out_point = None;
+            node.active_spans.clear();
         }
     }
     Ok(())
@@ -1269,22 +1270,6 @@ pub(super) fn apply_generate(
 /// A baked layer object waiting to be written: its layer, slot, creation order,
 /// object id and sprites.
 type PendingObject = (usize, usize, usize, Option<u64>, Vec<OsbSprite>);
-
-/// Whether any sprite, sample or layer has an in or out point.
-fn has_points(runtime: &OsbTKRuntime) -> bool {
-    runtime.storyboard.layers().any(|layer| {
-        layer.in_point.is_some()
-            || layer.out_point.is_some()
-            || layer
-                .sprites()
-                .iter()
-                .any(|sprite| sprite.in_point.is_some() || sprite.out_point.is_some())
-            || layer
-                .samples()
-                .iter()
-                .any(|sample| sample.in_point.is_some() || sample.out_point.is_some())
-    })
-}
 
 /// A baked storyboard's sprites, ordered by start time.
 fn baked_sprites(baked: &Storyboard) -> Vec<OsbSprite> {

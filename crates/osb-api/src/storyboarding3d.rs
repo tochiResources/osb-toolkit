@@ -6,6 +6,7 @@ use utoipa::ToSchema;
 
 use crate::enums::OsbLayer;
 use crate::math::{Color4, Vector2, Vector3};
+use crate::model::ActiveSpan;
 use crate::object3d::LegacyAxis;
 use crate::storyboard::{StoryboardLayer, StoryboardSprite};
 use crate::storyboarding2d::{Scene2d, Timeline};
@@ -249,14 +250,12 @@ pub struct Node3d {
     /// Whether this object draws below its parent sprite.
     #[serde(default)]
     pub draw_below_parent: Option<bool>,
-    /// The in point (ms): the object's sprites start exactly there, like an After
+    /// The in/out point pairs the object is active in: its sprites start and
+    /// end exactly at each resolved span, one sprite per span, like an After
     /// Effects layer (commands are clipped and the state there is held).
-    /// Children inherit it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms): the object's sprites end exactly there.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    /// Children inherit them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub active_spans: Vec<ActiveSpan>,
     /// Whether this object's children inherit its osu! layer.
     #[serde(default)]
     pub children_inherit_layer: Option<bool>,

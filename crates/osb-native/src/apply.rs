@@ -6,6 +6,7 @@ use osb_api::storyboarding2d::{Channel2d, ChannelKeyframe, Node2d, Transform2d};
 use osb_api::storyboarding3d::{Keyframe1, Keyframe2, Keyframe3, Keyframe4, Node3d};
 use osb_api::{CommandSampling, GenerateOptions, OsbEasing, StoryboardCommandKind};
 use osb_runtime::animations::{intensity_time, Keyframe, KeyframedValue};
+use osb_runtime::storyboarding::{ActiveSpan, Activity};
 
 use StoryboardCommandKind as Kind;
 
@@ -384,26 +385,25 @@ impl Channels {
     }
 }
 
-fn shift_points(in_point: &mut Option<f64>, out_point: &mut Option<f64>, delta: f64) {
+/// Shifts every point of `spans` by `delta`.
+fn shift_spans(spans: &mut [ActiveSpan], delta: f64) {
     if delta != 0.0 {
-        *in_point = in_point.map(|time| time + delta);
-        *out_point = out_point.map(|time| time + delta);
+        for span in spans {
+            span.in_point = span.in_point.map(|time| time + delta);
+            span.out_point = span.out_point.map(|time| time + delta);
+        }
     }
 }
 
-fn intersect(
-    outer: (Option<f64>, Option<f64>),
-    inner: (Option<f64>, Option<f64>),
-) -> (Option<f64>, Option<f64>) {
-    let start = match (outer.0, inner.0) {
-        (Some(a), Some(b)) => Some(a.max(b)),
-        (a, b) => a.or(b),
-    };
-    let end = match (outer.1, inner.1) {
-        (Some(a), Some(b)) => Some(a.min(b)),
-        (a, b) => a.or(b),
-    };
-    (start, end)
+/// Shifts every span of an activity by `delta`.
+fn shift_activity(activity: Activity, delta: f64) -> Activity {
+    match activity {
+        Activity::Spans(mut spans) => {
+            shift_spans(&mut spans, delta);
+            Activity::Spans(spans)
+        }
+        always => always,
+    }
 }
 
 // -- 2D ----------------------------------------------------------------------
@@ -442,12 +442,11 @@ fn into_channel(channel: &mut Option<Channel2d>, keys: Vec<Key>) {
 }
 
 /// Applies the post-process to a stored 2D object and its children.
-pub(crate) fn apply_node2d(
-    node: &mut Node2d,
-    context: &ApplyContext,
-    range: (Option<f64>, Option<f64>),
-) {
-    let range = intersect(range, (node.in_point, node.out_point));
+pub(crate) fn apply_node2d(node: &mut Node2d, context: &ApplyContext, activity: &Activity) {
+    // Keyframes are clipped to the hull of the active spans; the spans stay on
+    // the node (shifted with it), so the gaps between them are cut at output.
+    let activity = activity.within(&node.active_spans);
+    let range = activity.hull();
     let transform = node.transform.get_or_insert_with(Transform2d::default);
     let mut channels = Channels(vec![
         (ChannelKind::Position, from_channel(&transform.position)),
@@ -472,13 +471,10 @@ pub(crate) fn apply_node2d(
     if node.transform.as_ref() == Some(&Transform2d::default()) {
         node.transform = None;
     }
-    shift_points(&mut node.in_point, &mut node.out_point, shifted);
-    let range = (
-        range.0.map(|time| time + shifted),
-        range.1.map(|time| time + shifted),
-    );
+    shift_spans(&mut node.active_spans, shifted);
+    let activity = shift_activity(activity, shifted);
     for child in node.children.iter_mut() {
-        apply_node2d(child, context, range);
+        apply_node2d(child, context, &activity);
     }
 }
 
@@ -620,12 +616,11 @@ pub(crate) fn apply_ae_project(
     }
 }
 
-pub(crate) fn apply_node3d(
-    node: &mut Node3d,
-    context: &ApplyContext,
-    range: (Option<f64>, Option<f64>),
-) {
-    let range = intersect(range, (node.in_point, node.out_point));
+pub(crate) fn apply_node3d(node: &mut Node3d, context: &ApplyContext, activity: &Activity) {
+    // Keyframes are clipped to the hull of the active spans; the spans stay on
+    // the node (shifted with it), so the gaps between them are cut at output.
+    let activity = activity.within(&node.active_spans);
+    let range = activity.hull();
     let mut channels = Channels(vec![
         (ChannelKind::Position, keys3(&node.position)),
         (ChannelKind::Scale, keys3(&node.scale)),
@@ -702,13 +697,10 @@ pub(crate) fn apply_node3d(
     node.opacity = to1(next());
     node.pivot = to3(next());
     node.z_depth = to1(next());
-    shift_points(&mut node.in_point, &mut node.out_point, shifted);
-    let range = (
-        range.0.map(|time| time + shifted),
-        range.1.map(|time| time + shifted),
-    );
+    shift_spans(&mut node.active_spans, shifted);
+    let activity = shift_activity(activity, shifted);
     for child in node.children.iter_mut() {
-        apply_node3d(child, context, range);
+        apply_node3d(child, context, &activity);
     }
 }
 

@@ -9,6 +9,7 @@ pub mod mask;
 pub mod origin;
 mod runtime;
 mod scene;
+pub mod spans;
 mod sprite;
 mod types;
 
@@ -33,6 +34,7 @@ pub use scene::{
     ResolvedSprite2d, Scene2d, Scene2dOptions, SceneGraph2d, Sprite2d, TransformTimeline2d,
     Triangle2d,
 };
+pub use spans::{ActiveSpan, Activity};
 pub use sprite::{AnimationMeta, Loop, OsbSprite, Trigger};
 pub use types::{
     LayerHandle, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, SampleHandle, SpriteHandle,

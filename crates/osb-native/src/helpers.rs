@@ -1179,8 +1179,10 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
     node.inherits_opacity = bool_field(value, "inheritsOpacity", true);
     node.inherits_color = bool_field(value, "inheritsColor", true);
     node.inherits_transform = bool_field(value, "inheritsTransform", true);
-    node.in_point = value.get("inPoint").and_then(Value::as_f64);
-    node.out_point = value.get("outPoint").and_then(Value::as_f64);
+    if let Some(spans) = value.get("activeSpans").filter(|value| !value.is_null()) {
+        node.active_spans = serde_json::from_value(spans.clone())
+            .map_err(|error| format!("invalid `activeSpans`: {error}"))?;
+    }
     if let Some(children) = value.get("children").filter(|value| !value.is_null()) {
         let children = children
             .as_array()

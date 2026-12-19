@@ -13,7 +13,7 @@ use utoipa::ToSchema;
 
 use crate::enums::{EasingValue, OsbLayer, OsbOrigin};
 use crate::math::{Color4, Quaternion, Vector2, Vector3, Vector4};
-use crate::model::AnimationMeta;
+use crate::model::{ActiveSpan, AnimationMeta};
 use crate::storyboarding2d::{Channel2d, Node2d, Node2dChild, Scene2d, TransformTimeline2d};
 use crate::storyboarding3d::{
     BakeOptions, Camera3dKind, Keyframe1, Keyframe3, MeshFace, Node3d, Node3dChild, Scene3d,
@@ -1297,13 +1297,12 @@ pub struct Object2dConfiguration {
     /// The active level-of-detail level.
     #[serde(default)]
     pub lod_level: Option<usize>,
-    /// The in point (ms): sprites start exactly there, like an After Effects
-    /// layer. Children inherit it.
+    /// The in/out point pairs the object is active in, replacing the current
+    /// ones (an empty list clears them): its sprites start and end exactly at
+    /// each resolved span, one sprite per span, like an After Effects layer.
+    /// Children inherit them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<ActiveSpan>>,
 }
 
 /// Set a 2D object's static configuration and return its information.
@@ -1362,13 +1361,12 @@ pub struct Object3dConfiguration {
     /// The active level-of-detail level.
     #[serde(default)]
     pub lod_level: Option<usize>,
-    /// The in point (ms): sprites start exactly there, like an After Effects
-    /// layer. Children inherit it.
+    /// The in/out point pairs the object is active in, replacing the current
+    /// ones (an empty list clears them): its sprites start and end exactly at
+    /// each resolved span, one sprite per span, like an After Effects layer.
+    /// Children inherit them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub in_point: Option<f64>,
-    /// The out point (ms): sprites end exactly there. Children inherit it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub out_point: Option<f64>,
+    pub active_spans: Option<Vec<ActiveSpan>>,
 }
 
 /// Set a 3D object's static configuration and return its information.

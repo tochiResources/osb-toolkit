@@ -224,7 +224,9 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
     if let (Some(&first), Some(&last)) = (times.first(), times.last()) {
         let bounds: Vec<f64> = meta
             .iter()
-            .flat_map(|leaf| [leaf.range.0, leaf.range.1])
+            .filter_map(|leaf| leaf.activity.spans())
+            .flatten()
+            .flat_map(|span| [span.in_point, span.out_point])
             .flatten()
             .filter(|time| *time > first && *time < last)
             .collect();
@@ -244,57 +246,68 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
 
     let mut sprites = Vec::with_capacity(meta.len());
     for (index, leaf) in meta.iter().enumerate() {
-        let mut position = KeyframedValue::new();
-        let mut scale = KeyframedValue::new();
-        let mut rotation = KeyframedValue::new();
-        let mut opacity = KeyframedValue::new();
-        let mut color = KeyframedValue::new();
-        let mut depth_sum = 0.0;
-        let mut z_depth_sum = 0.0;
-        let (low, high) = (
-            leaf.range.0.unwrap_or(f64::NEG_INFINITY),
-            leaf.range.1.unwrap_or(f64::INFINITY),
-        );
-        let mut samples = 0usize;
-        for (time_index, &time) in times.iter().enumerate() {
-            if time < low - 1e-9 || time > high + 1e-9 {
+        // One sprite per active span (the whole range when always active).
+        let spans: Vec<(f64, f64)> = match leaf.activity.spans() {
+            None => vec![(f64::NEG_INFINITY, f64::INFINITY)],
+            Some(spans) => spans
+                .iter()
+                .map(|span| {
+                    (
+                        span.in_point.unwrap_or(f64::NEG_INFINITY),
+                        span.out_point.unwrap_or(f64::INFINITY),
+                    )
+                })
+                .collect(),
+        };
+        for (low, high) in spans {
+            let mut position = KeyframedValue::new();
+            let mut scale = KeyframedValue::new();
+            let mut rotation = KeyframedValue::new();
+            let mut opacity = KeyframedValue::new();
+            let mut color = KeyframedValue::new();
+            let mut depth_sum = 0.0;
+            let mut z_depth_sum = 0.0;
+            let mut samples = 0usize;
+            for (time_index, &time) in times.iter().enumerate() {
+                if time < low - 1e-9 || time > high + 1e-9 {
+                    continue;
+                }
+                samples += 1;
+                let state = frames[time_index][index];
+                position.add(time, state.position);
+                scale.add(time, state.scale);
+                rotation.add(time, state.rotation);
+                opacity.add(time, state.opacity);
+                color.add(time, state.color);
+                depth_sum += state.depth;
+                z_depth_sum += state.z_depth;
+            }
+            if samples == 0 {
                 continue;
             }
-            samples += 1;
-            let state = frames[time_index][index];
-            position.add(time, state.position);
-            scale.add(time, state.scale);
-            rotation.add(time, state.rotation);
-            opacity.add(time, state.opacity);
-            color.add(time, state.color);
-            depth_sum += state.depth;
-            z_depth_sum += state.z_depth;
+            options.reducers().reduce(
+                &mut position,
+                &mut scale,
+                &mut rotation,
+                &mut opacity,
+                &mut color,
+            );
+            sprites.push(BakedSprite {
+                sprite_path: leaf.sprite_path.clone(),
+                origin: leaf.origin,
+                osb_layer: leaf.osb_layer,
+                additive: leaf.additive,
+                flip_h: leaf.flip_h,
+                depth: depth_sum / samples as f64,
+                z_depth: z_depth_sum / samples as f64,
+                layer: 0,
+                position,
+                scale,
+                rotation,
+                opacity,
+                color,
+            });
         }
-        if samples == 0 {
-            continue;
-        }
-        options.reducers().reduce(
-            &mut position,
-            &mut scale,
-            &mut rotation,
-            &mut opacity,
-            &mut color,
-        );
-        sprites.push(BakedSprite {
-            sprite_path: leaf.sprite_path.clone(),
-            origin: leaf.origin,
-            osb_layer: leaf.osb_layer,
-            additive: leaf.additive,
-            flip_h: leaf.flip_h,
-            depth: depth_sum / samples as f64,
-            z_depth: z_depth_sum / samples as f64,
-            layer: 0,
-            position,
-            scale,
-            rotation,
-            opacity,
-            color,
-        });
     }
 
     assign_layers(&mut sprites, options);
@@ -483,19 +496,9 @@ fn collect_leaves(object: &dyn Object3d, inherited: Option<OsbLayer>, out: &mut 
     let first = out.len();
     collect_object_leaves(object, inherited, out);
     let node = object.base_node();
-    if node.in_point.is_some() || node.out_point.is_some() {
+    if !node.active_spans.is_empty() {
         for leaf in &mut out[first..] {
-            let (start, end) = leaf.range;
-            leaf.range = (
-                match (start, node.in_point) {
-                    (Some(a), Some(b)) => Some(a.max(b)),
-                    (a, b) => a.or(b),
-                },
-                match (end, node.out_point) {
-                    (Some(a), Some(b)) => Some(a.min(b)),
-                    (a, b) => a.or(b),
-                },
-            );
+            leaf.activity = leaf.activity.within(&node.active_spans);
         }
     }
 }

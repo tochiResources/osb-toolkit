@@ -644,10 +644,16 @@ kept as sampled, which preserves imported keyframes (for example from After
 Effects) at a layer's edges. `Generator.configureSampling*` sets the
 generator's own sampling; `Generator.sampling` reads it.
 
-**In/out points.** Sprites, animations, samples, layers and nodes have nullable
-`inPoint`/`outPoint` values, set with their `configure` operations (unset
-resolves to the command set's lifecycle). Generation keeps commands inside the
-range, cutting them the way texture swaps do so motion stays continuous.
+**Active spans (in/out points).** Sprites, animations, samples, layers and
+nodes take any number of `activeSpans`, in/out point pairs set with their
+`configure` operations. Either point of a pair is nullable: an open in point
+starts at the object's first command and an open out point ends at its last; no
+pairs means active for the whole command set. Pairs are resolved into ordered,
+merged timespans and intersected with the parents' (a sprite in a layer is
+active only where both are). Generation writes one sprite per span, keeping the
+commands inside it and cutting them at its edges so motion stays continuous.
+Texture swaps (`switchTexture`) are spans too: the old texture is active until
+the cut and the new one from it.
 
 **Generate options.** `Generator.createGenerateOptions` combines a time step,
 a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,
@@ -661,7 +667,7 @@ const storyboard = await createStoryboard(async generator => {
   const layer = await generator.getLayer2d('Foreground');
   const text = await layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
   await text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
-  await text.configure({ inPoint: 250 });
+  await text.configure({ activeSpans: [{ inPoint: 250 }] });
 
   const options = await generator.createGenerateOptions({
     sampling: { move: await generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
