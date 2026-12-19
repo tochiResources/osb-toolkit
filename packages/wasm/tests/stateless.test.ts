@@ -100,8 +100,8 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
     };
     expect(scripts.files.map(file => file.path)).toEqual([
       'OsbScript.cs',
-      'OsbScriptSource.cs',
-      'compositions/Main.cs',
+      'scriptslibrary/OsbScriptSource.cs',
+      'scriptslibrary/compositions/Main.cs',
     ]);
 
     const bakes = Stateless.Render.planBakes({ project }) as { bakeCount: number };
