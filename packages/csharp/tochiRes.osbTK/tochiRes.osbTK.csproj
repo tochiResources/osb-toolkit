@@ -5,7 +5,7 @@
     <RootNamespace>tochiRes.osbTK</RootNamespace>
     <AssemblyName>tochiRes.osbTK</AssemblyName>
     <PackageId>tochiRes.osbTK</PackageId>
-    <Version>0.16.1</Version>
+    <Version>0.16.2</Version>
     <Description>Typed SDK over the osbTK native engine (section 5.13, M21/M22). Models and clients are generated from the OpenAPI contract in crates/osb-api; the transport calls the native bridge.</Description>
     <Authors>T0chi</Authors>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>

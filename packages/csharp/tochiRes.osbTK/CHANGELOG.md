@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.16.1 (December 2026)
+## 0.16.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Styles</summary>
+
+#### Rust
+- Reformat `factory_request!` calls with rustfmt 1.11 ([#b4a8b65](https://github.com/tochiResources/osb-toolkit/commit/b4a8b65) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.16.1 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -18,8 +31,6 @@
 - Bump `serde`, `serde_json`, `flate2` and `serde_with` ([#57781fe](https://github.com/tochiResources/osb-toolkit/commit/57781fe) by [dependabot[bot]](https://github.com/apps/dependabot))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.16.0 (December 2026)

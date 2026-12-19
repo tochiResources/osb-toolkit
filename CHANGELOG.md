@@ -1,8 +1,31 @@
 # Changelog
 
-## 0.16.1 (December 2026)
+## 0.16.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Styles</summary>
+
+#### Rust
+- Reformat `factory_request!` calls with rustfmt 1.11 ([#b4a8b65](https://github.com/tochiResources/osb-toolkit/commit/b4a8b65) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+- List text and binary file types in `.gitattributes` with LF line endings ([#5c2b975](https://github.com/tochiResources/osb-toolkit/commit/5c2b975) by [T0chi](https://github.com/T0chi))
+
+#### Ci
+- Allow the `deps-dev` commit scope Dependabot uses ([#c407185](https://github.com/tochiResources/osb-toolkit/commit/c407185) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.16.1 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -33,9 +56,6 @@
 - `@tochii/osb-toolkit`
   - `@commitlint/cli` `^21.2.2` → `^21.3.0`
   - `@commitlint/config-conventional` `^21.2.2` → `^21.3.0`
-
-<!-- release:end -->
-
 
 ## 0.16.0 (December 2026)
 

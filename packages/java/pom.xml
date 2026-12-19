@@ -6,7 +6,7 @@
 
     <groupId>moe.tochi</groupId>
     <artifactId>osbtk-sdk</artifactId>
-    <version>0.16.1</version>
+    <version>0.16.2</version>
     <packaging>jar</packaging>
 
     <name>osbtk-sdk</name>
