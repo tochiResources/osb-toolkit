@@ -92,6 +92,13 @@ yarn sdk:publish --dry-run    # preview publishing changed SDK versions
 yarn w:docs dev        # run the documentation site
 ```
 
+The Rust build caches grow quickly. `yarn build`, `yarn test` and the other
+Rust-building scripts first run `yarn clean:partial`, which keeps `target/` under
+2 GB (`--max-mb <n>` or `OSBTK_RUST_CACHE_MAX_MB` changes the budget). It drops the
+incremental caches first, then whole build directories, least recently used
+first. `yarn clean:rust` flushes the Rust caches, and `yarn clean` removes every
+build output.
+
 ## License
 
 MIT. See [LICENSE](/LICENSE).

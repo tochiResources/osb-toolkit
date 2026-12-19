@@ -180,7 +180,7 @@ export default defineConfig({
                                 { run: 'yarn typecheck' },
                                 { run: 'yarn lint' },
                                 { run: 'yarn test' },
-                                { run: 'yarn clean:rust:if-large' },
+                                { run: 'yarn clean:partial' },
                                 { run: 'tsx scripts/cargo.ts test --workspace' },
                                 { run: 'yarn build:native' },
                                 { run: 'yarn test:csharp' },
