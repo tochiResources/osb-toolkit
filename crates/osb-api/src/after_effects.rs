@@ -5,7 +5,7 @@ use utoipa::ToSchema;
 
 pub use osb_runtime::after_effects::{
     AeChannel, AeCompositionRow, AeItem, AeItemKind, AeKeyframe, AeKeyframeRow, AeLayer,
-    AeLayerRow, AeLayerType, AeLiveSnapshot, AeProject,
+    AeLayerRow, AeLayerType, AeLiveSnapshot, AeParseOptions, AeProject, AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.
@@ -18,6 +18,9 @@ pub struct AeParseAepRequest {
     /// The `.aep` file bytes.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bytes: Vec<u8>,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<AeParseOptions>,
 }
 
 /// `AfterEffects.parseLive`: the live-extraction rows of a project database.
@@ -26,6 +29,9 @@ pub struct AeParseAepRequest {
 pub struct AeParseLiveRequest {
     /// The rows (from `Project.snapshotAe` or a live extraction).
     pub snapshot: AeLiveSnapshot,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<AeParseOptions>,
 }
 
 /// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
@@ -38,4 +44,7 @@ pub struct AeParseAepxRequest {
     /// The `.aepx` document text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
+    /// How keyframes are parsed (custom easing intensity, ...).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<AeParseOptions>,
 }

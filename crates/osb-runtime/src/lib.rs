@@ -11,6 +11,7 @@ pub mod after_effects;
 pub mod animations;
 pub mod assets;
 pub mod audio;
+pub mod command_reduce;
 pub mod common;
 pub mod context;
 pub mod diagnostics;

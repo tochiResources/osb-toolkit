@@ -97,8 +97,10 @@ pub use object3d::{
 };
 pub use optimize::{
     ExportOsbRequest, ExportSettings, ExportStoryboardRequest, InjectOsuEventsRequest,
-    OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
-    OptimizeResult, OptimizeStats, OptimizeStoryboardRequest,
+    KeyframeSampling, KeyframesResult, OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult,
+    OptimizeOsuStats, OptimizeReduceCommandsRequest, OptimizeReduceCommandsResult,
+    OptimizeReduceKeyframesRequest, OptimizeRequest, OptimizeResult,
+    OptimizeSmoothKeyframesRequest, OptimizeStats, OptimizeStoryboardRequest,
 };
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{

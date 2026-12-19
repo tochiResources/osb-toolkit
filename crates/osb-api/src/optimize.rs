@@ -182,3 +182,106 @@ pub struct OptimizeOsuResult {
     /// The effect of the pass.
     pub stats: OptimizeOsuStats,
 }
+
+/// How a keyframe list is reduced (every field optional).
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct KeyframeSampling {
+    /// The reduction algorithm (default `DouglasPeucker`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<crate::sampling::SamplingAlgorithm>,
+    /// The largest error a reduced segment may have, in the values' units
+    /// (default `0.01`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// Drop samples closer than this many milliseconds first (default: keep all).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places kept values are rounded to (default `3`; `7` or more skips rounding).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<u32>,
+    /// Milliseconds from the first keyframe kept as sampled (default `0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds before the last keyframe kept as sampled (default `0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// Jitter smoothing applied before reducing (default: off).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<crate::sampling::MotionSmoothing>,
+}
+
+impl KeyframeSampling {
+    /// The runtime channel sampling, with the defaults filled in.
+    pub fn to_runtime(&self) -> osb_runtime::animations::ChannelSampling {
+        osb_runtime::animations::ChannelSampling {
+            algorithm: self.algorithm.unwrap_or_default(),
+            tolerance: self.tolerance.unwrap_or(0.01).max(0.0),
+            time_step: self.time_step,
+            decimals: self.decimals.unwrap_or(3),
+            start_threshold: self.start_threshold.unwrap_or(0.0).max(0.0),
+            end_threshold: self.end_threshold.unwrap_or(0.0).max(0.0),
+            smoothing: self.smoothing,
+        }
+    }
+}
+
+/// `Optimize.reduceKeyframes`: simplify a keyframe list on its own.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeReduceKeyframesRequest {
+    /// The keyframes (any number of value components).
+    pub keyframes: Vec<crate::storyboarding2d::ChannelKeyframe>,
+    /// How they are reduced.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<KeyframeSampling>,
+}
+
+/// `Optimize.smoothKeyframes`: remove jitter from a keyframe list without
+/// reducing it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeSmoothKeyframesRequest {
+    /// The keyframes (any number of value components).
+    pub keyframes: Vec<crate::storyboarding2d::ChannelKeyframe>,
+    /// The One Euro filter settings (defaults when absent).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<crate::sampling::MotionSmoothing>,
+}
+
+/// The processed keyframes.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct KeyframesResult {
+    /// The keyframes.
+    pub keyframes: Vec<crate::storyboarding2d::ChannelKeyframe>,
+}
+
+/// `Optimize.reduceCommands`: resample and simplify an existing storyboard's
+/// commands with the generate sampling (per kind; loops and triggers kept).
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeReduceCommandsRequest {
+    /// The storyboard model.
+    pub storyboard: Storyboard,
+    /// The per-kind sampling (the generate defaults when absent).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<crate::sampling::CommandSampling>,
+    /// The sample step in milliseconds when the sampling sets none (default `16`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+}
+
+/// The reduced storyboard plus what changed.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct OptimizeReduceCommandsResult {
+    /// The storyboard with reduced commands.
+    pub storyboard: Storyboard,
+    /// Commands before.
+    pub commands_before: usize,
+    /// Commands after.
+    pub commands_after: usize,
+    /// Sprite command kinds that were reduced.
+    pub channels_reduced: usize,
+}

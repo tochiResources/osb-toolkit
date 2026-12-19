@@ -951,7 +951,7 @@ fn sorted_sprite_commands(sprite: &OsbSprite) -> Vec<(CommandType, Command)> {
     commands
 }
 
-pub(crate) fn sprite_kind_value_at(
+pub fn sprite_kind_value_at(
     commands: &HashMap<CommandType, Vec<Command>>,
     kind: CommandType,
     time: f64,

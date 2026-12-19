@@ -237,6 +237,26 @@ pub struct AeItem {
     pub layers: Vec<AeLayer>,
 }
 
+/// The default intensity of After Effects custom (bezier) easings. AeBrew
+/// warps them with an exponent of `2 × 2.3`; this is the same exponent in
+/// [`CubicBezierEasing::intensity`] units, which matches After Effects'
+/// speed/influence curves closely.
+pub const AE_EASING_INTENSITY: f64 = 4.6;
+
+/// How After Effects keyframes are turned into toolkit keyframes.
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeParseOptions {
+    /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by
+    /// default. `1` keeps the plain bezier curve.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub easing_intensity: Option<f64>,
+    /// Whether segments keep their exact After Effects curve (`true` by
+    /// default); `false` uses the named easing instead (linear when none).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub custom_easing: Option<bool>,
+}
+
 /// An After Effects project in storyboard units.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -402,9 +422,33 @@ pub struct AeLiveSnapshot {
 }
 
 impl AeProject {
+    /// Applies the parse options to every keyframe's custom easing.
+    fn with_options(mut self, options: &AeParseOptions) -> Self {
+        let intensity = options.easing_intensity.unwrap_or(AE_EASING_INTENSITY);
+        let custom = options.custom_easing.unwrap_or(true);
+        for item in &mut self.items {
+            for layer in &mut item.layers {
+                for channel in &mut layer.channels {
+                    for key in &mut channel.keyframes {
+                        if !custom {
+                            key.bezier = None;
+                        } else if let Some(bezier) = &mut key.bezier {
+                            bezier.intensity = intensity;
+                        }
+                    }
+                }
+            }
+        }
+        self
+    }
+
     /// Build a project from live extraction rows. The rows are already in
     /// storyboard units; layers keep their row order, grouped by composition.
-    pub fn from_live(snapshot: &AeLiveSnapshot) -> Self {
+    pub fn from_live(snapshot: &AeLiveSnapshot, options: &AeParseOptions) -> Self {
+        Self::live_rows(snapshot).with_options(options)
+    }
+
+    fn live_rows(snapshot: &AeLiveSnapshot) -> Self {
         let mut items: Vec<AeItem> = snapshot
             .compositions
             .iter()
@@ -548,7 +592,11 @@ impl Field {
 
 impl AeProject {
     /// Normalize a statically parsed `.aep`/`.aepx` project.
-    pub fn from_parsed(project: &osb_ae::Project) -> Self {
+    pub fn from_parsed(project: &osb_ae::Project, options: &AeParseOptions) -> Self {
+        Self::parsed(project).with_options(options)
+    }
+
+    fn parsed(project: &osb_ae::Project) -> Self {
         let mut items = Vec::new();
         let mut sources: HashMap<u32, (String, AeItemKind, bool)> = HashMap::new();
         collect_sources(&project.root_folder, &mut sources);
@@ -930,7 +978,24 @@ mod tests {
             ]
         }))
         .unwrap();
-        let project = AeProject::from_live(&snapshot);
+        let project = AeProject::from_live(&snapshot, &AeParseOptions::default());
+        let bezier = project.items[0].layers[0]
+            .channels
+            .iter()
+            .find_map(|channel| channel.keyframes.iter().find_map(|key| key.bezier))
+            .unwrap();
+        assert_eq!(bezier.intensity, AE_EASING_INTENSITY);
+        let plain = AeProject::from_live(
+            &snapshot,
+            &AeParseOptions {
+                custom_easing: Some(false),
+                ..AeParseOptions::default()
+            },
+        );
+        assert!(plain.items[0].layers[0]
+            .channels
+            .iter()
+            .all(|channel| channel.keyframes.iter().all(|key| key.bezier.is_none())));
         assert_eq!(project.items.len(), 2);
         let main = &project.items[0];
         assert_eq!(main.name, "Main");

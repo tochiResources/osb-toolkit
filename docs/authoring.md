@@ -285,6 +285,32 @@ With all options off it serializes the model to `.osb`; the same options as
 `optimizeOsb` apply (deduplication, merging, splitting, flattening loops and
 triggers, sprite de-duplication and ordering).
 
+**Sampling, simplification and smoothing on their own.** The reducers that
+generation uses are also `Optimize` operations:
+
+- `reduceKeyframes(keyframes, { sampling })` simplifies a keyframe list (any
+  number of value components) with `DouglasPeucker` (the default),
+  `Visvalingam`, `Optimal`, `EasingFit` or `Raw`, plus optional smoothing,
+  start/end thresholds and rounding. With no sampling it uses a `0.01`
+  tolerance and 3 decimals.
+- `smoothKeyframes(keyframes, { smoothing })` removes jitter with the zero-phase
+  One Euro filter and keeps every keyframe.
+- `reduceCommands(storyboard, { sampling, timeStep })` resamples an existing
+  storyboard's sprite commands per kind and simplifies them. A kind is only
+  replaced when the result has fewer commands. Without a sampling it uses the
+  generate defaults.
+
+```ts
+const { keyframes } = await client.optimize.reduceKeyframes(tracked, {
+  sampling: { algorithm: SamplingAlgorithm.Optimal, tolerance: 0.5, smoothing: {} },
+});
+const reduced = await client.optimize.reduceCommands(model);
+```
+
+Generation needs no sampling setup either. Every sampled kind defaults to
+Douglas-Peucker at a 16 ms step with 3 decimals, with a tolerance of 0.1 px for
+moves, 0.001 for scale, rotation and fade, and 0.002 for color.
+
 The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 `osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
 `client.parsing.parse_osb` / `client.optimize.optimize_osb` (Python),
@@ -654,6 +680,13 @@ active only where both are). Generation writes one sprite per span, keeping the
 commands inside it and cutting them at its edges so motion stays continuous.
 Texture swaps (`switchTexture`) are spans too: the old texture is active until
 the cut and the new one from it.
+
+**Easing intensity.** Easing intensities default to `1`, which leaves named
+easings and cubic-bezier curves unchanged. After Effects custom (bezier)
+easings are the exception. `AfterEffects.parseAep`, `parseAepx` and `parseLive`
+give them an intensity of `4.6` by default, the same curve AeBrew uses. Their
+`options` take `easingIntensity` to change it and `customEasing: false` to use
+the named easing (or linear) instead of the exact After Effects curve.
 
 **Generate options.** `Generator.createGenerateOptions` combines a time step,
 a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,

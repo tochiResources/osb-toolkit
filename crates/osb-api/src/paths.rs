@@ -2156,6 +2156,42 @@ pub(crate) fn optimize_osb() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Optimize.reduceKeyframes",
+    tag = "Optimize",
+    operation_id = "Optimize.reduceKeyframes",
+    description = "Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.",
+    request_body = crate::optimize::OptimizeReduceKeyframesRequest,
+    responses((status = 200, description = "The reduced keyframes", body = crate::optimize::KeyframesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn optimize_reduce_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Optimize.smoothKeyframes",
+    tag = "Optimize",
+    operation_id = "Optimize.smoothKeyframes",
+    description = "Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.",
+    request_body = crate::optimize::OptimizeSmoothKeyframesRequest,
+    responses((status = 200, description = "The smoothed keyframes", body = crate::optimize::KeyframesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn optimize_smooth_keyframes() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Optimize.reduceCommands",
+    tag = "Optimize",
+    operation_id = "Optimize.reduceCommands",
+    description = "Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.",
+    request_body = crate::optimize::OptimizeReduceCommandsRequest,
+    responses((status = 200, description = "The reduced storyboard and counts", body = crate::optimize::OptimizeReduceCommandsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn optimize_reduce_commands() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Optimize.optimizeStoryboard",
     tag = "Optimize",
     operation_id = "Optimize.optimizeStoryboard",

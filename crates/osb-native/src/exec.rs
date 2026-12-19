@@ -271,6 +271,9 @@ pub fn exec(request: &str) -> String {
         "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
+        "Optimize.reduceKeyframes" => reduce_keyframes_op(&value),
+        "Optimize.smoothKeyframes" => smooth_keyframes_op(&value),
+        "Optimize.reduceCommands" => reduce_commands_op(&value),
         "IO.exportOsb" => export_osb_op(&value),
         "IO.exportStoryboard" => export_storyboard_model_op(&value),
         "IO.injectOsuEvents" => inject_osu_events_op(&value),
@@ -1396,6 +1399,73 @@ fn optimize_storyboard_op(value: &Value) -> String {
     to_json(&OptimizeResult { osb, stats })
 }
 
+fn wire_keyframes(
+    keys: Vec<osb_api::storyboarding2d::ChannelKeyframe>,
+) -> Vec<osb_runtime::animations::Keyframe<Vec<f64>>> {
+    keys.into_iter()
+        .map(|key| osb_runtime::animations::Keyframe {
+            time: key.time,
+            value: key.value,
+            easing: key.easing.unwrap_or_default(),
+        })
+        .collect()
+}
+
+fn keyframes_result(keys: Vec<osb_runtime::animations::Keyframe<Vec<f64>>>) -> String {
+    let keyframes = keys
+        .into_iter()
+        .map(|key| osb_api::storyboarding2d::ChannelKeyframe {
+            time: key.time,
+            value: key.value,
+            easing: (key.easing != osb_api::OsbEasing::None).then_some(key.easing),
+        })
+        .collect();
+    to_json(&osb_api::KeyframesResult { keyframes })
+}
+
+fn reduce_keyframes_op(value: &Value) -> String {
+    let request: osb_api::OptimizeReduceKeyframesRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let sampling = request.sampling.unwrap_or_default().to_runtime();
+    keyframes_result(osb_runtime::command_reduce::reduce_keyframes(
+        wire_keyframes(request.keyframes),
+        &sampling,
+    ))
+}
+
+fn smooth_keyframes_op(value: &Value) -> String {
+    let request: osb_api::OptimizeSmoothKeyframesRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    keyframes_result(osb_runtime::command_reduce::smooth_keyframes(
+        wire_keyframes(request.keyframes),
+        &request.smoothing.unwrap_or_default(),
+    ))
+}
+
+fn reduce_commands_op(value: &Value) -> String {
+    let request: osb_api::OptimizeReduceCommandsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let sampling = request.sampling.unwrap_or_default();
+    let mut storyboard = request.storyboard.to_runtime();
+    let stats = osb_runtime::command_reduce::reduce_storyboard_commands(
+        &mut storyboard,
+        &sampling.to_runtime(request.time_step),
+        sampling.finest_time_step(request.time_step),
+    );
+    to_json(&osb_api::OptimizeReduceCommandsResult {
+        storyboard: osb_api::Storyboard::from(&storyboard),
+        commands_before: stats.commands_before,
+        commands_after: stats.commands_after,
+        channels_reduced: stats.channels_reduced,
+    })
+}
+
 fn export_osb_op(value: &Value) -> String {
     let request: ExportOsbRequest = match parse_request(value) {
         Ok(request) => request,
@@ -2504,5 +2574,53 @@ mod tests {
         .unwrap();
         assert_eq!(memory_read["value"], "in-memory");
         assert!(!std::path::Path::new(&memory_path).exists());
+    }
+
+    #[test]
+    fn optimize_reduces_keyframes_and_commands_standalone() {
+        let keys: Vec<Value> = (0..=10)
+            .map(|i| serde_json::json!({ "time": i * 10, "value": [i, i * 2] }))
+            .collect();
+        let reduced: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "Optimize.reduceKeyframes", "keyframes": keys }).to_string(),
+        ))
+        .unwrap();
+        assert_eq!(
+            reduced["keyframes"].as_array().unwrap().len(),
+            2,
+            "{reduced}"
+        );
+        let smoothed: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "Optimize.smoothKeyframes", "keyframes": keys }).to_string(),
+        ))
+        .unwrap();
+        assert_eq!(
+            smoothed["keyframes"].as_array().unwrap().len(),
+            11,
+            "{smoothed}"
+        );
+
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", osb_runtime::storyboarding::OsbOrigin::Centre);
+        for step in 0..10 {
+            let t = step as f64 * 100.0;
+            sprite.fade(
+                t,
+                t + 100.0,
+                t / 1000.0,
+                (t + 100.0) / 1000.0,
+                osb_runtime::animations::OsbEasing::None,
+            );
+        }
+        let model = osb_api::Storyboard::from(&storyboard);
+        let result: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "Optimize.reduceCommands", "storyboard": model })
+                .to_string(),
+        ))
+        .unwrap();
+        assert_eq!(result["commandsBefore"], 10, "{result}");
+        assert_eq!(result["commandsAfter"], 1, "{result}");
     }
 }

@@ -47,8 +47,9 @@ pub enum OsbEasing {
     InOutBounce = 34,
 }
 
-/// The default intensity used to warp cubic-bezier easing time values.
-pub const DEFAULT_CUBIC_BEZIER_INTENSITY: f64 = 2.0;
+/// The default intensity used to warp cubic-bezier easing time values (`1`
+/// leaves the curve's timing unchanged).
+pub const DEFAULT_CUBIC_BEZIER_INTENSITY: f64 = 1.0;
 /// The default intensity used by named easing wrappers (`1` leaves the named
 /// easing unchanged).
 pub const DEFAULT_NAMED_EASING_INTENSITY: f64 = 1.0;
@@ -93,7 +94,7 @@ pub struct CubicBezierEasing {
         default = "default_cubic_bezier_intensity",
         skip_serializing_if = "is_default_cubic_bezier_intensity"
     )]
-    #[schema(default = 2.0)]
+    #[schema(default = 1.0)]
     pub intensity: f64,
 }
 
@@ -459,7 +460,7 @@ mod tests {
         let array: CubicBezierEasing =
             serde_json::from_value(serde_json::json!([0.42, 0.0, 0.58, 1.0])).unwrap();
         assert_eq!(array, CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0));
-        assert_eq!(array.intensity, 2.0);
+        assert_eq!(array.intensity, 1.0);
         assert_eq!(array.apply(0.0), 0.0);
         assert_eq!(array.apply(1.0), 1.0);
         assert_eq!(array.apply(-1.0), 0.0);
@@ -478,7 +479,7 @@ mod tests {
         assert!((intensified.apply(0.25) - expected).abs() < 1e-9);
         assert!(
             (array.apply(0.25)
-                - CubicBezierEasing::with_intensity(0.42, 0.0, 0.58, 1.0, 2.0).apply(0.25))
+                - CubicBezierEasing::with_intensity(0.42, 0.0, 0.58, 1.0, 1.0).apply(0.25))
             .abs()
                 < 1e-9
         );
