@@ -32852,13 +32852,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the Go SDK (`github.com/tochiResources/osb-toolkit/packages/go` 0.15.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the Go SDK (`github.com/tochiResources/osb-toolkit/packages/go` 0.16.2). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK Go SDK",
-    "version": "0.15.0"
+    "version": "0.16.2"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -78427,7 +78427,7 @@
     "id": "go",
     "language": "Go",
     "package": "github.com/tochiResources/osb-toolkit/packages/go",
-    "version": "0.15.0",
+    "version": "0.16.2",
     "manifest": "packages/go/go.mod",
     "contractVersion": "0.15.0",
     "source": "packages/openapi/osbtk.openapi.json",

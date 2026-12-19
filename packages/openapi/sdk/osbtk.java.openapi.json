@@ -29985,13 +29985,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the Java SDK (`moe.tochi:osbtk-sdk` 0.15.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the Java SDK (`moe.tochi:osbtk-sdk` 0.16.2). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK Java SDK",
-    "version": "0.15.0"
+    "version": "0.16.2"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -94742,7 +94742,7 @@
     "id": "java",
     "language": "Java",
     "package": "moe.tochi:osbtk-sdk",
-    "version": "0.15.0",
+    "version": "0.16.2",
     "manifest": "packages/java/pom.xml",
     "contractVersion": "0.15.0",
     "source": "packages/openapi/osbtk.openapi.json",
