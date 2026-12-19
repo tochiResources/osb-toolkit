@@ -68,7 +68,6 @@ public:
             throw std::runtime_error("osbtk: cannot load " + path);
         }
         version_ = reinterpret_cast<VersionFn>(symbol("osbtk_version"));
-        bake3d_ = reinterpret_cast<CharFn>(symbol("osbtk_bake3d"));
         exec_ = reinterpret_cast<CharFn>(symbol("osbtk_exec"));
         string_free_ = reinterpret_cast<FreeFn>(symbol("osbtk_string_free"));
         runtime_new_ = reinterpret_cast<RuntimeNewFn>(symbol("osbtk_runtime_new"));
@@ -82,9 +81,6 @@ public:
 
     /// The runtime version string.
     std::string version() const { return take(version_()); }
-
-    /// Bakes a plain 3D input JSON into baked command-span JSON.
-    std::string bake3d(const std::string& input) const { return take(bake3d_(input.c_str())); }
 
     /// Runs a JSON request (`{"op": "..."}`) against the runtime.
     std::string exec(const std::string& request) const {
@@ -108,7 +104,6 @@ private:
 
     void* handle_ = nullptr;
     VersionFn version_ = nullptr;
-    CharFn bake3d_ = nullptr;
     CharFn exec_ = nullptr;
     FreeFn string_free_ = nullptr;
     RuntimeNewFn runtime_new_ = nullptr;

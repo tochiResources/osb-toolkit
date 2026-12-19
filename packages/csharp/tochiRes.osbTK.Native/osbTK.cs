@@ -11,14 +11,9 @@ public static class osb
     public static string Version() => NativeMethods.Version();
 
     /// <summary>
-    /// Bakes a plain 3D input (the shared <c>Bake3dInput</c> JSON shape) into
-    /// `.osb`-compatible command spans, as JSON.
-    /// </summary>
-    public static string Bake3d(string inputJson) => NativeMethods.Bake3d(inputJson);
-
-    /// <summary>
     /// Runs a JSON request (<c>{"op": "..."}</c>) against the whole runtime -
-    /// `parseOsu`, `parseOsb`, `fft`, `bake3d`, `version` - and returns JSON.
+    /// every operation, such as <c>Parsing.parseOsu</c> or
+    /// <c>Helpers.call</c> (<c>scene3d.bakeWorld</c> bakes a 3D world) - and returns JSON.
     /// </summary>
     public static string Exec(string requestJson) => NativeMethods.Exec(requestJson);
 }

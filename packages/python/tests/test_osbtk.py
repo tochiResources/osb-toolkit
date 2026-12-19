@@ -30,12 +30,14 @@ class osbTKTests(unittest.TestCase):
         cases = golden_corpus()["cases"]
         self.assertTrue(cases)
         for case in cases:
-            baked = osbtk.bake3d(json.dumps(case["input"]))
+            request = {"op": "Helpers.call", "name": "scene3d.bakeWorld", "input": {"world": case["input"]}}
+            baked = osbtk.exec(json.dumps(request))["value"]
+            sprites = [sprite for layer in baked["layers"] for sprite in layer["sprites"]]
             expect = case["expect"]
             if "spriteCount" in expect:
-                self.assertEqual(expect["spriteCount"], len(baked["sprites"]))
+                self.assertEqual(expect["spriteCount"], len(sprites))
             if "firstSpritePath" in expect:
-                self.assertEqual(expect["firstSpritePath"], baked["sprites"][0]["spritePath"])
+                self.assertEqual(expect["firstSpritePath"], sprites[0]["texturePath"])
 
     def test_parses_a_beatmap_summary(self) -> None:
         text = (

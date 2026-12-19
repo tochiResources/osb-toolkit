@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-__all__ = ["version", "bake3d", "exec", "parse_osu", "parse_osb", "fft", "Runtime"]
+__all__ = ["version", "exec", "parse_osu", "parse_osb", "fft", "Runtime"]
 
 
 def _library_names() -> list[str]:
@@ -86,8 +86,6 @@ def _load_library() -> ctypes.CDLL:
 
 _lib = _load_library()
 _lib.osbtk_version.restype = ctypes.c_void_p
-_lib.osbtk_bake3d.argtypes = [ctypes.c_char_p]
-_lib.osbtk_bake3d.restype = ctypes.c_void_p
 _lib.osbtk_exec.argtypes = [ctypes.c_char_p]
 _lib.osbtk_exec.restype = ctypes.c_void_p
 _lib.osbtk_string_free.argtypes = [ctypes.c_void_p]
@@ -110,11 +108,6 @@ def _take(pointer: int) -> str:
 def version() -> str:
     """The native runtime version string."""
     return _take(_lib.osbtk_version())
-
-
-def bake3d(input_json: str) -> dict[str, Any]:
-    """Bakes a plain 3D input JSON into baked command-span JSON."""
-    return json.loads(_take(_lib.osbtk_bake3d(input_json.encode("utf-8"))))
 
 
 def _with_filesystem(request_json: str) -> str:

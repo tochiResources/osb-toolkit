@@ -17,7 +17,6 @@ internal static unsafe class NativeMethods
     private static readonly string[] Profiles = ["release", "debug"];
 
     private static readonly delegate* unmanaged[Cdecl]<IntPtr> VersionFn;
-    private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> Bake3dFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> ExecFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> StringFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<double, double, IntPtr> RuntimeNewFn;
@@ -28,7 +27,6 @@ internal static unsafe class NativeMethods
     {
         IntPtr library = Load();
         VersionFn = (delegate* unmanaged[Cdecl]<IntPtr>)Export(library, "osbtk_version");
-        Bake3dFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_bake3d");
         ExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_exec");
         StringFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_string_free");
         RuntimeNewFn = (delegate* unmanaged[Cdecl]<double, double, IntPtr>)Export(library, "osbtk_runtime_new");
@@ -37,19 +35,6 @@ internal static unsafe class NativeMethods
     }
 
     public static string Version() => Take(VersionFn());
-
-    public static string Bake3d(string inputJson)
-    {
-        IntPtr input = ToUtf8(inputJson);
-        try
-        {
-            return Take(Bake3dFn(input));
-        }
-        finally
-        {
-            Marshal.FreeHGlobal(input);
-        }
-    }
 
     public static string Exec(string requestJson)
     {

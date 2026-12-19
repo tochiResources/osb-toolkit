@@ -5,7 +5,6 @@
 use std::ffi::{c_char, CStr, CString};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
-use crate::bake::bake_to_json;
 use crate::error_json;
 use crate::exec::exec;
 use crate::runtime::{runtime_exec, OsbTKRuntime};
@@ -39,21 +38,6 @@ unsafe fn read(ptr: *const c_char) -> Result<String, String> {
 #[no_mangle]
 pub extern "C" fn osbtk_version() -> *mut c_char {
     into_c_string(env!("CARGO_PKG_VERSION").to_string())
-}
-
-/// Bakes a `Bake3dInput` JSON into baked command-span JSON.
-///
-/// # Safety
-///
-/// `input_json` must be a NUL-terminated UTF-8 C string, or null (which returns
-/// an error JSON). The result must be released with [`osbtk_string_free`].
-#[no_mangle]
-pub unsafe extern "C" fn osbtk_bake3d(input_json: *const c_char) -> *mut c_char {
-    let input = read(input_json);
-    guarded(move || match input {
-        Ok(input) => bake_to_json(&input),
-        Err(error) => error_json(&error),
-    })
 }
 
 /// Runs a JSON request (`{"op": "...", ...}`) against the runtime, returning JSON.

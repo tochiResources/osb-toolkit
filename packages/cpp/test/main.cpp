@@ -51,10 +51,10 @@ int main() {
         return fail("empty version");
     }
 
-    std::string baked = lib.bake3d(
-        R"({"nodes":[{"sprite":"sb/dot.png"}],"camera":{"position":[{"time":0,"value":[0,0,5]}]},"options":{"endTime":0}})");
-    if (baked.find("\"spritePath\":\"sb/dot.png\"") == std::string::npos) {
-        return fail("bake3d: " + baked);
+    std::string baked = lib.exec(
+        R"({"op":"Helpers.call","name":"scene3d.bakeWorld","input":{"world":{"nodes":[{"sprite":"sb/dot.png"}],"camera":{"position":[{"time":0,"value":[0,0,5]}]},"options":{"endTime":0}}}})");
+    if (baked.find("\"texturePath\":\"sb/dot.png\"") == std::string::npos) {
+        return fail("scene3d.bakeWorld: " + baked);
     }
 
     std::string beatmap = lib.exec(

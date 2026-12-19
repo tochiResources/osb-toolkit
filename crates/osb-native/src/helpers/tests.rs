@@ -382,6 +382,15 @@ fn scene2d_and_scene3d_bake_a_storyboard() {
     });
     let baked = run("scene3d.bakeWorld", json!({ "world": world.clone() }));
     assert!(baked["value"]["layers"].is_array(), "{baked}");
+    // Its one sprite, at the camera's centre, moves.
+    let sprite = baked["value"]["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().cloned().unwrap_or_default())
+        .find(|sprite| sprite.to_string().contains("sb/3d.png"))
+        .expect("the 3D sprite is baked");
+    assert!(sprite.to_string().contains("\"move\"") || sprite.to_string().contains("\"Move\""), "{sprite}");
 
     // A unified scene bakes 2D + 3D into one storyboard.
     let combined = run(

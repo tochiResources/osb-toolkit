@@ -13,7 +13,7 @@ from abc import abstractmethod
 from typing import Any, Callable, overload
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
-from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
+from osbtk._native import exec, fft, parse_osb, parse_osu, version
 from osbtk.api import GeneratorAPI
 from osbtk.client import (
     Adapter,
@@ -88,7 +88,6 @@ __all__ = [
     "Sample",
     "run",
     "version",
-    "bake3d",
     "exec",
     "parse_osu",
     "parse_osb",

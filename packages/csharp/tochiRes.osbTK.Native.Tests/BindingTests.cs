@@ -24,18 +24,25 @@ public class BindingTests
         foreach (JsonElement testCase in corpus.RootElement.GetProperty("cases").EnumerateArray())
         {
             string input = testCase.GetProperty("input").GetRawText();
-            using JsonDocument result = JsonDocument.Parse(osb.Bake3d(input));
-            JsonElement sprites = result.RootElement.GetProperty("sprites");
+            string request =
+                $"{{\"op\":\"Helpers.call\",\"name\":\"scene3d.bakeWorld\",\"input\":{{\"world\":{input}}}}}";
+            using JsonDocument result = JsonDocument.Parse(osb.Exec(request));
+            List<JsonElement> sprites = result
+                .RootElement.GetProperty("value")
+                .GetProperty("layers")
+                .EnumerateArray()
+                .SelectMany(layer => layer.GetProperty("sprites").EnumerateArray())
+                .ToList();
             JsonElement expect = testCase.GetProperty("expect");
 
             if (expect.TryGetProperty("spriteCount", out JsonElement count))
             {
-                Assert.Equal(count.GetInt32(), sprites.GetArrayLength());
+                Assert.Equal(count.GetInt32(), sprites.Count);
             }
 
             if (expect.TryGetProperty("firstSpritePath", out JsonElement first))
             {
-                Assert.Equal(first.GetString(), sprites[0].GetProperty("spritePath").GetString());
+                Assert.Equal(first.GetString(), sprites[0].GetProperty("texturePath").GetString());
             }
 
             cases++;
