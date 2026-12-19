@@ -1,8 +1,43 @@
 # Changelog
 
-## 0.16.0 (December 2026)
+## 0.16.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Move the project links from `osb-toolkit.tochi.moe` to `osbtk.tochi.moe` ([#892edcc](https://github.com/tochiResources/osb-toolkit/commit/892edcc) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Ci
+- Bump the GitHub Actions in the toolchain workflow config ([#7fe78f4](https://github.com/tochiResources/osb-toolkit/commit/7fe78f4) by [T0chi](https://github.com/T0chi))
+
+#### Deps
+- Bump `@commitlint/cli` and `@commitlint/config-conventional` to 21.3.0 ([#063105e](https://github.com/tochiResources/osb-toolkit/commit/063105e) by [T0chi](https://github.com/T0chi))
+- Bump `serde`, `serde_json`, `flate2` and `serde_with` ([#57781fe](https://github.com/tochiResources/osb-toolkit/commit/57781fe) by [dependabot[bot]](https://github.com/apps/dependabot))
+
+</details>
+
+### New contributors
+- [dependabot[bot]](https://github.com/apps/dependabot)
+  - Bump `serde`, `serde_json`, `flate2` and `serde_with` ([#57781fe](https://github.com/tochiResources/osb-toolkit/commit/57781fe))
+
+### Package changes
+
+#### Updated
+- `@tochii/osb-toolkit`
+  - `@commitlint/cli` `^21.2.2` → `^21.3.0`
+  - `@commitlint/config-conventional` `^21.2.2` → `^21.3.0`
+
+<!-- release:end -->
+
+
+## 0.16.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -93,9 +128,6 @@
 - Skip generated SDK sources in `dbx lint` and ignore `docs/.vitepress/cache` ([#5b711e7](https://github.com/tochiResources/osb-toolkit/commit/5b711e7) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.15.0 (December 2026)
 
