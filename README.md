@@ -6,7 +6,7 @@
 
 SDKs that provides useful tools for osu! storyboarding development in `C#`, `Java`, `JS`/`TS`, `Go`, `Rust`, `Python`, and `C++`.
 
-See the full docs at [osb-toolkit.tochi.moe/docs](https://osb-toolkit.tochi.moe/docs).
+See the full docs at [osbtk.tochi.moe/docs](https://osbtk.tochi.moe/docs).
 
 > Docs not live yet.
 

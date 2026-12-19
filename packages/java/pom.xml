@@ -11,7 +11,7 @@
 
     <name>osbtk-sdk</name>
     <description>Typed Java SDK over the osbTK native engine (section 5.13, M21/M22): OpenAPI-generated models and clients driven through the native bridge.</description>
-    <url>https://osb-toolkit.tochi.moe</url>
+    <url>https://osbtk.tochi.moe</url>
 
     <licenses>
         <license>

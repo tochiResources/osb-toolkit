@@ -1,4 +1,4 @@
 # osbtk-sdk
 
-docs: [osb-toolkit.tochi.moe](https://osb-toolkit.tochi.moe)
+docs: [osbtk.tochi.moe](https://osbtk.tochi.moe)
 github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolkit)

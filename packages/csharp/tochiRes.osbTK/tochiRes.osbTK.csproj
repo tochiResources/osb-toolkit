@@ -9,7 +9,7 @@
     <Description>Typed SDK over the osbTK native engine (section 5.13, M21/M22). Models and clients are generated from the OpenAPI contract in crates/osb-api; the transport calls the native bridge.</Description>
     <Authors>T0chi</Authors>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    <PackageProjectUrl>https://osb-toolkit.tochi.moe</PackageProjectUrl>
+    <PackageProjectUrl>https://osbtk.tochi.moe</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tochiResources/osb-toolkit</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>osu;storyboard;osbtk;sdk</PackageTags>

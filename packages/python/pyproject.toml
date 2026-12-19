@@ -23,9 +23,9 @@ classifiers = [
 dependencies = ["pydantic>=2", "urllib3>=2", "python-dateutil>=2", "typing-extensions>=4"]
 
 [project.urls]
-Homepage = "https://osb-toolkit.tochi.moe"
+Homepage = "https://osbtk.tochi.moe"
 Repository = "https://github.com/tochiResources/osb-toolkit"
-Documentation = "https://osb-toolkit.tochi.moe"
+Documentation = "https://osbtk.tochi.moe"
 Issues = "https://github.com/tochiResources/osb-toolkit/issues"
 
 [tool.setuptools.packages.find]

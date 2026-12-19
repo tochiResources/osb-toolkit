@@ -18,7 +18,7 @@ export default defineConfig({
                     name: 'osb-toolkit',
                     scope: '@tochii',
                     license: 'MIT',
-                    homepage: 'https://osb-toolkit.tochi.moe',
+                    homepage: 'https://osbtk.tochi.moe',
                     repo: 'https://github.com/tochiResources/osb-toolkit',
                     nodeVersion: '22',
                     packageManager: 'yarn',

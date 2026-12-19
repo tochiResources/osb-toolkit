@@ -5,7 +5,7 @@
     "description": "osu! Storyboarding Toolkit provides useful tools for storyboarding development as SDKs in C#, Java, JavaScript/TypeScript, Go, Rust, Python, and C++.",
     "license": "MIT",
     "type": "module",
-    "homepage": "https://osb-toolkit.tochi.moe",
+    "homepage": "https://osbtk.tochi.moe",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/tochiResources/osb-toolkit.git"

@@ -65,7 +65,7 @@ describe('generated SDK package and category layout', () => {
       const readme = readFileSync(join(directory, 'README.md'), 'utf8');
       expect(readme).toContain(`# ${packageName}`);
       expect(readme).toContain(
-        'docs: [osb-toolkit.tochi.moe](https://osb-toolkit.tochi.moe)'
+        'docs: [osbtk.tochi.moe](https://osbtk.tochi.moe)'
       );
       expect(readme).toContain(
         'github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolkit)'

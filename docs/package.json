@@ -19,7 +19,7 @@
         "node": ">=22.5.0"
     },
     "license": "MIT",
-    "homepage": "https://osb-toolkit.tochi.moe",
+    "homepage": "https://osbtk.tochi.moe",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/tochiResources/osb-toolkit.git",
