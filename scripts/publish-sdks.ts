@@ -34,6 +34,12 @@ const NATIVE_TARGETS: NativeTarget[] = [
     csprojProperty: 'OsbtkNativeWinX64',
   },
   {
+    id: 'windows-x86',
+    rid: 'win-x86',
+    library: 'osb_native.dll',
+    csprojProperty: 'OsbtkNativeWinX86',
+  },
+  {
     id: 'windows-arm64',
     rid: 'win-arm64',
     library: 'osb_native.dll',
@@ -46,10 +52,22 @@ const NATIVE_TARGETS: NativeTarget[] = [
     csprojProperty: 'OsbtkNativeLinuxX64',
   },
   {
+    id: 'linux-x86',
+    rid: 'linux-x86',
+    library: 'libosb_native.so',
+    csprojProperty: 'OsbtkNativeLinuxX86',
+  },
+  {
     id: 'linux-arm64',
     rid: 'linux-arm64',
     library: 'libosb_native.so',
     csprojProperty: 'OsbtkNativeLinuxArm64',
+  },
+  {
+    id: 'linux-arm',
+    rid: 'linux-arm',
+    library: 'libosb_native.so',
+    csprojProperty: 'OsbtkNativeLinuxArm',
   },
   {
     id: 'macos-x64',

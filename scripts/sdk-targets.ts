@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export type TargetOs = 'windows' | 'linux' | 'macos' | 'wasm';
-export type TargetArch = 'x64' | 'arm64' | 'wasm32';
+/** `x86` is 32-bit Intel (i686); `arm` is 32-bit ARMv7 with hardware floats. */
+export type TargetArch = 'x64' | 'x86' | 'arm64' | 'arm' | 'wasm32';
 export type Profile = 'release' | 'debug';
 
 export interface SdkTarget {
@@ -30,6 +31,15 @@ const TARGETS: Record<string, SdkTarget> = {
     nativeLibrary: 'osb_native.dll',
     platformTag: 'windows-x64',
   },
+  'windows-x86': {
+    id: 'windows-x86',
+    rustTarget: 'i686-pc-windows-msvc',
+    os: 'windows',
+    arch: 'x86',
+    rid: 'win-x86',
+    nativeLibrary: 'osb_native.dll',
+    platformTag: 'windows-x86',
+  },
   'windows-arm64': {
     id: 'windows-arm64',
     rustTarget: 'aarch64-pc-windows-msvc',
@@ -48,6 +58,15 @@ const TARGETS: Record<string, SdkTarget> = {
     nativeLibrary: 'libosb_native.so',
     platformTag: 'linux-x64',
   },
+  'linux-x86': {
+    id: 'linux-x86',
+    rustTarget: 'i686-unknown-linux-gnu',
+    os: 'linux',
+    arch: 'x86',
+    rid: 'linux-x86',
+    nativeLibrary: 'libosb_native.so',
+    platformTag: 'linux-x86',
+  },
   'linux-arm64': {
     id: 'linux-arm64',
     rustTarget: 'aarch64-unknown-linux-gnu',
@@ -56,6 +75,15 @@ const TARGETS: Record<string, SdkTarget> = {
     rid: 'linux-arm64',
     nativeLibrary: 'libosb_native.so',
     platformTag: 'linux-arm64',
+  },
+  'linux-arm': {
+    id: 'linux-arm',
+    rustTarget: 'armv7-unknown-linux-gnueabihf',
+    os: 'linux',
+    arch: 'arm',
+    rid: 'linux-arm',
+    nativeLibrary: 'libosb_native.so',
+    platformTag: 'linux-arm',
   },
   'macos-x64': {
     id: 'macos-x64',
@@ -91,11 +119,16 @@ const ALIASES: Record<string, string> = {
   win: 'windows-x64',
   'win-x64': 'windows-x64',
   'windows-x64': 'windows-x64',
+  'win-x86': 'windows-x86',
+  'windows-x86': 'windows-x86',
   'win-arm64': 'windows-arm64',
   'windows-arm64': 'windows-arm64',
   linux: 'linux-x64',
   'linux-x64': 'linux-x64',
+  'linux-x86': 'linux-x86',
   'linux-arm64': 'linux-arm64',
+  'linux-arm': 'linux-arm',
+  'linux-armv7': 'linux-arm',
   macos: 'macos-x64',
   mac: 'macos-x64',
   osx: 'macos-x64',
@@ -124,11 +157,23 @@ export function allTargets(): SdkTarget[] {
   return Object.values(TARGETS);
 }
 
+/** The target arch of a Node `process.arch` value. */
+function archOf(nodeArch: string): string {
+  switch (nodeArch) {
+    case 'ia32':
+      return 'x86';
+    case 'arm':
+    case 'arm64':
+      return nodeArch;
+    default:
+      return 'x64';
+  }
+}
+
 export function hostTarget(): SdkTarget {
   const platform =
     process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux';
-  const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
-  return resolveTarget(`${platform}-${arch}`);
+  return resolveTarget(`${platform}-${archOf(process.arch)}`);
 }
 
 export function resolvePlatform(input: string, arch?: string): SdkTarget {
@@ -142,9 +187,9 @@ export function resolvePlatform(input: string, arch?: string): SdkTarget {
       : platform === 'osx' || platform === 'darwin' || platform === 'mac'
         ? 'macos'
         : platform;
-  const resolvedArch = arch ?? (process.arch === 'arm64' ? 'arm64' : 'x64');
-  if (resolvedArch !== 'x64' && resolvedArch !== 'arm64') {
-    throw new Error(`Unsupported arch "${resolvedArch}" (expected x64 or arm64)`);
+  const resolvedArch = arch ?? archOf(process.arch);
+  if (!['x64', 'x86', 'arm64', 'arm'].includes(resolvedArch)) {
+    throw new Error(`Unsupported arch "${resolvedArch}" (expected x64, x86, arm64 or arm)`);
   }
   return resolveTarget(`${resolvedPlatform}-${resolvedArch}`);
 }

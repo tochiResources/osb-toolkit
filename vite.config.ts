@@ -261,6 +261,55 @@ git push origin dev`,
     };
 }
 
+/**
+ * The 32-bit SDK targets, cross-built on 64-bit runners. They build only: the
+ * runners' language runtimes are 64-bit and cannot load a 32-bit library.
+ * `clean` adds `--clean` (the release build starts from an empty `dist/sdk`).
+ */
+function crossSdkMatrix(clean: boolean): Record<string, string>[] {
+    const components = 'native,dotnet,java,python,go,cpp';
+    const build = (target: string) =>
+        `yarn sdk:build --target ${target} --components ${components}${clean ? ' --clean' : ''}`;
+    return [
+        {
+            name: 'windows-x86',
+            os: 'windows-latest',
+            platform: 'windows',
+            'rust-targets': 'i686-pc-windows-msvc',
+            apt: '',
+            build: build('windows-x86'),
+            test: '',
+        },
+        {
+            name: 'linux-x86',
+            os: 'ubuntu-latest',
+            platform: 'linux',
+            'rust-targets': 'i686-unknown-linux-gnu',
+            apt: 'gcc-multilib g++-multilib',
+            build: build('linux-x86'),
+            test: '',
+        },
+        {
+            name: 'linux-arm',
+            os: 'ubuntu-latest',
+            platform: 'linux',
+            'rust-targets': 'armv7-unknown-linux-gnueabihf',
+            apt: 'gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf',
+            build: build('linux-arm'),
+            test: '',
+        },
+    ];
+}
+
+/** Cross linker and C compilers for the 32-bit ARM target (unused by the others). */
+function crossBuildEnv(): Record<string, string> {
+    return {
+        CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: 'arm-linux-gnueabihf-gcc',
+        CC_armv7_unknown_linux_gnueabihf: 'arm-linux-gnueabihf-gcc',
+        CXX_armv7_unknown_linux_gnueabihf: 'arm-linux-gnueabihf-g++',
+    };
+}
+
 function releaseWorkflow(): GitHubWorkflowSetting {
     return {
         provider: 'github',
@@ -310,6 +359,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     build: 'yarn sdk:build --target wasm32-unknown-unknown --components wasm,js --clean',
                                     test: 'yarn sdk:test --target wasm32-unknown-unknown',
                                 },
+                                ...crossSdkMatrix(true),
                             ],
                         },
                     },
@@ -329,7 +379,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             name: 'Install Rust toolchain',
                             if: "matrix.platform != 'wasm'",
                             uses: 'dtolnay/rust-toolchain@stable',
-                            with: { components: 'rustfmt, clippy' },
+                            with: { components: 'rustfmt, clippy', targets: '${{ matrix.rust-targets }}' },
+                        },
+                        {
+                            name: 'Install cross compilers',
+                            if: "matrix.apt != ''",
+                            run: 'sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}',
                         },
                         {
                             name: 'Install Rust nightly for the WASM build',
@@ -383,7 +438,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             uses: 'actions/setup-go@v7',
                             with: { 'go-version': '1.25.x' },
                         },
-                        { name: 'Build SDK artifacts', run: '${{ matrix.build }}' },
+                        { name: 'Build SDK artifacts', run: '${{ matrix.build }}', env: crossBuildEnv() },
                         {
                             name: 'Upload built SDK artifacts',
                             uses: 'actions/upload-artifact@v7',
@@ -393,7 +448,11 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                 'if-no-files-found': 'error',
                             },
                         },
-                        { name: 'Test SDK examples against built artifacts', run: '${{ matrix.test }}' },
+                        {
+                            name: 'Test SDK examples against built artifacts',
+                            if: "matrix.test != ''",
+                            run: '${{ matrix.test }}',
+                        },
                     ],
                 },
                 'publish-sdks': {
@@ -629,6 +688,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                                 build: 'yarn sdk:build --target wasm32-unknown-unknown --components wasm,js',
                                 test: 'yarn sdk:test --target wasm32-unknown-unknown',
                             },
+                            ...crossSdkMatrix(false),
                         ],
                     },
                 },
@@ -651,7 +711,12 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         name: 'Install Rust toolchain',
                         if: "matrix.platform != 'wasm'",
                         uses: 'dtolnay/rust-toolchain@stable',
-                        with: { components: 'rustfmt, clippy' },
+                        with: { components: 'rustfmt, clippy', targets: '${{ matrix.rust-targets }}' },
+                    },
+                    {
+                        name: 'Install cross compilers',
+                        if: "matrix.apt != ''",
+                        run: 'sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}',
                     },
                     {
                         name: 'Install Rust nightly for the WASM build',
@@ -708,6 +773,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Build SDK artifacts',
                         run: '${{ matrix.build }}',
+                        env: crossBuildEnv(),
                     },
                     {
                         name: 'Upload built SDK artifacts',
@@ -720,6 +786,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     },
                     {
                         name: 'Test SDK examples against built artifacts',
+                        if: "matrix.test != ''",
                         run: '${{ matrix.test }}',
                     },
                 ],

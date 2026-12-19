@@ -39,6 +39,27 @@ jobs:
             rust-targets: wasm32-unknown-unknown
             build: yarn sdk:build --target wasm32-unknown-unknown --components wasm,js
             test: yarn sdk:test --target wasm32-unknown-unknown
+          - name: windows-x86
+            os: windows-latest
+            platform: windows
+            rust-targets: i686-pc-windows-msvc
+            apt: ""
+            build: yarn sdk:build --target windows-x86 --components native,dotnet,java,python,go,cpp
+            test: ""
+          - name: linux-x86
+            os: ubuntu-latest
+            platform: linux
+            rust-targets: i686-unknown-linux-gnu
+            apt: gcc-multilib g++-multilib
+            build: yarn sdk:build --target linux-x86 --components native,dotnet,java,python,go,cpp
+            test: ""
+          - name: linux-arm
+            os: ubuntu-latest
+            platform: linux
+            rust-targets: armv7-unknown-linux-gnueabihf
+            apt: gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+            build: yarn sdk:build --target linux-arm --components native,dotnet,java,python,go,cpp
+            test: ""
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -56,6 +77,10 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+          targets: "${{ matrix.rust-targets }}"
+      - name: Install cross compilers
+        if: matrix.apt != ''
+        run: "sudo apt-get update && sudo apt-get install -y ${{ matrix.apt }}"
       - name: Install Rust nightly for the WASM build
         if: matrix.platform == 'wasm'
         uses: dtolnay/rust-toolchain@nightly
@@ -103,6 +128,10 @@ jobs:
           go-version: 1.25.x
       - name: Build SDK artifacts
         run: "${{ matrix.build }}"
+        env:
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
+          CC_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-gcc
+          CXX_armv7_unknown_linux_gnueabihf: arm-linux-gnueabihf-g++
       - name: Upload built SDK artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -110,4 +139,5 @@ jobs:
           path: dist/sdk
           if-no-files-found: error
       - name: Test SDK examples against built artifacts
+        if: matrix.test != ''
         run: "${{ matrix.test }}"

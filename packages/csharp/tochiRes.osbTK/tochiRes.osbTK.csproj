@@ -17,6 +17,10 @@
     <IsPackable>true</IsPackable>
     <OsbtkNativeDir Condition="'$(OsbtkNativeDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\release</OsbtkNativeDir>
     <OsbtkNativeWinX64 Condition="'$(OsbtkNativeWinX64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinX64>
+    <!-- 32-bit targets default to their cross-build output, never the host library. -->
+    <OsbtkNativeWinX86 Condition="'$(OsbtkNativeWinX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-pc-windows-msvc\release\osb_native.dll</OsbtkNativeWinX86>
+    <OsbtkNativeLinuxX86 Condition="'$(OsbtkNativeLinuxX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-unknown-linux-gnu\release\libosb_native.so</OsbtkNativeLinuxX86>
+    <OsbtkNativeLinuxArm Condition="'$(OsbtkNativeLinuxArm)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\armv7-unknown-linux-gnueabihf\release\libosb_native.so</OsbtkNativeLinuxArm>
     <OsbtkNativeWinArm64 Condition="'$(OsbtkNativeWinArm64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinArm64>
     <OsbtkNativeLinuxX64 Condition="'$(OsbtkNativeLinuxX64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxX64>
     <OsbtkNativeLinuxArm64 Condition="'$(OsbtkNativeLinuxArm64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxArm64>
@@ -48,8 +52,11 @@
     <None Include="CHANGELOG.md" Condition="Exists('CHANGELOG.md')" Pack="true" PackagePath="/" />
     <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />
     <None Include="$(OsbtkNativeWinX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeWinX86)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX86)')" Pack="true" PackagePath="runtimes/win-x86/native/" Visible="false" />
     <None Include="$(OsbtkNativeWinArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinArm64)')" Pack="true" PackagePath="runtimes/win-arm64/native/" Visible="false" />
     <None Include="$(OsbtkNativeLinuxX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxX64)')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeLinuxX86)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxX86)')" Pack="true" PackagePath="runtimes/linux-x86/native/" Visible="false" />
+    <None Include="$(OsbtkNativeLinuxArm)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxArm)')" Pack="true" PackagePath="runtimes/linux-arm/native/" Visible="false" />
     <None Include="$(OsbtkNativeLinuxArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxArm64)')" Pack="true" PackagePath="runtimes/linux-arm64/native/" Visible="false" />
     <None Include="$(OsbtkNativeMacosX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeMacosX64)')" Pack="true" PackagePath="runtimes/osx-x64/native/" Visible="false" />
     <None Include="$(OsbtkNativeMacosArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeMacosArm64)')" Pack="true" PackagePath="runtimes/osx-arm64/native/" Visible="false" />

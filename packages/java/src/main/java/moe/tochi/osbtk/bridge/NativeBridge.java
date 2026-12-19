@@ -167,11 +167,15 @@ public final class NativeBridge {
     private static String platformTag() {
         String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
         String osTag = os.contains("win") ? "windows" : os.contains("mac") ? "macos" : "linux";
+        // `os.arch` is the JVM's architecture, so a 32-bit JVM on a 64-bit OS
+        // reports its own (32-bit) arch.
         String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
         String archTag =
                 switch (arch) {
                     case "amd64", "x86_64" -> "x64";
+                    case "x86", "i386", "i486", "i586", "i686" -> "x86";
                     case "aarch64", "arm64" -> "arm64";
+                    case "arm", "armv7", "armv7l", "armhf" -> "arm";
                     default -> arch;
                 };
         return osTag + "-" + archTag;

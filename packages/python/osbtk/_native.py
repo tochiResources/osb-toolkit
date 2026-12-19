@@ -31,9 +31,22 @@ def _library_names() -> list[str]:
 def _platform_tag() -> str:
     system = "windows" if sys.platform == "win32" else "macos" if sys.platform == "darwin" else "linux"
     machine = platform.machine().lower()
-    machine = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}.get(
-        machine, machine
-    )
+    machine = {
+        "amd64": "x64",
+        "x86_64": "x64",
+        "x86": "x86",
+        "i386": "x86",
+        "i686": "x86",
+        "arm64": "arm64",
+        "aarch64": "arm64",
+        "armv7l": "arm",
+        "armv8l": "arm",
+        "armhf": "arm",
+    }.get(machine, machine)
+    # `platform.machine()` names the OS's architecture; a 32-bit interpreter on a
+    # 64-bit OS needs the 32-bit library of that architecture.
+    if ctypes.sizeof(ctypes.c_void_p) == 4:
+        machine = {"x64": "x86", "arm64": "arm"}.get(machine, machine)
     return f"{system}-{machine}"
 
 

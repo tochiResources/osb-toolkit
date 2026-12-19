@@ -61,14 +61,15 @@ Build native runtime libraries and staged SDK packages for one or more targets.
 Artifacts are written to dist/sdk/<target>/ with a manifest.json.
 
 Targets (--target accepts aliases and comma-separated lists):
-  windows-x64, windows-arm64, linux-x64, linux-arm64, macos-x64, macos-arm64
+  windows-x64, windows-x86, windows-arm64, linux-x64, linux-x86, linux-arm64,
+  linux-arm (32-bit ARMv7), macos-x64, macos-arm64
   wasm32-unknown-unknown  (alias: wasm, wasm32)
 
 Options:
   -t, --target <target>       Target id/alias (repeatable or comma-separated)
       --targets <list>        Comma-separated targets
   -p, --platform <name>       windows | linux | macos | wasm (uses --arch)
-  -a, --arch <x64|arm64>      Architecture for --platform (default: host arch)
+  -a, --arch <x64|x86|arm64|arm>  Architecture for --platform (default: host arch)
       --all                   Build all targets
       --profile <name>        release (default) or debug
       --components <list>     native,wasm,js,dotnet,java,python,go,rust,cpp,all
@@ -463,10 +464,17 @@ function buildGo(
   cpSync(join(root, 'packages', 'go'), goDir, { recursive: true, force: true });
   copyLicense(goDir, dryRun);
   const goos = target.os === 'macos' ? 'darwin' : target.os;
-  const goarch = target.arch === 'x64' ? 'amd64' : 'arm64';
+  const goarch = { x64: 'amd64', x86: '386', arm64: 'arm64', arm: 'arm' }[
+    target.arch as 'x64' | 'x86' | 'arm64' | 'arm'
+  ];
   run('go', ['build', './...'], {
     cwd: goDir,
-    env: { GOOS: goos, GOARCH: goarch, CGO_ENABLED: '0' },
+    env: {
+      GOOS: goos,
+      GOARCH: goarch,
+      GOARM: target.arch === 'arm' ? '7' : undefined,
+      CGO_ENABLED: '0',
+    },
   });
   return { moduleDir: 'go' };
 }

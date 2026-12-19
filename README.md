@@ -39,6 +39,22 @@ provide positional `New<X>Options(...)` / `Options::new(...)` constructors and
 `Into` conversions alongside their options types. Go also exposes scoped
 helper variants such as `CreateStoryboardWithSize(width, height, callback)`.
 
+## Platforms
+
+The native SDKs (C#, Java, Python, Go, C++) load the `osb_native` library built
+for each target, and their packages ship it for every target below, so a 32-bit
+app picks the 32-bit library:
+
+| OS      | 64-bit         | 32-bit                           |
+| ------- | -------------- | -------------------------------- |
+| Windows | `x64`, `arm64` | `x86`                            |
+| Linux   | `x64`, `arm64` | `x86`, `arm` (ARMv7, hard-float) |
+| macOS   | `x64`, `arm64` | none (macOS has no 32-bit apps)  |
+
+The C# package targets `netstandard2.0` (.NET Framework 4.6.1+, .NET Core 2.0+,
+Mono and Unity) and `net8.0`. The JS/TS SDK runs on WebAssembly 1.0, on Node 12+.
+See [docs/benchmarks.md](./docs/benchmarks.md) for each SDK's call overhead.
+
 ## Examples
 
 Runnable, category-split examples are available for every SDK:
@@ -68,6 +84,7 @@ yarn openapi           # regenerate the contract and every SDK
 yarn sdk:build         # build staged native/SDK artifacts for the host target
 yarn sdk:build --target windows-x64
 yarn sdk:build --help  # target, profile and component flags
+yarn sdk:build --target windows-x86,linux-arm  # 32-bit targets (needs their Rust targets/linkers)
 yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
 yarn sdk:changelog --dry-run  # preview syncing root version/changelog to SDKs
 yarn sdk:publish --dry-run    # preview publishing changed SDK versions
