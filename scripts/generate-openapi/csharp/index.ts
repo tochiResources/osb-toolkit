@@ -28,7 +28,7 @@ export function generateCSharp(): void {
       generator: 'csharp',
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=tochiRes.osbTK,library=httpclient,targetFramework=net10.0,netCoreProjectFile=true,nullableReferenceTypes=true,generateSyncMethods=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=tochiRes.osbTK,library=httpclient,targetFramework=net8.0,netCoreProjectFile=true,nullableReferenceTypes=true,generateSyncMethods=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     const source = join(out, 'src', 'tochiRes.osbTK');

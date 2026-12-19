@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <RootNamespace>tochiRes.osbTK</RootNamespace>
     <AssemblyName>tochiRes.osbTK</AssemblyName>
     <PackageId>tochiRes.osbTK</PackageId>

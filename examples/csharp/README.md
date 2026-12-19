@@ -74,7 +74,7 @@ point. A small build target stamps the selected entry point so incremental
 
 ## Running
 
-The examples require the .NET 10 SDK and a built native library
+The examples require the .NET 8 SDK or newer and a built native library
 (`target/debug/osb_native.dll` or `target/release/osb_native.dll`; set
 `OSBTK_NATIVE_LIB` to override the path). From the repository root:
 

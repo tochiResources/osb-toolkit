@@ -160,7 +160,7 @@ export default defineConfig({
                                 },
                                 {
                                     uses: 'actions/setup-dotnet@v6',
-                                    with: { 'dotnet-version': '10.0.x' },
+                                    with: { 'dotnet-version': '8.0.x\n10.0.x' },
                                 },
                                 {
                                     run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
@@ -354,7 +354,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             name: 'Setup .NET',
                             if: "matrix.platform != 'wasm'",
                             uses: 'actions/setup-dotnet@v6',
-                            with: { 'dotnet-version': '10.0.x' },
+                            with: { 'dotnet-version': '8.0.x\n10.0.x' },
                         },
                         {
                             name: 'Setup Java',
@@ -454,7 +454,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup .NET',
                             uses: 'actions/setup-dotnet@v6',
-                            with: { 'dotnet-version': '10.0.x' },
+                            with: { 'dotnet-version': '8.0.x\n10.0.x' },
                         },
                         {
                             name: 'Setup Java',
@@ -676,7 +676,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         name: 'Setup .NET',
                         if: "matrix.platform != 'wasm'",
                         uses: 'actions/setup-dotnet@v6',
-                        with: { 'dotnet-version': '10.0.x' },
+                        with: { 'dotnet-version': '8.0.x\n10.0.x' },
                     },
                     {
                         name: 'Setup Java',
