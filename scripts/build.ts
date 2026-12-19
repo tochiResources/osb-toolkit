@@ -27,8 +27,6 @@ import {
   type SdkTarget,
   type Profile,
   targetOutputDir,
-  WASM_BUILDS,
-  wasmBuildDir,
   writeJson,
 } from './sdk-targets';
 
@@ -246,20 +244,17 @@ function buildWasm(
   profile: Profile,
   dryRun: boolean
 ): string {
-  for (const build of WASM_BUILDS) {
-    const dir = wasmBuildDir(build);
-    const outDir = join(targetDir, dir);
-    if (dryRun) {
-      console.log(`[dry-run] build the ${build} osb-wasm and wasm-bindgen it -> ${outDir}`);
-      continue;
-    }
-    bindgenWasm(cargoBuildWasm(build, profile), outDir);
-    copyLicense(outDir, dryRun);
-    // Keep the workspace package's local copy in sync for local builds.
-    const workspaceDir = join(root, 'packages', 'wasm', dir);
-    resetDir(workspaceDir);
-    cpSync(outDir, workspaceDir, { recursive: true, force: true });
+  const outDir = join(targetDir, 'wasm');
+  if (dryRun) {
+    console.log(`[dry-run] build the MVP osb-wasm and wasm-bindgen it -> ${outDir}`);
+    return 'wasm';
   }
+  bindgenWasm(cargoBuildWasm('mvp', profile), outDir);
+  copyLicense(outDir, dryRun);
+  // Keep the workspace package's local copy in sync for local builds.
+  const workspaceDir = join(root, 'packages', 'wasm', 'wasm');
+  resetDir(workspaceDir);
+  cpSync(outDir, workspaceDir, { recursive: true, force: true });
   return 'wasm';
 }
 

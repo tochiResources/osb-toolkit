@@ -367,25 +367,19 @@ export function packageVersions(): {
 }
 
 /**
- * The two published WASM builds of `osb-wasm`:
+ * The WASM builds of `osb-wasm`. Both are staged in `wasm/`:
  *
- * - `full` (the default) uses every WebAssembly feature rustc enables for
+ * - `mvp` (the default, and the one published) is restricted to WebAssembly 1.0,
+ *   built on nightly with `-Zbuild-std` because the prebuilt `std` already uses
+ *   newer features. It loads on Node 12+ (Adobe CEP 10 and newer).
+ * - `full` keeps every WebAssembly feature rustc enables for
  *   `wasm32-unknown-unknown` (reference types, multi-value, bulk memory, sign
- *   extension and non-trapping float-to-int); it needs Node 17+ (V8 9.6+).
- * - `compat` is restricted to WebAssembly 1.0 (MVP), built on nightly with
- *   `-Zbuild-std` because the prebuilt `std` already uses those features. It
- *   loads on older engines such as Node 12 (Adobe CEP 10).
+ *   extension and non-trapping float-to-int) and needs Node 17+ (V8 9.6+). It is
+ *   opt-in for local builds (`yarn build:wasm --full`) and never published.
  */
-export type WasmBuild = 'full' | 'compat';
+export type WasmBuild = 'mvp' | 'full';
 
-export const WASM_BUILDS: readonly WasmBuild[] = ['full', 'compat'];
-
-/** The directory a WASM build is staged in, in `packages/wasm` and the SDK output. */
-export function wasmBuildDir(build: WasmBuild): string {
-  return build === 'full' ? 'wasm' : 'wasm-compat';
-}
-
-/** Builds `osb-wasm` for one WASM build and returns the path of the raw `.wasm` file. */
+/** Builds `osb-wasm` and returns the path of the raw `.wasm` file. */
 export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
   const target = 'wasm32-unknown-unknown';
   const release = profile === 'release' ? ['--release'] : [];
@@ -394,8 +388,8 @@ export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
     return join(root, 'target', target, profile, 'osb_wasm.wasm');
   }
   // A separate target directory keeps the nightly MVP artifacts from evicting
-  // the stable ones (different toolchain and flags rebuild every crate).
-  const targetDir = join(root, 'target', 'wasm-compat');
+  // the stable host ones (different toolchain and flags rebuild every crate).
+  const targetDir = join(root, 'target', 'wasm-mvp');
   run(
     'cargo',
     [

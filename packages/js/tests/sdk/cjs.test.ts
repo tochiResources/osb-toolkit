@@ -15,23 +15,20 @@ function runCjs(code: string): unknown {
 }
 
 describe('@tochii/osb-sdk-js CommonJS build', () => {
-  for (const [entry, build] of [
-    ['@tochii/osb-sdk-js', 'full'],
-    ['@tochii/osb-sdk-js/node', 'full'],
-    ['@tochii/osb-sdk-js/browser', 'full'],
-    ['@tochii/osb-sdk-js/compat', 'compat'],
-  ] as const) {
+  for (const entry of [
+    '@tochii/osb-sdk-js',
+    '@tochii/osb-sdk-js/node',
+    '@tochii/osb-sdk-js/browser',
+  ]) {
     it(`requires ${entry}`, () => {
       expect(
         runCjs(`
           const sdk = require('${entry}');
           const version = await sdk.Engine.version();
-          const { wasmBuild } = require('@tochii/osb-sdk-wasm/runtime');
-          console.log(JSON.stringify({ version, build: wasmBuild(), file: require.resolve('${entry}') }));
+          console.log(JSON.stringify({ version, file: require.resolve('${entry}') }));
         `)
       ).toMatchObject({
         version: expect.any(String),
-        build,
         file: expect.stringMatching(/\.cjs$/),
       });
     });

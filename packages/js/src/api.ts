@@ -1,6 +1,6 @@
-// The SDK surface shared by every entry point (`.`, `/node`, `/browser`,
-// `/compat`). It installs no IO host: each entry point installs its own, so a
-// browser bundle never ships the Node host.
+// The SDK surface shared by every entry point (`.`, `/node`, `/browser`). It
+// installs no IO host: each entry point installs its own, so a browser bundle
+// never ships the Node host.
 //
 // The runtime SDK is exported as `client` from the `client` wrapper; the
 // non-runtime `Core` subpath is re-exported from `core/api` (and is also

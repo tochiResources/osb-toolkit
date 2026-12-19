@@ -15,27 +15,16 @@ function runCjs(code: string): unknown {
 }
 
 describe('@tochii/osb-sdk-wasm CommonJS build', () => {
-  it('requires the full build', () => {
+  it('requires the runtime', () => {
     expect(
       runCjs(`
         const sdk = require('@tochii/osb-sdk-wasm');
         const version = sdk.Engine.version();
-        console.log(JSON.stringify({ version, build: sdk.wasmBuild(), file: require.resolve('@tochii/osb-sdk-wasm') }));
+        console.log(JSON.stringify({ version, file: require.resolve('@tochii/osb-sdk-wasm') }));
       `)
     ).toMatchObject({
       version: { version: expect.any(String) },
-      build: 'full',
       file: expect.stringMatching(/index\.cjs$/),
     });
-  });
-
-  it('requires the compat build', () => {
-    expect(
-      runCjs(`
-        const sdk = require('@tochii/osb-sdk-wasm/compat');
-        const version = sdk.Engine.version();
-        console.log(JSON.stringify({ version, build: sdk.wasmBuild() }));
-      `)
-    ).toMatchObject({ version: { version: expect.any(String) }, build: 'compat' });
   });
 });

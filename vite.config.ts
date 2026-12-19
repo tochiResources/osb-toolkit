@@ -37,7 +37,6 @@ export default defineConfig({
                             '**/extensions/**',
                             'packages/*/src/build/**',
                             'packages/wasm/wasm/**',
-                            'packages/wasm/wasm-compat/**',
                             '**/.vitepress/cache/**',
                             'docs/examples/**',
                             '*.json',
@@ -55,7 +54,6 @@ export default defineConfig({
                         ignorePatterns: [
                             ...DEFAULT_LINT_IGNORE_PATTERNS,
                             'packages/wasm/wasm/**',
-                            'packages/wasm/wasm-compat/**',
                             '**/.vitepress/cache/**',
                         ],
                         rules: {
@@ -143,7 +141,7 @@ export default defineConfig({
                         steps: {
                             before: [
                                 {
-                                    // The compat WASM build (`-Zbuild-std`); installed
+                                    // The WebAssembly 1.0 build (`-Zbuild-std`); installed
                                     // first so stable stays the default toolchain.
                                     uses: 'dtolnay/rust-toolchain@nightly',
                                     with: {
@@ -334,7 +332,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             with: { components: 'rustfmt, clippy' },
                         },
                         {
-                            name: 'Install Rust nightly for the compat WASM build',
+                            name: 'Install Rust nightly for the WASM build',
                             if: "matrix.platform == 'wasm'",
                             uses: 'dtolnay/rust-toolchain@nightly',
                             with: { components: 'rust-src', targets: '${{ matrix.rust-targets }}' },
@@ -656,7 +654,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         with: { components: 'rustfmt, clippy' },
                     },
                     {
-                        name: 'Install Rust nightly for the compat WASM build',
+                        name: 'Install Rust nightly for the WASM build',
                         if: "matrix.platform == 'wasm'",
                         uses: 'dtolnay/rust-toolchain@nightly',
                         with: { components: 'rust-src', targets: '${{ matrix.rust-targets }}' },

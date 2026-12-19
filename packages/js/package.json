@@ -80,17 +80,6 @@
             },
             "default": "./dist/browser.js"
         },
-        "./compat": {
-            "import": {
-                "types": "./dist/compat.d.ts",
-                "default": "./dist/compat.js"
-            },
-            "require": {
-                "types": "./dist/compat.d.cts",
-                "default": "./dist/compat.cjs"
-            },
-            "default": "./dist/compat.js"
-        },
         "./package.json": "./package.json"
     }
 }

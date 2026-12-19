@@ -181,9 +181,9 @@ const ioHosts: Partial<Record<ResolvedIOContext, IOHostFactory>> = {};
 
 /**
  * Installs the IO host of a context. The package entry points install theirs:
- * `@tochii/osb-sdk-js` and `/compat` install both, `/node` installs the Node
- * host plus the in-memory browser host (for `filesystem: 'memory'`), and
- * `/browser` installs the browser host only.
+ * `@tochii/osb-sdk-js` installs both, `/node` installs the Node host plus the
+ * in-memory browser host (for `filesystem: 'memory'`), and `/browser` installs
+ * the browser host only.
  */
 export function registerIOHost(context: ResolvedIOContext, create: IOHostFactory): void {
   ioHosts[context] = create;

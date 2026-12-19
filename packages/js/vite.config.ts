@@ -8,7 +8,6 @@ const pack = {
     core: 'src/core/index.ts',
     node: 'src/node/index.ts',
     browser: 'src/browser/index.ts',
-    compat: 'src/compat/index.ts',
   },
   platform: 'node',
   fixedExtension: false,

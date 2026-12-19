@@ -149,7 +149,6 @@ if (incrementalOnly) {
 if (!rustOnly && !incrementalOnly) {
   // Native binding build outputs.
   remove('packages/wasm/wasm');
-  remove('packages/wasm/wasm-compat');
   removeNestedChildren('packages/csharp', new Set(['bin', 'obj']));
   removeNestedTargets('packages/csharp');
   remove('packages/java/target');
