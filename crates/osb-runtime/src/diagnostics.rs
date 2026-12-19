@@ -54,6 +54,10 @@ pub enum DiagnosticCode {
     /// A command is long enough that splitting it is recommended.
     #[serde(rename = "osb.command.split_recommended")]
     CommandSplitRecommended,
+    /// A sprite mixes uniform `Scale` (`S`) and per-axis `ScaleVec` (`V`)
+    /// commands, which conflict in osu!; exports fall back to axis scales.
+    #[serde(rename = "osb.command.scale_conflict")]
+    CommandScaleConflict,
     /// A layer has no sprites and no samples.
     #[serde(rename = "osb.layer.empty")]
     LayerEmpty,
@@ -106,6 +110,7 @@ impl DiagnosticCode {
             DiagnosticCode::CommandDuplicate => "osb.command.duplicate",
             DiagnosticCode::CommandOverlap => "osb.command.overlap",
             DiagnosticCode::CommandSplitRecommended => "osb.command.split_recommended",
+            DiagnosticCode::CommandScaleConflict => "osb.command.scale_conflict",
             DiagnosticCode::LayerEmpty => "osb.layer.empty",
             DiagnosticCode::LoopInvalidCount => "osb.loop.invalid_count",
             DiagnosticCode::LoopEmpty => "osb.loop.empty",
@@ -210,6 +215,18 @@ fn diagnose_layer(layer: &Layer, layer_index: usize, out: &mut Vec<Diagnostic>) 
                 DiagnosticCode::SpriteEmptyTexture,
                 DiagnosticSeverity::Error,
                 format!("sprite {sprite_index} on layer {layer_index} has an empty texture path"),
+                Some(layer_index),
+                Some(sprite_index),
+                None,
+            ));
+        }
+        if sprite.has_scale_conflict() {
+            out.push(finding(
+                DiagnosticCode::CommandScaleConflict,
+                DiagnosticSeverity::Warning,
+                format!(
+                    "sprite {sprite_index} on layer {layer_index} mixes Scale (S) and ScaleVec (V) commands, which conflict in osu!; exports write every S as V with equal axes"
+                ),
                 Some(layer_index),
                 Some(sprite_index),
                 None,
@@ -587,6 +604,35 @@ mod tests {
             .iter()
             .map(|diagnostic| diagnostic.code)
             .collect()
+    }
+
+    #[test]
+    fn warns_about_mixed_scale_commands_and_exports_axis_scales() {
+        let mut storyboard = Storyboard::new();
+        let sprite = storyboard
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.scale(0.0, 100.0, 1.0, 2.0, OsbEasing::None);
+        sprite.scale_vec(
+            100.0,
+            200.0,
+            Vec2::new(2.0, 2.0),
+            Vec2::new(3.0, 1.0),
+            OsbEasing::None,
+        );
+        let report = summarize(diagnose_storyboard(&storyboard));
+        assert!(codes(&report).contains(&DiagnosticCode::CommandScaleConflict));
+        let text = crate::optimize::export_osb(&storyboard);
+        assert!(text.contains(" V,0,0,100,1,1,2,2"), "{text}");
+        assert!(!text.contains(" S,"), "{text}");
+
+        let mut clean = Storyboard::new();
+        clean
+            .layer("Foreground")
+            .create_sprite("sb/dot.png", OsbOrigin::Centre)
+            .scale(0.0, 100.0, 1.0, 2.0, OsbEasing::None);
+        let report = summarize(diagnose_storyboard(&clean));
+        assert!(!codes(&report).contains(&DiagnosticCode::CommandScaleConflict));
     }
 
     #[test]

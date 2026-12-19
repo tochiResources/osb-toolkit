@@ -638,6 +638,13 @@ fn export_sample_text(
 }
 
 fn export_sprite_text(layer: &str, sprite: &OsbSprite, formatter: &Formatter<'_>) -> String {
+    // osu! drives `S` and `V` from one scale: fall back to axis scales
+    // (diagnosed as `osb.command.scale_conflict`).
+    if sprite.has_scale_conflict() {
+        let mut resolved = sprite.clone();
+        resolved.resolve_scale_conflict();
+        return export_sprite_text(layer, &resolved, formatter);
+    }
     let threshold = sprite.command_split_threshold;
     let top_level_count: usize = sprite.commands().values().map(Vec::len).sum();
     if formatter.settings.optimise_sprites

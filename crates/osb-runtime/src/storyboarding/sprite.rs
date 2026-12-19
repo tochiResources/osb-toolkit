@@ -888,7 +888,54 @@ impl OsbSprite {
                 .is_some_and(|commands| !commands.is_empty())
         };
         (has(CommandType::Move) && (has(CommandType::MoveX) || has(CommandType::MoveY)))
-            || (has(CommandType::Scale) && has(CommandType::ScaleVec))
+            || self.has_scale_conflict()
+    }
+
+    /// Every command timeline of the sprite: top level, loops and triggers.
+    fn command_maps(&self) -> impl Iterator<Item = &HashMap<CommandType, Vec<Command>>> {
+        std::iter::once(&self.commands)
+            .chain(self.loops.iter().map(Loop::commands))
+            .chain(self.triggers.iter().map(Trigger::commands))
+    }
+
+    /// Whether the sprite mixes uniform `Scale` (`S`) and per-axis `ScaleVec`
+    /// (`V`) commands anywhere (top level, loops or triggers). osu! drives both
+    /// from one scale, so the two conflict on the same object.
+    pub fn has_scale_conflict(&self) -> bool {
+        let has = |kind: CommandType| {
+            self.command_maps()
+                .any(|map| map.get(&kind).is_some_and(|commands| !commands.is_empty()))
+        };
+        has(CommandType::Scale) && has(CommandType::ScaleVec)
+    }
+
+    /// Resolves a scale conflict by falling back to axis scales: every `Scale`
+    /// command becomes a `ScaleVec` with equal axes. Returns whether anything
+    /// changed (`false` when there is no conflict).
+    pub fn resolve_scale_conflict(&mut self) -> bool {
+        if !self.has_scale_conflict() {
+            return false;
+        }
+        fn convert(map: &mut HashMap<CommandType, Vec<Command>>) {
+            let Some(scales) = map.remove(&CommandType::Scale) else {
+                return;
+            };
+            let vectors = map.entry(CommandType::ScaleVec).or_default();
+            vectors.extend(scales.into_iter().map(|mut command| {
+                command.start_value = CommandValue::Vector2(command.start_value.as_vec2());
+                command.end_value = CommandValue::Vector2(command.end_value.as_vec2());
+                command
+            }));
+            vectors.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+        }
+        convert(&mut self.commands);
+        for group in &mut self.loops {
+            convert(group.commands_mut());
+        }
+        for group in &mut self.triggers {
+            convert(group.commands_mut());
+        }
+        true
     }
 
     /// Whether any per-kind command timeline has overlapping time ranges
