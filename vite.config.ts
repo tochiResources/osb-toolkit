@@ -128,6 +128,15 @@ export default defineConfig({
                     sync: { tokens: { setupVpVersion: 'v1.23.1' } },
                     ci: {
                         tokens: { setupVpVersion: 'v1.23.1' },
+                        jobOverrides: {
+                            ci: {
+                                env: {
+                                    RUSTC_WRAPPER: 'sccache',
+                                    SCCACHE_GHA_ENABLED: 'true',
+                                    CARGO_INCREMENTAL: '0',
+                                },
+                            },
+                        },
                         pullRequestBranches: [
                             'main',
                             'dev',
@@ -160,9 +169,11 @@ export default defineConfig({
                                     uses: 'actions/setup-dotnet@v6',
                                     with: { 'dotnet-version': '8.0.x\n10.0.x' },
                                 },
-                                {
-                                    run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
-                                },
+                                installWasmBindgen(),
+                                // Caches each compiled crate in the Actions cache; unlike a
+                                // `target/` cache it needs no checkout, so it can run here.
+                                { uses: 'mozilla-actions/sccache-action@v0.0.9' },
+                                nugetCache(),
                             ],
                             after: [
                                 { run: 'dotnet tool restore' },
@@ -207,6 +218,43 @@ export default defineConfig({
     resolve: { tsconfigPaths: true },
 });
 
+
+/** wasm-bindgen as a prebuilt binary (`cargo install` would compile it on every run). */
+function installWasmBindgen() {
+    return {
+        name: 'Install wasm-bindgen',
+        uses: 'taiki-e/install-action@v2',
+        with: { tool: 'wasm-bindgen@0.2.129' },
+    };
+}
+
+/**
+ * The Cargo registry and `target/` of a matrix job, restored after checkout (which
+ * would wipe it) and pruned of stale artifacts before it is saved.
+ */
+function rustCache() {
+    return {
+        name: 'Cache Rust build',
+        uses: 'Swatinem/rust-cache@v2',
+        with: { key: '${{ matrix.name }}', 'cache-on-failure': true },
+    };
+}
+
+/**
+ * The NuGet package folder. It lives outside the checkout, so it may be restored
+ * before it; each run saves a new entry and restores the newest.
+ */
+function nugetCache() {
+    return {
+        name: 'Cache NuGet packages',
+        uses: 'actions/cache@v5',
+        with: {
+            path: '~/.nuget/packages',
+            key: 'nuget-${{ runner.os }}-${{ github.run_id }}',
+            'restore-keys': 'nuget-${{ runner.os }}-',
+        },
+    };
+}
 
 function quoteShellArgument(value: string): string {
     return `"${value.replaceAll('"', '\\"')}"`;
@@ -401,7 +449,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Install wasm-bindgen',
                             if: "matrix.platform == 'wasm'",
-                            run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
+                            ...installWasmBindgen(),
                         },
                         {
                             name: 'Setup .NET',
@@ -413,7 +461,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             name: 'Setup Java',
                             if: "matrix.platform != 'wasm'",
                             uses: 'actions/setup-java@v6',
-                            with: { distribution: 'temurin', 'java-version': '25' },
+                            with: {
+                                distribution: 'temurin',
+                                'java-version': '25',
+                                cache: 'maven',
+                                'cache-dependency-path': 'packages/java/pom.xml',
+                            },
                         },
                         {
                             name: 'Setup Maven',
@@ -425,7 +478,11 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             name: 'Setup Python',
                             if: "matrix.platform != 'wasm'",
                             uses: 'actions/setup-python@v7',
-                            with: { 'python-version': '3.13' },
+                            with: {
+                                'python-version': '3.13',
+                                cache: 'pip',
+                                'cache-dependency-path': 'packages/python/pyproject.toml',
+                            },
                         },
                         {
                             name: 'Install Python dependencies',
@@ -436,8 +493,13 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             name: 'Setup Go',
                             if: "matrix.platform != 'wasm'",
                             uses: 'actions/setup-go@v7',
-                            with: { 'go-version': '1.25.x' },
+                            with: {
+                                'go-version': '1.25.x',
+                                'cache-dependency-path': 'packages/go/go.sum\nexamples/go/go.sum',
+                            },
                         },
+                        rustCache(),
+                        { ...nugetCache(), if: "matrix.platform != 'wasm'" },
                         { name: 'Build SDK artifacts', run: '${{ matrix.build }}', env: crossBuildEnv() },
                         {
                             name: 'Upload built SDK artifacts',
@@ -516,7 +578,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup Java',
                             uses: 'actions/setup-java@v6',
-                            with: { distribution: 'temurin', 'java-version': '25' },
+                            with: {
+                                distribution: 'temurin',
+                                'java-version': '25',
+                                cache: 'maven',
+                                'cache-dependency-path': 'packages/java/pom.xml',
+                            },
                         },
                         {
                             name: 'Setup Maven',
@@ -526,7 +593,11 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                         {
                             name: 'Setup Python',
                             uses: 'actions/setup-python@v7',
-                            with: { 'python-version': '3.13' },
+                            with: {
+                                'python-version': '3.13',
+                                cache: 'pip',
+                                'cache-dependency-path': 'packages/python/pyproject.toml',
+                            },
                         },
                         {
                             name: 'Install Python build dependencies',
@@ -733,7 +804,7 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Install wasm-bindgen',
                         if: "matrix.platform == 'wasm'",
-                        run: 'cargo install wasm-bindgen-cli --version 0.2.129 --locked',
+                        ...installWasmBindgen(),
                     },
                     {
                         name: 'Setup .NET',
@@ -745,7 +816,12 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         name: 'Setup Java',
                         if: "matrix.platform != 'wasm'",
                         uses: 'actions/setup-java@v6',
-                        with: { distribution: 'temurin', 'java-version': '25' },
+                        with: {
+                                distribution: 'temurin',
+                                'java-version': '25',
+                                cache: 'maven',
+                                'cache-dependency-path': 'packages/java/pom.xml',
+                            },
                     },
                     {
                         name: 'Setup Maven',
@@ -757,7 +833,11 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         name: 'Setup Python',
                         if: "matrix.platform != 'wasm'",
                         uses: 'actions/setup-python@v7',
-                        with: { 'python-version': '3.13' },
+                        with: {
+                                'python-version': '3.13',
+                                cache: 'pip',
+                                'cache-dependency-path': 'packages/python/pyproject.toml',
+                            },
                     },
                     {
                         name: 'Install Python dependencies',
@@ -768,8 +848,13 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         name: 'Setup Go',
                         if: "matrix.platform != 'wasm'",
                         uses: 'actions/setup-go@v7',
-                        with: { 'go-version': '1.25.x' },
+                        with: {
+                                'go-version': '1.25.x',
+                                'cache-dependency-path': 'packages/go/go.sum\nexamples/go/go.sum',
+                            },
                     },
+                    rustCache(),
+                    { ...nugetCache(), if: "matrix.platform != 'wasm'" },
                     {
                         name: 'Build SDK artifacts',
                         run: '${{ matrix.build }}',

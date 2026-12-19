@@ -30,7 +30,17 @@ jobs:
           dotnet-version: |-
             8.0.x
             10.0.x
-      - run: cargo install wasm-bindgen-cli --version 0.2.129 --locked
+      - name: Install wasm-bindgen
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.129
+      - uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Cache NuGet packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: "nuget-${{ runner.os }}-${{ github.run_id }}"
+          restore-keys: "nuget-${{ runner.os }}-"
       - name: Checkout
         uses: actions/checkout@v7
         with:
@@ -63,3 +73,7 @@ jobs:
       - run: yarn test:cpp
       - run: yarn test:python
       - run: yarn test:wasm
+    env:
+      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: "true"
+      CARGO_INCREMENTAL: "0"
