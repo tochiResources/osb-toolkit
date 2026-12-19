@@ -1,0 +1,539 @@
+//! The stateless JSON bridge (`osbtk_exec`). Every operation is dispatched here,
+//! so the C surface stays small and new API is added in one place. Responses are
+//! serialized from the typed `osb-api` models, so the wire shape and the OpenAPI
+//! contract cannot drift.
+
+use osb_api::response::OkResult;
+use osb_api::{
+    ArcRequest, Beatmap, BeatmapTimeRequest, BoolResult, BooleanRequest, ContourListResult,
+    ControlPoint, ControlPointValueRequest, ControlPointsResult, CurveDistanceRequest, CurveKind,
+    CurveOffsetRequest, CurvePointRequest, CurveRequest, CurveSampleRequest, CurveSpec,
+    DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
+    ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
+    ExtractFramesRequest, FftResult, FitRequest, FitResult, HitObjectsResult, ImageProcessRequest,
+    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteTextRequest, IoWriteTextResult, LineIntersectRequest, OptimizeOptions,
+    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
+    OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
+    OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
+    ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult, StrokeRequest,
+    TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult, VersionResult,
+};
+use osb_core::curve::{Curve, Vec2};
+use osb_runtime::audio::AudioBuffer;
+use osb_runtime::mapset::parse_osu;
+use osb_runtime::storyboarding::Storyboard;
+use serde_json::Value;
+
+use crate::{error_json, to_json};
+
+/// Runs a JSON request (`{"op": "...", ...}`) and returns a JSON response.
+const MATH_OPERATION_PREFIX: &str = "Math.";
+
+/// The core math classes whose typed operations share the `math_ops` dispatcher.
+const MATH_CLASS_PREFIXES: [&str; 7] = [
+    MATH_OPERATION_PREFIX,
+    "Vector2.",
+    "Vector3.",
+    "Vector4.",
+    "Matrix4.",
+    "Quaternion.",
+    "Box2.",
+];
+
+/// Whether an operation is one of the typed math operations (including the
+/// `Color` conversions that moved out of the old `Math` class).
+fn is_math_op(op: &str) -> bool {
+    MATH_CLASS_PREFIXES
+        .iter()
+        .any(|prefix| op.starts_with(prefix))
+        || matches!(
+            op,
+            "Color.fromHsb"
+                | "Color.fromHsl"
+                | "Color.lerp"
+                | "Color.multiplyRgb"
+                | "Color.named"
+                | "Color.toHsl"
+                | "Color.toRgba8"
+        )
+}
+
+pub fn exec(request: &str) -> String {
+    let value: Value = match serde_json::from_str(request) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let _filesystem = match request_filesystem(&value) {
+        Ok(context) => osb_core::io::with_filesystem(context),
+        Err(error) => return error_json(&error),
+    };
+    let operation = value.get("op").and_then(Value::as_str).unwrap_or("");
+    if let Some(result) = crate::runtime_object_ops::dispatch(operation, &value) {
+        return result;
+    }
+    match operation {
+        "Engine.version" => to_json(&VersionResult {
+            version: env!("CARGO_PKG_VERSION").to_string(),
+        }),
+        "StoryboardField.getSizeCompact" => {
+            to_json(&osb_runtime::common::StoryboardField::SIZE_COMPACT)
+        }
+        "StoryboardField.getSizeWidescreen" => {
+            to_json(&osb_runtime::common::StoryboardField::SIZE_WIDESCREEN)
+        }
+        "StoryboardField.getBoundsCompact" => {
+            to_json(&osb_runtime::common::StoryboardField::BOUNDS_COMPACT)
+        }
+        "StoryboardField.getBoundsWidescreen" => {
+            to_json(&osb_runtime::common::StoryboardField::BOUNDS_WIDESCREEN)
+        }
+        "OsuPlayfield.getSize" => to_json(&osb_runtime::common::OsuPlayfield::SIZE),
+        "OsuPlayfield.getCentre" => to_json(&osb_runtime::common::OsuPlayfield::CENTRE),
+        "OsuPlayfield.getPlayfieldCentre" => {
+            to_json(&osb_runtime::common::OsuPlayfield::PLAYFIELD_CENTRE)
+        }
+        "OsuPlayfield.getObjectRadius" => to_json(&ScalarResult {
+            value: osb_runtime::common::OsuPlayfield::OBJECT_RADIUS,
+        }),
+        "OsuPlayfield.getStoryboardSize" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_SIZE)
+        }
+        "OsuPlayfield.getStoryboardWidescreenSize" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_WIDESCREEN_SIZE)
+        }
+        "OsuPlayfield.getStoryboardOffset" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_OFFSET)
+        }
+        "OsuPlayfield.getStoryboardBounds" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_BOUNDS)
+        }
+        "OsuPlayfield.getStoryboardWidescreenBounds" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS)
+        }
+        "OsuPlayfield.getHitobjectStackingOffset" => to_json(&ScalarResult {
+            value: osb_runtime::common::OsuPlayfield::HITOBJECT_STACKING_OFFSET,
+        }),
+        "Scene2d.createNode" => crate::scene2d::create_node(&value),
+        "Scene2d.addTimeline" => crate::world_ops::scene2d_add_timeline(&value),
+        "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
+        "Scene3d.addTimeline" => crate::world_ops::scene3d_add_timeline(&value),
+        "StoryboardObjectGenerator.getLayer2d"
+        | "StoryboardObjectGenerator.getLayer3d"
+        | "StoryboardObjectScene2d.getLayer2d"
+        | "StoryboardObjectScene2d.getLayer3d"
+        | "StoryboardObjectScene3d.getLayer2d"
+        | "StoryboardObjectScene3d.getLayer3d" => crate::scene_ops::stateless_axis_layer(&value),
+        op @ ("Layer2d.createSprite"
+        | "Layer2d.createAnimation"
+        | "Layer2d.createLine"
+        | "Layer2d.createTriangle"
+        | "Layer2d.createMesh"
+        | "Layer3d.createSprite"
+        | "Layer3d.createAnimation"
+        | "Layer3d.createLine"
+        | "Layer3d.createLineEx"
+        | "Layer3d.createTriangle"
+        | "Layer3d.createMesh") => crate::scene_ops::layer_object_value(
+            op,
+            &value,
+            crate::scene_ops::bound_osb_layer(&value),
+        ),
+        "World2d.create" => crate::world_ops::world_create_with(
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::TwoD),
+        ),
+        "World3d.create" => crate::world_ops::world_create_with(
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::ThreeD),
+        ),
+        "World.addScene" => crate::world_ops::world_add_scene(&value),
+        "World.addCamera" => crate::world_ops::world_add_camera(&value),
+        "World.addTimeline" => crate::world_ops::world_add_timeline(&value),
+        "World.activeCamera" => crate::world_ops::world_active_camera(&value),
+        "World.activeScene" => crate::world_ops::world_active_scene(&value),
+        "World.activeTimeline" => crate::world_ops::world_active_timeline(&value),
+        "World.space" => crate::world_ops::world_space(&value),
+        "World.lodAt" => crate::world_ops::world_lod_at(&value),
+        "World.dofAt" => crate::world_ops::world_dof_at(&value),
+        "World.timeRange" => crate::world_ops::world_time_range_op(&value),
+        "World.generate" => crate::world_ops::world_generate(&value),
+        "TimelineContext.create" => crate::world_ops::timeline_create(&value),
+        "TimelineContext.addScene" => crate::world_ops::timeline_add_scene(&value),
+        "TimelineContext.assignMapset" => crate::world_ops::timeline_assign_mapset(&value),
+        "TimelineContext.assignDifficulty" => crate::world_ops::timeline_assign_difficulty(&value),
+        "TimelineContext.selectMapset" => crate::world_ops::timeline_select_mapset(&value),
+        "TimelineContext.selectDifficulty" => crate::world_ops::timeline_select_difficulty(&value),
+        "TimelineContext.activeBeatmap" => crate::world_ops::timeline_active_beatmap_op(&value),
+        "TimelineContext.contextInfo" => crate::world_ops::timeline_context_info_op(&value),
+        "Object3d.addChild" => crate::scene_ops::object3d_add_child(&value),
+        "Object3d.addChildren" => crate::scene_ops::object3d_add_children(&value),
+        "Object3d.stateAt" => crate::scene_ops::object3d_state_at(&value),
+        "Parsing.parseObj" => crate::object3d_ops::parse_obj_op(&value),
+        "Parsing.parseStl" => crate::object3d_ops::parse_stl_op(&value),
+        "Parsing.parseGltf" => crate::object3d_ops::parse_gltf_op(&value),
+        "Object2d.addChild" => crate::scene_ops::object2d_add_child(&value),
+        "Object2d.addChildren" => crate::scene_ops::object2d_add_children(&value),
+        "Object2d.stateAt" => crate::scene_ops::object2d_state_at(&value),
+        "Camera3d.stateAt" => crate::scene_ops::camera3d_state_at(&value),
+        "Camera3d.toScreenSpace" => crate::scene_ops::camera3d_to_screen_space(&value),
+        "Camera3d.linearizeZ" => crate::scene_ops::camera3d_linearize_z(&value),
+        "Camera2d.stateAt" => crate::scene_ops::camera2d_state_at(&value),
+        "Subdivision.sprite" => crate::object3d_ops::subdivision_sprite(&value),
+        "Orientation.resolve" => crate::object3d_ops::orientation_resolve(&value),
+        "Loop.detect" => crate::object3d_ops::loop_detect(&value),
+        "Procedural.generate" => crate::object3d_ops::procedural_generate(&value),
+        "Text.layout" => crate::object3d_ops::text_layout(&value),
+        "Text.plane" => crate::object3d_ops::text_plane(&value),
+        "Generator.createScene2d" => crate::scene_ops::generator_create_scene2d(&value),
+        "Generator.createScene3d" => crate::scene_ops::generator_create_scene3d(&value),
+        "Generator.createAudio" => to_json(&OkResult { ok: true }),
+        "Generator.createWorld" => crate::world_ops::world_create(&value),
+        "Generator.world" => crate::world_ops::generator_world_stateless(&value),
+        "Generator.scenes" => crate::world_ops::generator_scenes_stateless(&value),
+        "Generator.createTimeline" => crate::world_ops::generator_create_timeline(&value),
+        "Generator.selectTimeline" => crate::world_ops::generator_select_timeline(&value),
+        "Generator.activeTimeline" => crate::world_ops::generator_active_timeline(&value),
+        "Generator.assignMapset" => crate::world_ops::generator_assign_mapset(&value),
+        "Generator.assignDifficulty" => crate::world_ops::generator_assign_difficulty(&value),
+        "Generator.selectMapset" => crate::world_ops::generator_select_mapset(&value),
+        "Generator.selectDifficulty" => crate::world_ops::generator_select_difficulty(&value),
+        "Generator.activeContext" => crate::world_ops::generator_active_context(&value),
+        "Generator.bpmAt" => to_json(&osb_api::ScalarResult { value: 0.0 }),
+        "Generator.beatDurationAt" => to_json(&osb_api::ScalarResult { value: 0.0 }),
+        "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
+        "Generator.createNode2d" => crate::scene_ops::generator_create_node2d(&value),
+        "Generator.createNode3d" => crate::scene_ops::generator_create_node3d(&value),
+        "Generator.createCamera2d" => crate::scene_ops::generator_create_camera2d(&value),
+        "Generator.createCamera3d" => crate::scene_ops::generator_create_camera3d(&value),
+        "Parsing.parseOsu" => parse_osu_op(&value),
+        "IO.importOsu" => io_import_osu_op(&value),
+        "IO.importOsb" => io_import_osb_op(&value),
+        "Parsing.parseOsb" => parse_osb_op(&value),
+        "Parsing.parseStoryboard" => parse_storyboard_op(&value),
+        "IO.exportOsu" => export_osu_op(&value),
+        "IO.importOsz" => import_osz_op(&value),
+        "IO.exportOsz" => export_osz_op(&value),
+        "Audio.fft" => fft_op(&value),
+        "IO.environment" => io_environment_op(),
+        "IO.installGlobalHost" => io_install_global_host_op(),
+        "IO.read" => io_read_op(&value),
+        "IO.readString" => io_read_string_op(&value),
+        "IO.write" => io_write_op(&value),
+        "IO.writeString" => io_write_string_op(&value),
+        "IO.exists" => io_exists_op(&value),
+        "IO.isFile" => io_is_file_op(&value),
+        "IO.isDir" => io_is_dir_op(&value),
+        "IO.fileSize" => io_file_size_op(&value),
+        "IO.list" => io_list_op(&value),
+        "IO.createDirAll" => io_create_dir_all_op(&value),
+        "IO.copy" => io_copy_op(&value),
+        "IO.rename" => io_rename_op(&value),
+        "IO.removeFile" => io_remove_file_op(&value),
+        "IO.removeDirAll" => io_remove_dir_all_op(&value),
+        "Easing.applyEasing" => crate::json::apply_easing(&value),
+        "Easing.easingValue" => easing_value(&value),
+        op if is_math_op(op) => crate::math_ops::math_op(op, &value),
+        "Curve.length" => curve_length_op(&value),
+        "Curve.flatten" => curve_flatten_op(&value),
+        "Curve.boundingBox" => curve_bounding_box_op(&value),
+        "Curve.point" => curve_point_op(&value),
+        "Curve.tangent" => curve_tangent_op(&value),
+        "Curve.sample" => curve_sample_op(&value),
+        "Curve.simplify" => simplify_op(&value),
+        "Curve.normal" => curve_normal_op(&value),
+        "Curve.curvature" => curve_curvature_op(&value),
+        "Curve.distanceTo" => curve_distance_to_op(&value),
+        "Curve.offset" => curve_offset_op(&value),
+        "Curve.arc" => curve_arc_op(&value),
+        "Curve.ellipse" => curve_ellipse_op(&value),
+        "Curve.fit" => curve_fit_op(&value),
+        "Curve.stroke" => curve_stroke_op(&value),
+        "Curve.boolean" => curve_boolean_op(&value),
+        "Curve.lineIntersect" => line_intersect_op(&value),
+        "Diagnostics.diagnoseOsb" => diagnose_osb_op(&value),
+        "Diagnostics.diagnoseOsu" => diagnose_osu_op(&value),
+        "Diagnostics.diagnoseStoryboard" => diagnose_storyboard_model_op(&value),
+        "Diagnostics.frameStats" => frame_stats_op(&value),
+        "Diagnostics.diagnoseBeatmap" => diagnose_beatmap_model_op(&value),
+        "Beatmap.timingPointAt" => beatmap_timing_point_at(&value),
+        "Beatmap.controlPointAt" => beatmap_control_point_at(&value),
+        "Beatmap.bpmAt" => beatmap_bpm_at(&value),
+        "Beatmap.beatDurationAt" => beatmap_beat_duration_at(&value),
+        "Beatmap.hitObjectCount" => beatmap_hit_object_count(&value),
+        "Beatmap.info" => beatmap_info(&value),
+        "Beatmap.difficultyRange" => beatmap_difficulty_range(&value),
+        "Beatmap.hitObjects" => beatmap_hit_objects(&value),
+        "Beatmap.controlPoints" => beatmap_control_points(&value),
+        "Beatmap.timingPoints" => beatmap_timing_points(&value),
+        "Beatmap.timingTicks" => beatmap_timing_ticks(&value),
+        "ControlPoint.bpm" => control_point_bpm(&value),
+        "ControlPoint.isInherited" => control_point_is_inherited(&value),
+        "Optimize.optimizeOsb" => optimize_osb_op(&value),
+        "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
+        "Optimize.reduceKeyframes" => reduce_keyframes_op(&value),
+        "Optimize.smoothKeyframes" => smooth_keyframes_op(&value),
+        "Optimize.reduceCommands" => reduce_commands_op(&value),
+        "IO.exportOsb" => export_osb_op(&value),
+        "IO.exportStoryboard" => export_storyboard_model_op(&value),
+        "IO.injectOsuEvents" => inject_osu_events_op(&value),
+        "Optimize.optimizeOsu" => optimize_osu_op(&value),
+        "Image.info" => image_info_op(&value),
+        "Image.process" => image_process_op(&value),
+        "Image.glow" => image_effect_op::<osb_api::image::ImageGlowRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    glow: Some(r.glow),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.dropShadow" => {
+            image_effect_op::<osb_api::image::ImageDropShadowRequest>(&value, |r| {
+                (
+                    r.path,
+                    r.output,
+                    osb_image::ImageOptions {
+                        drop_shadow: Some(r.drop_shadow),
+                        ..Default::default()
+                    },
+                )
+            })
+        }
+        "Image.outline" => image_effect_op::<osb_api::image::ImageOutlineRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    outline: Some(r.outline),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.bevel" => image_effect_op::<osb_api::image::ImageBevelRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    bevel: Some(r.bevel),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.gradientMap" => {
+            image_effect_op::<osb_api::image::ImageGradientMapRequest>(&value, |r| {
+                (
+                    r.path,
+                    r.output,
+                    osb_image::ImageOptions {
+                        gradient_map: Some(r.gradient_map),
+                        ..Default::default()
+                    },
+                )
+            })
+        }
+        "Image.pattern" => image_effect_op::<osb_api::image::ImagePatternRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    pattern: Some(r.pattern),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.blur" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    blur: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.sharpen" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    sharpen: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.brightness" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    brightness: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.contrast" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    contrast: Some(r.amount),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.pixelate" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    pixelate: Some(r.amount.max(1.0).round() as u32),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.grayscale" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    grayscale: Some(true),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.invert" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    invert: Some(true),
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.resize" => image_effect_op::<osb_api::image::ImageResizeRequest>(&value, |r| {
+            (
+                r.path,
+                r.output,
+                osb_image::ImageOptions {
+                    resize_width: r.width,
+                    resize_height: r.height,
+                    ..Default::default()
+                },
+            )
+        }),
+        "Image.createGlow" => echo_value::<osb_api::image::ImageGlow>(&value),
+        "Image.createDropShadow" => echo_value::<osb_api::image::ImageDropShadow>(&value),
+        "Image.createOutline" => echo_value::<osb_api::image::ImageOutline>(&value),
+        "Image.createBevel" => echo_value::<osb_api::image::ImageBevel>(&value),
+        "Image.createGradientMap" => echo_value::<osb_api::image::ImageGradientMap>(&value),
+        "Image.createPattern" => echo_value::<osb_api::image::ImagePattern>(&value),
+        "Image.createColor" => echo_value::<osb_api::image::ImageColor>(&value),
+        "Text.measure" => text_measure_op(&value),
+        "Text.createStyle" => echo_value::<osb_api::TextStyle>(&value),
+        "Text.render" => text_render_op(&value),
+        "Text.renderUnits" => text_render_units_op(&value),
+        "ImageGen.renderShapes" => render_shapes_op(&value),
+        "ImageGen.packAtlas" => pack_atlas_op(&value),
+        "Media.info" => media_info_op(&value),
+        "Media.extractFrames" => extract_frames_op(&value),
+        "Media.encodeVideo" => encode_video_op(&value),
+        "Media.extractAudio" => extract_audio_op(&value),
+        "Media.exportStoryboardVideo" => export_storyboard_op(&value),
+        "Helpers.keyframes" => crate::helpers::storyboarding3d_helper(&value),
+        "Helpers.commands" => crate::helpers::storyboard_helper(&value),
+        "Helpers.call" => crate::helpers::helper(&value),
+        "Keyframe.call" => crate::helpers::namespace_helper(&value, "keyframe"),
+        "Timeline.call" => crate::helpers::namespace_helper(&value, "timeline"),
+        "Color.call" => crate::helpers::namespace_helper(&value, "color"),
+        "Command.call" => crate::helpers::namespace_helper(&value, "command"),
+        "Command.createCommand" => {
+            command_factory::<osb_api::CommandCreateRequest>(&value, |request| request.build())
+        }
+        "Command.createParameter" => {
+            command_factory::<osb_api::CommandParameterCreateRequest>(&value, |request| {
+                request.build()
+            })
+        }
+        "Command.createMove" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Move)
+            })
+        }
+        "Command.createMoveX" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::MoveX)
+            })
+        }
+        "Command.createMoveY" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::MoveY)
+            })
+        }
+        "Command.createScale" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Scale)
+            })
+        }
+        "Command.createScaleVec" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::ScaleVec)
+            })
+        }
+        "Command.createRotate" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Rotate)
+            })
+        }
+        "Command.createFade" => {
+            command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Fade)
+            })
+        }
+        "Command.createColor" => {
+            command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Color)
+            })
+        }
+        "Command.createColorHsb" => {
+            command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::ColorHsb)
+            })
+        }
+        "Command.createAnchor" => {
+            command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| {
+                request.build(osb_api::StoryboardCommandKind::Anchor)
+            })
+        }
+        "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
+        "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
+        op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
+        other => match crate::runtime_object_ops::dispatch(other, &value)
+            .or_else(|| crate::interop_ops::dispatch(other, &value))
+        {
+            Some(result) => result,
+            None => error_json(&format!("unknown op: {other}")),
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests;
+
+mod parsing;
+use parsing::*;
+mod io;
+use io::*;
+mod curve;
+pub(crate) use curve::*;
+mod diagnostics;
+use diagnostics::*;
+mod beatmap;
+use beatmap::*;
+mod optimize;
+use optimize::*;
+mod media;
+use media::*;

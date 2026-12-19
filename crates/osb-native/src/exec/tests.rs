@@ -1,0 +1,937 @@
+use super::*;
+
+#[test]
+fn reports_the_version() {
+    let value: Value = serde_json::from_str(&exec(r#"{"op":"Engine.version"}"#)).unwrap();
+    assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
+}
+
+#[test]
+fn exposes_storyboard_field_and_playfield_conventions() {
+    let call = |op: &str| -> Value {
+        serde_json::from_str(&exec(&serde_json::json!({ "op": op }).to_string())).unwrap()
+    };
+    let compact = call("StoryboardField.getSizeCompact");
+    assert_eq!(compact["x"], 640.0);
+    assert_eq!(compact["y"], 480.0);
+    let widescreen = call("StoryboardField.getSizeWidescreen");
+    assert_eq!(widescreen["x"], 854.0);
+    assert_eq!(widescreen["y"], 480.0);
+    let bounds = call("StoryboardField.getBoundsWidescreen");
+    assert_eq!(bounds["min"]["x"], -107.0);
+    assert_eq!(bounds["max"]["x"], 747.0);
+
+    let playfield = call("OsuPlayfield.getSize");
+    assert_eq!(playfield["x"], 512.0);
+    assert_eq!(playfield["y"], 384.0);
+    let storyboard = call("OsuPlayfield.getStoryboardSize");
+    assert_eq!(storyboard["x"], 640.0);
+    assert_eq!(storyboard["y"], 480.0);
+    let storyboard_widescreen = call("OsuPlayfield.getStoryboardWidescreenSize");
+    assert_eq!(storyboard_widescreen["x"], 854.0);
+    assert_eq!(storyboard_widescreen["y"], 480.0);
+    let offset = call("OsuPlayfield.getStoryboardOffset");
+    assert_eq!(offset["x"], 64.0);
+    assert_eq!(offset["y"], 56.0);
+    assert_eq!(
+        call("OsuPlayfield.getHitobjectStackingOffset")["value"],
+        6.4
+    );
+    assert_eq!(call("OsuPlayfield.getObjectRadius")["value"], 64.0);
+    let bounds = call("OsuPlayfield.getStoryboardWidescreenBounds");
+    assert_eq!(bounds["min"]["x"], -107.0);
+    assert_eq!(bounds["max"]["x"], 747.0);
+}
+
+#[test]
+fn parses_a_beatmap_summary() {
+    let request = serde_json::json!({
+        "op": "Parsing.parseOsu",
+        "text": "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
+                 [TimingPoints]\n0,500,4,2,1,100,1,0\n\
+                 [HitObjects]\n256,192,1000,1,0\n"
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["audioFilename"], "song.mp3");
+    assert_eq!(value["timingPoints"][0]["beatDuration"], 500.0);
+    assert_eq!(value["timingPoints"][0]["bpm"], 120.0);
+    assert_eq!(value["hitObjects"][0]["kind"], "Circle");
+    assert_eq!(value["sliderMultiplier"], 1.4);
+}
+
+#[test]
+fn parses_an_osb_summary() {
+    let request = serde_json::json!({
+        "op": "Parsing.parseOsb",
+        "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n"
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["spriteCount"], 1);
+}
+
+#[test]
+fn rejects_unknown_operations() {
+    let value: Value = serde_json::from_str(&exec(r#"{"op":"nope"}"#)).unwrap();
+    assert!(value["error"].is_string());
+}
+
+#[test]
+fn rejects_sprite_creation_outside_generators_layers_and_groups() {
+    for op in [
+        "Scene2d.createSprite",
+        "Scene3d.createSprite",
+        "Sprite2d.create",
+        "Sprite3d.create",
+    ] {
+        let request = serde_json::json!({ "op": op }).to_string();
+        let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+        assert!(
+            value["error"].is_string(),
+            "{op} should be rejected: {value}"
+        );
+    }
+}
+
+#[test]
+fn measures_a_curve() {
+    let request = serde_json::json!({
+        "op": "Curve.length",
+        "curve": { "kind": "Linear", "points": [{ "x": 0.0, "y": 0.0 }, { "x": 100.0, "y": 0.0 }] }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["value"], 100.0);
+
+    let request = serde_json::json!({
+        "op": "Curve.boundingBox",
+        "curve": { "kind": "Quadratic", "points": [
+            { "x": 0.0, "y": 0.0 }, { "x": 50.0, "y": 100.0 }, { "x": 100.0, "y": 0.0 }
+        ] }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["min"]["x"], 0.0);
+    assert_eq!(value["max"]["x"], 100.0);
+    assert!((value["max"]["y"].as_f64().unwrap() - 50.0).abs() < 1e-6);
+}
+
+#[test]
+fn queries_and_samples_a_curve() {
+    let curve = serde_json::json!({ "kind": "Linear", "points": [
+        { "x": 0.0, "y": 0.0 }, { "x": 100.0, "y": 0.0 }
+    ] });
+
+    let request = serde_json::json!({ "op": "Curve.point", "curve": curve, "t": 0.5 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["x"], 50.0);
+    assert_eq!(value["y"], 0.0);
+
+    let request =
+        serde_json::json!({ "op": "Curve.tangent", "curve": curve, "t": 0.5 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!((value["x"].as_f64().unwrap() - 1.0).abs() < 1e-6);
+
+    let request =
+        serde_json::json!({ "op": "Curve.sample", "curve": curve, "count": 3 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["points"].as_array().unwrap().len(), 3);
+    assert_eq!(value["points"][2]["x"], 100.0);
+}
+
+#[test]
+fn simplifies_a_polyline() {
+    let request = serde_json::json!({
+        "op": "Curve.simplify",
+        "points": [
+            { "x": 0.0, "y": 0.0 }, { "x": 1.0, "y": 0.05 },
+            { "x": 2.0, "y": 0.0 }, { "x": 3.0, "y": 0.0 }
+        ],
+        "tolerance": 0.1
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["points"].as_array().unwrap().len(), 2);
+    assert_eq!(value["points"][1]["x"], 3.0);
+}
+
+#[test]
+fn reports_curve_normal_curvature_distance_and_offset() {
+    let curve = serde_json::json!({ "kind": "Linear", "points": [
+        { "x": 0.0, "y": 0.0 }, { "x": 100.0, "y": 0.0 }
+    ] });
+
+    let request = serde_json::json!({ "op": "Curve.normal", "curve": curve, "t": 0.5 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!(value["x"].as_f64().unwrap().abs() < 1e-6);
+    assert!((value["y"].as_f64().unwrap().abs() - 1.0).abs() < 1e-6);
+
+    let request =
+        serde_json::json!({ "op": "Curve.curvature", "curve": curve, "t": 0.5 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!(value["value"].as_f64().unwrap().abs() < 1e-6);
+
+    let request = serde_json::json!({
+        "op": "Curve.distanceTo",
+        "curve": curve,
+        "point": { "x": 50.0, "y": 10.0 }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!((value["value"].as_f64().unwrap() - 10.0).abs() < 1e-6);
+
+    let request =
+        serde_json::json!({ "op": "Curve.offset", "curve": curve, "distance": 5.0 }).to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["points"].as_array().unwrap().len(), 2);
+    assert!((value["points"][0]["y"].as_f64().unwrap().abs() - 5.0).abs() < 1e-6);
+}
+
+#[test]
+fn diagnoses_artifacts() {
+    let request = serde_json::json!({
+        "op": "Diagnostics.diagnoseOsb",
+        "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,100,0,1\n"
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!(value["diagnostics"].is_array());
+    assert!(value["errorCount"].is_number());
+
+    let request = serde_json::json!({
+        "op": "Diagnostics.diagnoseOsu",
+        "text": "osu file format v14\n\n[General]\nAudioFilename: \nMode: 0\n"
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!(value["diagnostics"].is_array());
+    assert!(value["errorCount"].as_u64().unwrap() >= 1);
+}
+
+#[test]
+fn builds_scene_objects_and_generates_a_scene() {
+    let sprite: Value = serde_json::from_str(&crate::scene_ops::scene3d_create_sprite(
+        &serde_json::json!({ "texturePath": "sb/dot.png", "origin": 4 }),
+    ))
+    .unwrap();
+    assert_eq!(sprite["kind"], "sprite", "{sprite}");
+    let sprite = sprite.clone();
+
+    let request = serde_json::json!({
+        "op": "Object3d.addChild",
+        "object": { "kind": "group", "name": "root" },
+        "child": sprite
+    })
+    .to_string();
+    let node: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(node["children"].as_array().unwrap().len(), 1);
+
+    let request = serde_json::json!({
+        "op": "Generator.generateScene",
+        "scene": {
+            "scene3d": {
+                "nodes": [node],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+                "options": { "endTime": 0 }
+            }
+        }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!(value["layers"].is_array(), "{value}");
+    let sprites = value["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .count();
+    assert_eq!(sprites, 1);
+}
+
+#[test]
+fn parses_meshes_and_lays_out_text() {
+    let request = serde_json::json!({
+        "op": "Parsing.parseObj",
+        "text": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
+        "parseOptions": { "spritePath": "sb/tri.png", "bitmapSize": [64, 64] }
+    })
+    .to_string();
+    let attr: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(attr["kind"], "mesh");
+    assert_eq!(attr["vertices"].as_array().unwrap().len(), 3);
+    assert_eq!(attr["faces"][0]["indices"], serde_json::json!([0, 1, 2]));
+
+    let request = serde_json::json!({
+        "op": "Text.layout",
+        "text": "ab",
+        "atlas": {
+            "lineHeight": 10,
+            "glyphs": {
+                "a": { "sprite": "sb/a.png", "width": 10, "height": 10 },
+                "b": { "sprite": "sb/b.png", "width": 10, "height": 10 }
+            }
+        }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["glyphs"].as_array().unwrap().len(), 2);
+    assert_eq!(value["glyphs"][1]["position"][0], 10.0);
+}
+
+#[test]
+fn samples_scene_cameras_and_objects() {
+    let request = serde_json::json!({
+        "op": "Camera3d.stateAt",
+        "camera": {
+            "kind": "orthographic",
+            "position": [{ "time": 0, "value": [0, 0, 5] }],
+            "viewHeight": [{ "time": 0, "value": 480 }]
+        },
+        "time": 0
+    })
+    .to_string();
+    let state: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert!((state["focusDistance"].as_f64().unwrap() - 1.6).abs() < 1e-6);
+
+    let request = serde_json::json!({
+        "op": "Object3d.stateAt",
+        "node": {
+            "kind": "group",
+            "position": [{ "time": 0, "value": [2, 3, 4] }],
+            "color": [{ "time": 0, "value": [1, 0.5, 0.25, 1] }]
+        },
+        "time": 0
+    })
+    .to_string();
+    let state: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(state["worldTransform"]["m"][12], 2.0);
+    assert_eq!(state["color"]["g"], 0.5);
+}
+
+#[test]
+fn reads_beatmap_values() {
+    let beatmap = serde_json::json!({
+        "formatVersion": 14,
+        "id": 0,
+        "audioFilename": "song.mp3",
+        "title": "T",
+        "artist": "A",
+        "creator": "C",
+        "version": "V",
+        "mode": 0,
+        "approachRate": 5,
+        "circleSize": 5,
+        "overallDifficulty": 5,
+        "hpDrainRate": 5,
+        "sliderMultiplier": 1.4,
+        "sliderTickRate": 1,
+        "stackLeniency": 0.7,
+        "comboColors": [],
+        "backgroundPath": null,
+        "bookmarks": [],
+        "breaks": [],
+        "timingPoints": [{ "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": true, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 }],
+        "hitObjects": []
+    });
+    let request = serde_json::json!({
+        "op": "Beatmap.bpmAt",
+        "beatmap": beatmap,
+        "time": 100
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["value"], 120.0);
+}
+
+#[test]
+fn optimizes_a_storyboard() {
+    let request = serde_json::json!({
+        "op": "Optimize.optimizeOsb",
+        "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n",
+        "options": { "deduplicate": true }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    assert_eq!(value["stats"]["deduplicated"], 1);
+    assert!(value["osb"].as_str().unwrap().contains("Sprite,Foreground"));
+}
+#[test]
+fn every_openapi_operation_is_dispatched() {
+    let spec: Value = serde_json::from_str(&osb_api::openapi_json()).unwrap();
+    let mut runtime = crate::runtime::OsbTKRuntime::new(640.0, 480.0);
+    let mut openapi_ops = std::collections::BTreeSet::new();
+    for (_path, item) in spec["paths"].as_object().unwrap() {
+        let op = item["post"]["operationId"].as_str().unwrap();
+        openapi_ops.insert(op.to_string());
+        let request = serde_json::json!({ "op": op }).to_string();
+        let mut response = exec(&request);
+        if response.contains("unknown op") {
+            response = crate::runtime::runtime_exec(&mut runtime, &request);
+        }
+        assert!(
+            !response.contains("unknown op") && !response.contains("unknown runtime op"),
+            "OpenAPI operation is not dispatched: {op} -> {response}"
+        );
+    }
+
+    let mut dispatched = std::collections::BTreeSet::new();
+    // The dispatchers: `exec` and `runtime`, as files or split modules.
+    fn dispatcher_sources(path: &std::path::Path, out: &mut Vec<String>) {
+        if path.is_dir() {
+            let mut entries: Vec<_> = std::fs::read_dir(path)
+                .unwrap()
+                .map(|entry| entry.unwrap().path())
+                .collect();
+            entries.sort();
+            for entry in entries {
+                dispatcher_sources(&entry, out);
+            }
+        } else if path.extension().is_some_and(|ext| ext == "rs")
+            && !path
+                .file_stem()
+                .is_some_and(|stem| stem.to_string_lossy().ends_with("tests"))
+        {
+            out.push(std::fs::read_to_string(path).unwrap());
+        }
+    }
+    let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut sources = Vec::new();
+    for name in ["exec", "runtime"] {
+        for candidate in [src.join(format!("{name}.rs")), src.join(name)] {
+            if candidate.exists() {
+                dispatcher_sources(&candidate, &mut sources);
+            }
+        }
+    }
+    for source in &sources {
+        for line in source
+            .lines()
+            .take_while(|line| !line.contains("#[cfg(test)]"))
+        {
+            if !line.contains("=>") && !line.contains(" | ") {
+                continue;
+            }
+            let mut quoted = false;
+            for part in line.split('"').skip(1).step_by(2) {
+                quoted = !quoted;
+                if quoted
+                    && part.contains('.')
+                    && !part.bytes().any(|byte| byte.is_ascii_whitespace())
+                {
+                    dispatched.insert(part.to_string());
+                }
+            }
+        }
+    }
+    let missing_from_openapi: Vec<_> = dispatched
+        .iter()
+        .filter(|op| !openapi_ops.contains(*op))
+        .cloned()
+        .collect();
+    assert!(
+        missing_from_openapi.is_empty(),
+        "native operations missing from OpenAPI: {missing_from_openapi:?}"
+    );
+}
+
+#[test]
+fn parses_a_beatmap_file() {
+    let path = std::env::temp_dir().join("osbtk_parse_osu_file_test.osu");
+    std::fs::write(
+        &path,
+        "osu file format v14\n\n[General]\nAudioFilename: file.mp3\n[Metadata]\nTitle:File\nArtist:Artist\nCreator:Creator\nVersion:Hard\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n100,100,1000,1,0\n",
+    )
+    .unwrap();
+    let response = exec(
+        &serde_json::json!({ "op": "IO.importOsu", "path": path.to_string_lossy() }).to_string(),
+    );
+    let _ = std::fs::remove_file(&path);
+    let value: Value = serde_json::from_str(&response).unwrap();
+    assert_eq!(value["audioFilename"], "file.mp3");
+    assert_eq!(value["title"], "File");
+}
+
+#[test]
+fn parses_resolves_and_detects_source_operations() {
+    let orientation = exec(
+        &serde_json::json!({
+            "op": "Orientation.resolve",
+            "orientation": { "mode": "legacy", "axis": "unitX" },
+            "context": {
+                "wvp": { "m": [1.0,0.0,0.0,0.0, 0.0,1.0,0.0,0.0, 0.0,0.0,1.0,0.0, 0.0,0.0,0.0,1.0] },
+                "camera": {
+                    "viewProjection": { "m": [1.0,0.0,0.0,0.0, 0.0,1.0,0.0,0.0, 0.0,0.0,1.0,0.0, 0.0,0.0,0.0,1.0] },
+                    "aspectRatio": 1.0,
+                    "focusDistance": 1.0,
+                    "resolutionScale": 1.0,
+                    "nearClip": 0.0,
+                    "nearFade": 0.0,
+                    "farFade": 100.0,
+                    "farClip": 100.0,
+                    "dofFocus": 0.0,
+                    "dofRange": 0.0,
+                    "dofMaxBlur": 0.0
+                },
+                "spriteScale": { "x": 1.0, "y": 1.0 },
+                "worldScale": { "x": 1.0, "y": 1.0, "z": 1.0 },
+                "rotationXyz": { "x": 0.0, "y": 0.0, "z": 0.0 },
+                "w": 1.0
+            }
+        })
+        .to_string(),
+    );
+    let orientation: Value = serde_json::from_str(&orientation).unwrap();
+    assert!(!orientation["rotation"].is_null(), "{orientation}");
+
+    let loop_result = exec(
+        &serde_json::json!({
+            "op": "Loop.detect",
+            "samples": [
+                { "time": 0.0, "value": 0.0 },
+                { "time": 10.0, "value": 0.0 },
+                { "time": 20.0, "value": 0.0 },
+                { "time": 30.0, "value": 0.0 }
+            ],
+            "minPeriod": 10.0,
+            "maxPeriod": 40.0,
+            "tolerance": 0.001
+        })
+        .to_string(),
+    );
+    let loop_result: Value = serde_json::from_str(&loop_result).unwrap();
+    assert_eq!(loop_result["detection"]["period"], 10.0);
+}
+#[test]
+fn queries_beatmap_lists_difficulty_and_ticks() {
+    let beatmap = serde_json::json!({
+        "formatVersion": 14,
+        "id": 0,
+        "audioFilename": "song.mp3",
+        "title": "T",
+        "artist": "A",
+        "creator": "C",
+        "version": "V",
+        "mode": 0,
+        "approachRate": 9,
+        "circleSize": 5,
+        "overallDifficulty": 5,
+        "hpDrainRate": 5,
+        "sliderMultiplier": 1.4,
+        "sliderTickRate": 1,
+        "stackLeniency": 0.7,
+        "comboColors": [],
+        "backgroundPath": null,
+        "bookmarks": [],
+        "breaks": [],
+        "timingPoints": [
+            { "time": 0, "beatDuration": 500, "speedMultiplier": 1, "bpm": 120, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": true, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 },
+            { "time": 1000, "beatDuration": 0, "speedMultiplier": 2, "bpm": 0, "beatPerMeasure": 4, "sampleSet": "Normal", "customSampleSet": 0, "volume": 100, "timingChange": false, "isKiai": false, "omitFirstBarLine": false, "effectFlags": 0 }
+        ],
+        "hitObjects": []
+    });
+    let difficulty = exec(
+        &serde_json::json!({
+            "op": "Beatmap.difficultyRange",
+            "difficulty": 9,
+            "min": 1800,
+            "mid": 1200,
+            "max": 450
+        })
+        .to_string(),
+    );
+    let difficulty: Value = serde_json::from_str(&difficulty).unwrap();
+    assert_eq!(difficulty["value"], 600.0);
+    let info = exec(&serde_json::json!({ "op": "Beatmap.info", "beatmap": beatmap }).to_string());
+    let info: Value = serde_json::from_str(&info).unwrap();
+    assert_eq!(info["version"], "V");
+    let controls =
+        exec(&serde_json::json!({ "op": "Beatmap.controlPoints", "beatmap": beatmap }).to_string());
+    let controls: Value = serde_json::from_str(&controls).unwrap();
+    assert_eq!(controls["controlPoints"].as_array().unwrap().len(), 2);
+    let timing =
+        exec(&serde_json::json!({ "op": "Beatmap.timingPoints", "beatmap": beatmap }).to_string());
+    let timing: Value = serde_json::from_str(&timing).unwrap();
+    assert_eq!(timing["timingPoints"].as_array().unwrap().len(), 1);
+    let ticks = exec(
+        &serde_json::json!({
+            "op": "Beatmap.timingTicks",
+            "beatmap": beatmap,
+            "startTime": 0,
+            "endTime": 1000,
+            "snapDivisor": 1
+        })
+        .to_string(),
+    );
+    let ticks: Value = serde_json::from_str(&ticks).unwrap();
+    assert_eq!(ticks["ticks"].as_array().unwrap().len(), 2);
+}
+#[test]
+fn runs_typed_helper_operations() {
+    let scaled = exec(
+        &serde_json::json!({
+            "op": "Keyframe.scaleKeyframes",
+            "channel": { "keys": [
+                { "time": 0, "value": [1] },
+                { "time": 100, "value": [2] }
+            ] },
+            "factor": 3
+        })
+        .to_string(),
+    );
+    let scaled: Value = serde_json::from_str(&scaled).unwrap();
+    assert_eq!(scaled["value"]["keys"][0]["value"][0], 3.0);
+    assert_eq!(scaled["value"]["keys"][1]["value"][0], 6.0);
+
+    let flattened = exec(
+        &serde_json::json!({
+            "op": "Keyframe.flatten",
+            "channel": { "keys": [
+                { "time": 0, "value": [0, 2] },
+                { "time": 100, "value": [2, 4] }
+            ] },
+            "mode": "mean"
+        })
+        .to_string(),
+    );
+    let flattened: Value = serde_json::from_str(&flattened).unwrap();
+    assert_eq!(
+        flattened["value"]["keys"][0]["value"],
+        serde_json::json!([1.0, 3.0])
+    );
+
+    let shifted = exec(
+        &serde_json::json!({
+            "op": "Command.shiftCommands",
+            "commands": [{
+                "kind": "fade",
+                "startTime": 0,
+                "endTime": 100,
+                "easing": "None",
+                "start": { "kind": "scalar", "value": 0 },
+                "end": { "kind": "scalar", "value": 1 }
+            }],
+            "delta": 100
+        })
+        .to_string(),
+    );
+    let shifted: Value = serde_json::from_str(&shifted).unwrap();
+    assert_eq!(shifted["value"][0]["startTime"], 100.0);
+    assert_eq!(shifted["value"][0]["endTime"], 200.0);
+
+    let lightened = exec(
+        &serde_json::json!({
+            "op": "Color.lighten",
+            "color": { "r": 0.5, "g": 0.5, "b": 0.5, "a": 1.0 },
+            "amount": 0.1
+        })
+        .to_string(),
+    );
+    let lightened: Value = serde_json::from_str(&lightened).unwrap();
+    assert!(lightened["value"]["r"].as_f64().unwrap() > 0.5);
+
+    let anchor = exec(
+        &serde_json::json!({
+            "op": "Origin.resolveAnchor",
+            "origin": "Centre",
+            "anchor": { "x": 10, "y": -5, "z": 0 },
+            "width": 100,
+            "height": 100
+        })
+        .to_string(),
+    );
+    let anchor: Value = serde_json::from_str(&anchor).unwrap();
+    assert_eq!(anchor["value"]["x"], 60.0);
+    assert_eq!(anchor["value"]["y"], 45.0);
+
+    let eased = exec(
+        &serde_json::json!({
+            "op": "Easing.stretchEasing",
+            "easing": "InQuad",
+            "t": 50,
+            "from": 0,
+            "to": 100
+        })
+        .to_string(),
+    );
+    let eased: Value = serde_json::from_str(&eased).unwrap();
+    assert!((eased["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
+
+    let shifted_timeline = exec(
+        &serde_json::json!({
+            "op": "Timeline.shift",
+            "timeline": { "clips": [{
+                "start": 0,
+                "channel": { "keys": [{ "time": 0, "value": [0] }] }
+            }] },
+            "delta": 100
+        })
+        .to_string(),
+    );
+    let shifted_timeline: Value = serde_json::from_str(&shifted_timeline).unwrap();
+    assert_eq!(shifted_timeline["value"]["clips"][0]["start"], 100.0);
+}
+
+#[test]
+fn supports_g8_3d_rotation_sorting_lineex_and_camera_helpers() {
+    let line = crate::scene_ops::line3d_ex_create(&serde_json::json!({
+        "texturePath": "sb/body.png",
+        "edgeSprite": "sb/edge.png",
+        "capSprite": "sb/cap.png",
+        "startThickness": 1.0,
+        "endThickness": 3.0,
+        "orientedCaps": true
+    }));
+    let line: Value = serde_json::from_str(&line).unwrap();
+    assert_eq!(line["kind"], "lineEx");
+    assert_eq!(line["index"], 0);
+    assert_eq!(line["edgeSprite"], "sb/edge.png");
+    assert_eq!(line["capSprite"], "sb/cap.png");
+    assert_eq!(line["startThickness"][0]["value"], 1.0);
+    assert_eq!(line["endThickness"][0]["value"], 3.0);
+
+    let state = exec(
+        &serde_json::json!({
+            "op": "Object3d.stateAt",
+            "time": 500.0,
+            "node": {
+                "sprite": "sb/dot.png",
+                "rotationX": [
+                    { "time": 0.0, "value": 0.0 },
+                    { "time": 1000.0, "value": 1.0 }
+                ],
+                "orientation": [
+                    { "time": 0.0, "value": [0.0, 0.0, 0.0, 1.0] }
+                ],
+                "sorter": "byIndex",
+                "drawBelowParent": true
+            }
+        })
+        .to_string(),
+    );
+    let state: Value = serde_json::from_str(&state).unwrap();
+    assert_eq!(state["time"], 500.0);
+    assert!((state["rotationXyz"]["x"].as_f64().unwrap() - 0.5).abs() < 1e-6);
+    let before = state["rotationBefore"]["x"].as_f64().unwrap();
+    assert!((before - 0.4667).abs() < 1e-3, "before = {before}");
+
+    let flipped = exec(
+        &serde_json::json!({
+            "op": "Mesh3d.rotationFlip",
+            "state": state,
+            "flip": true
+        })
+        .to_string(),
+    );
+    let flipped: Value = serde_json::from_str(&flipped).unwrap();
+    assert!((flipped["rotationXyz"]["x"].as_f64().unwrap() + 0.5).abs() < 1e-6);
+
+    let camera_input = serde_json::json!({
+        "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }],
+        "nearClip": [{ "time": 0.0, "value": 1.0 }],
+        "farClip": [{ "time": 0.0, "value": 10.0 }]
+    });
+    let camera = exec(
+        &serde_json::json!({
+            "op": "Camera3d.stateAt",
+            "time": 0.0,
+            "camera": camera_input
+        })
+        .to_string(),
+    );
+    let camera: Value = serde_json::from_str(&camera).unwrap();
+    let projected = exec(
+        &serde_json::json!({
+            "op": "Camera3d.toScreenSpace",
+            "camera": camera,
+            "transform": camera["viewProjection"],
+            "point": { "x": 0.0, "y": 0.0, "z": 0.0 }
+        })
+        .to_string(),
+    );
+    let projected: Value = serde_json::from_str(&projected).unwrap();
+    assert!((projected["x"].as_f64().unwrap() - 427.0).abs() < 1.0);
+    assert!((projected["y"].as_f64().unwrap() - 240.0).abs() < 1.0);
+
+    let linear = exec(
+        &serde_json::json!({
+            "op": "Camera3d.linearizeZ",
+            "camera": camera,
+            "z": 0.5
+        })
+        .to_string(),
+    );
+    let linear: Value = serde_json::from_str(&linear).unwrap();
+    let expected = (2.0 * 1.0) / (10.0 + 1.0 - 0.5 * (10.0 - 1.0));
+    assert!((linear["value"].as_f64().unwrap() - expected).abs() < 1e-6);
+
+    let opacity = exec(
+        &serde_json::json!({
+            "op": "Camera3d.opacityAt",
+            "camera": camera_input,
+            "time": 0.0
+        })
+        .to_string(),
+    );
+    let opacity: Value = serde_json::from_str(&opacity).unwrap();
+    assert!((opacity["value"].as_f64().unwrap() - 1.0).abs() < 1e-6);
+}
+
+#[test]
+fn exports_osb_with_writer_settings_and_direct_model_ops() {
+    let text = "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n";
+    let request = serde_json::json!({
+        "op": "IO.exportOsb",
+        "text": text,
+        "exportSettings": {
+            "useFloatForMove": false,
+            "useFloatForTime": false,
+            "numberPrecision": 1
+        }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+    let osb = value["value"].as_str().unwrap();
+    assert!(
+        osb.contains("Sprite,Foreground,Centre,\"sb/dot.png\",10.3,40.7"),
+        "{osb}"
+    );
+    assert!(osb.contains("M,0,0,100,11,20,30,41"), "{osb}");
+
+    let optimized = serde_json::json!({
+        "op": "Optimize.optimizeOsb",
+        "text": text,
+        "options": { "deduplicate": true },
+        "exportSettings": { "numberFormat": "F2", "useFloatForTime": false }
+    })
+    .to_string();
+    let value: Value = serde_json::from_str(&exec(&optimized)).unwrap();
+    let osb = value["osb"].as_str().unwrap();
+    assert!(osb.contains("10.26,40.74"), "{osb}");
+    assert!(osb.contains("M,0,0,100,10.55,20.45,30.25,40.75"), "{osb}");
+}
+
+#[test]
+fn io_write_operations_return_content_and_filepath() {
+    let root = osb_core::io::temp_dir().join(format!("osbtk-io-exec-{}", std::process::id()));
+    let file = root.join("a.txt");
+    let filepath = file.to_string_lossy().to_string();
+    let root_path = root.to_string_lossy().to_string();
+    let created: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "IO.createDirAll", "path": root_path }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(created["ok"], true);
+
+    let written: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "IO.writeString",
+            "path": filepath,
+            "content": "hello"
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert_eq!(written["content"], "hello");
+    assert_eq!(written["filepath"], filepath);
+    assert_eq!(written["written"], true);
+
+    let bytes: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "IO.write",
+            "path": format!("{filepath}.bin"),
+            "content": [1, 2, 3]
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert_eq!(bytes["content"], serde_json::json!([1, 2, 3]));
+    assert_eq!(bytes["filepath"], format!("{filepath}.bin"));
+
+    let read: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "IO.readString", "path": filepath }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(read["value"], "hello");
+
+    let listed: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "IO.list", "path": root_path }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(listed["entries"], serde_json::json!(["a.txt", "a.txt.bin"]));
+
+    let _ = exec(&serde_json::json!({ "op": "IO.removeDirAll", "path": root_path }).to_string());
+
+    let memory_path = format!("{root_path}-memory.txt");
+    let memory_written: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "IO.writeString",
+            "path": memory_path,
+            "content": "in-memory",
+            "filesystem": "memory"
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert_eq!(memory_written["written"], false);
+    assert_eq!(memory_written["content"], "in-memory");
+    assert!(!std::path::Path::new(&memory_path).exists());
+    let memory_read: Value = serde_json::from_str(&exec(
+        &serde_json::json!({
+            "op": "IO.readString",
+            "path": memory_path,
+            "filesystem": "memory"
+        })
+        .to_string(),
+    ))
+    .unwrap();
+    assert_eq!(memory_read["value"], "in-memory");
+    assert!(!std::path::Path::new(&memory_path).exists());
+}
+
+#[test]
+fn optimize_reduces_keyframes_and_commands_standalone() {
+    let keys: Vec<Value> = (0..=10)
+        .map(|i| serde_json::json!({ "time": i * 10, "value": [i, i * 2] }))
+        .collect();
+    let reduced: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Optimize.reduceKeyframes", "keyframes": keys }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(
+        reduced["keyframes"].as_array().unwrap().len(),
+        2,
+        "{reduced}"
+    );
+    let smoothed: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Optimize.smoothKeyframes", "keyframes": keys }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(
+        smoothed["keyframes"].as_array().unwrap().len(),
+        11,
+        "{smoothed}"
+    );
+
+    let mut storyboard = Storyboard::new();
+    let sprite = storyboard
+        .layer("Foreground")
+        .create_sprite("sb/dot.png", osb_runtime::storyboarding::OsbOrigin::Centre);
+    for step in 0..10 {
+        let t = step as f64 * 100.0;
+        sprite.fade(
+            t,
+            t + 100.0,
+            t / 1000.0,
+            (t + 100.0) / 1000.0,
+            osb_runtime::animations::OsbEasing::None,
+        );
+    }
+    let model = osb_api::Storyboard::from(&storyboard);
+    let result: Value = serde_json::from_str(&exec(
+        &serde_json::json!({ "op": "Optimize.reduceCommands", "storyboard": model }).to_string(),
+    ))
+    .unwrap();
+    assert_eq!(result["commandsBefore"], 10, "{result}");
+    assert_eq!(result["commandsAfter"], 1, "{result}");
+}

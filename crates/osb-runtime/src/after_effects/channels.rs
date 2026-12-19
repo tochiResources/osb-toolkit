@@ -1,0 +1,348 @@
+#[allow(unused_imports)]
+use super::*;
+
+pub(super) fn item_kind(item: &osb_ae::Item) -> Option<AeItemKind> {
+    match item.item_type {
+        osb_ae::ItemType::Folder => Some(AeItemKind::Folder),
+        osb_ae::ItemType::Composition => Some(AeItemKind::Composition),
+        osb_ae::ItemType::Footage => Some(AeItemKind::Footage),
+        osb_ae::ItemType::Unknown => None,
+    }
+}
+
+pub(super) fn collect_sources(
+    item: &osb_ae::Item,
+    out: &mut HashMap<u32, (String, AeItemKind, bool)>,
+) {
+    if let Some(kind) = item_kind(item) {
+        let solid = item.footage_type == osb_ae::FootageType::Solid;
+        out.insert(item.id, (item.name.clone(), kind, solid));
+    }
+    for child in &item.folder_contents {
+        collect_sources(child, out);
+    }
+}
+
+pub(super) fn flatten(
+    item: &osb_ae::Item,
+    parent: Option<u32>,
+    sources: &HashMap<u32, (String, AeItemKind, bool)>,
+    out: &mut Vec<AeItem>,
+) {
+    let Some(kind) = item_kind(item) else {
+        return;
+    };
+    // The root folder (id 0) is implicit.
+    let is_root = item.id == 0 && kind == AeItemKind::Folder;
+    if !is_root {
+        let [width, height] = item.footage_dimensions;
+        let field = Field::for_composition(u32::from(width), u32::from(height));
+        out.push(AeItem {
+            id: item.id,
+            name: item.name.clone(),
+            kind,
+            parent_id: parent,
+            width: u32::from(width),
+            height: u32::from(height),
+            frame_rate: item.footage_framerate,
+            duration: item.footage_seconds * 1000.0,
+            solid: item.footage_type == osb_ae::FootageType::Solid,
+            layers: item
+                .composition_layers
+                .iter()
+                .map(|layer| static_layer(layer, field, sources))
+                .collect(),
+        });
+    }
+    let parent = if is_root { None } else { Some(item.id) };
+    for child in &item.folder_contents {
+        flatten(child, parent, sources, out);
+    }
+}
+
+pub(super) fn static_layer(
+    layer: &osb_ae::Layer,
+    field: Field,
+    sources: &HashMap<u32, (String, AeItemKind, bool)>,
+) -> AeLayer {
+    let source = sources.get(&layer.source_id);
+    let layer_type = match layer.layer_type {
+        1 => AeLayerType::Light,
+        2 => AeLayerType::Camera,
+        3 => AeLayerType::Text,
+        4 => AeLayerType::Shape,
+        5 | 7 => AeLayerType::ThreeD,
+        _ if layer.adjustment_layer_enabled => AeLayerType::Adjustment,
+        _ => match source {
+            None => AeLayerType::NullLayer,
+            Some((_, AeItemKind::Composition, _)) => AeLayerType::Composition,
+            Some((_, _, true)) => AeLayerType::Solid,
+            Some((name, _, _)) if is_audio(name) => AeLayerType::Audio,
+            Some((name, _, _)) if is_video(name) => AeLayerType::Video,
+            Some(_) => AeLayerType::Image,
+        },
+    };
+    let to_ms =
+        |layer_seconds: f64| (layer.start_time + layer_seconds * layer.stretch / 100.0) * 1000.0;
+    AeLayer {
+        id: layer.id,
+        index: layer.index,
+        name: layer.name.clone(),
+        layer_type,
+        source_id: (layer.source_id != 0).then_some(layer.source_id),
+        parent_id: (layer.parent_id != 0).then_some(layer.parent_id),
+        path: source.map(|(name, _, _)| name.clone()),
+        osb_layer: None,
+        origin: OsbOrigin::Centre,
+        start_time: layer.composition_in_point() * 1000.0,
+        end_time: layer.composition_out_point() * 1000.0,
+        visible: layer.video_enabled,
+        additive: false,
+        audio_enabled: layer.audio_enabled,
+        three_d: layer.three_d_enabled,
+        auto_gen: false,
+        frame_rate: None,
+        blending_mode: layer.blending_mode,
+        channels: transform_channels(&layer.properties, field, &to_ms),
+    }
+}
+
+pub(super) fn is_audio(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    [".wav", ".mp3", ".ogg", ".aif", ".aiff", ".m4a", ".flac"]
+        .iter()
+        .any(|ext| lower.ends_with(ext))
+}
+
+pub(super) fn is_video(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    [".mp4", ".mov", ".avi", ".webm", ".mkv", ".flv", ".wmv"]
+        .iter()
+        .any(|ext| lower.ends_with(ext))
+}
+
+pub(super) fn find_property<'a>(
+    properties: &'a [osb_ae::Property],
+    match_name: &str,
+) -> Option<&'a osb_ae::Property> {
+    for property in properties {
+        if property.match_name == match_name {
+            return Some(property);
+        }
+        if let Some(found) = find_property(&property.properties, match_name) {
+            return Some(found);
+        }
+    }
+    None
+}
+
+/// The value mapping of one transform property axis.
+pub(super) struct AxisMap<'a> {
+    pub(super) property: &'static str,
+    pub(super) axis: &'static str,
+    pub(super) dimension: usize,
+    pub(super) map: &'a dyn Fn(f64) -> f64,
+    /// A static value equal to this is the default and is not emitted.
+    pub(super) default: Option<f64>,
+}
+
+pub(super) fn transform_channels(
+    properties: &[osb_ae::Property],
+    field: Field,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Vec<AeChannel> {
+    let position_x = |value: f64| value * field.scale - field.offset_x;
+    let position_y = |value: f64| value * field.scale;
+    let scale = |value: f64| value / 100.0 * field.scale;
+    let opacity = |value: f64| value / 100.0;
+    let rotation = |value: f64| value.to_radians();
+
+    let mut channels = Vec::new();
+    let mut push = |match_name: &str, axes: &[AxisMap<'_>]| {
+        let Some(stream) = find_property(properties, match_name).and_then(|p| p.stream.as_ref())
+        else {
+            return;
+        };
+        for axis in axes {
+            if let Some(channel) = stream_channel(stream, axis, to_ms) {
+                channels.push(channel);
+            }
+        }
+    };
+
+    if find_property(properties, "ADBE Position_0").is_some() {
+        push(
+            "ADBE Position_0",
+            &[AxisMap {
+                property: "position",
+                axis: "x",
+                dimension: 0,
+                map: &position_x,
+                default: None,
+            }],
+        );
+        push(
+            "ADBE Position_1",
+            &[AxisMap {
+                property: "position",
+                axis: "y",
+                dimension: 0,
+                map: &position_y,
+                default: None,
+            }],
+        );
+    } else {
+        push(
+            "ADBE Position",
+            &[
+                AxisMap {
+                    property: "position",
+                    axis: "x",
+                    dimension: 0,
+                    map: &position_x,
+                    default: None,
+                },
+                AxisMap {
+                    property: "position",
+                    axis: "y",
+                    dimension: 1,
+                    map: &position_y,
+                    default: None,
+                },
+            ],
+        );
+    }
+    push(
+        "ADBE Scale",
+        &[
+            AxisMap {
+                property: "scale",
+                axis: "x",
+                dimension: 0,
+                map: &scale,
+                default: Some(field.scale),
+            },
+            AxisMap {
+                property: "scale",
+                axis: "y",
+                dimension: 1,
+                map: &scale,
+                default: Some(field.scale),
+            },
+        ],
+    );
+    push(
+        "ADBE Rotate Z",
+        &[AxisMap {
+            property: "rotation",
+            axis: "",
+            dimension: 0,
+            map: &rotation,
+            default: Some(0.0),
+        }],
+    );
+    push(
+        "ADBE Opacity",
+        &[AxisMap {
+            property: "opacity",
+            axis: "",
+            dimension: 0,
+            map: &opacity,
+            default: Some(1.0),
+        }],
+    );
+    channels
+}
+
+pub(super) fn stream_channel(
+    stream: &osb_ae::Stream,
+    axis: &AxisMap<'_>,
+    to_ms: &dyn Fn(f64) -> f64,
+) -> Option<AeChannel> {
+    let keyframes: Vec<AeKeyframe> = if stream.animated && !stream.keyframes.is_empty() {
+        let keys = &stream.keyframes;
+        keys.iter()
+            .enumerate()
+            .map(|(index, key)| {
+                let value = (axis.map)(key.value.get(axis.dimension).copied().unwrap_or(0.0));
+                let hold = key.out_interpolation == osb_ae::Interpolation::Hold;
+                let bezier = keys
+                    .get(index + 1)
+                    .filter(|_| key.out_interpolation == osb_ae::Interpolation::Bezier)
+                    .and_then(|next| segment_bezier(key, next, axis.dimension, stream.spatial));
+                AeKeyframe {
+                    time: to_ms(key.time_seconds),
+                    value,
+                    text: None,
+                    easing: OsbEasing::None,
+                    bezier,
+                    hold,
+                }
+            })
+            .collect()
+    } else {
+        let value = (axis.map)(stream.static_value.get(axis.dimension).copied()?);
+        if axis
+            .default
+            .is_some_and(|default| (value - default).abs() < 1e-9)
+        {
+            return None;
+        }
+        vec![AeKeyframe {
+            time: to_ms(0.0),
+            value,
+            ..AeKeyframe::default()
+        }]
+    };
+    Some(AeChannel {
+        property: axis.property.to_string(),
+        axis: axis.axis.to_string(),
+        keyframes,
+    })
+}
+
+/// The cubic-bezier ease of the segment `key -> next` from After Effects'
+/// speed/influence pairs, or `None` when it is linear.
+pub(super) fn segment_bezier(
+    key: &osb_ae::Keyframe,
+    next: &osb_ae::Keyframe,
+    dimension: usize,
+    spatial: bool,
+) -> Option<CubicBezierEasing> {
+    let dimension = if spatial { 0 } else { dimension };
+    let duration = next.time_seconds - key.time_seconds;
+    let start = key.value.get(dimension).copied().unwrap_or(0.0);
+    let end = next.value.get(dimension).copied().unwrap_or(0.0);
+    let change = if spatial {
+        // Spatial speeds are along the motion path.
+        key.value
+            .iter()
+            .zip(&next.value)
+            .map(|(a, b)| (b - a) * (b - a))
+            .sum::<f64>()
+            .sqrt()
+    } else {
+        end - start
+    };
+    if duration <= 0.0 || change.abs() < 1e-12 {
+        return None;
+    }
+    let out_influence = key
+        .out_influence
+        .get(dimension)
+        .copied()
+        .unwrap_or(1.0 / 3.0);
+    let out_speed = key.out_speed.get(dimension).copied().unwrap_or(0.0);
+    let in_influence = next
+        .in_influence
+        .get(dimension)
+        .copied()
+        .unwrap_or(1.0 / 3.0);
+    let in_speed = next.in_speed.get(dimension).copied().unwrap_or(0.0);
+    let x1 = out_influence.clamp(0.0, 1.0);
+    let y1 = x1 * out_speed * duration / change;
+    let x2 = 1.0 - in_influence.clamp(0.0, 1.0);
+    let y2 = 1.0 - in_influence.clamp(0.0, 1.0) * in_speed * duration / change;
+    let linear = (y1 - x1).abs() < 1e-6 && (y2 - x2).abs() < 1e-6;
+    (!linear).then(|| CubicBezierEasing::new(x1, y1, x2, y2))
+}
