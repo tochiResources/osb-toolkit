@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 
 import { describe, expect, it } from 'vitest';
 
-import { Runtime } from '../src/runtime/index.js';
+import { Runtime, wasmBuild } from '../src/runtime/index.js';
 const require = createRequire(import.meta.url);
 
 describe('@tochii/osb-sdk-wasm runtime', () => {
@@ -41,6 +41,7 @@ describe('@tochii/osb-sdk-wasm runtime', () => {
     }) as { position: { x: number } };
     expect(state.position.x).toBe(50);
     expect(sb.isDisposed).toBe(false);
+    expect(wasmBuild()).toBe('full');
     sb.dispose();
     expect(sb.isDisposed).toBe(true);
     sb.dispose();

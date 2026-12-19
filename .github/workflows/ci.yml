@@ -17,6 +17,10 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: wasm32-unknown-unknown
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy

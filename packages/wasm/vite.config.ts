@@ -23,6 +23,7 @@ export default defineConfig({
       runtime: 'src/runtime/index.ts',
       node: 'src/node/index.ts',
       browser: 'src/browser/index.ts',
+      compat: 'src/compat/index.ts',
       types: 'src/types/index.ts',
       'types/node': 'src/types/node.ts',
       'types/browser': 'src/types/browser.ts',

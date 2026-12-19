@@ -37,6 +37,7 @@ export default defineConfig({
                             '**/extensions/**',
                             'packages/*/src/build/**',
                             'packages/wasm/wasm/**',
+                            'packages/wasm/wasm-compat/**',
                             '**/.vitepress/cache/**',
                             'docs/examples/**',
                             '*.json',
@@ -54,6 +55,7 @@ export default defineConfig({
                         ignorePatterns: [
                             ...DEFAULT_LINT_IGNORE_PATTERNS,
                             'packages/wasm/wasm/**',
+                            'packages/wasm/wasm-compat/**',
                             '**/.vitepress/cache/**',
                         ],
                         rules: {
@@ -140,6 +142,15 @@ export default defineConfig({
                         ],
                         steps: {
                             before: [
+                                {
+                                    // The compat WASM build (`-Zbuild-std`); installed
+                                    // first so stable stays the default toolchain.
+                                    uses: 'dtolnay/rust-toolchain@nightly',
+                                    with: {
+                                        components: 'rust-src',
+                                        targets: 'wasm32-unknown-unknown',
+                                    },
+                                },
                                 {
                                     uses: 'dtolnay/rust-toolchain@stable',
                                     with: {
@@ -321,6 +332,12 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             if: "matrix.platform != 'wasm'",
                             uses: 'dtolnay/rust-toolchain@stable',
                             with: { components: 'rustfmt, clippy' },
+                        },
+                        {
+                            name: 'Install Rust nightly for the compat WASM build',
+                            if: "matrix.platform == 'wasm'",
+                            uses: 'dtolnay/rust-toolchain@nightly',
+                            with: { components: 'rust-src', targets: '${{ matrix.rust-targets }}' },
                         },
                         {
                             name: 'Install Rust wasm toolchain',
@@ -637,6 +654,12 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                         if: "matrix.platform != 'wasm'",
                         uses: 'dtolnay/rust-toolchain@stable',
                         with: { components: 'rustfmt, clippy' },
+                    },
+                    {
+                        name: 'Install Rust nightly for the compat WASM build',
+                        if: "matrix.platform == 'wasm'",
+                        uses: 'dtolnay/rust-toolchain@nightly',
+                        with: { components: 'rust-src', targets: '${{ matrix.rust-targets }}' },
                     },
                     {
                         name: 'Install Rust wasm toolchain',

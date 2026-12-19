@@ -365,3 +365,67 @@ export function packageVersions(): {
     wasm: wasm.version,
   };
 }
+
+/**
+ * The two published WASM builds of `osb-wasm`:
+ *
+ * - `full` (the default) uses every WebAssembly feature rustc enables for
+ *   `wasm32-unknown-unknown` (reference types, multi-value, bulk memory, sign
+ *   extension and non-trapping float-to-int); it needs Node 17+ (V8 9.6+).
+ * - `compat` is restricted to WebAssembly 1.0 (MVP), built on nightly with
+ *   `-Zbuild-std` because the prebuilt `std` already uses those features. It
+ *   loads on older engines such as Node 12 (Adobe CEP 10).
+ */
+export type WasmBuild = 'full' | 'compat';
+
+export const WASM_BUILDS: readonly WasmBuild[] = ['full', 'compat'];
+
+/** The directory a WASM build is staged in, in `packages/wasm` and the SDK output. */
+export function wasmBuildDir(build: WasmBuild): string {
+  return build === 'full' ? 'wasm' : 'wasm-compat';
+}
+
+/** Builds `osb-wasm` for one WASM build and returns the path of the raw `.wasm` file. */
+export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
+  const target = 'wasm32-unknown-unknown';
+  const release = profile === 'release' ? ['--release'] : [];
+  if (build === 'full') {
+    run('cargo', ['build', '-p', 'osb-wasm', '--target', target, ...release]);
+    return join(root, 'target', target, profile, 'osb_wasm.wasm');
+  }
+  // A separate target directory keeps the nightly MVP artifacts from evicting
+  // the stable ones (different toolchain and flags rebuild every crate).
+  const targetDir = join(root, 'target', 'wasm-compat');
+  run(
+    'cargo',
+    [
+      '+nightly',
+      'build',
+      '-p',
+      'osb-wasm',
+      '--target',
+      target,
+      ...release,
+      '-Zbuild-std=std,panic_abort',
+      '--target-dir',
+      targetDir,
+    ],
+    { env: { RUSTFLAGS: '-C target-cpu=mvp' } }
+  );
+  return join(targetDir, target, profile, 'osb_wasm.wasm');
+}
+
+/** Generates the wasm-bindgen Node bindings of a raw `.wasm` file into `outDir`. */
+export function bindgenWasm(wasmPath: string, outDir: string): void {
+  resetDir(outDir);
+  run('wasm-bindgen', [
+    '--target',
+    'nodejs',
+    '--out-dir',
+    outDir,
+    '--out-name',
+    'osb_wasm',
+    wasmPath,
+  ]);
+  writeFileSync(join(outDir, 'package.json'), JSON.stringify({ type: 'commonjs' }), 'utf8');
+}

@@ -14,7 +14,7 @@
     "scripts": {
         "build:dist": "vp pack",
         "build:pkg": "yarn build:wasm && yarn build:dist",
-        "build:wasm": "node -e \"const fs=require('node:fs');fs.rmSync('wasm',{recursive:true,force:true})\" && tsx ../../scripts/cargo.ts build -p osb-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target nodejs --out-dir wasm --out-name osb_wasm ../../target/wasm32-unknown-unknown/release/osb_wasm.wasm && node -e \"require('node:fs').writeFileSync('wasm/package.json',JSON.stringify({type:'commonjs'}))\""
+        "build:wasm": "tsx ../../scripts/build-wasm.ts"
     },
     "devDependencies": {
         "@deltabox/toolchain": "catalog:",
@@ -30,6 +30,7 @@
     "files": [
         "dist",
         "wasm",
+        "wasm-compat",
         "LICENSE"
     ],
     "exports": {
@@ -52,6 +53,11 @@
             "types": "./dist/browser.d.ts",
             "import": "./dist/browser.js",
             "default": "./dist/browser.js"
+        },
+        "./compat": {
+            "types": "./dist/compat.d.ts",
+            "import": "./dist/compat.js",
+            "default": "./dist/compat.js"
         },
         "./types": {
             "types": "./dist/types.d.ts",

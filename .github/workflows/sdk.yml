@@ -56,6 +56,12 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Install Rust nightly for the compat WASM build
+        if: matrix.platform == 'wasm'
+        uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: "${{ matrix.rust-targets }}"
       - name: Install Rust wasm toolchain
         if: matrix.platform == 'wasm'
         uses: dtolnay/rust-toolchain@stable

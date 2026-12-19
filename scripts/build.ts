@@ -4,7 +4,9 @@ import { dirname, join } from 'node:path';
 
 import {
   allTargets,
+  bindgenWasm,
   cargoBuildArgs,
+  cargoBuildWasm,
   cargoBuildDir,
   copyPath,
   defaultOutDir,
@@ -25,6 +27,8 @@ import {
   type SdkTarget,
   type Profile,
   targetOutputDir,
+  WASM_BUILDS,
+  wasmBuildDir,
   writeJson,
 } from './sdk-targets';
 
@@ -237,38 +241,25 @@ function buildNative(
 }
 
 function buildWasm(
-  target: SdkTarget,
+  _target: SdkTarget,
   targetDir: string,
   profile: Profile,
   dryRun: boolean
 ): string {
-  const hostTriple = hostRustTriple();
-  const args = cargoBuildArgs(['osb-wasm'], target, profile, hostTriple);
-  if (!args.includes('--target')) args.push('--target', 'wasm32-unknown-unknown');
-  runCargo(args, dryRun);
-  const buildDir = cargoBuildDir(target, profile, hostTriple);
-  const wasmSource = join(buildDir, 'osb_wasm.wasm');
-  const wasmDir = join(targetDir, 'wasm');
-  if (dryRun) {
-    console.log(`[dry-run] wasm-bindgen ${wasmSource} -> ${wasmDir}`);
-    return 'wasm';
+  for (const build of WASM_BUILDS) {
+    const dir = wasmBuildDir(build);
+    const outDir = join(targetDir, dir);
+    if (dryRun) {
+      console.log(`[dry-run] build the ${build} osb-wasm and wasm-bindgen it -> ${outDir}`);
+      continue;
+    }
+    bindgenWasm(cargoBuildWasm(build, profile), outDir);
+    copyLicense(outDir, dryRun);
+    // Keep the workspace package's local copy in sync for local builds.
+    const workspaceDir = join(root, 'packages', 'wasm', dir);
+    resetDir(workspaceDir);
+    cpSync(outDir, workspaceDir, { recursive: true, force: true });
   }
-  resetDir(wasmDir);
-  run('wasm-bindgen', [
-    '--target',
-    'nodejs',
-    '--out-dir',
-    wasmDir,
-    '--out-name',
-    'osb_wasm',
-    wasmSource,
-  ]);
-  writeFileSync(join(wasmDir, 'package.json'), JSON.stringify({ type: 'commonjs' }), 'utf8');
-  copyLicense(wasmDir, dryRun);
-  // Keep the workspace package's local `wasm/` directory in sync for local builds.
-  const workspaceWasm = join(root, 'packages', 'wasm', 'wasm');
-  resetDir(workspaceWasm);
-  cpSync(wasmDir, workspaceWasm, { recursive: true, force: true });
   return 'wasm';
 }
 
