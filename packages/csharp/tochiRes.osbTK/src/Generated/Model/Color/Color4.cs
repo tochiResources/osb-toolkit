@@ -158,10 +158,10 @@ namespace tochiRes.osbTK.Model
             new(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
         /// <summary>Provides a value member.</summary>
         public (int R, int G, int B, int A) ToRgba8() => (
-            (int)System.Math.Round(System.Math.Clamp(R, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(G, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(B, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(A, 0.0, 1.0) * 255.0));
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(R, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(G, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(B, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(A, 0.0), 1.0) * 255.0));
         /// <summary>Creates a color from hue, saturation, value and alpha.</summary>
         public static Color4 FromHsv(double hue, double saturation, double value, double alpha = 1.0)
         {

@@ -143,7 +143,7 @@ namespace tochiRes.osbTK.Model
             new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount);
         /// <summary>Clamps the components to the supplied bounds.</summary>
         public Vector2 Clamp(Vector2 min, Vector2 max) =>
-            new(System.Math.Clamp(X, min.X, max.X), System.Math.Clamp(Y, min.Y, max.Y));
+            new(System.Math.Min(System.Math.Max(X, min.X), max.X), System.Math.Min(System.Math.Max(Y, min.Y), max.Y));
 
         /// <summary>Creates a value with every component set to the scalar.</summary>
         public static Vector2 FromScalar(double value) => new(value, value);

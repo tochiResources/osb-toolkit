@@ -1,83 +1,100 @@
-using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text;
 
 namespace tochiRes.osbTK.Native;
 
 /// <summary>
-/// P/Invoke declarations for the osb C ABI (<c>crates/osb-native</c>). The
-/// library is resolved from <c>OSBTK_NATIVE_LIB</c> or by walking up to the
-/// cargo <c>target/{release,debug}</c> directory, so tests and consumers do not
-/// need the DLL copied next to the assembly.
+/// Calls into the osb C ABI (<c>crates/osb-native</c>). The library is loaded by
+/// path, from <c>OSBTK_NATIVE_LIB</c>, next to the app or this assembly (also
+/// under <c>runtimes/&lt;rid&gt;/native/</c> and the per-architecture folder the
+/// .NET Framework build targets copy it into), from the platform loader's search
+/// path, or by walking up to the cargo <c>target/{release,debug}</c> directory.
+/// Its exports are called through <c>unmanaged[Cdecl]</c> function pointers, so
+/// the same code runs on .NET Framework 4.6.1+, .NET Core and .NET 5+.
 /// </summary>
-internal static class NativeMethods
+internal static unsafe class NativeMethods
 {
-    private const string Library = "osb_native";
-
-    private static readonly string[] FileNames = ["osb_native.dll", "libosb_native.so", "libosb_native.dylib"];
     private static readonly string[] Profiles = ["release", "debug"];
+
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr> VersionFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> Bake3dFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> ExecFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> StringFreeFn;
+    private static readonly delegate* unmanaged[Cdecl]<double, double, IntPtr> RuntimeNewFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> RuntimeFreeFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr, IntPtr> RuntimeExecFn;
 
     static NativeMethods()
     {
-        NativeLibrary.SetDllImportResolver(typeof(NativeMethods).Assembly, Resolve);
+        IntPtr library = Load();
+        VersionFn = (delegate* unmanaged[Cdecl]<IntPtr>)Export(library, "osbtk_version");
+        Bake3dFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_bake3d");
+        ExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_exec");
+        StringFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_string_free");
+        RuntimeNewFn = (delegate* unmanaged[Cdecl]<double, double, IntPtr>)Export(library, "osbtk_runtime_new");
+        RuntimeFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_runtime_free");
+        RuntimeExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, IntPtr>)Export(library, "osbtk_runtime_exec");
     }
 
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_version();
+    public static string Version() => Take(VersionFn());
 
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_bake3d(IntPtr inputJson);
+    public static string Bake3d(string inputJson)
+    {
+        IntPtr input = ToUtf8(inputJson);
+        try
+        {
+            return Take(Bake3dFn(input));
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(input);
+        }
+    }
 
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_exec(IntPtr requestJson);
+    public static string Exec(string requestJson)
+    {
+        IntPtr input = ToUtf8(requestJson);
+        try
+        {
+            return Take(ExecFn(input));
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(input);
+        }
+    }
 
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern void osbtk_string_free(IntPtr value);
+    public static IntPtr RuntimeNew(double width, double height) => RuntimeNewFn(width, height);
 
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_runtime_new(double width, double height);
-
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern void osbtk_runtime_free(IntPtr sb);
-
-    [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_runtime_exec(IntPtr sb, IntPtr requestJson);
-
-    public static string Version() => Take(osbtk_version());
-
-    public static string Bake3d(string inputJson) => Call(osbtk_bake3d, inputJson);
-
-    public static string Exec(string requestJson) => Call(osbtk_exec, requestJson);
-
-    public static IntPtr RuntimeNew(double width, double height) => osbtk_runtime_new(width, height);
-
-    public static void RuntimeFree(IntPtr sb) => osbtk_runtime_free(sb);
+    public static void RuntimeFree(IntPtr sb) => RuntimeFreeFn(sb);
 
     public static string RuntimeExec(IntPtr sb, string requestJson)
     {
-        IntPtr input = Marshal.StringToCoTaskMemUTF8(requestJson);
+        IntPtr input = ToUtf8(requestJson);
         try
         {
-            return Take(osbtk_runtime_exec(sb, input));
+            return Take(RuntimeExecFn(sb, input));
         }
         finally
         {
-            Marshal.FreeCoTaskMem(input);
+            Marshal.FreeHGlobal(input);
         }
     }
 
-    private static string Call(Func<IntPtr, IntPtr> function, string argument)
+    /// <summary>Copies <paramref name="value"/> to unmanaged memory as NUL-terminated UTF-8.</summary>
+    private static IntPtr ToUtf8(string value)
     {
-        IntPtr input = Marshal.StringToCoTaskMemUTF8(argument);
-        try
+        int length = Encoding.UTF8.GetByteCount(value);
+        IntPtr buffer = Marshal.AllocHGlobal(length + 1);
+        fixed (char* chars = value)
         {
-            return Take(function(input));
+            Encoding.UTF8.GetBytes(chars, value.Length, (byte*)buffer, length);
         }
-        finally
-        {
-            Marshal.FreeCoTaskMem(input);
-        }
+        ((byte*)buffer)[length] = 0;
+        return buffer;
     }
 
+    /// <summary>Reads and frees a NUL-terminated UTF-8 string the engine returned.</summary>
     private static string Take(IntPtr result)
     {
         if (result == IntPtr.Zero)
@@ -87,35 +104,52 @@ internal static class NativeMethods
 
         try
         {
-            return Marshal.PtrToStringUTF8(result) ?? string.Empty;
+            byte* bytes = (byte*)result;
+            int length = 0;
+            while (bytes[length] != 0)
+            {
+                length++;
+            }
+            return Encoding.UTF8.GetString(bytes, length);
         }
         finally
         {
-            osbtk_string_free(result);
+            StringFreeFn(result);
         }
     }
 
-    private static IntPtr Resolve(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
-    {
-        if (libraryName != Library)
-        {
-            return IntPtr.Zero;
-        }
+    private static string FileName =>
+        RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "osb_native.dll"
+        : RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "libosb_native.dylib"
+        : "libosb_native.so";
 
+    /// <summary>The NuGet runtime identifier of this process (<c>win-x86</c>, <c>linux-arm</c>, ...).</summary>
+    private static string RuntimeId
+    {
+        get
+        {
+            string os = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? "win"
+                : RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? "osx"
+                : "linux";
+            return $"{os}-{ArchitectureTag}";
+        }
+    }
+
+    /// <summary>The process architecture as a runtime-identifier suffix.</summary>
+    private static string ArchitectureTag => RuntimeInformation.ProcessArchitecture switch
+    {
+        Architecture.X86 => "x86",
+        Architecture.Arm => "arm",
+        Architecture.Arm64 => "arm64",
+        _ => "x64",
+    };
+
+    private static IntPtr Load()
+    {
         string? configured = Environment.GetEnvironmentVariable("OSBTK_NATIVE_LIB");
-        if (!string.IsNullOrEmpty(configured)
-            && File.Exists(configured)
-            && NativeLibrary.TryLoad(configured, out IntPtr configuredHandle))
+        if (!string.IsNullOrEmpty(configured) && File.Exists(configured) && TryLoad(configured!, out IntPtr configuredHandle))
         {
             return configuredHandle;
-        }
-
-        foreach (string fileName in FileNames)
-        {
-            if (NativeLibrary.TryLoad(fileName, assembly, searchPath, out IntPtr handle))
-            {
-                return handle;
-            }
         }
 
         var roots = new List<string>();
@@ -124,30 +158,33 @@ internal static class NativeMethods
             roots.Add(AppContext.BaseDirectory);
         }
 
-        string? assemblyDirectory = Path.GetDirectoryName(assembly.Location);
-        if (!string.IsNullOrEmpty(assemblyDirectory) && !roots.Contains(assemblyDirectory))
+        string? assemblyDirectory = Path.GetDirectoryName(typeof(NativeMethods).Assembly.Location);
+        if (!string.IsNullOrEmpty(assemblyDirectory) && !roots.Contains(assemblyDirectory!))
         {
-            roots.Add(assemblyDirectory);
+            roots.Add(assemblyDirectory!);
         }
 
         foreach (string root in roots)
         {
-            string ridDirectory = Path.Combine(
-                root,
-                "runtimes",
-                System.Runtime.InteropServices.RuntimeInformation.RuntimeIdentifier,
-                "native"
-            );
-            foreach (string fileName in FileNames)
+            foreach (string candidate in new[]
             {
-                foreach (string candidate in new[] { Path.Combine(root, fileName), Path.Combine(ridDirectory, fileName) })
+                Path.Combine(root, FileName),
+                Path.Combine(root, "runtimes", RuntimeId, "native", FileName),
+                // Where the .NET Framework build targets copy each architecture's library.
+                Path.Combine(root, "osbtk-native", ArchitectureTag, FileName),
+            })
+            {
+                if (File.Exists(candidate) && TryLoad(candidate, out IntPtr handle))
                 {
-                    if (File.Exists(candidate) && NativeLibrary.TryLoad(candidate, out IntPtr localHandle))
-                    {
-                        return localHandle;
-                    }
+                    return handle;
                 }
             }
+        }
+
+        // The platform loader's own search path (system-installed libraries).
+        if (TryLoad(FileName, out IntPtr searchedHandle))
+        {
+            return searchedHandle;
         }
 
         string? directory = AppContext.BaseDirectory;
@@ -155,19 +192,100 @@ internal static class NativeMethods
         {
             foreach (string profile in Profiles)
             {
-                foreach (string fileName in FileNames)
+                string candidate = Path.Combine(directory, "target", profile, FileName);
+                if (File.Exists(candidate) && TryLoad(candidate, out IntPtr handle))
                 {
-                    string candidate = Path.Combine(directory, "target", profile, fileName);
-                    if (File.Exists(candidate) && NativeLibrary.TryLoad(candidate, out IntPtr handle))
-                    {
-                        return handle;
-                    }
+                    return handle;
                 }
             }
 
             directory = Path.GetDirectoryName(directory);
         }
 
-        return IntPtr.Zero;
+        throw new DllNotFoundException(
+            $"The osb native library ({FileName}, {RuntimeId}) was not found. Install the tochiRes.osbTK package for this "
+                + "architecture, build it with `cargo build -p osb-native`, or set OSBTK_NATIVE_LIB to its path."
+        );
     }
+
+    private static IntPtr Export(IntPtr library, string name)
+    {
+        IntPtr address = GetExport(library, name);
+        return address != IntPtr.Zero
+            ? address
+            : throw new EntryPointNotFoundException($"The osb native library has no `{name}` export.");
+    }
+
+#if NET5_0_OR_GREATER
+    private static bool TryLoad(string path, out IntPtr handle) => NativeLibrary.TryLoad(path, out handle);
+
+    private static IntPtr GetExport(IntPtr library, string name) =>
+        NativeLibrary.TryGetExport(library, name, out IntPtr address) ? address : IntPtr.Zero;
+#else
+    private static bool TryLoad(string path, out IntPtr handle)
+    {
+        handle = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? Kernel32.LoadLibraryW(path) : Dl.Open(path);
+        return handle != IntPtr.Zero;
+    }
+
+    private static IntPtr GetExport(IntPtr library, string name) =>
+        RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? Kernel32.GetProcAddress(library, name) : Dl.Symbol(library, name);
+
+    private static class Kernel32
+    {
+        [DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
+        public static extern IntPtr LoadLibraryW(string path);
+
+        [DllImport("kernel32", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+        public static extern IntPtr GetProcAddress(IntPtr module, string name);
+    }
+
+    /// <summary><c>dlopen</c>/<c>dlsym</c>: in <c>libdl.so.2</c> on glibc, <c>libdl</c> elsewhere.</summary>
+    private static class Dl
+    {
+        private const int RtldNow = 2;
+
+        public static IntPtr Open(string path)
+        {
+            try
+            {
+                return Glibc.dlopen(path, RtldNow);
+            }
+            catch (DllNotFoundException)
+            {
+                return Libdl.dlopen(path, RtldNow);
+            }
+        }
+
+        public static IntPtr Symbol(IntPtr library, string name)
+        {
+            try
+            {
+                return Glibc.dlsym(library, name);
+            }
+            catch (DllNotFoundException)
+            {
+                return Libdl.dlsym(library, name);
+            }
+        }
+
+        private static class Glibc
+        {
+            [DllImport("libdl.so.2", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+            public static extern IntPtr dlopen(string path, int flags);
+
+            [DllImport("libdl.so.2", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+            public static extern IntPtr dlsym(IntPtr library, string name);
+        }
+
+        private static class Libdl
+        {
+            [DllImport("libdl", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+            public static extern IntPtr dlopen(string path, int flags);
+
+            [DllImport("libdl", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
+            public static extern IntPtr dlsym(IntPtr library, string name);
+        }
+    }
+#endif
 }

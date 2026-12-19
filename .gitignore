@@ -18,6 +18,8 @@ docs/.vitepress/cache/
 bin/
 obj/
 build/
+# MSBuild targets the C# package ships (not build output).
+!packages/csharp/tochiRes.osbTK/build/
 out/
 
 # Test render outputs

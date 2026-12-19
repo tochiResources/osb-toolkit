@@ -209,7 +209,7 @@ namespace tochiRes.osbTK.Model
             if (dot < 0.0) { b = new Quaternion(-b.X, -b.Y, -b.Z, -b.W); dot = -dot; }
             if (dot > 0.9995)
                 return new Quaternion(a.X + (b.X - a.X) * amount, a.Y + (b.Y - a.Y) * amount, a.Z + (b.Z - a.Z) * amount, a.W + (b.W - a.W) * amount).Normalized();
-            double theta = System.Math.Acos(System.Math.Clamp(dot, -1.0, 1.0));
+            double theta = System.Math.Acos(System.Math.Min(System.Math.Max(dot, -1.0), 1.0));
             double sinTheta = System.Math.Sin(theta);
             double wa = System.Math.Sin((1.0 - amount) * theta) / sinTheta;
             double wb = System.Math.Sin(amount * theta) / sinTheta;

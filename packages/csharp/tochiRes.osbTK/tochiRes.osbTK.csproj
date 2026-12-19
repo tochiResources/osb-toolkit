@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
     <RootNamespace>tochiRes.osbTK</RootNamespace>
     <AssemblyName>tochiRes.osbTK</AssemblyName>
     <PackageId>tochiRes.osbTK</PackageId>
@@ -32,12 +32,18 @@
     <PackageReference Include="TochiRes.Errors" Version="0.1.11" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <!-- System.HashCode, which .NET Core 2.1+ has built in. -->
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\tochiRes.osbTK.Native\tochiRes.osbTK.Native.csproj" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="build\tochiRes.osbTK.targets" Pack="true" PackagePath="build/netstandard2.0/;buildTransitive/netstandard2.0/" />
     <None Include="..\..\..\LICENSE" Pack="true" PackagePath="/" />
     <None Include="CHANGELOG.md" Condition="Exists('CHANGELOG.md')" Pack="true" PackagePath="/" />
     <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />

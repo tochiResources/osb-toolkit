@@ -182,7 +182,7 @@ public static partial class osb
                 double radiusX = 100,
                 double radiusY = 100,
                 double startAngle = 0,
-                double sweep = System.Math.Tau,
+                double sweep = 2 * System.Math.PI,
                 int count = 32
             ) =>
                 ChannelCall("orbit", new JObject

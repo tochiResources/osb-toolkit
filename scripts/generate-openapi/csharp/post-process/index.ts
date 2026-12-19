@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export { protectTransport as protectCSharpTransport } from './accessors';
 export { emitCSharpClient } from '../../osb_client';
-export { extendCSharpErrors } from './errors';
+export { allowNetStandardHttpProperties, extendCSharpErrors } from './errors';
 
 import { specPath } from '../../shared';
 
@@ -374,7 +374,7 @@ namespace tochiRes.osbTK.Model
         public Vector2 Lerp(Vector2 other, double amount) =>
             new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount);
         public Vector2 Clamp(Vector2 min, Vector2 max) =>
-            new(System.Math.Clamp(X, min.X, max.X), System.Math.Clamp(Y, min.Y, max.Y));
+            new(System.Math.Min(System.Math.Max(X, min.X), max.X), System.Math.Min(System.Math.Max(Y, min.Y), max.Y));
 
         public static Vector2 FromScalar(double value) => new(value, value);
         public static Vector2 Add(Vector2 a, Vector2 b) => a + b;
@@ -431,7 +431,7 @@ namespace tochiRes.osbTK.Model
         public Vector3 Lerp(Vector3 other, double amount) =>
             new(X + (other.X - X) * amount, Y + (other.Y - Y) * amount, Z + (other.Z - Z) * amount);
         public Vector3 Clamp(Vector3 min, Vector3 max) =>
-            new(System.Math.Clamp(X, min.X, max.X), System.Math.Clamp(Y, min.Y, max.Y), System.Math.Clamp(Z, min.Z, max.Z));
+            new(System.Math.Min(System.Math.Max(X, min.X), max.X), System.Math.Min(System.Math.Max(Y, min.Y), max.Y), System.Math.Min(System.Math.Max(Z, min.Z), max.Z));
 
         public static Vector3 FromScalar(double value) => new(value, value, value);
         public static Vector3 Add(Vector3 a, Vector3 b) => a + b;
@@ -628,7 +628,7 @@ namespace tochiRes.osbTK.Model
             if (dot < 0.0) { b = new Quaternion(-b.X, -b.Y, -b.Z, -b.W); dot = -dot; }
             if (dot > 0.9995)
                 return new Quaternion(a.X + (b.X - a.X) * amount, a.Y + (b.Y - a.Y) * amount, a.Z + (b.Z - a.Z) * amount, a.W + (b.W - a.W) * amount).Normalized();
-            double theta = System.Math.Acos(System.Math.Clamp(dot, -1.0, 1.0));
+            double theta = System.Math.Acos(System.Math.Min(System.Math.Max(dot, -1.0), 1.0));
             double sinTheta = System.Math.Sin(theta);
             double wa = System.Math.Sin((1.0 - amount) * theta) / sinTheta;
             double wb = System.Math.Sin(amount * theta) / sinTheta;
@@ -668,10 +668,10 @@ namespace tochiRes.osbTK.Model
         public static Color4 FromRgba8(int r, int g, int b, int a = 255) =>
             new(r / 255.0, g / 255.0, b / 255.0, a / 255.0);
         public (int R, int G, int B, int A) ToRgba8() => (
-            (int)System.Math.Round(System.Math.Clamp(R, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(G, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(B, 0.0, 1.0) * 255.0),
-            (int)System.Math.Round(System.Math.Clamp(A, 0.0, 1.0) * 255.0));
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(R, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(G, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(B, 0.0), 1.0) * 255.0),
+            (int)System.Math.Round(System.Math.Min(System.Math.Max(A, 0.0), 1.0) * 255.0));
         public static Color4 FromHsv(double hue, double saturation, double value, double alpha = 1.0)
         {
             if (saturation == 0.0) return new Color4(value, value, value, alpha);

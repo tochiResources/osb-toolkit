@@ -14,6 +14,7 @@ import {
   fixMathConstructors,
   addRequiredModelConstructors,
   emitCSharpClient,
+  allowNetStandardHttpProperties,
   extendCSharpErrors,
   protectCSharpTransport,
   relaxCSharpReadOnlyFields,
@@ -28,7 +29,7 @@ export function generateCSharp(): void {
       generator: 'csharp',
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=tochiRes.osbTK,library=httpclient,targetFramework=net8.0,netCoreProjectFile=true,nullableReferenceTypes=true,generateSyncMethods=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=tochiRes.osbTK,library=httpclient,targetFramework=netstandard2.0;net8.0,netCoreProjectFile=true,nullableReferenceTypes=true,generateSyncMethods=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     const source = join(out, 'src', 'tochiRes.osbTK');
@@ -49,6 +50,7 @@ export function generateCSharp(): void {
     }
     protectCSharpTransport(join(targets.csharp, 'Api'));
     extendCSharpErrors(join(targets.csharp, 'Client'));
+    allowNetStandardHttpProperties(join(targets.csharp, 'Client'));
     fixMathConstructors(join(targets.csharp, 'Model'));
     addCubicBezierConstructor(join(targets.csharp, 'Model'));
     addEasingConstructor(join(targets.csharp, 'Model'));
