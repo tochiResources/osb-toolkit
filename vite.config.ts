@@ -50,19 +50,10 @@ export default defineConfig({
                 lint: {
                     vscode,
                     oxc: {
-                        // Generated SDK sources are checked by their compilers and
-                        // tests, not linted.
+                        // Build output only; generated SDK sources are linted.
                         ignorePatterns: [
                             ...DEFAULT_LINT_IGNORE_PATTERNS,
-                            '**/generated/**',
-                            '**/.generated/**',
-                            'packages/js/src/generated/**',
-                            'packages/wasm/src/runtime/stateless/**',
                             'packages/wasm/wasm/**',
-                            'packages/python/osbtk/client/**',
-                            'packages/python/osbtk/models/**',
-                            'packages/python/osbtk/api/**',
-                            'docs/examples/**',
                             '**/.vitepress/cache/**',
                         ],
                         rules: {

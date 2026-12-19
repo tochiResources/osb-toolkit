@@ -41,7 +41,7 @@ def _wire_easing(easing: Any) -> Any:
             "y1": easing[1],
             "x2": easing[2],
             "y2": easing[3],
-            "intensity": 2,
+            "intensity": 1,
         }
     if isinstance(easing, dict):
         if "x1" in easing:

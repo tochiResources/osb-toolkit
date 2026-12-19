@@ -255,7 +255,7 @@ int main() {
     if (cubic_sprite.opacity_at(250.0) >= 0.05) {
         return fail("amplified cubic opacity");
     }
-    if (cubic_sprite.position_at(250.0).x <= 0.04 || cubic_sprite.position_at(250.0).x >= 0.05) {
+    if (cubic_sprite.position_at(250.0).x <= 0.15 || cubic_sprite.position_at(250.0).x >= 0.16) {
         return fail("inline cubic position");
     }
 

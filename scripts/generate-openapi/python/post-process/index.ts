@@ -147,7 +147,7 @@ export function addCubicBezierConstructor(modelsDir: string): void {
         **data: Any,
     ) -> None:
         if x1 is not None:
-            data.update({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "intensity": 2.0 if intensity is None else intensity})
+            data.update({"x1": x1, "y1": y1, "x2": x2, "y2": y2, "intensity": 1.0 if intensity is None else intensity})
         super().__init__(**data)
 
 `;

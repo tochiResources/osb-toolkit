@@ -43,11 +43,11 @@ export function addCubicBezierConstructor(modelDir: string): void {
     '        public CubicBezierEasing()\n        {\n            this.Intensity = 2D;\n        }'
   );
   const ctor =
-    /        public CubicBezierEasing\(double intensity = 2D, double x1 = default, double x2 = default, double y1 = default, double y2 = default\)\s*\{[\s\S]*?\n        \}/;
+    /        public CubicBezierEasing\(double intensity = [\d.]+D, double x1 = default, double x2 = default, double y1 = default, double y2 = default\)\s*\{[\s\S]*?\n        \}/;
   if (ctor.test(text)) {
     text = text.replace(
       ctor,
-      `        public CubicBezierEasing(double x1, double y1, double x2, double y2, double intensity = 2D)
+      `        public CubicBezierEasing(double x1, double y1, double x2, double y2, double intensity = 1D)
         {
             this.X1 = x1;
             this.Y1 = y1;
@@ -87,7 +87,7 @@ export function fixEasingValueJson(modelDir: string): void {
             if (token.Type == JTokenType.Object)
             {
                 JObject obj = (JObject)token;
-                if (obj["value"] != null || obj["intensity"] != null)
+                if (obj["x1"] == null && (obj["value"] != null || obj["intensity"] != null))
                 {
                     return new EasingValue(JsonConvert.DeserializeObject<Easing>(jsonString, EasingValue.SerializerSettings));
                 }
@@ -249,7 +249,6 @@ export function addMathConvenience(modelDir: string): void {
   const methodDocs: Record<string, string> = {
     Add: 'Adds two values component-wise.',
     Subtract: 'Subtracts one value from another component-wise.',
-    Multiply: 'Multiplies a value by a scalar or another value.',
     Divide: 'Divides a value by a scalar.',
     Dot: 'Computes the dot product.',
     Cross: 'Computes the cross product.',

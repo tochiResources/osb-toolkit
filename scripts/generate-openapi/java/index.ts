@@ -94,12 +94,6 @@ function removePublicMethod(text: string, methodName: string): string {
   }
 }
 
-/** Finds the generated method name whose body matches `pattern`. */
-function generatedMethodName(text: string, pattern: RegExp): string | undefined {
-  const match = pattern.exec(text);
-  return match?.[1];
-}
-
 /** Adds a setter for a readOnly inherited field to the class that declares it. */
 function ensureDeclaringSetter(
   modelDir: string,

@@ -466,18 +466,6 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   return rustResultType(tag, op);
 }
 
-const rustGeneratorLookupNames = new Set([
-  'getWorld',
-  'getGroup',
-  'getNode',
-  'getNode2d',
-  'getNode3d',
-  'getScene',
-  'getCamera',
-  'getCamera2d',
-  'getCamera3d',
-]);
-
 function rustGeneratorLookupBody(tag: string, op: Operation): string {
   const lines = [
     '        let lookup = key.into_object_lookup();',
@@ -546,7 +534,7 @@ function rustGenericRuntimeBody(
   return lines.map(line => `        ${line}`).join('\n');
 }
 
-function rustRuntimeBody(tag: string, op: Operation, contract?: Contract): string {
+function rustRuntimeBody(tag: string, op: Operation): string {
   if (tag === 'Generator' && isGeneratorObjectGetter(tag, op)) {
     return rustGeneratorLookupBody(tag, op);
   }
@@ -986,39 +974,10 @@ function rustSceneOperations(contract: Contract, tag: string): { op: Operation; 
   return result;
 }
 
-function rustTraitMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
-  const hasOptions = (option?.properties.length ?? 0) > 0;
-  const args = hasOptions ? `options: impl Into<${option!.name}>` : '';
-  const conversion = hasOptions ? `        let options: ${option!.name} = options.into();\n` : '';
-  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  return `${doc}    fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
-    tag,
-    op
-  )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
-}
-
-function rustSceneForward(
-  tag: string,
-  op: Operation,
-  owner: string,
-  option: OptionModel | undefined
-): string {
-  const hasOptions = (option?.properties.length ?? 0) > 0;
-  const args = hasOptions ? `options: impl Into<${option!.name}>` : '';
-  const argsCall = hasOptions ? 'options' : '';
-  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
-  return `${doc}${allow}    pub fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
-    owner,
-    op
-  )}, Error> {\n        <Self as ${owner}Ops>::${rustMethodName(op.name)}(${argsCall})\n    }`;
-}
-
 function rustRuntimeMethod(
   tag: string,
   op: Operation,
-  option: OptionModel | undefined,
-  contract: Contract
+  option: OptionModel | undefined
 ): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const specialLookup = tag === 'Generator' && isGeneratorObjectGetter(tag, op);
@@ -1034,7 +993,7 @@ function rustRuntimeMethod(
         : '';
   let body: string;
   try {
-    body = rustRuntimeBody(tag, op, contract);
+    body = rustRuntimeBody(tag, op);
   } catch {
     body = rustGenericRuntimeBody(tag, op, option);
   }
@@ -1088,7 +1047,7 @@ impl crate::Disposable for Audio<'_> {
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
     .filter(op => isRustOsbClientOp(tag, op, contract))
-    .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op), contract))
+    .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   if (tag === 'Generator') {
     return `/// The osb_client \`Generator\` client owning a live storyboard runtime.
@@ -1305,9 +1264,7 @@ export function emitRustOsbClient(): void {
   const contract = readContract();
   const statelessTags = rustStatelessTags(contract);
   const options = new Map<string, OptionModel>();
-  for (const tag of [
-    ...new Set([...statelessTags, 'Audio', ...rustRuntimeTags, ...runtimeValueTags]),
-  ]) {
+  for (const tag of new Set([...statelessTags, 'Audio', ...rustRuntimeTags, ...runtimeValueTags])) {
     for (const op of contract.operations.get(tag) ?? []) {
       if (
         !(statelessTags as readonly string[]).includes(tag) &&

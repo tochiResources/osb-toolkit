@@ -733,7 +733,6 @@ function emitPython(contract: Contract): void {
   const modelModulePath = (type: string) =>
     `osbtk.models.${modelSegments(type).slice(1).join('.')}.${snake(type)}`;
   for (const tag of allTags) {
-    const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);

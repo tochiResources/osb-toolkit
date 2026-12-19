@@ -47,7 +47,7 @@ export function addCubicBezierConstructors(modelDir: string): void {
     this.y1 = y1;
     this.x2 = x2;
     this.y2 = y2;
-    this.intensity = intensity == null ? 2.0 : intensity;
+    this.intensity = intensity == null ? 1.0 : intensity;
   }`;
   text = text.replace(marker, constructors, 1);
   writeFileSync(path, text, 'utf8');

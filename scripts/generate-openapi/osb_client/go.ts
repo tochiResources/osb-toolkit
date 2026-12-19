@@ -537,7 +537,6 @@ function emitGo(contract: Contract): void {
   const runtimeBound = runtimeTags(contract);
   const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   for (const tag of allTags) {
-    const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);

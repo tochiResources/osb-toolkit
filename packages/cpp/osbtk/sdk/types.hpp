@@ -251,11 +251,11 @@ struct CubicBezierEasing {
     double y1 = 0.0;
     double x2 = 1.0;
     double y2 = 1.0;
-    double intensity = 2.0;
+    double intensity = 1.0;
 
     CubicBezierEasing() = default;
     CubicBezierEasing(double x1_value, double y1_value, double x2_value, double y2_value,
-                      double intensity_value = 2.0)
+                      double intensity_value = 1.0)
         : x1(x1_value), y1(y1_value), x2(x2_value), y2(y2_value), intensity(intensity_value) {}
 };
 

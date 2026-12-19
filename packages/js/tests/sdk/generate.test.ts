@@ -62,7 +62,7 @@ describe('generate options', () => {
       const layer = await generator.getLayer2d('Foreground');
       const sprite = await layer.createSprite('sb/dot.png');
       await sprite.fade(0, 1000, 0, 1);
-      await sprite.configure({ inPoint: 250, outPoint: 750 });
+      await sprite.configure({ activeSpans: [{ inPoint: 250, outPoint: 750 }] });
       await generator.applyGenerate({ offsets: [{ offset: 1000 }] });
       return (await sprite.commands()).commands;
     });

@@ -300,8 +300,8 @@ class OsbTKSdkCoreTest {
                     sprite.stateAt(
                             SpriteTimeOptions.builder().time(250.0).build());
             assertTrue(early.getOpacity() < 0.05);
-            assertTrue(early.getPosition().getX() > 0.04);
-            assertTrue(early.getPosition().getX() < 0.05);
+            assertTrue(early.getPosition().getX() > 0.15);
+            assertTrue(early.getPosition().getX() < 0.16);
         }
     }
 

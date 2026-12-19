@@ -235,7 +235,7 @@ class SdkTestsRuntime(unittest.TestCase):
             self.assertAlmostEqual(sprite.state_at(SpriteTimeOptions(time=500)).position.x, 0.5, places=3)
             early = sprite.state_at(SpriteTimeOptions(time=250))
             self.assertLess(early.opacity, 0.05)
-            self.assertAlmostEqual(early.position.x, 0.04296875, places=5)
+            self.assertAlmostEqual(early.position.x, 0.15625, places=5)
         finally:
             sb.close()
 

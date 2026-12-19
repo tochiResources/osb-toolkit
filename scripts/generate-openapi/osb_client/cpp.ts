@@ -4,7 +4,6 @@ import { dirname, join } from 'node:path';
 import { modelCategory, modelSegments, tagCategory } from '../layout';
 import { root } from '../shared';
 import {
-  ancestorsOf,
   osbClientResultInfo,
   isBindingProperty,
   isValueTag,
@@ -637,34 +636,20 @@ function cppIdentifier(name: string): string {
   return CPC_RESERVED.has(name) ? `${name}_` : name;
 }
 
-/** Generated model names that collide with osb_client class names. */
-const cppModelAliases = new Map([
-  ['Beatmap', 'BeatmapModel'],
-  ['Camera2d', 'Camera2dModel'],
-  ['Camera3d', 'Camera3dModel'],
-  ['ControlPoint', 'ControlPointModel'],
-  ['Easing', 'EasingModel'],
-  ['Line2d', 'Line2dModel'],
-  ['Mesh2d', 'Mesh2dModel'],
-  ['Node2d', 'Node2dModel'],
-  ['Node3d', 'Node3dModel'],
-  ['Object2d', 'Object2dModel'],
-  ['Object3d', 'Object3dModel'],
-  ['Scene2d', 'Scene2dModel'],
-  ['Scene3d', 'Scene3dModel'],
-  ['Sprite2d', 'Sprite2dModel'],
-  ['Timeline', 'TimelineModel'],
-  ['TimelineContext', 'TimelineContextModel'],
-  ['Triangle2d', 'Triangle2dModel'],
-  ['World', 'WorldModel'],
-  ['Layer2d', 'Layer2dModel'],
-  ['Layer3d', 'Layer3dModel'],
-  ['ImportPlan', 'ImportPlanModel'],
-  ['Mask', 'MaskModel'],
-]);
+/**
+ * The core math value models, which the C++ SDK shares between the models and
+ * the math clients, so they keep their names.
+ */
+const cppSharedValueModels = new Set(['Box2', 'Matrix4', 'Quaternion', 'Vector2', 'Vector3', 'Vector4']);
 
+/**
+ * The C++ name of a generated model: a model named like a generated client class
+ * (`Node2d`, `Beatmap`, ...) is suffixed `Model`, since C++ has no import aliases
+ * and both live in `osb_client`.
+ */
 function cppModelName(name: string): string {
-  return cppModelAliases.get(name) ?? name;
+  const clientClass = cppOsbClientTags.includes(name) || cppRuntimeTags.includes(name);
+  return clientClass && !cppSharedValueModels.has(name) ? `${name}Model` : name;
 }
 
 /** Enums the hand-written C++ SDK already provides together with `to_string`. */
@@ -3364,7 +3349,6 @@ struct StoryboardOptions : GeneratorContextOptions {
   cppWriteClient('forward.hpp', [], forwardDecls);
 
   const ownTagOps = (tag: string): Operation[] => {
-    const runtime = (cppRuntimeTags as readonly string[]).includes(tag) || isValueTag(tag);
     return ownOperations(contract, tag);
   };
   const baseByCategory = new Map<string, string[]>();

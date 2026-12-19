@@ -251,7 +251,7 @@ public partial class SdkTests
         sprite.MoveX([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1);
         SpriteState early = sprite.StateAt(250);
         Assert.True(early.Opacity < 0.05);
-        Assert.InRange(early.Position.X, 0.04, 0.05);
+        Assert.InRange(early.Position.X, 0.15, 0.16);
         StoryboardCommand fade = sprite
             .Commands()
             .Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);

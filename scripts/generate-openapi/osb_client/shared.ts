@@ -653,20 +653,6 @@ function propertyDescription(property: any): string | undefined {
   );
 }
 
-const valueBindingNames = new Set([
-  'object',
-  'node',
-  'child',
-  'child3d',
-  'scene',
-  'scene2d',
-  'scene3d',
-  'camera',
-  'beatmap',
-  'controlPoint',
-  'world',
-]);
-
 /**
  * Resolves `allOf` composition (Rust `#[serde(flatten)]`) into a schema with the
  * merged `properties`/`required` of every part. The `allOf` list is kept so
@@ -1041,9 +1027,9 @@ const preferredOrder: Record<string, string[]> = {
   CommandLoopCreateRequest: ['count', 'startTime', 'kinds'],
   GenerateFilterCreateRequest: ['names'],
   EasingIntensityCreateRequest: ['intensity', 'kinds'],
-  SpriteConfigureRequest: ['inPoint', 'outPoint'],
-  SampleConfigureRequest: ['inPoint', 'outPoint'],
-  LayerConfigureRequest: ['inPoint', 'outPoint'],
+  SpriteConfigureRequest: ['activeSpans'],
+  SampleConfigureRequest: ['activeSpans'],
+  LayerConfigureRequest: ['activeSpans'],
   LayerTextCreateRequest: ['text', 'position', 'unit', 'style'],
   Layer2dTextCreateRequest: ['text', 'position', 'unit', 'style'],
   Layer3dTextCreateRequest: ['text', 'position', 'unit', 'style'],

@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync as writeFile } from 'node:fs';
 import { join } from 'node:path';
 
 import {
@@ -14,14 +14,12 @@ import {
   clientName,
   osbClientResultInfo,
   clear,
-  isConcreteRuntimeTag,
   isValueTag,
   valueRequestBinding,
   jsdoc,
   operationSummary,
   optionFor,
   optionsDescription,
-  isCommandOperation,
   orderedProperties,
   overloadSets,
   restParamName,
@@ -31,13 +29,38 @@ import {
   syntheticClientTags,
   parameterDescription,
   commandValueNames,
-  pascal,
   readContract,
   runtimeTags,
   tagConstants,
   valueModelName,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
+
+/** Drops import specifiers a generated file never references (and imports left empty). */
+export function pruneUnusedImports(text: string): string {
+  const importPattern = /^import (type )?\{([^}]*)\} from '([^']+)';\n/gm;
+  const body = text
+    .replace(importPattern, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '')
+    .replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''");
+  const used = (name: string) => new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}(?![\\w$])`).test(body);
+  return text.replace(importPattern, (_whole, typeOnly: string | undefined, list: string, from: string) => {
+    const kept = list
+      .split(',')
+      .map(part => part.trim())
+      .filter(Boolean)
+      .filter(part => used(part.split(/\s+as\s+/).pop()!.replace(/^type\s+/, '')));
+    if (kept.length === 0) return '';
+    const multiline = list.includes('\n');
+    const names = multiline ? `\n    ${kept.join(',\n    ')},\n` : ` ${kept.join(', ')} `;
+    return `import ${typeOnly ?? ''}{${names}} from '${from}';\n`;
+  });
+}
+
+function writeFileSync(path: string, text: string, encoding: 'utf8'): void {
+  writeFile(path, path.endsWith('.ts') ? pruneUnusedImports(text) : text, encoding);
+}
 
 export type TsTypeMapper = (type: string) => string;
 
@@ -66,17 +89,6 @@ function isLayerCreateOption(option: OptionModel, property: OptionProperty): boo
     option.source.includes('Create') &&
     property.name === 'layer' &&
     (property.type === 'string' || property.type === 'OsbLayer')
-  );
-}
-
-function isCommandOptionsSource(source: string): boolean {
-  return (
-    /(?:^|\b)(?:[A-Za-z0-9]+)?CommandRequest$/.test(source) ||
-    source === 'CommandRequest' ||
-    source === 'GroupCommandRequest' ||
-    /(?:Fade|Color|ColorHsb|Additive|Orientation)Request$/.test(source) ||
-    source.startsWith('Node2d') ||
-    source.startsWith('Node3d')
   );
 }
 
@@ -122,7 +134,7 @@ export function isCommandEasing(value: unknown): value is CommandEasing {
 
 function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
     if (Array.isArray(value)) {
-        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 2 };
+        return { x1: value[0], y1: value[1], x2: value[2], y2: value[3], intensity: 1 };
     }
     return value as CubicBezierEasing;
 }
@@ -1143,7 +1155,6 @@ function emitTypeScript(contract: Contract): void {
   const runtimeBound = runtimeTags(contract);
   const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   for (const tag of allTags) {
-    const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const isRuntime = runtimeBound.has(tag);
     const operations = ownOperations(contract, tag);
@@ -1398,7 +1409,7 @@ function emitTypeScript(contract: Contract): void {
         `    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): ${clientType('Group')};`,
         `    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): ${clientType('Sprite')};`,
         `    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): ${clientType('Audio')};`,
-        `    /** Creates a public runtime value client from a factory result. */\n    protected createValueClient(tag: string, value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
+        `    /** Creates a public runtime value client from a factory result. */\n    protected createValueClient(tag: string, _value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -1413,7 +1424,7 @@ function emitTypeScript(contract: Contract): void {
       );
     } else if (valueTag) {
       baseHooks.push(
-        `    /** Creates a public runtime value client from an operation result. */\n    protected createValueClient(tag: string, value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
+        `    /** Creates a public runtime value client from an operation result. */\n    protected createValueClient(tag: string, _value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
       );
     }
     const baseInheritance = isAnimation

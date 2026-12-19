@@ -88,7 +88,7 @@ export function fixGoCubicBezierConstructor(dir: string): void {
       ctor,
       `func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64, intensity ...float64) *CubicBezierEasing {
 	this := CubicBezierEasing{}
-	value := 2.0
+	value := 1.0
 	if len(intensity) > 0 {
 		value = intensity[0]
 	}

@@ -736,7 +736,6 @@ function emitCSharp(contract: Contract): void {
     `new ${name}(lease.Transport, lease.Transport, lease.Configuration)`;
   const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   for (const tag of allTags) {
-    const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
@@ -973,7 +972,6 @@ function emitCSharp(contract: Contract): void {
     const hide = parent ? 'new ' : '';
     const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static ${hide}Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${apiTag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${hide}${apiTag}API Api =>\n        new ${apiTag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
     const valueTag = valueTagEarly;
-    const valueModel = valueModelName(tag);
     const defaultValueModel = valueTag ? csharpDefaultValueModel(tag) : '';
     const baseMember = isLayer
       ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(Configuration configuration, ${tag}API api, int handle)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.handle = handle;\n    }`

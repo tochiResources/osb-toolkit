@@ -214,8 +214,8 @@ describe('@tochii/osb-sdk-js (core)', () => {
       await sprite.moveX([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
       const early = await sprite.stateAt(250);
       expect(early.opacity).toBeLessThan(0.05);
-      expect(early.position.x).toBeGreaterThan(0.04);
-      expect(early.position.x).toBeLessThan(0.05);
+      expect(early.position.x).toBeGreaterThan(0.15);
+      expect(early.position.x).toBeLessThan(0.16);
       const commands = await sprite.commands();
       const fade = commands.commands.find(command => command.kind === 'fade');
       expect(fade?.easing).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });

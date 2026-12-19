@@ -9,7 +9,6 @@ import {
   Object3d,
   OsbOrigin,
   Parsing,
-  World,
   World3d,
   client,
 } from '../../src/index';
