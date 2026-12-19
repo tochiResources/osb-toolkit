@@ -22,10 +22,42 @@ pub enum SamplingAlgorithm {
     /// Visvalingam-Whyatt (bottom-up): repeatedly drop the sample whose removal
     /// adds the least error, while that error stays within tolerance.
     Visvalingam,
+    /// The fewest linear commands within tolerance: a shortest path over every
+    /// segment that stays within tolerance (Imai-Iri), pruned with slope cones.
+    /// Never keeps more samples than `DouglasPeucker` or `Visvalingam`, at a
+    /// higher cost on long, smooth channels.
+    Optimal,
     /// Fit each command to the longest run of samples one osu! easing reproduces
     /// within tolerance, so eased motion becomes one eased command instead of
     /// many linear ones.
     EasingFit,
+}
+
+/// A One Euro filter that removes jitter from sampled motion (such as tracking
+/// data) before it is reduced: an exponential smoother whose cutoff rises with
+/// the motion's speed, so slow motion is steadied and fast motion keeps up. It
+/// runs forward and then backward, so the smoothed motion does not lag.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct MotionSmoothing {
+    /// The cutoff frequency at rest, in Hz (default `1`): lower removes more
+    /// jitter from slow motion.
+    pub min_cutoff: f64,
+    /// How fast the cutoff rises with speed (per value unit per second, default
+    /// `0.01`): higher follows fast motion more closely.
+    pub beta: f64,
+    /// The cutoff of the speed estimate, in Hz (default `1`).
+    pub derivative_cutoff: f64,
+}
+
+impl Default for MotionSmoothing {
+    fn default() -> Self {
+        MotionSmoothing {
+            min_cutoff: 1.0,
+            beta: 0.01,
+            derivative_cutoff: 1.0,
+        }
+    }
 }
 
 /// How one channel's samples are reduced.
@@ -46,6 +78,8 @@ pub struct ChannelSampling {
     pub start_threshold: f64,
     /// Milliseconds before the channel's last keyframe that are kept as sampled.
     pub end_threshold: f64,
+    /// Smooths the reduced range before reducing it.
+    pub smoothing: Option<MotionSmoothing>,
 }
 
 impl ChannelSampling {
@@ -58,6 +92,7 @@ impl ChannelSampling {
             decimals,
             start_threshold: 0.0,
             end_threshold: 0.0,
+            smoothing: None,
         }
     }
 }
@@ -195,11 +230,15 @@ impl<T: Interpolate> KeyframedValue<T> {
         if let Some(step) = sampling.time_step {
             middle = decimate(middle, step);
         }
+        if let Some(smoothing) = &sampling.smoothing {
+            smooth(&mut middle, smoothing, &distance);
+        }
         let tolerance = sampling.tolerance.max(0.0);
         let middle = match sampling.algorithm {
             SamplingAlgorithm::Raw => middle,
             SamplingAlgorithm::DouglasPeucker => douglas_peucker(middle, tolerance, &distance),
             SamplingAlgorithm::Visvalingam => visvalingam(middle, tolerance, &distance),
+            SamplingAlgorithm::Optimal => optimal(middle, tolerance, &distance),
             SamplingAlgorithm::EasingFit => easing_fit(middle, tolerance, &distance),
         };
         let mut kept = head_keys;
@@ -258,6 +297,58 @@ fn decimate<T>(keys: Vec<Keyframe<T>>, step: f64) -> Vec<Keyframe<T>> {
         }
     }
     out
+}
+
+/// Smooths `keys` with a One Euro filter, forward then backward (zero phase),
+/// keeping the first and last value.
+fn smooth<T: Interpolate, F: Fn(&T, &T) -> f64>(
+    keys: &mut [Keyframe<T>],
+    smoothing: &MotionSmoothing,
+    distance: &F,
+) {
+    if keys.len() <= 2 {
+        return;
+    }
+    let alpha = |cutoff: f64, seconds: f64| {
+        let tau = 1.0 / (std::f64::consts::TAU * cutoff.max(1e-6));
+        1.0 / (1.0 + tau / seconds)
+    };
+    let pass = |values: Vec<(f64, T)>| -> Vec<T> {
+        let mut out: Vec<T> = Vec::with_capacity(values.len());
+        let mut speed = 0.0f64;
+        for (index, (time, value)) in values.iter().enumerate() {
+            if index == 0 {
+                out.push(value.clone());
+                continue;
+            }
+            let seconds = ((time - values[index - 1].0).abs() / 1000.0).max(1e-6);
+            let raw = distance(value, &values[index - 1].1) / seconds;
+            speed += (raw - speed) * alpha(smoothing.derivative_cutoff, seconds);
+            let cutoff = smoothing.min_cutoff + smoothing.beta.max(0.0) * speed;
+            let filtered = T::lerp(&out[index - 1], value, alpha(cutoff, seconds));
+            out.push(filtered);
+        }
+        out
+    };
+    let (first, last) = (keys[0].value.clone(), keys[keys.len() - 1].value.clone());
+    let forward = pass(
+        keys.iter()
+            .map(|key| (key.time, key.value.clone()))
+            .collect(),
+    );
+    let backward = pass(
+        keys.iter()
+            .zip(forward)
+            .rev()
+            .map(|(key, value)| (key.time, value))
+            .collect(),
+    );
+    for (key, value) in keys.iter_mut().zip(backward.into_iter().rev()) {
+        key.value = value;
+    }
+    let count = keys.len();
+    keys[0].value = first;
+    keys[count - 1].value = last;
 }
 
 /// The largest error of the keys strictly between `a` and `b` against the
@@ -387,6 +478,93 @@ fn visvalingam<T: Interpolate, F: Fn(&T, &T) -> f64>(
     keep(keys, &kept)
 }
 
+/// The fewest keys whose linear segments keep every sample within `tolerance`.
+///
+/// A segment `i -> j` is feasible when every sample between them is within
+/// tolerance of it. Its slope must lie inside the cone each sample's tolerance
+/// band spans from `i`; per component that cone is an interval, so the running
+/// intersection rejects most segments in O(1) and ends the scan from `i` once it
+/// is empty (the per-component bound is necessary for any `distance` at least
+/// as large as the largest component deviation). A slope inside the inner cone
+/// (tolerance / sqrt(dimensions)) is feasible for any `distance` at most the
+/// Euclidean one; the slopes between the cones are checked exactly. A shortest
+/// path over the feasible segments picks the keys.
+fn optimal<T: Interpolate, F: Fn(&T, &T) -> f64>(
+    keys: Vec<Keyframe<T>>,
+    tolerance: f64,
+    distance: &F,
+) -> Vec<Keyframe<T>> {
+    let count = keys.len();
+    if count <= 2 {
+        return keys;
+    }
+    let dimensions = (0..)
+        .take_while(|index| keys[0].value.component(*index).is_some())
+        .count();
+    if dimensions == 0 {
+        return douglas_peucker(keys, tolerance, distance);
+    }
+    let component = |key: usize, index: usize| keys[key].value.component(index).unwrap_or(0.0);
+    let mut hops = vec![usize::MAX; count];
+    let mut from = vec![0usize; count];
+    hops[0] = 0;
+    let inner_tolerance = tolerance / (dimensions as f64).sqrt();
+    let (mut low, mut high) = (vec![0.0f64; dimensions], vec![0.0f64; dimensions]);
+    let (mut inner_low, mut inner_high) = (vec![0.0f64; dimensions], vec![0.0f64; dimensions]);
+    for i in 0..count - 1 {
+        // A key no closer than the last key's best path cannot shorten it.
+        if hops[i] == usize::MAX || hops[i].saturating_add(1) >= hops[count - 1] {
+            continue;
+        }
+        low.fill(f64::NEG_INFINITY);
+        high.fill(f64::INFINITY);
+        inner_low.fill(f64::NEG_INFINITY);
+        inner_high.fill(f64::INFINITY);
+        for j in i + 1..count {
+            let span = keys[j].time - keys[i].time;
+            let within = |low: &[f64], high: &[f64]| {
+                (0..dimensions).all(|d| {
+                    let slope = (component(j, d) - component(i, d)) / span;
+                    slope >= low[d] - 1e-12 && slope <= high[d] + 1e-12
+                })
+            };
+            let feasible = j == i + 1
+                || (span > 0.0
+                    && within(&low, &high)
+                    && (within(&inner_low, &inner_high)
+                        || segment_error(&keys, i, j, OsbEasing::None, distance, tolerance)
+                            <= tolerance));
+            if feasible && hops[i] + 1 < hops[j] {
+                hops[j] = hops[i] + 1;
+                from[j] = i;
+            }
+            if span <= 0.0 {
+                continue;
+            }
+            let mut open = true;
+            for d in 0..dimensions {
+                let offset = component(j, d) - component(i, d);
+                low[d] = low[d].max((offset - tolerance) / span);
+                high[d] = high[d].min((offset + tolerance) / span);
+                inner_low[d] = inner_low[d].max((offset - inner_tolerance) / span);
+                inner_high[d] = inner_high[d].min((offset + inner_tolerance) / span);
+                open &= low[d] <= high[d] + 1e-12;
+            }
+            if !open {
+                break;
+            }
+        }
+    }
+    let mut kept = vec![false; count];
+    let mut at = count - 1;
+    kept[at] = true;
+    while at != 0 {
+        at = from[at];
+        kept[at] = true;
+    }
+    keep(keys, &kept)
+}
+
 fn easing_fit<T: Interpolate, F: Fn(&T, &T) -> f64>(
     keys: Vec<Keyframe<T>>,
     tolerance: f64,
@@ -476,7 +654,52 @@ mod tests {
             decimals: 7,
             start_threshold: 0.0,
             end_threshold: 0.0,
+            smoothing: None,
         }
+    }
+
+    #[test]
+    fn optimal_never_keeps_more_than_douglas_peucker() {
+        let original = eased_samples(OsbEasing::OutElastic);
+        let mut optimal = original.clone();
+        optimal.reduce_1d(&sampling(SamplingAlgorithm::Optimal));
+        let mut douglas = original.clone();
+        douglas.reduce_1d(&sampling(SamplingAlgorithm::DouglasPeucker));
+        assert!(
+            optimal.len() <= douglas.len(),
+            "{} > {}",
+            optimal.len(),
+            douglas.len()
+        );
+    }
+
+    #[test]
+    fn smoothing_removes_jitter_before_reducing() {
+        let mut jittery = KeyframedValue::new();
+        for step in 0..=300 {
+            let jitter = if step % 2 == 0 { 0.4 } else { -0.4 };
+            jittery.add(step as f64 * 16.0, step as f64 * 0.5 + jitter);
+        }
+        let mut raw = jittery.clone();
+        raw.reduce_1d(&ChannelSampling {
+            tolerance: 0.1,
+            ..sampling(SamplingAlgorithm::Optimal)
+        });
+        let mut smoothed = jittery.clone();
+        smoothed.reduce_1d(&ChannelSampling {
+            tolerance: 0.1,
+            smoothing: Some(MotionSmoothing {
+                min_cutoff: 0.5,
+                ..MotionSmoothing::default()
+            }),
+            ..sampling(SamplingAlgorithm::Optimal)
+        });
+        assert!(
+            smoothed.len() * 4 < raw.len(),
+            "{} vs {}",
+            smoothed.len(),
+            raw.len()
+        );
     }
 
     #[test]
@@ -494,6 +717,7 @@ mod tests {
             SamplingAlgorithm::Raw,
             SamplingAlgorithm::DouglasPeucker,
             SamplingAlgorithm::Visvalingam,
+            SamplingAlgorithm::Optimal,
             SamplingAlgorithm::EasingFit,
         ] {
             let mut value = original.clone();

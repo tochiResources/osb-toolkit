@@ -12,7 +12,7 @@ use utoipa::ToSchema;
 
 use crate::storyboard::StoryboardCommandKind;
 
-pub use osb_runtime::animations::SamplingAlgorithm;
+pub use osb_runtime::animations::{MotionSmoothing, SamplingAlgorithm};
 
 /// Defines a per-kind sampling model and the request of its `createSampling*`
 /// and `configureSampling*` factories.
@@ -46,6 +46,9 @@ macro_rules! kind_sampling {
             /// Milliseconds before the last keyframe kept as sampled (not reduced).
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub end_threshold: Option<f64>,
+            /// Removes jitter before reducing (inherits the sampling default; off by default).
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub smoothing: Option<MotionSmoothing>,
         }
 
         #[doc = $request_doc]
@@ -75,6 +78,9 @@ macro_rules! kind_sampling {
             /// Milliseconds before the last keyframe kept as sampled (not reduced).
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub end_threshold: Option<f64>,
+            /// Removes jitter before reducing (inherits the sampling default; off by default).
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub smoothing: Option<MotionSmoothing>,
             /// A sampling value to start from; the other fields override it.
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub sampling: Option<$name>,
@@ -93,6 +99,7 @@ macro_rules! kind_sampling {
                     threshold: self.threshold.or(base.threshold),
                     start_threshold: self.start_threshold.or(base.start_threshold),
                     end_threshold: self.end_threshold.or(base.end_threshold),
+                    smoothing: self.smoothing.or(base.smoothing),
                 }
             }
         }
@@ -107,6 +114,7 @@ macro_rules! kind_sampling {
                     threshold: value.threshold,
                     start_threshold: value.start_threshold,
                     end_threshold: value.end_threshold,
+                    smoothing: value.smoothing,
                 }
             }
         }
@@ -121,6 +129,7 @@ macro_rules! kind_sampling {
                     threshold: value.threshold,
                     start_threshold: value.start_threshold,
                     end_threshold: value.end_threshold,
+                    smoothing: value.smoothing,
                 }
             }
         }
@@ -137,6 +146,7 @@ pub struct KindSampling {
     pub threshold: Option<f64>,
     pub start_threshold: Option<f64>,
     pub end_threshold: Option<f64>,
+    pub smoothing: Option<MotionSmoothing>,
 }
 
 kind_sampling!(
@@ -219,6 +229,9 @@ pub struct CommandSampling {
     /// The default end threshold (ms before the last keyframe kept as sampled).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
+    /// The default jitter smoothing for every kind (off by default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<MotionSmoothing>,
     /// `move` sampling.
     #[serde(rename = "move", default, skip_serializing_if = "Option::is_none")]
     pub move_: Option<MoveSampling>,
@@ -254,6 +267,7 @@ pub struct ResolvedSampling {
     pub decimals: u32,
     pub start_threshold: f64,
     pub end_threshold: f64,
+    pub smoothing: Option<MotionSmoothing>,
 }
 
 impl ResolvedSampling {
@@ -266,6 +280,7 @@ impl ResolvedSampling {
             decimals: self.decimals,
             start_threshold: self.start_threshold,
             end_threshold: self.end_threshold,
+            smoothing: self.smoothing,
         }
     }
 }
@@ -291,6 +306,7 @@ impl CommandSampling {
                         threshold: over.threshold.or(base.threshold),
                         start_threshold: over.start_threshold.or(base.start_threshold),
                         end_threshold: over.end_threshold.or(base.end_threshold),
+                        smoothing: over.smoothing.or(base.smoothing),
                     }))
                 }
                 (base, over) => over.or(base),
@@ -303,6 +319,7 @@ impl CommandSampling {
             threshold: over.threshold.or(self.threshold),
             start_threshold: over.start_threshold.or(self.start_threshold),
             end_threshold: over.end_threshold.or(self.end_threshold),
+            smoothing: over.smoothing.or(self.smoothing),
             move_: kind(self.move_, over.move_),
             move_x: kind(self.move_x, over.move_x),
             move_y: kind(self.move_y, over.move_y),
@@ -357,6 +374,7 @@ impl CommandSampling {
                 .or(self.threshold)
                 .unwrap_or(0.0)
                 .max(0.0),
+            smoothing: own.smoothing.or(self.smoothing),
         })
     }
 
@@ -422,6 +440,9 @@ pub struct SamplingRequest {
     /// The default end threshold (ms before the last keyframe kept as sampled).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_threshold: Option<f64>,
+    /// The default jitter smoothing for every kind (off by default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub smoothing: Option<MotionSmoothing>,
     /// A sampling value to start from; the other fields override it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sampling: Option<CommandSampling>,
@@ -462,6 +483,7 @@ impl SamplingRequest {
             threshold: self.threshold,
             start_threshold: self.start_threshold,
             end_threshold: self.end_threshold,
+            smoothing: self.smoothing,
             move_: self.move_,
             move_x: self.move_x,
             move_y: self.move_y,

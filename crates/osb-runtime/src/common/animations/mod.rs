@@ -15,5 +15,7 @@ pub use easing::{
 pub use keyframe::Keyframe;
 pub use keyframed_value::{Interpolate, KeyframedValue};
 pub use keyframes::{Axis, Channel, FlattenMode};
-pub use sampling::{ChannelReducers, ChannelSampling, SamplingAlgorithm, SceneSampling};
+pub use sampling::{
+    ChannelReducers, ChannelSampling, MotionSmoothing, SamplingAlgorithm, SceneSampling,
+};
 pub use timeline::{flush_timeline, merge_timelines, Timeline, TimelineClip};

@@ -19,7 +19,7 @@ pub use crate::common::animations::{
 };
 pub use crate::common::animations::{flush_timeline, merge_timelines, Timeline, TimelineClip};
 pub use crate::common::animations::{
-    ChannelReducers, ChannelSampling, SamplingAlgorithm, SceneSampling,
+    ChannelReducers, ChannelSampling, MotionSmoothing, SamplingAlgorithm, SceneSampling,
 };
 
 pub use color_ops::{ColorSpace, ColorStop};

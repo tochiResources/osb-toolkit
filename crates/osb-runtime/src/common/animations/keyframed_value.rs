@@ -9,6 +9,14 @@ pub trait Interpolate: Clone {
     /// Rounds the value to `decimals` places during simplification; the default
     /// leaves the value untouched.
     fn round_to(&mut self, _decimals: u32) {}
+
+    /// The value's `index`-th linear component, or `None` past the last one (or
+    /// for values that do not interpolate linearly, such as quaternions).
+    /// [`SamplingAlgorithm::Optimal`](super::SamplingAlgorithm::Optimal) uses
+    /// the components to prune infeasible segments.
+    fn component(&self, _index: usize) -> Option<f64> {
+        None
+    }
 }
 
 macro_rules! impl_interpolate_scalar {
@@ -21,6 +29,10 @@ macro_rules! impl_interpolate_scalar {
             fn round_to(&mut self, decimals: u32) {
                 let factor = 10f32.powi(decimals as i32) as $t;
                 *self = (*self * factor).round() / factor;
+            }
+
+            fn component(&self, index: usize) -> Option<f64> {
+                (index == 0).then_some(*self as f64)
             }
         })*
     };
@@ -46,6 +58,10 @@ impl Interpolate for Vec<f64> {
             value.round_to(decimals);
         }
     }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        self.get(index).copied()
+    }
 }
 
 impl Interpolate for Vec2 {
@@ -56,6 +72,10 @@ impl Interpolate for Vec2 {
     fn round_to(&mut self, decimals: u32) {
         self.x.round_to(decimals);
         self.y.round_to(decimals);
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.x, self.y].get(index).copied()
     }
 }
 
@@ -72,6 +92,10 @@ impl Interpolate for Vec3 {
         self.x.round_to(decimals);
         self.y.round_to(decimals);
         self.z.round_to(decimals);
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.x, self.y, self.z].get(index).copied()
     }
 }
 
@@ -96,6 +120,10 @@ impl Interpolate for Color4 {
             a.b + (b.b - a.b) * t,
             a.a + (b.a - a.a) * t,
         )
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.r, self.g, self.b, self.a].get(index).copied()
     }
 }
 
