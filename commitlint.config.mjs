@@ -50,6 +50,7 @@ export default {
                 'ci',
                 'release',
                 'deps',
+                'deps-dev',
             ],
         ],
         'body-max-line-length': [0],

@@ -87,6 +87,7 @@ export default defineConfig({
                             'ci',
                             'release',
                             'deps',
+                            'deps-dev',
                         ],
                     },
                     versioning: {
