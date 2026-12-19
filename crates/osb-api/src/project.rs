@@ -120,7 +120,6 @@ pub struct ProjectSetExtensionRequest {
     /// The adapter id.
     pub adapter_id: String,
     /// The adapter's data (`null` removes it).
-    #[schema(value_type = Object)]
     pub value: serde_json::Value,
 }
 
