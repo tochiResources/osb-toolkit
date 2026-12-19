@@ -1,8 +1,82 @@
 # Changelog
 
-## 0.15.0 (December 2026)
+## 0.16.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary><strong>BREAKING CHANGES</strong></summary>
+
+#### Runtime
+- Add `Optimize` reduction ops and `AeParseOptions`, default easing intensity to 1 ([#eb32299](https://github.com/tochiResources/osb-toolkit/commit/eb32299) by [T0chi](https://github.com/T0chi))
+- Replace `inPoint`/`outPoint` with `activeSpans` and cut texture switches with spans ([#2a540c3](https://github.com/tochiResources/osb-toolkit/commit/2a540c3) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>New features</summary>
+
+#### Sdk
+- Regenerate every SDK with `activeSpans`, `frameStats` and the `Optimize` reduction ops ([#27b22c5](https://github.com/tochiResources/osb-toolkit/commit/27b22c5) by [T0chi](https://github.com/T0chi))
+- Regenerate every SDK with the `AfterEffects`, `ImportPlan`, `Project` and other port tags ([#7d25a26](https://github.com/tochiResources/osb-toolkit/commit/7d25a26) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Add frame-load diagnostics, `Move` axis conflicts and never-drawn sprite checks ([#1c562d6](https://github.com/tochiResources/osb-toolkit/commit/1c562d6) by [T0chi](https://github.com/T0chi))
+- Add the `Optimal` reducer, `MotionSmoothing` and a sampling benchmark ([#2f69ce9](https://github.com/tochiResources/osb-toolkit/commit/2f69ce9) by [T0chi](https://github.com/T0chi))
+- Warn about mixed `S`/`V` scale commands and export them as axis scales ([#4d437e1](https://github.com/tochiResources/osb-toolkit/commit/4d437e1) by [T0chi](https://github.com/T0chi))
+- Add the `Assets` tag with asset manifests, copy plans and copies ([#0e14268](https://github.com/tochiResources/osb-toolkit/commit/0e14268) by [T0chi](https://github.com/T0chi))
+- Add the `ImportPlan` tag with import planning, estimates and After Effects baking ([#443093a](https://github.com/tochiResources/osb-toolkit/commit/443093a) by [T0chi](https://github.com/T0chi))
+
+#### Codegen
+- Register the AeToOsb port tags, fix `sprite` model fields and C++ name clashes ([#bab1e85](https://github.com/tochiResources/osb-toolkit/commit/bab1e85) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Add the `Adapter` registry and official `osb`, `ae`, `storybrew`, `aebrew` adapters ([#72f3e35](https://github.com/tochiResources/osb-toolkit/commit/72f3e35) by [T0chi](https://github.com/T0chi))
+- Add the `Mask` and `Render` tags for sprite masking and render-bake planning ([#4bf5ea7](https://github.com/tochiResources/osb-toolkit/commit/4bf5ea7) by [T0chi](https://github.com/T0chi))
+- Add the `osb-scriptgen` crate and the `Scriptgen` tag for storybrew and AeBrew scripts ([#b12c8f5](https://github.com/tochiResources/osb-toolkit/commit/b12c8f5) by [T0chi](https://github.com/T0chi))
+- Add the `osb-project` crate and the `Project` tag for project archives ([#8550c27](https://github.com/tochiResources/osb-toolkit/commit/8550c27) by [T0chi](https://github.com/T0chi))
+- Add the `AfterEffects` tag for `.aep`, `.aepx` and live AeToOsb extraction rows ([#f033077](https://github.com/tochiResources/osb-toolkit/commit/f033077) by [T0chi](https://github.com/T0chi))
+- Add `Parsing.parseStoryboard` and `IO.injectOsuEvents` with AeToOsb parity tests ([#347763e](https://github.com/tochiResources/osb-toolkit/commit/347763e) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Csharp
+- Emit storybrew scripts into `scriptslibrary/` with layers `StorybrewCommon` can get ([#bd609c1](https://github.com/tochiResources/osb-toolkit/commit/bd609c1) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Keep reusable import sprites on different osu! layers apart ([#080a837](https://github.com/tochiResources/osb-toolkit/commit/080a837) by [T0chi](https://github.com/T0chi))
+- Evaluate `In`/`Out` easings as `InQuad`/`OutQuad` like osu! ([#6d9a0b7](https://github.com/tochiResources/osb-toolkit/commit/6d9a0b7) by [T0chi](https://github.com/T0chi))
+- Pin closed active span edges with fades holding the opacity ([#03fba30](https://github.com/tochiResources/osb-toolkit/commit/03fba30) by [T0chi](https://github.com/T0chi))
+
+#### Codegen
+- Lint generated SDK sources and prune unused imports in the TypeScript emitter ([#c5b2642](https://github.com/tochiResources/osb-toolkit/commit/c5b2642) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Accept any JSON value in `ProjectSetExtensionRequest.value` ([#fc16e06](https://github.com/tochiResources/osb-toolkit/commit/fc16e06) by [T0chi](https://github.com/T0chi))
+- Add request models for `parseLive`, `Assets.copy`, `Adapter.register`; fix schema defaults ([#90afe16](https://github.com/tochiResources/osb-toolkit/commit/90afe16) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Resolve clippy warnings in `osb-parser-ae` and `osb-project` ([#cffdef0](https://github.com/tochiResources/osb-toolkit/commit/cffdef0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+- Split hand-written crate sources over 600 lines into submodules ([#e951412](https://github.com/tochiResources/osb-toolkit/commit/e951412) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Rename `osb-parser-ae` to `osb-ae`, `port_ops` to `interop_ops`, add `snapshotAe` ([#9b2cb30](https://github.com/tochiResources/osb-toolkit/commit/9b2cb30) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.15.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -41,8 +115,6 @@
 - Regenerate SDK clients for command sampling, generate options and `applyGenerate` ([#0d5c8a0](https://github.com/tochiResources/osb-toolkit/commit/0d5c8a0) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.14.0 (December 2026)

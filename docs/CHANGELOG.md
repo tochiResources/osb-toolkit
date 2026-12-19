@@ -1,8 +1,54 @@
 # Changelog
 
-## 0.14.1 (December 2026)
+## 0.15.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary><strong>BREAKING CHANGES</strong></summary>
+
+#### Runtime
+- Add `Optimize` reduction ops and `AeParseOptions`, default easing intensity to 1 ([#eb32299](https://github.com/tochiResources/osb-toolkit/commit/eb32299) by [T0chi](https://github.com/T0chi))
+- Replace `inPoint`/`outPoint` with `activeSpans` and cut texture switches with spans ([#2a540c3](https://github.com/tochiResources/osb-toolkit/commit/2a540c3) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>New features</summary>
+
+#### Sdk
+- Regenerate every SDK with the `AfterEffects`, `ImportPlan`, `Project` and other port tags ([#7d25a26](https://github.com/tochiResources/osb-toolkit/commit/7d25a26) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+- Pin closed active span edges with fades holding the opacity ([#03fba30](https://github.com/tochiResources/osb-toolkit/commit/03fba30) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+#### Native
+- Rename `osb-parser-ae` to `osb-ae`, `port_ops` to `interop_ops`, add `snapshotAe` ([#9b2cb30](https://github.com/tochiResources/osb-toolkit/commit/9b2cb30) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Documentation</summary>
+
+- Render the refreshed architecture diagrams to SVG ([#a1374fe](https://github.com/tochiResources/osb-toolkit/commit/a1374fe) by [T0chi](https://github.com/T0chi))
+- Refresh the architecture diagram sources and the operation manifests ([#a826bbf](https://github.com/tochiResources/osb-toolkit/commit/a826bbf) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.14.1 (December 2026)
 
 <details>
 <summary>Documentation</summary>
@@ -14,9 +60,6 @@
 - Regenerate the `mermaid` architecture diagrams ([#cdb98e2](https://github.com/tochiResources/osb-toolkit/commit/cdb98e2) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.14.0 (December 2026)
 
