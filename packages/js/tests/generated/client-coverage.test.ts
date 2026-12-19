@@ -11,8 +11,9 @@ import {
   root,
   snakeCase,
   withSceneAncestors,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
-describe('generated osbClient client coverage', () => {
+describe('generated osbClient client coverage', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   const clientClassName = (tag: string) => (tag === 'Generator' ? 'Generator' : tag);
 
   it('exposes every OpenAPI operation in both osbClient TS and C# clients', () => {

@@ -17,9 +17,10 @@ import {
   rustModelFile,
   tsClientFile,
   tsModelFile,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
 
-describe('generated SDK package and category layout', () => {
+describe('generated SDK package and category layout', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   it('uses the renamed package layout and generated output directory', () => {
     expect(existsSync(join(root, 'packages/js'))).toBe(true);
     expect(existsSync(join(root, 'packages/wasm'))).toBe(true);

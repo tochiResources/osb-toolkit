@@ -13,8 +13,9 @@ import {
   hasTsDocAbove,
   hasXmlDocAbove,
   root,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
-describe('generated osbClient TS/C# documentation', () => {
+describe('generated osbClient TS/C# documentation', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   it('documents every public osbClient TypeScript client member and option', () => {
     const rootTs = join(root, 'packages/js/src/generated');
     const clientDir = join(rootTs, 'client');

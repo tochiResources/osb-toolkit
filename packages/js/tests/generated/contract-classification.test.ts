@@ -16,8 +16,9 @@ import {
   rustModelFile,
   tsClientFile,
   tsModelFile,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
-describe('stateless and runtime contract classification', () => {
+describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   const spec = JSON.parse(
     readFileSync(join(root, 'packages/openapi/osbtk.openapi.json'), 'utf8')
   ) as {

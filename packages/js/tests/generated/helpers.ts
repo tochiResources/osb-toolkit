@@ -8,6 +8,13 @@ export const root = fileURLToPath(new URL('../../../../', import.meta.url));
 export const bindings = join(root, 'packages');
 export const specPath = join(bindings, 'openapi/osbtk.openapi.json');
 
+/**
+ * The per-test timeout for these suites. Each test scans the generated sources of
+ * every SDK language; alone that takes under 2s, but with the whole suite reading
+ * files in parallel (as in CI) it can pass 10s, beyond Vitest's 5s default.
+ */
+export const SOURCE_SCAN_TIMEOUT = 60_000;
+
 const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
   paths: Record<
     string,

@@ -14,6 +14,7 @@ import {
   snakeCase,
   tsClientFile,
   withSceneAncestors,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
 
 interface Operation {
@@ -127,7 +128,7 @@ const languages: Record<string, LanguageAudit> = {
   },
 };
 
-describe('stateless client coverage', () => {
+describe('stateless client coverage', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   it('exposes every non-runtime operation on every stateless client', () => {
     const gaps: string[] = [];
     for (const [language, audit] of Object.entries(languages)) {

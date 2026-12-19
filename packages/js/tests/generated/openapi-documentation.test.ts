@@ -8,8 +8,9 @@ import {
   tsClientFile,
   type OpenApiOperation,
   type OpenApiSchema,
+  SOURCE_SCAN_TIMEOUT,
 } from './helpers';
-describe('generated OpenAPI documentation', () => {
+describe('generated OpenAPI documentation', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   const spec = JSON.parse(
     readFileSync(join(root, 'packages/openapi/osbtk.openapi.json'), 'utf8')
   ) as {

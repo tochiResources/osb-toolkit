@@ -3,8 +3,8 @@ import { join, relative } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { bindings, filesUnder, root } from './helpers';
-describe('generated osbClient options', () => {
+import { bindings, filesUnder, root, SOURCE_SCAN_TIMEOUT } from './helpers';
+describe('generated osbClient options', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   const roots = ['csharp', 'cpp', 'go', 'java', 'python', 'js/src/generated'].map(dir =>
     join(bindings, dir)
   );

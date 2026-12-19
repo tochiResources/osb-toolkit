@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { filesUnder, root } from './helpers';
+import { filesUnder, root, SOURCE_SCAN_TIMEOUT } from './helpers';
 
 /** Overload parameter-name lists of every `async name(...): Promise<void>;` declaration. */
 function overloads(source: string): Map<string, string[][]> {
@@ -18,7 +18,7 @@ function overloads(source: string): Map<string, string[][]> {
   return map;
 }
 
-describe('generated command overloads', () => {
+describe('generated command overloads', { timeout: SOURCE_SCAN_TIMEOUT }, () => {
   const dir = join(root, 'packages/js/src/generated/client/base/runtime/storyboard');
   const commandClients = filesUnder(dir).filter(file =>
     /[\\/](Sprite|Group|Node[23]d|Object[23]d|Sprite[23]d)\.ts$/.test(file)
