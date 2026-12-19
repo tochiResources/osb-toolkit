@@ -41,11 +41,15 @@ effect_request!(
 );
 effect_request!(
     /// A request to draw a drop shadow behind an image.
-    ImageDropShadowRequest { drop_shadow: ImageDropShadow }
+    ImageDropShadowRequest {
+        drop_shadow: ImageDropShadow
+    }
 );
 effect_request!(
     /// A request to draw an outline behind an image.
-    ImageOutlineRequest { outline: ImageOutline }
+    ImageOutlineRequest {
+        outline: ImageOutline
+    }
 );
 effect_request!(
     /// A request to bevel an image's alpha edges.
@@ -53,11 +57,15 @@ effect_request!(
 );
 effect_request!(
     /// A request to remap an image's luminance between two colors.
-    ImageGradientMapRequest { gradient_map: ImageGradientMap }
+    ImageGradientMapRequest {
+        gradient_map: ImageGradientMap
+    }
 );
 effect_request!(
     /// A request to overlay a repeating pattern on an image.
-    ImagePatternRequest { pattern: ImagePattern }
+    ImagePatternRequest {
+        pattern: ImagePattern
+    }
 );
 
 /// A request to apply one scalar adjustment to an image.
@@ -117,11 +125,15 @@ factory_request!(
 );
 factory_request!(
     /// A request to create a drop-shadow effect.
-    ImageDropShadowCreateRequest { drop_shadow: ImageDropShadow }
+    ImageDropShadowCreateRequest {
+        drop_shadow: ImageDropShadow
+    }
 );
 factory_request!(
     /// A request to create an outline effect.
-    ImageOutlineCreateRequest { outline: ImageOutline }
+    ImageOutlineCreateRequest {
+        outline: ImageOutline
+    }
 );
 factory_request!(
     /// A request to create a bevel effect.
@@ -129,11 +141,15 @@ factory_request!(
 );
 factory_request!(
     /// A request to create a gradient-map effect.
-    ImageGradientMapCreateRequest { gradient_map: ImageGradientMap }
+    ImageGradientMapCreateRequest {
+        gradient_map: ImageGradientMap
+    }
 );
 factory_request!(
     /// A request to create a pattern effect.
-    ImagePatternCreateRequest { pattern: ImagePattern }
+    ImagePatternCreateRequest {
+        pattern: ImagePattern
+    }
 );
 factory_request!(
     /// A request to create an 8-bit RGBA image color.
