@@ -1,6 +1,4 @@
 import * as native from '@tochii/osb-sdk-wasm/runtime';
-import { BrowserIO } from '@tochii/osb-sdk-wasm/browser';
-import { NodeIO } from '@tochii/osb-sdk-wasm/node';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
 import { Configuration, type FetchAPI, type Middleware } from './runtime';
@@ -176,8 +174,35 @@ function isNodeRuntime(): boolean {
 
 let sharedIO: IO | undefined;
 
+/** Creates an IO host for one context. */
+export type IOHostFactory = () => IO;
+
+const ioHosts: Partial<Record<ResolvedIOContext, IOHostFactory>> = {};
+
+/**
+ * Installs the IO host of a context. The package entry points install theirs:
+ * `@tochii/osb-sdk-js` and `/compat` install both, `/node` installs the Node
+ * host plus the in-memory browser host (for `filesystem: 'memory'`), and
+ * `/browser` installs the browser host only.
+ */
+export function registerIOHost(context: ResolvedIOContext, create: IOHostFactory): void {
+  ioHosts[context] = create;
+}
+
 function detectIOContext(): ResolvedIOContext {
-  return isNodeRuntime() ? 'node' : 'browser';
+  const detected: ResolvedIOContext = isNodeRuntime() ? 'node' : 'browser';
+  if (ioHosts[detected]) return detected;
+  return ioHosts.browser ? 'browser' : detected;
+}
+
+function createIO(context: ResolvedIOContext): IO {
+  const create = ioHosts[context];
+  if (!create) {
+    throw new Error(
+      `No ${context} IO host is installed; import \`@tochii/osb-sdk-js\` or \`@tochii/osb-sdk-js/${context}\`.`
+    );
+  }
+  return create();
 }
 
 function resetSharedConfigurations(): void {
@@ -197,14 +222,14 @@ function resetSharedConfigurations(): void {
 export function resolveIO(context?: IOContext): IO {
   if (context !== undefined) {
     const resolved: ResolvedIOContext = context === 'auto' ? detectIOContext() : context;
-    sharedIO = resolved === 'node' ? new NodeIO() : new BrowserIO();
+    sharedIO = createIO(resolved);
     requestContextState.filesystem = filesystemForContext(resolved);
     resetSharedConfigurations();
     return sharedIO;
   }
   if (!sharedIO) {
     const resolved = detectIOContext();
-    sharedIO = resolved === 'node' ? new NodeIO() : new BrowserIO();
+    sharedIO = createIO(resolved);
     requestContextState.filesystem = filesystemForContext(resolved);
   }
   return sharedIO;

@@ -18,7 +18,13 @@ export default defineConfig({
   ],
   resolve: { tsconfigPaths: true },
   pack: {
-    entry: { index: 'src/index.ts', core: 'src/core/index.ts' },
+    entry: {
+      index: 'src/index.ts',
+      core: 'src/core/index.ts',
+      node: 'src/node/index.ts',
+      browser: 'src/browser/index.ts',
+      compat: 'src/compat/index.ts',
+    },
     format: ['esm'],
     platform: 'node',
     fixedExtension: false,
