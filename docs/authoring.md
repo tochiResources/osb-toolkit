@@ -678,6 +678,9 @@ pairs means active for the whole command set. Pairs are resolved into ordered,
 merged timespans and intersected with the parents' (a sprite in a layer is
 active only where both are). Generation writes one sprite per span, keeping the
 commands inside it and cutting them at its edges so motion stays continuous.
+osu! draws a sprite only over its commands' timespan, so each closed in or out
+point is pinned with an instant fade holding the opacity at that point: the
+sprite is visible across the whole span, even without fade commands of its own.
 Texture swaps (`switchTexture`) are spans too: the old texture is active until
 the cut and the new one from it.
 

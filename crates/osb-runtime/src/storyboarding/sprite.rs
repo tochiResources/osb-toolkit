@@ -1147,10 +1147,12 @@ impl OsbSprite {
 
     /// Clips the sprite's commands to `[in_point, out_point]` the way
     /// [`switch_texture`](Self::switch_texture) cuts: commands crossing a point
-    /// are split there, the state at the in point is held by instant commands
-    /// for every animated kind, and the sprite stays active until the out point.
-    /// Returns `false` when nothing is left (the range is empty or after every
-    /// command).
+    /// are split there and the state at the in point is held by instant commands
+    /// for every animated kind. osu! draws a sprite only over its commands'
+    /// timespan, so each closed point is pinned with an instant fade holding the
+    /// opacity there (the usual storyboarding idiom), which keeps the sprite
+    /// visible from the in point to the out point even without fade commands of
+    /// its own. Returns `false` when nothing is left (the range is empty).
     pub fn clip_to(&mut self, in_point: Option<f64>, out_point: Option<f64>) -> bool {
         if in_point
             .zip(out_point)
@@ -1159,19 +1161,16 @@ impl OsbSprite {
             return false;
         }
         if let Some(start) = in_point {
-            let kinds: Vec<CommandType> = self
+            let mut held: Vec<(CommandType, CommandValue)> = self
                 .commands
                 .iter()
-                .filter(|(_, commands)| !commands.is_empty())
-                .map(|(kind, _)| *kind)
-                .collect();
-            let held: Vec<(CommandType, CommandValue)> = kinds
-                .into_iter()
-                .filter_map(|kind| {
-                    crate::optimize::sprite_kind_value_at(&self.commands, kind, start)
-                        .map(|value| (kind, value))
+                .filter(|(kind, commands)| **kind != CommandType::Fade && !commands.is_empty())
+                .filter_map(|(kind, _)| {
+                    crate::optimize::sprite_kind_value_at(&self.commands, *kind, start)
+                        .map(|value| (*kind, value))
                 })
                 .collect();
+            held.push((CommandType::Fade, CommandValue::Scalar(self.opacity_at(start))));
             self.clear_commands(None, None, Some(start), true);
             for (kind, value) in held {
                 let starts_there = self
@@ -1191,14 +1190,13 @@ impl OsbSprite {
         }
         if let Some(end) = out_point {
             self.clear_commands(None, Some(end), None, true);
-            let last = self
+            let fades_there = self
                 .commands
-                .values()
-                .flatten()
-                .map(|command| command.end_time)
-                .fold(f64::NEG_INFINITY, f64::max);
-            if last.is_finite() && last < end {
-                // Hold the opacity until the out point so the lifetime reaches it.
+                .get(&CommandType::Fade)
+                .is_some_and(|commands| commands.iter().any(|c| c.end_time >= end));
+            // A sprite with no commands left has no visible span to extend.
+            if !fades_there && self.command_count() > 0 {
+                // Hold the opacity at the out point so the sprite stays drawn to it.
                 let opacity = self.opacity_at(end);
                 self.commands
                     .entry(CommandType::Fade)
@@ -1675,6 +1673,64 @@ mod tests {
         assert_eq!(next.texture_path, "sb/b.png");
         assert!((next.opacity_at(500.0) - 0.5).abs() < 1e-9);
         assert!((sprite.opacity_at(500.0) - 0.5).abs() < 1e-9);
+    }
+
+    fn fades(sprite: &OsbSprite) -> Vec<(f64, f64, f64, f64)> {
+        sprite
+            .commands()
+            .get(&CommandType::Fade)
+            .map(|commands| {
+                commands
+                    .iter()
+                    .map(|c| {
+                        (
+                            c.start_time,
+                            c.end_time,
+                            c.start_value.as_scalar(),
+                            c.end_value.as_scalar(),
+                        )
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
+    #[test]
+    fn clip_pins_both_edges_with_fades_holding_the_opacity() {
+        // No fade of its own: the span edges are pinned with the initial opacity.
+        let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        sprite.move_x(0.0, 2000.0, 0.0, 200.0, OsbEasing::None);
+        assert!(sprite.clip_to(Some(500.0), Some(1500.0)));
+        assert_eq!(
+            fades(&sprite),
+            vec![(500.0, 500.0, 1.0, 1.0), (1500.0, 1500.0, 1.0, 1.0)]
+        );
+
+        // A fade crossing the in point is split there; the out point, after the
+        // last fade, holds the opacity the fade left.
+        let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+        sprite.move_x(0.0, 2000.0, 0.0, 200.0, OsbEasing::None);
+        assert!(sprite.clip_to(Some(500.0), Some(1500.0)));
+        let pinned = fades(&sprite);
+        assert_eq!(pinned.first().map(|f| (f.0, f.2)), Some((500.0, 0.5)));
+        assert_eq!(pinned.last(), Some(&(1500.0, 1500.0, 1.0, 1.0)));
+        let first = sprite.commands().values().flatten().map(|c| c.start_time);
+        assert_eq!(first.fold(f64::INFINITY, f64::min), 500.0);
+    }
+
+    #[test]
+    fn clip_makes_a_command_less_sprite_visible_over_its_span() {
+        let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        sprite.initial_opacity = 0.75;
+        assert!(sprite.clip_to(Some(100.0), Some(900.0)));
+        assert_eq!(
+            fades(&sprite),
+            vec![(100.0, 100.0, 0.75, 0.75), (900.0, 900.0, 0.75, 0.75)]
+        );
+        // An open in point leaves a command-less sprite undrawn.
+        let mut open = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        assert!(!open.clip_to(None, Some(900.0)));
     }
 
     #[test]
