@@ -4,7 +4,7 @@ import type { IO, IOFileHost } from '../types/browser.js';
 
 function normalizePath(path: string): string {
   const parts: string[] = [];
-  for (const part of path.replaceAll('\\', '/').split('/')) {
+  for (const part of path.replace(/\\/g, '/').split('/')) {
     if (!part || part === '.') continue;
     if (part === '..') {
       parts.pop();
