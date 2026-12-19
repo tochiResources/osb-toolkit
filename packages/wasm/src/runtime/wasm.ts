@@ -1,19 +1,18 @@
 // Internal WASM loader and JSON bridge helpers shared by the Neutral runtime.
 // The generated `wasm/osb_wasm.js` is a CommonJS module (wasm-bindgen
-// `--target nodejs`). Loading it through the runtime's built-in module API
-// avoids a static `node:` import so the module graph can still be inspected in
-// browser-oriented builds.
+// `--target nodejs`), loaded through a `require` resolved for the host
+// (`./require.ts`): Node 22.3+ needs no static `node:` import, and older Node
+// hosts such as Adobe CEP panels use their CommonJS `require`.
 import type * as Wasm from '../../wasm/osb_wasm.js';
 import type { IOContext } from '../types/index.js';
 import type { Json } from '../types/runtime.js';
+import { nodeRequire } from './require.js';
 
-interface NodeProcess {
-  getBuiltinModule?: (id: string) => unknown;
-  versions?: { node?: string };
-}
-
-interface NodeModuleApi {
-  createRequire?: (url: string) => (id: string) => unknown;
+interface WasmScope {
+  /** A preloaded `osb_wasm.js` module (for bundles that ship it elsewhere). */
+  __osbtk_wasm?: typeof Wasm;
+  /** The absolute path of `osb_wasm.js` (for bundles that ship it elsewhere). */
+  __osbtk_wasm_path?: string;
 }
 
 interface NativeRuntimeHandle {
@@ -22,19 +21,25 @@ interface NativeRuntimeHandle {
 }
 
 function loadWasm(): typeof Wasm {
-  const proc = (globalThis as { process?: NodeProcess }).process;
-  const moduleApi = proc?.getBuiltinModule?.('node:module') as NodeModuleApi | undefined;
-  const require = moduleApi?.createRequire?.(import.meta.url);
+  const scope = globalThis as WasmScope;
+  if (scope.__osbtk_wasm) return scope.__osbtk_wasm;
+  const require = nodeRequire(import.meta.url);
   if (!require) {
     throw new Error(
-      'The WASM runtime requires a Node-compatible host with process.getBuiltinModule.'
+      'The WASM runtime requires a Node host (Node 22.3+, or an older Node with a CommonJS `require`, such as an Adobe CEP panel with Node enabled).'
     );
   }
   // Source execution (`src/runtime/wasm.ts`) and the bundled output
   // (`dist/*.js`) sit at different depths relative to the generated `wasm/`
   // directory, so probe the package-relative locations instead of relying on
-  // the bundler preserving a single source-relative path.
-  const candidates = ['../../wasm/osb_wasm.js', '../wasm/osb_wasm.js', './wasm/osb_wasm.js'];
+  // the bundler preserving a single source-relative path. A bundle that ships
+  // `osb_wasm.js` elsewhere sets `__osbtk_wasm_path`.
+  const candidates = [
+    ...(scope.__osbtk_wasm_path ? [scope.__osbtk_wasm_path] : []),
+    '../../wasm/osb_wasm.js',
+    '../wasm/osb_wasm.js',
+    './wasm/osb_wasm.js',
+  ];
   let lastError: unknown;
   for (const candidate of candidates) {
     try {

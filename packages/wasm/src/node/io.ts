@@ -1,13 +1,12 @@
 import { setGlobalIOHost, StatelessIO } from '../io/index.js';
+import { nodeBuiltin } from '../runtime/require.js';
 import { Stateless } from '../runtime/stateless/index.js';
 import type { IO, IOFileHost } from '../types/node.js';
 
 type NodeFs = typeof import('node:fs');
 
 function nodeFs(): NodeFs {
-  const process = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } })
-    .process;
-  const module = process?.getBuiltinModule?.('node:fs') as NodeFs | undefined;
+  const module = nodeBuiltin<NodeFs>('node:fs');
   if (!module) {
     throw new Error('The Node IO host requires the node:fs built-in module.');
   }
