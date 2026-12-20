@@ -1,4 +1,4 @@
-//! The bundled default osu! skin (a trimmed copy of Crystler -reloaded- [playing]).
+//! The bundled default osu! skin (a trimmed copy of Crystler -reloaded- [mapping]).
 //! Assets are embedded so every target (including WASM) has the same default.
 
 /// Normalized lowercase file key and bytes.

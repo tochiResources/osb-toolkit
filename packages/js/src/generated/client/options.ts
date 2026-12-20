@@ -11859,7 +11859,7 @@ export interface StoryboardVideoOptions {
     skinHitsounds?: boolean | null;
     /**
      * A skin folder path or `.osk` archive used to draw hit objects and
-     * resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+     * resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     skinPath?: string | null;
     /**

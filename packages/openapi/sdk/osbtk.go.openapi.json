@@ -32293,7 +32293,7 @@
             "x-osbtk-sdk-name": "SkinHitsounds"
           },
           "skinPath": {
-            "description": "A skin folder path or `.osk` archive used to draw hit objects and\nresolve skin hitsounds (default: the bundled Crystler -reloaded- skin).",
+            "description": "A skin folder path or `.osk` archive used to draw hit objects and\nresolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).",
             "type": [
               "string",
               "null"

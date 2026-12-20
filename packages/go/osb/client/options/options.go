@@ -7006,7 +7006,7 @@ type StoryboardVideoOptions struct {
 	// (default `false`).
 	SkinHitsounds *bool
 	// A skin folder path or `.osk` archive used to draw hit objects and
-	// resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+	// resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
 	SkinPath *string
 	// The start time in seconds (default: the beatmap audio timeline's start,
 	// usually `0`; an explicit negative pre-roll starts at the storyboard's

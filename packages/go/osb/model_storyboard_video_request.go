@@ -81,7 +81,7 @@ type StoryboardVideoRequest struct {
 	ResourceDir string `json:"resourceDir"`
 	// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
 	SkinHitsounds NullableBool `json:"skinHitsounds,omitempty"`
-	// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+	// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
 	SkinPath NullableString `json:"skinPath,omitempty"`
 	// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).
 	Start NullableFloat64 `json:"start,omitempty"`

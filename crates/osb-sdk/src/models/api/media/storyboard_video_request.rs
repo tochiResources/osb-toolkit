@@ -239,7 +239,7 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub skin_hitsounds: Option<Option<bool>>,
-    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
     #[serde(
         rename = "skinPath",
         default,

@@ -114,7 +114,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="resolutionY">The storyboard playfield height (default &#x60;480&#x60;)..</param>
         /// <param name="resourceDir">The directory textures are resolved against. (required).</param>
         /// <param name="skinHitsounds">Use the skin&#39;s hitsound samples instead of samples from &#x60;mapsetPath&#x60; (default &#x60;false&#x60;)..</param>
-        /// <param name="skinPath">A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin)..</param>
+        /// <param name="skinPath">A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin)..</param>
         /// <param name="start">The start time in seconds (default: the beatmap audio timeline&#39;s start, usually &#x60;0&#x60;; an explicit negative pre-roll starts at the storyboard&#39;s first command)..</param>
         /// <param name="storyboardDim">How much to darken the storyboard under the gameplay (&#x60;0&#x60; &#x3D; none, &#x60;1&#x60; &#x3D; fully black); values above &#x60;1&#x60; are treated as percentages..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
@@ -365,9 +365,9 @@ namespace tochiRes.osbTK.Model
         public bool? SkinHitsounds { get; set; }
 
         /// <summary>
-        /// A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+        /// A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
         /// </summary>
-        /// <value>A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).</value>
+        /// <value>A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).</value>
         [DataMember(Name = "skinPath", EmitDefaultValue = true)]
         public string SkinPath { get; set; }
 

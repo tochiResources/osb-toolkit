@@ -860,7 +860,7 @@ public class StoryboardVideoRequest {
   }
 
   /**
-   * A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+   * A skin folder path or &#x60;.osk&#x60; archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
    * @return skinPath
    */
   @javax.annotation.Nullable

@@ -69,7 +69,7 @@ class StoryboardVideoRequest(BaseModel):
     resolution_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield height (default `480`).", alias="resolutionY")
     resource_dir: StrictStr = Field(description="The directory textures are resolved against.", alias="resourceDir")
     skin_hitsounds: Optional[StrictBool] = Field(default=None, description="Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).", alias="skinHitsounds")
-    skin_path: Optional[StrictStr] = Field(default=None, description="A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).", alias="skinPath")
+    skin_path: Optional[StrictStr] = Field(default=None, description="A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).", alias="skinPath")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).")
     storyboard_dim: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="How much to darken the storyboard under the gameplay (`0` = none, `1` = fully black); values above `1` are treated as percentages.", alias="storyboardDim")
     text: StrictStr = Field(description="The `.osb` storyboard text.")

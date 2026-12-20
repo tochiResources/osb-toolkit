@@ -121,7 +121,10 @@ fn parses_the_angelic_layer_replay_fixture() {
 #[test]
 fn loads_the_bundled_default_skin() {
     let mut skin = Skin::load_or_default(None).unwrap();
-    assert!(skin.config().name.to_ascii_lowercase().contains("crystler"));
+    let name = skin.config().name.to_ascii_lowercase();
+    assert!(name.contains("crystler"));
+    assert!(name.contains("[mapping]"), "{name}");
+    assert!(!name.contains("[playing]"), "{name}");
     let mut store = osb_runtime::assets::TextureStore::new();
     assert!(skin.texture("hitcircle", &mut store).is_some());
     assert!(skin.texture("cursor", &mut store).is_some());

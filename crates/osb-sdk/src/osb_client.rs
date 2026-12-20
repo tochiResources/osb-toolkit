@@ -15011,7 +15011,7 @@ pub struct StoryboardVideoOptions {
     /// Use the skin's hitsound samples instead of samples from `mapsetPath` (default `false`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub skin_hitsounds: Option<bool>,
-    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub skin_path: Option<String>,
     /// The start time in seconds (default: the beatmap audio timeline's start, usually `0`; an explicit negative pre-roll starts at the storyboard's first command).

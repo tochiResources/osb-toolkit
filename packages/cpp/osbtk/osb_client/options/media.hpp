@@ -142,7 +142,7 @@ struct StoryboardVideoOptions {
     std::optional<bool> skin_hitsounds;
     /// The mapset folder (or `.osz` archive / `.osu` file) used to load beatmap hitsound samples and default audio/background assets.
     std::optional<std::string> mapset_path;
-    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+    /// A skin folder path or `.osk` archive used to draw hit objects and resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
     std::optional<std::string> skin_path;
     /// An `.osr` replay file whose cursor is rendered over the gameplay.
     std::optional<std::string> replay_path;

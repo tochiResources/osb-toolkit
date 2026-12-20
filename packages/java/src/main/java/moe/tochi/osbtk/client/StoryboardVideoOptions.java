@@ -155,7 +155,7 @@ public final class StoryboardVideoOptions {
     public final Boolean skinHitsounds;
     /**
      * A skin folder path or `.osk` archive used to draw hit objects and
-     * resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+     * resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
      */
     public final String skinPath;
     /**
@@ -2210,7 +2210,7 @@ public final class StoryboardVideoOptions {
 
         /**
          * A skin folder path or `.osk` archive used to draw hit objects and
-         * resolve skin hitsounds (default: the bundled Crystler -reloaded- skin).
+         * resolve skin hitsounds (default: the bundled Crystler -reloaded- [mapping] skin).
          */
         public Builder skinPath(String value) {
             this.skinPath = value;
