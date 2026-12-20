@@ -86,6 +86,8 @@ if ($onWindows) {
     $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
     if (-not $vs) { throw "MSVC (VC.Tools.x86.x64) not found via vswhere" }
     $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
+    # VsDevCmd.bat runs vswhere from PATH and warns when it is not there.
+    $env:PATH = "$(Split-Path $vswhere);$env:PATH"
 }
 
 $includeBinding = if ($env:OSBTK_CPP_INCLUDE) { $env:OSBTK_CPP_INCLUDE } else { Join-Path $root "packages\cpp" }
