@@ -162,7 +162,7 @@ function run(
   const { executable, shell } = commandFor(command);
   const result = spawnSync(executable, shell ? args.map(quote) : args, {
     cwd: options.cwd ?? root,
-    env: { ...process.env, ...options.env },
+    env: { MSBUILDDISABLENODEREUSE: '1', ...process.env, ...options.env },
     encoding: 'utf8',
     stdio: ['ignore', 'inherit', 'inherit'],
     shell,

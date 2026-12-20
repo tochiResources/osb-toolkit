@@ -1,0 +1,15 @@
+// Builds the release native library (`osb-native`) that the SDK tests load,
+// unless `OSBTK_NATIVE_READY` says a caller already built it this run.
+//
+// Each `test:<sdk>` script starts with this, so it works on its own;
+// `test:bindings` builds once up front and sets `OSBTK_NATIVE_READY` so the
+// SDK scripts it runs skip even Cargo's up-to-date check.
+import { spawnSync } from 'node:child_process';
+
+if (process.env.OSBTK_NATIVE_READY) process.exit(0);
+
+const result = spawnSync('tsx', ['scripts/cargo.ts', 'build', '-p', 'osb-native', '--release'], {
+  stdio: 'inherit',
+  shell: process.platform === 'win32',
+});
+process.exit(result.status ?? 1);

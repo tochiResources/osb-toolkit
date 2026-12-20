@@ -15,7 +15,10 @@ import { fileURLToPath } from 'node:url';
 // directories (`target/debug`, `target/release`, a cross target such as
 // `target/i686-pc-windows-msvc`, `target/wasm-mvp`, ...) from the least recently
 // used, until the total fits. A build directory is removed whole, so Cargo never
-// finds half of one.
+// finds half of one. One used in the last `--keep-recent-min` minutes (default
+// 30, or `OSBTK_RUST_CACHE_KEEP_MIN`) is never removed: it is the build a script
+// just made and the next one reuses (removing it made `test:bindings` rebuild
+// the release library `build:native` had just finished).
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -26,6 +29,12 @@ const maxMb = Number(
   args.has('--max-mb')
     ? process.argv[process.argv.indexOf('--max-mb') + 1]
     : (process.env.OSBTK_RUST_CACHE_MAX_MB ?? 2048)
+);
+
+const keepRecentMin = Number(
+  args.has('--keep-recent-min')
+    ? process.argv[process.argv.indexOf('--keep-recent-min') + 1]
+    : (process.env.OSBTK_RUST_CACHE_KEEP_MIN ?? 30)
 );
 
 let removed = 0;
@@ -72,10 +81,15 @@ function relativeTo(path: string): string {
   return path.slice(root.length + 1);
 }
 
-function remove(relative: string): void {
+/**
+ * Removes a path and returns the bytes it freed. A file another process holds
+ * open (an editor's rust-analyzer, a running test) cannot be removed on Windows;
+ * that path is left in place with a note instead of failing the whole clean.
+ */
+function remove(relative: string): number {
   const path = join(root, relative);
   if (!existsSync(path)) {
-    return;
+    return 0;
   }
   let size = 0;
   try {
@@ -83,10 +97,23 @@ function remove(relative: string): void {
   } catch {
     size = 0;
   }
-  rmSync(path, { recursive: true, force: true });
+  try {
+    rmSync(path, { recursive: true, force: true });
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES') throw error;
+    const left = existsSync(path) ? dirSize(path) : 0;
+    const freed = Math.max(0, size - left);
+    bytes += freed;
+    console.log(
+      `clean: skipped ${relative}, in use by another process (${code}); freed ${(freed / 1024 / 1024).toFixed(1)} MB of it`
+    );
+    return freed;
+  }
   removed += 1;
   bytes += size;
   console.log(`clean: removed ${relative} (${(size / 1024 / 1024).toFixed(1)} MB)`);
+  return size;
 }
 
 /** Removes `<parent>/<child>/<name>` for every grandchild name in `names`. */
@@ -164,17 +191,21 @@ if (partial) {
   // cheapest to lose (dependencies stay built).
   for (const unit of units) {
     for (const incremental of incrementalDirs(join(root, unit.relative), 3)) {
-      const size = dirSize(incremental);
-      remove(relativeTo(incremental));
-      unit.bytes -= size;
-      total -= size;
+      const freed = remove(relativeTo(incremental));
+      unit.bytes -= freed;
+      total -= freed;
     }
   }
-  // Then whole build directories, least recently used first.
+  // Then whole build directories, least recently used first, never one in
+  // recent use.
+  const recent = Date.now() - keepRecentMin * 60_000;
   for (const unit of [...units].sort((a, b) => a.newest - b.newest)) {
     if (total <= budget) break;
-    remove(unit.relative);
-    total -= unit.bytes;
+    if (unit.newest >= recent) {
+      console.log(`clean: kept ${unit.relative}, used in the last ${keepRecentMin} min`);
+      continue;
+    }
+    total -= remove(unit.relative);
   }
   console.log(
     `clean: done - removed ${removed} directories (~${(bytes / MB).toFixed(1)} MB); ${(total / MB).toFixed(0)} MB kept`

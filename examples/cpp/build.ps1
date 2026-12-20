@@ -16,6 +16,15 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# MSVC's compiler starts vctip.exe (its telemetry), which lingers after the
+# build: stop the ones this run started, on success or failure.
+$started = Get-Date
+function Stop-BuildTelemetry {
+    Get-Process vctip -ErrorAction SilentlyContinue |
+        Where-Object { $_.StartTime -ge $started } |
+        Stop-Process -Force -ErrorAction SilentlyContinue
+}
+trap { Stop-BuildTelemetry; break }
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
 $categories = @("storyboard", "runtime", "libraries", "operations", "benchmark")
@@ -86,6 +95,8 @@ if ($onWindows) {
     $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
     if (-not $vs) { throw "MSVC (VC.Tools.x86.x64) not found via vswhere" }
     $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
+    # No vctip.exe telemetry process outlives the build.
+    $env:VSCMD_SKIP_SENDTELEMETRY = "1"
     # VsDevCmd.bat runs vswhere from PATH and warns when it is not there.
     $env:PATH = "$(Split-Path $vswhere);$env:PATH"
 }
@@ -129,3 +140,5 @@ foreach ($item in $selected) {
 if ($failed -gt 0) {
     throw "$failed example(s) failed"
 }
+
+Stop-BuildTelemetry
