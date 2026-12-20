@@ -108,6 +108,10 @@ pub(super) fn font_directories() -> Vec<PathBuf> {
     directories
 }
 
+/// The font files below one of the operating system's font folders. These are
+/// the machine's installed fonts, so this reads the native disk directly
+/// rather than the active `osb_core::io` file system; a font given by path
+/// goes through `osb_core::io` (see [`load_font`]).
 pub(super) fn font_files(directory: &Path, out: &mut Vec<PathBuf>) {
     let Ok(entries) = std::fs::read_dir(directory) else {
         return;

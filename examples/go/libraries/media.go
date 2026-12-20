@@ -39,7 +39,7 @@ func main() {
 			return nil, err
 		}
 
-		info, _, err := client.Media.Info(ctx, options.PathOptions{Path: shapeOutput})
+		info, _, err := client.Media.Info(ctx, options.NewMediaInfoOptions(shapeOutput))
 		if err != nil {
 			return nil, err
 		}

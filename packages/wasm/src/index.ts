@@ -3,3 +3,4 @@
 // `@tochii/osb-sdk-wasm/node` or
 // `@tochii/osb-sdk-wasm/browser` instead.
 export * from './runtime/index.js';
+export * from './media/index.js';

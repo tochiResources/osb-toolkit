@@ -55,9 +55,10 @@ pub use curve::{
 pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity};
 pub use doc::{openapi, openapi_json, OsbTKApi};
 pub use enums::{
-    ChannelAxis, ColorApplyOp, ColorName, ColorSpace, CommandRequestKind, CubicBezierEasing,
-    Easing, EasingValue, FilesystemContext, FlattenMode, HitObjectKind, OsbEasing, OsbLayer,
-    OsbLoopType, OsbOrigin, ParameterType, PixelFormat, SliderCurveType, VideoCodec,
+    AudioCodec, ChannelAxis, ColorApplyOp, ColorName, ColorSpace, CommandRequestKind,
+    CubicBezierEasing, Easing, EasingValue, FilesystemContext, FlattenMode, HitObjectKind,
+    OsbEasing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, PixelFormat, SliderCurveType,
+    VideoCodec, VideoPreset,
 };
 pub use helper::*;
 pub use image::{
@@ -82,7 +83,7 @@ pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
 pub use media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    StoryboardVideoRequest,
+    MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools, StoryboardVideoRequest,
 };
 pub use model::{
     AnimationInfo, AnimationMeta, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo,

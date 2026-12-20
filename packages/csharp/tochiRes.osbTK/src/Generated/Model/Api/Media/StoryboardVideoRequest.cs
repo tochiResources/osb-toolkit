@@ -36,11 +36,32 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;.
+        /// </summary>
+        /// <value>The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;.</value>
+        [DataMember(Name = "audioCodec", EmitDefaultValue = true)]
+        public AudioCodec? AudioCodec { get; set; }
+
+        /// <summary>
+        /// The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+        /// </summary>
+        /// <value>The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).</value>
+        [DataMember(Name = "codec", EmitDefaultValue = true)]
+        public VideoCodec? Codec { get; set; }
+
+        /// <summary>
         /// The output pixel format (default &#x60;yuv420p&#x60;).
         /// </summary>
         /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
         [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
         public PixelFormat? PixelFormat { get; set; }
+
+        /// <summary>
+        /// The encoder speed/size trade-off (ffmpeg &#x60;-preset&#x60;; native only).
+        /// </summary>
+        /// <value>The encoder speed/size trade-off (ffmpeg &#x60;-preset&#x60;; native only).</value>
+        [DataMember(Name = "preset", EmitDefaultValue = true)]
+        public VideoPreset? Preset { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardVideoRequest" /> class.
         /// </summary>
@@ -49,20 +70,27 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardVideoRequest" /> class.
         /// </summary>
+        /// <param name="audioBitrate">The audio bitrate in kbit/s (unset: the encoder&#39;s default)..</param>
+        /// <param name="audioCodec">The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;..</param>
         /// <param name="audioPath">An optional audio track to mux..</param>
-        /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better)..</param>
+        /// <param name="codec">The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes)..</param>
+        /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer..</param>
         /// <param name="end">The end time in seconds (defaults to the storyboard&#39;s duration)..</param>
+        /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
+        /// <param name="ffprobePath">The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="fps">The frame rate (default &#x60;60&#x60;)..</param>
         /// <param name="height">The output height in pixels. (required).</param>
         /// <param name="output">The output video path. (required).</param>
         /// <param name="pixelFormat">The output pixel format (default &#x60;yuv420p&#x60;)..</param>
+        /// <param name="preset">The encoder speed/size trade-off (ffmpeg &#x60;-preset&#x60;; native only)..</param>
         /// <param name="resolutionX">The storyboard playfield width (default &#x60;640&#x60;)..</param>
         /// <param name="resolutionY">The storyboard playfield height (default &#x60;480&#x60;)..</param>
         /// <param name="resourceDir">The directory textures are resolved against. (required).</param>
         /// <param name="start">The start time in seconds..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
+        /// <param name="videoBitrate">The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;)..</param>
         /// <param name="width">The output width in pixels. (required).</param>
-        public StoryboardVideoRequest(string audioPath = default, int? crf = default, double? end = default, double? fps = default, int height = default, string output = default, PixelFormat? pixelFormat = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, double? start = default, string text = default, int width = default)
+        public StoryboardVideoRequest(int? audioBitrate = default, AudioCodec? audioCodec = default, string audioPath = default, VideoCodec? codec = default, int? crf = default, double? end = default, string ffmpegPath = default, string ffprobePath = default, double? fps = default, int height = default, string output = default, PixelFormat? pixelFormat = default, VideoPreset? preset = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, double? start = default, string text = default, int? videoBitrate = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -84,14 +112,21 @@ namespace tochiRes.osbTK.Model
             }
             this.Text = text;
             this.Width = width;
+            this.AudioBitrate = audioBitrate;
+            this.AudioCodec = audioCodec;
             this.AudioPath = audioPath;
+            this.Codec = codec;
             this.Crf = crf;
             this.End = end;
+            this.FfmpegPath = ffmpegPath;
+            this.FfprobePath = ffprobePath;
             this.Fps = fps;
             this.PixelFormat = pixelFormat;
+            this.Preset = preset;
             this.ResolutionX = resolutionX;
             this.ResolutionY = resolutionY;
             this.Start = start;
+            this.VideoBitrate = videoBitrate;
         }
 
         /// <summary>
@@ -112,6 +147,13 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// The audio bitrate in kbit/s (unset: the encoder&#39;s default).
+        /// </summary>
+        /// <value>The audio bitrate in kbit/s (unset: the encoder&#39;s default).</value>
+        [DataMember(Name = "audioBitrate", EmitDefaultValue = true)]
+        public int? AudioBitrate { get; set; }
+
+        /// <summary>
         /// An optional audio track to mux.
         /// </summary>
         /// <value>An optional audio track to mux.</value>
@@ -119,9 +161,9 @@ namespace tochiRes.osbTK.Model
         public string AudioPath { get; set; }
 
         /// <summary>
-        /// The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).
+        /// The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.
         /// </summary>
-        /// <value>The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).</value>
+        /// <value>The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.</value>
         [DataMember(Name = "crf", EmitDefaultValue = true)]
         public int? Crf { get; set; }
 
@@ -131,6 +173,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The end time in seconds (defaults to the storyboard&#39;s duration).</value>
         [DataMember(Name = "end", EmitDefaultValue = true)]
         public double? End { get; set; }
+
+        /// <summary>
+        /// The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffmpegPath", EmitDefaultValue = true)]
+        public string FfmpegPath { get; set; }
+
+        /// <summary>
+        /// The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffprobePath", EmitDefaultValue = true)]
+        public string FfprobePath { get; set; }
 
         /// <summary>
         /// The frame rate (default &#x60;60&#x60;).
@@ -189,6 +245,13 @@ namespace tochiRes.osbTK.Model
         public string Text { get; set; }
 
         /// <summary>
+        /// The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;).
+        /// </summary>
+        /// <value>The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;).</value>
+        [DataMember(Name = "videoBitrate", EmitDefaultValue = true)]
+        public int? VideoBitrate { get; set; }
+
+        /// <summary>
         /// The output width in pixels.
         /// </summary>
         /// <value>The output width in pixels.</value>
@@ -203,18 +266,25 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class StoryboardVideoRequest {\n");
+            sb.Append("  AudioBitrate: ").Append(AudioBitrate).Append("\n");
+            sb.Append("  AudioCodec: ").Append(AudioCodec).Append("\n");
             sb.Append("  AudioPath: ").Append(AudioPath).Append("\n");
+            sb.Append("  Codec: ").Append(Codec).Append("\n");
             sb.Append("  Crf: ").Append(Crf).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
+            sb.Append("  FfmpegPath: ").Append(FfmpegPath).Append("\n");
+            sb.Append("  FfprobePath: ").Append(FfprobePath).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
             sb.Append("  PixelFormat: ").Append(PixelFormat).Append("\n");
+            sb.Append("  Preset: ").Append(Preset).Append("\n");
             sb.Append("  ResolutionX: ").Append(ResolutionX).Append("\n");
             sb.Append("  ResolutionY: ").Append(ResolutionY).Append("\n");
             sb.Append("  ResourceDir: ").Append(ResourceDir).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
+            sb.Append("  VideoBitrate: ").Append(VideoBitrate).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -236,6 +306,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // AudioBitrate (int?) minimum
+            if (this.AudioBitrate < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for AudioBitrate, must be a value greater than or equal to 0.", new [] { "AudioBitrate" });
+            }
+
             // Crf (int?) minimum
             if (this.Crf < (int?)0)
             {
@@ -246,6 +322,12 @@ namespace tochiRes.osbTK.Model
             if (this.Height < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Height, must be a value greater than or equal to 0.", new [] { "Height" });
+            }
+
+            // VideoBitrate (int?) minimum
+            if (this.VideoBitrate < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for VideoBitrate, must be a value greater than or equal to 0.", new [] { "VideoBitrate" });
             }
 
             // Width (int) minimum

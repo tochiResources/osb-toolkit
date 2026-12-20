@@ -61,6 +61,15 @@ A shape-rendering request: a canvas, a background and a shape list.
 | `supersample` (TypeScript, Java, Python, Rust, C++) · `Supersample` (C#, Go) | `integer` \| `null`                                      |          | Render at `n`x and downsample for anti-aliasing (default `1`). |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)             | `integer`                                                | yes      | The canvas width in pixels.                                    |
 
+## ResolvedMediaTools {#ResolvedMediaTools}
+
+The executables media operations would run now, as found.
+
+| Name                                                                 | Type               | Required | Description                                               |
+| -------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------------------------- |
+| `ffmpeg` (TypeScript, Java, Python, Rust, C++) · `Ffmpeg` (C#, Go)   | `string` \| `null` |          | The `ffmpeg` executable found; unset when there is none.  |
+| `ffprobe` (TypeScript, Java, Python, Rust, C++) · `Ffprobe` (C#, Go) | `string` \| `null` |          | The `ffprobe` executable found; unset when there is none. |
+
 ## ResolvedSpriteOutput {#ResolvedSpriteOutput}
 
 The resolved affine rotation/scale for a sprite orientation.

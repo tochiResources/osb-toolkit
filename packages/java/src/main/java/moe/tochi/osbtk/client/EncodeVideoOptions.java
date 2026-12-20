@@ -18,6 +18,15 @@ public final class EncodeVideoOptions {
      */
     public final Integer crf;
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    public final String ffmpegPath;
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    public final String ffprobePath;
+    /**
      * The frame rate.
      */
     public final Double fps;
@@ -37,6 +46,8 @@ public final class EncodeVideoOptions {
     private EncodeVideoOptions(Builder builder) {
         this.codec = builder.codec;
         this.crf = builder.crf;
+        this.ffmpegPath = builder.ffmpegPath;
+        this.ffprobePath = builder.ffprobePath;
         this.fps = builder.fps;
         this.inputPattern = builder.inputPattern;
         this.output = builder.output;
@@ -52,6 +63,8 @@ public final class EncodeVideoOptions {
         java.util.Objects.requireNonNull(fps, "fps");
         this.codec = null;
         this.crf = null;
+        this.ffmpegPath = null;
+        this.ffprobePath = null;
         this.fps = fps;
         this.inputPattern = inputPattern;
         this.output = output;
@@ -67,6 +80,8 @@ public final class EncodeVideoOptions {
         java.util.Objects.requireNonNull(fps, "fps");
         this.codec = codec;
         this.crf = null;
+        this.ffmpegPath = null;
+        this.ffprobePath = null;
         this.fps = fps;
         this.inputPattern = inputPattern;
         this.output = output;
@@ -82,6 +97,8 @@ public final class EncodeVideoOptions {
         java.util.Objects.requireNonNull(fps, "fps");
         this.codec = codec;
         this.crf = crf;
+        this.ffmpegPath = null;
+        this.ffprobePath = null;
         this.fps = fps;
         this.inputPattern = inputPattern;
         this.output = output;
@@ -91,12 +108,48 @@ public final class EncodeVideoOptions {
     /**
      * Creates options for `EncodeVideoOptions` with positional values.
      */
-    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, PixelFormat pixelFormat) {
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, String ffmpegPath) {
         java.util.Objects.requireNonNull(inputPattern, "inputPattern");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(fps, "fps");
         this.codec = codec;
         this.crf = crf;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = null;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = null;
+    }
+
+    /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, String ffmpegPath, String ffprobePath) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = codec;
+        this.crf = crf;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
+        this.fps = fps;
+        this.inputPattern = inputPattern;
+        this.output = output;
+        this.pixelFormat = null;
+    }
+
+    /**
+     * Creates options for `EncodeVideoOptions` with positional values.
+     */
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, String ffmpegPath, String ffprobePath, PixelFormat pixelFormat) {
+        java.util.Objects.requireNonNull(inputPattern, "inputPattern");
+        java.util.Objects.requireNonNull(output, "output");
+        java.util.Objects.requireNonNull(fps, "fps");
+        this.codec = codec;
+        this.crf = crf;
+        this.ffmpegPath = ffmpegPath;
+        this.ffprobePath = ffprobePath;
         this.fps = fps;
         this.inputPattern = inputPattern;
         this.output = output;
@@ -118,6 +171,8 @@ public final class EncodeVideoOptions {
     public static final class Builder {
         private VideoCodec codec;
         private Integer crf;
+        private String ffmpegPath;
+        private String ffprobePath;
         private Double fps;
         private String inputPattern;
         private String output;
@@ -136,6 +191,23 @@ public final class EncodeVideoOptions {
          */
         public Builder crf(Integer value) {
             this.crf = value;
+            return this;
+        }
+
+        /**
+         * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+         */
+        public Builder ffmpegPath(String value) {
+            this.ffmpegPath = value;
+            return this;
+        }
+
+        /**
+         * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+         * `ffmpeg`, then `PATH`).
+         */
+        public Builder ffprobePath(String value) {
+            this.ffprobePath = value;
             return this;
         }
 

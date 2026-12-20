@@ -539,6 +539,34 @@ Media metadata.
 | `videoCodec` (TypeScript, Java, Python) · `VideoCodec` (C#, Go) · `video_codec` (Rust, C++) | `string` \| `null` |          | The video codec name, when present.              |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                            | `integer`          | yes      | The video width in pixels (`0` for audio-only).  |
 
+## MediaInfoRequest {#MediaInfoRequest}
+
+A media probe request (`Media.info`).
+
+| Name                                                                                           | Type               | Required | Description                                                                                             |
+| ---------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------- |
+| `ffprobePath` (TypeScript, Java, Python) · `FfprobePath` (C#, Go) · `ffprobe_path` (Rust, C++) | `string` \| `null` |          | The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`           | yes      | The media file to read.                                                                                 |
+
+## MediaSetToolsRequest {#MediaSetToolsRequest}
+
+A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
+media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+
+| Name                                                                 | Type               | Required | Description                                                                          |
+| -------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------------------------------ |
+| `ffmpeg` (TypeScript, Java, Python, Rust, C++) · `Ffmpeg` (C#, Go)   | `string` \| `null` |          | The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.                                  |
+| `ffprobe` (TypeScript, Java, Python, Rust, C++) · `Ffprobe` (C#, Go) | `string` \| `null` |          | The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`. |
+
+## MediaTools {#MediaTools}
+
+The `ffmpeg`/`ffprobe` executables media operations use.
+
+| Name                                                                 | Type               | Required | Description                                                                          |
+| -------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------------------------------ |
+| `ffmpeg` (TypeScript, Java, Python, Rust, C++) · `Ffmpeg` (C#, Go)   | `string` \| `null` |          | The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.                                  |
+| `ffprobe` (TypeScript, Java, Python, Rust, C++) · `Ffprobe` (C#, Go) | `string` \| `null` |          | The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`. |
+
 ## Mesh2d {#Mesh2d}
 
 An indexed mesh leaf inside a 2D scene.

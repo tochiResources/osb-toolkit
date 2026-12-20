@@ -75,11 +75,18 @@ yarn install
 
 yarn typecheck
 yarn test              # JS/TS suites
+yarn test:rust         # the Rust workspace
 yarn test:bindings     # C#, C++, Python, Go, Java and wasm
+yarn test:all          # all three
+yarn check:all         # typecheck, lint and test:all
 
-yarn build             # all TypeScript packages
+yarn build             # yarn openapi, docs:generate, then build:packages (CI runs build:packages alone)
+yarn build:packages    # the TypeScript packages and the docs site
 yarn build:native      # the osb-native C ABI
-yarn openapi           # regenerate the contract and every SDK
+yarn build:all         # yarn build, then the staged SDK artifacts (yarn sdk:build)
+yarn openapi           # only regenerate the contract, every SDK and the SDK reference
+yarn docs:generate     # example pages, SDK reference and diagrams
+yarn clean             # every build output (clean:rust, clean:incremental and clean:partial are the narrower variants)
 
 yarn sdk:build         # build staged native/SDK artifacts for the host target
 yarn sdk:build --target windows-x64
@@ -103,3 +110,7 @@ build output.
 ## License
 
 MIT. See [LICENSE](/LICENSE).
+
+osbTK also ships SQLite (public domain), Mediabunny (MPL-2.0, in the WASM package) and a
+set of Rust crates (MIT, Apache-2.0, BSD and Zlib licenses); it does not include FFmpeg.
+See [THIRD_PARTY_NOTICES.md](/THIRD_PARTY_NOTICES.md) for each one.

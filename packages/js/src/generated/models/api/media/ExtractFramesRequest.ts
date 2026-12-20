@@ -36,6 +36,10 @@ export interface ExtractFramesRequest {
      */
     end?: number | null;
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
      * The sampling rate (frames per second); defaults to the source rate.
      */
     fps?: number | null;
@@ -94,6 +98,7 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
+        'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'input': json['input'],
@@ -123,6 +128,7 @@ export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | n
         
         'count': value['count'],
         'end': value['end'],
+        'ffmpegPath': value['ffmpegPath'],
         'fps': value['fps'],
         'height': value['height'],
         'input': value['input'],

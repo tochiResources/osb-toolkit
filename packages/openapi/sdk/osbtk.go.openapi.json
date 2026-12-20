@@ -1816,6 +1816,17 @@
         ],
         "type": "object"
       },
+      "AudioCodec": {
+        "description": "An audio codec for an exported video's soundtrack.",
+        "enum": [
+          "aac",
+          "opus",
+          "mp3",
+          "flac",
+          "pcm"
+        ],
+        "type": "string"
+      },
       "AudioDurationResult": {
         "description": "The loaded audio duration.",
         "properties": {
@@ -8379,6 +8390,22 @@
             ],
             "x-osbtk-sdk-name": "Crf"
           },
+          "ffmpegPath": {
+            "description": "The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfmpegPath"
+          },
+          "ffprobePath": {
+            "description": "The `ffprobe` executable for this call (default: `Media.setTools`, then next to\n`ffmpeg`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfprobePath"
+          },
           "fps": {
             "description": "The frame rate.",
             "format": "double",
@@ -8563,6 +8590,14 @@
       "ExtractAudioRequest": {
         "description": "An audio-extraction request (media -> audio file).",
         "properties": {
+          "ffmpegPath": {
+            "description": "The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfmpegPath"
+          },
           "input": {
             "description": "The input media path.",
             "type": "string",
@@ -8601,6 +8636,14 @@
               "null"
             ],
             "x-osbtk-sdk-name": "End"
+          },
+          "ffmpegPath": {
+            "description": "The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfmpegPath"
           },
           "fps": {
             "description": "The sampling rate (frames per second); defaults to the source rate.",
@@ -16985,6 +17028,72 @@
         ],
         "type": "object"
       },
+      "MediaInfoRequest": {
+        "description": "A media probe request (`Media.info`).",
+        "properties": {
+          "ffprobePath": {
+            "description": "The `ffprobe` executable for this call (default: `Media.setTools`, then next to\n`ffmpeg`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfprobePath"
+          },
+          "path": {
+            "description": "The media file to read.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Path"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "MediaSetToolsRequest": {
+        "description": "A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later\nmedia operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).",
+        "properties": {
+          "ffmpeg": {
+            "description": "The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffmpeg"
+          },
+          "ffprobe": {
+            "description": "The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffprobe"
+          }
+        },
+        "type": "object"
+      },
+      "MediaTools": {
+        "description": "The `ffmpeg`/`ffprobe` executables media operations use.",
+        "properties": {
+          "ffmpeg": {
+            "description": "The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffmpeg"
+          },
+          "ffprobe": {
+            "description": "The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffprobe"
+          }
+        },
+        "type": "object"
+      },
       "Mesh2d": {
         "description": "An indexed mesh leaf inside a 2D scene.",
         "properties": {
@@ -23884,6 +23993,28 @@
         ],
         "type": "object"
       },
+      "ResolvedMediaTools": {
+        "description": "The executables media operations would run now, as found.",
+        "properties": {
+          "ffmpeg": {
+            "description": "The `ffmpeg` executable found; unset when there is none.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffmpeg"
+          },
+          "ffprobe": {
+            "description": "The `ffprobe` executable found; unset when there is none.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Ffprobe"
+          }
+        },
+        "type": "object"
+      },
       "ResolvedSpriteOutput": {
         "description": "The resolved affine rotation/scale for a sprite orientation.",
         "properties": {
@@ -29444,6 +29575,29 @@
       "StoryboardVideoRequest": {
         "description": "A storyboard-to-video export request.",
         "properties": {
+          "audioBitrate": {
+            "description": "The audio bitrate in kbit/s (unset: the encoder's default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "AudioBitrate"
+          },
+          "audioCodec": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AudioCodec",
+                "description": "The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.",
+            "x-osbtk-sdk-name": "AudioCodec"
+          },
           "audioPath": {
             "description": "An optional audio track to mux.",
             "type": [
@@ -29452,8 +29606,21 @@
             ],
             "x-osbtk-sdk-name": "AudioPath"
           },
+          "codec": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoCodec",
+                "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,\nHEVC, VP8, VP9, AV1 or ProRes)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.\nThe container follows the output's extension (`.mp4`, `.mov`, `.webm`,\n`.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,\nHEVC, VP8, VP9, AV1 or ProRes).",
+            "x-osbtk-sdk-name": "Codec"
+          },
           "crf": {
-            "description": "The constant-rate-factor quality (`0`-`51`; lower is better).",
+            "description": "The constant-rate-factor quality (`0`-`51`; lower is better). In the\nbrowser it is the encoder's quantizer.",
             "format": "int32",
             "minimum": 0,
             "type": [
@@ -29470,6 +29637,22 @@
               "null"
             ],
             "x-osbtk-sdk-name": "End"
+          },
+          "ffmpegPath": {
+            "description": "The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfmpegPath"
+          },
+          "ffprobePath": {
+            "description": "The `ffprobe` executable for this call (default: `Media.setTools`, then next to\n`ffmpeg`, then `PATH`).",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "FfprobePath"
           },
           "fps": {
             "description": "The frame rate (default `60`).",
@@ -29504,6 +29687,19 @@
             ],
             "description": "The output pixel format (default `yuv420p`).",
             "x-osbtk-sdk-name": "PixelFormat"
+          },
+          "preset": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoPreset",
+                "description": "The encoder speed/size trade-off (ffmpeg `-preset`; native only)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The encoder speed/size trade-off (ffmpeg `-preset`; native only).",
+            "x-osbtk-sdk-name": "Preset"
           },
           "resolutionX": {
             "description": "The storyboard playfield width (default `640`).",
@@ -29541,6 +29737,16 @@
             "description": "The `.osb` storyboard text.",
             "type": "string",
             "x-osbtk-sdk-name": "Text"
+          },
+          "videoBitrate": {
+            "description": "The video bitrate in kbit/s (unset: quality-based, from `crf`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "VideoBitrate"
           },
           "width": {
             "description": "The output width in pixels.",
@@ -32764,6 +32970,21 @@
           "mpeg4",
           "prores_ks",
           "gif"
+        ],
+        "type": "string"
+      },
+      "VideoPreset": {
+        "description": "An encoder speed preset: faster encodes give bigger files at the same quality.",
+        "enum": [
+          "ultrafast",
+          "superfast",
+          "veryfast",
+          "faster",
+          "fast",
+          "medium",
+          "slow",
+          "slower",
+          "veryslow"
         ],
         "type": "string"
       },
@@ -46161,7 +46382,7 @@
     },
     "/bridge/Media.exportStoryboardVideo": {
       "post": {
-        "description": "Render storyboard text or a model into a video file and return its media metadata.",
+        "description": "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
         "operationId": "Media.exportStoryboardVideo",
         "requestBody": {
           "content": {
@@ -46188,7 +46409,7 @@
         "tags": [
           "Media"
         ],
-        "summary": "Render storyboard text or a model into a video file and return its media metadata.",
+        "summary": "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "ExportStoryboardVideo",
@@ -46303,15 +46524,43 @@
         }
       }
     },
+    "/bridge/Media.findTools": {
+      "post": {
+        "description": "Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.",
+        "operationId": "Media.findTools",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolvedMediaTools"
+                }
+              }
+            },
+            "description": "The executables found"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "FindTools",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
     "/bridge/Media.info": {
       "post": {
-        "description": "Read a media file's container, stream and duration metadata.",
+        "description": "Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).",
         "operationId": "Media.info",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PathRequest"
+                "$ref": "#/components/schemas/MediaInfoRequest"
               }
             }
           },
@@ -46332,20 +46581,115 @@
         "tags": [
           "Media"
         ],
-        "summary": "Read a media file's container, stream and duration metadata.",
+        "summary": "Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).",
         "x-osbtk-sdk-method": {
           "class": "Media",
           "method": "Info",
           "static": true,
           "runtime": false,
-          "options": "PathOptions",
+          "options": "MediaInfoOptions",
           "constructor": {
-            "call": "NewPathOptions(required fields...)",
+            "call": "NewMediaInfoOptions(required fields...)",
             "parameters": [
               "path"
             ],
             "defaults": {}
           }
+        }
+      }
+    },
+    "/bridge/Media.resetTools": {
+      "post": {
+        "description": "Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.",
+        "operationId": "Media.resetTools",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaTools"
+                }
+              }
+            },
+            "description": "The executables now set (none)"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "ResetTools",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Media.setTools": {
+      "post": {
+        "description": "Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.",
+        "operationId": "Media.setTools",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaSetToolsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaTools"
+                }
+              }
+            },
+            "description": "The executables now set"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "SetTools",
+          "static": true,
+          "runtime": false,
+          "options": "MediaSetToolsOptions"
+        }
+      }
+    },
+    "/bridge/Media.tools": {
+      "post": {
+        "description": "Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).",
+        "operationId": "Media.tools",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaTools"
+                }
+              }
+            },
+            "description": "The executables set for the process"
+          }
+        },
+        "tags": [
+          "Media"
+        ],
+        "summary": "Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).",
+        "x-osbtk-sdk-method": {
+          "class": "Media",
+          "method": "Tools",
+          "static": true,
+          "runtime": false
         }
       }
     },

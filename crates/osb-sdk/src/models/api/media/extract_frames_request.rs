@@ -30,6 +30,14 @@ pub struct ExtractFramesRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub end: Option<Option<f64>>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(
+        rename = "ffmpegPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffmpeg_path: Option<Option<String>>,
     /// The sampling rate (frames per second); defaults to the source rate.
     #[serde(
         rename = "fps",
@@ -84,6 +92,7 @@ impl ExtractFramesRequest {
         ExtractFramesRequest {
             count: None,
             end: None,
+            ffmpeg_path: None,
             fps: None,
             height: None,
             input,

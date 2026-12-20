@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// ExtractAudioRequest : An audio-extraction request (media -> audio file).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ExtractAudioRequest {
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(
+        rename = "ffmpegPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffmpeg_path: Option<Option<String>>,
     /// The input media path.
     #[serde(rename = "input")]
     pub input: String,
@@ -25,6 +33,10 @@ pub struct ExtractAudioRequest {
 impl ExtractAudioRequest {
     /// An audio-extraction request (media -> audio file).
     pub fn new(input: String, output: String) -> ExtractAudioRequest {
-        ExtractAudioRequest { input, output }
+        ExtractAudioRequest {
+            ffmpeg_path: None,
+            input,
+            output,
+        }
     }
 }

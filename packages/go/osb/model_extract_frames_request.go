@@ -25,6 +25,8 @@ type ExtractFramesRequest struct {
 	Count NullableInt32 `json:"count,omitempty"`
 	// The end time in seconds (exclusive).
 	End NullableFloat64 `json:"end,omitempty"`
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
 	// The sampling rate (frames per second); defaults to the source rate.
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// Scale frames to this height.
@@ -146,6 +148,49 @@ func (o *ExtractFramesRequest) SetEndNil() {
 // UnsetEnd ensures that no value is present for End, not even an explicit nil
 func (o *ExtractFramesRequest) UnsetEnd() {
 	o.End.Unset()
+}
+
+// GetFfmpegPath returns the FfmpegPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExtractFramesRequest) GetFfmpegPath() string {
+	if o == nil || IsNil(o.FfmpegPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfmpegPath.Get()
+}
+
+// GetFfmpegPathOk returns a tuple with the FfmpegPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExtractFramesRequest) GetFfmpegPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfmpegPath.Get(), o.FfmpegPath.IsSet()
+}
+
+// HasFfmpegPath returns a boolean if a field has been set.
+func (o *ExtractFramesRequest) HasFfmpegPath() bool {
+	if o != nil && o.FfmpegPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfmpegPath gets a reference to the given NullableString and assigns it to the FfmpegPath field.
+func (o *ExtractFramesRequest) SetFfmpegPath(v string) {
+	o.FfmpegPath.Set(&v)
+}
+
+// SetFfmpegPathNil sets the value for FfmpegPath to be an explicit nil
+func (o *ExtractFramesRequest) SetFfmpegPathNil() {
+	o.FfmpegPath.Set(nil)
+}
+
+// UnsetFfmpegPath ensures that no value is present for FfmpegPath, not even an explicit nil
+func (o *ExtractFramesRequest) UnsetFfmpegPath() {
+	o.FfmpegPath.Unset()
 }
 
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -426,6 +471,9 @@ func (o ExtractFramesRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.End.IsSet() {
 		toSerialize["end"] = o.End.Get()
+	}
+	if o.FfmpegPath.IsSet() {
+		toSerialize["ffmpegPath"] = o.FfmpegPath.Get()
 	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()

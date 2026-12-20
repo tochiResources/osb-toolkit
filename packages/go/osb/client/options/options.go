@@ -1976,6 +1976,11 @@ type EncodeVideoOptions struct {
 	Codec *osb.VideoCodec
 	// The constant-rate-factor quality (`0`-`51`; lower is better).
 	Crf *int32
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath *string
+	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+	// `ffmpeg`, then `PATH`).
+	FfprobePath *string
 	// The frame rate.
 	Fps float64
 	// The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -2030,6 +2035,8 @@ func NewExportStoryboardOptions(storyboard osb.Storyboard) ExportStoryboardOptio
 
 // An audio-extraction request (media -> audio file).
 type ExtractAudioOptions struct {
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath *string
 	// The input media path.
 	Input string
 	// The output audio path (its extension selects the format).
@@ -2047,6 +2054,8 @@ type ExtractFramesOptions struct {
 	Count *int32
 	// The end time in seconds (exclusive).
 	End *float64
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath *string
 	// The sampling rate (frames per second); defaults to the source rate.
 	Fps *float64
 	// Scale frames to this height.
@@ -4268,6 +4277,29 @@ type Matrix4TransposeOptions struct {
 // NewMatrix4TransposeOptions creates Matrix4TransposeOptions with its required fields populated.
 func NewMatrix4TransposeOptions(value osb.Matrix4) Matrix4TransposeOptions {
 	return Matrix4TransposeOptions{Value: value}
+}
+
+// A media probe request (`Media.info`).
+type MediaInfoOptions struct {
+	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+	// `ffmpeg`, then `PATH`).
+	FfprobePath *string
+	// The media file to read.
+	Path string
+}
+
+// NewMediaInfoOptions creates MediaInfoOptions with its required fields populated.
+func NewMediaInfoOptions(path string) MediaInfoOptions {
+	return MediaInfoOptions{Path: path}
+}
+
+// A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
+// media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+type MediaSetToolsOptions struct {
+	// The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+	Ffmpeg *string
+	// The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+	Ffprobe *string
 }
 
 // Set a 2D mesh's static configuration and geometry.
@@ -6778,12 +6810,27 @@ func NewStartTriggerGroupOptions(name string, startTime float64, endTime float64
 
 // A storyboard-to-video export request.
 type StoryboardVideoOptions struct {
+	// The audio bitrate in kbit/s (unset: the encoder's default).
+	AudioBitrate *int32
+	// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+	AudioCodec *osb.AudioCodec
 	// An optional audio track to mux.
 	AudioPath *string
-	// The constant-rate-factor quality (`0`-`51`; lower is better).
+	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+	// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+	// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+	// HEVC, VP8, VP9, AV1 or ProRes).
+	Codec *osb.VideoCodec
+	// The constant-rate-factor quality (`0`-`51`; lower is better). In the
+	// browser it is the encoder's quantizer.
 	Crf *int32
 	// The end time in seconds (defaults to the storyboard's duration).
 	End *float64
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath *string
+	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+	// `ffmpeg`, then `PATH`).
+	FfprobePath *string
 	// The frame rate (default `60`).
 	Fps *float64
 	// The output height in pixels.
@@ -6792,6 +6839,8 @@ type StoryboardVideoOptions struct {
 	Output string
 	// The output pixel format (default `yuv420p`).
 	PixelFormat *osb.PixelFormat
+	// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+	Preset *osb.VideoPreset
 	// The storyboard playfield width (default `640`).
 	ResolutionX *float64
 	// The storyboard playfield height (default `480`).
@@ -6802,6 +6851,8 @@ type StoryboardVideoOptions struct {
 	Start *float64
 	// The `.osb` storyboard text.
 	Text string
+	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+	VideoBitrate *int32
 	// The output width in pixels.
 	Width int32
 }

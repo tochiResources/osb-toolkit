@@ -21,7 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.AudioCodec;
 import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.VideoCodec;
+import moe.tochi.osbtk.model.VideoPreset;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -53,10 +56,25 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardVideoRequest {
+  public static final String SERIALIZED_NAME_AUDIO_BITRATE = "audioBitrate";
+  @SerializedName(SERIALIZED_NAME_AUDIO_BITRATE)
+  @javax.annotation.Nullable
+  private Integer audioBitrate;
+
+  public static final String SERIALIZED_NAME_AUDIO_CODEC = "audioCodec";
+  @SerializedName(SERIALIZED_NAME_AUDIO_CODEC)
+  @javax.annotation.Nullable
+  private AudioCodec audioCodec;
+
   public static final String SERIALIZED_NAME_AUDIO_PATH = "audioPath";
   @SerializedName(SERIALIZED_NAME_AUDIO_PATH)
   @javax.annotation.Nullable
   private String audioPath;
+
+  public static final String SERIALIZED_NAME_CODEC = "codec";
+  @SerializedName(SERIALIZED_NAME_CODEC)
+  @javax.annotation.Nullable
+  private VideoCodec codec;
 
   public static final String SERIALIZED_NAME_CRF = "crf";
   @SerializedName(SERIALIZED_NAME_CRF)
@@ -67,6 +85,16 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_END)
   @javax.annotation.Nullable
   private Double end;
+
+  public static final String SERIALIZED_NAME_FFMPEG_PATH = "ffmpegPath";
+  @SerializedName(SERIALIZED_NAME_FFMPEG_PATH)
+  @javax.annotation.Nullable
+  private String ffmpegPath;
+
+  public static final String SERIALIZED_NAME_FFPROBE_PATH = "ffprobePath";
+  @SerializedName(SERIALIZED_NAME_FFPROBE_PATH)
+  @javax.annotation.Nullable
+  private String ffprobePath;
 
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
@@ -87,6 +115,11 @@ public class StoryboardVideoRequest {
   @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
   @javax.annotation.Nullable
   private PixelFormat pixelFormat;
+
+  public static final String SERIALIZED_NAME_PRESET = "preset";
+  @SerializedName(SERIALIZED_NAME_PRESET)
+  @javax.annotation.Nullable
+  private VideoPreset preset;
 
   public static final String SERIALIZED_NAME_RESOLUTION_X = "resolutionX";
   @SerializedName(SERIALIZED_NAME_RESOLUTION_X)
@@ -113,6 +146,11 @@ public class StoryboardVideoRequest {
   @javax.annotation.Nonnull
   private String text;
 
+  public static final String SERIALIZED_NAME_VIDEO_BITRATE = "videoBitrate";
+  @SerializedName(SERIALIZED_NAME_VIDEO_BITRATE)
+  @javax.annotation.Nullable
+  private Integer videoBitrate;
+
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
   @javax.annotation.Nonnull
@@ -138,6 +176,45 @@ public class StoryboardVideoRequest {
     this.width = java.util.Objects.requireNonNull(width, "width");
   }
 
+  public StoryboardVideoRequest audioBitrate(@javax.annotation.Nullable Integer audioBitrate) {
+    this.audioBitrate = audioBitrate;
+    return this;
+  }
+
+  /**
+   * The audio bitrate in kbit/s (unset: the encoder&#39;s default).
+   * minimum: 0
+   * @return audioBitrate
+   */
+  @javax.annotation.Nullable
+  public Integer getAudioBitrate() {
+    return audioBitrate;
+  }
+
+  public void setAudioBitrate(@javax.annotation.Nullable Integer audioBitrate) {
+    this.audioBitrate = audioBitrate;
+  }
+
+
+  public StoryboardVideoRequest audioCodec(@javax.annotation.Nullable AudioCodec audioCodec) {
+    this.audioCodec = audioCodec;
+    return this;
+  }
+
+  /**
+   * The audio codec. Default: &#x60;aac&#x60;, or &#x60;opus&#x60; for &#x60;.webm&#x60; and &#x60;.mkv&#x60;.
+   * @return audioCodec
+   */
+  @javax.annotation.Nullable
+  public AudioCodec getAudioCodec() {
+    return audioCodec;
+  }
+
+  public void setAudioCodec(@javax.annotation.Nullable AudioCodec audioCodec) {
+    this.audioCodec = audioCodec;
+  }
+
+
   public StoryboardVideoRequest audioPath(@javax.annotation.Nullable String audioPath) {
     this.audioPath = audioPath;
     return this;
@@ -157,13 +234,32 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest codec(@javax.annotation.Nullable VideoCodec codec) {
+    this.codec = codec;
+    return this;
+  }
+
+  /**
+   * The video codec. Default: &#x60;libx264&#x60; (H.264), or &#x60;libvpx-vp9&#x60; for &#x60;.webm&#x60;. The container follows the output&#39;s extension (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60;, &#x60;.mkv&#x60;, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+   * @return codec
+   */
+  @javax.annotation.Nullable
+  public VideoCodec getCodec() {
+    return codec;
+  }
+
+  public void setCodec(@javax.annotation.Nullable VideoCodec codec) {
+    this.codec = codec;
+  }
+
+
   public StoryboardVideoRequest crf(@javax.annotation.Nullable Integer crf) {
     this.crf = crf;
     return this;
   }
 
   /**
-   * The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).
+   * The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better). In the browser it is the encoder&#39;s quantizer.
    * minimum: 0
    * @return crf
    */
@@ -193,6 +289,44 @@ public class StoryboardVideoRequest {
 
   public void setEnd(@javax.annotation.Nullable Double end) {
     this.end = end;
+  }
+
+
+  public StoryboardVideoRequest ffmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
+    return this;
+  }
+
+  /**
+   * The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+   * @return ffmpegPath
+   */
+  @javax.annotation.Nullable
+  public String getFfmpegPath() {
+    return ffmpegPath;
+  }
+
+  public void setFfmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
+  }
+
+
+  public StoryboardVideoRequest ffprobePath(@javax.annotation.Nullable String ffprobePath) {
+    this.ffprobePath = ffprobePath;
+    return this;
+  }
+
+  /**
+   * The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;).
+   * @return ffprobePath
+   */
+  @javax.annotation.Nullable
+  public String getFfprobePath() {
+    return ffprobePath;
+  }
+
+  public void setFfprobePath(@javax.annotation.Nullable String ffprobePath) {
+    this.ffprobePath = ffprobePath;
   }
 
 
@@ -270,6 +404,25 @@ public class StoryboardVideoRequest {
 
   public void setPixelFormat(@javax.annotation.Nullable PixelFormat pixelFormat) {
     this.pixelFormat = pixelFormat;
+  }
+
+
+  public StoryboardVideoRequest preset(@javax.annotation.Nullable VideoPreset preset) {
+    this.preset = preset;
+    return this;
+  }
+
+  /**
+   * The encoder speed/size trade-off (ffmpeg &#x60;-preset&#x60;; native only).
+   * @return preset
+   */
+  @javax.annotation.Nullable
+  public VideoPreset getPreset() {
+    return preset;
+  }
+
+  public void setPreset(@javax.annotation.Nullable VideoPreset preset) {
+    this.preset = preset;
   }
 
 
@@ -368,6 +521,26 @@ public class StoryboardVideoRequest {
   }
 
 
+  public StoryboardVideoRequest videoBitrate(@javax.annotation.Nullable Integer videoBitrate) {
+    this.videoBitrate = videoBitrate;
+    return this;
+  }
+
+  /**
+   * The video bitrate in kbit/s (unset: quality-based, from &#x60;crf&#x60;).
+   * minimum: 0
+   * @return videoBitrate
+   */
+  @javax.annotation.Nullable
+  public Integer getVideoBitrate() {
+    return videoBitrate;
+  }
+
+  public void setVideoBitrate(@javax.annotation.Nullable Integer videoBitrate) {
+    this.videoBitrate = videoBitrate;
+  }
+
+
   public StoryboardVideoRequest width(@javax.annotation.Nonnull Integer width) {
     this.width = width;
     return this;
@@ -398,18 +571,25 @@ public class StoryboardVideoRequest {
       return false;
     }
     StoryboardVideoRequest storyboardVideoRequest = (StoryboardVideoRequest) o;
-    return Objects.equals(this.audioPath, storyboardVideoRequest.audioPath) &&
+    return Objects.equals(this.audioBitrate, storyboardVideoRequest.audioBitrate) &&
+        Objects.equals(this.audioCodec, storyboardVideoRequest.audioCodec) &&
+        Objects.equals(this.audioPath, storyboardVideoRequest.audioPath) &&
+        Objects.equals(this.codec, storyboardVideoRequest.codec) &&
         Objects.equals(this.crf, storyboardVideoRequest.crf) &&
         Objects.equals(this.end, storyboardVideoRequest.end) &&
+        Objects.equals(this.ffmpegPath, storyboardVideoRequest.ffmpegPath) &&
+        Objects.equals(this.ffprobePath, storyboardVideoRequest.ffprobePath) &&
         Objects.equals(this.fps, storyboardVideoRequest.fps) &&
         Objects.equals(this.height, storyboardVideoRequest.height) &&
         Objects.equals(this.output, storyboardVideoRequest.output) &&
         Objects.equals(this.pixelFormat, storyboardVideoRequest.pixelFormat) &&
+        Objects.equals(this.preset, storyboardVideoRequest.preset) &&
         Objects.equals(this.resolutionX, storyboardVideoRequest.resolutionX) &&
         Objects.equals(this.resolutionY, storyboardVideoRequest.resolutionY) &&
         Objects.equals(this.resourceDir, storyboardVideoRequest.resourceDir) &&
         Objects.equals(this.start, storyboardVideoRequest.start) &&
         Objects.equals(this.text, storyboardVideoRequest.text) &&
+        Objects.equals(this.videoBitrate, storyboardVideoRequest.videoBitrate) &&
         Objects.equals(this.width, storyboardVideoRequest.width);
   }
 
@@ -419,7 +599,7 @@ public class StoryboardVideoRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(audioPath, crf, end, fps, height, output, pixelFormat, resolutionX, resolutionY, resourceDir, start, text, width);
+    return Objects.hash(audioBitrate, audioCodec, audioPath, codec, crf, end, ffmpegPath, ffprobePath, fps, height, output, pixelFormat, preset, resolutionX, resolutionY, resourceDir, start, text, videoBitrate, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -433,18 +613,25 @@ public class StoryboardVideoRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardVideoRequest {\n");
+    sb.append("    audioBitrate: ").append(toIndentedString(audioBitrate)).append("\n");
+    sb.append("    audioCodec: ").append(toIndentedString(audioCodec)).append("\n");
     sb.append("    audioPath: ").append(toIndentedString(audioPath)).append("\n");
+    sb.append("    codec: ").append(toIndentedString(codec)).append("\n");
     sb.append("    crf: ").append(toIndentedString(crf)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
+    sb.append("    ffmpegPath: ").append(toIndentedString(ffmpegPath)).append("\n");
+    sb.append("    ffprobePath: ").append(toIndentedString(ffprobePath)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("    pixelFormat: ").append(toIndentedString(pixelFormat)).append("\n");
+    sb.append("    preset: ").append(toIndentedString(preset)).append("\n");
     sb.append("    resolutionX: ").append(toIndentedString(resolutionX)).append("\n");
     sb.append("    resolutionY: ").append(toIndentedString(resolutionY)).append("\n");
     sb.append("    resourceDir: ").append(toIndentedString(resourceDir)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    videoBitrate: ").append(toIndentedString(videoBitrate)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -464,7 +651,7 @@ public class StoryboardVideoRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("audioPath", "crf", "end", "fps", "height", "output", "pixelFormat", "resolutionX", "resolutionY", "resourceDir", "start", "text", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("audioBitrate", "audioCodec", "audioPath", "codec", "crf", "end", "ffmpegPath", "ffprobePath", "fps", "height", "output", "pixelFormat", "preset", "resolutionX", "resolutionY", "resourceDir", "start", "text", "videoBitrate", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("height", "output", "resourceDir", "text", "width"));
@@ -498,8 +685,22 @@ public class StoryboardVideoRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `audioCodec`
+      if (jsonObj.get("audioCodec") != null && !jsonObj.get("audioCodec").isJsonNull()) {
+        AudioCodec.validateJsonElement(jsonObj.get("audioCodec"));
+      }
       if ((jsonObj.get("audioPath") != null && !jsonObj.get("audioPath").isJsonNull()) && !jsonObj.get("audioPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `audioPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("audioPath").toString()));
+      }
+      // validate the optional field `codec`
+      if (jsonObj.get("codec") != null && !jsonObj.get("codec").isJsonNull()) {
+        VideoCodec.validateJsonElement(jsonObj.get("codec"));
+      }
+      if ((jsonObj.get("ffmpegPath") != null && !jsonObj.get("ffmpegPath").isJsonNull()) && !jsonObj.get("ffmpegPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffmpegPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffmpegPath").toString()));
+      }
+      if ((jsonObj.get("ffprobePath") != null && !jsonObj.get("ffprobePath").isJsonNull()) && !jsonObj.get("ffprobePath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffprobePath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffprobePath").toString()));
       }
       if (!jsonObj.get("output").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("output").toString()));
@@ -507,6 +708,10 @@ public class StoryboardVideoRequest {
       // validate the optional field `pixelFormat`
       if (jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) {
         PixelFormat.validateJsonElement(jsonObj.get("pixelFormat"));
+      }
+      // validate the optional field `preset`
+      if (jsonObj.get("preset") != null && !jsonObj.get("preset").isJsonNull()) {
+        VideoPreset.validateJsonElement(jsonObj.get("preset"));
       }
       if (!jsonObj.get("resourceDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `resourceDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resourceDir").toString()));

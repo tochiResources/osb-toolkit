@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { VideoPreset } from '../../media/VideoPreset';
+import {
+    VideoPresetFromJSON,
+    VideoPresetFromJSONTyped,
+    VideoPresetToJSON,
+    VideoPresetToJSONTyped,
+} from '../../media/VideoPreset';
 import type { PixelFormat } from '../../media/PixelFormat';
 import {
     PixelFormatFromJSON,
@@ -20,6 +27,20 @@ import {
     PixelFormatToJSON,
     PixelFormatToJSONTyped,
 } from '../../media/PixelFormat';
+import type { VideoCodec } from '../../media/VideoCodec';
+import {
+    VideoCodecFromJSON,
+    VideoCodecFromJSONTyped,
+    VideoCodecToJSON,
+    VideoCodecToJSONTyped,
+} from '../../media/VideoCodec';
+import type { AudioCodec } from '../../media/AudioCodec';
+import {
+    AudioCodecFromJSON,
+    AudioCodecFromJSONTyped,
+    AudioCodecToJSON,
+    AudioCodecToJSONTyped,
+} from '../../media/AudioCodec';
 
 /**
  * A storyboard-to-video export request.
@@ -28,17 +49,42 @@ import {
  */
 export interface StoryboardVideoRequest {
     /**
+     * The audio bitrate in kbit/s (unset: the encoder's default).
+     */
+    audioBitrate?: number | null;
+    /**
+     * The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+     */
+    audioCodec?: AudioCodec | null;
+    /**
      * An optional audio track to mux.
      */
     audioPath?: string | null;
     /**
-     * The constant-rate-factor quality (`0`-`51`; lower is better).
+     * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+     * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+     * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+     * HEVC, VP8, VP9, AV1 or ProRes).
+     */
+    codec?: VideoCodec | null;
+    /**
+     * The constant-rate-factor quality (`0`-`51`; lower is better). In the
+     * browser it is the encoder's quantizer.
      */
     crf?: number | null;
     /**
      * The end time in seconds (defaults to the storyboard's duration).
      */
     end?: number | null;
+    /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    ffprobePath?: string | null;
     /**
      * The frame rate (default `60`).
      */
@@ -55,6 +101,10 @@ export interface StoryboardVideoRequest {
      * The output pixel format (default `yuv420p`).
      */
     pixelFormat?: PixelFormat | null;
+    /**
+     * The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+     */
+    preset?: VideoPreset | null;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -75,6 +125,10 @@ export interface StoryboardVideoRequest {
      * The `.osb` storyboard text.
      */
     text: string;
+    /**
+     * The video bitrate in kbit/s (unset: quality-based, from `crf`).
+     */
+    videoBitrate?: number | null;
     /**
      * The output width in pixels.
      */
@@ -111,18 +165,25 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
+        'audioBitrate': json['audioBitrate'] === undefined ? undefined : json['audioBitrate'] === null ? null : json['audioBitrate'],
+        'audioCodec': json['audioCodec'] === undefined ? undefined : json['audioCodec'] === null ? null : AudioCodecFromJSON(json['audioCodec']),
         'audioPath': json['audioPath'] === undefined ? undefined : json['audioPath'] === null ? null : json['audioPath'],
+        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
+        'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
+        'ffprobePath': json['ffprobePath'] === undefined ? undefined : json['ffprobePath'] === null ? null : json['ffprobePath'],
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'height': json['height'],
         'output': json['output'],
         'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
+        'preset': json['preset'] === undefined ? undefined : json['preset'] === null ? null : VideoPresetFromJSON(json['preset']),
         'resolutionX': json['resolutionX'] === undefined ? undefined : json['resolutionX'] === null ? null : json['resolutionX'],
         'resolutionY': json['resolutionY'] === undefined ? undefined : json['resolutionY'] === null ? null : json['resolutionY'],
         'resourceDir': json['resourceDir'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'text': json['text'],
+        'videoBitrate': json['videoBitrate'] === undefined ? undefined : json['videoBitrate'] === null ? null : json['videoBitrate'],
         'width': json['width'],
     };
 }
@@ -144,18 +205,25 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
 
     return {
         
+        'audioBitrate': value['audioBitrate'],
+        'audioCodec': AudioCodecToJSON(value['audioCodec']),
         'audioPath': value['audioPath'],
+        'codec': VideoCodecToJSON(value['codec']),
         'crf': value['crf'],
         'end': value['end'],
+        'ffmpegPath': value['ffmpegPath'],
+        'ffprobePath': value['ffprobePath'],
         'fps': value['fps'],
         'height': value['height'],
         'output': value['output'],
         'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
+        'preset': VideoPresetToJSON(value['preset']),
         'resolutionX': value['resolutionX'],
         'resolutionY': value['resolutionY'],
         'resourceDir': value['resourceDir'],
         'start': value['start'],
         'text': value['text'],
+        'videoBitrate': value['videoBitrate'],
         'width': value['width'],
     };
 }

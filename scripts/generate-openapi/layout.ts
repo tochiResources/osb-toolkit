@@ -203,7 +203,7 @@ const modelRules: [RegExp, Category][] = [
   [/^Io|^IO/, 'io'],
   [/^Sqlite/, 'io'],
   [
-    /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult|VideoCodec|PixelFormat)/,
+    /^Media|^(?:ResolvedMediaTools|EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult|VideoCodec|VideoPreset|AudioCodec|PixelFormat)/,
     'media',
   ],
   [/^(?:Fft|GetFft|Audio)/, 'audio'],

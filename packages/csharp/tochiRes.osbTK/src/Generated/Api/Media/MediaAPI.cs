@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="encodeVideoRequest"></param>
         /// <returns>ApiResponse of MediaInfo</returns>
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -61,10 +61,10 @@ namespace tochiRes.osbTK.Api
         MediaInfo ExportStoryboardVideo(StoryboardVideoRequest storyboardVideoRequest);
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -110,25 +110,99 @@ namespace tochiRes.osbTK.Api
         /// <param name="extractFramesRequest"></param>
         /// <returns>ApiResponse of FrameResult</returns>
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <remarks>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
-        /// <returns>MediaInfo</returns>
-        MediaInfo Info(PathRequest pathRequest);
+        /// <returns>ResolvedMediaTools</returns>
+        ResolvedMediaTools FindTools();
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <remarks>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of ResolvedMediaTools</returns>
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <remarks>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        MediaInfo Info(MediaInfoRequest mediaInfoRequest);
+
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <remarks>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
         /// <returns>ApiResponse of MediaInfo</returns>
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <remarks>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaTools</returns>
+        MediaTools ResetTools();
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <remarks>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaTools</returns>
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <returns>MediaTools</returns>
+        MediaTools SetTools(MediaSetToolsRequest mediaSetToolsRequest);
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <returns>ApiResponse of MediaTools</returns>
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaTools</returns>
+        MediaTools Tools();
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaTools</returns>
         #endregion Synchronous Operations
     }
 
@@ -161,10 +235,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -173,10 +247,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MediaInfo> ExportStoryboardVideoAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <remarks>
-        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -227,27 +301,109 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FrameResult)</returns>
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <remarks>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of MediaInfo</returns>
-        System.Threading.Tasks.Task<MediaInfo> InfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ResolvedMediaTools</returns>
+        System.Threading.Tasks.Task<ResolvedMediaTools> FindToolsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <remarks>
-        /// Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ResolvedMediaTools)</returns>
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <remarks>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaInfo</returns>
+        System.Threading.Tasks.Task<MediaInfo> InfoAsync(MediaInfoRequest mediaInfoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <remarks>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <remarks>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        System.Threading.Tasks.Task<MediaTools> ResetToolsAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <remarks>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        System.Threading.Tasks.Task<MediaTools> SetToolsAsync(MediaSetToolsRequest mediaSetToolsRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        System.Threading.Tasks.Task<MediaTools> ToolsAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <remarks>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -579,7 +735,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -591,7 +747,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -635,7 +791,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -648,7 +804,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
+        /// Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -930,28 +1086,129 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found. Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
-        /// <returns>MediaInfo</returns>
-        public MediaInfo Info(PathRequest pathRequest)
+        /// <returns>ResolvedMediaTools</returns>
+        public ResolvedMediaTools FindTools()
         {
-            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = _InfoWithHttpInfo(pathRequest);
+            tochiRes.osbTK.Client.ApiResponse<ResolvedMediaTools> localVarResponse = _FindToolsWithHttpInfo();
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found. Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
-        /// <returns>ApiResponse of MediaInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<MediaInfo> _InfoWithHttpInfo(PathRequest pathRequest)
+        /// <returns>ApiResponse of ResolvedMediaTools</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ResolvedMediaTools> _FindToolsWithHttpInfo()
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling MediaAPI->Info");
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ResolvedMediaTools>("/bridge/Media.findTools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FindTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found. Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ResolvedMediaTools</returns>
+        public async System.Threading.Tasks.Task<ResolvedMediaTools> FindToolsAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ResolvedMediaTools> localVarResponse = await _FindToolsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found. Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ResolvedMediaTools)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ResolvedMediaTools>> _FindToolsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ResolvedMediaTools>("/bridge/Media.findTools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FindTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
+        /// <returns>MediaInfo</returns>
+        public MediaInfo Info(MediaInfoRequest mediaInfoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = _InfoWithHttpInfo(mediaInfoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaInfoRequest"></param>
+        /// <returns>ApiResponse of MediaInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaInfo> _InfoWithHttpInfo(MediaInfoRequest mediaInfoRequest)
+        {
+            // verify the required parameter 'mediaInfoRequest' is set
+            if (mediaInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mediaInfoRequest' when calling MediaAPI->Info");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -970,7 +1227,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = mediaInfoRequest;
 
 
             // make the HTTP request
@@ -986,30 +1243,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="mediaInfoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of MediaInfo</returns>
-        public async System.Threading.Tasks.Task<MediaInfo> InfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<MediaInfo> InfoAsync(MediaInfoRequest mediaInfoRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = await _InfoWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<MediaInfo> localVarResponse = await _InfoWithHttpInfoAsync(mediaInfoRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
+        /// Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="pathRequest"></param>
+        /// <param name="mediaInfoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaInfo>> _InfoWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaInfo>> _InfoWithHttpInfoAsync(MediaInfoRequest mediaInfoRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'pathRequest' is set
-            if (pathRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling MediaAPI->Info");
+            // verify the required parameter 'mediaInfoRequest' is set
+            if (mediaInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mediaInfoRequest' when calling MediaAPI->Info");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1030,7 +1287,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = pathRequest;
+            localVarRequestOptions.Data = mediaInfoRequest;
 
 
             // make the HTTP request
@@ -1040,6 +1297,325 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again. Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaTools</returns>
+        public MediaTools ResetTools()
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = _ResetToolsWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again. Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaTools</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaTools> _ResetToolsWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaTools>("/bridge/Media.resetTools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ResetTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again. Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        public async System.Threading.Tasks.Task<MediaTools> ResetToolsAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = await _ResetToolsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again. Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaTools>> _ResetToolsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaTools>("/bridge/Media.resetTools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ResetTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;. Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <returns>MediaTools</returns>
+        public MediaTools SetTools(MediaSetToolsRequest mediaSetToolsRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = _SetToolsWithHttpInfo(mediaSetToolsRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;. Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <returns>ApiResponse of MediaTools</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaTools> _SetToolsWithHttpInfo(MediaSetToolsRequest mediaSetToolsRequest)
+        {
+            // verify the required parameter 'mediaSetToolsRequest' is set
+            if (mediaSetToolsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mediaSetToolsRequest' when calling MediaAPI->SetTools");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = mediaSetToolsRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaTools>("/bridge/Media.setTools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;. Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        public async System.Threading.Tasks.Task<MediaTools> SetToolsAsync(MediaSetToolsRequest mediaSetToolsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = await _SetToolsWithHttpInfoAsync(mediaSetToolsRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;. Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="mediaSetToolsRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaTools>> _SetToolsWithHttpInfoAsync(MediaSetToolsRequest mediaSetToolsRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'mediaSetToolsRequest' is set
+            if (mediaSetToolsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'mediaSetToolsRequest' when calling MediaAPI->SetTools");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = mediaSetToolsRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaTools>("/bridge/Media.setTools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetTools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;). Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>MediaTools</returns>
+        public MediaTools Tools()
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = _ToolsWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;). Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of MediaTools</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<MediaTools> _ToolsWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<MediaTools>("/bridge/Media.tools", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Tools", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;). Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of MediaTools</returns>
+        public async System.Threading.Tasks.Task<MediaTools> ToolsAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<MediaTools> localVarResponse = await _ToolsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;). Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (MediaTools)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<MediaTools>> _ToolsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<MediaTools>("/bridge/Media.tools", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Tools", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

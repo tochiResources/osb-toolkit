@@ -20,6 +20,10 @@ import { mapValues } from '../../../runtime';
  */
 export interface ExtractAudioRequest {
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
      * The input media path.
      */
     input: string;
@@ -54,6 +58,7 @@ export function ExtractAudioRequestFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+        'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
         'input': json['input'],
         'output': json['output'],
     };
@@ -76,6 +81,7 @@ export function ExtractAudioRequestToJSONTyped(value?: ExtractAudioRequest | nul
 
     return {
         
+        'ffmpegPath': value['ffmpegPath'],
         'input': value['input'],
         'output': value['output'],
     };

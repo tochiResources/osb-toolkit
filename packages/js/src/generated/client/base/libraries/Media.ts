@@ -2,9 +2,11 @@ import type { Configuration } from '../../../runtime';
 import { MediaAPI } from '../../../api/media/MediaAPI';
 import type { FrameResult } from '../../../models/api/media/FrameResult';
 import type { MediaInfo } from '../../../models/media/MediaInfo';
+import type { MediaTools } from '../../../models/media/MediaTools';
+import type { ResolvedMediaTools } from '../../../models/media/ResolvedMediaTools';
 import type { VideoCodec } from '../../../models/media/VideoCodec';
-import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../../options';
-import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions, isStoryboardVideoOptions } from '../../options';
+import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, MediaInfoOptions, MediaSetToolsOptions, StoryboardVideoOptions } from '../../options';
+import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isMediaInfoOptions, isMediaSetToolsOptions, isStoryboardVideoOptions } from '../../options';
 
 /**
  * The stateless osbClient `Media` base client.
@@ -61,7 +63,7 @@ export abstract class Media {
      * @param fps The frame rate.
      * @param codec The video codec (default `libx264`).
      * @param crf The constant-rate-factor quality (`0`-`51`; lower is better).
-     * @param options The remaining options (`pixelFormat`).
+     * @param options The remaining options (`ffmpegPath`, `ffprobePath`, `pixelFormat`).
      *
      * @returns The encoded video's metadata
      */
@@ -100,7 +102,7 @@ export abstract class Media {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
@@ -112,20 +114,20 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param text The `.osb` storyboard text.
      * @param resourceDir The directory textures are resolved against.
      * @param output The output video path.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioPath`, `crf`, `end`, `fps`, `pixelFormat`, `resolutionX`, `resolutionY`, `start`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `codec`, `crf`, `end`, `ffmpegPath`, `ffprobePath`, `fps`, `pixelFormat`, `preset`, `resolutionX`, `resolutionY`, `start`, `videoBitrate`).
      *
      * @returns The exported video's metadata
      */
     static async exportStoryboardVideo(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param options A storyboard-to-video export request.
      *
@@ -133,7 +135,7 @@ export abstract class Media {
      */
     static async exportStoryboardVideo(options: StoryboardVideoOptions): Promise<MediaInfo>;
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      *
      * @param options A storyboard-to-video export request.
      *
@@ -165,6 +167,16 @@ export abstract class Media {
     /**
      * Extract the audio track from a media file to the requested output path.
      *
+     * @param input The input media path.
+     * @param output The output audio path (its extension selects the format).
+     * @param options The remaining options (`ffmpegPath`).
+     *
+     * @returns The audio track was extracted to the requested output path
+     */
+    static async extractAudio(input: string, output: string, options?: Omit<ExtractAudioOptions, 'input' | 'output'>): Promise<void>;
+    /**
+     * Extract the audio track from a media file to the requested output path.
+     *
      * @param options An audio-extraction request (media -> audio file).
      *
      * @returns The audio track was extracted to the requested output path
@@ -183,6 +195,8 @@ export abstract class Media {
             ? args[0]
             : args.length === 2
             ? ({ input: args[0], output: args[1] } as ExtractAudioOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), input: args[0], output: args[1] } as ExtractAudioOptions)
             : (() => {
                   throw new TypeError(`extractAudio: unsupported arguments`);
               })();
@@ -203,7 +217,7 @@ export abstract class Media {
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
-     * @param options The remaining options (`count`, `end`, `fps`, `height`, `pixelFormat`, `start`, `width`).
+     * @param options The remaining options (`count`, `end`, `ffmpegPath`, `fps`, `height`, `pixelFormat`, `start`, `width`).
      *
      * @returns The extracted frame count
      */
@@ -238,37 +252,129 @@ export abstract class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata.
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
      *
-     * @param path The input file path.
+     * @returns The executables found
+     */
+    static async findTools(): Promise<ResolvedMediaTools> {
+        return new MediaAPI(this.configuration).findTools();
+    }
+
+    /**
+     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     *
+     * @param path The media file to read.
      *
      * @returns The media metadata
      */
     static async info(path: string): Promise<MediaInfo>;
     /**
-     * Read a media file's container, stream and duration metadata.
+     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
      *
-     * @param options A request carrying a single file path.
+     * @param path The media file to read.
+     * @param options The remaining options (`ffprobePath`).
      *
      * @returns The media metadata
      */
-    static async info(options: PathOptions): Promise<MediaInfo>;
+    static async info(path: string, options?: Omit<MediaInfoOptions, 'path'>): Promise<MediaInfo>;
     /**
-     * Read a media file's container, stream and duration metadata.
+     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
      *
-     * @param options A request carrying a single file path.
+     * @param options A media probe request (`Media.info`).
+     *
+     * @returns The media metadata
+     */
+    static async info(options: MediaInfoOptions): Promise<MediaInfo>;
+    /**
+     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     *
+     * @param options A media probe request (`Media.info`).
      *
      * @returns The media metadata
      */
     static async info(...args: unknown[]): Promise<MediaInfo> {
-        const options: PathOptions =
-            args.length === 1 && isPathOptions(args[0])
+        const options: MediaInfoOptions =
+            args.length === 1 && isMediaInfoOptions(args[0])
             ? args[0]
             : args.length === 1
-            ? ({ path: args[0] } as PathOptions)
+            ? ({ path: args[0] } as MediaInfoOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), path: args[0] } as MediaInfoOptions)
             : (() => {
                   throw new TypeError(`info: unsupported arguments`);
               })();
         return new MediaAPI(this.configuration).info(options);
+    }
+
+    /**
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     *
+     * @returns The executables now set (none)
+     */
+    static async resetTools(): Promise<MediaTools> {
+        return new MediaAPI(this.configuration).resetTools();
+    }
+
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     *
+     * @returns The executables now set
+     */
+    static async setTools(): Promise<MediaTools>;
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     *
+     * @param ffmpeg The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+     *
+     * @returns The executables now set
+     */
+    static async setTools(ffmpeg: string | null): Promise<MediaTools>;
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     *
+     * @param ffmpeg The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+     * @param options The remaining options (`ffprobe`).
+     *
+     * @returns The executables now set
+     */
+    static async setTools(ffmpeg: string | null, options?: Omit<MediaSetToolsOptions, 'ffmpeg'>): Promise<MediaTools>;
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     *
+     * @param options A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+     *
+     * @returns The executables now set
+     */
+    static async setTools(options: MediaSetToolsOptions): Promise<MediaTools>;
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     *
+     * @param options A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+     *
+     * @returns The executables now set
+     */
+    static async setTools(...args: unknown[]): Promise<MediaTools> {
+        const options: MediaSetToolsOptions =
+            args.length === 1 && isMediaSetToolsOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as MediaSetToolsOptions)
+            : args.length === 1
+            ? ({ ffmpeg: args[0] } as MediaSetToolsOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), ffmpeg: args[0] } as MediaSetToolsOptions)
+            : (() => {
+                  throw new TypeError(`setTools: unsupported arguments`);
+              })();
+        return new MediaAPI(this.configuration).setTools(options);
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     *
+     * @returns The executables set for the process
+     */
+    static async tools(): Promise<MediaTools> {
+        return new MediaAPI(this.configuration).tools();
     }
 }

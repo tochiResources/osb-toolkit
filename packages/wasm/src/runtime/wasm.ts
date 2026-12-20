@@ -5,6 +5,7 @@
 // static `node:` import, and older Node hosts such as Adobe CEP panels use their
 // CommonJS `require`.
 import type * as Wasm from '../../wasm/osb_wasm.js';
+import type { MediaInfo, StoryboardVideoFrames } from '../media/types.js';
 import type { IOContext } from '../types/index.js';
 import type { Json } from '../types/runtime.js';
 import { nodeRequire } from './require.js';
@@ -126,4 +127,50 @@ export function createNativeRuntime(width: number, height: number): NativeRuntim
       inner.free();
     },
   };
+}
+
+/**
+ * Loads the native `StoryboardVideo` frame renderer for a
+ * `Media.exportStoryboardVideo` request. The caller owns the frames and must
+ * call `free()` when done.
+ */
+export function createStoryboardVideo(request: Json): StoryboardVideoFrames {
+  const module = wasm();
+  const inner = new module.StoryboardVideo(JSON.stringify(request));
+  return {
+    get frameCount(): number {
+      return inner.frameCount;
+    },
+    get fps(): number {
+      return inner.fps;
+    },
+    get width(): number {
+      return inner.width;
+    },
+    get height(): number {
+      return inner.height;
+    },
+    render(index: number): Uint8Array {
+      return inner.render(index);
+    },
+    webSettings(): string {
+      return inner.webSettings();
+    },
+    ffmpegArgs(): string {
+      return inner.ffmpegArgs();
+    },
+    free(): void {
+      inner.free();
+    },
+  };
+}
+
+/** The `ffprobe` arguments for a media path (`probeArgs` from the WASM module). */
+export function mediaProbeArgs(path: string): string[] {
+  return JSON.parse(wasm().probeArgs(path)) as string[];
+}
+
+/** Reads `ffprobe`'s JSON output into a `MediaInfo` (`parseProbe` from WASM). */
+export function parseMediaProbe(json: string): MediaInfo {
+  return JSON.parse(wasm().parseProbe(json)) as MediaInfo;
 }

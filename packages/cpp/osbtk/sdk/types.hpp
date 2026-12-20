@@ -698,6 +698,40 @@ inline const char* to_string(VideoCodec value) {
     return "libx264";
 }
 
+/// An audio codec for an exported video's soundtrack.
+enum class AudioCodec { Aac, Opus, Mp3, Flac, Pcm };
+
+inline const char* to_string(AudioCodec value) {
+    switch (value) {
+        case AudioCodec::Aac: return "aac";
+        case AudioCodec::Opus: return "opus";
+        case AudioCodec::Mp3: return "mp3";
+        case AudioCodec::Flac: return "flac";
+        case AudioCodec::Pcm: return "pcm";
+    }
+    return "aac";
+}
+
+/// An encoder speed preset: faster encodes give bigger files at the same quality.
+enum class VideoPreset {
+    Ultrafast, Superfast, Veryfast, Faster, Fast, Medium, Slow, Slower, Veryslow
+};
+
+inline const char* to_string(VideoPreset value) {
+    switch (value) {
+        case VideoPreset::Ultrafast: return "ultrafast";
+        case VideoPreset::Superfast: return "superfast";
+        case VideoPreset::Veryfast: return "veryfast";
+        case VideoPreset::Faster: return "faster";
+        case VideoPreset::Fast: return "fast";
+        case VideoPreset::Medium: return "medium";
+        case VideoPreset::Slow: return "slow";
+        case VideoPreset::Slower: return "slower";
+        case VideoPreset::Veryslow: return "veryslow";
+    }
+    return "medium";
+}
+
 /// A pixel format accepted by the ffmpeg frame/video pipeline.
 enum class PixelFormat {
     Yuv420p, Yuv422p, Yuv444p, Yuv420p10le, Yuv422p10le, Yuv444p10le, Nv12, Rgb24, Rgba, Bgra,

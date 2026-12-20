@@ -35,11 +35,13 @@ class EncodeVideoRequest(BaseModel):
     """ # noqa: E501
     codec: Optional[VideoCodec] = Field(default=None, description="The video codec (default `libx264`).")
     crf: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The constant-rate-factor quality (`0`-`51`; lower is better).")
+    ffmpeg_path: Optional[StrictStr] = Field(default=None, description="The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).", alias="ffmpegPath")
+    ffprobe_path: Optional[StrictStr] = Field(default=None, description="The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).", alias="ffprobePath")
     fps: Union[StrictFloat, StrictInt] = Field(description="The frame rate.")
     input_pattern: StrictStr = Field(description="The input filename pattern (e.g. `frames/frame_%04d.png`).", alias="inputPattern")
     output: StrictStr = Field(description="The output video path.")
     pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
-    __properties: ClassVar[List[str]] = ["codec", "crf", "fps", "inputPattern", "output", "pixelFormat"]
+    __properties: ClassVar[List[str]] = ["codec", "crf", "ffmpegPath", "ffprobePath", "fps", "inputPattern", "output", "pixelFormat"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,6 +108,16 @@ class EncodeVideoRequest(BaseModel):
         if self.crf is None and "crf" in self.model_fields_set:
             _dict['crf'] = None
 
+        # set to None if ffmpeg_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffmpeg_path is None and "ffmpeg_path" in self.model_fields_set:
+            _dict['ffmpegPath'] = None
+
+        # set to None if ffprobe_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffprobe_path is None and "ffprobe_path" in self.model_fields_set:
+            _dict['ffprobePath'] = None
+
         # set to None if pixel_format (nullable) is None
         # and model_fields_set contains the field
         if self.pixel_format is None and "pixel_format" in self.model_fields_set:
@@ -125,6 +137,8 @@ class EncodeVideoRequest(BaseModel):
         _obj = cls.model_validate({
             "codec": obj.get("codec"),
             "crf": obj.get("crf"),
+            "ffmpegPath": obj.get("ffmpegPath"),
+            "ffprobePath": obj.get("ffprobePath"),
             "fps": obj.get("fps"),
             "inputPattern": obj.get("inputPattern"),
             "output": obj.get("output"),

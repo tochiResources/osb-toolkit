@@ -39,15 +39,30 @@ import {
     MediaInfoToJSON,
 } from '../../models/media/MediaInfo';
 import {
+    type MediaInfoRequest,
+    MediaInfoRequestFromJSON,
+    MediaInfoRequestToJSON,
+} from '../../models/api/media/MediaInfoRequest';
+import {
+    type MediaSetToolsRequest,
+    MediaSetToolsRequestFromJSON,
+    MediaSetToolsRequestToJSON,
+} from '../../models/api/media/MediaSetToolsRequest';
+import {
+    type MediaTools,
+    MediaToolsFromJSON,
+    MediaToolsToJSON,
+} from '../../models/media/MediaTools';
+import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
 } from '../../models/api/core/OkResult';
 import {
-    type PathRequest,
-    PathRequestFromJSON,
-    PathRequestToJSON,
-} from '../../models/api/curve/PathRequest';
+    type ResolvedMediaTools,
+    ResolvedMediaToolsFromJSON,
+    ResolvedMediaToolsToJSON,
+} from '../../models/media/ResolvedMediaTools';
 import {
     type StoryboardVideoRequest,
     StoryboardVideoRequestFromJSON,
@@ -86,7 +101,14 @@ export interface ApiMediaAPIInfoRequest {
     /**
      * 
      */
-    pathRequest: PathRequest;
+    mediaInfoRequest: MediaInfoRequest;
+}
+
+export interface ApiMediaAPISetToolsRequest {
+    /**
+     * 
+     */
+    mediaSetToolsRequest: MediaSetToolsRequest;
 }
 
 /**
@@ -173,8 +195,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      */
     protected async _exportStoryboardVideoRaw(requestParameters: ApiMediaAPIExportStoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._exportStoryboardVideoRequestOpts(requestParameters);
@@ -184,8 +206,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Render storyboard text into a video file and return its media metadata. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      */
     async exportStoryboardVideo(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._exportStoryboardVideoRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
@@ -291,13 +313,52 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for findTools without sending the request
+     */
+    protected async _findToolsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/Media.findTools`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     */
+    protected async _findToolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResolvedMediaTools>> {
+        const requestOptions = await this._findToolsRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ResolvedMediaToolsFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     */
+    async findTools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResolvedMediaTools> {
+        const response = await this._findToolsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for info without sending the request
      */
     protected async _infoRequestOpts(requestParameters: ApiMediaAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+        if (requestParameters['mediaInfoRequest'] == null) {
             throw new runtime.RequiredError(
-                'pathRequest',
-                'Required parameter "pathRequest" was null or undefined when calling info().'
+                'mediaInfoRequest',
+                'Required parameter "mediaInfoRequest" was null or undefined when calling info().'
             );
         }
 
@@ -315,13 +376,13 @@ export class MediaAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: PathRequestToJSON(requestParameters['pathRequest']),
+            body: MediaInfoRequestToJSON(requestParameters['mediaInfoRequest']),
         };
     }
 
     /**
-     * Read a media file\'s container, stream and duration metadata.
-     * Read a media file\'s container, stream and duration metadata.
+     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
      */
     protected async _infoRaw(requestParameters: ApiMediaAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -331,11 +392,138 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Read a media file\'s container, stream and duration metadata.
-     * Read a media file\'s container, stream and duration metadata.
+     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
      */
-    async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
-        const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);
+    async info(mediaInfoRequest: MediaInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
+        const response = await this._infoRaw({ mediaInfoRequest: mediaInfoRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for resetTools without sending the request
+     */
+    protected async _resetToolsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/Media.resetTools`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     */
+    protected async _resetToolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
+        const requestOptions = await this._resetToolsRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
+    }
+
+    /**
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     */
+    async resetTools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
+        const response = await this._resetToolsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setTools without sending the request
+     */
+    protected async _setToolsRequestOpts(requestParameters: ApiMediaAPISetToolsRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mediaSetToolsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mediaSetToolsRequest',
+                'Required parameter "mediaSetToolsRequest" was null or undefined when calling setTools().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Media.setTools`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: MediaSetToolsRequestToJSON(requestParameters['mediaSetToolsRequest']),
+        };
+    }
+
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     */
+    protected async _setToolsRaw(requestParameters: ApiMediaAPISetToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
+        const requestOptions = await this._setToolsRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
+    }
+
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     */
+    async setTools(mediaSetToolsRequest: MediaSetToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
+        const response = await this._setToolsRaw({ mediaSetToolsRequest: mediaSetToolsRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for tools without sending the request
+     */
+    protected async _toolsRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/bridge/Media.tools`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     */
+    protected async _toolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
+        const requestOptions = await this._toolsRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     */
+    async tools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
+        const response = await this._toolsRaw(initOverrides);
         return await response.value();
     }
 

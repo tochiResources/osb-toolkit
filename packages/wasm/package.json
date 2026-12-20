@@ -16,6 +16,9 @@
         "build:pkg": "yarn build:wasm && yarn build:dist",
         "build:wasm": "tsx ../../scripts/build-wasm.ts"
     },
+    "dependencies": {
+        "mediabunny": "^1.66.8"
+    },
     "devDependencies": {
         "@deltabox/toolchain": "catalog:",
         "@types/node": "catalog:",

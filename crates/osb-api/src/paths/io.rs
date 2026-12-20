@@ -185,8 +185,8 @@ pub(crate) fn inject_osu_events() {}
     path = "/bridge/Media.info",
     tag = "Media",
     operation_id = "Media.info",
-    description = "Read a media file's container, stream and duration metadata.",
-    request_body = PathRequest,
+    description = "Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).",
+    request_body = MediaInfoRequest,
     responses((status = 200, description = "The media metadata", body = MediaInfo))
 )]
 #[allow(dead_code)]
@@ -233,12 +233,57 @@ pub(crate) fn extract_audio() {}
     path = "/bridge/Media.exportStoryboardVideo",
     tag = "Media",
     operation_id = "Media.exportStoryboardVideo",
-    description = "Render storyboard text or a model into a video file and return its media metadata.",
+    description = "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
     request_body = StoryboardVideoRequest,
     responses((status = 200, description = "The exported video's metadata", body = MediaInfo))
 )]
 #[allow(dead_code)]
 pub(crate) fn export_storyboard() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.tools",
+    tag = "Media",
+    operation_id = "Media.tools",
+    description = "Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).",
+    responses((status = 200, description = "The executables set for the process", body = MediaTools))
+)]
+#[allow(dead_code)]
+pub(crate) fn media_tools() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.findTools",
+    tag = "Media",
+    operation_id = "Media.findTools",
+    description = "Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.",
+    responses((status = 200, description = "The executables found", body = ResolvedMediaTools))
+)]
+#[allow(dead_code)]
+pub(crate) fn media_find_tools() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.setTools",
+    tag = "Media",
+    operation_id = "Media.setTools",
+    description = "Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.",
+    request_body = MediaSetToolsRequest,
+    responses((status = 200, description = "The executables now set", body = MediaTools))
+)]
+#[allow(dead_code)]
+pub(crate) fn media_set_tools() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.resetTools",
+    tag = "Media",
+    operation_id = "Media.resetTools",
+    description = "Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.",
+    responses((status = 200, description = "The executables now set (none)", body = MediaTools))
+)]
+#[allow(dead_code)]
+pub(crate) fn media_reset_tools() {}
 
 #[utoipa::path(
     post,

@@ -27,9 +27,9 @@ int main() {
             render.shapes.push_back(shape);
             osbtk::osb_client::ImageGen::render_shapes(render);
 
-            osbtk::osb_client::PathOptions info_path;
-            info_path.path = shape_output;
-            const osbtk::sdk::Json info = osbtk::osb_client::Media::info(info_path);
+            osbtk::osb_client::MediaInfoOptions info_options;
+            info_options.path = shape_output;
+            const osbtk::sdk::Json info = osbtk::osb_client::Media::info(info_options);
 
             const std::string frames_dir = temp.file("frames");
             std::filesystem::create_directories(frames_dir);

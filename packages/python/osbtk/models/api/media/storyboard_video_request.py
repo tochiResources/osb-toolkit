@@ -20,7 +20,10 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.media.video_codec import VideoCodec
+from osbtk.models.media.video_preset import VideoPreset
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,20 +35,27 @@ class StoryboardVideoRequest(BaseModel):
     """
     A storyboard-to-video export request.
     """ # noqa: E501
+    audio_bitrate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The audio bitrate in kbit/s (unset: the encoder's default).", alias="audioBitrate")
+    audio_codec: Optional[AudioCodec] = Field(default=None, description="The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.", alias="audioCodec")
     audio_path: Optional[StrictStr] = Field(default=None, description="An optional audio track to mux.", alias="audioPath")
-    crf: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The constant-rate-factor quality (`0`-`51`; lower is better).")
+    codec: Optional[VideoCodec] = Field(default=None, description="The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).")
+    crf: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The end time in seconds (defaults to the storyboard's duration).")
+    ffmpeg_path: Optional[StrictStr] = Field(default=None, description="The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).", alias="ffmpegPath")
+    ffprobe_path: Optional[StrictStr] = Field(default=None, description="The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).", alias="ffprobePath")
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The frame rate (default `60`).")
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output height in pixels.")
     output: StrictStr = Field(description="The output video path.")
     pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
+    preset: Optional[VideoPreset] = Field(default=None, description="The encoder speed/size trade-off (ffmpeg `-preset`; native only).")
     resolution_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield width (default `640`).", alias="resolutionX")
     resolution_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield height (default `480`).", alias="resolutionY")
     resource_dir: StrictStr = Field(description="The directory textures are resolved against.", alias="resourceDir")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds.")
     text: StrictStr = Field(description="The `.osb` storyboard text.")
+    video_bitrate: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The video bitrate in kbit/s (unset: quality-based, from `crf`).", alias="videoBitrate")
     width: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output width in pixels.")
-    __properties: ClassVar[List[str]] = ["audioPath", "crf", "end", "fps", "height", "output", "pixelFormat", "resolutionX", "resolutionY", "resourceDir", "start", "text", "width"]
+    __properties: ClassVar[List[str]] = ["audioBitrate", "audioCodec", "audioPath", "codec", "crf", "end", "ffmpegPath", "ffprobePath", "fps", "height", "output", "pixelFormat", "preset", "resolutionX", "resolutionY", "resourceDir", "start", "text", "videoBitrate", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -108,10 +118,25 @@ class StoryboardVideoRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if audio_bitrate (nullable) is None
+        # and model_fields_set contains the field
+        if self.audio_bitrate is None and "audio_bitrate" in self.model_fields_set:
+            _dict['audioBitrate'] = None
+
+        # set to None if audio_codec (nullable) is None
+        # and model_fields_set contains the field
+        if self.audio_codec is None and "audio_codec" in self.model_fields_set:
+            _dict['audioCodec'] = None
+
         # set to None if audio_path (nullable) is None
         # and model_fields_set contains the field
         if self.audio_path is None and "audio_path" in self.model_fields_set:
             _dict['audioPath'] = None
+
+        # set to None if codec (nullable) is None
+        # and model_fields_set contains the field
+        if self.codec is None and "codec" in self.model_fields_set:
+            _dict['codec'] = None
 
         # set to None if crf (nullable) is None
         # and model_fields_set contains the field
@@ -123,6 +148,16 @@ class StoryboardVideoRequest(BaseModel):
         if self.end is None and "end" in self.model_fields_set:
             _dict['end'] = None
 
+        # set to None if ffmpeg_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffmpeg_path is None and "ffmpeg_path" in self.model_fields_set:
+            _dict['ffmpegPath'] = None
+
+        # set to None if ffprobe_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffprobe_path is None and "ffprobe_path" in self.model_fields_set:
+            _dict['ffprobePath'] = None
+
         # set to None if fps (nullable) is None
         # and model_fields_set contains the field
         if self.fps is None and "fps" in self.model_fields_set:
@@ -132,6 +167,11 @@ class StoryboardVideoRequest(BaseModel):
         # and model_fields_set contains the field
         if self.pixel_format is None and "pixel_format" in self.model_fields_set:
             _dict['pixelFormat'] = None
+
+        # set to None if preset (nullable) is None
+        # and model_fields_set contains the field
+        if self.preset is None and "preset" in self.model_fields_set:
+            _dict['preset'] = None
 
         # set to None if resolution_x (nullable) is None
         # and model_fields_set contains the field
@@ -148,6 +188,11 @@ class StoryboardVideoRequest(BaseModel):
         if self.start is None and "start" in self.model_fields_set:
             _dict['start'] = None
 
+        # set to None if video_bitrate (nullable) is None
+        # and model_fields_set contains the field
+        if self.video_bitrate is None and "video_bitrate" in self.model_fields_set:
+            _dict['videoBitrate'] = None
+
         return _dict
 
     @classmethod
@@ -160,18 +205,25 @@ class StoryboardVideoRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "audioBitrate": obj.get("audioBitrate"),
+            "audioCodec": obj.get("audioCodec"),
             "audioPath": obj.get("audioPath"),
+            "codec": obj.get("codec"),
             "crf": obj.get("crf"),
             "end": obj.get("end"),
+            "ffmpegPath": obj.get("ffmpegPath"),
+            "ffprobePath": obj.get("ffprobePath"),
             "fps": obj.get("fps"),
             "height": obj.get("height"),
             "output": obj.get("output"),
             "pixelFormat": obj.get("pixelFormat"),
+            "preset": obj.get("preset"),
             "resolutionX": obj.get("resolutionX"),
             "resolutionY": obj.get("resolutionY"),
             "resourceDir": obj.get("resourceDir"),
             "start": obj.get("start"),
             "text": obj.get("text"),
+            "videoBitrate": obj.get("videoBitrate"),
             "width": obj.get("width")
         })
         return _obj

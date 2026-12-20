@@ -22,6 +22,10 @@ struct EncodeVideoOptions {
     std::optional<sdk::VideoCodec> codec;
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     std::optional<int> crf;
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    std::optional<std::string> ffmpeg_path;
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    std::optional<std::string> ffprobe_path;
     /// The output pixel format (default `yuv420p`).
     std::optional<sdk::PixelFormat> pixel_format;
 };
@@ -32,6 +36,8 @@ struct ExtractAudioOptions {
     std::string input = "";
     /// The output audio path (its extension selects the format).
     std::string output = "";
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    std::optional<std::string> ffmpeg_path;
 };
 
 /// A frame-extraction request (video -> image sequence).
@@ -44,6 +50,8 @@ struct ExtractFramesOptions {
     std::optional<double> start;
     /// The end time in seconds (exclusive).
     std::optional<double> end;
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    std::optional<std::string> ffmpeg_path;
     /// The sampling rate (frames per second); defaults to the source rate.
     std::optional<double> fps;
     /// The maximum number of frames to extract.
@@ -56,6 +64,22 @@ struct ExtractFramesOptions {
     std::optional<sdk::PixelFormat> pixel_format;
 };
 
+/// A media probe request (`Media.info`).
+struct MediaInfoOptions {
+    /// The media file to read.
+    std::string path = "";
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    std::optional<std::string> ffprobe_path;
+};
+
+/// A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+struct MediaSetToolsOptions {
+    /// The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+    std::optional<std::string> ffmpeg;
+    /// The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+    std::optional<std::string> ffprobe;
+};
+
 /// A storyboard-to-video export request.
 struct StoryboardVideoOptions {
     /// The `.osb` storyboard text.
@@ -64,8 +88,14 @@ struct StoryboardVideoOptions {
     std::string resource_dir = "";
     /// The output video path.
     std::string output = "";
+    /// The audio bitrate in kbit/s (unset: the encoder's default).
+    std::optional<int> audio_bitrate;
+    /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    std::optional<sdk::AudioCodec> audio_codec;
     /// An optional audio track to mux.
     std::optional<std::string> audio_path;
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    std::optional<sdk::VideoCodec> codec;
     /// The output width in pixels.
     int width = 0;
     /// The output height in pixels.
@@ -80,10 +110,18 @@ struct StoryboardVideoOptions {
     std::optional<double> start;
     /// The end time in seconds (defaults to the storyboard's duration).
     std::optional<double> end;
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    std::optional<std::string> ffmpeg_path;
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    std::optional<std::string> ffprobe_path;
     /// The output pixel format (default `yuv420p`).
     std::optional<sdk::PixelFormat> pixel_format;
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    std::optional<sdk::VideoPreset> preset;
+    /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     std::optional<int> crf;
+    /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    std::optional<int> video_bitrate;
 };
 
 } // namespace osbtk::osb_client

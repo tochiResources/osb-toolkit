@@ -150,7 +150,7 @@ const fieldOrder: Record<string, string[]> = {
   InScreenBoundsRequest: ['position', 'size', 'rotation', 'origin'],
   FftRequest: ['path', 'time', 'magnitudes'],
   PathRequest: ['path'],
-  ExtractAudioRequest: ['input', 'output'],
+  ExtractAudioRequest: ['input', 'output', 'ffmpegPath'],
 };
 
 interface CppField {
@@ -482,6 +482,8 @@ const typedSources = new Set([
   'AtlasRequest',
   'ExtractFramesRequest',
   'EncodeVideoRequest',
+  'ExtractAudioRequest',
+  'MediaInfoRequest',
   'StoryboardVideoRequest',
   'ExportOsuRequest',
   'OszImportRequest',
@@ -498,18 +500,33 @@ const typedOrder: Record<string, string[]> = {
     'outputDir',
     'start',
     'end',
+    'ffmpegPath',
     'fps',
     'count',
     'width',
     'height',
     'pixelFormat',
   ],
-  EncodeVideoRequest: ['inputPattern', 'output', 'fps', 'codec', 'crf', 'pixelFormat'],
+  EncodeVideoRequest: [
+    'inputPattern',
+    'output',
+    'fps',
+    'codec',
+    'crf',
+    'ffmpegPath',
+    'ffprobePath',
+    'pixelFormat',
+  ],
+  ExtractAudioRequest: ['input', 'output', 'ffmpegPath'],
+  MediaInfoRequest: ['path', 'ffprobePath'],
   StoryboardVideoRequest: [
     'text',
     'resourceDir',
     'output',
+    'audioBitrate',
+    'audioCodec',
     'audioPath',
+    'codec',
     'width',
     'height',
     'resolutionX',
@@ -517,8 +534,12 @@ const typedOrder: Record<string, string[]> = {
     'fps',
     'start',
     'end',
+    'ffmpegPath',
+    'ffprobePath',
     'pixelFormat',
+    'preset',
     'crf',
+    'videoBitrate',
   ],
   ExportOsuRequest: ['beatmap'],
   OszImportRequest: ['path', 'outputDir'],
@@ -670,6 +691,8 @@ const sdkEnums = new Set([
   'SliderCurveType',
   'LegacyAxis',
   'VideoCodec',
+  'VideoPreset',
+  'AudioCodec',
   'PixelFormat',
 ]);
 
@@ -1642,13 +1665,13 @@ function cppBody(tag: string, op: Operation): string {
     case 'ImageGen.packAtlas':
       return 'return impl_.pack_atlas(request_json(options));';
     case 'Media.info':
-      return 'return impl_.info(options.path);';
+      return 'return detail::call(*library_, "Media.info", request_json(options));';
     case 'Media.extractFrames':
       return 'return impl_.extract_frames(request_json(options));';
     case 'Media.encodeVideo':
       return 'return impl_.encode_video(request_json(options));';
     case 'Media.extractAudio':
-      return 'impl_.extract_audio(options.input, options.output);';
+      return 'detail::call(*library_, "Media.extractAudio", request_json(options));';
     case 'Media.exportStoryboardVideo':
       return 'return impl_.export_storyboard(request_json(options));';
     case 'Optimize.optimizeOsb':

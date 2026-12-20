@@ -30,6 +30,22 @@ pub struct EncodeVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub crf: Option<Option<i32>>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(
+        rename = "ffmpegPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffmpeg_path: Option<Option<String>>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    #[serde(
+        rename = "ffprobePath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffprobe_path: Option<Option<String>>,
     /// The frame rate.
     #[serde(rename = "fps")]
     pub fps: f64,
@@ -55,6 +71,8 @@ impl EncodeVideoRequest {
         EncodeVideoRequest {
             codec: None,
             crf: None,
+            ffmpeg_path: None,
+            ffprobe_path: None,
             fps,
             input_pattern,
             output,

@@ -59,6 +59,25 @@ pub enum VideoCodec {
 }
 
 impl VideoCodec {
+    /// The WebCodecs/Mediabunny codec family, when the browser can encode it.
+    pub fn web(self) -> Option<&'static str> {
+        match self {
+            VideoCodec::Libx264
+            | VideoCodec::H264Nvenc
+            | VideoCodec::H264Qsv
+            | VideoCodec::H264Amf => Some("avc"),
+            VideoCodec::Libx265
+            | VideoCodec::HevcNvenc
+            | VideoCodec::HevcQsv
+            | VideoCodec::HevcAmf => Some("hevc"),
+            VideoCodec::Libvpx => Some("vp8"),
+            VideoCodec::LibvpxVp9 => Some("vp9"),
+            VideoCodec::LibaomAv1 | VideoCodec::Av1Nvenc => Some("av1"),
+            VideoCodec::ProResKs => Some("prores"),
+            VideoCodec::Mpeg4 | VideoCodec::Gif => None,
+        }
+    }
+
     /// The ffmpeg codec name.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -167,7 +186,7 @@ pub struct MediaInfo {
 }
 
 /// A frame-extraction request (video -> image sequence).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ExtractFramesRequest {
     /// The input media path.
@@ -195,6 +214,9 @@ pub struct ExtractFramesRequest {
     /// Scale frames to this height.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub height: Option<u32>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
 }
 
 /// The result of a frame extraction.
@@ -210,7 +232,7 @@ pub struct FrameResult {
 }
 
 /// An image-sequence encoding request (frames -> video).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EncodeVideoRequest {
     /// The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -228,10 +250,17 @@ pub struct EncodeVideoRequest {
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<PixelFormat>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
 }
 
 /// A storyboard-to-video export request.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardVideoRequest {
     /// The `.osb` storyboard text.
@@ -265,16 +294,137 @@ pub struct StoryboardVideoRequest {
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<PixelFormat>,
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// The constant-rate-factor quality (`0`-`51`; lower is better). In the
+    /// browser it is the encoder's quantizer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<u32>,
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+    /// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+    /// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+    /// HEVC, VP8, VP9, AV1 or ProRes).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub codec: Option<VideoCodec>,
+    /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub video_bitrate: Option<u32>,
+    /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub preset: Option<VideoPreset>,
+    /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_codec: Option<AudioCodec>,
+    /// The audio bitrate in kbit/s (unset: the encoder's default).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_bitrate: Option<u32>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
 }
 
 /// An audio-extraction request (media -> audio file).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 pub struct ExtractAudioRequest {
     /// The input media path.
     pub input: String,
     /// The output audio path (its extension selects the format).
     pub output: String,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(
+        default,
+        rename = "ffmpegPath",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffmpeg_path: Option<String>,
+}
+
+/// A media probe request (`Media.info`).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaInfoRequest {
+    /// The media file to read.
+    pub path: String,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
+}
+
+/// An audio codec for an exported video's soundtrack.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum AudioCodec {
+    /// AAC (MP4/MOV default).
+    #[serde(rename = "aac")]
+    Aac,
+    /// Opus (WebM/MKV default).
+    #[serde(rename = "opus")]
+    Opus,
+    /// MP3.
+    #[serde(rename = "mp3")]
+    Mp3,
+    /// FLAC (lossless).
+    #[serde(rename = "flac")]
+    Flac,
+    /// Uncompressed 16-bit PCM.
+    #[serde(rename = "pcm")]
+    Pcm,
+}
+
+impl AudioCodec {
+    /// The ffmpeg encoder name.
+    pub fn ffmpeg(self) -> &'static str {
+        match self {
+            AudioCodec::Aac => "aac",
+            AudioCodec::Opus => "libopus",
+            AudioCodec::Mp3 => "libmp3lame",
+            AudioCodec::Flac => "flac",
+            AudioCodec::Pcm => "pcm_s16le",
+        }
+    }
+
+    /// The WebCodecs/Mediabunny codec name.
+    pub fn web(self) -> &'static str {
+        match self {
+            AudioCodec::Aac => "aac",
+            AudioCodec::Opus => "opus",
+            AudioCodec::Mp3 => "mp3",
+            AudioCodec::Flac => "flac",
+            AudioCodec::Pcm => "pcm-s16",
+        }
+    }
+}
+
+/// An encoder speed preset: faster encodes give bigger files at the same quality.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "lowercase")]
+pub enum VideoPreset {
+    Ultrafast,
+    Superfast,
+    Veryfast,
+    Faster,
+    Fast,
+    Medium,
+    Slow,
+    Slower,
+    Veryslow,
+}
+
+impl VideoPreset {
+    /// The ffmpeg `-preset` value.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            VideoPreset::Ultrafast => "ultrafast",
+            VideoPreset::Superfast => "superfast",
+            VideoPreset::Veryfast => "veryfast",
+            VideoPreset::Faster => "faster",
+            VideoPreset::Fast => "fast",
+            VideoPreset::Medium => "medium",
+            VideoPreset::Slow => "slow",
+            VideoPreset::Slower => "slower",
+            VideoPreset::Veryslow => "veryslow",
+        }
+    }
 }

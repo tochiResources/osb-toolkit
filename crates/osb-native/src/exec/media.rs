@@ -46,14 +46,41 @@ pub(super) fn pack_atlas_op(value: &Value) -> String {
 }
 
 pub(super) fn media_info_op(value: &Value) -> String {
-    let request: PathRequest = match parse_request(value) {
+    let request: osb_api::MediaInfoRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    match osb_media::media_info(&request.path) {
+    match osb_media::probe(&request) {
         Ok(info) => to_json(&info),
         Err(error) => error_json(&error),
     }
+}
+
+pub(super) fn media_tools_op() -> String {
+    to_json(&osb_media::tools::tools())
+}
+
+pub(super) fn media_find_tools_op() -> String {
+    to_json(&osb_media::resolved())
+}
+
+pub(super) fn media_set_tools_op(value: &Value) -> String {
+    let request: osb_api::MediaSetToolsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_media::set_tools(osb_media::MediaTools {
+        ffmpeg: request.ffmpeg,
+        ffprobe: request.ffprobe,
+    }) {
+        Ok(tools) => to_json(&tools),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn media_reset_tools_op() -> String {
+    osb_media::reset_tools();
+    to_json(&osb_media::tools::tools())
 }
 
 pub(super) fn extract_frames_op(value: &Value) -> String {

@@ -27,7 +27,7 @@ use helpers::{attempt, create_temp_root, v2, write_wav, OSB};
 use osb_sdk::io;
 use osb_sdk::models::{RgbaColor, Shape, ShapeKind};
 use osb_sdk::osb_client::{
-    Client, EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions,
+    Client, EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, MediaInfoOptions,
     RenderShapesOptions, StoryboardVideoOptions,
 };
 use serde_json::json;
@@ -81,20 +81,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             })
             .map_err(|error| error.to_string())?;
 
-        let info = osb_sdk::osb_client::Media::info(PathOptions {
+        let info = osb_sdk::osb_client::Media::info(MediaInfoOptions {
                 path: shape_text.clone(),
+                ..Default::default()
             })
             .map_err(|error| error.to_string())?;
         let frames = osb_sdk::osb_client::Media::extract_frames(ExtractFramesOptions {
                 input: shape_text.clone(),
                 output_dir: frames_text.clone(),
-                count: None,
-                end: None,
-                fps: None,
-                height: None,
-                pixel_format: None,
-                start: None,
-                width: None,
+                ..Default::default()
             })
             .map_err(|error| error.to_string())?;
         let input_pattern = frames_dir
@@ -105,14 +100,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 input_pattern,
                 output: clip_text.clone(),
                 fps: 2.0,
-                codec: None,
-                crf: None,
-                pixel_format: None,
+                ..Default::default()
             })
             .map_err(|error| error.to_string())?;
         osb_sdk::osb_client::Media::extract_audio(ExtractAudioOptions {
                 input: tone_text.clone(),
                 output: audio_text.clone(),
+                ..Default::default()
             })
             .map_err(|error| error.to_string())?;
         let storyboard = osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
@@ -121,14 +115,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 output: storyboard_text.clone(),
                 width: 320,
                 height: 180,
-                audio_path: None,
-                crf: None,
                 end: Some(0.1),
                 fps: Some(2.0),
-                pixel_format: None,
-                resolution_x: None,
-                resolution_y: None,
-                start: None,
+                ..Default::default()
             })
             .map_err(|error| error.to_string())?;
         Ok(json!({

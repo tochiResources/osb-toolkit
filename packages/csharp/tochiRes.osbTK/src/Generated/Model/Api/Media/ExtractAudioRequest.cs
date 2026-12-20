@@ -42,9 +42,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtractAudioRequest" /> class.
         /// </summary>
+        /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="input">The input media path. (required).</param>
         /// <param name="output">The output audio path (its extension selects the format). (required).</param>
-        public ExtractAudioRequest(string input = default, string output = default)
+        public ExtractAudioRequest(string ffmpegPath = default, string input = default, string output = default)
         {
             // to ensure "input" is required (not null)
             if (input == null)
@@ -58,7 +59,26 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("output is a required property for ExtractAudioRequest and cannot be null");
             }
             this.Output = output;
+            this.FfmpegPath = ffmpegPath;
         }
+
+        /// <summary>
+        /// Initializes a new instance of ExtractAudioRequest with its required fields.
+        /// </summary>
+        /// <param name="Input">The Input value.</param>
+        /// <param name="Output">The Output value.</param>
+        public ExtractAudioRequest(string Input, string Output)
+        {
+            this.Input = Input;
+            this.Output = Output;
+        }
+
+        /// <summary>
+        /// The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffmpegPath", EmitDefaultValue = true)]
+        public string FfmpegPath { get; set; }
 
         /// <summary>
         /// The input media path.
@@ -82,6 +102,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExtractAudioRequest {\n");
+            sb.Append("  FfmpegPath: ").Append(FfmpegPath).Append("\n");
             sb.Append("  Input: ").Append(Input).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");
             sb.Append("}\n");

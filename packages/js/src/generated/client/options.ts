@@ -12,6 +12,7 @@ import type { ArchiveEntry } from '../models/project/ArchiveEntry';
 import type { AssetCopyEntry } from '../models/project/AssetCopyEntry';
 import type { AssetManifestEntry } from '../models/project/AssetManifestEntry';
 import type { AssetSource } from '../models/project/AssetSource';
+import type { AudioCodec } from '../models/media/AudioCodec';
 import type { BakeOptions } from '../models/scene/BakeOptions';
 import type { BakePlanOptions } from '../models/interop/BakePlanOptions';
 import type { Beatmap } from '../models/beatmap/Beatmap';
@@ -120,6 +121,7 @@ import type { Vector2 } from '../models/core/Vector2';
 import type { Vector3 } from '../models/core/Vector3';
 import type { Vector4 } from '../models/core/Vector4';
 import type { VideoCodec } from '../models/media/VideoCodec';
+import type { VideoPreset } from '../models/media/VideoPreset';
 import type { WorldSpace } from '../models/scene/WorldSpace';
 
 /**
@@ -3276,6 +3278,15 @@ export interface EncodeVideoOptions {
      */
     crf?: number | null;
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    ffprobePath?: string | null;
+    /**
      * The frame rate.
      */
     fps: number;
@@ -3356,6 +3367,10 @@ export function isExportStoryboardOptions(value: unknown): value is ExportStoryb
  */
 export interface ExtractAudioOptions {
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
      * The input media path.
      */
     input: string;
@@ -3382,6 +3397,10 @@ export interface ExtractFramesOptions {
      * The end time in seconds (exclusive).
      */
     end?: number | null;
+    /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
     /**
      * The sampling rate (frames per second); defaults to the source rate.
      */
@@ -7110,6 +7129,46 @@ export interface Matrix4TransposeOptions {
 /** Type guard for {@link Matrix4TransposeOptions}. */
 export function isMatrix4TransposeOptions(value: unknown): value is Matrix4TransposeOptions {
     return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * A media probe request (`Media.info`).
+ */
+export interface MediaInfoOptions {
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    ffprobePath?: string | null;
+    /**
+     * The media file to read.
+     */
+    path: string;
+}
+
+/** Type guard for {@link MediaInfoOptions}. */
+export function isMediaInfoOptions(value: unknown): value is MediaInfoOptions {
+    return typeof value === 'object' && value !== null && ('path' in value);
+}
+
+/**
+ * A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
+ * media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+ */
+export interface MediaSetToolsOptions {
+    /**
+     * The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+     */
+    ffmpeg?: string | null;
+    /**
+     * The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+     */
+    ffprobe?: string | null;
+}
+
+/** Type guard for {@link MediaSetToolsOptions}. */
+export function isMediaSetToolsOptions(value: unknown): value is MediaSetToolsOptions {
+    return typeof value === 'object' && value !== null && ('ffmpeg' in value || 'ffprobe' in value);
 }
 
 /**
@@ -11450,17 +11509,42 @@ export function isStartTriggerGroupOptions(value: unknown): value is StartTrigge
  */
 export interface StoryboardVideoOptions {
     /**
+     * The audio bitrate in kbit/s (unset: the encoder's default).
+     */
+    audioBitrate?: number | null;
+    /**
+     * The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+     */
+    audioCodec?: AudioCodec | null;
+    /**
      * An optional audio track to mux.
      */
     audioPath?: string | null;
     /**
-     * The constant-rate-factor quality (`0`-`51`; lower is better).
+     * The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+     * The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+     * `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+     * HEVC, VP8, VP9, AV1 or ProRes).
+     */
+    codec?: VideoCodec | null;
+    /**
+     * The constant-rate-factor quality (`0`-`51`; lower is better). In the
+     * browser it is the encoder's quantizer.
      */
     crf?: number | null;
     /**
      * The end time in seconds (defaults to the storyboard's duration).
      */
     end?: number | null;
+    /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    ffprobePath?: string | null;
     /**
      * The frame rate (default `60`).
      */
@@ -11477,6 +11561,10 @@ export interface StoryboardVideoOptions {
      * The output pixel format (default `yuv420p`).
      */
     pixelFormat?: PixelFormat | null;
+    /**
+     * The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+     */
+    preset?: VideoPreset | null;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -11497,6 +11585,10 @@ export interface StoryboardVideoOptions {
      * The `.osb` storyboard text.
      */
     text: string;
+    /**
+     * The video bitrate in kbit/s (unset: quality-based, from `crf`).
+     */
+    videoBitrate?: number | null;
     /**
      * The output width in pixels.
      */

@@ -1,3 +1,5 @@
+import { exportStoryboardVideo, mediaInfo } from '@tochii/osb-sdk-wasm';
+import type { MediaInfoRequest, StoryboardVideoExportRequest } from '@tochii/osb-sdk-wasm';
 import * as native from '@tochii/osb-sdk-wasm/runtime';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
@@ -89,8 +91,8 @@ export interface Disposable {
   dispose(): void;
 }
 
-/** A bridge executor: takes a JSON request object and returns the JSON response. */
-export type BridgeExec = (request: unknown) => unknown;
+/** A bridge executor: takes a JSON request object and returns (or resolves to) the JSON response. */
+export type BridgeExec = (request: unknown) => unknown | Promise<unknown>;
 
 /**
  * A `FetchAPI` that routes the generated clients' HTTP calls to the native JSON
@@ -108,7 +110,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
         ? (JSON.parse(init.body) as Record<string, unknown>)
         : {};
     try {
-      const response = exec({ ...body, op });
+      const response = await exec({ ...body, op });
       return jsonResponse(
         isError(response) ? response : (response ?? null),
         isError(response) ? 400 : 200
@@ -126,8 +128,22 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-  return bridgeFetch(request => {
+  return bridgeFetch(async request => {
     resolveIO();
+    const fields =
+      typeof request === 'object' && request !== null && !Array.isArray(request)
+        ? (request as Record<string, unknown>)
+        : undefined;
+    const op = fields?.op;
+    if (op === 'Media.exportStoryboardVideo' || op === 'Media.info') {
+      const payload: Record<string, unknown> = { ...fields };
+      delete payload.op;
+      delete payload.filesystem;
+      if (op === 'Media.exportStoryboardVideo') {
+        return await exportStoryboardVideo(payload as unknown as StoryboardVideoExportRequest);
+      }
+      return await mediaInfo(payload as unknown as MediaInfoRequest);
+    }
     return native.invoke(withRequestFilesystem(request));
   });
 }

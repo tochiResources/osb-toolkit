@@ -58,11 +58,13 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="codec">The video codec (default &#x60;libx264&#x60;)..</param>
         /// <param name="crf">The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better)..</param>
+        /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
+        /// <param name="ffprobePath">The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="fps">The frame rate. (required).</param>
         /// <param name="inputPattern">The input filename pattern (e.g. &#x60;frames/frame_%04d.png&#x60;). (required).</param>
         /// <param name="output">The output video path. (required).</param>
         /// <param name="pixelFormat">The output pixel format (default &#x60;yuv420p&#x60;)..</param>
-        public EncodeVideoRequest(VideoCodec? codec = default, int? crf = default, double fps = default, string inputPattern = default, string output = default, PixelFormat? pixelFormat = default)
+        public EncodeVideoRequest(VideoCodec? codec = default, int? crf = default, string ffmpegPath = default, string ffprobePath = default, double fps = default, string inputPattern = default, string output = default, PixelFormat? pixelFormat = default)
         {
             this.Fps = fps;
             // to ensure "inputPattern" is required (not null)
@@ -79,6 +81,8 @@ namespace tochiRes.osbTK.Model
             this.Output = output;
             this.Codec = codec;
             this.Crf = crf;
+            this.FfmpegPath = ffmpegPath;
+            this.FfprobePath = ffprobePath;
             this.PixelFormat = pixelFormat;
         }
 
@@ -101,6 +105,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).</value>
         [DataMember(Name = "crf", EmitDefaultValue = true)]
         public int? Crf { get; set; }
+
+        /// <summary>
+        /// The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffmpegPath", EmitDefaultValue = true)]
+        public string FfmpegPath { get; set; }
+
+        /// <summary>
+        /// The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffprobe&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then next to &#x60;ffmpeg&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffprobePath", EmitDefaultValue = true)]
+        public string FfprobePath { get; set; }
 
         /// <summary>
         /// The frame rate.
@@ -133,6 +151,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("class EncodeVideoRequest {\n");
             sb.Append("  Codec: ").Append(Codec).Append("\n");
             sb.Append("  Crf: ").Append(Crf).Append("\n");
+            sb.Append("  FfmpegPath: ").Append(FfmpegPath).Append("\n");
+            sb.Append("  FfprobePath: ").Append(FfprobePath).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  InputPattern: ").Append(InputPattern).Append("\n");
             sb.Append("  Output: ").Append(Output).Append("\n");

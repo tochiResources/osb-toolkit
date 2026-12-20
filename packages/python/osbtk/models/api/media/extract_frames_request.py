@@ -34,6 +34,7 @@ class ExtractFramesRequest(BaseModel):
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The maximum number of frames to extract.")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The end time in seconds (exclusive).")
+    ffmpeg_path: Optional[StrictStr] = Field(default=None, description="The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).", alias="ffmpegPath")
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sampling rate (frames per second); defaults to the source rate.")
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this height.")
     input: StrictStr = Field(description="The input media path.")
@@ -41,7 +42,7 @@ class ExtractFramesRequest(BaseModel):
     pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `png` for frames).", alias="pixelFormat")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds.")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this width.")
-    __properties: ClassVar[List[str]] = ["count", "end", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"]
+    __properties: ClassVar[List[str]] = ["count", "end", "ffmpegPath", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -105,6 +106,11 @@ class ExtractFramesRequest(BaseModel):
         if self.end is None and "end" in self.model_fields_set:
             _dict['end'] = None
 
+        # set to None if ffmpeg_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffmpeg_path is None and "ffmpeg_path" in self.model_fields_set:
+            _dict['ffmpegPath'] = None
+
         # set to None if fps (nullable) is None
         # and model_fields_set contains the field
         if self.fps is None and "fps" in self.model_fields_set:
@@ -144,6 +150,7 @@ class ExtractFramesRequest(BaseModel):
         _obj = cls.model_validate({
             "count": obj.get("count"),
             "end": obj.get("end"),
+            "ffmpegPath": obj.get("ffmpegPath"),
             "fps": obj.get("fps"),
             "height": obj.get("height"),
             "input": obj.get("input"),

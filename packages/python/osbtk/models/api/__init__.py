@@ -328,6 +328,8 @@ _EXPORTS = {
     "Matrix4TransformVectorRequest": "core.matrix4_transform_vector_request",
     "Matrix4TranslationRequest": "core.matrix4_translation_request",
     "Matrix4TransposeRequest": "core.matrix4_transpose_request",
+    "MediaInfoRequest": "media.media_info_request",
+    "MediaSetToolsRequest": "media.media_set_tools_request",
     "Mesh2dConfigureRequest": "storyboard.mesh2d_configure_request",
     "Mesh2dCreateRequest": "storyboard.mesh2d_create_request",
     "Mesh2dRotationFlipRequest": "storyboard.mesh2d_rotation_flip_request",

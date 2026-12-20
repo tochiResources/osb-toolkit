@@ -523,6 +523,12 @@ The packed atlas.
 | `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go) | `integer`                                          | yes      | The atlas height.  |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `integer`                                          | yes      | The atlas width.   |
 
+## AudioCodec {#AudioCodec}
+
+An audio codec for an exported video's soundtrack.
+
+One of `"aac"`, `"opus"`, `"mp3"`, `"flac"`, `"pcm"`.
+
 ## AudioDurationResult {#AudioDurationResult}
 
 The loaded audio duration.

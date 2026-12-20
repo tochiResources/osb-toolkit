@@ -7218,6 +7218,17 @@ public sealed class EncodeVideoOptions
     public int? Crf { get; set; }
 
     /// <summary>
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    /// </summary>
+    public string FfmpegPath { get; set; }
+
+    /// <summary>
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    /// </summary>
+    public string FfprobePath { get; set; }
+
+    /// <summary>
     /// The frame rate.
     /// </summary>
     public double Fps { get; set; }
@@ -7278,13 +7289,42 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// Initializes a new instance of EncodeVideoOptions with positional values.
     /// </summary>
-    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf, PixelFormat? PixelFormat)
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf, string FfmpegPath)
     {
         this.InputPattern = InputPattern;
         this.Output = Output;
         this.Fps = Fps;
         this.Codec = Codec;
         this.Crf = Crf;
+        this.FfmpegPath = FfmpegPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf, string FfmpegPath, string FfprobePath)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EncodeVideoOptions with positional values.
+    /// </summary>
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf, string FfmpegPath, string FfprobePath, PixelFormat? PixelFormat)
+    {
+        this.InputPattern = InputPattern;
+        this.Output = Output;
+        this.Fps = Fps;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.PixelFormat = PixelFormat;
     }
 }
@@ -7395,6 +7435,11 @@ public sealed class ExportStoryboardOptions
 public sealed class ExtractAudioOptions
 {
     /// <summary>
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    /// </summary>
+    public string FfmpegPath { get; set; }
+
+    /// <summary>
     /// The input media path.
     /// </summary>
     public string Input { get; set; }
@@ -7417,6 +7462,16 @@ public sealed class ExtractAudioOptions
         this.Input = Input;
         this.Output = Output;
     }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractAudioOptions with positional values.
+    /// </summary>
+    public ExtractAudioOptions(string Input, string Output, string FfmpegPath)
+    {
+        this.Input = Input;
+        this.Output = Output;
+        this.FfmpegPath = FfmpegPath;
+    }
 }
 
 /// <summary>
@@ -7433,6 +7488,11 @@ public sealed class ExtractFramesOptions
     /// The end time in seconds (exclusive).
     /// </summary>
     public double? End { get; set; }
+
+    /// <summary>
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    /// </summary>
+    public string FfmpegPath { get; set; }
 
     /// <summary>
     /// The sampling rate (frames per second); defaults to the source rate.
@@ -7507,24 +7567,38 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
         this.Count = Count;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of ExtractFramesOptions with positional values.
+    /// </summary>
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath, double? Fps)
+    {
+        this.Input = Input;
+        this.OutputDir = OutputDir;
+        this.Count = Count;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
         this.Fps = Fps;
     }
 
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath, double? Fps, int? Height)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
         this.Count = Count;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
         this.Fps = Fps;
         this.Height = Height;
     }
@@ -7532,12 +7606,13 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath, double? Fps, int? Height, PixelFormat? PixelFormat)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
         this.Count = Count;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
         this.Fps = Fps;
         this.Height = Height;
         this.PixelFormat = PixelFormat;
@@ -7546,12 +7621,13 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
         this.Count = Count;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
         this.Fps = Fps;
         this.Height = Height;
         this.PixelFormat = PixelFormat;
@@ -7561,12 +7637,13 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start, int? Width)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, string FfmpegPath, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start, int? Width)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
         this.Count = Count;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
         this.Fps = Fps;
         this.Height = Height;
         this.PixelFormat = PixelFormat;
@@ -16502,6 +16579,84 @@ public sealed class Matrix4TransposeOptions
     public Matrix4TransposeOptions(Matrix4 Value)
     {
         this.Value = Value;
+    }
+}
+
+/// <summary>
+/// A media probe request (`Media.info`).
+/// </summary>
+public sealed class MediaInfoOptions
+{
+    /// <summary>
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    /// </summary>
+    public string FfprobePath { get; set; }
+
+    /// <summary>
+    /// The media file to read.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MediaInfoOptions.
+    /// </summary>
+    public MediaInfoOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MediaInfoOptions with positional values.
+    /// </summary>
+    public MediaInfoOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of MediaInfoOptions with positional values.
+    /// </summary>
+    public MediaInfoOptions(string Path, string FfprobePath)
+    {
+        this.Path = Path;
+        this.FfprobePath = FfprobePath;
+    }
+}
+
+/// <summary>
+/// A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
+/// media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+/// </summary>
+public sealed class MediaSetToolsOptions
+{
+    /// <summary>
+    /// The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+    /// </summary>
+    public string Ffmpeg { get; set; }
+
+    /// <summary>
+    /// The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+    /// </summary>
+    public string Ffprobe { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MediaSetToolsOptions.
+    /// </summary>
+    public MediaSetToolsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MediaSetToolsOptions with positional values.
+    /// </summary>
+    public MediaSetToolsOptions(string Ffmpeg)
+    {
+        this.Ffmpeg = Ffmpeg;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of MediaSetToolsOptions with positional values.
+    /// </summary>
+    public MediaSetToolsOptions(string Ffmpeg, string Ffprobe)
+    {
+        this.Ffmpeg = Ffmpeg;
+        this.Ffprobe = Ffprobe;
     }
 }
 
@@ -27507,12 +27662,31 @@ public sealed class StartTriggerGroupOptions
 public sealed class StoryboardVideoOptions
 {
     /// <summary>
+    /// The audio bitrate in kbit/s (unset: the encoder's default).
+    /// </summary>
+    public int? AudioBitrate { get; set; }
+
+    /// <summary>
+    /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    /// </summary>
+    public AudioCodec? AudioCodec { get; set; }
+
+    /// <summary>
     /// An optional audio track to mux.
     /// </summary>
     public string AudioPath { get; set; }
 
     /// <summary>
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+    /// The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+    /// `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+    /// HEVC, VP8, VP9, AV1 or ProRes).
+    /// </summary>
+    public VideoCodec? Codec { get; set; }
+
+    /// <summary>
+    /// The constant-rate-factor quality (`0`-`51`; lower is better). In the
+    /// browser it is the encoder's quantizer.
     /// </summary>
     public int? Crf { get; set; }
 
@@ -27520,6 +27694,17 @@ public sealed class StoryboardVideoOptions
     /// The end time in seconds (defaults to the storyboard's duration).
     /// </summary>
     public double? End { get; set; }
+
+    /// <summary>
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    /// </summary>
+    public string FfmpegPath { get; set; }
+
+    /// <summary>
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    /// `ffmpeg`, then `PATH`).
+    /// </summary>
+    public string FfprobePath { get; set; }
 
     /// <summary>
     /// The frame rate (default `60`).
@@ -27540,6 +27725,11 @@ public sealed class StoryboardVideoOptions
     /// The output pixel format (default `yuv420p`).
     /// </summary>
     public PixelFormat? PixelFormat { get; set; }
+
+    /// <summary>
+    /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    /// </summary>
+    public VideoPreset? Preset { get; set; }
 
     /// <summary>
     /// The storyboard playfield width (default `640`).
@@ -27567,6 +27757,11 @@ public sealed class StoryboardVideoOptions
     public string Text { get; set; }
 
     /// <summary>
+    /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    /// </summary>
+    public int? VideoBitrate { get; set; }
+
+    /// <summary>
     /// The output width in pixels.
     /// </summary>
     public int Width { get; set; }
@@ -27591,41 +27786,92 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
     }
@@ -27633,32 +27879,81 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.Fps = Fps;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.Fps = Fps;
         this.PixelFormat = PixelFormat;
     }
@@ -27666,36 +27961,71 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.Fps = Fps;
         this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
         this.ResolutionX = ResolutionX;
     }
 
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.Fps = Fps;
         this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
     }
@@ -27703,21 +28033,54 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY, double? Start)
     {
         this.Text = Text;
         this.ResourceDir = ResourceDir;
         this.Output = Output;
         this.Width = Width;
         this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
         this.AudioPath = AudioPath;
+        this.Codec = Codec;
         this.Crf = Crf;
         this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
         this.Fps = Fps;
         this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
         this.ResolutionX = ResolutionX;
         this.ResolutionY = ResolutionY;
         this.Start = Start;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of StoryboardVideoOptions with positional values.
+    /// </summary>
+    public StoryboardVideoOptions(string Text, string ResourceDir, string Output, int Width, int Height, int? AudioBitrate, AudioCodec? AudioCodec, string AudioPath, VideoCodec? Codec, int? Crf, double? End, string FfmpegPath, string FfprobePath, double? Fps, PixelFormat? PixelFormat, VideoPreset? Preset, double? ResolutionX, double? ResolutionY, double? Start, int? VideoBitrate)
+    {
+        this.Text = Text;
+        this.ResourceDir = ResourceDir;
+        this.Output = Output;
+        this.Width = Width;
+        this.Height = Height;
+        this.AudioBitrate = AudioBitrate;
+        this.AudioCodec = AudioCodec;
+        this.AudioPath = AudioPath;
+        this.Codec = Codec;
+        this.Crf = Crf;
+        this.End = End;
+        this.FfmpegPath = FfmpegPath;
+        this.FfprobePath = FfprobePath;
+        this.Fps = Fps;
+        this.PixelFormat = PixelFormat;
+        this.Preset = Preset;
+        this.ResolutionX = ResolutionX;
+        this.ResolutionY = ResolutionY;
+        this.Start = Start;
+        this.VideoBitrate = VideoBitrate;
     }
 }
 

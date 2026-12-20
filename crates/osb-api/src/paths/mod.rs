@@ -91,7 +91,7 @@ use crate::math_ops::{
 };
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    StoryboardVideoRequest,
+    MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools, StoryboardVideoRequest,
 };
 use crate::model::{
     AnimationInfo, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult,

@@ -913,7 +913,9 @@ name = "osb-wasm"
 version = "0.16.2"
 dependencies = [
  "osb-core",
+ "osb-media",
  "osb-native",
+ "serde_json",
  "wasm-bindgen",
 ]
 

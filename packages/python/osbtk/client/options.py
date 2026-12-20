@@ -15,6 +15,7 @@ from osbtk.models.project.archive_entry import ArchiveEntry
 from osbtk.models.project.asset_copy_entry import AssetCopyEntry
 from osbtk.models.project.asset_manifest_entry import AssetManifestEntry
 from osbtk.models.project.asset_source import AssetSource
+from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.scene.bake_options import BakeOptions
 from osbtk.models.interop.bake_plan_options import BakePlanOptions
 from osbtk.models.beatmap.beatmap import Beatmap
@@ -131,6 +132,7 @@ from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from osbtk.models.media.video_codec import VideoCodec
+from osbtk.models.media.video_preset import VideoPreset
 from osbtk.models.scene.world_space import WorldSpace
 
 @dataclass
@@ -1532,6 +1534,11 @@ class EncodeVideoOptions:
     codec: Optional[VideoCodec] = None
     # The constant-rate-factor quality (`0`-`51`; lower is better).
     crf: Optional[int] = None
+    # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    ffmpegPath: Optional[str] = None
+    # The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    # `ffmpeg`, then `PATH`).
+    ffprobePath: Optional[str] = None
     # The output pixel format (default `yuv420p`).
     pixelFormat: Optional[PixelFormat] = None
 
@@ -1564,6 +1571,8 @@ class ExtractAudioOptions:
     input: str
     # The output audio path (its extension selects the format).
     output: str
+    # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    ffmpegPath: Optional[str] = None
 
 @dataclass
 class ExtractFramesOptions:
@@ -1576,6 +1585,8 @@ class ExtractFramesOptions:
     count: Optional[int] = None
     # The end time in seconds (exclusive).
     end: Optional[float] = None
+    # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    ffmpegPath: Optional[str] = None
     # The sampling rate (frames per second); defaults to the source rate.
     fps: Optional[float] = None
     # Scale frames to this height.
@@ -3228,6 +3239,24 @@ class Matrix4TransposeOptions:
     """Transpose a 4x4 matrix."""
     # The matrix to transpose.
     value: Matrix4
+
+@dataclass
+class MediaInfoOptions:
+    """A media probe request (`Media.info`)."""
+    # The media file to read.
+    path: str
+    # The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    # `ffmpeg`, then `PATH`).
+    ffprobePath: Optional[str] = None
+
+@dataclass
+class MediaSetToolsOptions:
+    """A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later
+media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins)."""
+    # The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+    ffmpeg: Optional[str] = None
+    # The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+    ffprobe: Optional[str] = None
 
 @dataclass
 class Mesh2dConfigureOptions:
@@ -5198,22 +5227,41 @@ class StoryboardVideoOptions:
     width: int
     # The output height in pixels.
     height: int
+    # The audio bitrate in kbit/s (unset: the encoder's default).
+    audioBitrate: Optional[int] = None
+    # The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    audioCodec: Optional[AudioCodec] = None
     # An optional audio track to mux.
     audioPath: Optional[str] = None
-    # The constant-rate-factor quality (`0`-`51`; lower is better).
+    # The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`.
+    # The container follows the output's extension (`.mp4`, `.mov`, `.webm`,
+    # `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264,
+    # HEVC, VP8, VP9, AV1 or ProRes).
+    codec: Optional[VideoCodec] = None
+    # The constant-rate-factor quality (`0`-`51`; lower is better). In the
+    # browser it is the encoder's quantizer.
     crf: Optional[int] = None
     # The end time in seconds (defaults to the storyboard's duration).
     end: Optional[float] = None
+    # The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    ffmpegPath: Optional[str] = None
+    # The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+    # `ffmpeg`, then `PATH`).
+    ffprobePath: Optional[str] = None
     # The frame rate (default `60`).
     fps: Optional[float] = None
     # The output pixel format (default `yuv420p`).
     pixelFormat: Optional[PixelFormat] = None
+    # The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    preset: Optional[VideoPreset] = None
     # The storyboard playfield width (default `640`).
     resolutionX: Optional[float] = None
     # The storyboard playfield height (default `480`).
     resolutionY: Optional[float] = None
     # The start time in seconds.
     start: Optional[float] = None
+    # The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    videoBitrate: Optional[int] = None
 
 @dataclass
 class StrokeOptions:

@@ -35,13 +35,13 @@ public:
     /// Encode an image sequence into a video file and return its media metadata.
     static Json encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf, EncodeVideoOptions positional_options);
 
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     static Json export_storyboard_video(const StoryboardVideoOptions& options);
 
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     static Json export_storyboard_video(std::string text, std::string resource_dir, std::string output, int width, int height);
 
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     static Json export_storyboard_video(std::string text, std::string resource_dir, std::string output, int width, int height, StoryboardVideoOptions positional_options);
 
     /// Extract the audio track from a media file to the requested output path.
@@ -49,6 +49,9 @@ public:
 
     /// Extract the audio track from a media file to the requested output path.
     static void extract_audio(std::string input, std::string output);
+
+    /// Extract the audio track from a media file to the requested output path.
+    static void extract_audio(std::string input, std::string output, ExtractAudioOptions positional_options);
 
     /// Extract image frames from a video file and return the frame count.
     static Json extract_frames(const ExtractFramesOptions& options);
@@ -59,11 +62,32 @@ public:
     /// Extract image frames from a video file and return the frame count.
     static Json extract_frames(std::string input, std::string output_dir, ExtractFramesOptions positional_options);
 
-    /// Read a media file's container, stream and duration metadata.
-    static Json info(const PathOptions& options);
+    /// Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+    static Json find_tools();
 
-    /// Read a media file's container, stream and duration metadata.
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    static Json info(const MediaInfoOptions& options);
+
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json info(T&& value);
+
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    static Json info(std::string path, MediaInfoOptions positional_options);
+
+    /// Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+    static Json reset_tools();
+
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    static Json set_tools(const MediaSetToolsOptions& options);
+
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json set_tools(T&& value);
+
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    static Json set_tools(std::optional<std::string> ffmpeg, MediaSetToolsOptions positional_options);
+
+    /// Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+    static Json tools();
 
 protected:
     /// The shared stateless native bridge configuration.

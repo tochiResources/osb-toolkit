@@ -8,6 +8,10 @@ import java.util.Map;
  */
 public final class ExtractAudioOptions {
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    public final String ffmpegPath;
+    /**
      * The input media path.
      */
     public final String input;
@@ -17,6 +21,7 @@ public final class ExtractAudioOptions {
     public final String output;
 
     private ExtractAudioOptions(Builder builder) {
+        this.ffmpegPath = builder.ffmpegPath;
         this.input = builder.input;
         this.output = builder.output;
     }
@@ -27,6 +32,18 @@ public final class ExtractAudioOptions {
     public ExtractAudioOptions(String input, String output) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(output, "output");
+        this.ffmpegPath = null;
+        this.input = input;
+        this.output = output;
+    }
+
+    /**
+     * Creates options for `ExtractAudioOptions` with positional values.
+     */
+    public ExtractAudioOptions(String input, String output, String ffmpegPath) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(output, "output");
+        this.ffmpegPath = ffmpegPath;
         this.input = input;
         this.output = output;
     }
@@ -44,8 +61,17 @@ public final class ExtractAudioOptions {
      * Builder for {@link ExtractAudioOptions}.
      */
     public static final class Builder {
+        private String ffmpegPath;
         private String input;
         private String output;
+
+        /**
+         * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+         */
+        public Builder ffmpegPath(String value) {
+            this.ffmpegPath = value;
+            return this;
+        }
 
         /**
          * The input media path.

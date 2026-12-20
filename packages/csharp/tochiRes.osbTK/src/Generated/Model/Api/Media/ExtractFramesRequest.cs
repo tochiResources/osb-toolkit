@@ -51,6 +51,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="count">The maximum number of frames to extract..</param>
         /// <param name="end">The end time in seconds (exclusive)..</param>
+        /// <param name="ffmpegPath">The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;)..</param>
         /// <param name="fps">The sampling rate (frames per second); defaults to the source rate..</param>
         /// <param name="height">Scale frames to this height..</param>
         /// <param name="input">The input media path. (required).</param>
@@ -58,7 +59,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="pixelFormat">The output pixel format (default &#x60;png&#x60; for frames)..</param>
         /// <param name="start">The start time in seconds..</param>
         /// <param name="width">Scale frames to this width..</param>
-        public ExtractFramesRequest(int? count = default, double? end = default, double? fps = default, int? height = default, string input = default, string outputDir = default, PixelFormat? pixelFormat = default, double? start = default, int? width = default)
+        public ExtractFramesRequest(int? count = default, double? end = default, string ffmpegPath = default, double? fps = default, int? height = default, string input = default, string outputDir = default, PixelFormat? pixelFormat = default, double? start = default, int? width = default)
         {
             // to ensure "input" is required (not null)
             if (input == null)
@@ -74,6 +75,7 @@ namespace tochiRes.osbTK.Model
             this.OutputDir = outputDir;
             this.Count = count;
             this.End = end;
+            this.FfmpegPath = ffmpegPath;
             this.Fps = fps;
             this.Height = height;
             this.PixelFormat = pixelFormat;
@@ -105,6 +107,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The end time in seconds (exclusive).</value>
         [DataMember(Name = "end", EmitDefaultValue = true)]
         public double? End { get; set; }
+
+        /// <summary>
+        /// The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+        /// </summary>
+        /// <value>The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).</value>
+        [DataMember(Name = "ffmpegPath", EmitDefaultValue = true)]
+        public string FfmpegPath { get; set; }
 
         /// <summary>
         /// The sampling rate (frames per second); defaults to the source rate.
@@ -158,6 +167,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class ExtractFramesRequest {\n");
             sb.Append("  Count: ").Append(Count).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
+            sb.Append("  FfmpegPath: ").Append(FfmpegPath).Append("\n");
             sb.Append("  Fps: ").Append(Fps).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Input: ").Append(Input).Append("\n");

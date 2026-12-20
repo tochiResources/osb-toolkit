@@ -63,6 +63,11 @@ public class ExtractFramesRequest {
   @javax.annotation.Nullable
   private Double end;
 
+  public static final String SERIALIZED_NAME_FFMPEG_PATH = "ffmpegPath";
+  @SerializedName(SERIALIZED_NAME_FFMPEG_PATH)
+  @javax.annotation.Nullable
+  private String ffmpegPath;
+
   public static final String SERIALIZED_NAME_FPS = "fps";
   @SerializedName(SERIALIZED_NAME_FPS)
   @javax.annotation.Nullable
@@ -148,6 +153,25 @@ public class ExtractFramesRequest {
 
   public void setEnd(@javax.annotation.Nullable Double end) {
     this.end = end;
+  }
+
+
+  public ExtractFramesRequest ffmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
+    return this;
+  }
+
+  /**
+   * The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+   * @return ffmpegPath
+   */
+  @javax.annotation.Nullable
+  public String getFfmpegPath() {
+    return ffmpegPath;
+  }
+
+  public void setFfmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
   }
 
 
@@ -298,6 +322,7 @@ public class ExtractFramesRequest {
     ExtractFramesRequest extractFramesRequest = (ExtractFramesRequest) o;
     return Objects.equals(this.count, extractFramesRequest.count) &&
         Objects.equals(this.end, extractFramesRequest.end) &&
+        Objects.equals(this.ffmpegPath, extractFramesRequest.ffmpegPath) &&
         Objects.equals(this.fps, extractFramesRequest.fps) &&
         Objects.equals(this.height, extractFramesRequest.height) &&
         Objects.equals(this.input, extractFramesRequest.input) &&
@@ -313,7 +338,7 @@ public class ExtractFramesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(count, end, fps, height, input, outputDir, pixelFormat, start, width);
+    return Objects.hash(count, end, ffmpegPath, fps, height, input, outputDir, pixelFormat, start, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -329,6 +354,7 @@ public class ExtractFramesRequest {
     sb.append("class ExtractFramesRequest {\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
+    sb.append("    ffmpegPath: ").append(toIndentedString(ffmpegPath)).append("\n");
     sb.append("    fps: ").append(toIndentedString(fps)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
@@ -354,7 +380,7 @@ public class ExtractFramesRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("count", "end", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("count", "end", "ffmpegPath", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("input", "outputDir"));
@@ -388,6 +414,9 @@ public class ExtractFramesRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("ffmpegPath") != null && !jsonObj.get("ffmpegPath").isJsonNull()) && !jsonObj.get("ffmpegPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffmpegPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffmpegPath").toString()));
+      }
       if (!jsonObj.get("input").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `input` to be a primitive type in the JSON string but got `%s`", jsonObj.get("input").toString()));
       }

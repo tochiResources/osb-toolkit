@@ -70,11 +70,17 @@ inline Json MediaBase::export_storyboard_video(std::string text, std::string res
 }
 
 inline void MediaBase::extract_audio(const ExtractAudioOptions& options) {
-    impl().extract_audio(options.input, options.output);
+    detail::call(configuration(), "Media.extractAudio", request_json(options));
 }
 
 inline void MediaBase::extract_audio(std::string input, std::string output) {
     ExtractAudioOptions positional_options;
+    positional_options.input = input;
+    positional_options.output = output;
+    MediaBase::extract_audio(positional_options);
+}
+
+inline void MediaBase::extract_audio(std::string input, std::string output, ExtractAudioOptions positional_options) {
     positional_options.input = input;
     positional_options.output = output;
     MediaBase::extract_audio(positional_options);
@@ -97,14 +103,46 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     return MediaBase::extract_frames(positional_options);
 }
 
-inline Json MediaBase::info(const PathOptions& options) {
-    return impl().info(options.path);
+inline Json MediaBase::find_tools() {
+    return detail::call(configuration(), "Media.findTools", "{}");
+}
+
+inline Json MediaBase::info(const MediaInfoOptions& options) {
+    return detail::call(configuration(), "Media.info", request_json(options));
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json MediaBase::info(T&& value) {
-    PathOptions positional_options;
+    MediaInfoOptions positional_options;
     positional_options.path = std::forward<T>(value);
     return MediaBase::info(positional_options);
+}
+
+inline Json MediaBase::info(std::string path, MediaInfoOptions positional_options) {
+    positional_options.path = path;
+    return MediaBase::info(positional_options);
+}
+
+inline Json MediaBase::reset_tools() {
+    return detail::call(configuration(), "Media.resetTools", "{}");
+}
+
+inline Json MediaBase::set_tools(const MediaSetToolsOptions& options) {
+    return detail::call(configuration(), "Media.setTools", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json MediaBase::set_tools(T&& value) {
+    MediaSetToolsOptions positional_options;
+    positional_options.ffmpeg = std::forward<T>(value);
+    return MediaBase::set_tools(positional_options);
+}
+
+inline Json MediaBase::set_tools(std::optional<std::string> ffmpeg, MediaSetToolsOptions positional_options) {
+    positional_options.ffmpeg = ffmpeg;
+    return MediaBase::set_tools(positional_options);
+}
+
+inline Json MediaBase::tools() {
+    return detail::call(configuration(), "Media.tools", "{}");
 }
 
 } // namespace osbtk::osb_client::detail

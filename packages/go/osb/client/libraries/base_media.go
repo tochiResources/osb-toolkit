@@ -29,13 +29,19 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
 	}
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
+	}
+	if options.FfprobePath != nil {
+		body.SetFfprobePath(*options.FfprobePath)
+	}
 	if options.PixelFormat != nil {
 		body.SetPixelFormat(*options.PixelFormat)
 	}
 	return c.api().EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboardVideo: Render storyboard text or a model into a video file and return its media metadata.
+// ExportStoryboardVideo: Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -43,8 +49,17 @@ func (c mediaBase) EncodeVideo(ctx context.Context, options osbClient.EncodeVide
 // returns: The exported video's metadata
 func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osb.MediaInfo, *http.Response, error) {
 	body := osb.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
+	if options.AudioBitrate != nil {
+		body.SetAudioBitrate(*options.AudioBitrate)
+	}
+	if options.AudioCodec != nil {
+		body.SetAudioCodec(*options.AudioCodec)
+	}
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
+	}
+	if options.Codec != nil {
+		body.SetCodec(*options.Codec)
 	}
 	if options.Crf != nil {
 		body.SetCrf(*options.Crf)
@@ -52,11 +67,20 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.End != nil {
 		body.SetEnd(*options.End)
 	}
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
+	}
+	if options.FfprobePath != nil {
+		body.SetFfprobePath(*options.FfprobePath)
+	}
 	if options.Fps != nil {
 		body.SetFps(*options.Fps)
 	}
 	if options.PixelFormat != nil {
 		body.SetPixelFormat(*options.PixelFormat)
+	}
+	if options.Preset != nil {
+		body.SetPreset(*options.Preset)
 	}
 	if options.ResolutionX != nil {
 		body.SetResolutionX(*options.ResolutionX)
@@ -66,6 +90,9 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	}
 	if options.Start != nil {
 		body.SetStart(*options.Start)
+	}
+	if options.VideoBitrate != nil {
+		body.SetVideoBitrate(*options.VideoBitrate)
 	}
 	return c.api().ExportStoryboardVideo(ctx).StoryboardVideoRequest(*body).Execute()
 }
@@ -78,6 +105,9 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 // returns: The audio track was extracted to the requested output path
 func (c mediaBase) ExtractAudio(ctx context.Context, options osbClient.ExtractAudioOptions) (*http.Response, error) {
 	body := osb.NewExtractAudioRequest(options.Input, options.Output)
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
+	}
 	_, resp, err := c.api().ExtractAudio(ctx).ExtractAudioRequest(*body).Execute()
 	return resp, err
 }
@@ -95,6 +125,9 @@ func (c mediaBase) ExtractFrames(ctx context.Context, options osbClient.ExtractF
 	}
 	if options.End != nil {
 		body.SetEnd(*options.End)
+	}
+	if options.FfmpegPath != nil {
+		body.SetFfmpegPath(*options.FfmpegPath)
 	}
 	if options.Fps != nil {
 		body.SetFps(*options.Fps)
@@ -114,13 +147,60 @@ func (c mediaBase) ExtractFrames(ctx context.Context, options osbClient.ExtractF
 	return c.api().ExtractFrames(ctx).ExtractFramesRequest(*body).Execute()
 }
 
-// Info: Read a media file's container, stream and duration metadata.
+// FindTools: Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
 //
 // ctx: The request context.
-// options: A request carrying a single file path.
+//
+// returns: The executables found
+func (c mediaBase) FindTools(ctx context.Context) (*osb.ResolvedMediaTools, *http.Response, error) {
+	return c.api().FindTools(ctx).Execute()
+}
+
+// Info: Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+//
+// ctx: The request context.
+// options: A media probe request (`Media.info`).
 //
 // returns: The media metadata
-func (c mediaBase) Info(ctx context.Context, options osbClient.PathOptions) (*osb.MediaInfo, *http.Response, error) {
-	body := osb.NewPathRequest(options.Path)
-	return c.api().Info(ctx).PathRequest(*body).Execute()
+func (c mediaBase) Info(ctx context.Context, options osbClient.MediaInfoOptions) (*osb.MediaInfo, *http.Response, error) {
+	body := osb.NewMediaInfoRequest(options.Path)
+	if options.FfprobePath != nil {
+		body.SetFfprobePath(*options.FfprobePath)
+	}
+	return c.api().Info(ctx).MediaInfoRequest(*body).Execute()
+}
+
+// ResetTools: Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+//
+// ctx: The request context.
+//
+// returns: The executables now set (none)
+func (c mediaBase) ResetTools(ctx context.Context) (*osb.MediaTools, *http.Response, error) {
+	return c.api().ResetTools(ctx).Execute()
+}
+
+// SetTools: Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+//
+// ctx: The request context.
+// options: A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+//
+// returns: The executables now set
+func (c mediaBase) SetTools(ctx context.Context, options osbClient.MediaSetToolsOptions) (*osb.MediaTools, *http.Response, error) {
+	body := osb.NewMediaSetToolsRequest()
+	if options.Ffmpeg != nil {
+		body.SetFfmpeg(*options.Ffmpeg)
+	}
+	if options.Ffprobe != nil {
+		body.SetFfprobe(*options.Ffprobe)
+	}
+	return c.api().SetTools(ctx).MediaSetToolsRequest(*body).Execute()
+}
+
+// Tools: Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+//
+// ctx: The request context.
+//
+// returns: The executables set for the process
+func (c mediaBase) Tools(ctx context.Context) (*osb.MediaTools, *http.Response, error) {
+	return c.api().Tools(ctx).Execute()
 }

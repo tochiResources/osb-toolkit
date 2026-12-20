@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,9 +30,10 @@ class ExtractAudioRequest(BaseModel):
     """
     An audio-extraction request (media -> audio file).
     """ # noqa: E501
+    ffmpeg_path: Optional[StrictStr] = Field(default=None, description="The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).", alias="ffmpegPath")
     input: StrictStr = Field(description="The input media path.")
     output: StrictStr = Field(description="The output audio path (its extension selects the format).")
-    __properties: ClassVar[List[str]] = ["input", "output"]
+    __properties: ClassVar[List[str]] = ["ffmpegPath", "input", "output"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +87,11 @@ class ExtractAudioRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if ffmpeg_path (nullable) is None
+        # and model_fields_set contains the field
+        if self.ffmpeg_path is None and "ffmpeg_path" in self.model_fields_set:
+            _dict['ffmpegPath'] = None
+
         return _dict
 
     @classmethod
@@ -98,6 +104,7 @@ class ExtractAudioRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "ffmpegPath": obj.get("ffmpegPath"),
             "input": obj.get("input"),
             "output": obj.get("output")
         })

@@ -10,6 +10,8 @@ _EXPORTS = {
     "FrameIndexResult": "frame_index_result",
     "FrameResult": "frame_result",
     "LodSampleResult": "lod_sample_result",
+    "MediaInfoRequest": "media_info_request",
+    "MediaSetToolsRequest": "media_set_tools_request",
     "StoryboardVideoRequest": "storyboard_video_request",
 }
 

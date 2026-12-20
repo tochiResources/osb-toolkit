@@ -15,7 +15,7 @@ export class Media {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
      */
     static exportStoryboardVideo(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'Media.exportStoryboardVideo' });
@@ -36,9 +36,37 @@ export class Media {
     }
 
     /**
-     * Read a media file's container, stream and duration metadata.
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     */
+    static findTools(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.findTools' });
+    }
+
+    /**
+     * Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
      */
     static info(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'Media.info' });
+    }
+
+    /**
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     */
+    static resetTools(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.resetTools' });
+    }
+
+    /**
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     */
+    static setTools(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.setTools' });
+    }
+
+    /**
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     */
+    static tools(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'Media.tools' });
     }
 }

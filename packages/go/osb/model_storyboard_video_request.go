@@ -21,12 +21,22 @@ var _ MappedNullable = &StoryboardVideoRequest{}
 
 // StoryboardVideoRequest A storyboard-to-video export request.
 type StoryboardVideoRequest struct {
+	// The audio bitrate in kbit/s (unset: the encoder's default).
+	AudioBitrate NullableInt32 `json:"audioBitrate,omitempty"`
+	// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+	AudioCodec NullableAudioCodec `json:"audioCodec,omitempty"`
 	// An optional audio track to mux.
 	AudioPath NullableString `json:"audioPath,omitempty"`
-	// The constant-rate-factor quality (`0`-`51`; lower is better).
+	// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+	Codec NullableVideoCodec `json:"codec,omitempty"`
+	// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
 	Crf NullableInt32 `json:"crf,omitempty"`
 	// The end time in seconds (defaults to the storyboard's duration).
 	End NullableFloat64 `json:"end,omitempty"`
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
+	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+	FfprobePath NullableString `json:"ffprobePath,omitempty"`
 	// The frame rate (default `60`).
 	Fps NullableFloat64 `json:"fps,omitempty"`
 	// The output height in pixels.
@@ -35,6 +45,8 @@ type StoryboardVideoRequest struct {
 	Output string `json:"output"`
 	// The output pixel format (default `yuv420p`).
 	PixelFormat NullablePixelFormat `json:"pixelFormat,omitempty"`
+	// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+	Preset NullableVideoPreset `json:"preset,omitempty"`
 	// The storyboard playfield width (default `640`).
 	ResolutionX NullableFloat64 `json:"resolutionX,omitempty"`
 	// The storyboard playfield height (default `480`).
@@ -45,6 +57,8 @@ type StoryboardVideoRequest struct {
 	Start NullableFloat64 `json:"start,omitempty"`
 	// The `.osb` storyboard text.
 	Text string `json:"text"`
+	// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+	VideoBitrate NullableInt32 `json:"videoBitrate,omitempty"`
 	// The output width in pixels.
 	Width int32 `json:"width"`
 }
@@ -71,6 +85,92 @@ func NewStoryboardVideoRequest(height int32, output string, resourceDir string, 
 func NewStoryboardVideoRequestWithDefaults() *StoryboardVideoRequest {
 	this := StoryboardVideoRequest{}
 	return &this
+}
+
+// GetAudioBitrate returns the AudioBitrate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetAudioBitrate() int32 {
+	if o == nil || IsNil(o.AudioBitrate.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.AudioBitrate.Get()
+}
+
+// GetAudioBitrateOk returns a tuple with the AudioBitrate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetAudioBitrateOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AudioBitrate.Get(), o.AudioBitrate.IsSet()
+}
+
+// HasAudioBitrate returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasAudioBitrate() bool {
+	if o != nil && o.AudioBitrate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAudioBitrate gets a reference to the given NullableInt32 and assigns it to the AudioBitrate field.
+func (o *StoryboardVideoRequest) SetAudioBitrate(v int32) {
+	o.AudioBitrate.Set(&v)
+}
+
+// SetAudioBitrateNil sets the value for AudioBitrate to be an explicit nil
+func (o *StoryboardVideoRequest) SetAudioBitrateNil() {
+	o.AudioBitrate.Set(nil)
+}
+
+// UnsetAudioBitrate ensures that no value is present for AudioBitrate, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetAudioBitrate() {
+	o.AudioBitrate.Unset()
+}
+
+// GetAudioCodec returns the AudioCodec field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetAudioCodec() AudioCodec {
+	if o == nil || IsNil(o.AudioCodec.Get()) {
+		var ret AudioCodec
+		return ret
+	}
+	return *o.AudioCodec.Get()
+}
+
+// GetAudioCodecOk returns a tuple with the AudioCodec field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetAudioCodecOk() (*AudioCodec, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AudioCodec.Get(), o.AudioCodec.IsSet()
+}
+
+// HasAudioCodec returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasAudioCodec() bool {
+	if o != nil && o.AudioCodec.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAudioCodec gets a reference to the given NullableAudioCodec and assigns it to the AudioCodec field.
+func (o *StoryboardVideoRequest) SetAudioCodec(v AudioCodec) {
+	o.AudioCodec.Set(&v)
+}
+
+// SetAudioCodecNil sets the value for AudioCodec to be an explicit nil
+func (o *StoryboardVideoRequest) SetAudioCodecNil() {
+	o.AudioCodec.Set(nil)
+}
+
+// UnsetAudioCodec ensures that no value is present for AudioCodec, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetAudioCodec() {
+	o.AudioCodec.Unset()
 }
 
 // GetAudioPath returns the AudioPath field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -114,6 +214,49 @@ func (o *StoryboardVideoRequest) SetAudioPathNil() {
 // UnsetAudioPath ensures that no value is present for AudioPath, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetAudioPath() {
 	o.AudioPath.Unset()
+}
+
+// GetCodec returns the Codec field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetCodec() VideoCodec {
+	if o == nil || IsNil(o.Codec.Get()) {
+		var ret VideoCodec
+		return ret
+	}
+	return *o.Codec.Get()
+}
+
+// GetCodecOk returns a tuple with the Codec field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetCodecOk() (*VideoCodec, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Codec.Get(), o.Codec.IsSet()
+}
+
+// HasCodec returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasCodec() bool {
+	if o != nil && o.Codec.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCodec gets a reference to the given NullableVideoCodec and assigns it to the Codec field.
+func (o *StoryboardVideoRequest) SetCodec(v VideoCodec) {
+	o.Codec.Set(&v)
+}
+
+// SetCodecNil sets the value for Codec to be an explicit nil
+func (o *StoryboardVideoRequest) SetCodecNil() {
+	o.Codec.Set(nil)
+}
+
+// UnsetCodec ensures that no value is present for Codec, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetCodec() {
+	o.Codec.Unset()
 }
 
 // GetCrf returns the Crf field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -200,6 +343,92 @@ func (o *StoryboardVideoRequest) SetEndNil() {
 // UnsetEnd ensures that no value is present for End, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetEnd() {
 	o.End.Unset()
+}
+
+// GetFfmpegPath returns the FfmpegPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetFfmpegPath() string {
+	if o == nil || IsNil(o.FfmpegPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfmpegPath.Get()
+}
+
+// GetFfmpegPathOk returns a tuple with the FfmpegPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetFfmpegPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfmpegPath.Get(), o.FfmpegPath.IsSet()
+}
+
+// HasFfmpegPath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasFfmpegPath() bool {
+	if o != nil && o.FfmpegPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfmpegPath gets a reference to the given NullableString and assigns it to the FfmpegPath field.
+func (o *StoryboardVideoRequest) SetFfmpegPath(v string) {
+	o.FfmpegPath.Set(&v)
+}
+
+// SetFfmpegPathNil sets the value for FfmpegPath to be an explicit nil
+func (o *StoryboardVideoRequest) SetFfmpegPathNil() {
+	o.FfmpegPath.Set(nil)
+}
+
+// UnsetFfmpegPath ensures that no value is present for FfmpegPath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetFfmpegPath() {
+	o.FfmpegPath.Unset()
+}
+
+// GetFfprobePath returns the FfprobePath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetFfprobePath() string {
+	if o == nil || IsNil(o.FfprobePath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfprobePath.Get()
+}
+
+// GetFfprobePathOk returns a tuple with the FfprobePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetFfprobePathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfprobePath.Get(), o.FfprobePath.IsSet()
+}
+
+// HasFfprobePath returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasFfprobePath() bool {
+	if o != nil && o.FfprobePath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfprobePath gets a reference to the given NullableString and assigns it to the FfprobePath field.
+func (o *StoryboardVideoRequest) SetFfprobePath(v string) {
+	o.FfprobePath.Set(&v)
+}
+
+// SetFfprobePathNil sets the value for FfprobePath to be an explicit nil
+func (o *StoryboardVideoRequest) SetFfprobePathNil() {
+	o.FfprobePath.Set(nil)
+}
+
+// UnsetFfprobePath ensures that no value is present for FfprobePath, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetFfprobePath() {
+	o.FfprobePath.Unset()
 }
 
 // GetFps returns the Fps field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -334,6 +563,49 @@ func (o *StoryboardVideoRequest) SetPixelFormatNil() {
 // UnsetPixelFormat ensures that no value is present for PixelFormat, not even an explicit nil
 func (o *StoryboardVideoRequest) UnsetPixelFormat() {
 	o.PixelFormat.Unset()
+}
+
+// GetPreset returns the Preset field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetPreset() VideoPreset {
+	if o == nil || IsNil(o.Preset.Get()) {
+		var ret VideoPreset
+		return ret
+	}
+	return *o.Preset.Get()
+}
+
+// GetPresetOk returns a tuple with the Preset field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetPresetOk() (*VideoPreset, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Preset.Get(), o.Preset.IsSet()
+}
+
+// HasPreset returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasPreset() bool {
+	if o != nil && o.Preset.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreset gets a reference to the given NullableVideoPreset and assigns it to the Preset field.
+func (o *StoryboardVideoRequest) SetPreset(v VideoPreset) {
+	o.Preset.Set(&v)
+}
+
+// SetPresetNil sets the value for Preset to be an explicit nil
+func (o *StoryboardVideoRequest) SetPresetNil() {
+	o.Preset.Set(nil)
+}
+
+// UnsetPreset ensures that no value is present for Preset, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetPreset() {
+	o.Preset.Unset()
 }
 
 // GetResolutionX returns the ResolutionX field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -513,6 +785,49 @@ func (o *StoryboardVideoRequest) SetText(v string) {
 	o.Text = v
 }
 
+// GetVideoBitrate returns the VideoBitrate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StoryboardVideoRequest) GetVideoBitrate() int32 {
+	if o == nil || IsNil(o.VideoBitrate.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.VideoBitrate.Get()
+}
+
+// GetVideoBitrateOk returns a tuple with the VideoBitrate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StoryboardVideoRequest) GetVideoBitrateOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VideoBitrate.Get(), o.VideoBitrate.IsSet()
+}
+
+// HasVideoBitrate returns a boolean if a field has been set.
+func (o *StoryboardVideoRequest) HasVideoBitrate() bool {
+	if o != nil && o.VideoBitrate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVideoBitrate gets a reference to the given NullableInt32 and assigns it to the VideoBitrate field.
+func (o *StoryboardVideoRequest) SetVideoBitrate(v int32) {
+	o.VideoBitrate.Set(&v)
+}
+
+// SetVideoBitrateNil sets the value for VideoBitrate to be an explicit nil
+func (o *StoryboardVideoRequest) SetVideoBitrateNil() {
+	o.VideoBitrate.Set(nil)
+}
+
+// UnsetVideoBitrate ensures that no value is present for VideoBitrate, not even an explicit nil
+func (o *StoryboardVideoRequest) UnsetVideoBitrate() {
+	o.VideoBitrate.Unset()
+}
+
 // GetWidth returns the Width field value
 func (o *StoryboardVideoRequest) GetWidth() int32 {
 	if o == nil {
@@ -547,14 +862,29 @@ func (o StoryboardVideoRequest) MarshalJSON() ([]byte, error) {
 
 func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AudioBitrate.IsSet() {
+		toSerialize["audioBitrate"] = o.AudioBitrate.Get()
+	}
+	if o.AudioCodec.IsSet() {
+		toSerialize["audioCodec"] = o.AudioCodec.Get()
+	}
 	if o.AudioPath.IsSet() {
 		toSerialize["audioPath"] = o.AudioPath.Get()
+	}
+	if o.Codec.IsSet() {
+		toSerialize["codec"] = o.Codec.Get()
 	}
 	if o.Crf.IsSet() {
 		toSerialize["crf"] = o.Crf.Get()
 	}
 	if o.End.IsSet() {
 		toSerialize["end"] = o.End.Get()
+	}
+	if o.FfmpegPath.IsSet() {
+		toSerialize["ffmpegPath"] = o.FfmpegPath.Get()
+	}
+	if o.FfprobePath.IsSet() {
+		toSerialize["ffprobePath"] = o.FfprobePath.Get()
 	}
 	if o.Fps.IsSet() {
 		toSerialize["fps"] = o.Fps.Get()
@@ -563,6 +893,9 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize["output"] = o.Output
 	if o.PixelFormat.IsSet() {
 		toSerialize["pixelFormat"] = o.PixelFormat.Get()
+	}
+	if o.Preset.IsSet() {
+		toSerialize["preset"] = o.Preset.Get()
 	}
 	if o.ResolutionX.IsSet() {
 		toSerialize["resolutionX"] = o.ResolutionX.Get()
@@ -575,6 +908,9 @@ func (o StoryboardVideoRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["start"] = o.Start.Get()
 	}
 	toSerialize["text"] = o.Text
+	if o.VideoBitrate.IsSet() {
+		toSerialize["videoBitrate"] = o.VideoBitrate.Get()
+	}
 	toSerialize["width"] = o.Width
 	return toSerialize, nil
 }

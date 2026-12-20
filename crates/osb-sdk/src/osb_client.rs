@@ -4603,6 +4603,12 @@ pub struct EncodeVideoOptions {
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<models::PixelFormat>,
@@ -4747,12 +4753,19 @@ pub struct ExtractAudioOptions {
     pub input: String,
     /// The output audio path (its extension selects the format).
     pub output: String,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
 }
 
 impl ExtractAudioOptions {
     /// Creates options with its required fields populated.
     pub fn new(input: String, output: String) -> Self {
-        Self { input, output }
+        Self {
+            input,
+            output,
+            ..Self::default()
+        }
     }
 }
 
@@ -4763,6 +4776,7 @@ impl From<(String, String)> for ExtractAudioOptions {
         Self {
             input: value0,
             output: value1,
+            ..Self::default()
         }
     }
 }
@@ -4781,6 +4795,9 @@ pub struct ExtractFramesOptions {
     /// The end time in seconds (exclusive).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
     /// The sampling rate (frames per second); defaults to the source rate.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
@@ -9745,6 +9762,64 @@ impl From<(models::Matrix4,)> for Matrix4TransposeOptions {
     }
 }
 
+/// A media probe request (`Media.info`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaInfoOptions {
+    /// The media file to read.
+    pub path: String,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
+}
+
+impl MediaInfoOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String) -> Self {
+        Self {
+            path,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for MediaInfoOptions {
+    fn from(value: String) -> Self {
+        Self {
+            path: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for MediaInfoOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MediaSetToolsOptions {
+    /// The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffmpeg: Option<String>,
+    /// The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffprobe: Option<String>,
+}
+
+impl MediaSetToolsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Set a 2D mesh's static configuration and geometry.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -14610,21 +14685,39 @@ pub struct StoryboardVideoOptions {
     pub width: i32,
     /// The output height in pixels.
     pub height: i32,
+    /// The audio bitrate in kbit/s (unset: the encoder's default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_bitrate: Option<i32>,
+    /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_codec: Option<models::AudioCodec>,
     /// An optional audio track to mux.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_path: Option<String>,
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub codec: Option<models::VideoCodec>,
+    /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
     /// The end time in seconds (defaults to the storyboard's duration).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<f64>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffmpeg_path: Option<String>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ffprobe_path: Option<String>,
     /// The frame rate (default `60`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fps: Option<f64>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pixel_format: Option<models::PixelFormat>,
+    /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub preset: Option<models::VideoPreset>,
     /// The storyboard playfield width (default `640`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_x: Option<f64>,
@@ -14634,6 +14727,9 @@ pub struct StoryboardVideoOptions {
     /// The start time in seconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
+    /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub video_bitrate: Option<i32>,
 }
 
 impl StoryboardVideoOptions {
@@ -35881,6 +35977,8 @@ impl Media {
         crate::Client::encode_video(models::EncodeVideoRequest {
             codec: options.codec.map(Some),
             crf: options.crf.map(Some),
+            ffmpeg_path: options.ffmpeg_path.map(Some),
+            ffprobe_path: options.ffprobe_path.map(Some),
             fps: options.fps,
             input_pattern: options.input_pattern,
             output: options.output,
@@ -35888,24 +35986,31 @@ impl Media {
         })
     }
 
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     pub fn export_storyboard_video(
         options: impl Into<StoryboardVideoOptions>,
     ) -> Result<models::MediaInfo, Error> {
         let options: StoryboardVideoOptions = options.into();
         crate::Client::export_storyboard_video(models::StoryboardVideoRequest {
+            audio_bitrate: options.audio_bitrate.map(Some),
+            audio_codec: options.audio_codec.map(Some),
             audio_path: options.audio_path.map(Some),
+            codec: options.codec.map(Some),
             crf: options.crf.map(Some),
             end: options.end.map(Some),
+            ffmpeg_path: options.ffmpeg_path.map(Some),
+            ffprobe_path: options.ffprobe_path.map(Some),
             fps: options.fps.map(Some),
             height: options.height,
             output: options.output,
             pixel_format: options.pixel_format.map(Some),
+            preset: options.preset.map(Some),
             resolution_x: options.resolution_x.map(Some),
             resolution_y: options.resolution_y.map(Some),
             resource_dir: options.resource_dir,
             start: options.start.map(Some),
             text: options.text,
+            video_bitrate: options.video_bitrate.map(Some),
             width: options.width,
         })
     }
@@ -35913,7 +36018,11 @@ impl Media {
     /// Extract the audio track from a media file to the requested output path.
     pub fn extract_audio(options: impl Into<ExtractAudioOptions>) -> Result<(), Error> {
         let options: ExtractAudioOptions = options.into();
-        crate::Client::extract_audio(&options.input, &options.output)
+        crate::Client::extract_audio_request(models::ExtractAudioRequest {
+            ffmpeg_path: options.ffmpeg_path.map(Some),
+            input: options.input,
+            output: options.output,
+        })
     }
 
     /// Extract image frames from a video file and return the frame count.
@@ -35924,6 +36033,7 @@ impl Media {
         crate::Client::extract_frames(models::ExtractFramesRequest {
             count: options.count.map(Some),
             end: options.end.map(Some),
+            ffmpeg_path: options.ffmpeg_path.map(Some),
             fps: options.fps.map(Some),
             height: options.height.map(Some),
             input: options.input,
@@ -35934,10 +36044,43 @@ impl Media {
         })
     }
 
-    /// Read a media file's container, stream and duration metadata.
-    pub fn info(options: impl Into<PathOptions>) -> Result<models::MediaInfo, Error> {
-        let options: PathOptions = options.into();
-        crate::Client::media_info(&options.path)
+    /// Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+    pub fn find_tools() -> Result<models::ResolvedMediaTools, Error> {
+        let request = json!({ "op": "Media.findTools" });
+        crate::client::call::<models::ResolvedMediaTools>(request)
+    }
+
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    pub fn info(options: impl Into<MediaInfoOptions>) -> Result<models::MediaInfo, Error> {
+        let options: MediaInfoOptions = options.into();
+        crate::Client::media_info_request(models::MediaInfoRequest {
+            ffprobe_path: options.ffprobe_path.map(Some),
+            path: options.path,
+        })
+    }
+
+    /// Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+    pub fn reset_tools() -> Result<models::MediaTools, Error> {
+        let request = json!({ "op": "Media.resetTools" });
+        crate::client::call::<models::MediaTools>(request)
+    }
+
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    pub fn set_tools(
+        options: impl Into<MediaSetToolsOptions>,
+    ) -> Result<models::MediaTools, Error> {
+        let options: MediaSetToolsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Media.setTools"));
+        }
+        crate::client::call::<models::MediaTools>(request)
+    }
+
+    /// Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+    pub fn tools() -> Result<models::MediaTools, Error> {
+        let request = json!({ "op": "Media.tools" });
+        crate::client::call::<models::MediaTools>(request)
     }
 }
 

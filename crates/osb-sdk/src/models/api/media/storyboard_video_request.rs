@@ -14,6 +14,22 @@ use serde::{Deserialize, Serialize};
 /// StoryboardVideoRequest : A storyboard-to-video export request.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StoryboardVideoRequest {
+    /// The audio bitrate in kbit/s (unset: the encoder's default).
+    #[serde(
+        rename = "audioBitrate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_bitrate: Option<Option<i32>>,
+    /// The audio codec. Default: `aac`, or `opus` for `.webm` and `.mkv`.
+    #[serde(
+        rename = "audioCodec",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_codec: Option<Option<models::AudioCodec>>,
     /// An optional audio track to mux.
     #[serde(
         rename = "audioPath",
@@ -22,7 +38,15 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub audio_path: Option<Option<String>>,
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    /// The video codec. Default: `libx264` (H.264), or `libvpx-vp9` for `.webm`. The container follows the output's extension (`.mp4`, `.mov`, `.webm`, `.mkv`, ...). In the browser the codec maps to its WebCodecs family (H.264, HEVC, VP8, VP9, AV1 or ProRes).
+    #[serde(
+        rename = "codec",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub codec: Option<Option<models::VideoCodec>>,
+    /// The constant-rate-factor quality (`0`-`51`; lower is better). In the browser it is the encoder's quantizer.
     #[serde(
         rename = "crf",
         default,
@@ -38,6 +62,22 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub end: Option<Option<f64>>,
+    /// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+    #[serde(
+        rename = "ffmpegPath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffmpeg_path: Option<Option<String>>,
+    /// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+    #[serde(
+        rename = "ffprobePath",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub ffprobe_path: Option<Option<String>>,
     /// The frame rate (default `60`).
     #[serde(
         rename = "fps",
@@ -60,6 +100,14 @@ pub struct StoryboardVideoRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub pixel_format: Option<Option<models::PixelFormat>>,
+    /// The encoder speed/size trade-off (ffmpeg `-preset`; native only).
+    #[serde(
+        rename = "preset",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub preset: Option<Option<models::VideoPreset>>,
     /// The storyboard playfield width (default `640`).
     #[serde(
         rename = "resolutionX",
@@ -90,6 +138,14 @@ pub struct StoryboardVideoRequest {
     /// The `.osb` storyboard text.
     #[serde(rename = "text")]
     pub text: String,
+    /// The video bitrate in kbit/s (unset: quality-based, from `crf`).
+    #[serde(
+        rename = "videoBitrate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub video_bitrate: Option<Option<i32>>,
     /// The output width in pixels.
     #[serde(rename = "width")]
     pub width: i32,
@@ -105,18 +161,25 @@ impl StoryboardVideoRequest {
         width: i32,
     ) -> StoryboardVideoRequest {
         StoryboardVideoRequest {
+            audio_bitrate: None,
+            audio_codec: None,
             audio_path: None,
+            codec: None,
             crf: None,
             end: None,
+            ffmpeg_path: None,
+            ffprobe_path: None,
             fps: None,
             height,
             output,
             pixel_format: None,
+            preset: None,
             resolution_x: None,
             resolution_y: None,
             resource_dir,
             start: None,
             text,
+            video_bitrate: None,
             width,
         }
     }

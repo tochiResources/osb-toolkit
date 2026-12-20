@@ -17,6 +17,10 @@ public final class ExtractFramesOptions {
      */
     public final Double end;
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    public final String ffmpegPath;
+    /**
      * The sampling rate (frames per second); defaults to the source rate.
      */
     public final Double fps;
@@ -48,6 +52,7 @@ public final class ExtractFramesOptions {
     private ExtractFramesOptions(Builder builder) {
         this.count = builder.count;
         this.end = builder.end;
+        this.ffmpegPath = builder.ffmpegPath;
         this.fps = builder.fps;
         this.height = builder.height;
         this.input = builder.input;
@@ -65,6 +70,7 @@ public final class ExtractFramesOptions {
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = null;
         this.end = null;
+        this.ffmpegPath = null;
         this.fps = null;
         this.height = null;
         this.input = input;
@@ -82,6 +88,7 @@ public final class ExtractFramesOptions {
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = null;
+        this.ffmpegPath = null;
         this.fps = null;
         this.height = null;
         this.input = input;
@@ -99,6 +106,7 @@ public final class ExtractFramesOptions {
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = null;
         this.fps = null;
         this.height = null;
         this.input = input;
@@ -111,11 +119,30 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = ffmpegPath;
+        this.fps = null;
+        this.height = null;
+        this.input = input;
+        this.outputDir = outputDir;
+        this.pixelFormat = null;
+        this.start = null;
+        this.width = null;
+    }
+
+    /**
+     * Creates options for `ExtractFramesOptions` with positional values.
+     */
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath, Double fps) {
+        java.util.Objects.requireNonNull(input, "input");
+        java.util.Objects.requireNonNull(outputDir, "outputDir");
+        this.count = count;
+        this.end = end;
+        this.ffmpegPath = ffmpegPath;
         this.fps = fps;
         this.height = null;
         this.input = input;
@@ -128,11 +155,12 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath, Double fps, Integer height) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = ffmpegPath;
         this.fps = fps;
         this.height = height;
         this.input = input;
@@ -145,11 +173,12 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath, Double fps, Integer height, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = ffmpegPath;
         this.fps = fps;
         this.height = height;
         this.input = input;
@@ -162,11 +191,12 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath, Double fps, Integer height, PixelFormat pixelFormat, Double start) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = ffmpegPath;
         this.fps = fps;
         this.height = height;
         this.input = input;
@@ -179,11 +209,12 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start, Integer width) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, String ffmpegPath, Double fps, Integer height, PixelFormat pixelFormat, Double start, Integer width) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
         this.end = end;
+        this.ffmpegPath = ffmpegPath;
         this.fps = fps;
         this.height = height;
         this.input = input;
@@ -208,6 +239,7 @@ public final class ExtractFramesOptions {
     public static final class Builder {
         private Integer count;
         private Double end;
+        private String ffmpegPath;
         private Double fps;
         private Integer height;
         private String input;
@@ -229,6 +261,14 @@ public final class ExtractFramesOptions {
          */
         public Builder end(Double value) {
             this.end = value;
+            return this;
+        }
+
+        /**
+         * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+         */
+        public Builder ffmpegPath(String value) {
+            this.ffmpegPath = value;
             return this;
         }
 

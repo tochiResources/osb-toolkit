@@ -21,6 +21,8 @@ var _ MappedNullable = &ExtractAudioRequest{}
 
 // ExtractAudioRequest An audio-extraction request (media -> audio file).
 type ExtractAudioRequest struct {
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
 	// The input media path.
 	Input string `json:"input"`
 	// The output audio path (its extension selects the format).
@@ -46,6 +48,49 @@ func NewExtractAudioRequest(input string, output string) *ExtractAudioRequest {
 func NewExtractAudioRequestWithDefaults() *ExtractAudioRequest {
 	this := ExtractAudioRequest{}
 	return &this
+}
+
+// GetFfmpegPath returns the FfmpegPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ExtractAudioRequest) GetFfmpegPath() string {
+	if o == nil || IsNil(o.FfmpegPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfmpegPath.Get()
+}
+
+// GetFfmpegPathOk returns a tuple with the FfmpegPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ExtractAudioRequest) GetFfmpegPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfmpegPath.Get(), o.FfmpegPath.IsSet()
+}
+
+// HasFfmpegPath returns a boolean if a field has been set.
+func (o *ExtractAudioRequest) HasFfmpegPath() bool {
+	if o != nil && o.FfmpegPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfmpegPath gets a reference to the given NullableString and assigns it to the FfmpegPath field.
+func (o *ExtractAudioRequest) SetFfmpegPath(v string) {
+	o.FfmpegPath.Set(&v)
+}
+
+// SetFfmpegPathNil sets the value for FfmpegPath to be an explicit nil
+func (o *ExtractAudioRequest) SetFfmpegPathNil() {
+	o.FfmpegPath.Set(nil)
+}
+
+// UnsetFfmpegPath ensures that no value is present for FfmpegPath, not even an explicit nil
+func (o *ExtractAudioRequest) UnsetFfmpegPath() {
+	o.FfmpegPath.Unset()
 }
 
 // GetInput returns the Input field value
@@ -106,6 +151,9 @@ func (o ExtractAudioRequest) MarshalJSON() ([]byte, error) {
 
 func (o ExtractAudioRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.FfmpegPath.IsSet() {
+		toSerialize["ffmpegPath"] = o.FfmpegPath.Get()
+	}
 	toSerialize["input"] = o.Input
 	toSerialize["output"] = o.Output
 	return toSerialize, nil

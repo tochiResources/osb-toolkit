@@ -78,10 +78,10 @@ public abstract class Media
     /// </summary>
     /// <param name="options">An image-sequence encoding request (frames -&gt; video).</param>
     /// <returns>The encoded video's metadata</returns>
-    public static Model.MediaInfo EncodeVideo(EncodeVideoOptions options) => Api.EncodeVideo(new Model.EncodeVideoRequest(codec: options.Codec, crf: options.Crf, fps: options.Fps, inputPattern: options.InputPattern, output: options.Output, pixelFormat: options.PixelFormat));
+    public static Model.MediaInfo EncodeVideo(EncodeVideoOptions options) => Api.EncodeVideo(new Model.EncodeVideoRequest(codec: options.Codec, crf: options.Crf, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, fps: options.Fps, inputPattern: options.InputPattern, output: options.Output, pixelFormat: options.PixelFormat));
 
     /// <summary>
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     /// </summary>
     /// <param name="text">The `.osb` storyboard text.</param>
     /// <param name="resourceDir">The directory textures are resolved against.</param>
@@ -93,7 +93,7 @@ public abstract class Media
         ExportStoryboardVideo(new StoryboardVideoOptions { Text = text, ResourceDir = resourceDir, Output = output, Width = width, Height = height });
 
     /// <summary>
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     /// </summary>
     /// <param name="text">The `.osb` storyboard text.</param>
     /// <param name="resourceDir">The directory textures are resolved against.</param>
@@ -113,11 +113,11 @@ public abstract class Media
     }
 
     /// <summary>
-    /// Render storyboard text or a model into a video file and return its media metadata.
+    /// Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
     /// </summary>
     /// <param name="options">A storyboard-to-video export request.</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboardVideo(StoryboardVideoOptions options) => Api.ExportStoryboardVideo(new Model.StoryboardVideoRequest(audioPath: options.AudioPath, crf: options.Crf, end: options.End, fps: options.Fps, height: options.Height, output: options.Output, pixelFormat: options.PixelFormat, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, start: options.Start, text: options.Text, width: options.Width));
+    public static Model.MediaInfo ExportStoryboardVideo(StoryboardVideoOptions options) => Api.ExportStoryboardVideo(new Model.StoryboardVideoRequest(audioBitrate: options.AudioBitrate, audioCodec: options.AudioCodec, audioPath: options.AudioPath, codec: options.Codec, crf: options.Crf, end: options.End, ffmpegPath: options.FfmpegPath, ffprobePath: options.FfprobePath, fps: options.Fps, height: options.Height, output: options.Output, pixelFormat: options.PixelFormat, preset: options.Preset, resolutionX: options.ResolutionX, resolutionY: options.ResolutionY, resourceDir: options.ResourceDir, start: options.Start, text: options.Text, videoBitrate: options.VideoBitrate, width: options.Width));
 
     /// <summary>
     /// Extract the audio track from a media file to the requested output path.
@@ -130,10 +130,23 @@ public abstract class Media
     /// <summary>
     /// Extract the audio track from a media file to the requested output path.
     /// </summary>
+    /// <param name="input">The input media path.</param>
+    /// <param name="output">The output audio path (its extension selects the format).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    public static void ExtractAudio(string input, string output, ExtractAudioOptions options)
+    {
+        options.Input = input;
+        options.Output = output;
+        ExtractAudio(options);
+    }
+
+    /// <summary>
+    /// Extract the audio track from a media file to the requested output path.
+    /// </summary>
     /// <param name="options">An audio-extraction request (media -&gt; audio file).</param>
     public static void ExtractAudio(ExtractAudioOptions options)
     {
-        Api.ExtractAudio(new Model.ExtractAudioRequest(input: options.Input, output: options.Output));
+        Api.ExtractAudio(new Model.ExtractAudioRequest(ffmpegPath: options.FfmpegPath, input: options.Input, output: options.Output));
     }
 
     /// <summary>
@@ -164,20 +177,84 @@ public abstract class Media
     /// </summary>
     /// <param name="options">A frame-extraction request (video -&gt; image sequence).</param>
     /// <returns>The extracted frame count</returns>
-    public static Model.FrameResult ExtractFrames(ExtractFramesOptions options) => Api.ExtractFrames(new Model.ExtractFramesRequest(count: options.Count, end: options.End, fps: options.Fps, height: options.Height, input: options.Input, outputDir: options.OutputDir, pixelFormat: options.PixelFormat, start: options.Start, width: options.Width));
+    public static Model.FrameResult ExtractFrames(ExtractFramesOptions options) => Api.ExtractFrames(new Model.ExtractFramesRequest(count: options.Count, end: options.End, ffmpegPath: options.FfmpegPath, fps: options.Fps, height: options.Height, input: options.Input, outputDir: options.OutputDir, pixelFormat: options.PixelFormat, start: options.Start, width: options.Width));
 
     /// <summary>
-    /// Read a media file's container, stream and duration metadata.
+    /// Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
     /// </summary>
-    /// <param name="path">The input file path.</param>
+    /// <returns>The executables found</returns>
+    public static Model.ResolvedMediaTools FindTools() => Api.FindTools();
+
+    /// <summary>
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    /// </summary>
+    /// <param name="path">The media file to read.</param>
     /// <returns>The media metadata</returns>
     public static Model.MediaInfo Info(string path) =>
-        Info(new PathOptions { Path = path });
+        Info(new MediaInfoOptions { Path = path });
 
     /// <summary>
-    /// Read a media file's container, stream and duration metadata.
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
     /// </summary>
-    /// <param name="options">A request carrying a single file path.</param>
+    /// <param name="path">The media file to read.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
     /// <returns>The media metadata</returns>
-    public static Model.MediaInfo Info(PathOptions options) => Api.Info(new Model.PathRequest(path: options.Path));
+    public static Model.MediaInfo Info(string path, MediaInfoOptions options)
+    {
+        options.Path = path;
+        return Info(options);
+    }
+
+    /// <summary>
+    /// Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+    /// </summary>
+    /// <param name="options">A media probe request (`Media.info`).</param>
+    /// <returns>The media metadata</returns>
+    public static Model.MediaInfo Info(MediaInfoOptions options) => Api.Info(new Model.MediaInfoRequest(ffprobePath: options.FfprobePath, path: options.Path));
+
+    /// <summary>
+    /// Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+    /// </summary>
+    /// <returns>The executables now set (none)</returns>
+    public static Model.MediaTools ResetTools() => Api.ResetTools();
+
+    /// <summary>
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    /// </summary>
+    /// <returns>The executables now set</returns>
+    public static Model.MediaTools SetTools() =>
+        SetTools(new MediaSetToolsOptions {  });
+
+    /// <summary>
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    /// </summary>
+    /// <param name="ffmpeg">The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.</param>
+    /// <returns>The executables now set</returns>
+    public static Model.MediaTools SetTools(string ffmpeg) =>
+        SetTools(new MediaSetToolsOptions { Ffmpeg = ffmpeg });
+
+    /// <summary>
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    /// </summary>
+    /// <param name="ffmpeg">The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The executables now set</returns>
+    public static Model.MediaTools SetTools(string ffmpeg, MediaSetToolsOptions options)
+    {
+        options.Ffmpeg = ffmpeg;
+        return SetTools(options);
+    }
+
+    /// <summary>
+    /// Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+    /// </summary>
+    /// <param name="options">A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).</param>
+    /// <returns>The executables now set</returns>
+    public static Model.MediaTools SetTools(MediaSetToolsOptions options) => Api.SetTools(new Model.MediaSetToolsRequest(ffmpeg: options.Ffmpeg, ffprobe: options.Ffprobe));
+
+    /// <summary>
+    /// Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+    /// </summary>
+    /// <returns>The executables set for the process</returns>
+    public static Model.MediaTools Tools() => Api.Tools();
 }

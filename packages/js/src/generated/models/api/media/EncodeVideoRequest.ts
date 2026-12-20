@@ -43,6 +43,15 @@ export interface EncodeVideoRequest {
      */
     crf?: number | null;
     /**
+     * The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+     */
+    ffmpegPath?: string | null;
+    /**
+     * The `ffprobe` executable for this call (default: `Media.setTools`, then next to
+     * `ffmpeg`, then `PATH`).
+     */
+    ffprobePath?: string | null;
+    /**
      * The frame rate.
      */
     fps: number;
@@ -90,6 +99,8 @@ export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
+        'ffmpegPath': json['ffmpegPath'] === undefined ? undefined : json['ffmpegPath'] === null ? null : json['ffmpegPath'],
+        'ffprobePath': json['ffprobePath'] === undefined ? undefined : json['ffprobePath'] === null ? null : json['ffprobePath'],
         'fps': json['fps'],
         'inputPattern': json['inputPattern'],
         'output': json['output'],
@@ -116,6 +127,8 @@ export function EncodeVideoRequestToJSONTyped(value?: EncodeVideoRequest | null,
         
         'codec': VideoCodecToJSON(value['codec']),
         'crf': value['crf'],
+        'ffmpegPath': value['ffmpegPath'],
+        'ffprobePath': value['ffprobePath'],
         'fps': value['fps'],
         'inputPattern': value['inputPattern'],
         'output': value['output'],

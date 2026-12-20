@@ -25,6 +25,10 @@ type EncodeVideoRequest struct {
 	Codec NullableVideoCodec `json:"codec,omitempty"`
 	// The constant-rate-factor quality (`0`-`51`; lower is better).
 	Crf NullableInt32 `json:"crf,omitempty"`
+	// The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).
+	FfmpegPath NullableString `json:"ffmpegPath,omitempty"`
+	// The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`).
+	FfprobePath NullableString `json:"ffprobePath,omitempty"`
 	// The frame rate.
 	Fps float64 `json:"fps"`
 	// The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -141,6 +145,92 @@ func (o *EncodeVideoRequest) SetCrfNil() {
 // UnsetCrf ensures that no value is present for Crf, not even an explicit nil
 func (o *EncodeVideoRequest) UnsetCrf() {
 	o.Crf.Unset()
+}
+
+// GetFfmpegPath returns the FfmpegPath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EncodeVideoRequest) GetFfmpegPath() string {
+	if o == nil || IsNil(o.FfmpegPath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfmpegPath.Get()
+}
+
+// GetFfmpegPathOk returns a tuple with the FfmpegPath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EncodeVideoRequest) GetFfmpegPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfmpegPath.Get(), o.FfmpegPath.IsSet()
+}
+
+// HasFfmpegPath returns a boolean if a field has been set.
+func (o *EncodeVideoRequest) HasFfmpegPath() bool {
+	if o != nil && o.FfmpegPath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfmpegPath gets a reference to the given NullableString and assigns it to the FfmpegPath field.
+func (o *EncodeVideoRequest) SetFfmpegPath(v string) {
+	o.FfmpegPath.Set(&v)
+}
+
+// SetFfmpegPathNil sets the value for FfmpegPath to be an explicit nil
+func (o *EncodeVideoRequest) SetFfmpegPathNil() {
+	o.FfmpegPath.Set(nil)
+}
+
+// UnsetFfmpegPath ensures that no value is present for FfmpegPath, not even an explicit nil
+func (o *EncodeVideoRequest) UnsetFfmpegPath() {
+	o.FfmpegPath.Unset()
+}
+
+// GetFfprobePath returns the FfprobePath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EncodeVideoRequest) GetFfprobePath() string {
+	if o == nil || IsNil(o.FfprobePath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FfprobePath.Get()
+}
+
+// GetFfprobePathOk returns a tuple with the FfprobePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EncodeVideoRequest) GetFfprobePathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FfprobePath.Get(), o.FfprobePath.IsSet()
+}
+
+// HasFfprobePath returns a boolean if a field has been set.
+func (o *EncodeVideoRequest) HasFfprobePath() bool {
+	if o != nil && o.FfprobePath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFfprobePath gets a reference to the given NullableString and assigns it to the FfprobePath field.
+func (o *EncodeVideoRequest) SetFfprobePath(v string) {
+	o.FfprobePath.Set(&v)
+}
+
+// SetFfprobePathNil sets the value for FfprobePath to be an explicit nil
+func (o *EncodeVideoRequest) SetFfprobePathNil() {
+	o.FfprobePath.Set(nil)
+}
+
+// UnsetFfprobePath ensures that no value is present for FfprobePath, not even an explicit nil
+func (o *EncodeVideoRequest) UnsetFfprobePath() {
+	o.FfprobePath.Unset()
 }
 
 // GetFps returns the Fps field value
@@ -273,6 +363,12 @@ func (o EncodeVideoRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Crf.IsSet() {
 		toSerialize["crf"] = o.Crf.Get()
+	}
+	if o.FfmpegPath.IsSet() {
+		toSerialize["ffmpegPath"] = o.FfmpegPath.Get()
+	}
+	if o.FfprobePath.IsSet() {
+		toSerialize["ffprobePath"] = o.FfprobePath.Get()
 	}
 	toSerialize["fps"] = o.Fps
 	toSerialize["inputPattern"] = o.InputPattern

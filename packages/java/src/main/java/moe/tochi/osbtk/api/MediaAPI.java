@@ -32,8 +32,11 @@ import moe.tochi.osbtk.model.ExtractAudioRequest;
 import moe.tochi.osbtk.model.ExtractFramesRequest;
 import moe.tochi.osbtk.model.FrameResult;
 import moe.tochi.osbtk.model.MediaInfo;
+import moe.tochi.osbtk.model.MediaInfoRequest;
+import moe.tochi.osbtk.model.MediaSetToolsRequest;
+import moe.tochi.osbtk.model.MediaTools;
 import moe.tochi.osbtk.model.OkResult;
-import moe.tochi.osbtk.model.PathRequest;
+import moe.tochi.osbtk.model.ResolvedMediaTools;
 import moe.tochi.osbtk.model.StoryboardVideoRequest;
 
 import java.lang.reflect.Type;
@@ -276,8 +279,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -294,8 +297,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata.
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,8 +316,8 @@ public class MediaAPI {
     }
 
     /**
-     * Render storyboard text or a model into a video file and return its media metadata. (asynchronously)
-     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;). (asynchronously)
+     * Render storyboard text into a video file and return its media metadata. The container follows the output&#39;s extension; &#x60;codec&#x60;, &#x60;crf&#x60;, &#x60;videoBitrate&#x60;, &#x60;preset&#x60;, &#x60;pixelFormat&#x60;, &#x60;audioCodec&#x60; and &#x60;audioBitrate&#x60; tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system &#x60;ffmpeg&#x60;; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (&#x60;.mp4&#x60;, &#x60;.mov&#x60;, &#x60;.webm&#x60; or &#x60;.mkv&#x60;).
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -588,8 +591,7 @@ public class MediaAPI {
         return localVarCall;
     }
     /**
-     * Build call for info
-     * @param pathRequest  (required)
+     * Build call for findTools
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -597,10 +599,10 @@ public class MediaAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The media metadata </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The executables found </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call infoCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call findToolsCall(final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -614,7 +616,125 @@ public class MediaAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = pathRequest;
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.findTools";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call findToolsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return findToolsCall(_callback);
+
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+     * @return ResolvedMediaTools
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ResolvedMediaTools findTools() throws ApiException {
+        ApiResponse<ResolvedMediaTools> localVarResp = _findToolsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+     * @return ApiResponse&lt;ResolvedMediaTools&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables found </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ResolvedMediaTools> _findToolsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = findToolsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<ResolvedMediaTools>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found. (asynchronously)
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables media operations would run now: the ones set with &#x60;Media.setTools&#x60;, else &#x60;ffprobe&#x60; next to &#x60;ffmpeg&#x60;, else the ones on &#x60;PATH&#x60;. A missing field means it was not found.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call findToolsAsync(final ApiCallback<ResolvedMediaTools> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = findToolsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<ResolvedMediaTools>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for info
+     * @param mediaInfoRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The media metadata </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoCall(@javax.annotation.Nonnull MediaInfoRequest mediaInfoRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mediaInfoRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Media.info";
@@ -646,20 +766,20 @@ public class MediaAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'pathRequest' is set
-        if (pathRequest == null) {
-            throw new ApiException("Missing the required parameter 'pathRequest' when calling info(Async)");
+    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull MediaInfoRequest mediaInfoRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mediaInfoRequest' is set
+        if (mediaInfoRequest == null) {
+            throw new ApiException("Missing the required parameter 'mediaInfoRequest' when calling info(Async)");
         }
 
-        return infoCall(pathRequest, _callback);
+        return infoCall(mediaInfoRequest, _callback);
 
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata.
-     * Read a media file&#39;s container, stream and duration metadata.
-     * @param pathRequest  (required)
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * @param mediaInfoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -669,15 +789,15 @@ public class MediaAPI {
         <tr><td> 200 </td><td> The media metadata </td><td>  -  </td></tr>
      </table>
      */
-    public MediaInfo info(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
-        ApiResponse<MediaInfo> localVarResp = _infoWithHttpInfo(pathRequest);
+    public MediaInfo info(@javax.annotation.Nonnull MediaInfoRequest mediaInfoRequest) throws ApiException {
+        ApiResponse<MediaInfo> localVarResp = _infoWithHttpInfo(mediaInfoRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata.
-     * Read a media file&#39;s container, stream and duration metadata.
-     * @param pathRequest  (required)
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * @param mediaInfoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -687,16 +807,16 @@ public class MediaAPI {
         <tr><td> 200 </td><td> The media metadata </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<MediaInfo> _infoWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
-        okhttp3.Call localVarCall = infoValidateBeforeCall(pathRequest, null);
+    protected ApiResponse<MediaInfo> _infoWithHttpInfo(@javax.annotation.Nonnull MediaInfoRequest mediaInfoRequest) throws ApiException {
+        okhttp3.Call localVarCall = infoValidateBeforeCall(mediaInfoRequest, null);
         Type localVarReturnType = new TypeToken<MediaInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Read a media file&#39;s container, stream and duration metadata. (asynchronously)
-     * Read a media file&#39;s container, stream and duration metadata.
-     * @param pathRequest  (required)
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser). (asynchronously)
+     * Read a media file&#39;s container, stream and duration metadata (with &#x60;ffprobe&#x60; natively, Mediabunny in the browser).
+     * @param mediaInfoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -707,10 +827,371 @@ public class MediaAPI {
         <tr><td> 200 </td><td> The media metadata </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call infoAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<MediaInfo> _callback) throws ApiException {
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull MediaInfoRequest mediaInfoRequest, final ApiCallback<MediaInfo> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = infoValidateBeforeCall(pathRequest, _callback);
+        okhttp3.Call localVarCall = infoValidateBeforeCall(mediaInfoRequest, _callback);
         Type localVarReturnType = new TypeToken<MediaInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for resetTools
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set (none) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resetToolsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.resetTools";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resetToolsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return resetToolsCall(_callback);
+
+    }
+
+    /**
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+     * @return MediaTools
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set (none) </td><td>  -  </td></tr>
+     </table>
+     */
+    public MediaTools resetTools() throws ApiException {
+        ApiResponse<MediaTools> localVarResp = _resetToolsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+     * @return ApiResponse&lt;MediaTools&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set (none) </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MediaTools> _resetToolsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = resetToolsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again. (asynchronously)
+     * Forget the executables set with &#x60;Media.setTools&#x60;: &#x60;ffmpeg&#x60; and &#x60;ffprobe&#x60; are searched on &#x60;PATH&#x60; again.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set (none) </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call resetToolsAsync(final ApiCallback<MediaTools> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = resetToolsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setTools
+     * @param mediaSetToolsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setToolsCall(@javax.annotation.Nonnull MediaSetToolsRequest mediaSetToolsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mediaSetToolsRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.setTools";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setToolsValidateBeforeCall(@javax.annotation.Nonnull MediaSetToolsRequest mediaSetToolsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mediaSetToolsRequest' is set
+        if (mediaSetToolsRequest == null) {
+            throw new ApiException("Missing the required parameter 'mediaSetToolsRequest' when calling setTools(Async)");
+        }
+
+        return setToolsCall(mediaSetToolsRequest, _callback);
+
+    }
+
+    /**
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+     * @param mediaSetToolsRequest  (required)
+     * @return MediaTools
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set </td><td>  -  </td></tr>
+     </table>
+     */
+    public MediaTools setTools(@javax.annotation.Nonnull MediaSetToolsRequest mediaSetToolsRequest) throws ApiException {
+        ApiResponse<MediaTools> localVarResp = _setToolsWithHttpInfo(mediaSetToolsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+     * @param mediaSetToolsRequest  (required)
+     * @return ApiResponse&lt;MediaTools&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MediaTools> _setToolsWithHttpInfo(@javax.annotation.Nonnull MediaSetToolsRequest mediaSetToolsRequest) throws ApiException {
+        okhttp3.Call localVarCall = setToolsValidateBeforeCall(mediaSetToolsRequest, null);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;. (asynchronously)
+     * Point every later media operation at these &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables (for when they are not on &#x60;PATH&#x60;); a request&#39;s own &#x60;ffmpegPath&#x60;/&#x60;ffprobePath&#x60; still wins. An unset field goes back to searching &#x60;PATH&#x60;.
+     * @param mediaSetToolsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables now set </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setToolsAsync(@javax.annotation.Nonnull MediaSetToolsRequest mediaSetToolsRequest, final ApiCallback<MediaTools> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setToolsValidateBeforeCall(mediaSetToolsRequest, _callback);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for tools
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables set for the process </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toolsCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Media.tools";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call toolsValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return toolsCall(_callback);
+
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+     * @return MediaTools
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables set for the process </td><td>  -  </td></tr>
+     </table>
+     */
+    public MediaTools tools() throws ApiException {
+        ApiResponse<MediaTools> localVarResp = _toolsWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+     * @return ApiResponse&lt;MediaTools&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables set for the process </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<MediaTools> _toolsWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = toolsValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;). (asynchronously)
+     * Return the &#x60;ffmpeg&#x60;/&#x60;ffprobe&#x60; executables set with &#x60;Media.setTools&#x60; (unset fields are searched on &#x60;PATH&#x60;).
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The executables set for the process </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toolsAsync(final ApiCallback<MediaTools> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = toolsValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<MediaTools>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

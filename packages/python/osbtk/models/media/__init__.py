@@ -4,9 +4,13 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "AudioCodec": "audio_codec",
     "MediaInfo": "media_info",
+    "MediaTools": "media_tools",
     "PixelFormat": "pixel_format",
+    "ResolvedMediaTools": "resolved_media_tools",
     "VideoCodec": "video_codec",
+    "VideoPreset": "video_preset",
 }
 
 

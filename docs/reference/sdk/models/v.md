@@ -360,6 +360,12 @@ A video codec supported by the media encoder.
 
 One of `"libx264"`, `"libx265"`, `"libvpx"`, `"libvpx-vp9"`, `"libaom-av1"`, `"h264_nvenc"`, `"hevc_nvenc"`, `"av1_nvenc"`, `"h264_qsv"`, `"hevc_qsv"`, `"h264_amf"`, `"hevc_amf"`, `"mpeg4"`, `"prores_ks"`, `"gif"`.
 
+## VideoPreset {#VideoPreset}
+
+An encoder speed preset: faster encodes give bigger files at the same quality.
+
+One of `"ultrafast"`, `"superfast"`, `"veryfast"`, `"faster"`, `"fast"`, `"medium"`, `"slow"`, `"slower"`, `"veryslow"`.
+
 ## VisibilityWindow {#VisibilityWindow}
 
 When a layer is visible: from its first command time to its last command

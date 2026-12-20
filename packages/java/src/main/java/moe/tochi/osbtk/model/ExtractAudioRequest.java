@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,6 +52,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ExtractAudioRequest {
+  public static final String SERIALIZED_NAME_FFMPEG_PATH = "ffmpegPath";
+  @SerializedName(SERIALIZED_NAME_FFMPEG_PATH)
+  @javax.annotation.Nullable
+  private String ffmpegPath;
+
   public static final String SERIALIZED_NAME_INPUT = "input";
   @SerializedName(SERIALIZED_NAME_INPUT)
   @javax.annotation.Nonnull
@@ -74,6 +80,25 @@ public class ExtractAudioRequest {
     this.input = java.util.Objects.requireNonNull(input, "input");
     this.output = java.util.Objects.requireNonNull(output, "output");
   }
+
+  public ExtractAudioRequest ffmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
+    return this;
+  }
+
+  /**
+   * The &#x60;ffmpeg&#x60; executable for this call (default: &#x60;Media.setTools&#x60;, then &#x60;PATH&#x60;).
+   * @return ffmpegPath
+   */
+  @javax.annotation.Nullable
+  public String getFfmpegPath() {
+    return ffmpegPath;
+  }
+
+  public void setFfmpegPath(@javax.annotation.Nullable String ffmpegPath) {
+    this.ffmpegPath = ffmpegPath;
+  }
+
 
   public ExtractAudioRequest input(@javax.annotation.Nonnull String input) {
     this.input = input;
@@ -123,19 +148,32 @@ public class ExtractAudioRequest {
       return false;
     }
     ExtractAudioRequest extractAudioRequest = (ExtractAudioRequest) o;
-    return Objects.equals(this.input, extractAudioRequest.input) &&
+    return Objects.equals(this.ffmpegPath, extractAudioRequest.ffmpegPath) &&
+        Objects.equals(this.input, extractAudioRequest.input) &&
         Objects.equals(this.output, extractAudioRequest.output);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(input, output);
+    return Objects.hash(ffmpegPath, input, output);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExtractAudioRequest {\n");
+    sb.append("    ffmpegPath: ").append(toIndentedString(ffmpegPath)).append("\n");
     sb.append("    input: ").append(toIndentedString(input)).append("\n");
     sb.append("    output: ").append(toIndentedString(output)).append("\n");
     sb.append("}");
@@ -156,7 +194,7 @@ public class ExtractAudioRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("input", "output"));
+    openapiFields = new HashSet<String>(Arrays.asList("ffmpegPath", "input", "output"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("input", "output"));
@@ -190,6 +228,9 @@ public class ExtractAudioRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("ffmpegPath") != null && !jsonObj.get("ffmpegPath").isJsonNull()) && !jsonObj.get("ffmpegPath").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `ffmpegPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ffmpegPath").toString()));
+      }
       if (!jsonObj.get("input").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `input` to be a primitive type in the JSON string but got `%s`", jsonObj.get("input").toString()));
       }

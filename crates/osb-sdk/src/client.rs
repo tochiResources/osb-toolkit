@@ -5,10 +5,11 @@ use crate::error::Error;
 use crate::models::{
     AtlasRequest, AtlasResult, Beatmap, BoolResult, BooleanOperation, Box2, ContourListResult,
     CurveSpec, DiagnosticReport, EasingResult, EncodeVideoRequest, ExportOsuResult,
-    ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo,
-    OptimizeOptions, OptimizeOsuResult, OptimizeResult, OptionalPointResult, OsbEasing, OsbOrigin,
-    OszManifest, ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2d,
-    Scene3d, Storyboard, StoryboardVideoRequest, Vector2, VersionResult,
+    ExtractAudioRequest, ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo,
+    ImageOptions, MediaInfo, MediaInfoRequest, OptimizeOptions, OptimizeOsuResult, OptimizeResult,
+    OptionalPointResult, OsbEasing, OsbOrigin, OszManifest, ParseOsbResult, PointListResult,
+    RenderShapesRequest, ScalarResult, Scene2d, Scene3d, Storyboard, StoryboardVideoRequest,
+    Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -475,6 +476,13 @@ impl Client {
         call(json!({ "op": "Media.info", "path": path }))
     }
 
+    /// Probes a media file with a full `Media.info` request.
+    pub fn media_info_request(request: MediaInfoRequest) -> Result<MediaInfo, Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("Media.info");
+        call(value)
+    }
+
     /// Extracts frames from a video into `output_dir`.
     pub fn extract_frames(request: ExtractFramesRequest) -> Result<FrameResult, Error> {
         let mut value = serde_json::to_value(request)?;
@@ -501,6 +509,14 @@ impl Client {
         let _ = call::<serde_json::Value>(
             json!({ "op": "Media.extractAudio", "input": input, "output": output }),
         )?;
+        Ok(())
+    }
+
+    /// Extracts the audio track of a media file with a full request.
+    pub fn extract_audio_request(request: ExtractAudioRequest) -> Result<(), Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("Media.extractAudio");
+        let _ = call::<serde_json::Value>(value)?;
         Ok(())
     }
 

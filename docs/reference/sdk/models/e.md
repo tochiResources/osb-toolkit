@@ -226,14 +226,16 @@ An ellipse sampling request.
 
 An image-sequence encoding request (frames -&gt; video).
 
-| Name                                                                                              | Type                                                         | Required | Description                                                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------- |
-| `codec` (TypeScript, Java, Python, Rust, C++) · `Codec` (C#, Go)                                  | [VideoCodec](/reference/sdk/models/v#VideoCodec) \| `null`   |          | The video codec (default `libx264`).                          |
-| `crf` (TypeScript, Java, Python, Rust, C++) · `Crf` (C#, Go)                                      | `integer` \| `null`                                          |          | The constant-rate-factor quality (`0`-`51`; lower is better). |
-| `fps` (TypeScript, Java, Python, Rust, C++) · `Fps` (C#, Go)                                      | `number`                                                     | yes      | The frame rate.                                               |
-| `inputPattern` (TypeScript, Java, Python) · `InputPattern` (C#, Go) · `input_pattern` (Rust, C++) | `string`                                                     | yes      | The input filename pattern (e.g. `frames/frame_%04d.png`).    |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string`                                                     | yes      | The output video path.                                        |
-| `pixelFormat` (TypeScript, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++)    | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `yuv420p`).                  |
+| Name                                                                                              | Type                                                         | Required | Description                                                                                             |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------- |
+| `codec` (TypeScript, Java, Python, Rust, C++) · `Codec` (C#, Go)                                  | [VideoCodec](/reference/sdk/models/v#VideoCodec) \| `null`   |          | The video codec (default `libx264`).                                                                    |
+| `crf` (TypeScript, Java, Python, Rust, C++) · `Crf` (C#, Go)                                      | `integer` \| `null`                                          |          | The constant-rate-factor quality (`0`-`51`; lower is better).                                           |
+| `ffmpegPath` (TypeScript, Java, Python) · `FfmpegPath` (C#, Go) · `ffmpeg_path` (Rust, C++)       | `string` \| `null`                                           |          | The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`).                         |
+| `ffprobePath` (TypeScript, Java, Python) · `FfprobePath` (C#, Go) · `ffprobe_path` (Rust, C++)    | `string` \| `null`                                           |          | The `ffprobe` executable for this call (default: `Media.setTools`, then next to `ffmpeg`, then `PATH`). |
+| `fps` (TypeScript, Java, Python, Rust, C++) · `Fps` (C#, Go)                                      | `number`                                                     | yes      | The frame rate.                                                                                         |
+| `inputPattern` (TypeScript, Java, Python) · `InputPattern` (C#, Go) · `input_pattern` (Rust, C++) | `string`                                                     | yes      | The input filename pattern (e.g. `frames/frame_%04d.png`).                                              |
+| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string`                                                     | yes      | The output video path.                                                                                  |
+| `pixelFormat` (TypeScript, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++)    | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `yuv420p`).                                                            |
 
 ## ErrorResult {#ErrorResult}
 
@@ -293,23 +295,25 @@ A direct `.osb` export request from a storyboard model.
 
 An audio-extraction request (media -&gt; audio file).
 
-| Name                                                               | Type     | Required | Description                                               |
-| ------------------------------------------------------------------ | -------- | -------- | --------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)   | `string` | yes      | The input media path.                                     |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output audio path (its extension selects the format). |
+| Name                                                                                        | Type               | Required | Description                                                                     |
+| ------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------------------------- |
+| `ffmpegPath` (TypeScript, Java, Python) · `FfmpegPath` (C#, Go) · `ffmpeg_path` (Rust, C++) | `string` \| `null` |          | The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`). |
+| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)                            | `string`           | yes      | The input media path.                                                           |
+| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                          | `string`           | yes      | The output audio path (its extension selects the format).                       |
 
 ## ExtractFramesRequest {#ExtractFramesRequest}
 
 A frame-extraction request (video -&gt; image sequence).
 
-| Name                                                                                           | Type                                                         | Required | Description                                                         |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                               | `integer` \| `null`                                          |          | The maximum number of frames to extract.                            |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                   | `number` \| `null`                                           |          | The end time in seconds (exclusive).                                |
-| `fps` (TypeScript, Java, Python, Rust, C++) · `Fps` (C#, Go)                                   | `number` \| `null`                                           |          | The sampling rate (frames per second); defaults to the source rate. |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go)                             | `integer` \| `null`                                          |          | Scale frames to this height.                                        |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)                               | `string`                                                     | yes      | The input media path.                                               |
-| `outputDir` (TypeScript, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++)       | `string`                                                     | yes      | The directory to write frames into.                                 |
-| `pixelFormat` (TypeScript, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++) | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `png` for frames).                 |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                               | `number` \| `null`                                           |          | The start time in seconds.                                          |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                               | `integer` \| `null`                                          |          | Scale frames to this width.                                         |
+| Name                                                                                           | Type                                                         | Required | Description                                                                     |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------- |
+| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                               | `integer` \| `null`                                          |          | The maximum number of frames to extract.                                        |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                   | `number` \| `null`                                           |          | The end time in seconds (exclusive).                                            |
+| `ffmpegPath` (TypeScript, Java, Python) · `FfmpegPath` (C#, Go) · `ffmpeg_path` (Rust, C++)    | `string` \| `null`                                           |          | The `ffmpeg` executable for this call (default: `Media.setTools`, then `PATH`). |
+| `fps` (TypeScript, Java, Python, Rust, C++) · `Fps` (C#, Go)                                   | `number` \| `null`                                           |          | The sampling rate (frames per second); defaults to the source rate.             |
+| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go)                             | `integer` \| `null`                                          |          | Scale frames to this height.                                                    |
+| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go)                               | `string`                                                     | yes      | The input media path.                                                           |
+| `outputDir` (TypeScript, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++)       | `string`                                                     | yes      | The directory to write frames into.                                             |
+| `pixelFormat` (TypeScript, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++) | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `png` for frames).                             |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                               | `number` \| `null`                                           |          | The start time in seconds.                                                      |
+| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                               | `integer` \| `null`                                          |          | Scale frames to this width.                                                     |

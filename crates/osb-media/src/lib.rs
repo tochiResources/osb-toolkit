@@ -1,47 +1,96 @@
 //! Media library.
 //!
 //! Probes media, extracts frames (video -> image sequence), encodes frames
-//! (image sequence -> video) and extracts audio, by shelling out to the
-//! `ffmpeg`/`ffprobe` binaries. A `bundled ffmpeg` (or `ffmpeg-next`) can
-//! replace the CLI calls later without changing this surface.
+//! (image sequence -> video) and extracts audio, by running the `ffmpeg`/
+//! `ffprobe` executables installed on the machine ([`tools`] finds them).
+//!
+//! WASM cannot start processes: there the storyboard frames are rendered here
+//! ([`StoryboardFrames`]) and the JavaScript host encodes them (Mediabunny in
+//! the browser, the system `ffmpeg` on Node).
 
+pub mod tools;
 pub mod types;
 mod video;
 
-pub use types::{
-    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    PixelFormat, StoryboardVideoRequest, VideoCodec,
+pub use tools::{
+    reset_tools, resolved, set_tools, MediaTools, ResolvedMediaTools, FFMPEG_DOWNLOAD,
 };
-pub use video::export_storyboard_video;
+pub use types::{
+    AudioCodec, EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult,
+    MediaInfo, MediaInfoRequest, PixelFormat, StoryboardVideoRequest, VideoCodec, VideoPreset,
+};
+pub use video::{export_storyboard_video, StoryboardFrames, WebVideoSettings};
 
 use std::path::Path;
 use std::process::Command;
 
-/// Whether `ffmpeg`/`ffprobe` are available on `PATH`.
+/// The error every media operation returns where no process can be started
+/// (WASM): they all run the `ffmpeg`/`ffprobe` executables.
+pub const UNSUPPORTED_IN_WASM: &str = "media operations run the ffmpeg/ffprobe executables, which WASM cannot start; use a native SDK (with ffmpeg installed) or the JavaScript SDK, whose `Media.exportStoryboardVideo` and `Media.info` encode with Mediabunny in the browser and the system ffmpeg on Node";
+
+/// `Err(UNSUPPORTED_IN_WASM)` under WASM, `Ok(())` elsewhere.
+pub(crate) fn require_processes() -> Result<(), String> {
+    if cfg!(target_arch = "wasm32") {
+        Err(UNSUPPORTED_IN_WASM.to_string())
+    } else {
+        Ok(())
+    }
+}
+
+/// Whether `ffmpeg` and `ffprobe` can be found and run.
 pub fn available() -> bool {
-    tool("ffprobe", &["-version"]) && tool("ffmpeg", &["-version"])
+    let run = |path: Result<std::path::PathBuf, String>| {
+        path.map(|path| tool(&path, &["-version"])).unwrap_or(false)
+    };
+    run(tools::ffprobe(None)) && run(tools::ffmpeg(None))
+}
+
+/// The `ffprobe` arguments that print a file's metadata as JSON.
+pub fn probe_args(path: &str) -> Vec<String> {
+    [
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        path,
+    ]
+    .map(str::to_string)
+    .to_vec()
+}
+
+/// Reads `ffprobe`'s JSON output (from [`probe_args`]) into [`MediaInfo`].
+pub fn parse_probe(json: &[u8]) -> Result<MediaInfo, String> {
+    let value: serde_json::Value =
+        serde_json::from_slice(json).map_err(|error| format!("ffprobe output: {error}"))?;
+    Ok(parse_info(&value))
 }
 
 /// Probes a media file for its duration, dimensions and codecs.
 pub fn media_info(path: &str) -> Result<MediaInfo, String> {
-    let output = Command::new("ffprobe")
-        .args([
-            "-v",
-            "quiet",
-            "-print_format",
-            "json",
-            "-show_format",
-            "-show_streams",
-            path,
-        ])
+    probe(&MediaInfoRequest {
+        path: path.to_string(),
+        ffprobe_path: None,
+    })
+}
+
+/// Probes a media file with the request's `ffprobe` (`Media.info`).
+pub fn probe(request: &MediaInfoRequest) -> Result<MediaInfo, String> {
+    let ffprobe = tools::ffprobe(request.ffprobe_path.as_deref())?;
+    let output = Command::new(&ffprobe)
+        .args(probe_args(&request.path))
         .output()
-        .map_err(|error| format!("ffprobe: {error}"))?;
+        .map_err(|error| format!("{}: {error}", ffprobe.display()))?;
     if !output.status.success() {
-        return Err(String::from_utf8_lossy(&output.stderr).trim().to_string());
+        let message = String::from_utf8_lossy(&output.stderr).trim().to_string();
+        return Err(if message.is_empty() {
+            format!("ffprobe could not read {}", request.path)
+        } else {
+            message
+        });
     }
-    let value: serde_json::Value =
-        serde_json::from_slice(&output.stdout).map_err(|error| error.to_string())?;
-    Ok(parse_info(&value))
+    parse_probe(&output.stdout)
 }
 
 fn parse_info(value: &serde_json::Value) -> MediaInfo {
@@ -82,12 +131,13 @@ fn parse_info(value: &serde_json::Value) -> MediaInfo {
 /// Extracts frames from a video into `output_dir` as `frame_%04d.png`.
 pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, String> {
     osb_core::io::create_dir_all(&request.output_dir).map_err(|error| error.to_string())?;
+    let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let pattern = format!(
         "{}/frame_%04d.png",
         request.output_dir.trim_end_matches(['/', '\\'])
     );
 
-    let mut command = Command::new("ffmpeg");
+    let mut command = Command::new(ffmpeg);
     command.args(["-y", "-v", "error"]);
     if let Some(start) = request.start {
         command.args(["-ss", &format!("{start}")]);
@@ -146,11 +196,12 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
+    let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let codec = request
         .codec
         .unwrap_or(crate::types::VideoCodec::Libx264)
         .as_str();
-    let mut command = Command::new("ffmpeg");
+    let mut command = Command::new(ffmpeg);
     command.args([
         "-y",
         "-v",
@@ -172,7 +223,10 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
     }
     command.arg(&request.output);
     run(command)?;
-    media_info(&request.output)
+    probe(&MediaInfoRequest {
+        path: request.output.clone(),
+        ffprobe_path: request.ffprobe_path.clone(),
+    })
 }
 
 /// Extracts the audio track of a media file.
@@ -182,7 +236,8 @@ pub fn extract_audio(request: &ExtractAudioRequest) -> Result<(), String> {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-    let mut command = Command::new("ffmpeg");
+    let ffmpeg = tools::ffmpeg(request.ffmpeg_path.as_deref())?;
+    let mut command = Command::new(ffmpeg);
     command.args(["-y", "-v", "error", "-i", &request.input, "-vn"]);
     command.arg(&request.output);
     run(command)
@@ -199,8 +254,8 @@ fn run(mut command: Command) -> Result<(), String> {
     }
 }
 
-fn tool(name: &str, args: &[&str]) -> bool {
-    Command::new(name)
+fn tool(path: &Path, args: &[&str]) -> bool {
+    Command::new(path)
         .args(args)
         .output()
         .map(|output| output.status.success())
@@ -257,8 +312,7 @@ mod tests {
             end: None,
             pixel_format: None,
             count: Some(3),
-            width: None,
-            height: None,
+            ..Default::default()
         })
         .unwrap();
         assert_eq!(frames.count, 3);
@@ -270,7 +324,7 @@ mod tests {
             fps: 5.0,
             codec: None,
             crf: Some(28),
-            pixel_format: None,
+            ..Default::default()
         })
         .unwrap();
         assert_eq!(encoded.width, 64);
@@ -308,16 +362,162 @@ mod video_tests {
             audio_path: None,
             width: 32,
             height: 32,
-            resolution_x: None,
-            resolution_y: None,
             fps: Some(5.0),
-            start: None,
             end: Some(0.4),
-            pixel_format: None,
             crf: Some(30),
+            ..Default::default()
         })
         .unwrap();
         assert_eq!(info.width, 32);
         assert!(output.exists());
+    }
+
+    fn storyboard(output: &str) -> StoryboardVideoRequest {
+        StoryboardVideoRequest {
+            text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,500,1,1\n"
+                .to_string(),
+            output: output.to_string(),
+            width: 32,
+            height: 32,
+            fps: Some(10.0),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn builds_ffmpeg_arguments_from_the_settings() {
+        let mut request = storyboard("out.webm");
+        request.start = Some(0.2);
+        request.end = Some(1.0);
+        request.audio_path = Some("song.mp3".to_string());
+        request.audio_bitrate = Some(96);
+        request.crf = Some(33);
+        request.preset = Some(VideoPreset::Slow);
+        let frames = StoryboardFrames::new(&request).unwrap();
+        assert_eq!(frames.frame_count(), 8);
+        let args = frames.ffmpeg_args(&request).join(" ");
+        // The soundtrack starts where the video does, in the container's codec.
+        assert!(args.contains("-ss 0.2 -i song.mp3"), "{args}");
+        assert!(args.contains("-c:a libopus -b:a 96k"), "{args}");
+        // `.webm` defaults to VP9, which needs `-b:v 0` for constant quality.
+        assert!(args.contains("-c:v libvpx-vp9"), "{args}");
+        assert!(
+            args.contains("-crf 33 -b:v 0 -preset slow -shortest out.webm"),
+            "{args}"
+        );
+
+        let mut request = storyboard("out.mp4");
+        request.codec = Some(VideoCodec::Libx265);
+        request.video_bitrate = Some(2500);
+        request.audio_path = Some("song.mp3".to_string());
+        let args = StoryboardFrames::new(&request)
+            .unwrap()
+            .ffmpeg_args(&request)
+            .join(" ");
+        assert!(args.contains("-c:a aac"), "{args}");
+        assert!(
+            args.contains("-c:v libx265 -pix_fmt yuv420p -b:v 2500k"),
+            "{args}"
+        );
+        assert!(!args.contains("-ss"), "{args}");
+    }
+
+    #[test]
+    fn maps_the_settings_for_the_browser() {
+        let mut request = storyboard("clip.MP4");
+        request.video_bitrate = Some(4000);
+        request.audio_bitrate = Some(128);
+        request.crf = Some(23);
+        let settings = StoryboardFrames::new(&request)
+            .unwrap()
+            .web_settings(&request)
+            .unwrap();
+        assert_eq!(settings.container, "mp4");
+        assert_eq!(settings.video_codec, "avc");
+        assert_eq!(settings.audio_codec, "aac");
+        assert_eq!(settings.video_bitrate, Some(4_000_000));
+        assert_eq!(settings.audio_bitrate, Some(128_000));
+        assert_eq!(settings.quantizer, Some(23));
+
+        let request = storyboard("clip.webm");
+        let settings = StoryboardFrames::new(&request)
+            .unwrap()
+            .web_settings(&request)
+            .unwrap();
+        assert_eq!(
+            (settings.video_codec.as_str(), settings.audio_codec.as_str()),
+            ("vp9", "opus")
+        );
+
+        for (output, codec) in [
+            ("clip.webm", Some(VideoCodec::Libx264)),
+            ("clip.mp4", Some(VideoCodec::Gif)),
+            ("clip.avi", None),
+        ] {
+            let mut request = storyboard(output);
+            request.codec = codec;
+            let frames = StoryboardFrames::new(&request).unwrap();
+            assert!(frames.web_settings(&request).is_err(), "{output} {codec:?}");
+        }
+    }
+
+    #[test]
+    fn exports_webm_with_a_trimmed_soundtrack() {
+        if !available() {
+            return;
+        }
+        let directory = osb_core::io::temp_dir().join("osbtk-media-settings");
+        osb_core::io::create_dir_all(&directory).unwrap();
+        image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 128, 255, 255]))
+            .save(directory.join("dot.png"))
+            .unwrap();
+        let audio = directory.join("tone.wav");
+        let status = Command::new(tools::ffmpeg(None).unwrap())
+            .args([
+                "-y",
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "sine=frequency=440:duration=2",
+            ])
+            .arg(&audio)
+            .status()
+            .unwrap();
+        assert!(status.success());
+
+        let output = directory.join("storyboard.webm");
+        let mut request = storyboard(output.to_str().unwrap());
+        request.resource_dir = directory.to_str().unwrap().to_string();
+        request.audio_path = Some(audio.to_str().unwrap().to_string());
+        request.audio_bitrate = Some(64);
+        request.start = Some(0.5);
+        request.end = Some(1.5);
+        request.crf = Some(40);
+        request.preset = Some(VideoPreset::Ultrafast);
+        let info = export_storyboard_video(&request).unwrap();
+        assert_eq!(info.video_codec.as_deref(), Some("vp9"));
+        assert_eq!(info.audio_codec.as_deref(), Some("opus"));
+        assert!((info.duration - 1.0).abs() < 0.15, "{}", info.duration);
+    }
+
+    #[test]
+    fn says_where_to_get_ffmpeg_when_it_is_missing() {
+        let error = export_storyboard_video(&StoryboardVideoRequest {
+            ffmpeg_path: Some("Z:/nowhere/ffmpeg.exe".to_string()),
+            ..storyboard("x.mp4")
+        })
+        .unwrap_err();
+        assert!(
+            error.contains("`ffmpegPath`") && error.contains("Z:/nowhere"),
+            "{error}"
+        );
+        let error = probe(&MediaInfoRequest {
+            path: "x.mp4".to_string(),
+            ffprobe_path: Some("Z:/nowhere/ffprobe".to_string()),
+        })
+        .unwrap_err();
+        assert!(error.contains("`ffprobePath`"), "{error}");
     }
 }

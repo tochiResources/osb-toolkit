@@ -333,6 +333,8 @@ from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
 from osbtk.models.api.media.frame_index_result import FrameIndexResult
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.api.media.lod_sample_result import LodSampleResult
+from osbtk.models.api.media.media_info_request import MediaInfoRequest
+from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
 from osbtk.models.api.optimize.keyframes_result import KeyframesResult
 from osbtk.models.api.optimize.optimize_osu_request import OptimizeOsuRequest
@@ -764,9 +766,13 @@ from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.loops.loop_detection_output import LoopDetectionOutput
 from osbtk.models.loops.loop_sample import LoopSample
+from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.media.media_info import MediaInfo
+from osbtk.models.media.media_tools import MediaTools
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.media.resolved_media_tools import ResolvedMediaTools
 from osbtk.models.media.video_codec import VideoCodec
+from osbtk.models.media.video_preset import VideoPreset
 from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
 from osbtk.models.optimize.optimize_options import OptimizeOptions
 from osbtk.models.optimize.optimize_osu_stats import OptimizeOsuStats

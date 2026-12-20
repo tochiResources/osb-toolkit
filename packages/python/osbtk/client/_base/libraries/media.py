@@ -3,16 +3,21 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.media.media_api import MediaAPI
+from osbtk.models.media.audio_codec import AudioCodec
 from osbtk.models.api.media.encode_video_request import EncodeVideoRequest
 from osbtk.models.api.media.extract_audio_request import ExtractAudioRequest
 from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.media.media_info import MediaInfo
-from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models.api.media.media_info_request import MediaInfoRequest
+from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
+from osbtk.models.media.media_tools import MediaTools
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.media.resolved_media_tools import ResolvedMediaTools
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
 from osbtk.models.media.video_codec import VideoCodec
-from osbtk.client.options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions, to_kwargs
+from osbtk.models.media.video_preset import VideoPreset
+from osbtk.client.options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, MediaInfoOptions, MediaSetToolsOptions, StoryboardVideoOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -81,7 +86,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[VideoCodec], crf: Optional[int], *, pixelFormat: Optional[PixelFormat] = None) -> MediaInfo:
+    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[VideoCodec], crf: Optional[int], *, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, pixelFormat: Optional[PixelFormat] = None) -> MediaInfo:
         """Encode an image sequence into a video file and return its media metadata.
 
         Args:
@@ -122,7 +127,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int) -> MediaInfo:
-        """Render storyboard text or a model into a video file and return its media metadata.
+        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Args:
             text: The `.osb` storyboard text.
@@ -138,8 +143,8 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioPath: Optional[str] = None, crf: Optional[int] = None, end: Optional[float] = None, fps: Optional[float] = None, pixelFormat: Optional[PixelFormat] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, start: Optional[float] = None) -> MediaInfo:
-        """Render storyboard text or a model into a video file and return its media metadata.
+    def export_storyboard_video(cls, text: str, resourceDir: str, output: str, width: int, height: int, *, audioBitrate: Optional[int] = None, audioCodec: Optional[AudioCodec] = None, audioPath: Optional[str] = None, codec: Optional[VideoCodec] = None, crf: Optional[int] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, ffprobePath: Optional[str] = None, fps: Optional[float] = None, pixelFormat: Optional[PixelFormat] = None, preset: Optional[VideoPreset] = None, resolutionX: Optional[float] = None, resolutionY: Optional[float] = None, start: Optional[float] = None, videoBitrate: Optional[int] = None) -> MediaInfo:
+        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Args:
             text: The `.osb` storyboard text.
@@ -156,7 +161,7 @@ class Media(ABC):
     @overload
     @classmethod
     def export_storyboard_video(cls, options: StoryboardVideoOptions) -> MediaInfo:
-        """Render storyboard text or a model into a video file and return its media metadata.
+        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Args:
             options: A storyboard-to-video export request.
@@ -168,7 +173,7 @@ class Media(ABC):
 
     @classmethod
     def export_storyboard_video(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Render storyboard text or a model into a video file and return its media metadata.
+        """Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
 
         Returns:
             The exported video's metadata
@@ -179,6 +184,20 @@ class Media(ABC):
     @overload
     @classmethod
     def extract_audio(cls, input: str, output: str) -> None:
+        """Extract the audio track from a media file to the requested output path.
+
+        Args:
+            input: The input media path.
+            output: The output audio path (its extension selects the format).
+
+        Returns:
+            The audio track was extracted to the requested output path
+        """
+        ...
+
+    @overload
+    @classmethod
+    def extract_audio(cls, input: str, output: str, *, ffmpegPath: Optional[str] = None) -> None:
         """Extract the audio track from a media file to the requested output path.
 
         Args:
@@ -229,7 +248,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def extract_frames(cls, input: str, outputDir: str, *, count: Optional[int] = None, end: Optional[float] = None, fps: Optional[float] = None, height: Optional[int] = None, pixelFormat: Optional[PixelFormat] = None, start: Optional[float] = None, width: Optional[int] = None) -> FrameResult:
+    def extract_frames(cls, input: str, outputDir: str, *, count: Optional[int] = None, end: Optional[float] = None, ffmpegPath: Optional[str] = None, fps: Optional[float] = None, height: Optional[int] = None, pixelFormat: Optional[PixelFormat] = None, start: Optional[float] = None, width: Optional[int] = None) -> FrameResult:
         """Extract image frames from a video file and return the frame count.
 
         Args:
@@ -264,13 +283,22 @@ class Media(ABC):
         options = args[0] if args and isinstance(args[0], ExtractFramesOptions) else ExtractFramesOptions(*args, **kwargs)
         return MediaAPI(cls._configuration()).extract_frames(ExtractFramesRequest(**to_kwargs(options)))
 
+    @classmethod
+    def find_tools(cls) -> ResolvedMediaTools:
+        """Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+
+        Returns:
+            The executables found
+        """
+        return MediaAPI(cls._configuration()).find_tools()
+
     @overload
     @classmethod
     def info(cls, path: str) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata.
+        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
 
         Args:
-            path: The input file path.
+            path: The media file to read.
 
         Returns:
             The media metadata
@@ -279,11 +307,24 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def info(cls, options: PathOptions) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata.
+    def info(cls, path: str, *, ffprobePath: Optional[str] = None) -> MediaInfo:
+        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
 
         Args:
-            options: A request carrying a single file path.
+            path: The media file to read.
+
+        Returns:
+            The media metadata
+        """
+        ...
+
+    @overload
+    @classmethod
+    def info(cls, options: MediaInfoOptions) -> MediaInfo:
+        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+
+        Args:
+            options: A media probe request (`Media.info`).
 
         Returns:
             The media metadata
@@ -292,10 +333,87 @@ class Media(ABC):
 
     @classmethod
     def info(cls, *args: object, **kwargs: object) -> MediaInfo:
-        """Read a media file's container, stream and duration metadata.
+        """Read a media file's container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
 
         Returns:
             The media metadata
         """
-        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return MediaAPI(cls._configuration()).info(PathRequest(**to_kwargs(options)))
+        options = args[0] if args and isinstance(args[0], MediaInfoOptions) else MediaInfoOptions(*args, **kwargs)
+        return MediaAPI(cls._configuration()).info(MediaInfoRequest(**to_kwargs(options)))
+
+    @classmethod
+    def reset_tools(cls) -> MediaTools:
+        """Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+
+        Returns:
+            The executables now set (none)
+        """
+        return MediaAPI(cls._configuration()).reset_tools()
+
+    @overload
+    @classmethod
+    def set_tools(cls) -> MediaTools:
+        """Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+
+        Returns:
+            The executables now set
+        """
+        ...
+
+    @overload
+    @classmethod
+    def set_tools(cls, ffmpeg: Optional[str]) -> MediaTools:
+        """Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+
+        Args:
+            ffmpeg: The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+
+        Returns:
+            The executables now set
+        """
+        ...
+
+    @overload
+    @classmethod
+    def set_tools(cls, ffmpeg: Optional[str], *, ffprobe: Optional[str] = None) -> MediaTools:
+        """Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+
+        Args:
+            ffmpeg: The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
+
+        Returns:
+            The executables now set
+        """
+        ...
+
+    @overload
+    @classmethod
+    def set_tools(cls, options: MediaSetToolsOptions) -> MediaTools:
+        """Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+
+        Args:
+            options: A `Media.setTools` request: the `ffmpeg`/`ffprobe` executables every later media operation uses (a request's own `ffmpegPath`/`ffprobePath` still wins).
+
+        Returns:
+            The executables now set
+        """
+        ...
+
+    @classmethod
+    def set_tools(cls, *args: object, **kwargs: object) -> MediaTools:
+        """Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+
+        Returns:
+            The executables now set
+        """
+        options = args[0] if args and isinstance(args[0], MediaSetToolsOptions) else MediaSetToolsOptions(*args, **kwargs)
+        return MediaAPI(cls._configuration()).set_tools(MediaSetToolsRequest(**to_kwargs(options)))
+
+    @classmethod
+    def tools(cls) -> MediaTools:
+        """Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+
+        Returns:
+            The executables set for the process
+        """
+        return MediaAPI(cls._configuration()).tools()
