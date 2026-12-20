@@ -1468,6 +1468,20 @@ struct AeProject {
     std::vector<AeItem> items = {};
 };
 
+/// A binary payload with its media type, as `IO.readBlob` / `IO.writeBlob` use it.
+struct IoBlob {
+    /// The blob's bytes.
+    std::vector<int> content = {};
+    /// The blob's media type (`application/octet-stream` when omitted).
+    std::optional<std::string> mime_type;
+};
+
+/// An owned byte buffer read from or written to a file.
+struct IoBuffer {
+    /// The buffer's bytes.
+    std::vector<int> content = {};
+};
+
 /// Where a font comes from. With neither `path` nor `family` the built-in 8x8 bitmap font is used.
 struct TextFont {
     /// An installed system font family or full name, e.g. `Arial` or `Segoe UI Bold`.

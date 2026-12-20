@@ -2866,6 +2866,12 @@ func NewInjectOsuEventsOptions(osu string, storyboard osb.Storyboard) InjectOsuE
 	return InjectOsuEventsOptions{Osu: osu, Storyboard: storyboard}
 }
 
+// A request to create a unique temporary directory.
+type IoCreateTempDirOptions struct {
+	// The directory-name prefix (default `osbtk`).
+	Prefix *string
+}
+
 // A request to list a directory's entries with their stats.
 type IoListEntriesOptions struct {
 	// The directory path.
@@ -2877,6 +2883,19 @@ type IoListEntriesOptions struct {
 // NewIoListEntriesOptions creates IoListEntriesOptions with its required fields populated.
 func NewIoListEntriesOptions(path string) IoListEntriesOptions {
 	return IoListEntriesOptions{Path: path}
+}
+
+// A request to read the next chunk of an open read stream.
+type IoReadStreamChunkOptions struct {
+	// The stream session id returned by `IO.openReadStream`.
+	Id string
+	// The maximum number of bytes to return (default 65536).
+	MaxBytes *float64
+}
+
+// NewIoReadStreamChunkOptions creates IoReadStreamChunkOptions with its required fields populated.
+func NewIoReadStreamChunkOptions(id string) IoReadStreamChunkOptions {
+	return IoReadStreamChunkOptions{Id: id}
 }
 
 // A request to set when a file was last modified.
@@ -2892,6 +2911,23 @@ func NewIoSetModifiedOptions(path string) IoSetModifiedOptions {
 	return IoSetModifiedOptions{Path: path}
 }
 
+// A request naming an open stream session.
+type IoStreamIdOptions struct {
+	// The stream session id.
+	Id string
+}
+
+// NewIoStreamIdOptions creates IoStreamIdOptions with its required fields populated.
+func NewIoStreamIdOptions(id string) IoStreamIdOptions {
+	return IoStreamIdOptions{Id: id}
+}
+
+// A request for a unique path inside the temporary directory.
+type IoTempPathOptions struct {
+	// The file-name prefix (default `osbtk`).
+	Prefix *string
+}
+
 // A request to copy or rename a path.
 type IoTransferOptions struct {
 	// The source path.
@@ -2905,6 +2941,32 @@ func NewIoTransferOptions(from string, to string) IoTransferOptions {
 	return IoTransferOptions{From: from, To: to}
 }
 
+// A request to write or append a blob to a file.
+type IoWriteBlobOptions struct {
+	// The blob to write.
+	Blob osb.IoBlob
+	// The destination file path.
+	Path string
+}
+
+// NewIoWriteBlobOptions creates IoWriteBlobOptions with its required fields populated.
+func NewIoWriteBlobOptions(path string, blob osb.IoBlob) IoWriteBlobOptions {
+	return IoWriteBlobOptions{Path: path, Blob: blob}
+}
+
+// A request to write or append a byte buffer to a file.
+type IoWriteBufferOptions struct {
+	// The buffer to write.
+	Buffer osb.IoBuffer
+	// The destination file path.
+	Path string
+}
+
+// NewIoWriteBufferOptions creates IoWriteBufferOptions with its required fields populated.
+func NewIoWriteBufferOptions(path string, buffer osb.IoBuffer) IoWriteBufferOptions {
+	return IoWriteBufferOptions{Path: path, Buffer: buffer}
+}
+
 // A request to write raw bytes to a file.
 type IoWriteOptions struct {
 	// The bytes to write.
@@ -2916,6 +2978,19 @@ type IoWriteOptions struct {
 // NewIoWriteOptions creates IoWriteOptions with its required fields populated.
 func NewIoWriteOptions(path string, content []int32) IoWriteOptions {
 	return IoWriteOptions{Path: path, Content: content}
+}
+
+// A request to append a chunk to an open write stream.
+type IoWriteStreamChunkOptions struct {
+	// The bytes to append to the stream.
+	Content []int32
+	// The stream session id returned by `IO.openWriteStream`.
+	Id string
+}
+
+// NewIoWriteStreamChunkOptions creates IoWriteStreamChunkOptions with its required fields populated.
+func NewIoWriteStreamChunkOptions(id string, content []int32) IoWriteStreamChunkOptions {
+	return IoWriteStreamChunkOptions{Id: id, Content: content}
 }
 
 // A request to write UTF-8 text to a file.

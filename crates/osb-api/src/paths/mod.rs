@@ -52,9 +52,11 @@ use crate::helper::{
 use crate::image::*;
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::io::{
-    IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult, IoSetModifiedRequest,
-    IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult, IoWriteTextRequest,
-    IoWriteTextResult,
+    IoBlob, IoBuffer, IoCreateTempDirRequest, IoListEntriesRequest, IoListEntriesResult,
+    IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
+    IoStreamChunk, IoStreamHandle, IoStreamIdRequest, IoTempPathRequest, IoTransferRequest,
+    IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult,
 };
 use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,

@@ -26,11 +26,41 @@ public:
     /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string absolute(T&& value);
 
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+    static std::string absolute_sync(const PathOptions& options);
+
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string absolute_sync(T&& value);
+
     /// Append bytes to a file, creating it when missing.
     static void append(const IoWriteOptions& options);
 
     /// Append bytes to a file, creating it when missing.
     static void append(std::string path, std::vector<int> content);
+
+    /// Append a binary payload to a file, creating it when missing.
+    static void append_blob(const IoWriteBlobOptions& options);
+
+    /// Append a binary payload to a file, creating it when missing.
+    static void append_blob(std::string path, IoBlob blob);
+
+    /// Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+    static void append_blob_sync(const IoWriteBlobOptions& options);
+
+    /// Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+    static void append_blob_sync(std::string path, IoBlob blob);
+
+    /// Append a byte buffer to a file, creating it when missing.
+    static void append_buffer(const IoWriteBufferOptions& options);
+
+    /// Append a byte buffer to a file, creating it when missing.
+    static void append_buffer(std::string path, IoBuffer buffer);
+
+    /// Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+    static void append_buffer_sync(const IoWriteBufferOptions& options);
+
+    /// Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+    static void append_buffer_sync(std::string path, IoBuffer buffer);
 
     /// Append UTF-8 text to a file, creating it when missing.
     static void append_string(const IoWriteTextOptions& options);
@@ -38,11 +68,65 @@ public:
     /// Append UTF-8 text to a file, creating it when missing.
     static void append_string(std::string path, std::string content);
 
+    /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+    static void append_string_sync(const IoWriteTextOptions& options);
+
+    /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+    static void append_string_sync(std::string path, std::string content);
+
+    /// Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+    static void append_sync(const IoWriteOptions& options);
+
+    /// Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+    static void append_sync(std::string path, std::vector<int> content);
+
+    /// Close and discard any open stream session without persisting a write stream's bytes.
+    static void cancel_stream(const IoStreamIdOptions& options);
+
+    /// Close and discard any open stream session without persisting a write stream's bytes.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void cancel_stream(T&& value);
+
+    /// Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`.
+    static void cancel_stream_sync(const IoStreamIdOptions& options);
+
+    /// Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void cancel_stream_sync(T&& value);
+
+    /// Close and release an open read stream session.
+    static void close_read_stream(const IoStreamIdOptions& options);
+
+    /// Close and release an open read stream session.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void close_read_stream(T&& value);
+
+    /// Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+    static void close_read_stream_sync(const IoStreamIdOptions& options);
+
+    /// Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void close_read_stream_sync(T&& value);
+
+    /// Close an open write stream, persisting its bytes and returning the write result.
+    static Json close_write_stream(const IoStreamIdOptions& options);
+
+    /// Close an open write stream, persisting its bytes and returning the write result.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json close_write_stream(T&& value);
+
+    /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+    static Json close_write_stream_sync(const IoStreamIdOptions& options);
+
+    /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json close_write_stream_sync(T&& value);
+
     /// Copy a file from one path to another.
     static void copy(const IoTransferOptions& options);
 
     /// Copy a file from one path to another.
     static void copy(std::string from, std::string to);
+
+    /// Copy a file from one path to another. Synchronous variant of `IO.copy`.
+    static void copy_sync(const IoTransferOptions& options);
+
+    /// Copy a file from one path to another. Synchronous variant of `IO.copy`.
+    static void copy_sync(std::string from, std::string to);
 
     /// Create a directory and any missing parents.
     static void create_dir_all(const PathOptions& options);
@@ -50,14 +134,41 @@ public:
     /// Create a directory and any missing parents.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void create_dir_all(T&& value);
 
+    /// Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+    static void create_dir_all_sync(const PathOptions& options);
+
+    /// Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void create_dir_all_sync(T&& value);
+
+    /// Create and return a unique temporary directory inside the temporary directory.
+    static std::string create_temp_dir(const IoCreateTempDirOptions& options);
+
+    /// Create and return a unique temporary directory inside the temporary directory.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static std::string create_temp_dir(T&& value);
+
+    /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+    static std::string create_temp_dir_sync(const IoCreateTempDirOptions& options);
+
+    /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static std::string create_temp_dir_sync(T&& value);
+
     /// Detect the host environment the filesystem bridge is running in.
     static std::string environment();
+
+    /// Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
+    static std::string environment_sync();
 
     /// Whether a path exists.
     static bool exists(const PathOptions& options);
 
     /// Whether a path exists.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool exists(T&& value);
+
+    /// Whether a path exists. Synchronous variant of `IO.exists`.
+    static bool exists_sync(const PathOptions& options);
+
+    /// Whether a path exists. Synchronous variant of `IO.exists`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool exists_sync(T&& value);
 
     /// Re-export .osb storyboard text using the requested writer settings.
     static std::string export_osb(const ExportOsbOptions& options);
@@ -95,6 +206,12 @@ public:
     /// Return the size of a file in bytes.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double file_size(T&& value);
 
+    /// Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+    static double file_size_sync(const PathOptions& options);
+
+    /// Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double file_size_sync(T&& value);
+
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
     static Json import_osb(const PathOptions& options);
 
@@ -128,17 +245,32 @@ public:
     /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
     static std::string install_global_host();
 
+    /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
+    static std::string install_global_host_sync();
+
     /// Whether a path is a directory.
     static bool is_dir(const PathOptions& options);
 
     /// Whether a path is a directory.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_dir(T&& value);
 
+    /// Whether a path is a directory. Synchronous variant of `IO.isDir`.
+    static bool is_dir_sync(const PathOptions& options);
+
+    /// Whether a path is a directory. Synchronous variant of `IO.isDir`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_dir_sync(T&& value);
+
     /// Whether a path is a regular file.
     static bool is_file(const PathOptions& options);
 
     /// Whether a path is a regular file.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_file(T&& value);
+
+    /// Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+    static bool is_file_sync(const PathOptions& options);
+
+    /// Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static bool is_file_sync(T&& value);
 
     /// List a directory's entry names, sorted.
     static Json list(const PathOptions& options);
@@ -155,11 +287,56 @@ public:
     /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
     static Json list_entries(std::string path, IoListEntriesOptions positional_options);
 
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+    static Json list_entries_sync(const IoListEntriesOptions& options);
+
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json list_entries_sync(T&& value);
+
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+    static Json list_entries_sync(std::string path, IoListEntriesOptions positional_options);
+
+    /// List a directory's entry names, sorted. Synchronous variant of `IO.list`.
+    static Json list_sync(const PathOptions& options);
+
+    /// List a directory's entry names, sorted. Synchronous variant of `IO.list`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json list_sync(T&& value);
+
     /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
     static double modified_time(const PathOptions& options);
 
     /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double modified_time(T&& value);
+
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+    static double modified_time_sync(const PathOptions& options);
+
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double modified_time_sync(T&& value);
+
+    /// Open a chunked read stream over a file and return its session handle.
+    static Json open_read_stream(const PathOptions& options);
+
+    /// Open a chunked read stream over a file and return its session handle.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json open_read_stream(T&& value);
+
+    /// Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+    static Json open_read_stream_sync(const PathOptions& options);
+
+    /// Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json open_read_stream_sync(T&& value);
+
+    /// Open a chunked write stream targeting a file and return its session handle.
+    static Json open_write_stream(const PathOptions& options);
+
+    /// Open a chunked write stream targeting a file and return its session handle.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json open_write_stream(T&& value);
+
+    /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+    static Json open_write_stream_sync(const PathOptions& options);
+
+    /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json open_write_stream_sync(T&& value);
 
     /// Read a file into a byte array.
     static Json read(const PathOptions& options);
@@ -167,11 +344,65 @@ public:
     /// Read a file into a byte array.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read(T&& value);
 
+    /// Read a file as a binary payload with a media type inferred from its extension.
+    static Json read_blob(const PathOptions& options);
+
+    /// Read a file as a binary payload with a media type inferred from its extension.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_blob(T&& value);
+
+    /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+    static Json read_blob_sync(const PathOptions& options);
+
+    /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_blob_sync(T&& value);
+
+    /// Read a file into an owned byte buffer.
+    static Json read_buffer(const PathOptions& options);
+
+    /// Read a file into an owned byte buffer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_buffer(T&& value);
+
+    /// Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+    static Json read_buffer_sync(const PathOptions& options);
+
+    /// Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_buffer_sync(T&& value);
+
+    /// Read the next chunk from an open read stream.
+    static Json read_stream_chunk(const IoReadStreamChunkOptions& options);
+
+    /// Read the next chunk from an open read stream.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_stream_chunk(T&& value);
+
+    /// Read the next chunk from an open read stream.
+    static Json read_stream_chunk(std::string id, IoReadStreamChunkOptions positional_options);
+
+    /// Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+    static Json read_stream_chunk_sync(const IoReadStreamChunkOptions& options);
+
+    /// Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_stream_chunk_sync(T&& value);
+
+    /// Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+    static Json read_stream_chunk_sync(std::string id, IoReadStreamChunkOptions positional_options);
+
     /// Read a file into a UTF-8 string.
     static std::string read_string(const PathOptions& options);
 
     /// Read a file into a UTF-8 string.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string read_string(T&& value);
+
+    /// Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+    static std::string read_string_sync(const PathOptions& options);
+
+    /// Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string read_string_sync(T&& value);
+
+    /// Read a file into a byte array. Synchronous variant of `IO.read`.
+    static Json read_sync(const PathOptions& options);
+
+    /// Read a file into a byte array. Synchronous variant of `IO.read`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json read_sync(T&& value);
 
     /// Remove an empty directory.
     static void remove_dir(const PathOptions& options);
@@ -185,17 +416,41 @@ public:
     /// Remove a directory and everything inside it.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_dir_all(T&& value);
 
+    /// Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+    static void remove_dir_all_sync(const PathOptions& options);
+
+    /// Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_dir_all_sync(T&& value);
+
+    /// Remove an empty directory. Synchronous variant of `IO.removeDir`.
+    static void remove_dir_sync(const PathOptions& options);
+
+    /// Remove an empty directory. Synchronous variant of `IO.removeDir`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_dir_sync(T&& value);
+
     /// Remove a file.
     static void remove_file(const PathOptions& options);
 
     /// Remove a file.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_file(T&& value);
 
+    /// Remove a file. Synchronous variant of `IO.removeFile`.
+    static void remove_file_sync(const PathOptions& options);
+
+    /// Remove a file. Synchronous variant of `IO.removeFile`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_file_sync(T&& value);
+
     /// Rename or move a file from one path to another.
     static void rename(const IoTransferOptions& options);
 
     /// Rename or move a file from one path to another.
     static void rename(std::string from, std::string to);
+
+    /// Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+    static void rename_sync(const IoTransferOptions& options);
+
+    /// Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+    static void rename_sync(std::string from, std::string to);
 
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
     static void set_modified_time(const IoSetModifiedOptions& options);
@@ -206,11 +461,44 @@ public:
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
     static void set_modified_time(std::string path, IoSetModifiedOptions positional_options);
 
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+    static void set_modified_time_sync(const IoSetModifiedOptions& options);
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void set_modified_time_sync(T&& value);
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+    static void set_modified_time_sync(std::string path, IoSetModifiedOptions positional_options);
+
     /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
     static Json stat(const PathOptions& options);
 
     /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json stat(T&& value);
+
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+    static Json stat_sync(const PathOptions& options);
+
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json stat_sync(T&& value);
+
+    /// Return the temporary directory used by the active filesystem context.
+    static std::string temp_dir();
+
+    /// Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
+    static std::string temp_dir_sync();
+
+    /// Return a unique path inside the temporary directory (not created).
+    static std::string temp_path(const IoTempPathOptions& options);
+
+    /// Return a unique path inside the temporary directory (not created).
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static std::string temp_path(T&& value);
+
+    /// Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+    static std::string temp_path_sync(const IoTempPathOptions& options);
+
+    /// Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static std::string temp_path_sync(T&& value);
 
     /// Create a file when it is missing, then set its modification time to now.
     static void touch(const PathOptions& options);
@@ -218,17 +506,71 @@ public:
     /// Create a file when it is missing, then set its modification time to now.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void touch(T&& value);
 
+    /// Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+    static void touch_sync(const PathOptions& options);
+
+    /// Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void touch_sync(T&& value);
+
     /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     static Json write(const IoWriteOptions& options);
 
     /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     static Json write(std::string path, std::vector<int> content);
 
+    /// Write a binary payload to a file and return the written bytes' write result.
+    static Json write_blob(const IoWriteBlobOptions& options);
+
+    /// Write a binary payload to a file and return the written bytes' write result.
+    static Json write_blob(std::string path, IoBlob blob);
+
+    /// Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`.
+    static Json write_blob_sync(const IoWriteBlobOptions& options);
+
+    /// Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`.
+    static Json write_blob_sync(std::string path, IoBlob blob);
+
+    /// Write a byte buffer to a file and return the written buffer's write result.
+    static Json write_buffer(const IoWriteBufferOptions& options);
+
+    /// Write a byte buffer to a file and return the written buffer's write result.
+    static Json write_buffer(std::string path, IoBuffer buffer);
+
+    /// Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`.
+    static Json write_buffer_sync(const IoWriteBufferOptions& options);
+
+    /// Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`.
+    static Json write_buffer_sync(std::string path, IoBuffer buffer);
+
+    /// Append a chunk of bytes to an open write stream.
+    static void write_stream_chunk(const IoWriteStreamChunkOptions& options);
+
+    /// Append a chunk of bytes to an open write stream.
+    static void write_stream_chunk(std::string id, std::vector<int> content);
+
+    /// Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+    static void write_stream_chunk_sync(const IoWriteStreamChunkOptions& options);
+
+    /// Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+    static void write_stream_chunk_sync(std::string id, std::vector<int> content);
+
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     static Json write_string(const IoWriteTextOptions& options);
 
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     static Json write_string(std::string path, std::string content);
+
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+    static Json write_string_sync(const IoWriteTextOptions& options);
+
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+    static Json write_string_sync(std::string path, std::string content);
+
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+    static Json write_sync(const IoWriteOptions& options);
+
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+    static Json write_sync(std::string path, std::vector<int> content);
 
 protected:
     /// The shared stateless native bridge configuration.

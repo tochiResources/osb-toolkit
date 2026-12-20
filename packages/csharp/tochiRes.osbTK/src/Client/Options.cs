@@ -10570,6 +10570,30 @@ public sealed class InjectOsuEventsOptions
 }
 
 /// <summary>
+/// A request to create a unique temporary directory.
+/// </summary>
+public sealed class IoCreateTempDirOptions
+{
+    /// <summary>
+    /// The directory-name prefix (default `osbtk`).
+    /// </summary>
+    public string Prefix { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoCreateTempDirOptions.
+    /// </summary>
+    public IoCreateTempDirOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoCreateTempDirOptions with positional values.
+    /// </summary>
+    public IoCreateTempDirOptions(string Prefix)
+    {
+        this.Prefix = Prefix;
+    }
+}
+
+/// <summary>
 /// A request to list a directory's entries with their stats.
 /// </summary>
 public sealed class IoListEntriesOptions
@@ -10604,6 +10628,44 @@ public sealed class IoListEntriesOptions
     {
         this.Path = Path;
         this.Recursive = Recursive;
+    }
+}
+
+/// <summary>
+/// A request to read the next chunk of an open read stream.
+/// </summary>
+public sealed class IoReadStreamChunkOptions
+{
+    /// <summary>
+    /// The stream session id returned by `IO.openReadStream`.
+    /// </summary>
+    public string Id { get; set; }
+
+    /// <summary>
+    /// The maximum number of bytes to return (default 65536).
+    /// </summary>
+    public double? MaxBytes { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoReadStreamChunkOptions.
+    /// </summary>
+    public IoReadStreamChunkOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoReadStreamChunkOptions with positional values.
+    /// </summary>
+    public IoReadStreamChunkOptions(string Id)
+    {
+        this.Id = Id;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoReadStreamChunkOptions with positional values.
+    /// </summary>
+    public IoReadStreamChunkOptions(string Id, double? MaxBytes)
+    {
+        this.Id = Id;
+        this.MaxBytes = MaxBytes;
     }
 }
 
@@ -10646,6 +10708,54 @@ public sealed class IoSetModifiedOptions
 }
 
 /// <summary>
+/// A request naming an open stream session.
+/// </summary>
+public sealed class IoStreamIdOptions
+{
+    /// <summary>
+    /// The stream session id.
+    /// </summary>
+    public string Id { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoStreamIdOptions.
+    /// </summary>
+    public IoStreamIdOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoStreamIdOptions with positional values.
+    /// </summary>
+    public IoStreamIdOptions(string Id)
+    {
+        this.Id = Id;
+    }
+}
+
+/// <summary>
+/// A request for a unique path inside the temporary directory.
+/// </summary>
+public sealed class IoTempPathOptions
+{
+    /// <summary>
+    /// The file-name prefix (default `osbtk`).
+    /// </summary>
+    public string Prefix { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoTempPathOptions.
+    /// </summary>
+    public IoTempPathOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoTempPathOptions with positional values.
+    /// </summary>
+    public IoTempPathOptions(string Prefix)
+    {
+        this.Prefix = Prefix;
+    }
+}
+
+/// <summary>
 /// A request to copy or rename a path.
 /// </summary>
 public sealed class IoTransferOptions
@@ -10676,6 +10786,66 @@ public sealed class IoTransferOptions
 }
 
 /// <summary>
+/// A request to write or append a blob to a file.
+/// </summary>
+public sealed class IoWriteBlobOptions
+{
+    /// <summary>
+    /// The blob to write.
+    /// </summary>
+    public IoBlob Blob { get; set; }
+
+    /// <summary>
+    /// The destination file path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteBlobOptions.
+    /// </summary>
+    public IoWriteBlobOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteBlobOptions with positional values.
+    /// </summary>
+    public IoWriteBlobOptions(string Path, IoBlob Blob)
+    {
+        this.Path = Path;
+        this.Blob = Blob;
+    }
+}
+
+/// <summary>
+/// A request to write or append a byte buffer to a file.
+/// </summary>
+public sealed class IoWriteBufferOptions
+{
+    /// <summary>
+    /// The buffer to write.
+    /// </summary>
+    public IoBuffer Buffer { get; set; }
+
+    /// <summary>
+    /// The destination file path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteBufferOptions.
+    /// </summary>
+    public IoWriteBufferOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteBufferOptions with positional values.
+    /// </summary>
+    public IoWriteBufferOptions(string Path, IoBuffer Buffer)
+    {
+        this.Path = Path;
+        this.Buffer = Buffer;
+    }
+}
+
+/// <summary>
 /// A request to write raw bytes to a file.
 /// </summary>
 public sealed class IoWriteOptions
@@ -10701,6 +10871,36 @@ public sealed class IoWriteOptions
     public IoWriteOptions(string Path, List<int> Content)
     {
         this.Path = Path;
+        this.Content = Content;
+    }
+}
+
+/// <summary>
+/// A request to append a chunk to an open write stream.
+/// </summary>
+public sealed class IoWriteStreamChunkOptions
+{
+    /// <summary>
+    /// The bytes to append to the stream.
+    /// </summary>
+    public List<int> Content { get; set; }
+
+    /// <summary>
+    /// The stream session id returned by `IO.openWriteStream`.
+    /// </summary>
+    public string Id { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteStreamChunkOptions.
+    /// </summary>
+    public IoWriteStreamChunkOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoWriteStreamChunkOptions with positional values.
+    /// </summary>
+    public IoWriteStreamChunkOptions(string Id, List<int> Content)
+    {
+        this.Id = Id;
         this.Content = Content;
     }
 }

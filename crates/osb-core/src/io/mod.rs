@@ -66,6 +66,13 @@ pub trait Host {
             "this filesystem host cannot set modification times: {path}"
         ))
     }
+
+    /// The host's temporary directory, when it has a real one (Node's
+    /// `os.tmpdir()`, for example). Without it, `osb_core::io::temp_dir` falls
+    /// back to the memory filesystem's `/tmp`.
+    fn temp_dir(&self) -> Option<String> {
+        None
+    }
 }
 
 thread_local! {
@@ -220,6 +227,9 @@ impl Host for SharedHost {
     fn set_modified(&self, path: &str, ms: f64) -> std::result::Result<(), String> {
         self.0.set_modified(path, ms)
     }
+    fn temp_dir(&self) -> Option<String> {
+        self.0.temp_dir()
+    }
 }
 
 fn use_memory() -> bool {
@@ -345,3 +355,5 @@ mod dirs;
 pub use dirs::*;
 mod stat;
 pub use stat::*;
+mod streams;
+pub use streams::*;

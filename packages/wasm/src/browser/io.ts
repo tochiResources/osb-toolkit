@@ -196,6 +196,7 @@ export function createBrowserHost(): IOFileHost {
       }
       modified.set(normalized, modifiedMs);
     },
+    tempDir: () => '/tmp',
   };
 }
 

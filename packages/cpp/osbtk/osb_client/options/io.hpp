@@ -44,12 +44,26 @@ struct InjectOsuEventsOptions {
     Storyboard storyboard = {};
 };
 
+/// A request to create a unique temporary directory.
+struct IoCreateTempDirOptions {
+    /// The directory-name prefix (default `osbtk`).
+    std::optional<std::string> prefix;
+};
+
 /// A request to list a directory's entries with their stats.
 struct IoListEntriesOptions {
     /// The directory path.
     std::string path = "";
     /// Whether to include everything below the directory (default `false`).
     std::optional<bool> recursive;
+};
+
+/// A request to read the next chunk of an open read stream.
+struct IoReadStreamChunkOptions {
+    /// The stream session id returned by `IO.openReadStream`.
+    std::string id = "";
+    /// The maximum number of bytes to return (default 65536).
+    std::optional<double> max_bytes;
 };
 
 /// A request to set when a file was last modified.
@@ -60,6 +74,18 @@ struct IoSetModifiedOptions {
     std::string path = "";
 };
 
+/// A request naming an open stream session.
+struct IoStreamIdOptions {
+    /// The stream session id.
+    std::string id = "";
+};
+
+/// A request for a unique path inside the temporary directory.
+struct IoTempPathOptions {
+    /// The file-name prefix (default `osbtk`).
+    std::optional<std::string> prefix;
+};
+
 /// A request to copy or rename a path.
 struct IoTransferOptions {
     /// The source path.
@@ -68,12 +94,36 @@ struct IoTransferOptions {
     std::string to = "";
 };
 
+/// A request to write or append a blob to a file.
+struct IoWriteBlobOptions {
+    /// The blob to write.
+    IoBlob blob = {};
+    /// The destination file path.
+    std::string path = "";
+};
+
+/// A request to write or append a byte buffer to a file.
+struct IoWriteBufferOptions {
+    /// The buffer to write.
+    IoBuffer buffer = {};
+    /// The destination file path.
+    std::string path = "";
+};
+
 /// A request to write raw bytes to a file.
 struct IoWriteOptions {
     /// The bytes to write.
     std::vector<int> content = {};
     /// The destination file path.
     std::string path = "";
+};
+
+/// A request to append a chunk to an open write stream.
+struct IoWriteStreamChunkOptions {
+    /// The bytes to append to the stream.
+    std::vector<int> content = {};
+    /// The stream session id returned by `IO.openWriteStream`.
+    std::string id = "";
 };
 
 /// A request to write UTF-8 text to a file.

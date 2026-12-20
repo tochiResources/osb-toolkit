@@ -55,6 +55,8 @@ import type { ImageOptions } from '../models/image/ImageOptions';
 import type { ImagePatternKind } from '../models/image/ImagePatternKind';
 import type { ImportPlan } from '../models/interop/ImportPlan';
 import type { ImportPlanOptions } from '../models/interop/ImportPlanOptions';
+import type { IoBlob } from '../models/io/IoBlob';
+import type { IoBuffer } from '../models/io/IoBuffer';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../models/keyframe/Keyframe4';
@@ -4766,6 +4768,21 @@ export function isInjectOsuEventsOptions(value: unknown): value is InjectOsuEven
 }
 
 /**
+ * A request to create a unique temporary directory.
+ */
+export interface IoCreateTempDirOptions {
+    /**
+     * The directory-name prefix (default `osbtk`).
+     */
+    prefix?: string | null;
+}
+
+/** Type guard for {@link IoCreateTempDirOptions}. */
+export function isIoCreateTempDirOptions(value: unknown): value is IoCreateTempDirOptions {
+    return typeof value === 'object' && value !== null && ('prefix' in value);
+}
+
+/**
  * A request to list a directory's entries with their stats.
  */
 export interface IoListEntriesOptions {
@@ -4782,6 +4799,25 @@ export interface IoListEntriesOptions {
 /** Type guard for {@link IoListEntriesOptions}. */
 export function isIoListEntriesOptions(value: unknown): value is IoListEntriesOptions {
     return typeof value === 'object' && value !== null && ('path' in value);
+}
+
+/**
+ * A request to read the next chunk of an open read stream.
+ */
+export interface IoReadStreamChunkOptions {
+    /**
+     * The stream session id returned by `IO.openReadStream`.
+     */
+    id: string;
+    /**
+     * The maximum number of bytes to return (default 65536).
+     */
+    maxBytes?: number | null;
+}
+
+/** Type guard for {@link IoReadStreamChunkOptions}. */
+export function isIoReadStreamChunkOptions(value: unknown): value is IoReadStreamChunkOptions {
+    return typeof value === 'object' && value !== null && ('id' in value);
 }
 
 /**
@@ -4804,6 +4840,36 @@ export function isIoSetModifiedOptions(value: unknown): value is IoSetModifiedOp
 }
 
 /**
+ * A request naming an open stream session.
+ */
+export interface IoStreamIdOptions {
+    /**
+     * The stream session id.
+     */
+    id: string;
+}
+
+/** Type guard for {@link IoStreamIdOptions}. */
+export function isIoStreamIdOptions(value: unknown): value is IoStreamIdOptions {
+    return typeof value === 'object' && value !== null && ('id' in value);
+}
+
+/**
+ * A request for a unique path inside the temporary directory.
+ */
+export interface IoTempPathOptions {
+    /**
+     * The file-name prefix (default `osbtk`).
+     */
+    prefix?: string | null;
+}
+
+/** Type guard for {@link IoTempPathOptions}. */
+export function isIoTempPathOptions(value: unknown): value is IoTempPathOptions {
+    return typeof value === 'object' && value !== null && ('prefix' in value);
+}
+
+/**
  * A request to copy or rename a path.
  */
 export interface IoTransferOptions {
@@ -4823,6 +4889,44 @@ export function isIoTransferOptions(value: unknown): value is IoTransferOptions 
 }
 
 /**
+ * A request to write or append a blob to a file.
+ */
+export interface IoWriteBlobOptions {
+    /**
+     * The blob to write.
+     */
+    blob: IoBlob;
+    /**
+     * The destination file path.
+     */
+    path: string;
+}
+
+/** Type guard for {@link IoWriteBlobOptions}. */
+export function isIoWriteBlobOptions(value: unknown): value is IoWriteBlobOptions {
+    return typeof value === 'object' && value !== null && ('blob' in value && 'path' in value);
+}
+
+/**
+ * A request to write or append a byte buffer to a file.
+ */
+export interface IoWriteBufferOptions {
+    /**
+     * The buffer to write.
+     */
+    buffer: IoBuffer;
+    /**
+     * The destination file path.
+     */
+    path: string;
+}
+
+/** Type guard for {@link IoWriteBufferOptions}. */
+export function isIoWriteBufferOptions(value: unknown): value is IoWriteBufferOptions {
+    return typeof value === 'object' && value !== null && ('buffer' in value && 'path' in value);
+}
+
+/**
  * A request to write raw bytes to a file.
  */
 export interface IoWriteOptions {
@@ -4839,6 +4943,25 @@ export interface IoWriteOptions {
 /** Type guard for {@link IoWriteOptions}. */
 export function isIoWriteOptions(value: unknown): value is IoWriteOptions {
     return typeof value === 'object' && value !== null && ('content' in value && 'path' in value);
+}
+
+/**
+ * A request to append a chunk to an open write stream.
+ */
+export interface IoWriteStreamChunkOptions {
+    /**
+     * The bytes to append to the stream.
+     */
+    content: number[];
+    /**
+     * The stream session id returned by `IO.openWriteStream`.
+     */
+    id: string;
+}
+
+/** Type guard for {@link IoWriteStreamChunkOptions}. */
+export function isIoWriteStreamChunkOptions(value: unknown): value is IoWriteStreamChunkOptions {
+    return typeof value === 'object' && value !== null && ('content' in value && 'id' in value);
 }
 
 /**

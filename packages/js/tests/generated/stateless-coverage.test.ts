@@ -94,7 +94,7 @@ interface LanguageAudit {
 const languages: Record<string, LanguageAudit> = {
   typescript: {
     file: tag => read(tsClientFile(tag, true)),
-    method: name => new RegExp(`\\b(?:static\\s+)?async\\s+${name}\\s*\\(`),
+    method: name => new RegExp(`\\b(?:static\\s+)?(?:async\\s+)?${name}\\s*\\(`),
   },
   csharp: {
     file: tag => read(csClientFile(tag, true)),

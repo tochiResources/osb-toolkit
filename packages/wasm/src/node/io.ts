@@ -4,6 +4,7 @@ import { Stateless } from '../runtime/stateless/index.js';
 import type { IO, IOFileHost } from '../types/node.js';
 
 type NodeFs = typeof import('node:fs');
+type NodeOs = typeof import('node:os');
 
 function nodeFs(): NodeFs {
   const module = nodeBuiltin<NodeFs>('node:fs');
@@ -13,8 +14,17 @@ function nodeFs(): NodeFs {
   return module;
 }
 
+function nodeOs(): NodeOs {
+  const module = nodeBuiltin<NodeOs>('node:os');
+  if (!module) {
+    throw new Error('The Node IO host requires the node:os built-in module.');
+  }
+  return module;
+}
+
 function createNodeHost(): IOFileHost {
   const fs = nodeFs();
+  const os = nodeOs();
   const host: IOFileHost = {
     read: path => new Uint8Array(fs.readFileSync(path)),
     write: (path, bytes) => {
@@ -82,6 +92,7 @@ function createNodeHost(): IOFileHost {
       const stats = fs.statSync(path);
       fs.utimesSync(path, stats.atime, new Date(modifiedMs));
     },
+    tempDir: () => os.tmpdir(),
   };
   return host;
 }

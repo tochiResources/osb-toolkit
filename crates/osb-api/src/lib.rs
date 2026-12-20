@@ -70,9 +70,11 @@ pub use image_gen::{
     RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
 };
 pub use io::{
-    IoEntry, IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult,
-    IoSetModifiedRequest, IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult,
-    IoWriteTextRequest, IoWriteTextResult,
+    IoBlob, IoBuffer, IoCreateTempDirRequest, IoEntry, IoListEntriesRequest, IoListEntriesResult,
+    IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
+    IoStreamChunk, IoStreamHandle, IoStreamIdRequest, IoTempPathRequest, IoTransferRequest,
+    IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult,
 };
 pub use layers::*;
 pub use mapset::{

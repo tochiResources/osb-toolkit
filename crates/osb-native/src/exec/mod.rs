@@ -11,14 +11,17 @@ use osb_api::{
     DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
     ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
     ExtractFramesRequest, FftResult, FitRequest, FitResult, HitObjectsResult, ImageProcessRequest,
-    IoEntry, IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult,
-    IoSetModifiedRequest, IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult,
-    IoWriteTextRequest, IoWriteTextResult, LineIntersectRequest, OptimizeOptions,
-    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
-    OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
-    OszImportRequest, ParseOsbResult, PathRequest, PointListResult, RenderShapesRequest,
-    ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult, StrokeRequest,
-    TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult, VersionResult,
+    IoBlob, IoBuffer, IoCreateTempDirRequest, IoEntry, IoListEntriesRequest, IoListEntriesResult,
+    IoListResult, IoReadResult, IoReadStreamChunkRequest, IoSetModifiedRequest, IoStat,
+    IoStreamChunk, IoStreamHandle, IoStreamIdRequest, IoTempPathRequest, IoTransferRequest,
+    IoWriteBlobRequest, IoWriteBufferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteStreamChunkRequest, IoWriteTextRequest, IoWriteTextResult, LineIntersectRequest,
+    OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult,
+    OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest, PointListResult,
+    RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult,
+    StrokeRequest, TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult,
+    VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::audio::AudioBuffer;
@@ -70,6 +73,14 @@ pub fn exec(request: &str) -> String {
         Err(error) => return error_json(&error),
     };
     let operation = value.get("op").and_then(Value::as_str).unwrap_or("");
+    // `IO.*Sync` operations are the synchronous variants of the async-default
+    // IO surface. They run the same native implementation; the suffix exists so
+    // every SDK exposes the Node-style async/sync split.
+    let operation = if operation.starts_with("IO.") && operation.ends_with("Sync") {
+        &operation[..operation.len() - "Sync".len()]
+    } else {
+        operation
+    };
     if let Some(result) = crate::runtime_object_ops::dispatch(operation, &value) {
         return result;
     }
@@ -241,6 +252,22 @@ pub fn exec(request: &str) -> String {
         "IO.appendString" => io_append_string_op(&value),
         "IO.removeDir" => io_remove_dir_op(&value),
         "IO.absolute" => io_absolute_op(&value),
+        "IO.readBuffer" => io_read_buffer_op(&value),
+        "IO.writeBuffer" => io_write_buffer_op(&value),
+        "IO.appendBuffer" => io_append_buffer_op(&value),
+        "IO.readBlob" => io_read_blob_op(&value),
+        "IO.writeBlob" => io_write_blob_op(&value),
+        "IO.appendBlob" => io_append_blob_op(&value),
+        "IO.openReadStream" => io_open_read_stream_op(&value),
+        "IO.readStreamChunk" => io_read_stream_chunk_op(&value),
+        "IO.closeReadStream" => io_close_read_stream_op(&value),
+        "IO.openWriteStream" => io_open_write_stream_op(&value),
+        "IO.writeStreamChunk" => io_write_stream_chunk_op(&value),
+        "IO.closeWriteStream" => io_close_write_stream_op(&value),
+        "IO.cancelStream" => io_cancel_stream_op(&value),
+        "IO.tempDir" => io_temp_dir_op(),
+        "IO.tempPath" => io_temp_path_op(&value),
+        "IO.createTempDir" => io_create_temp_dir_op(&value),
         "Sqlite.version" => sqlite_version_op(),
         "Sqlite.open" => sqlite_open_op(&value),
         "Sqlite.execute" => sqlite_execute_op(&value),

@@ -64,6 +64,19 @@ inline std::string request_json(const InjectOsuEventsOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoCreateTempDirOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.prefix) add("prefix", sdk::detail::quote(*value.prefix));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoListEntriesOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -74,6 +87,20 @@ inline std::string request_json(const IoListEntriesOptions& value) {
     };
     add("path", sdk::detail::quote(value.path));
     if (value.recursive) add("recursive", (*value.recursive ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoReadStreamChunkOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("id", sdk::detail::quote(value.id));
+    if (value.max_bytes) add("maxBytes", sdk::detail::number(*value.max_bytes));
     body += "}";
     return body;
 }
@@ -92,6 +119,32 @@ inline std::string request_json(const IoSetModifiedOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoStreamIdOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("id", sdk::detail::quote(value.id));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoTempPathOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.prefix) add("prefix", sdk::detail::quote(*value.prefix));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoTransferOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -106,6 +159,34 @@ inline std::string request_json(const IoTransferOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoWriteBlobOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("blob", json(value.blob));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoWriteBufferOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("buffer", json(value.buffer));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoWriteOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -116,6 +197,20 @@ inline std::string request_json(const IoWriteOptions& value) {
     };
     add("content", json(value.content));
     add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoWriteStreamChunkOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("content", json(value.content));
+    add("id", sdk::detail::quote(value.id));
     body += "}";
     return body;
 }

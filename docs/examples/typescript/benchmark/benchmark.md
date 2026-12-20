@@ -59,6 +59,7 @@ function setting(name: string, fallback: number): number {
 const RUNS = Math.max(1, setting('OSBTK_BENCH_RUNS', 7));
 const WARMUPS = setting('OSBTK_BENCH_WARMUPS', 1);
 const VERSION_CALLS = setting('OSBTK_BENCH_VERSION_CALLS', 10000);
+
 function positiveSetting(name: string, fallback: number): number {
   const value = Number.parseFloat(process.env[name] ?? '');
   return Number.isFinite(value) && value > 0 ? value : fallback;
@@ -201,6 +202,7 @@ function setting(name: string, fallback: number): number {
 const RUNS = Math.max(1, setting('OSBTK_BENCH_RUNS', 7));
 const WARMUPS = setting('OSBTK_BENCH_WARMUPS', 1);
 const VERSION_CALLS = setting('OSBTK_BENCH_VERSION_CALLS', 10000);
+
 function positiveSetting(name: string, fallback: number): number {
   const value = Number.parseFloat(process.env[name] ?? '');
   return Number.isFinite(value) && value > 0 ? value : fallback;

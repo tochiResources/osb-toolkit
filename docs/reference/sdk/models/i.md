@@ -442,6 +442,31 @@ A single 64-bit integer value.
 | ---------------------------------------------------------------- | --------- | -------- | ---------------------- |
 | `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `integer` | yes      | The resulting integer. |
 
+## IoBlob {#IoBlob}
+
+A binary payload with its media type, as `IO.readBlob` / `IO.writeBlob` use it.
+
+| Name                                                                                  | Type               | Required | Description                                                      |
+| ------------------------------------------------------------------------------------- | ------------------ | -------- | ---------------------------------------------------------------- |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go)                  | `integer`[]        | yes      | The blob's bytes.                                                |
+| `mimeType` (TypeScript, Java, Python) · `MimeType` (C#, Go) · `mime_type` (Rust, C++) | `string` \| `null` |          | The blob's media type (`application/octet-stream` when omitted). |
+
+## IoBuffer {#IoBuffer}
+
+An owned byte buffer read from or written to a file.
+
+| Name                                                                 | Type        | Required | Description         |
+| -------------------------------------------------------------------- | ----------- | -------- | ------------------- |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The buffer's bytes. |
+
+## IoCreateTempDirRequest {#IoCreateTempDirRequest}
+
+A request to create a unique temporary directory.
+
+| Name                                                               | Type               | Required | Description                                  |
+| ------------------------------------------------------------------ | ------------------ | -------- | -------------------------------------------- |
+| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
+
 ## IoEntry {#IoEntry}
 
 One directory entry with its stat.
@@ -485,6 +510,15 @@ The bytes read from a file.
 | -------------------------------------------------------------------- | ----------- | -------- | ----------------- |
 | `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The file's bytes. |
 
+## IoReadStreamChunkRequest {#IoReadStreamChunkRequest}
+
+A request to read the next chunk of an open read stream.
+
+| Name                                                                                  | Type               | Required | Description                                            |
+| ------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------ |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`           | yes      | The stream session id returned by `IO.openReadStream`. |
+| `maxBytes` (TypeScript, Java, Python) · `MaxBytes` (C#, Go) · `max_bytes` (Rust, C++) | `number` \| `null` |          | The maximum number of bytes to return (default 65536). |
+
 ## IoSetModifiedRequest {#IoSetModifiedRequest}
 
 A request to set when a file was last modified.
@@ -510,6 +544,39 @@ the Unix epoch; a time the file system or host does not record is omitted.
 | `readonly` (TypeScript, Java, Python, Rust, C++) · `Readonly` (C#, Go)                      | `boolean`          | yes      | Whether the path is read-only.                                                     |
 | `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                              | `number`           | yes      | The size in bytes (`0` for directories).                                           |
 
+## IoStreamChunk {#IoStreamChunk}
+
+A chunk read from a stream session.
+
+| Name                                                                 | Type        | Required | Description                                |
+| -------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------ |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes in this chunk.                   |
+| `done` (TypeScript, Java, Python, Rust, C++) · `Done` (C#, Go)       | `boolean`   | yes      | Whether the end of the stream was reached. |
+
+## IoStreamHandle {#IoStreamHandle}
+
+An opaque handle to an open stream session.
+
+| Name                                                       | Type     | Required | Description            |
+| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+
+## IoStreamIdRequest {#IoStreamIdRequest}
+
+A request naming an open stream session.
+
+| Name                                                       | Type     | Required | Description            |
+| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+
+## IoTempPathRequest {#IoTempPathRequest}
+
+A request for a unique path inside the temporary directory.
+
+| Name                                                               | Type               | Required | Description                             |
+| ------------------------------------------------------------------ | ------------------ | -------- | --------------------------------------- |
+| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
+
 ## IoTransferRequest {#IoTransferRequest}
 
 A request to copy or rename a path.
@@ -518,6 +585,24 @@ A request to copy or rename a path.
 | -------------------------------------------------------------- | -------- | -------- | --------------------- |
 | `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
 | `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
+
+## IoWriteBlobRequest {#IoWriteBlobRequest}
+
+A request to write or append a blob to a file.
+
+| Name                                                           | Type                                     | Required | Description                |
+| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
+| `blob` (TypeScript, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
+
+## IoWriteBufferRequest {#IoWriteBufferRequest}
+
+A request to write or append a byte buffer to a file.
+
+| Name                                                               | Type                                         | Required | Description                |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------- |
+| `buffer` (TypeScript, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
 ## IoWriteRequest {#IoWriteRequest}
 
@@ -538,6 +623,15 @@ resolved path and the bytes that were written.
 | `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go)   | `integer`[] | yes      | The bytes that were written.                                                                       |
 | `filepath` (TypeScript, Java, Python, Rust, C++) · `Filepath` (C#, Go) | `string`    | yes      | The resolved file path; in a browser this is reduced to its base name.                             |
 | `written` (TypeScript, Java, Python, Rust, C++) · `Written` (C#, Go)   | `boolean`   | yes      | Whether the content was persisted to a native filesystem (`false` in a memory filesystem context). |
+
+## IoWriteStreamChunkRequest {#IoWriteStreamChunkRequest}
+
+A request to append a chunk to an open write stream.
+
+| Name                                                                 | Type        | Required | Description                                             |
+| -------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------------------- |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
 
 ## IoWriteTextRequest {#IoWriteTextRequest}
 

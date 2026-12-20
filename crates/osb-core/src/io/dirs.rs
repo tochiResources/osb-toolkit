@@ -357,8 +357,19 @@ pub fn set_mode(_path: impl AsRef<Path>, _mode: u32) -> Result<()> {
 
 // ------------------------------------------------------------------- temp
 
-/// The system temporary directory.
+/// The system temporary directory. An installed host that has a real temporary
+/// directory (Node's `os.tmpdir()`) wins; memory and browser filesystems use
+/// their virtual `/tmp`, and native contexts use the OS temp directory.
 pub fn temp_dir() -> PathBuf {
+    if let Some(host) = host() {
+        if let Some(directory) = host.temp_dir() {
+            return PathBuf::from(directory);
+        }
+        return PathBuf::from("/tmp");
+    }
+    if use_memory() {
+        return PathBuf::from("/tmp");
+    }
     #[cfg(not(target_arch = "wasm32"))]
     {
         std::env::temp_dir()
@@ -369,6 +380,16 @@ pub fn temp_dir() -> PathBuf {
     }
 }
 
+#[cfg(target_arch = "wasm32")]
+fn process_id() -> u32 {
+    0
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn process_id() -> u32 {
+    std::process::id()
+}
+
 /// A unique path inside the temp directory, prefixed with `prefix`.
 ///
 /// The path is not created; it is only guaranteed to be unique for the process.
@@ -376,7 +397,8 @@ pub fn temp_path(prefix: &str) -> PathBuf {
     use std::sync::atomic::{AtomicU64, Ordering};
     static COUNTER: AtomicU64 = AtomicU64::new(0);
     let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
-    temp_dir().join(format!("{prefix}-{}-{seq}", std::process::id()))
+    let prefix = if prefix.is_empty() { "osbtk" } else { prefix };
+    temp_dir().join(format!("{prefix}-{}-{seq}", process_id()))
 }
 
 /// Create (and return) a unique temporary directory prefixed with `prefix`.

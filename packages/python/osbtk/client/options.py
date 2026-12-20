@@ -64,6 +64,8 @@ from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.image.image_pattern_kind import ImagePatternKind
 from osbtk.models.interop.import_plan import ImportPlan
 from osbtk.models.interop.import_plan_options import ImportPlanOptions
+from osbtk.models.io.io_blob import IoBlob
+from osbtk.models.io.io_buffer import IoBuffer
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
@@ -2188,12 +2190,26 @@ class InjectOsuEventsOptions:
     exportSettings: Optional[ExportSettings] = None
 
 @dataclass
+class IoCreateTempDirOptions:
+    """A request to create a unique temporary directory."""
+    # The directory-name prefix (default `osbtk`).
+    prefix: Optional[str] = None
+
+@dataclass
 class IoListEntriesOptions:
     """A request to list a directory's entries with their stats."""
     # The directory path.
     path: str
     # Whether to include everything below the directory (default `false`).
     recursive: Optional[bool] = None
+
+@dataclass
+class IoReadStreamChunkOptions:
+    """A request to read the next chunk of an open read stream."""
+    # The stream session id returned by `IO.openReadStream`.
+    id: str
+    # The maximum number of bytes to return (default 65536).
+    maxBytes: Optional[float] = None
 
 @dataclass
 class IoSetModifiedOptions:
@@ -2204,6 +2220,18 @@ class IoSetModifiedOptions:
     modifiedMs: Optional[float] = None
 
 @dataclass
+class IoStreamIdOptions:
+    """A request naming an open stream session."""
+    # The stream session id.
+    id: str
+
+@dataclass
+class IoTempPathOptions:
+    """A request for a unique path inside the temporary directory."""
+    # The file-name prefix (default `osbtk`).
+    prefix: Optional[str] = None
+
+@dataclass
 class IoTransferOptions:
     """A request to copy or rename a path."""
     # The source path.
@@ -2212,11 +2240,35 @@ class IoTransferOptions:
     to: str
 
 @dataclass
+class IoWriteBlobOptions:
+    """A request to write or append a blob to a file."""
+    # The destination file path.
+    path: str
+    # The blob to write.
+    blob: IoBlob
+
+@dataclass
+class IoWriteBufferOptions:
+    """A request to write or append a byte buffer to a file."""
+    # The destination file path.
+    path: str
+    # The buffer to write.
+    buffer: IoBuffer
+
+@dataclass
 class IoWriteOptions:
     """A request to write raw bytes to a file."""
     # The destination file path.
     path: str
     # The bytes to write.
+    content: List[int]
+
+@dataclass
+class IoWriteStreamChunkOptions:
+    """A request to append a chunk to an open write stream."""
+    # The stream session id returned by `IO.openWriteStream`.
+    id: str
+    # The bytes to append to the stream.
     content: List[int]
 
 @dataclass

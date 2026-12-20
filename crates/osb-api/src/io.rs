@@ -37,6 +37,101 @@ pub struct IoReadResult {
     pub content: Vec<u8>,
 }
 
+/// An owned byte buffer read from or written to a file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoBuffer {
+    /// The buffer's bytes.
+    pub content: Vec<u8>,
+}
+
+/// A request to write or append a byte buffer to a file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoWriteBufferRequest {
+    /// The destination file path.
+    pub path: String,
+    /// The buffer to write.
+    pub buffer: IoBuffer,
+}
+
+/// A binary payload with its media type, as `IO.readBlob` / `IO.writeBlob` use it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoBlob {
+    /// The blob's bytes.
+    pub content: Vec<u8>,
+    /// The blob's media type (`application/octet-stream` when omitted).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mime_type: Option<String>,
+}
+
+/// A request to write or append a blob to a file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoWriteBlobRequest {
+    /// The destination file path.
+    pub path: String,
+    /// The blob to write.
+    pub blob: IoBlob,
+}
+
+/// An opaque handle to an open stream session.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoStreamHandle {
+    /// The stream session id.
+    pub id: String,
+}
+
+/// A request to read the next chunk of an open read stream.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoReadStreamChunkRequest {
+    /// The stream session id returned by `IO.openReadStream`.
+    pub id: String,
+    /// The maximum number of bytes to return (default 65536).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<f64>,
+}
+
+/// A chunk read from a stream session.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoStreamChunk {
+    /// The bytes in this chunk.
+    pub content: Vec<u8>,
+    /// Whether the end of the stream was reached.
+    pub done: bool,
+}
+
+/// A request to append a chunk to an open write stream.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoWriteStreamChunkRequest {
+    /// The stream session id returned by `IO.openWriteStream`.
+    pub id: String,
+    /// The bytes to append to the stream.
+    pub content: Vec<u8>,
+}
+
+/// A request naming an open stream session.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoStreamIdRequest {
+    /// The stream session id.
+    pub id: String,
+}
+
+/// A request for a unique path inside the temporary directory.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoTempPathRequest {
+    /// The file-name prefix (default `osbtk`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+/// A request to create a unique temporary directory.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub struct IoCreateTempDirRequest {
+    /// The directory-name prefix (default `osbtk`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
 /// The result of writing raw bytes: whether the content was persisted, the
 /// resolved path and the bytes that were written.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]

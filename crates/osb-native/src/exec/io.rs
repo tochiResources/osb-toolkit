@@ -292,3 +292,203 @@ pub(super) fn io_absolute_op(value: &Value) -> String {
         Err(error) => error_json(&error.to_string()),
     }
 }
+
+fn write_result_json(result: osb_core::io::WriteResult, path: &str) -> String {
+    to_json(&IoWriteResult {
+        written: result.written,
+        content: result.content,
+        filepath: osb_core::io_wasm::output_path(path),
+    })
+}
+
+pub(super) fn io_read_buffer_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::read_buffer(&request.path) {
+        Ok(buffer) => to_json(&IoBuffer {
+            content: buffer.into_vec(),
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_write_buffer_op(value: &Value) -> String {
+    let request: IoWriteBufferRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::write_buffer(&request.path, request.buffer.content) {
+        Ok(result) => write_result_json(result, &request.path),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_append_buffer_op(value: &Value) -> String {
+    let request: IoWriteBufferRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    ok_or_error(osb_core::io_wasm::append_buffer(
+        &request.path,
+        request.buffer.content,
+    ))
+}
+
+fn core_blob(blob: IoBlob) -> osb_core::io::Blob {
+    osb_core::io::Blob {
+        content: blob.content,
+        mime_type: blob.mime_type,
+    }
+}
+
+pub(super) fn io_read_blob_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::read_blob(&request.path) {
+        Ok(blob) => to_json(&IoBlob {
+            content: blob.content,
+            mime_type: blob.mime_type,
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_write_blob_op(value: &Value) -> String {
+    let request: IoWriteBlobRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::write_blob(&request.path, core_blob(request.blob)) {
+        Ok(result) => write_result_json(result, &request.path),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_append_blob_op(value: &Value) -> String {
+    let request: IoWriteBlobRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    ok_or_error(osb_core::io_wasm::append_blob(
+        &request.path,
+        core_blob(request.blob),
+    ))
+}
+
+pub(super) fn io_open_read_stream_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::open_read_stream(&request.path) {
+        Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_read_stream_chunk_op(value: &Value) -> String {
+    let request: IoReadStreamChunkRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let max_bytes = request
+        .max_bytes
+        .filter(|value| value.is_finite() && *value > 0.0)
+        .map(|value| value.floor() as usize);
+    match osb_core::io_wasm::read_stream_chunk(&request.id, max_bytes) {
+        Ok(chunk) => to_json(&IoStreamChunk {
+            content: chunk.content,
+            done: chunk.done,
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_close_read_stream_op(value: &Value) -> String {
+    let request: IoStreamIdRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    ok_or_error(osb_core::io_wasm::close_read_stream(&request.id))
+}
+
+pub(super) fn io_open_write_stream_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::open_write_stream(&request.path) {
+        Ok(handle) => to_json(&IoStreamHandle { id: handle.id }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_write_stream_chunk_op(value: &Value) -> String {
+    let request: IoWriteStreamChunkRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    ok_or_error(osb_core::io_wasm::write_stream_chunk(
+        &request.id,
+        &request.content,
+    ))
+}
+
+pub(super) fn io_close_write_stream_op(value: &Value) -> String {
+    let request: IoStreamIdRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::close_write_stream(&request.id) {
+        Ok(result) => {
+            let path = result.filepath.clone();
+            write_result_json(result, &path)
+        }
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+pub(super) fn io_cancel_stream_op(value: &Value) -> String {
+    let request: IoStreamIdRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    ok_or_error(osb_core::io_wasm::cancel_stream(&request.id))
+}
+
+pub(super) fn io_temp_dir_op() -> String {
+    to_json(&StringResult {
+        value: osb_core::io::temp_dir().to_string_lossy().into_owned(),
+    })
+}
+
+pub(super) fn io_temp_path_op(value: &Value) -> String {
+    let request: IoTempPathRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let prefix = request.prefix.as_deref().unwrap_or("osbtk");
+    to_json(&StringResult {
+        value: osb_core::io_wasm::temp_path(prefix)
+            .map(|path| path.to_string_lossy().into_owned())
+            .unwrap_or_default(),
+    })
+}
+
+pub(super) fn io_create_temp_dir_op(value: &Value) -> String {
+    let request: IoCreateTempDirRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let prefix = request.prefix.as_deref().unwrap_or("osbtk");
+    match osb_core::io_wasm::temp_dir_create(prefix) {
+        Ok(path) => to_json(&StringResult {
+            value: path.to_string_lossy().into_owned(),
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}

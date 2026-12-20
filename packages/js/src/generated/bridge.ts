@@ -394,3 +394,13 @@ function jsonResponse(value: unknown, status: number): Response {
     headers: { 'Content-Type': 'application/json' },
   });
 }
+
+/**
+ * Runs an IO bridge request synchronously over the installed WASM host. This is
+ * what every IO.*Sync client method calls: Rust/WASM executes synchronously,
+ * and the JS IO helpers transform its byte payload into the expected data type.
+ */
+export function syncIOExec(request: unknown): unknown {
+  resolveIO();
+  return native.invoke(withRequestFilesystem(request));
+}

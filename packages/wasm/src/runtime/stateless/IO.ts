@@ -15,10 +15,45 @@ export class IO {
     }
 
     /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+     */
+    static absoluteSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.absoluteSync' });
+    }
+
+    /**
      * Append bytes to a file, creating it when missing.
      */
     static append(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.append' });
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing.
+     */
+    static appendBlob(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendBlob' });
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+     */
+    static appendBlobSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendBlobSync' });
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing.
+     */
+    static appendBuffer(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendBuffer' });
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+     */
+    static appendBufferSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendBufferSync' });
     }
 
     /**
@@ -29,10 +64,73 @@ export class IO {
     }
 
     /**
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+     */
+    static appendStringSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendStringSync' });
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+     */
+    static appendSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendSync' });
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream's bytes.
+     */
+    static cancelStream(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.cancelStream' });
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`.
+     */
+    static cancelStreamSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.cancelStreamSync' });
+    }
+
+    /**
+     * Close and release an open read stream session.
+     */
+    static closeReadStream(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.closeReadStream' });
+    }
+
+    /**
+     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+     */
+    static closeReadStreamSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.closeReadStreamSync' });
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result.
+     */
+    static closeWriteStream(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.closeWriteStream' });
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+     */
+    static closeWriteStreamSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.closeWriteStreamSync' });
+    }
+
+    /**
      * Copy a file from one path to another.
      */
     static copy(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.copy' });
+    }
+
+    /**
+     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
+     */
+    static copySync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.copySync' });
     }
 
     /**
@@ -43,6 +141,27 @@ export class IO {
     }
 
     /**
+     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+     */
+    static createDirAllSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.createDirAllSync' });
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory.
+     */
+    static createTempDir(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.createTempDir' });
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+     */
+    static createTempDirSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.createTempDirSync' });
+    }
+
+    /**
      * Detect the host environment the filesystem bridge is running in.
      */
     static environment(request: StatelessRequest = {}): Json {
@@ -50,10 +169,24 @@ export class IO {
     }
 
     /**
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
+     */
+    static environmentSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.environmentSync' });
+    }
+
+    /**
      * Whether a path exists.
      */
     static exists(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.exists' });
+    }
+
+    /**
+     * Whether a path exists. Synchronous variant of `IO.exists`.
+     */
+    static existsSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.existsSync' });
     }
 
     /**
@@ -92,6 +225,13 @@ export class IO {
     }
 
     /**
+     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+     */
+    static fileSizeSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.fileSizeSync' });
+    }
+
+    /**
      * Read a .osb storyboard file and parse it into the typed storyboard model.
      */
     static importOsb(request: StatelessRequest = {}): Json {
@@ -127,6 +267,13 @@ export class IO {
     }
 
     /**
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
+     */
+    static installGlobalHostSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.installGlobalHostSync' });
+    }
+
+    /**
      * Whether a path is a directory.
      */
     static isDir(request: StatelessRequest = {}): Json {
@@ -134,10 +281,24 @@ export class IO {
     }
 
     /**
+     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
+     */
+    static isDirSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.isDirSync' });
+    }
+
+    /**
      * Whether a path is a regular file.
      */
     static isFile(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.isFile' });
+    }
+
+    /**
+     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+     */
+    static isFileSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.isFileSync' });
     }
 
     /**
@@ -155,10 +316,59 @@ export class IO {
     }
 
     /**
+     * List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+     */
+    static listEntriesSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.listEntriesSync' });
+    }
+
+    /**
+     * List a directory's entry names, sorted. Synchronous variant of `IO.list`.
+     */
+    static listSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.listSync' });
+    }
+
+    /**
      * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
      */
     static modifiedTime(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.modifiedTime' });
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+     */
+    static modifiedTimeSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.modifiedTimeSync' });
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle.
+     */
+    static openReadStream(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.openReadStream' });
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+     */
+    static openReadStreamSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.openReadStreamSync' });
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle.
+     */
+    static openWriteStream(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.openWriteStream' });
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+     */
+    static openWriteStreamSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.openWriteStreamSync' });
     }
 
     /**
@@ -169,10 +379,66 @@ export class IO {
     }
 
     /**
+     * Read a file as a binary payload with a media type inferred from its extension.
+     */
+    static readBlob(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readBlob' });
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+     */
+    static readBlobSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readBlobSync' });
+    }
+
+    /**
+     * Read a file into an owned byte buffer.
+     */
+    static readBuffer(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readBuffer' });
+    }
+
+    /**
+     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+     */
+    static readBufferSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readBufferSync' });
+    }
+
+    /**
+     * Read the next chunk from an open read stream.
+     */
+    static readStreamChunk(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readStreamChunk' });
+    }
+
+    /**
+     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+     */
+    static readStreamChunkSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readStreamChunkSync' });
+    }
+
+    /**
      * Read a file into a UTF-8 string.
      */
     static readString(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.readString' });
+    }
+
+    /**
+     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+     */
+    static readStringSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readStringSync' });
+    }
+
+    /**
+     * Read a file into a byte array. Synchronous variant of `IO.read`.
+     */
+    static readSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.readSync' });
     }
 
     /**
@@ -190,10 +456,31 @@ export class IO {
     }
 
     /**
+     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+     */
+    static removeDirAllSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeDirAllSync' });
+    }
+
+    /**
+     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
+     */
+    static removeDirSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeDirSync' });
+    }
+
+    /**
      * Remove a file.
      */
     static removeFile(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.removeFile' });
+    }
+
+    /**
+     * Remove a file. Synchronous variant of `IO.removeFile`.
+     */
+    static removeFileSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeFileSync' });
     }
 
     /**
@@ -204,10 +491,24 @@ export class IO {
     }
 
     /**
+     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+     */
+    static renameSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.renameSync' });
+    }
+
+    /**
      * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
      */
     static setModifiedTime(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.setModifiedTime' });
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+     */
+    static setModifiedTimeSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.setModifiedTimeSync' });
     }
 
     /**
@@ -218,10 +519,52 @@ export class IO {
     }
 
     /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+     */
+    static statSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.statSync' });
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context.
+     */
+    static tempDir(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.tempDir' });
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
+     */
+    static tempDirSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.tempDirSync' });
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created).
+     */
+    static tempPath(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.tempPath' });
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+     */
+    static tempPathSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.tempPathSync' });
+    }
+
+    /**
      * Create a file when it is missing, then set its modification time to now.
      */
     static touch(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.touch' });
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+     */
+    static touchSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.touchSync' });
     }
 
     /**
@@ -232,9 +575,65 @@ export class IO {
     }
 
     /**
+     * Write a binary payload to a file and return the written bytes' write result.
+     */
+    static writeBlob(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeBlob' });
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`.
+     */
+    static writeBlobSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeBlobSync' });
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer's write result.
+     */
+    static writeBuffer(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeBuffer' });
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`.
+     */
+    static writeBufferSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeBufferSync' });
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream.
+     */
+    static writeStreamChunk(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeStreamChunk' });
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+     */
+    static writeStreamChunkSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeStreamChunkSync' });
+    }
+
+    /**
      * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      */
     static writeString(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.writeString' });
+    }
+
+    /**
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+     */
+    static writeStringSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeStringSync' });
+    }
+
+    /**
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+     */
+    static writeSync(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.writeSync' });
     }
 }

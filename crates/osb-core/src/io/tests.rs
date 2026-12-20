@@ -132,6 +132,77 @@ fn lists_entries_with_stats_recursively() {
 }
 
 #[test]
+fn reads_and_writes_buffers_blobs_and_streams() {
+    let dir = temp_dir_create("osb-io-data-types").unwrap();
+    let buffer_path = dir.join("buffer.bin");
+    write_buffer(&buffer_path, Buffer::from_bytes([1, 2, 3])).unwrap();
+    append_buffer(&buffer_path, vec![4, 5]).unwrap();
+    assert_eq!(
+        read_buffer(&buffer_path).unwrap().as_slice(),
+        &[1, 2, 3, 4, 5]
+    );
+
+    let blob_path = dir.join("image.png");
+    let blob = Blob::with_mime_type(vec![9, 8, 7], "image/custom");
+    write_blob(&blob_path, blob.clone()).unwrap();
+    append_blob(&blob_path, Blob::new(vec![6])).unwrap();
+    let read_back = read_blob(&blob_path).unwrap();
+    assert_eq!(read_back.content, vec![9, 8, 7, 6]);
+    assert_eq!(read_back.mime_type.as_deref(), Some("image/png"));
+    assert_eq!(mime_type_for("a.osu"), "text/plain");
+
+    let stream_path = dir.join("stream.bin");
+    write_stream(&stream_path, std::io::Cursor::new(vec![10, 20, 30])).unwrap();
+    let mut stream = read_stream(&stream_path).unwrap();
+    let mut bytes = Vec::new();
+    stream.read_to_end(&mut bytes).unwrap();
+    assert_eq!(bytes, vec![10, 20, 30]);
+    append_stream(&stream_path, std::io::Cursor::new(vec![40])).unwrap();
+    assert_eq!(read(&stream_path).unwrap(), vec![10, 20, 30, 40]);
+
+    remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn stream_sessions_read_write_and_close() {
+    let dir = temp_dir_create("osb-io-sessions").unwrap();
+    let path = dir.join("chunks.bin");
+    write(&path, vec![1, 2, 3, 4, 5]).unwrap();
+
+    let reader = open_read_stream(&path).unwrap();
+    let first = read_stream_chunk(&reader.id, Some(2)).unwrap();
+    assert_eq!(first.content, vec![1, 2]);
+    assert!(!first.done);
+    let rest = read_stream_chunk(&reader.id, None).unwrap();
+    assert_eq!(rest.content, vec![3, 4, 5]);
+    assert!(rest.done);
+    close_read_stream(&reader.id).unwrap();
+    assert!(read_stream_chunk(&reader.id, None).is_err());
+
+    let target = dir.join("written.bin");
+    let write_handle = open_write_stream(&target).unwrap();
+    write_stream_chunk(&write_handle.id, [6, 7]).unwrap();
+    write_stream_chunk(&write_handle.id, [8]).unwrap();
+    let result = close_write_stream(&write_handle.id).unwrap();
+    assert_eq!(result.content, vec![6, 7, 8]);
+    assert_eq!(read(&target).unwrap(), vec![6, 7, 8]);
+    assert!(close_write_stream(&write_handle.id).is_err());
+
+    remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn memory_context_uses_virtual_temp_directory() {
+    let _guard = with_filesystem(FilesystemContext::Memory);
+    assert_eq!(temp_dir(), PathBuf::from("/tmp"));
+    let path = temp_path("osb-memory-temp");
+    assert!(path.starts_with("/tmp"));
+    let dir = temp_dir_create("osb-memory-temp-dir").unwrap();
+    assert!(is_dir(&dir));
+    remove_dir_all(&dir).unwrap();
+}
+
+#[test]
 fn stats_and_times_in_memory_context() {
     let _guard = with_filesystem(FilesystemContext::Memory);
     let file = Path::new("/osb-io-memory-stat/x.bin");

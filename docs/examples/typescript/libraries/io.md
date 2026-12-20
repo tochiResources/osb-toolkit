@@ -46,7 +46,8 @@ async function main(): Promise<void> {
       isDir: await client.io.isDir(ioDir),
       size: await client.io.fileSize(renamed),
       text: await client.io.readString(renamed),
-      bytes: (await client.io.read(renamed)).content.length,
+      bytes: (await client.io.read(renamed)).length,
+      bytesSync: client.io.readSync(renamed).length,
       entries: (await client.io.list(ioDir)).entries,
     };
 

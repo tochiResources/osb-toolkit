@@ -141,7 +141,7 @@ describe('shared global host IO', () => {
         expect(existsSync(path)).toBe(false);
       });
       resolveFilesystem('native');
-      expect(resolveIO().environment()).toBe('node');
+      expect(resolveIO().environmentSync()).toBe('node');
       const nativeWritten = await client.io.writeString({ path, content: 'native' });
       expect(nativeWritten.written).toBe(true);
       expect(existsSync(path)).toBe(true);
@@ -156,8 +156,8 @@ describe('shared global host IO', () => {
     installBrowserIOHost();
     const io = new BrowserIO();
     try {
-      expect(io.environment()).toBe('browser');
-      io.writeText('/virtual/beatmap.osu', OSU);
+      expect(io.environmentSync()).toBe('browser');
+      io.writeTextSync('/virtual/beatmap.osu', OSU);
       expect((await IO.importOsu('/virtual/beatmap.osu')).audioFilename).toBe('song.mp3');
 
       await ImageGen.renderShapes(16, 16, [rectShape()], '/virtual/first.png');
@@ -172,27 +172,27 @@ describe('shared global host IO', () => {
           })
         ).width
       ).toBe(16);
-      expect(io.exists('/virtual/processed.png')).toBe(true);
+      expect(io.existsSync('/virtual/processed.png')).toBe(true);
       const atlas = await ImageGen.packAtlas({
         maxWidth: 64,
         output: '/virtual/atlas.png',
         paths: ['/virtual/first.png', '/virtual/second.png'],
       });
       expect(atlas.frames).toHaveLength(2);
-      expect(io.exists('/virtual/atlas.png')).toBe(true);
+      expect(io.existsSync('/virtual/atlas.png')).toBe(true);
 
       const exported = await IO.exportOsz({
         files: ['/virtual/beatmap.osu'],
         output: '/virtual/map.osz',
       });
       expect(exported.files).toEqual(['beatmap.osu']);
-      expect(io.exists('/virtual/map.osz')).toBe(true);
+      expect(io.existsSync('/virtual/map.osz')).toBe(true);
       const imported = await IO.importOsz({
         outputDir: '/virtual/extracted',
         path: '/virtual/map.osz',
       });
       expect(imported.files).toEqual(['beatmap.osu']);
-      expect(io.readText('/virtual/extracted/beatmap.osu')).toContain('[Metadata]');
+      expect(io.readTextSync('/virtual/extracted/beatmap.osu')).toContain('[Metadata]');
 
       await expect(
         Media.extractFrames({
@@ -201,11 +201,11 @@ describe('shared global host IO', () => {
           count: 1,
         })
       ).rejects.toThrow();
-      expect(io.isDir('/virtual/frames')).toBe(true);
+      expect(io.isDirSync('/virtual/frames')).toBe(true);
 
-      io.writeText('/virtual/mapset/notes.txt', 'mapset text');
-      io.writeText('/virtual/mapset/a.osu', OSU);
-      io.write('/virtual/mapset/dot.png', io.read('/virtual/first.png'));
+      io.writeTextSync('/virtual/mapset/notes.txt', 'mapset text');
+      io.writeTextSync('/virtual/mapset/a.osu', OSU);
+      io.writeSync('/virtual/mapset/dot.png', io.readSync('/virtual/first.png'));
       const generator = new Generator({
         mapsetPath: '/virtual/mapset',
         projectPath: '/virtual/mapset',

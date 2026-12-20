@@ -34,15 +34,26 @@ import moe.tochi.osbtk.model.ExportOsuRequest;
 import moe.tochi.osbtk.model.ExportOsuResult;
 import moe.tochi.osbtk.model.ExportStoryboardRequest;
 import moe.tochi.osbtk.model.InjectOsuEventsRequest;
+import moe.tochi.osbtk.model.IoBlob;
+import moe.tochi.osbtk.model.IoBuffer;
+import moe.tochi.osbtk.model.IoCreateTempDirRequest;
 import moe.tochi.osbtk.model.IoListEntriesRequest;
 import moe.tochi.osbtk.model.IoListEntriesResult;
 import moe.tochi.osbtk.model.IoListResult;
 import moe.tochi.osbtk.model.IoReadResult;
+import moe.tochi.osbtk.model.IoReadStreamChunkRequest;
 import moe.tochi.osbtk.model.IoSetModifiedRequest;
 import moe.tochi.osbtk.model.IoStat;
+import moe.tochi.osbtk.model.IoStreamChunk;
+import moe.tochi.osbtk.model.IoStreamHandle;
+import moe.tochi.osbtk.model.IoStreamIdRequest;
+import moe.tochi.osbtk.model.IoTempPathRequest;
 import moe.tochi.osbtk.model.IoTransferRequest;
+import moe.tochi.osbtk.model.IoWriteBlobRequest;
+import moe.tochi.osbtk.model.IoWriteBufferRequest;
 import moe.tochi.osbtk.model.IoWriteRequest;
 import moe.tochi.osbtk.model.IoWriteResult;
+import moe.tochi.osbtk.model.IoWriteStreamChunkRequest;
 import moe.tochi.osbtk.model.IoWriteTextRequest;
 import moe.tochi.osbtk.model.IoWriteTextResult;
 import moe.tochi.osbtk.model.OkResult;
@@ -225,6 +236,133 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for absoluteSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The absolute path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call absoluteSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.absoluteSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call absoluteSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling absoluteSync(Async)");
+        }
+
+        return absoluteSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+     * @param pathRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The absolute path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult absoluteSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _absoluteSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The absolute path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _absoluteSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = absoluteSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;. (asynchronously)
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The absolute path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call absoluteSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = absoluteSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for append
      * @param ioWriteRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -347,6 +485,514 @@ public class IOAPI {
     public okhttp3.Call appendAsync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = appendValidateBeforeCall(ioWriteRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for appendBlob
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBlobCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBlobRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendBlob";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendBlobValidateBeforeCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBlobRequest' is set
+        if (ioWriteBlobRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBlobRequest' when calling appendBlob(Async)");
+        }
+
+        return appendBlobCall(ioWriteBlobRequest, _callback);
+
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing.
+     * Append a binary payload to a file, creating it when missing.
+     * @param ioWriteBlobRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendBlob(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendBlobWithHttpInfo(ioWriteBlobRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing.
+     * Append a binary payload to a file, creating it when missing.
+     * @param ioWriteBlobRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendBlobWithHttpInfo(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendBlobValidateBeforeCall(ioWriteBlobRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing. (asynchronously)
+     * Append a binary payload to a file, creating it when missing.
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBlobAsync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendBlobValidateBeforeCall(ioWriteBlobRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for appendBlobSync
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBlobSyncCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBlobRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendBlobSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendBlobSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBlobRequest' is set
+        if (ioWriteBlobRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBlobRequest' when calling appendBlobSync(Async)");
+        }
+
+        return appendBlobSyncCall(ioWriteBlobRequest, _callback);
+
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendBlobSync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendBlobSyncWithHttpInfo(ioWriteBlobRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendBlobSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendBlobSyncValidateBeforeCall(ioWriteBlobRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;. (asynchronously)
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The blob was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBlobSyncAsync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendBlobSyncValidateBeforeCall(ioWriteBlobRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for appendBuffer
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBufferCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBufferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendBuffer";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendBufferValidateBeforeCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBufferRequest' is set
+        if (ioWriteBufferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBufferRequest' when calling appendBuffer(Async)");
+        }
+
+        return appendBufferCall(ioWriteBufferRequest, _callback);
+
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing.
+     * Append a byte buffer to a file, creating it when missing.
+     * @param ioWriteBufferRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendBuffer(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendBufferWithHttpInfo(ioWriteBufferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing.
+     * Append a byte buffer to a file, creating it when missing.
+     * @param ioWriteBufferRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendBufferWithHttpInfo(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendBufferValidateBeforeCall(ioWriteBufferRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing. (asynchronously)
+     * Append a byte buffer to a file, creating it when missing.
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBufferAsync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendBufferValidateBeforeCall(ioWriteBufferRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for appendBufferSync
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBufferSyncCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBufferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendBufferSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendBufferSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBufferRequest' is set
+        if (ioWriteBufferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBufferRequest' when calling appendBufferSync(Async)");
+        }
+
+        return appendBufferSyncCall(ioWriteBufferRequest, _callback);
+
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendBufferSync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendBufferSyncWithHttpInfo(ioWriteBufferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendBufferSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendBufferSyncValidateBeforeCall(ioWriteBufferRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;. (asynchronously)
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The buffer was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendBufferSyncAsync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendBufferSyncValidateBeforeCall(ioWriteBufferRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -479,6 +1125,260 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for appendStringSync
+     * @param ioWriteTextRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The text was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendStringSyncCall(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteTextRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendStringSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendStringSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteTextRequest' is set
+        if (ioWriteTextRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteTextRequest' when calling appendStringSync(Async)");
+        }
+
+        return appendStringSyncCall(ioWriteTextRequest, _callback);
+
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The text was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendStringSync(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendStringSyncWithHttpInfo(ioWriteTextRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The text was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendStringSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendStringSyncValidateBeforeCall(ioWriteTextRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;. (asynchronously)
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The text was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendStringSyncAsync(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendStringSyncValidateBeforeCall(ioWriteTextRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for appendSync
+     * @param ioWriteRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The bytes were appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendSyncCall(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.appendSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call appendSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteRequest' is set
+        if (ioWriteRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteRequest' when calling appendSync(Async)");
+        }
+
+        return appendSyncCall(ioWriteRequest, _callback);
+
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+     * @param ioWriteRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The bytes were appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult appendSync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _appendSyncWithHttpInfo(ioWriteRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+     * @param ioWriteRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The bytes were appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _appendSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
+        okhttp3.Call localVarCall = appendSyncValidateBeforeCall(ioWriteRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;. (asynchronously)
+     * Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+     * @param ioWriteRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The bytes were appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call appendSyncAsync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = appendSyncValidateBeforeCall(ioWriteRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for callList
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -606,6 +1506,768 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for cancelStream
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cancelStreamCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.cancelStream";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call cancelStreamValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling cancelStream(Async)");
+        }
+
+        return cancelStreamCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes.
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes.
+     * @param ioStreamIdRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult cancelStream(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _cancelStreamWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes.
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _cancelStreamWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = cancelStreamValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. (asynchronously)
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cancelStreamAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = cancelStreamValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for cancelStreamSync
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cancelStreamSyncCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.cancelStreamSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call cancelStreamSyncValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling cancelStreamSync(Async)");
+        }
+
+        return cancelStreamSyncCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult cancelStreamSync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _cancelStreamSyncWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _cancelStreamSyncWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = cancelStreamSyncValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;. (asynchronously)
+     * Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stream session was discarded </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call cancelStreamSyncAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = cancelStreamSyncValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for closeReadStream
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeReadStreamCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.closeReadStream";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call closeReadStreamValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling closeReadStream(Async)");
+        }
+
+        return closeReadStreamCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close and release an open read stream session.
+     * Close and release an open read stream session.
+     * @param ioStreamIdRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult closeReadStream(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _closeReadStreamWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close and release an open read stream session.
+     * Close and release an open read stream session.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _closeReadStreamWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = closeReadStreamValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close and release an open read stream session. (asynchronously)
+     * Close and release an open read stream session.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeReadStreamAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = closeReadStreamValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for closeReadStreamSync
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeReadStreamSyncCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.closeReadStreamSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call closeReadStreamSyncValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling closeReadStreamSync(Async)");
+        }
+
+        return closeReadStreamSyncCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult closeReadStreamSync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _closeReadStreamSyncWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _closeReadStreamSyncWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = closeReadStreamSyncValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;. (asynchronously)
+     * Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The read stream was closed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeReadStreamSyncAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = closeReadStreamSyncValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for closeWriteStream
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeWriteStreamCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.closeWriteStream";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call closeWriteStreamValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling closeWriteStream(Async)");
+        }
+
+        return closeWriteStreamCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * @param ioStreamIdRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult closeWriteStream(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _closeWriteStreamWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _closeWriteStreamWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = closeWriteStreamValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result. (asynchronously)
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeWriteStreamAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = closeWriteStreamValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for closeWriteStreamSync
+     * @param ioStreamIdRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeWriteStreamSyncCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioStreamIdRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.closeWriteStreamSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call closeWriteStreamSyncValidateBeforeCall(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioStreamIdRequest' is set
+        if (ioStreamIdRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioStreamIdRequest' when calling closeWriteStreamSync(Async)");
+        }
+
+        return closeWriteStreamSyncCall(ioStreamIdRequest, _callback);
+
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult closeWriteStreamSync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _closeWriteStreamSyncWithHttpInfo(ioStreamIdRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _closeWriteStreamSyncWithHttpInfo(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest) throws ApiException {
+        okhttp3.Call localVarCall = closeWriteStreamSyncValidateBeforeCall(ioStreamIdRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;. (asynchronously)
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+     * @param ioStreamIdRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call closeWriteStreamSyncAsync(@javax.annotation.Nonnull IoStreamIdRequest ioStreamIdRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = closeWriteStreamSyncValidateBeforeCall(ioStreamIdRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for copy
      * @param ioTransferRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -728,6 +2390,133 @@ public class IOAPI {
     public okhttp3.Call copyAsync(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = copyValidateBeforeCall(ioTransferRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for copySync
+     * @param ioTransferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was copied </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call copySyncCall(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioTransferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.copySync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call copySyncValidateBeforeCall(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioTransferRequest' is set
+        if (ioTransferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioTransferRequest' when calling copySync(Async)");
+        }
+
+        return copySyncCall(ioTransferRequest, _callback);
+
+    }
+
+    /**
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+     * @param ioTransferRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was copied </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult copySync(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _copySyncWithHttpInfo(ioTransferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+     * @param ioTransferRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was copied </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _copySyncWithHttpInfo(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest) throws ApiException {
+        okhttp3.Call localVarCall = copySyncValidateBeforeCall(ioTransferRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;. (asynchronously)
+     * Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+     * @param ioTransferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was copied </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call copySyncAsync(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = copySyncValidateBeforeCall(ioTransferRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -860,6 +2649,387 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for createDirAllSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was created </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createDirAllSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.createDirAllSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createDirAllSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling createDirAllSync(Async)");
+        }
+
+        return createDirAllSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was created </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult createDirAllSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _createDirAllSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was created </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _createDirAllSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = createDirAllSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;. (asynchronously)
+     * Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was created </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createDirAllSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createDirAllSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createTempDir
+     * @param ioCreateTempDirRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTempDirCall(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioCreateTempDirRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.createTempDir";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTempDirValidateBeforeCall(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioCreateTempDirRequest' is set
+        if (ioCreateTempDirRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioCreateTempDirRequest' when calling createTempDir(Async)");
+        }
+
+        return createTempDirCall(ioCreateTempDirRequest, _callback);
+
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory.
+     * Create and return a unique temporary directory inside the temporary directory.
+     * @param ioCreateTempDirRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult createTempDir(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _createTempDirWithHttpInfo(ioCreateTempDirRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory.
+     * Create and return a unique temporary directory inside the temporary directory.
+     * @param ioCreateTempDirRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _createTempDirWithHttpInfo(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTempDirValidateBeforeCall(ioCreateTempDirRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory. (asynchronously)
+     * Create and return a unique temporary directory inside the temporary directory.
+     * @param ioCreateTempDirRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTempDirAsync(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTempDirValidateBeforeCall(ioCreateTempDirRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createTempDirSync
+     * @param ioCreateTempDirRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTempDirSyncCall(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioCreateTempDirRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.createTempDirSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTempDirSyncValidateBeforeCall(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioCreateTempDirRequest' is set
+        if (ioCreateTempDirRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioCreateTempDirRequest' when calling createTempDirSync(Async)");
+        }
+
+        return createTempDirSyncCall(ioCreateTempDirRequest, _callback);
+
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+     * @param ioCreateTempDirRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult createTempDirSync(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _createTempDirSyncWithHttpInfo(ioCreateTempDirRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+     * @param ioCreateTempDirRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _createTempDirSyncWithHttpInfo(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTempDirSyncValidateBeforeCall(ioCreateTempDirRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;. (asynchronously)
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+     * @param ioCreateTempDirRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The created temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTempDirSyncAsync(@javax.annotation.Nonnull IoCreateTempDirRequest ioCreateTempDirRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTempDirSyncValidateBeforeCall(ioCreateTempDirRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for environment
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -972,6 +3142,123 @@ public class IOAPI {
     public okhttp3.Call environmentAsync(final ApiCallback<StringResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = environmentValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for environmentSync
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call environmentSyncCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.environmentSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call environmentSyncValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return environmentSyncCall(_callback);
+
+    }
+
+    /**
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult environmentSync() throws ApiException {
+        ApiResponse<StringResult> localVarResp = _environmentSyncWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _environmentSyncWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = environmentSyncValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;. (asynchronously)
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call environmentSyncAsync(final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = environmentSyncValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1099,6 +3386,133 @@ public class IOAPI {
     public okhttp3.Call existsAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = existsValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for existsSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path exists </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call existsSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.existsSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call existsSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling existsSync(Async)");
+        }
+
+        return existsSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+     * @param pathRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path exists </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult existsSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _existsSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path exists </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _existsSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = existsSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;. (asynchronously)
+     * Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path exists </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call existsSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = existsSyncValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -1739,6 +4153,133 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for fileSizeSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file size in bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fileSizeSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.fileSizeSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call fileSizeSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling fileSizeSync(Async)");
+        }
+
+        return fileSizeSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+     * @param pathRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file size in bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult fileSizeSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _fileSizeSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file size in bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _fileSizeSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = fileSizeSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;. (asynchronously)
+     * Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file size in bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fileSizeSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = fileSizeSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for importOsb
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2364,6 +4905,123 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for installGlobalHostSync
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call installGlobalHostSyncCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.installGlobalHostSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call installGlobalHostSyncValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return installGlobalHostSyncCall(_callback);
+
+    }
+
+    /**
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult installGlobalHostSync() throws ApiException {
+        ApiResponse<StringResult> localVarResp = _installGlobalHostSyncWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _installGlobalHostSyncWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = installGlobalHostSyncValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;. (asynchronously)
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The detected host environment name </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call installGlobalHostSyncAsync(final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = installGlobalHostSyncValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for isDir
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2486,6 +5144,133 @@ public class IOAPI {
     public okhttp3.Call isDirAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = isDirValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for isDirSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isDirSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.isDirSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call isDirSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling isDirSync(Async)");
+        }
+
+        return isDirSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+     * @param pathRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult isDirSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _isDirSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a directory </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _isDirSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = isDirSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;. (asynchronously)
+     * Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a directory </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isDirSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = isDirSyncValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -2618,6 +5403,133 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for isFileSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a file </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isFileSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.isFileSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call isFileSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling isFileSync(Async)");
+        }
+
+        return isFileSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+     * @param pathRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a file </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult isFileSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _isFileSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a file </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _isFileSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = isFileSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;. (asynchronously)
+     * Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the path is a file </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isFileSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = isFileSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for listEntries
      * @param ioListEntriesRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2741,6 +5653,260 @@ public class IOAPI {
 
         okhttp3.Call localVarCall = listEntriesValidateBeforeCall(ioListEntriesRequest, _callback);
         Type localVarReturnType = new TypeToken<IoListEntriesResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for listEntriesSync
+     * @param ioListEntriesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory entries with their stats </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listEntriesSyncCall(@javax.annotation.Nonnull IoListEntriesRequest ioListEntriesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioListEntriesRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.listEntriesSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listEntriesSyncValidateBeforeCall(@javax.annotation.Nonnull IoListEntriesRequest ioListEntriesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioListEntriesRequest' is set
+        if (ioListEntriesRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioListEntriesRequest' when calling listEntriesSync(Async)");
+        }
+
+        return listEntriesSyncCall(ioListEntriesRequest, _callback);
+
+    }
+
+    /**
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+     * @param ioListEntriesRequest  (required)
+     * @return IoListEntriesResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory entries with their stats </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoListEntriesResult listEntriesSync(@javax.annotation.Nonnull IoListEntriesRequest ioListEntriesRequest) throws ApiException {
+        ApiResponse<IoListEntriesResult> localVarResp = _listEntriesSyncWithHttpInfo(ioListEntriesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+     * @param ioListEntriesRequest  (required)
+     * @return ApiResponse&lt;IoListEntriesResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory entries with their stats </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoListEntriesResult> _listEntriesSyncWithHttpInfo(@javax.annotation.Nonnull IoListEntriesRequest ioListEntriesRequest) throws ApiException {
+        okhttp3.Call localVarCall = listEntriesSyncValidateBeforeCall(ioListEntriesRequest, null);
+        Type localVarReturnType = new TypeToken<IoListEntriesResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;. (asynchronously)
+     * List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+     * @param ioListEntriesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory entries with their stats </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listEntriesSyncAsync(@javax.annotation.Nonnull IoListEntriesRequest ioListEntriesRequest, final ApiCallback<IoListEntriesResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listEntriesSyncValidateBeforeCall(ioListEntriesRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoListEntriesResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for listSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sorted directory entry names </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.listSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling listSync(Async)");
+        }
+
+        return listSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+     * @param pathRequest  (required)
+     * @return IoListResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sorted directory entry names </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoListResult listSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoListResult> localVarResp = _listSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoListResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sorted directory entry names </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoListResult> _listSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = listSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoListResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;. (asynchronously)
+     * List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sorted directory entry names </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call listSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoListResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2872,6 +6038,641 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for modifiedTimeSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time in milliseconds since the Unix epoch </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call modifiedTimeSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.modifiedTimeSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call modifiedTimeSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling modifiedTimeSync(Async)");
+        }
+
+        return modifiedTimeSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+     * @param pathRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time in milliseconds since the Unix epoch </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult modifiedTimeSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _modifiedTimeSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time in milliseconds since the Unix epoch </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _modifiedTimeSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = modifiedTimeSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;. (asynchronously)
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time in milliseconds since the Unix epoch </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call modifiedTimeSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = modifiedTimeSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for openReadStream
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openReadStreamCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.openReadStream";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call openReadStreamValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling openReadStream(Async)");
+        }
+
+        return openReadStreamCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle.
+     * Open a chunked read stream over a file and return its session handle.
+     * @param pathRequest  (required)
+     * @return IoStreamHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamHandle openReadStream(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoStreamHandle> localVarResp = _openReadStreamWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle.
+     * Open a chunked read stream over a file and return its session handle.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoStreamHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamHandle> _openReadStreamWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = openReadStreamValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle. (asynchronously)
+     * Open a chunked read stream over a file and return its session handle.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openReadStreamAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoStreamHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = openReadStreamValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for openReadStreamSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openReadStreamSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.openReadStreamSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call openReadStreamSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling openReadStreamSync(Async)");
+        }
+
+        return openReadStreamSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+     * @param pathRequest  (required)
+     * @return IoStreamHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamHandle openReadStreamSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoStreamHandle> localVarResp = _openReadStreamSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoStreamHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamHandle> _openReadStreamSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = openReadStreamSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;. (asynchronously)
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openReadStreamSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoStreamHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = openReadStreamSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for openWriteStream
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openWriteStreamCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.openWriteStream";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call openWriteStreamValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling openWriteStream(Async)");
+        }
+
+        return openWriteStreamCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle.
+     * Open a chunked write stream targeting a file and return its session handle.
+     * @param pathRequest  (required)
+     * @return IoStreamHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamHandle openWriteStream(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoStreamHandle> localVarResp = _openWriteStreamWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle.
+     * Open a chunked write stream targeting a file and return its session handle.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoStreamHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamHandle> _openWriteStreamWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = openWriteStreamValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle. (asynchronously)
+     * Open a chunked write stream targeting a file and return its session handle.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openWriteStreamAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoStreamHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = openWriteStreamValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for openWriteStreamSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openWriteStreamSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.openWriteStreamSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call openWriteStreamSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling openWriteStreamSync(Async)");
+        }
+
+        return openWriteStreamSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+     * @param pathRequest  (required)
+     * @return IoStreamHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamHandle openWriteStreamSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoStreamHandle> localVarResp = _openWriteStreamSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoStreamHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamHandle> _openWriteStreamSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = openWriteStreamSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;. (asynchronously)
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The opened stream session handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call openWriteStreamSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoStreamHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = openWriteStreamSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for read
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2999,6 +6800,768 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for readBlob
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBlobCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readBlob";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readBlobValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readBlob(Async)");
+        }
+
+        return readBlobCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * @param pathRequest  (required)
+     * @return IoBlob
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoBlob readBlob(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoBlob> localVarResp = _readBlobWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoBlob&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoBlob> _readBlobWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readBlobValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoBlob>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension. (asynchronously)
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBlobAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoBlob> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readBlobValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoBlob>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readBlobSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBlobSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readBlobSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readBlobSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readBlobSync(Async)");
+        }
+
+        return readBlobSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+     * @param pathRequest  (required)
+     * @return IoBlob
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoBlob readBlobSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoBlob> localVarResp = _readBlobSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoBlob&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoBlob> _readBlobSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readBlobSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoBlob>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;. (asynchronously)
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes and media type </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBlobSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoBlob> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readBlobSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoBlob>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readBuffer
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBufferCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readBuffer";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readBufferValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readBuffer(Async)");
+        }
+
+        return readBufferCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file into an owned byte buffer.
+     * Read a file into an owned byte buffer.
+     * @param pathRequest  (required)
+     * @return IoBuffer
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoBuffer readBuffer(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoBuffer> localVarResp = _readBufferWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file into an owned byte buffer.
+     * Read a file into an owned byte buffer.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoBuffer&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoBuffer> _readBufferWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readBufferValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoBuffer>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file into an owned byte buffer. (asynchronously)
+     * Read a file into an owned byte buffer.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBufferAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoBuffer> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readBufferValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoBuffer>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readBufferSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBufferSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readBufferSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readBufferSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readBufferSync(Async)");
+        }
+
+        return readBufferSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+     * @param pathRequest  (required)
+     * @return IoBuffer
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoBuffer readBufferSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoBuffer> localVarResp = _readBufferSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoBuffer&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoBuffer> _readBufferSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readBufferSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoBuffer>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;. (asynchronously)
+     * Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes as a buffer </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readBufferSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoBuffer> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readBufferSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoBuffer>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readStreamChunk
+     * @param ioReadStreamChunkRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStreamChunkCall(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioReadStreamChunkRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readStreamChunk";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readStreamChunkValidateBeforeCall(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioReadStreamChunkRequest' is set
+        if (ioReadStreamChunkRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioReadStreamChunkRequest' when calling readStreamChunk(Async)");
+        }
+
+        return readStreamChunkCall(ioReadStreamChunkRequest, _callback);
+
+    }
+
+    /**
+     * Read the next chunk from an open read stream.
+     * Read the next chunk from an open read stream.
+     * @param ioReadStreamChunkRequest  (required)
+     * @return IoStreamChunk
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamChunk readStreamChunk(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest) throws ApiException {
+        ApiResponse<IoStreamChunk> localVarResp = _readStreamChunkWithHttpInfo(ioReadStreamChunkRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read the next chunk from an open read stream.
+     * Read the next chunk from an open read stream.
+     * @param ioReadStreamChunkRequest  (required)
+     * @return ApiResponse&lt;IoStreamChunk&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamChunk> _readStreamChunkWithHttpInfo(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest) throws ApiException {
+        okhttp3.Call localVarCall = readStreamChunkValidateBeforeCall(ioReadStreamChunkRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamChunk>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read the next chunk from an open read stream. (asynchronously)
+     * Read the next chunk from an open read stream.
+     * @param ioReadStreamChunkRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStreamChunkAsync(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback<IoStreamChunk> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readStreamChunkValidateBeforeCall(ioReadStreamChunkRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamChunk>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readStreamChunkSync
+     * @param ioReadStreamChunkRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStreamChunkSyncCall(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioReadStreamChunkRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readStreamChunkSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readStreamChunkSyncValidateBeforeCall(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioReadStreamChunkRequest' is set
+        if (ioReadStreamChunkRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioReadStreamChunkRequest' when calling readStreamChunkSync(Async)");
+        }
+
+        return readStreamChunkSyncCall(ioReadStreamChunkRequest, _callback);
+
+    }
+
+    /**
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+     * @param ioReadStreamChunkRequest  (required)
+     * @return IoStreamChunk
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStreamChunk readStreamChunkSync(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest) throws ApiException {
+        ApiResponse<IoStreamChunk> localVarResp = _readStreamChunkSyncWithHttpInfo(ioReadStreamChunkRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+     * @param ioReadStreamChunkRequest  (required)
+     * @return ApiResponse&lt;IoStreamChunk&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStreamChunk> _readStreamChunkSyncWithHttpInfo(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest) throws ApiException {
+        okhttp3.Call localVarCall = readStreamChunkSyncValidateBeforeCall(ioReadStreamChunkRequest, null);
+        Type localVarReturnType = new TypeToken<IoStreamChunk>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;. (asynchronously)
+     * Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+     * @param ioReadStreamChunkRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The next chunk and whether the stream ended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStreamChunkSyncAsync(@javax.annotation.Nonnull IoReadStreamChunkRequest ioReadStreamChunkRequest, final ApiCallback<IoStreamChunk> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readStreamChunkSyncValidateBeforeCall(ioReadStreamChunkRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStreamChunk>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for readString
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3122,6 +7685,260 @@ public class IOAPI {
 
         okhttp3.Call localVarCall = readStringValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readStringSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s UTF-8 text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStringSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readStringSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readStringSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readStringSync(Async)");
+        }
+
+        return readStringSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+     * @param pathRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s UTF-8 text </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult readStringSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _readStringSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s UTF-8 text </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _readStringSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readStringSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;. (asynchronously)
+     * Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s UTF-8 text </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readStringSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readStringSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for readSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.readSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call readSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling readSync(Async)");
+        }
+
+        return readSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+     * @param pathRequest  (required)
+     * @return IoReadResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoReadResult readSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoReadResult> localVarResp = _readSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoReadResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoReadResult> _readSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = readSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoReadResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;. (asynchronously)
+     * Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file&#39;s bytes </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call readSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoReadResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = readSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoReadResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3380,6 +8197,260 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for removeDirAllSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeDirAllSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.removeDirAllSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeDirAllSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling removeDirAllSync(Async)");
+        }
+
+        return removeDirAllSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult removeDirAllSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _removeDirAllSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _removeDirAllSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeDirAllSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;. (asynchronously)
+     * Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeDirAllSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = removeDirAllSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for removeDirSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeDirSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.removeDirSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeDirSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling removeDirSync(Async)");
+        }
+
+        return removeDirSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+     * @param pathRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult removeDirSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _removeDirSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _removeDirSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeDirSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;. (asynchronously)
+     * Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The directory was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeDirSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = removeDirSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for removeFile
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3502,6 +8573,133 @@ public class IOAPI {
     public okhttp3.Call removeFileAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = removeFileValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for removeFileSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeFileSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.removeFileSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeFileSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling removeFileSync(Async)");
+        }
+
+        return removeFileSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+     * @param pathRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult removeFileSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _removeFileSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _removeFileSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeFileSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;. (asynchronously)
+     * Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeFileSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = removeFileSyncValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3634,6 +8832,133 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for renameSync
+     * @param ioTransferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was renamed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call renameSyncCall(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioTransferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.renameSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call renameSyncValidateBeforeCall(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioTransferRequest' is set
+        if (ioTransferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioTransferRequest' when calling renameSync(Async)");
+        }
+
+        return renameSyncCall(ioTransferRequest, _callback);
+
+    }
+
+    /**
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+     * @param ioTransferRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was renamed </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult renameSync(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _renameSyncWithHttpInfo(ioTransferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+     * @param ioTransferRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was renamed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _renameSyncWithHttpInfo(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest) throws ApiException {
+        okhttp3.Call localVarCall = renameSyncValidateBeforeCall(ioTransferRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;. (asynchronously)
+     * Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+     * @param ioTransferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was renamed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call renameSyncAsync(@javax.annotation.Nonnull IoTransferRequest ioTransferRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = renameSyncValidateBeforeCall(ioTransferRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for setModifiedTime
      * @param ioSetModifiedRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3756,6 +9081,133 @@ public class IOAPI {
     public okhttp3.Call setModifiedTimeAsync(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = setModifiedTimeValidateBeforeCall(ioSetModifiedRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setModifiedTimeSync
+     * @param ioSetModifiedRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time was set </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setModifiedTimeSyncCall(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioSetModifiedRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.setModifiedTimeSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setModifiedTimeSyncValidateBeforeCall(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioSetModifiedRequest' is set
+        if (ioSetModifiedRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioSetModifiedRequest' when calling setModifiedTimeSync(Async)");
+        }
+
+        return setModifiedTimeSyncCall(ioSetModifiedRequest, _callback);
+
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+     * @param ioSetModifiedRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time was set </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult setModifiedTimeSync(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _setModifiedTimeSyncWithHttpInfo(ioSetModifiedRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+     * @param ioSetModifiedRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time was set </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _setModifiedTimeSyncWithHttpInfo(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest) throws ApiException {
+        okhttp3.Call localVarCall = setModifiedTimeSyncValidateBeforeCall(ioSetModifiedRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;. (asynchronously)
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+     * @param ioSetModifiedRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The modification time was set </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setModifiedTimeSyncAsync(@javax.annotation.Nonnull IoSetModifiedRequest ioSetModifiedRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setModifiedTimeSyncValidateBeforeCall(ioSetModifiedRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3888,6 +9340,621 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for statSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The path stat </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call statSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.statSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call statSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling statSync(Async)");
+        }
+
+        return statSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+     * @param pathRequest  (required)
+     * @return IoStat
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The path stat </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoStat statSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<IoStat> localVarResp = _statSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;IoStat&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The path stat </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoStat> _statSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = statSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<IoStat>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;. (asynchronously)
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The path stat </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call statSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<IoStat> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = statSyncValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoStat>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for tempDir
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempDirCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.tempDir";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call tempDirValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return tempDirCall(_callback);
+
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context.
+     * Return the temporary directory used by the active filesystem context.
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult tempDir() throws ApiException {
+        ApiResponse<StringResult> localVarResp = _tempDirWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context.
+     * Return the temporary directory used by the active filesystem context.
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _tempDirWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = tempDirValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context. (asynchronously)
+     * Return the temporary directory used by the active filesystem context.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempDirAsync(final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = tempDirValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for tempDirSync
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempDirSyncCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.tempDirSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call tempDirSyncValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return tempDirSyncCall(_callback);
+
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult tempDirSync() throws ApiException {
+        ApiResponse<StringResult> localVarResp = _tempDirSyncWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _tempDirSyncWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = tempDirSyncValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;. (asynchronously)
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The temporary directory path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempDirSyncAsync(final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = tempDirSyncValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for tempPath
+     * @param ioTempPathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempPathCall(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioTempPathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.tempPath";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call tempPathValidateBeforeCall(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioTempPathRequest' is set
+        if (ioTempPathRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioTempPathRequest' when calling tempPath(Async)");
+        }
+
+        return tempPathCall(ioTempPathRequest, _callback);
+
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created).
+     * Return a unique path inside the temporary directory (not created).
+     * @param ioTempPathRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult tempPath(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _tempPathWithHttpInfo(ioTempPathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created).
+     * Return a unique path inside the temporary directory (not created).
+     * @param ioTempPathRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _tempPathWithHttpInfo(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest) throws ApiException {
+        okhttp3.Call localVarCall = tempPathValidateBeforeCall(ioTempPathRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created). (asynchronously)
+     * Return a unique path inside the temporary directory (not created).
+     * @param ioTempPathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempPathAsync(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = tempPathValidateBeforeCall(ioTempPathRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for tempPathSync
+     * @param ioTempPathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempPathSyncCall(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioTempPathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.tempPathSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call tempPathSyncValidateBeforeCall(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioTempPathRequest' is set
+        if (ioTempPathRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioTempPathRequest' when calling tempPathSync(Async)");
+        }
+
+        return tempPathSyncCall(ioTempPathRequest, _callback);
+
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+     * @param ioTempPathRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult tempPathSync(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _tempPathSyncWithHttpInfo(ioTempPathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+     * @param ioTempPathRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _tempPathSyncWithHttpInfo(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest) throws ApiException {
+        okhttp3.Call localVarCall = tempPathSyncValidateBeforeCall(ioTempPathRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;. (asynchronously)
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+     * @param ioTempPathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The unique temporary path </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call tempPathSyncAsync(@javax.annotation.Nonnull IoTempPathRequest ioTempPathRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = tempPathSyncValidateBeforeCall(ioTempPathRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for touch
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4010,6 +10077,133 @@ public class IOAPI {
     public okhttp3.Call touchAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = touchValidateBeforeCall(pathRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for touchSync
+     * @param pathRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was touched </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call touchSyncCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = pathRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.touchSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call touchSyncValidateBeforeCall(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'pathRequest' is set
+        if (pathRequest == null) {
+            throw new ApiException("Missing the required parameter 'pathRequest' when calling touchSync(Async)");
+        }
+
+        return touchSyncCall(pathRequest, _callback);
+
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+     * @param pathRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was touched </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult touchSync(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _touchSyncWithHttpInfo(pathRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+     * @param pathRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was touched </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _touchSyncWithHttpInfo(@javax.annotation.Nonnull PathRequest pathRequest) throws ApiException {
+        okhttp3.Call localVarCall = touchSyncValidateBeforeCall(pathRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;. (asynchronously)
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+     * @param pathRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The file was touched </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call touchSyncAsync(@javax.annotation.Nonnull PathRequest pathRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = touchSyncValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -4142,6 +10336,768 @@ public class IOAPI {
         return localVarCall;
     }
     /**
+     * Build call for writeBlob
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBlobCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBlobRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeBlob";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeBlobValidateBeforeCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBlobRequest' is set
+        if (ioWriteBlobRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBlobRequest' when calling writeBlob(Async)");
+        }
+
+        return writeBlobCall(ioWriteBlobRequest, _callback);
+
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result.
+     * Write a binary payload to a file and return the written bytes&#39; write result.
+     * @param ioWriteBlobRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult writeBlob(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _writeBlobWithHttpInfo(ioWriteBlobRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result.
+     * Write a binary payload to a file and return the written bytes&#39; write result.
+     * @param ioWriteBlobRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _writeBlobWithHttpInfo(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeBlobValidateBeforeCall(ioWriteBlobRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result. (asynchronously)
+     * Write a binary payload to a file and return the written bytes&#39; write result.
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBlobAsync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeBlobValidateBeforeCall(ioWriteBlobRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeBlobSync
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBlobSyncCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBlobRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeBlobSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeBlobSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBlobRequest' is set
+        if (ioWriteBlobRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBlobRequest' when calling writeBlobSync(Async)");
+        }
+
+        return writeBlobSyncCall(ioWriteBlobRequest, _callback);
+
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult writeBlobSync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _writeBlobSyncWithHttpInfo(ioWriteBlobRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _writeBlobSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeBlobSyncValidateBeforeCall(ioWriteBlobRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;. (asynchronously)
+     * Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+     * @param ioWriteBlobRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBlobSyncAsync(@javax.annotation.Nonnull IoWriteBlobRequest ioWriteBlobRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeBlobSyncValidateBeforeCall(ioWriteBlobRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeBuffer
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBufferCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBufferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeBuffer";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeBufferValidateBeforeCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBufferRequest' is set
+        if (ioWriteBufferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBufferRequest' when calling writeBuffer(Async)");
+        }
+
+        return writeBufferCall(ioWriteBufferRequest, _callback);
+
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result.
+     * Write a byte buffer to a file and return the written buffer&#39;s write result.
+     * @param ioWriteBufferRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult writeBuffer(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _writeBufferWithHttpInfo(ioWriteBufferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result.
+     * Write a byte buffer to a file and return the written buffer&#39;s write result.
+     * @param ioWriteBufferRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _writeBufferWithHttpInfo(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeBufferValidateBeforeCall(ioWriteBufferRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. (asynchronously)
+     * Write a byte buffer to a file and return the written buffer&#39;s write result.
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBufferAsync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeBufferValidateBeforeCall(ioWriteBufferRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeBufferSync
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBufferSyncCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteBufferRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeBufferSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeBufferSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteBufferRequest' is set
+        if (ioWriteBufferRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteBufferRequest' when calling writeBufferSync(Async)");
+        }
+
+        return writeBufferSyncCall(ioWriteBufferRequest, _callback);
+
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult writeBufferSync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _writeBufferSyncWithHttpInfo(ioWriteBufferRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _writeBufferSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeBufferSyncValidateBeforeCall(ioWriteBufferRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;. (asynchronously)
+     * Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+     * @param ioWriteBufferRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeBufferSyncAsync(@javax.annotation.Nonnull IoWriteBufferRequest ioWriteBufferRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeBufferSyncValidateBeforeCall(ioWriteBufferRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeStreamChunk
+     * @param ioWriteStreamChunkRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStreamChunkCall(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteStreamChunkRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeStreamChunk";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeStreamChunkValidateBeforeCall(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteStreamChunkRequest' is set
+        if (ioWriteStreamChunkRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteStreamChunkRequest' when calling writeStreamChunk(Async)");
+        }
+
+        return writeStreamChunkCall(ioWriteStreamChunkRequest, _callback);
+
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream.
+     * Append a chunk of bytes to an open write stream.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult writeStreamChunk(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _writeStreamChunkWithHttpInfo(ioWriteStreamChunkRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream.
+     * Append a chunk of bytes to an open write stream.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _writeStreamChunkWithHttpInfo(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeStreamChunkValidateBeforeCall(ioWriteStreamChunkRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream. (asynchronously)
+     * Append a chunk of bytes to an open write stream.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStreamChunkAsync(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeStreamChunkValidateBeforeCall(ioWriteStreamChunkRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeStreamChunkSync
+     * @param ioWriteStreamChunkRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStreamChunkSyncCall(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteStreamChunkRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeStreamChunkSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeStreamChunkSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteStreamChunkRequest' is set
+        if (ioWriteStreamChunkRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteStreamChunkRequest' when calling writeStreamChunkSync(Async)");
+        }
+
+        return writeStreamChunkSyncCall(ioWriteStreamChunkRequest, _callback);
+
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult writeStreamChunkSync(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _writeStreamChunkSyncWithHttpInfo(ioWriteStreamChunkRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _writeStreamChunkSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeStreamChunkSyncValidateBeforeCall(ioWriteStreamChunkRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;. (asynchronously)
+     * Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+     * @param ioWriteStreamChunkRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The chunk was appended </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStreamChunkSyncAsync(@javax.annotation.Nonnull IoWriteStreamChunkRequest ioWriteStreamChunkRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeStreamChunkSyncValidateBeforeCall(ioWriteStreamChunkRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for writeString
      * @param ioWriteTextRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4265,6 +11221,260 @@ public class IOAPI {
 
         okhttp3.Call localVarCall = writeStringValidateBeforeCall(ioWriteTextRequest, _callback);
         Type localVarReturnType = new TypeToken<IoWriteTextResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeStringSync
+     * @param ioWriteTextRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStringSyncCall(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteTextRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeStringSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeStringSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteTextRequest' is set
+        if (ioWriteTextRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteTextRequest' when calling writeStringSync(Async)");
+        }
+
+        return writeStringSyncCall(ioWriteTextRequest, _callback);
+
+    }
+
+    /**
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @return IoWriteTextResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteTextResult writeStringSync(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
+        ApiResponse<IoWriteTextResult> localVarResp = _writeStringSyncWithHttpInfo(ioWriteTextRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @return ApiResponse&lt;IoWriteTextResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteTextResult> _writeStringSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeStringSyncValidateBeforeCall(ioWriteTextRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteTextResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;. (asynchronously)
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+     * @param ioWriteTextRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeStringSyncAsync(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback<IoWriteTextResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeStringSyncValidateBeforeCall(ioWriteTextRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteTextResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for writeSync
+     * @param ioWriteRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeSyncCall(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = ioWriteRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/IO.writeSync";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call writeSyncValidateBeforeCall(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'ioWriteRequest' is set
+        if (ioWriteRequest == null) {
+            throw new ApiException("Missing the required parameter 'ioWriteRequest' when calling writeSync(Async)");
+        }
+
+        return writeSyncCall(ioWriteRequest, _callback);
+
+    }
+
+    /**
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+     * @param ioWriteRequest  (required)
+     * @return IoWriteResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public IoWriteResult writeSync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
+        ApiResponse<IoWriteResult> localVarResp = _writeSyncWithHttpInfo(ioWriteRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+     * @param ioWriteRequest  (required)
+     * @return ApiResponse&lt;IoWriteResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<IoWriteResult> _writeSyncWithHttpInfo(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
+        okhttp3.Call localVarCall = writeSyncValidateBeforeCall(ioWriteRequest, null);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;. (asynchronously)
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+     * @param ioWriteRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call writeSyncAsync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = writeSyncValidateBeforeCall(ioWriteRequest, _callback);
+        Type localVarReturnType = new TypeToken<IoWriteResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

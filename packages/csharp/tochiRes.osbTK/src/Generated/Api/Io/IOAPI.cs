@@ -50,6 +50,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult AbsoluteSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
         /// Append bytes to a file, creating it when missing.
         /// </summary>
         /// <remarks>
@@ -68,6 +88,86 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendBlob(IoWriteBlobRequest ioWriteBlobRequest);
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendBlobSync(IoWriteBlobRequest ioWriteBlobRequest);
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendBuffer(IoWriteBufferRequest ioWriteBufferRequest);
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendBufferSync(IoWriteBufferRequest ioWriteBufferRequest);
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
         /// Append UTF-8 text to a file, creating it when missing.
@@ -90,6 +190,166 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioWriteTextRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendStringSync(IoWriteTextRequest ioWriteTextRequest);
+
+        /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AppendSync(IoWriteRequest ioWriteRequest);
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CancelStream(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CancelStreamSync(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Close and release an open read stream session.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CloseReadStream(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close and release an open read stream session.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CloseReadStreamSync(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult CloseWriteStream(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult CloseWriteStreamSync(IoStreamIdRequest ioStreamIdRequest);
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
         /// Copy a file from one path to another.
         /// </summary>
         /// <remarks>
@@ -105,6 +365,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Copy a file from one path to another.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CopySync(IoTransferRequest ioTransferRequest);
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioTransferRequest"></param>
@@ -130,6 +410,66 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult CreateDirAllSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult CreateTempDir(IoCreateTempDirRequest ioCreateTempDirRequest);
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult CreateTempDirSync(IoCreateTempDirRequest ioCreateTempDirRequest);
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
         /// Detect the host environment the filesystem bridge is running in.
         /// </summary>
         /// <remarks>
@@ -144,6 +484,24 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Detect the host environment the filesystem bridge is running in.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        StringResult EnvironmentSync();
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of StringResult</returns>
@@ -163,6 +521,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Whether a path exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult ExistsSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -268,6 +646,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult FileSizeSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <remarks>
@@ -366,6 +764,24 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        StringResult InstallGlobalHostSync();
+
+        /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
         /// Whether a path is a directory.
         /// </summary>
         /// <remarks>
@@ -386,6 +802,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult IsDirSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
         /// Whether a path is a regular file.
         /// </summary>
         /// <remarks>
@@ -401,6 +837,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Whether a path is a regular file.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult IsFileSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -446,6 +902,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioListEntriesRequest"></param>
         /// <returns>ApiResponse of IoListEntriesResult</returns>
         /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <returns>IoListEntriesResult</returns>
+        IoListEntriesResult ListEntriesSync(IoListEntriesRequest ioListEntriesRequest);
+
+        /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <returns>ApiResponse of IoListEntriesResult</returns>
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoListResult</returns>
+        IoListResult ListSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoListResult</returns>
+        /// <summary>
         /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
         /// </summary>
         /// <remarks>
@@ -465,6 +961,106 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ModifiedTimeSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        IoStreamHandle OpenReadStream(PathRequest pathRequest);
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        IoStreamHandle OpenReadStreamSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        IoStreamHandle OpenWriteStream(PathRequest pathRequest);
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        IoStreamHandle OpenWriteStreamSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
         /// <summary>
         /// Read a file into a byte array.
         /// </summary>
@@ -486,6 +1082,126 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of IoReadResult</returns>
         /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBlob</returns>
+        IoBlob ReadBlob(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBlob</returns>
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBlob</returns>
+        IoBlob ReadBlobSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBlob</returns>
+        /// <summary>
+        /// Read a file into an owned byte buffer.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBuffer</returns>
+        IoBuffer ReadBuffer(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file into an owned byte buffer.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBuffer</returns>
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBuffer</returns>
+        IoBuffer ReadBufferSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBuffer</returns>
+        /// <summary>
+        /// Read the next chunk from an open read stream.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>IoStreamChunk</returns>
+        IoStreamChunk ReadStreamChunk(IoReadStreamChunkRequest ioReadStreamChunkRequest);
+
+        /// <summary>
+        /// Read the next chunk from an open read stream.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>ApiResponse of IoStreamChunk</returns>
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>IoStreamChunk</returns>
+        IoStreamChunk ReadStreamChunkSync(IoReadStreamChunkRequest ioReadStreamChunkRequest);
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>ApiResponse of IoStreamChunk</returns>
+        /// <summary>
         /// Read a file into a UTF-8 string.
         /// </summary>
         /// <remarks>
@@ -505,6 +1221,46 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult ReadStringSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoReadResult</returns>
+        IoReadResult ReadSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoReadResult</returns>
         /// <summary>
         /// Remove an empty directory.
         /// </summary>
@@ -546,6 +1302,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RemoveDirAllSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RemoveDirSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Remove a file.
         /// </summary>
         /// <remarks>
@@ -561,6 +1357,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Remove a file.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RemoveFileSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -586,6 +1402,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioTransferRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult RenameSync(IoTransferRequest ioTransferRequest);
+
+        /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
         /// </summary>
         /// <remarks>
@@ -601,6 +1437,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult SetModifiedTimeSync(IoSetModifiedRequest ioSetModifiedRequest);
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioSetModifiedRequest"></param>
@@ -626,6 +1482,102 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of IoStat</returns>
         /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStat</returns>
+        IoStat StatSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStat</returns>
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        StringResult TempDir();
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        StringResult TempDirSync();
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult TempPath(IoTempPathRequest ioTempPathRequest);
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>StringResult</returns>
+        StringResult TempPathSync(IoTempPathRequest ioTempPathRequest);
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        /// <summary>
         /// Create a file when it is missing, then set its modification time to now.
         /// </summary>
         /// <remarks>
@@ -641,6 +1593,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Create a file when it is missing, then set its modification time to now.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult TouchSync(PathRequest pathRequest);
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -666,6 +1638,126 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioWriteRequest"></param>
         /// <returns>ApiResponse of IoWriteResult</returns>
         /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult WriteBlob(IoWriteBlobRequest ioWriteBlobRequest);
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult WriteBlobSync(IoWriteBlobRequest ioWriteBlobRequest);
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult WriteBuffer(IoWriteBufferRequest ioWriteBufferRequest);
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult WriteBufferSync(IoWriteBufferRequest ioWriteBufferRequest);
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult WriteStreamChunk(IoWriteStreamChunkRequest ioWriteStreamChunkRequest);
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult WriteStreamChunkSync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest);
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
@@ -685,6 +1777,46 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
         /// <returns>ApiResponse of IoWriteTextResult</returns>
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>IoWriteTextResult</returns>
+        IoWriteTextResult WriteStringSync(IoWriteTextRequest ioWriteTextRequest);
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>ApiResponse of IoWriteTextResult</returns>
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        IoWriteResult WriteSync(IoWriteRequest ioWriteRequest);
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -717,6 +1849,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> AbsoluteSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
         /// Append bytes to a file, creating it when missing.
         /// </summary>
         /// <remarks>
@@ -736,6 +1890,94 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendBlobAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendBlobSyncAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendBufferAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendBufferSyncAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
@@ -761,6 +2003,182 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendStringSyncAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> AppendSyncAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CancelStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CancelStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Close and release an open read stream session.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CloseReadStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close and release an open read stream session.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CloseReadStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> CloseWriteStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> CloseWriteStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
         /// Copy a file from one path to another.
         /// </summary>
         /// <remarks>
@@ -777,6 +2195,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Copy a file from one path to another.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CopySyncAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioTransferRequest"></param>
@@ -805,6 +2245,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CreateDirAllSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> CreateTempDirAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> CreateTempDirSyncAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
         /// Detect the host environment the filesystem bridge is running in.
         /// </summary>
         /// <remarks>
@@ -820,6 +2326,26 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Detect the host environment the filesystem bridge is running in.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> EnvironmentSyncAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -841,6 +2367,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Whether a path exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> ExistsSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -957,6 +2505,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> FileSizeSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
         /// Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <remarks>
@@ -1065,6 +2635,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> InstallGlobalHostSyncAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
         /// Whether a path is a directory.
         /// </summary>
         /// <remarks>
@@ -1087,6 +2677,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> IsDirSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
         /// Whether a path is a regular file.
         /// </summary>
         /// <remarks>
@@ -1103,6 +2715,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Whether a path is a regular file.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> IsFileSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1153,6 +2787,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoListEntriesResult)</returns>
         /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoListEntriesResult</returns>
+        System.Threading.Tasks.Task<IoListEntriesResult> ListEntriesSyncAsync(IoListEntriesRequest ioListEntriesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoListEntriesResult)</returns>
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoListResult</returns>
+        System.Threading.Tasks.Task<IoListResult> ListSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoListResult)</returns>
+        /// <summary>
         /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
         /// </summary>
         /// <remarks>
@@ -1174,6 +2852,116 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ModifiedTimeSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        System.Threading.Tasks.Task<IoStreamHandle> OpenReadStreamAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        System.Threading.Tasks.Task<IoStreamHandle> OpenReadStreamSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        System.Threading.Tasks.Task<IoStreamHandle> OpenWriteStreamAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        System.Threading.Tasks.Task<IoStreamHandle> OpenWriteStreamSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
         /// <summary>
         /// Read a file into a byte array.
         /// </summary>
@@ -1197,6 +2985,138 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoReadResult)</returns>
         /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBlob</returns>
+        System.Threading.Tasks.Task<IoBlob> ReadBlobAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBlob)</returns>
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBlob</returns>
+        System.Threading.Tasks.Task<IoBlob> ReadBlobSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBlob)</returns>
+        /// <summary>
+        /// Read a file into an owned byte buffer.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBuffer</returns>
+        System.Threading.Tasks.Task<IoBuffer> ReadBufferAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file into an owned byte buffer.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBuffer)</returns>
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBuffer</returns>
+        System.Threading.Tasks.Task<IoBuffer> ReadBufferSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBuffer)</returns>
+        /// <summary>
+        /// Read the next chunk from an open read stream.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamChunk</returns>
+        System.Threading.Tasks.Task<IoStreamChunk> ReadStreamChunkAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read the next chunk from an open read stream.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamChunk)</returns>
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamChunk</returns>
+        System.Threading.Tasks.Task<IoStreamChunk> ReadStreamChunkSyncAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamChunk)</returns>
+        /// <summary>
         /// Read a file into a UTF-8 string.
         /// </summary>
         /// <remarks>
@@ -1218,6 +3138,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> ReadStringSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoReadResult</returns>
+        System.Threading.Tasks.Task<IoReadResult> ReadSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoReadResult)</returns>
         /// <summary>
         /// Remove an empty directory.
         /// </summary>
@@ -1263,6 +3227,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RemoveDirAllSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RemoveDirSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
         /// Remove a file.
         /// </summary>
         /// <remarks>
@@ -1279,6 +3287,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Remove a file.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RemoveFileSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1307,6 +3337,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> RenameSyncAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
         /// </summary>
         /// <remarks>
@@ -1323,6 +3375,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> SetModifiedTimeSyncAsync(IoSetModifiedRequest ioSetModifiedRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioSetModifiedRequest"></param>
@@ -1351,6 +3425,112 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoStat)</returns>
         /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStat</returns>
+        System.Threading.Tasks.Task<IoStat> StatSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStat)</returns>
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> TempDirAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> TempDirSyncAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> TempPathAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created).
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        System.Threading.Tasks.Task<StringResult> TempPathSyncAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        /// <summary>
         /// Create a file when it is missing, then set its modification time to now.
         /// </summary>
         /// <remarks>
@@ -1367,6 +3547,28 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <remarks>
         /// Create a file when it is missing, then set its modification time to now.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> TouchSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1395,6 +3597,138 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoWriteResult)</returns>
         /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> WriteBlobAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> WriteBlobSyncAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> WriteBufferAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> WriteBufferSyncAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> WriteStreamChunkAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> WriteStreamChunkSyncAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
         /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
@@ -1416,6 +3750,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioWriteTextRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoWriteTextResult)</returns>
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteTextResult</returns>
+        System.Threading.Tasks.Task<IoWriteTextResult> WriteStringSyncAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteTextResult)</returns>
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        System.Threading.Tasks.Task<IoWriteResult> WriteSyncAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <remarks>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -1747,6 +4125,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;. Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult AbsoluteSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _AbsoluteSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;. Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _AbsoluteSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->AbsoluteSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.absoluteSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AbsoluteSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;. Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> AbsoluteSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _AbsoluteSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;. Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of &#x60;IO.absolute&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _AbsoluteSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->AbsoluteSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.absoluteSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AbsoluteSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Append bytes to a file, creating it when missing. Append bytes to a file, creating it when missing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1857,6 +4352,474 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Append", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendBlob(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendBlobWithHttpInfo(ioWriteBlobRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendBlobWithHttpInfo(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->AppendBlob");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendBlob", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendBlobAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendBlobWithHttpInfoAsync(ioWriteBlobRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Append a binary payload to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendBlobWithHttpInfoAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->AppendBlob");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendBlob", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;. Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendBlobSync(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendBlobSyncWithHttpInfo(ioWriteBlobRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;. Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendBlobSyncWithHttpInfo(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->AppendBlobSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendBlobSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;. Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendBlobSyncAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendBlobSyncWithHttpInfoAsync(ioWriteBlobRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;. Append a binary payload to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendBlobSyncWithHttpInfoAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->AppendBlobSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendBlobSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendBuffer(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendBufferWithHttpInfo(ioWriteBufferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendBufferWithHttpInfo(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->AppendBuffer");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendBuffer", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendBufferAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendBufferWithHttpInfoAsync(ioWriteBufferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Append a byte buffer to a file, creating it when missing.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendBufferWithHttpInfoAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->AppendBuffer");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendBuffer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;. Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendBufferSync(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendBufferSyncWithHttpInfo(ioWriteBufferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;. Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendBufferSyncWithHttpInfo(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->AppendBufferSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendBufferSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBufferSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;. Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendBufferSyncAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendBufferSyncWithHttpInfoAsync(ioWriteBufferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;. Append a byte buffer to a file, creating it when missing. Synchronous variant of &#x60;IO.appendBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendBufferSyncWithHttpInfoAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->AppendBufferSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendBufferSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendBufferSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1981,6 +4944,942 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;. Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendStringSync(IoWriteTextRequest ioWriteTextRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendStringSyncWithHttpInfo(ioWriteTextRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;. Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendStringSyncWithHttpInfo(IoWriteTextRequest ioWriteTextRequest)
+        {
+            // verify the required parameter 'ioWriteTextRequest' is set
+            if (ioWriteTextRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteTextRequest' when calling IOAPI->AppendStringSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteTextRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendStringSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;. Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendStringSyncAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendStringSyncWithHttpInfoAsync(ioWriteTextRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;. Append UTF-8 text to a file, creating it when missing. Synchronous variant of &#x60;IO.appendString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendStringSyncWithHttpInfoAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteTextRequest' is set
+            if (ioWriteTextRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteTextRequest' when calling IOAPI->AppendStringSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteTextRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendStringSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;. Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult AppendSync(IoWriteRequest ioWriteRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AppendSyncWithHttpInfo(ioWriteRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;. Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AppendSyncWithHttpInfo(IoWriteRequest ioWriteRequest)
+        {
+            // verify the required parameter 'ioWriteRequest' is set
+            if (ioWriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteRequest' when calling IOAPI->AppendSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.appendSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;. Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> AppendSyncAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AppendSyncWithHttpInfoAsync(ioWriteRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;. Append bytes to a file, creating it when missing. Synchronous variant of &#x60;IO.append&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AppendSyncWithHttpInfoAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteRequest' is set
+            if (ioWriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteRequest' when calling IOAPI->AppendSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.appendSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AppendSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CancelStream(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CancelStreamWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CancelStreamWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CancelStream");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.cancelStream", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CancelStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CancelStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CancelStreamWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Close and discard any open stream session without persisting a write stream&#39;s bytes.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CancelStreamWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CancelStream");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.cancelStream", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CancelStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;. Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CancelStreamSync(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CancelStreamSyncWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;. Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CancelStreamSyncWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CancelStreamSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.cancelStreamSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CancelStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;. Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CancelStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CancelStreamSyncWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;. Close and discard any open stream session without persisting a write stream&#39;s bytes. Synchronous variant of &#x60;IO.cancelStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CancelStreamSyncWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CancelStreamSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.cancelStreamSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CancelStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Close and release an open read stream session.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CloseReadStream(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CloseReadStreamWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Close and release an open read stream session.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CloseReadStreamWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseReadStream");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.closeReadStream", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseReadStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Close and release an open read stream session.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CloseReadStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CloseReadStreamWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Close and release an open read stream session.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CloseReadStreamWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseReadStream");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.closeReadStream", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseReadStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;. Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CloseReadStreamSync(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CloseReadStreamSyncWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;. Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CloseReadStreamSyncWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseReadStreamSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.closeReadStreamSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseReadStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;. Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CloseReadStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CloseReadStreamSyncWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;. Close and release an open read stream session. Synchronous variant of &#x60;IO.closeReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CloseReadStreamSyncWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseReadStreamSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.closeReadStreamSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseReadStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult CloseWriteStream(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _CloseWriteStreamWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _CloseWriteStreamWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseWriteStream");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.closeWriteStream", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseWriteStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> CloseWriteStreamAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _CloseWriteStreamWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Close an open write stream, persisting its bytes and returning the write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _CloseWriteStreamWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseWriteStream");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.closeWriteStream", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseWriteStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;. Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult CloseWriteStreamSync(IoStreamIdRequest ioStreamIdRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _CloseWriteStreamSyncWithHttpInfo(ioStreamIdRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;. Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _CloseWriteStreamSyncWithHttpInfo(IoStreamIdRequest ioStreamIdRequest)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseWriteStreamSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.closeWriteStreamSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseWriteStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;. Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> CloseWriteStreamSyncAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _CloseWriteStreamSyncWithHttpInfoAsync(ioStreamIdRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;. Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of &#x60;IO.closeWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioStreamIdRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _CloseWriteStreamSyncWithHttpInfoAsync(IoStreamIdRequest ioStreamIdRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioStreamIdRequest' is set
+            if (ioStreamIdRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioStreamIdRequest' when calling IOAPI->CloseWriteStreamSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioStreamIdRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.closeWriteStreamSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CloseWriteStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Copy a file from one path to another. Copy a file from one path to another.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2091,6 +5990,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Copy", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;. Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CopySync(IoTransferRequest ioTransferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CopySyncWithHttpInfo(ioTransferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;. Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CopySyncWithHttpInfo(IoTransferRequest ioTransferRequest)
+        {
+            // verify the required parameter 'ioTransferRequest' is set
+            if (ioTransferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTransferRequest' when calling IOAPI->CopySync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTransferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.copySync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CopySync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;. Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CopySyncAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CopySyncWithHttpInfoAsync(ioTransferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;. Copy a file from one path to another. Synchronous variant of &#x60;IO.copy&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CopySyncWithHttpInfoAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioTransferRequest' is set
+            if (ioTransferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTransferRequest' when calling IOAPI->CopySync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTransferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.copySync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CopySync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2215,6 +6231,357 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;. Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult CreateDirAllSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CreateDirAllSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;. Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CreateDirAllSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->CreateDirAllSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.createDirAllSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateDirAllSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;. Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CreateDirAllSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CreateDirAllSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;. Create a directory and any missing parents. Synchronous variant of &#x60;IO.createDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CreateDirAllSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->CreateDirAllSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.createDirAllSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateDirAllSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult CreateTempDir(IoCreateTempDirRequest ioCreateTempDirRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _CreateTempDirWithHttpInfo(ioCreateTempDirRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _CreateTempDirWithHttpInfo(IoCreateTempDirRequest ioCreateTempDirRequest)
+        {
+            // verify the required parameter 'ioCreateTempDirRequest' is set
+            if (ioCreateTempDirRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioCreateTempDirRequest' when calling IOAPI->CreateTempDir");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioCreateTempDirRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.createTempDir", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTempDir", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> CreateTempDirAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _CreateTempDirWithHttpInfoAsync(ioCreateTempDirRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Create and return a unique temporary directory inside the temporary directory.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _CreateTempDirWithHttpInfoAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioCreateTempDirRequest' is set
+            if (ioCreateTempDirRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioCreateTempDirRequest' when calling IOAPI->CreateTempDir");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioCreateTempDirRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.createTempDir", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTempDir", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;. Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult CreateTempDirSync(IoCreateTempDirRequest ioCreateTempDirRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _CreateTempDirSyncWithHttpInfo(ioCreateTempDirRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;. Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _CreateTempDirSyncWithHttpInfo(IoCreateTempDirRequest ioCreateTempDirRequest)
+        {
+            // verify the required parameter 'ioCreateTempDirRequest' is set
+            if (ioCreateTempDirRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioCreateTempDirRequest' when calling IOAPI->CreateTempDirSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioCreateTempDirRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.createTempDirSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTempDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;. Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> CreateTempDirSyncAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _CreateTempDirSyncWithHttpInfoAsync(ioCreateTempDirRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;. Create and return a unique temporary directory inside the temporary directory. Synchronous variant of &#x60;IO.createTempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioCreateTempDirRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _CreateTempDirSyncWithHttpInfoAsync(IoCreateTempDirRequest ioCreateTempDirRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioCreateTempDirRequest' is set
+            if (ioCreateTempDirRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioCreateTempDirRequest' when calling IOAPI->CreateTempDirSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioCreateTempDirRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.createTempDirSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTempDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Detect the host environment the filesystem bridge is running in. Detect the host environment the filesystem bridge is running in.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2309,6 +6676,107 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Environment", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;. Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        public StringResult EnvironmentSync()
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _EnvironmentSyncWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;. Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _EnvironmentSyncWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.environmentSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EnvironmentSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;. Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> EnvironmentSyncAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _EnvironmentSyncWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;. Detect the host environment the filesystem bridge is running in. Synchronous variant of &#x60;IO.environment&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _EnvironmentSyncWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.environmentSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EnvironmentSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -2426,6 +6894,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Exists", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;. Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult ExistsSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _ExistsSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;. Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _ExistsSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ExistsSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/bridge/IO.existsSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExistsSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;. Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> ExistsSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _ExistsSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;. Whether a path exists. Synchronous variant of &#x60;IO.exists&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _ExistsSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ExistsSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/bridge/IO.existsSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ExistsSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -3018,6 +7603,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;. Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult FileSizeSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _FileSizeSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;. Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _FileSizeSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->FileSizeSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/IO.fileSizeSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FileSizeSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;. Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> FileSizeSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _FileSizeSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;. Return the size of a file in bytes. Synchronous variant of &#x60;IO.fileSize&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _FileSizeSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->FileSizeSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/IO.fileSizeSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("FileSizeSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Read a .osb storyboard file and parse it into the typed storyboard model. Read a .osb storyboard file and parse it into the typed storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3587,6 +8289,107 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;. Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        public StringResult InstallGlobalHostSync()
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _InstallGlobalHostSyncWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;. Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _InstallGlobalHostSyncWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.installGlobalHostSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("InstallGlobalHostSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;. Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> InstallGlobalHostSyncAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _InstallGlobalHostSyncWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;. Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of &#x60;IO.installGlobalHost&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _InstallGlobalHostSyncWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.installGlobalHostSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("InstallGlobalHostSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Whether a path is a directory. Whether a path is a directory.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3704,6 +8507,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;. Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult IsDirSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _IsDirSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;. Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _IsDirSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->IsDirSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/bridge/IO.isDirSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IsDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;. Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> IsDirSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _IsDirSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;. Whether a path is a directory. Synchronous variant of &#x60;IO.isDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _IsDirSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->IsDirSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/bridge/IO.isDirSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IsDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Whether a path is a regular file. Whether a path is a regular file.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -3814,6 +8734,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("IsFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;. Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult IsFileSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _IsFileSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;. Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _IsFileSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->IsFileSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/bridge/IO.isFileSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IsFileSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;. Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> IsFileSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _IsFileSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;. Whether a path is a regular file. Synchronous variant of &#x60;IO.isFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _IsFileSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->IsFileSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/bridge/IO.isFileSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("IsFileSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4055,6 +9092,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;. List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <returns>IoListEntriesResult</returns>
+        public IoListEntriesResult ListEntriesSync(IoListEntriesRequest ioListEntriesRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoListEntriesResult> localVarResponse = _ListEntriesSyncWithHttpInfo(ioListEntriesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;. List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <returns>ApiResponse of IoListEntriesResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoListEntriesResult> _ListEntriesSyncWithHttpInfo(IoListEntriesRequest ioListEntriesRequest)
+        {
+            // verify the required parameter 'ioListEntriesRequest' is set
+            if (ioListEntriesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioListEntriesRequest' when calling IOAPI->ListEntriesSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioListEntriesRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoListEntriesResult>("/bridge/IO.listEntriesSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListEntriesSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;. List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoListEntriesResult</returns>
+        public async System.Threading.Tasks.Task<IoListEntriesResult> ListEntriesSyncAsync(IoListEntriesRequest ioListEntriesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoListEntriesResult> localVarResponse = await _ListEntriesSyncWithHttpInfoAsync(ioListEntriesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;. List a directory&#39;s entries with their stats, sorted by path; with &#x60;recursive&#x60;, everything below it. Synchronous variant of &#x60;IO.listEntries&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioListEntriesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoListEntriesResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoListEntriesResult>> _ListEntriesSyncWithHttpInfoAsync(IoListEntriesRequest ioListEntriesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioListEntriesRequest' is set
+            if (ioListEntriesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioListEntriesRequest' when calling IOAPI->ListEntriesSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioListEntriesRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoListEntriesResult>("/bridge/IO.listEntriesSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListEntriesSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;. List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoListResult</returns>
+        public IoListResult ListSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoListResult> localVarResponse = _ListSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;. List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoListResult> _ListSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ListSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoListResult>("/bridge/IO.listSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;. List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoListResult</returns>
+        public async System.Threading.Tasks.Task<IoListResult> ListSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoListResult> localVarResponse = await _ListSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;. List a directory&#39;s entry names, sorted. Synchronous variant of &#x60;IO.list&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoListResult>> _ListSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ListSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoListResult>("/bridge/IO.listSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Return when a file or directory was last modified, in milliseconds since the Unix epoch.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4165,6 +9436,591 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ModifiedTime", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;. Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ModifiedTimeSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ModifiedTimeSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;. Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ModifiedTimeSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ModifiedTimeSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/IO.modifiedTimeSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ModifiedTimeSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;. Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ModifiedTimeSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ModifiedTimeSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;. Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of &#x60;IO.modifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ModifiedTimeSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ModifiedTimeSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/IO.modifiedTimeSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ModifiedTimeSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        public IoStreamHandle OpenReadStream(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = _OpenReadStreamWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> _OpenReadStreamWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenReadStream");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamHandle>("/bridge/IO.openReadStream", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReadStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        public async System.Threading.Tasks.Task<IoStreamHandle> OpenReadStreamAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = await _OpenReadStreamWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Open a chunked read stream over a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamHandle>> _OpenReadStreamWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenReadStream");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamHandle>("/bridge/IO.openReadStream", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReadStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;. Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        public IoStreamHandle OpenReadStreamSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = _OpenReadStreamSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;. Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> _OpenReadStreamSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenReadStreamSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamHandle>("/bridge/IO.openReadStreamSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReadStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;. Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        public async System.Threading.Tasks.Task<IoStreamHandle> OpenReadStreamSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = await _OpenReadStreamSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;. Open a chunked read stream over a file and return its session handle. Synchronous variant of &#x60;IO.openReadStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamHandle>> _OpenReadStreamSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenReadStreamSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamHandle>("/bridge/IO.openReadStreamSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenReadStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        public IoStreamHandle OpenWriteStream(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = _OpenWriteStreamWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> _OpenWriteStreamWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenWriteStream");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamHandle>("/bridge/IO.openWriteStream", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenWriteStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        public async System.Threading.Tasks.Task<IoStreamHandle> OpenWriteStreamAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = await _OpenWriteStreamWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Open a chunked write stream targeting a file and return its session handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamHandle>> _OpenWriteStreamWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenWriteStream");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamHandle>("/bridge/IO.openWriteStream", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenWriteStream", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;. Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStreamHandle</returns>
+        public IoStreamHandle OpenWriteStreamSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = _OpenWriteStreamSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;. Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStreamHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> _OpenWriteStreamSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenWriteStreamSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamHandle>("/bridge/IO.openWriteStreamSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenWriteStreamSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;. Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamHandle</returns>
+        public async System.Threading.Tasks.Task<IoStreamHandle> OpenWriteStreamSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamHandle> localVarResponse = await _OpenWriteStreamSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;. Open a chunked write stream targeting a file and return its session handle. Synchronous variant of &#x60;IO.openWriteStream&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamHandle>> _OpenWriteStreamSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->OpenWriteStreamSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamHandle>("/bridge/IO.openWriteStreamSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpenWriteStreamSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4289,6 +10145,708 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBlob</returns>
+        public IoBlob ReadBlob(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBlob> localVarResponse = _ReadBlobWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBlob</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoBlob> _ReadBlobWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBlob");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoBlob>("/bridge/IO.readBlob", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBlob</returns>
+        public async System.Threading.Tasks.Task<IoBlob> ReadBlobAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBlob> localVarResponse = await _ReadBlobWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Read a file as a binary payload with a media type inferred from its extension.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBlob)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoBlob>> _ReadBlobWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBlob");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoBlob>("/bridge/IO.readBlob", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;. Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBlob</returns>
+        public IoBlob ReadBlobSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBlob> localVarResponse = _ReadBlobSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;. Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBlob</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoBlob> _ReadBlobSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBlobSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoBlob>("/bridge/IO.readBlobSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;. Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBlob</returns>
+        public async System.Threading.Tasks.Task<IoBlob> ReadBlobSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBlob> localVarResponse = await _ReadBlobSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;. Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of &#x60;IO.readBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBlob)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoBlob>> _ReadBlobSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBlobSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoBlob>("/bridge/IO.readBlobSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Read a file into an owned byte buffer.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBuffer</returns>
+        public IoBuffer ReadBuffer(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBuffer> localVarResponse = _ReadBufferWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Read a file into an owned byte buffer.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBuffer</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoBuffer> _ReadBufferWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBuffer");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoBuffer>("/bridge/IO.readBuffer", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Read a file into an owned byte buffer.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBuffer</returns>
+        public async System.Threading.Tasks.Task<IoBuffer> ReadBufferAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBuffer> localVarResponse = await _ReadBufferWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Read a file into an owned byte buffer.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBuffer)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoBuffer>> _ReadBufferWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBuffer");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoBuffer>("/bridge/IO.readBuffer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;. Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoBuffer</returns>
+        public IoBuffer ReadBufferSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBuffer> localVarResponse = _ReadBufferSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;. Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoBuffer</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoBuffer> _ReadBufferSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBufferSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoBuffer>("/bridge/IO.readBufferSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBufferSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;. Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoBuffer</returns>
+        public async System.Threading.Tasks.Task<IoBuffer> ReadBufferSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoBuffer> localVarResponse = await _ReadBufferSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;. Read a file into an owned byte buffer. Synchronous variant of &#x60;IO.readBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoBuffer)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoBuffer>> _ReadBufferSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadBufferSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoBuffer>("/bridge/IO.readBufferSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadBufferSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Read the next chunk from an open read stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>IoStreamChunk</returns>
+        public IoStreamChunk ReadStreamChunk(IoReadStreamChunkRequest ioReadStreamChunkRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> localVarResponse = _ReadStreamChunkWithHttpInfo(ioReadStreamChunkRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Read the next chunk from an open read stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>ApiResponse of IoStreamChunk</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> _ReadStreamChunkWithHttpInfo(IoReadStreamChunkRequest ioReadStreamChunkRequest)
+        {
+            // verify the required parameter 'ioReadStreamChunkRequest' is set
+            if (ioReadStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioReadStreamChunkRequest' when calling IOAPI->ReadStreamChunk");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioReadStreamChunkRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamChunk>("/bridge/IO.readStreamChunk", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStreamChunk", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Read the next chunk from an open read stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamChunk</returns>
+        public async System.Threading.Tasks.Task<IoStreamChunk> ReadStreamChunkAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> localVarResponse = await _ReadStreamChunkWithHttpInfoAsync(ioReadStreamChunkRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Read the next chunk from an open read stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamChunk)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamChunk>> _ReadStreamChunkWithHttpInfoAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioReadStreamChunkRequest' is set
+            if (ioReadStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioReadStreamChunkRequest' when calling IOAPI->ReadStreamChunk");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioReadStreamChunkRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamChunk>("/bridge/IO.readStreamChunk", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStreamChunk", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;. Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>IoStreamChunk</returns>
+        public IoStreamChunk ReadStreamChunkSync(IoReadStreamChunkRequest ioReadStreamChunkRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> localVarResponse = _ReadStreamChunkSyncWithHttpInfo(ioReadStreamChunkRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;. Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <returns>ApiResponse of IoStreamChunk</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> _ReadStreamChunkSyncWithHttpInfo(IoReadStreamChunkRequest ioReadStreamChunkRequest)
+        {
+            // verify the required parameter 'ioReadStreamChunkRequest' is set
+            if (ioReadStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioReadStreamChunkRequest' when calling IOAPI->ReadStreamChunkSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioReadStreamChunkRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStreamChunk>("/bridge/IO.readStreamChunkSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStreamChunkSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;. Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStreamChunk</returns>
+        public async System.Threading.Tasks.Task<IoStreamChunk> ReadStreamChunkSyncAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStreamChunk> localVarResponse = await _ReadStreamChunkSyncWithHttpInfoAsync(ioReadStreamChunkRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;. Read the next chunk from an open read stream. Synchronous variant of &#x60;IO.readStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioReadStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStreamChunk)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStreamChunk>> _ReadStreamChunkSyncWithHttpInfoAsync(IoReadStreamChunkRequest ioReadStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioReadStreamChunkRequest' is set
+            if (ioReadStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioReadStreamChunkRequest' when calling IOAPI->ReadStreamChunkSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioReadStreamChunkRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStreamChunk>("/bridge/IO.readStreamChunkSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStreamChunkSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Read a file into a UTF-8 string. Read a file into a UTF-8 string.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4399,6 +10957,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ReadString", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;. Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult ReadStringSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _ReadStringSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;. Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _ReadStringSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadStringSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.readStringSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;. Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> ReadStringSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _ReadStringSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;. Read a file into a UTF-8 string. Synchronous variant of &#x60;IO.readString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _ReadStringSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadStringSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.readStringSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;. Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoReadResult</returns>
+        public IoReadResult ReadSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoReadResult> localVarResponse = _ReadSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;. Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoReadResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoReadResult> _ReadSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoReadResult>("/bridge/IO.readSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;. Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoReadResult</returns>
+        public async System.Threading.Tasks.Task<IoReadResult> ReadSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoReadResult> localVarResponse = await _ReadSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;. Read a file into a byte array. Synchronous variant of &#x60;IO.read&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoReadResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoReadResult>> _ReadSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->ReadSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoReadResult>("/bridge/IO.readSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ReadSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4640,6 +11432,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;. Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RemoveDirAllSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RemoveDirAllSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;. Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RemoveDirAllSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveDirAllSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.removeDirAllSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveDirAllSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;. Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RemoveDirAllSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RemoveDirAllSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;. Remove a directory and everything inside it. Synchronous variant of &#x60;IO.removeDirAll&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RemoveDirAllSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveDirAllSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.removeDirAllSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveDirAllSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;. Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RemoveDirSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RemoveDirSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;. Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RemoveDirSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveDirSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.removeDirSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;. Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RemoveDirSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RemoveDirSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;. Remove an empty directory. Synchronous variant of &#x60;IO.removeDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RemoveDirSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveDirSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.removeDirSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Remove a file. Remove a file.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4750,6 +11776,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("RemoveFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;. Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RemoveFileSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RemoveFileSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;. Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RemoveFileSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveFileSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.removeFileSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveFileSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;. Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RemoveFileSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RemoveFileSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;. Remove a file. Synchronous variant of &#x60;IO.removeFile&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RemoveFileSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->RemoveFileSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.removeFileSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RemoveFileSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4874,6 +12017,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;. Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult RenameSync(IoTransferRequest ioTransferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _RenameSyncWithHttpInfo(ioTransferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;. Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _RenameSyncWithHttpInfo(IoTransferRequest ioTransferRequest)
+        {
+            // verify the required parameter 'ioTransferRequest' is set
+            if (ioTransferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTransferRequest' when calling IOAPI->RenameSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTransferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.renameSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RenameSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;. Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> RenameSyncAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _RenameSyncWithHttpInfoAsync(ioTransferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;. Rename or move a file from one path to another. Synchronous variant of &#x60;IO.rename&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTransferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _RenameSyncWithHttpInfoAsync(IoTransferRequest ioTransferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioTransferRequest' is set
+            if (ioTransferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTransferRequest' when calling IOAPI->RenameSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTransferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.renameSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RenameSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4984,6 +12244,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SetModifiedTime", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;. Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult SetModifiedTimeSync(IoSetModifiedRequest ioSetModifiedRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _SetModifiedTimeSyncWithHttpInfo(ioSetModifiedRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;. Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _SetModifiedTimeSyncWithHttpInfo(IoSetModifiedRequest ioSetModifiedRequest)
+        {
+            // verify the required parameter 'ioSetModifiedRequest' is set
+            if (ioSetModifiedRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioSetModifiedRequest' when calling IOAPI->SetModifiedTimeSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioSetModifiedRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.setModifiedTimeSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetModifiedTimeSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;. Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> SetModifiedTimeSyncAsync(IoSetModifiedRequest ioSetModifiedRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _SetModifiedTimeSyncWithHttpInfoAsync(ioSetModifiedRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;. Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of &#x60;IO.setModifiedTime&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioSetModifiedRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _SetModifiedTimeSyncWithHttpInfoAsync(IoSetModifiedRequest ioSetModifiedRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioSetModifiedRequest' is set
+            if (ioSetModifiedRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioSetModifiedRequest' when calling IOAPI->SetModifiedTimeSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioSetModifiedRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.setModifiedTimeSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetModifiedTimeSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5108,6 +12485,559 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;. Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>IoStat</returns>
+        public IoStat StatSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStat> localVarResponse = _StatSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;. Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of IoStat</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoStat> _StatSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->StatSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoStat>("/bridge/IO.statSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("StatSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;. Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoStat</returns>
+        public async System.Threading.Tasks.Task<IoStat> StatSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoStat> localVarResponse = await _StatSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;. Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of &#x60;IO.stat&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoStat)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoStat>> _StatSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->StatSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoStat>("/bridge/IO.statSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("StatSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        public StringResult TempDir()
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _TempDirWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _TempDirWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.tempDir", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempDir", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> TempDirAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _TempDirWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Return the temporary directory used by the active filesystem context.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _TempDirWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.tempDir", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempDir", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;. Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>StringResult</returns>
+        public StringResult TempDirSync()
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _TempDirSyncWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;. Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _TempDirSyncWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.tempDirSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;. Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> TempDirSyncAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _TempDirSyncWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;. Return the temporary directory used by the active filesystem context. Synchronous variant of &#x60;IO.tempDir&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _TempDirSyncWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.tempDirSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempDirSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult TempPath(IoTempPathRequest ioTempPathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _TempPathWithHttpInfo(ioTempPathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _TempPathWithHttpInfo(IoTempPathRequest ioTempPathRequest)
+        {
+            // verify the required parameter 'ioTempPathRequest' is set
+            if (ioTempPathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTempPathRequest' when calling IOAPI->TempPath");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTempPathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.tempPath", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempPath", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> TempPathAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _TempPathWithHttpInfoAsync(ioTempPathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Return a unique path inside the temporary directory (not created).
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _TempPathWithHttpInfoAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioTempPathRequest' is set
+            if (ioTempPathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTempPathRequest' when calling IOAPI->TempPath");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTempPathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.tempPath", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempPath", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;. Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>StringResult</returns>
+        public StringResult TempPathSync(IoTempPathRequest ioTempPathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = _TempPathSyncWithHttpInfo(ioTempPathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;. Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <returns>ApiResponse of StringResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<StringResult> _TempPathSyncWithHttpInfo(IoTempPathRequest ioTempPathRequest)
+        {
+            // verify the required parameter 'ioTempPathRequest' is set
+            if (ioTempPathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTempPathRequest' when calling IOAPI->TempPathSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTempPathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<StringResult>("/bridge/IO.tempPathSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempPathSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;. Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of StringResult</returns>
+        public async System.Threading.Tasks.Task<StringResult> TempPathSyncAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<StringResult> localVarResponse = await _TempPathSyncWithHttpInfoAsync(ioTempPathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;. Return a unique path inside the temporary directory (not created). Synchronous variant of &#x60;IO.tempPath&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioTempPathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (StringResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<StringResult>> _TempPathSyncWithHttpInfoAsync(IoTempPathRequest ioTempPathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioTempPathRequest' is set
+            if (ioTempPathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioTempPathRequest' when calling IOAPI->TempPathSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioTempPathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<StringResult>("/bridge/IO.tempPathSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TempPathSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Create a file when it is missing, then set its modification time to now. Create a file when it is missing, then set its modification time to now.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5218,6 +13148,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Touch", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;. Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult TouchSync(PathRequest pathRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _TouchSyncWithHttpInfo(pathRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;. Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _TouchSyncWithHttpInfo(PathRequest pathRequest)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->TouchSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.touchSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TouchSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;. Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> TouchSyncAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _TouchSyncWithHttpInfoAsync(pathRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;. Create a file when it is missing, then set its modification time to now. Synchronous variant of &#x60;IO.touch&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="pathRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _TouchSyncWithHttpInfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'pathRequest' is set
+            if (pathRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'pathRequest' when calling IOAPI->TouchSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = pathRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.touchSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TouchSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -5342,6 +13389,708 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult WriteBlob(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _WriteBlobWithHttpInfo(ioWriteBlobRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _WriteBlobWithHttpInfo(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->WriteBlob");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.writeBlob", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> WriteBlobAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _WriteBlobWithHttpInfoAsync(ioWriteBlobRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Write a binary payload to a file and return the written bytes&#39; write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _WriteBlobWithHttpInfoAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->WriteBlob");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.writeBlob", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBlob", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;. Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult WriteBlobSync(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _WriteBlobSyncWithHttpInfo(ioWriteBlobRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;. Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _WriteBlobSyncWithHttpInfo(IoWriteBlobRequest ioWriteBlobRequest)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->WriteBlobSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.writeBlobSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;. Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> WriteBlobSyncAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _WriteBlobSyncWithHttpInfoAsync(ioWriteBlobRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;. Write a binary payload to a file and return the written bytes&#39; write result. Synchronous variant of &#x60;IO.writeBlob&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBlobRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _WriteBlobSyncWithHttpInfoAsync(IoWriteBlobRequest ioWriteBlobRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBlobRequest' is set
+            if (ioWriteBlobRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBlobRequest' when calling IOAPI->WriteBlobSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBlobRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.writeBlobSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBlobSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult WriteBuffer(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _WriteBufferWithHttpInfo(ioWriteBufferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _WriteBufferWithHttpInfo(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->WriteBuffer");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.writeBuffer", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> WriteBufferAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _WriteBufferWithHttpInfoAsync(ioWriteBufferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Write a byte buffer to a file and return the written buffer&#39;s write result.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _WriteBufferWithHttpInfoAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->WriteBuffer");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.writeBuffer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBuffer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;. Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult WriteBufferSync(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _WriteBufferSyncWithHttpInfo(ioWriteBufferRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;. Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _WriteBufferSyncWithHttpInfo(IoWriteBufferRequest ioWriteBufferRequest)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->WriteBufferSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.writeBufferSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBufferSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;. Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> WriteBufferSyncAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _WriteBufferSyncWithHttpInfoAsync(ioWriteBufferRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;. Write a byte buffer to a file and return the written buffer&#39;s write result. Synchronous variant of &#x60;IO.writeBuffer&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteBufferRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _WriteBufferSyncWithHttpInfoAsync(IoWriteBufferRequest ioWriteBufferRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteBufferRequest' is set
+            if (ioWriteBufferRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteBufferRequest' when calling IOAPI->WriteBufferSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteBufferRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.writeBufferSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteBufferSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult WriteStreamChunk(IoWriteStreamChunkRequest ioWriteStreamChunkRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _WriteStreamChunkWithHttpInfo(ioWriteStreamChunkRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _WriteStreamChunkWithHttpInfo(IoWriteStreamChunkRequest ioWriteStreamChunkRequest)
+        {
+            // verify the required parameter 'ioWriteStreamChunkRequest' is set
+            if (ioWriteStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteStreamChunkRequest' when calling IOAPI->WriteStreamChunk");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteStreamChunkRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.writeStreamChunk", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStreamChunk", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> WriteStreamChunkAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _WriteStreamChunkWithHttpInfoAsync(ioWriteStreamChunkRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Append a chunk of bytes to an open write stream.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _WriteStreamChunkWithHttpInfoAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteStreamChunkRequest' is set
+            if (ioWriteStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteStreamChunkRequest' when calling IOAPI->WriteStreamChunk");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteStreamChunkRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.writeStreamChunk", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStreamChunk", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;. Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>OkResult</returns>
+        public OkResult WriteStreamChunkSync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _WriteStreamChunkSyncWithHttpInfo(ioWriteStreamChunkRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;. Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _WriteStreamChunkSyncWithHttpInfo(IoWriteStreamChunkRequest ioWriteStreamChunkRequest)
+        {
+            // verify the required parameter 'ioWriteStreamChunkRequest' is set
+            if (ioWriteStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteStreamChunkRequest' when calling IOAPI->WriteStreamChunkSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteStreamChunkRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/bridge/IO.writeStreamChunkSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStreamChunkSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;. Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> WriteStreamChunkSyncAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _WriteStreamChunkSyncWithHttpInfoAsync(ioWriteStreamChunkRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;. Append a chunk of bytes to an open write stream. Synchronous variant of &#x60;IO.writeStreamChunk&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteStreamChunkRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _WriteStreamChunkSyncWithHttpInfoAsync(IoWriteStreamChunkRequest ioWriteStreamChunkRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteStreamChunkRequest' is set
+            if (ioWriteStreamChunkRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteStreamChunkRequest' when calling IOAPI->WriteStreamChunkSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteStreamChunkRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/bridge/IO.writeStreamChunkSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStreamChunkSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5452,6 +14201,240 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("WriteString", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>IoWriteTextResult</returns>
+        public IoWriteTextResult WriteStringSync(IoWriteTextRequest ioWriteTextRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteTextResult> localVarResponse = _WriteStringSyncWithHttpInfo(ioWriteTextRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <returns>ApiResponse of IoWriteTextResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteTextResult> _WriteStringSyncWithHttpInfo(IoWriteTextRequest ioWriteTextRequest)
+        {
+            // verify the required parameter 'ioWriteTextRequest' is set
+            if (ioWriteTextRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteTextRequest' when calling IOAPI->WriteStringSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteTextRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteTextResult>("/bridge/IO.writeStringSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteTextResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteTextResult> WriteStringSyncAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteTextResult> localVarResponse = await _WriteStringSyncWithHttpInfoAsync(ioWriteTextRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.writeString&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteTextRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteTextResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteTextResult>> _WriteStringSyncWithHttpInfoAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteTextRequest' is set
+            if (ioWriteTextRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteTextRequest' when calling IOAPI->WriteStringSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteTextRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteTextResult>("/bridge/IO.writeStringSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteStringSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;. Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>IoWriteResult</returns>
+        public IoWriteResult WriteSync(IoWriteRequest ioWriteRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = _WriteSyncWithHttpInfo(ioWriteRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;. Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <returns>ApiResponse of IoWriteResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<IoWriteResult> _WriteSyncWithHttpInfo(IoWriteRequest ioWriteRequest)
+        {
+            // verify the required parameter 'ioWriteRequest' is set
+            if (ioWriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteRequest' when calling IOAPI->WriteSync");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<IoWriteResult>("/bridge/IO.writeSync", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteSync", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;. Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of IoWriteResult</returns>
+        public async System.Threading.Tasks.Task<IoWriteResult> WriteSyncAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<IoWriteResult> localVarResponse = await _WriteSyncWithHttpInfoAsync(ioWriteRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;. Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of &#x60;IO.write&#x60;.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="ioWriteRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (IoWriteResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<IoWriteResult>> _WriteSyncWithHttpInfoAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'ioWriteRequest' is set
+            if (ioWriteRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'ioWriteRequest' when calling IOAPI->WriteSync");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = ioWriteRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<IoWriteResult>("/bridge/IO.writeSync", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WriteSync", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

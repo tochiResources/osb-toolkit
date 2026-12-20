@@ -60,6 +60,254 @@ pub fn read_lines(path: impl AsRef<Path>) -> Result<Vec<String>> {
         .collect())
 }
 
+/// A growable, owned byte buffer. Looking a file up as a buffer gives callers
+/// an owned, resizable value (as opposed to a borrowed byte view).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Buffer(Vec<u8>);
+
+impl Buffer {
+    /// An empty buffer.
+    pub fn new() -> Self {
+        Self(Vec::new())
+    }
+
+    /// A buffer initialized with `bytes`.
+    pub fn from_bytes(bytes: impl AsRef<[u8]>) -> Self {
+        Self(bytes.as_ref().to_vec())
+    }
+
+    /// The buffer's bytes.
+    pub fn as_slice(&self) -> &[u8] {
+        &self.0
+    }
+
+    /// A mutable view of the buffer's bytes.
+    pub fn as_mut_slice(&mut self) -> &mut [u8] {
+        &mut self.0
+    }
+
+    /// The number of bytes in the buffer.
+    pub fn len(&self) -> usize {
+        self.0.len()
+    }
+
+    /// Whether the buffer has no bytes.
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    /// Consume the buffer into a byte vector.
+    pub fn into_vec(self) -> Vec<u8> {
+        self.0
+    }
+
+    /// Borrow the underlying byte vector.
+    pub fn as_vec(&self) -> &Vec<u8> {
+        &self.0
+    }
+}
+
+impl std::ops::Deref for Buffer {
+    type Target = [u8];
+
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+
+impl AsRef<[u8]> for Buffer {
+    fn as_ref(&self) -> &[u8] {
+        &self.0
+    }
+}
+
+impl From<Vec<u8>> for Buffer {
+    fn from(bytes: Vec<u8>) -> Self {
+        Self(bytes)
+    }
+}
+
+impl From<&[u8]> for Buffer {
+    fn from(bytes: &[u8]) -> Self {
+        Self(bytes.to_vec())
+    }
+}
+
+/// Read a file into an owned byte buffer.
+pub fn read_buffer(path: impl AsRef<Path>) -> Result<Buffer> {
+    Ok(Buffer::from(read(path)?))
+}
+
+/// Write a byte buffer to a file, creating or truncating it.
+pub fn write_buffer(path: impl AsRef<Path>, buffer: impl Into<Buffer>) -> Result<WriteResult> {
+    write(path, buffer.into().into_vec())
+}
+
+/// Append a byte buffer to a file, creating it when missing.
+pub fn append_buffer(path: impl AsRef<Path>, buffer: impl Into<Buffer>) -> Result<()> {
+    append(path, buffer.into().into_vec())
+}
+
+/// A binary payload with its media type. This is the toolkit's blob: a file's
+/// bytes paired with the MIME type it should be associated with (inferred from
+/// the extension on read when the caller did not provide one).
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Blob {
+    /// The blob's bytes.
+    pub content: Vec<u8>,
+    /// The blob's media type, when known (`application/octet-stream` otherwise).
+    pub mime_type: Option<String>,
+}
+
+impl Blob {
+    /// A blob containing `content` with no media type.
+    pub fn new(content: impl Into<Vec<u8>>) -> Self {
+        Self {
+            content: content.into(),
+            mime_type: None,
+        }
+    }
+
+    /// A blob containing `content` with the given media type.
+    pub fn with_mime_type(content: impl Into<Vec<u8>>, mime_type: impl Into<String>) -> Self {
+        Self {
+            content: content.into(),
+            mime_type: Some(mime_type.into()),
+        }
+    }
+
+    /// The blob's media type, defaulting to `application/octet-stream`.
+    pub fn media_type(&self) -> &str {
+        self.mime_type
+            .as_deref()
+            .filter(|value| !value.is_empty())
+            .unwrap_or("application/octet-stream")
+    }
+
+    /// Consume the blob into its bytes.
+    pub fn into_bytes(self) -> Vec<u8> {
+        self.content
+    }
+
+    /// The number of bytes in the blob.
+    pub fn len(&self) -> usize {
+        self.content.len()
+    }
+
+    /// Whether the blob has no bytes.
+    pub fn is_empty(&self) -> bool {
+        self.content.is_empty()
+    }
+}
+
+impl From<Vec<u8>> for Blob {
+    fn from(content: Vec<u8>) -> Self {
+        Self::new(content)
+    }
+}
+
+impl From<&[u8]> for Blob {
+    fn from(content: &[u8]) -> Self {
+        Self::new(content.to_vec())
+    }
+}
+
+/// The MIME type inferred from a path's extension.
+pub fn mime_type_for(path: impl AsRef<Path>) -> &'static str {
+    match extension(path.as_ref()).as_deref() {
+        Some("png") => "image/png",
+        Some("jpg" | "jpeg") => "image/jpeg",
+        Some("gif") => "image/gif",
+        Some("webp") => "image/webp",
+        Some("bmp") => "image/bmp",
+        Some("svg") => "image/svg+xml",
+        Some("ico") => "image/x-icon",
+        Some("tif" | "tiff") => "image/tiff",
+        Some("mp3") => "audio/mpeg",
+        Some("wav") => "audio/wav",
+        Some("ogg") => "audio/ogg",
+        Some("flac") => "audio/flac",
+        Some("m4a") => "audio/mp4",
+        Some("mp4") => "video/mp4",
+        Some("webm") => "video/webm",
+        Some("mov") => "video/quicktime",
+        Some("mkv") => "video/x-matroska",
+        Some("avi") => "video/x-msvideo",
+        Some("osu" | "osb" | "txt" | "md" | "json" | "csv") => "text/plain",
+        Some("html" | "htm") => "text/html",
+        Some("css") => "text/css",
+        Some("js" | "mjs") => "text/javascript",
+        Some("xml") => "application/xml",
+        Some("zip" | "osz" | "osbtk") => "application/zip",
+        Some("pdf") => "application/pdf",
+        _ => "application/octet-stream",
+    }
+}
+
+/// Read a file as a blob, inferring its media type from the file extension.
+pub fn read_blob(path: impl AsRef<Path>) -> Result<Blob> {
+    let path = path.as_ref();
+    let content = read(path)?;
+    Ok(Blob::with_mime_type(content, mime_type_for(path)))
+}
+
+/// Write a blob's bytes to a file, creating or truncating it.
+pub fn write_blob(path: impl AsRef<Path>, blob: impl Into<Blob>) -> Result<WriteResult> {
+    write(path, blob.into().into_bytes())
+}
+
+/// Append a blob's bytes to a file, creating it when missing.
+pub fn append_blob(path: impl AsRef<Path>, blob: impl Into<Blob>) -> Result<()> {
+    append(path, blob.into().into_bytes())
+}
+
+/// A readable stream over a file (or, when a host or the memory filesystem is
+/// active, over the file's buffered bytes).
+pub struct ReadStream {
+    inner: Box<dyn Read>,
+}
+
+impl Read for ReadStream {
+    fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+        self.inner.read(buffer)
+    }
+}
+
+/// Open a file as a readable stream. Native files stay on disk; host and
+/// memory files are buffered through their filesystem host.
+pub fn read_stream(path: impl AsRef<Path>) -> Result<ReadStream> {
+    let path = path.as_ref();
+    if host().is_some() || use_memory() {
+        let bytes = read(path)?;
+        return Ok(ReadStream {
+            inner: Box::new(std::io::Cursor::new(bytes)),
+        });
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let file = File::open(path).map_err(|source| Error::new(path, source))?;
+        Ok(ReadStream {
+            inner: Box::new(file),
+        })
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
+}
+
+/// Read a stream to EOF and write its bytes to a file.
+pub fn write_stream(path: impl AsRef<Path>, reader: impl Read) -> Result<WriteResult> {
+    let bytes = read_all(reader)?;
+    write(path, bytes)
+}
+
+/// Read a stream to EOF and append its bytes to a file.
+pub fn append_stream(path: impl AsRef<Path>, reader: impl Read) -> Result<()> {
+    let bytes = read_all(reader)?;
+    append(path, bytes)
+}
+
 /// Open a file for reading.
 pub fn open(path: impl AsRef<Path>) -> Result<File> {
     let path = path.as_ref();

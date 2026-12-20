@@ -6671,6 +6671,22 @@ impl From<(String, models::Storyboard)> for InjectOsuEventsOptions {
     }
 }
 
+/// A request to create a unique temporary directory.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoCreateTempDirOptions {
+    /// The directory-name prefix (default `osbtk`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+impl IoCreateTempDirOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A request to list a directory's entries with their stats.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -6705,6 +6721,45 @@ impl From<(String,)> for IoListEntriesOptions {
     fn from(value: (String,)) -> Self {
         Self {
             path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request to read the next chunk of an open read stream.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoReadStreamChunkOptions {
+    /// The stream session id returned by `IO.openReadStream`.
+    pub id: String,
+    /// The maximum number of bytes to return (default 65536).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub max_bytes: Option<f64>,
+}
+
+impl IoReadStreamChunkOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(id: String) -> Self {
+        Self {
+            id,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for IoReadStreamChunkOptions {
+    fn from(value: String) -> Self {
+        Self {
+            id: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for IoReadStreamChunkOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            id: value.0,
             ..Self::default()
         }
     }
@@ -6749,6 +6804,49 @@ impl From<(String,)> for IoSetModifiedOptions {
     }
 }
 
+/// A request naming an open stream session.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoStreamIdOptions {
+    /// The stream session id.
+    pub id: String,
+}
+
+impl IoStreamIdOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(id: String) -> Self {
+        Self { id }
+    }
+}
+
+impl From<String> for IoStreamIdOptions {
+    fn from(value: String) -> Self {
+        Self { id: value }
+    }
+}
+
+impl From<(String,)> for IoStreamIdOptions {
+    fn from(value: (String,)) -> Self {
+        Self { id: value.0 }
+    }
+}
+
+/// A request for a unique path inside the temporary directory.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoTempPathOptions {
+    /// The file-name prefix (default `osbtk`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prefix: Option<String>,
+}
+
+impl IoTempPathOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A request to copy or rename a path.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -6777,6 +6875,62 @@ impl From<(String, String)> for IoTransferOptions {
     }
 }
 
+/// A request to write or append a blob to a file.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoWriteBlobOptions {
+    /// The destination file path.
+    pub path: String,
+    /// The blob to write.
+    pub blob: models::IoBlob,
+}
+
+impl IoWriteBlobOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String, blob: models::IoBlob) -> Self {
+        Self { path, blob }
+    }
+}
+
+impl From<(String, models::IoBlob)> for IoWriteBlobOptions {
+    fn from(value: (String, models::IoBlob)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            path: value0,
+            blob: value1,
+        }
+    }
+}
+
+/// A request to write or append a byte buffer to a file.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoWriteBufferOptions {
+    /// The destination file path.
+    pub path: String,
+    /// The buffer to write.
+    pub buffer: models::IoBuffer,
+}
+
+impl IoWriteBufferOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String, buffer: models::IoBuffer) -> Self {
+        Self { path, buffer }
+    }
+}
+
+impl From<(String, models::IoBuffer)> for IoWriteBufferOptions {
+    fn from(value: (String, models::IoBuffer)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            path: value0,
+            buffer: value1,
+        }
+    }
+}
+
 /// A request to write raw bytes to a file.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -6800,6 +6954,34 @@ impl From<(String, Vec<i32>)> for IoWriteOptions {
         let value1 = value.1;
         Self {
             path: value0,
+            content: value1,
+        }
+    }
+}
+
+/// A request to append a chunk to an open write stream.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoWriteStreamChunkOptions {
+    /// The stream session id returned by `IO.openWriteStream`.
+    pub id: String,
+    /// The bytes to append to the stream.
+    pub content: Vec<i32>,
+}
+
+impl IoWriteStreamChunkOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(id: String, content: Vec<i32>) -> Self {
+        Self { id, content }
+    }
+}
+
+impl From<(String, Vec<i32>)> for IoWriteStreamChunkOptions {
+    fn from(value: (String, Vec<i32>)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            id: value0,
             content: value1,
         }
     }
@@ -34148,12 +34330,71 @@ impl IO {
         Ok(serde_json::from_value::<String>(value)?)
     }
 
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+    pub fn absolute_sync(options: impl Into<PathOptions>) -> Result<String, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.absoluteSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Append bytes to a file, creating it when missing.
     pub fn append(options: impl Into<IoWriteOptions>) -> Result<(), Error> {
         let options: IoWriteOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.append"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a binary payload to a file, creating it when missing.
+    pub fn append_blob(options: impl Into<IoWriteBlobOptions>) -> Result<(), Error> {
+        let options: IoWriteBlobOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendBlob"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+    pub fn append_blob_sync(options: impl Into<IoWriteBlobOptions>) -> Result<(), Error> {
+        let options: IoWriteBlobOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendBlobSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a byte buffer to a file, creating it when missing.
+    pub fn append_buffer(options: impl Into<IoWriteBufferOptions>) -> Result<(), Error> {
+        let options: IoWriteBufferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendBuffer"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+    pub fn append_buffer_sync(options: impl Into<IoWriteBufferOptions>) -> Result<(), Error> {
+        let options: IoWriteBufferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendBufferSync"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -34170,12 +34411,113 @@ impl IO {
         Ok(())
     }
 
+    /// Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+    pub fn append_string_sync(options: impl Into<IoWriteTextOptions>) -> Result<(), Error> {
+        let options: IoWriteTextOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendStringSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+    pub fn append_sync(options: impl Into<IoWriteOptions>) -> Result<(), Error> {
+        let options: IoWriteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Close and discard any open stream session without persisting a write stream's bytes.
+    pub fn cancel_stream(options: impl Into<IoStreamIdOptions>) -> Result<(), Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.cancelStream"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`.
+    pub fn cancel_stream_sync(options: impl Into<IoStreamIdOptions>) -> Result<(), Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.cancelStreamSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Close and release an open read stream session.
+    pub fn close_read_stream(options: impl Into<IoStreamIdOptions>) -> Result<(), Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.closeReadStream"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+    pub fn close_read_stream_sync(options: impl Into<IoStreamIdOptions>) -> Result<(), Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.closeReadStreamSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Close an open write stream, persisting its bytes and returning the write result.
+    pub fn close_write_stream(
+        options: impl Into<IoStreamIdOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.closeWriteStream"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
+    /// Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+    pub fn close_write_stream_sync(
+        options: impl Into<IoStreamIdOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoStreamIdOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.closeWriteStreamSync"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
     /// Copy a file from one path to another.
     pub fn copy(options: impl Into<IoTransferOptions>) -> Result<(), Error> {
         let options: IoTransferOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.copy"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Copy a file from one path to another. Synchronous variant of `IO.copy`.
+    pub fn copy_sync(options: impl Into<IoTransferOptions>) -> Result<(), Error> {
+        let options: IoTransferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.copySync"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -34192,9 +34534,63 @@ impl IO {
         Ok(())
     }
 
+    /// Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+    pub fn create_dir_all_sync(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.createDirAllSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Create and return a unique temporary directory inside the temporary directory.
+    pub fn create_temp_dir(options: impl Into<IoCreateTempDirOptions>) -> Result<String, Error> {
+        let options: IoCreateTempDirOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.createTempDir"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+    pub fn create_temp_dir_sync(
+        options: impl Into<IoCreateTempDirOptions>,
+    ) -> Result<String, Error> {
+        let options: IoCreateTempDirOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.createTempDirSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Detect the host environment the filesystem bridge is running in.
     pub fn environment() -> Result<String, Error> {
         let request = json!({ "op": "IO.environment" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
+    pub fn environment_sync() -> Result<String, Error> {
+        let request = json!({ "op": "IO.environmentSync" });
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
             .get("value")
@@ -34209,6 +34605,21 @@ impl IO {
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.exists"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Whether a path exists. Synchronous variant of `IO.exists`.
+    pub fn exists_sync(options: impl Into<PathOptions>) -> Result<bool, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.existsSync"));
         }
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
@@ -34277,6 +34688,21 @@ impl IO {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
+    /// Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+    pub fn file_size_sync(options: impl Into<PathOptions>) -> Result<f64, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.fileSizeSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Read a .osb storyboard file and parse it into the typed storyboard model.
     pub fn import_osb(options: impl Into<PathOptions>) -> Result<models::Storyboard, Error> {
         let options: PathOptions = options.into();
@@ -34329,6 +34755,17 @@ impl IO {
         Ok(serde_json::from_value::<String>(value)?)
     }
 
+    /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
+    pub fn install_global_host_sync() -> Result<String, Error> {
+        let request = json!({ "op": "IO.installGlobalHostSync" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Whether a path is a directory.
     pub fn is_dir(options: impl Into<PathOptions>) -> Result<bool, Error> {
         let options: PathOptions = options.into();
@@ -34344,12 +34781,42 @@ impl IO {
         Ok(serde_json::from_value::<bool>(value)?)
     }
 
+    /// Whether a path is a directory. Synchronous variant of `IO.isDir`.
+    pub fn is_dir_sync(options: impl Into<PathOptions>) -> Result<bool, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.isDirSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
     /// Whether a path is a regular file.
     pub fn is_file(options: impl Into<PathOptions>) -> Result<bool, Error> {
         let options: PathOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.isFile"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+    pub fn is_file_sync(options: impl Into<PathOptions>) -> Result<bool, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.isFileSync"));
         }
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
@@ -34381,6 +34848,28 @@ impl IO {
         crate::client::call::<models::IoListEntriesResult>(request)
     }
 
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+    pub fn list_entries_sync(
+        options: impl Into<IoListEntriesOptions>,
+    ) -> Result<models::IoListEntriesResult, Error> {
+        let options: IoListEntriesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.listEntriesSync"));
+        }
+        crate::client::call::<models::IoListEntriesResult>(request)
+    }
+
+    /// List a directory's entry names, sorted. Synchronous variant of `IO.list`.
+    pub fn list_sync(options: impl Into<PathOptions>) -> Result<models::IoListResult, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.listSync"));
+        }
+        crate::client::call::<models::IoListResult>(request)
+    }
+
     /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
     pub fn modified_time(options: impl Into<PathOptions>) -> Result<f64, Error> {
         let options: PathOptions = options.into();
@@ -34396,6 +34885,69 @@ impl IO {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+    pub fn modified_time_sync(options: impl Into<PathOptions>) -> Result<f64, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.modifiedTimeSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Open a chunked read stream over a file and return its session handle.
+    pub fn open_read_stream(
+        options: impl Into<PathOptions>,
+    ) -> Result<models::IoStreamHandle, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.openReadStream"));
+        }
+        crate::client::call::<models::IoStreamHandle>(request)
+    }
+
+    /// Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+    pub fn open_read_stream_sync(
+        options: impl Into<PathOptions>,
+    ) -> Result<models::IoStreamHandle, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.openReadStreamSync"));
+        }
+        crate::client::call::<models::IoStreamHandle>(request)
+    }
+
+    /// Open a chunked write stream targeting a file and return its session handle.
+    pub fn open_write_stream(
+        options: impl Into<PathOptions>,
+    ) -> Result<models::IoStreamHandle, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.openWriteStream"));
+        }
+        crate::client::call::<models::IoStreamHandle>(request)
+    }
+
+    /// Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+    pub fn open_write_stream_sync(
+        options: impl Into<PathOptions>,
+    ) -> Result<models::IoStreamHandle, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.openWriteStreamSync"));
+        }
+        crate::client::call::<models::IoStreamHandle>(request)
+    }
+
     /// Read a file into a byte array.
     pub fn read(options: impl Into<PathOptions>) -> Result<models::IoReadResult, Error> {
         let options: PathOptions = options.into();
@@ -34404,6 +34956,70 @@ impl IO {
             map.insert("op".to_string(), json!("IO.read"));
         }
         crate::client::call::<models::IoReadResult>(request)
+    }
+
+    /// Read a file as a binary payload with a media type inferred from its extension.
+    pub fn read_blob(options: impl Into<PathOptions>) -> Result<models::IoBlob, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readBlob"));
+        }
+        crate::client::call::<models::IoBlob>(request)
+    }
+
+    /// Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+    pub fn read_blob_sync(options: impl Into<PathOptions>) -> Result<models::IoBlob, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readBlobSync"));
+        }
+        crate::client::call::<models::IoBlob>(request)
+    }
+
+    /// Read a file into an owned byte buffer.
+    pub fn read_buffer(options: impl Into<PathOptions>) -> Result<models::IoBuffer, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readBuffer"));
+        }
+        crate::client::call::<models::IoBuffer>(request)
+    }
+
+    /// Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+    pub fn read_buffer_sync(options: impl Into<PathOptions>) -> Result<models::IoBuffer, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readBufferSync"));
+        }
+        crate::client::call::<models::IoBuffer>(request)
+    }
+
+    /// Read the next chunk from an open read stream.
+    pub fn read_stream_chunk(
+        options: impl Into<IoReadStreamChunkOptions>,
+    ) -> Result<models::IoStreamChunk, Error> {
+        let options: IoReadStreamChunkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readStreamChunk"));
+        }
+        crate::client::call::<models::IoStreamChunk>(request)
+    }
+
+    /// Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+    pub fn read_stream_chunk_sync(
+        options: impl Into<IoReadStreamChunkOptions>,
+    ) -> Result<models::IoStreamChunk, Error> {
+        let options: IoReadStreamChunkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readStreamChunkSync"));
+        }
+        crate::client::call::<models::IoStreamChunk>(request)
     }
 
     /// Read a file into a UTF-8 string.
@@ -34419,6 +35035,31 @@ impl IO {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+    pub fn read_string_sync(options: impl Into<PathOptions>) -> Result<String, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readStringSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Read a file into a byte array. Synchronous variant of `IO.read`.
+    pub fn read_sync(options: impl Into<PathOptions>) -> Result<models::IoReadResult, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.readSync"));
+        }
+        crate::client::call::<models::IoReadResult>(request)
     }
 
     /// Remove an empty directory.
@@ -34443,12 +35084,45 @@ impl IO {
         Ok(())
     }
 
+    /// Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+    pub fn remove_dir_all_sync(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.removeDirAllSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Remove an empty directory. Synchronous variant of `IO.removeDir`.
+    pub fn remove_dir_sync(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.removeDirSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Remove a file.
     pub fn remove_file(options: impl Into<PathOptions>) -> Result<(), Error> {
         let options: PathOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.removeFile"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Remove a file. Synchronous variant of `IO.removeFile`.
+    pub fn remove_file_sync(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.removeFileSync"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -34465,12 +35139,34 @@ impl IO {
         Ok(())
     }
 
+    /// Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+    pub fn rename_sync(options: impl Into<IoTransferOptions>) -> Result<(), Error> {
+        let options: IoTransferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.renameSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
     pub fn set_modified_time(options: impl Into<IoSetModifiedOptions>) -> Result<(), Error> {
         let options: IoSetModifiedOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.setModifiedTime"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+    pub fn set_modified_time_sync(options: impl Into<IoSetModifiedOptions>) -> Result<(), Error> {
+        let options: IoSetModifiedOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.setModifiedTimeSync"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -34486,12 +35182,85 @@ impl IO {
         crate::client::call::<models::IoStat>(request)
     }
 
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+    pub fn stat_sync(options: impl Into<PathOptions>) -> Result<models::IoStat, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.statSync"));
+        }
+        crate::client::call::<models::IoStat>(request)
+    }
+
+    /// Return the temporary directory used by the active filesystem context.
+    pub fn temp_dir() -> Result<String, Error> {
+        let request = json!({ "op": "IO.tempDir" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
+    pub fn temp_dir_sync() -> Result<String, Error> {
+        let request = json!({ "op": "IO.tempDirSync" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Return a unique path inside the temporary directory (not created).
+    pub fn temp_path(options: impl Into<IoTempPathOptions>) -> Result<String, Error> {
+        let options: IoTempPathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.tempPath"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+    pub fn temp_path_sync(options: impl Into<IoTempPathOptions>) -> Result<String, Error> {
+        let options: IoTempPathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.tempPathSync"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Create a file when it is missing, then set its modification time to now.
     pub fn touch(options: impl Into<PathOptions>) -> Result<(), Error> {
         let options: PathOptions = options.into();
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.touch"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+    pub fn touch_sync(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.touchSync"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -34507,6 +35276,78 @@ impl IO {
         crate::client::call::<models::IoWriteResult>(request)
     }
 
+    /// Write a binary payload to a file and return the written bytes' write result.
+    pub fn write_blob(
+        options: impl Into<IoWriteBlobOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoWriteBlobOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeBlob"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
+    /// Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`.
+    pub fn write_blob_sync(
+        options: impl Into<IoWriteBlobOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoWriteBlobOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeBlobSync"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
+    /// Write a byte buffer to a file and return the written buffer's write result.
+    pub fn write_buffer(
+        options: impl Into<IoWriteBufferOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoWriteBufferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeBuffer"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
+    /// Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`.
+    pub fn write_buffer_sync(
+        options: impl Into<IoWriteBufferOptions>,
+    ) -> Result<models::IoWriteResult, Error> {
+        let options: IoWriteBufferOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeBufferSync"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
+    }
+
+    /// Append a chunk of bytes to an open write stream.
+    pub fn write_stream_chunk(options: impl Into<IoWriteStreamChunkOptions>) -> Result<(), Error> {
+        let options: IoWriteStreamChunkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeStreamChunk"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+    pub fn write_stream_chunk_sync(
+        options: impl Into<IoWriteStreamChunkOptions>,
+    ) -> Result<(), Error> {
+        let options: IoWriteStreamChunkOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeStreamChunkSync"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     pub fn write_string(
         options: impl Into<IoWriteTextOptions>,
@@ -34517,6 +35358,28 @@ impl IO {
             map.insert("op".to_string(), json!("IO.writeString"));
         }
         crate::client::call::<models::IoWriteTextResult>(request)
+    }
+
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+    pub fn write_string_sync(
+        options: impl Into<IoWriteTextOptions>,
+    ) -> Result<models::IoWriteTextResult, Error> {
+        let options: IoWriteTextOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeStringSync"));
+        }
+        crate::client::call::<models::IoWriteTextResult>(request)
+    }
+
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+    pub fn write_sync(options: impl Into<IoWriteOptions>) -> Result<models::IoWriteResult, Error> {
+        let options: IoWriteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.writeSync"));
+        }
+        crate::client::call::<models::IoWriteResult>(request)
     }
 }
 

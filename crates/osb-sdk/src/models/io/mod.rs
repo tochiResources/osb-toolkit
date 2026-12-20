@@ -1,9 +1,17 @@
 mod export_settings;
 pub use self::export_settings::ExportSettings;
+mod io_blob;
+pub use self::io_blob::IoBlob;
+mod io_buffer;
+pub use self::io_buffer::IoBuffer;
 mod io_entry;
 pub use self::io_entry::IoEntry;
 mod io_stat;
 pub use self::io_stat::IoStat;
+mod io_stream_chunk;
+pub use self::io_stream_chunk::IoStreamChunk;
+mod io_stream_handle;
+pub use self::io_stream_handle::IoStreamHandle;
 mod sqlite_defaults;
 pub use self::sqlite_defaults::SqliteDefaults;
 mod sqlite_file_columns;

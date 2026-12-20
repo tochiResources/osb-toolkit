@@ -11405,6 +11405,62 @@
         ],
         "type": "object"
       },
+      "IoBlob": {
+        "description": "A binary payload with its media type, as `IO.readBlob` / `IO.writeBlob` use it.",
+        "properties": {
+          "content": {
+            "description": "The blob's bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "mimeType": {
+            "description": "The blob's media type (`application/octet-stream` when omitted).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "IoBuffer": {
+        "description": "An owned byte buffer read from or written to a file.",
+        "properties": {
+          "content": {
+            "description": "The buffer's bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "IoCreateTempDirRequest": {
+        "description": "A request to create a unique temporary directory.",
+        "properties": {
+          "prefix": {
+            "description": "The directory-name prefix (default `osbtk`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "IoEntry": {
         "description": "One directory entry with its stat.",
         "properties": {
@@ -11498,6 +11554,27 @@
         ],
         "type": "object"
       },
+      "IoReadStreamChunkRequest": {
+        "description": "A request to read the next chunk of an open read stream.",
+        "properties": {
+          "id": {
+            "description": "The stream session id returned by `IO.openReadStream`.",
+            "type": "string"
+          },
+          "maxBytes": {
+            "description": "The maximum number of bytes to return (default 65536).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "IoSetModifiedRequest": {
         "description": "A request to set when a file was last modified.",
         "properties": {
@@ -11577,6 +11654,68 @@
         ],
         "type": "object"
       },
+      "IoStreamChunk": {
+        "description": "A chunk read from a stream session.",
+        "properties": {
+          "content": {
+            "description": "The bytes in this chunk.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "done": {
+            "description": "Whether the end of the stream was reached.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "content",
+          "done"
+        ],
+        "type": "object"
+      },
+      "IoStreamHandle": {
+        "description": "An opaque handle to an open stream session.",
+        "properties": {
+          "id": {
+            "description": "The stream session id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "IoStreamIdRequest": {
+        "description": "A request naming an open stream session.",
+        "properties": {
+          "id": {
+            "description": "The stream session id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "IoTempPathRequest": {
+        "description": "A request for a unique path inside the temporary directory.",
+        "properties": {
+          "prefix": {
+            "description": "The file-name prefix (default `osbtk`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "IoTransferRequest": {
         "description": "A request to copy or rename a path.",
         "properties": {
@@ -11592,6 +11731,42 @@
         "required": [
           "from",
           "to"
+        ],
+        "type": "object"
+      },
+      "IoWriteBlobRequest": {
+        "description": "A request to write or append a blob to a file.",
+        "properties": {
+          "blob": {
+            "$ref": "#/components/schemas/IoBlob",
+            "description": "The blob to write."
+          },
+          "path": {
+            "description": "The destination file path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "blob"
+        ],
+        "type": "object"
+      },
+      "IoWriteBufferRequest": {
+        "description": "A request to write or append a byte buffer to a file.",
+        "properties": {
+          "buffer": {
+            "$ref": "#/components/schemas/IoBuffer",
+            "description": "The buffer to write."
+          },
+          "path": {
+            "description": "The destination file path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "buffer"
         ],
         "type": "object"
       },
@@ -11643,6 +11818,29 @@
           "content",
           "filepath",
           "written"
+        ],
+        "type": "object"
+      },
+      "IoWriteStreamChunkRequest": {
+        "description": "A request to append a chunk to an open write stream.",
+        "properties": {
+          "content": {
+            "description": "The bytes to append to the stream.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "The stream session id returned by `IO.openWriteStream`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "content"
         ],
         "type": "object"
       },
@@ -35421,6 +35619,38 @@
         "summary": "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized."
       }
     },
+    "/bridge/IO.absoluteSync": {
+      "post": {
+        "description": "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.",
+        "operationId": "IO.absoluteSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The absolute path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`."
+      }
+    },
     "/bridge/IO.append": {
       "post": {
         "description": "Append bytes to a file, creating it when missing.",
@@ -35451,6 +35681,134 @@
           "IO"
         ],
         "summary": "Append bytes to a file, creating it when missing."
+      }
+    },
+    "/bridge/IO.appendBlob": {
+      "post": {
+        "description": "Append a binary payload to a file, creating it when missing.",
+        "operationId": "IO.appendBlob",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBlobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The blob was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a binary payload to a file, creating it when missing."
+      }
+    },
+    "/bridge/IO.appendBlobSync": {
+      "post": {
+        "description": "Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.",
+        "operationId": "IO.appendBlobSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBlobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The blob was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`."
+      }
+    },
+    "/bridge/IO.appendBuffer": {
+      "post": {
+        "description": "Append a byte buffer to a file, creating it when missing.",
+        "operationId": "IO.appendBuffer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBufferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The buffer was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a byte buffer to a file, creating it when missing."
+      }
+    },
+    "/bridge/IO.appendBufferSync": {
+      "post": {
+        "description": "Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.",
+        "operationId": "IO.appendBufferSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBufferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The buffer was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`."
       }
     },
     "/bridge/IO.appendString": {
@@ -35485,6 +35843,262 @@
         "summary": "Append UTF-8 text to a file, creating it when missing."
       }
     },
+    "/bridge/IO.appendStringSync": {
+      "post": {
+        "description": "Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.",
+        "operationId": "IO.appendStringSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The text was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`."
+      }
+    },
+    "/bridge/IO.appendSync": {
+      "post": {
+        "description": "Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.",
+        "operationId": "IO.appendSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The bytes were appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`."
+      }
+    },
+    "/bridge/IO.cancelStream": {
+      "post": {
+        "description": "Close and discard any open stream session without persisting a write stream's bytes.",
+        "operationId": "IO.cancelStream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The stream session was discarded"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close and discard any open stream session without persisting a write stream's bytes."
+      }
+    },
+    "/bridge/IO.cancelStreamSync": {
+      "post": {
+        "description": "Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`.",
+        "operationId": "IO.cancelStreamSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The stream session was discarded"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close and discard any open stream session without persisting a write stream's bytes. Synchronous variant of `IO.cancelStream`."
+      }
+    },
+    "/bridge/IO.closeReadStream": {
+      "post": {
+        "description": "Close and release an open read stream session.",
+        "operationId": "IO.closeReadStream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The read stream was closed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close and release an open read stream session."
+      }
+    },
+    "/bridge/IO.closeReadStreamSync": {
+      "post": {
+        "description": "Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.",
+        "operationId": "IO.closeReadStreamSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The read stream was closed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`."
+      }
+    },
+    "/bridge/IO.closeWriteStream": {
+      "post": {
+        "description": "Close an open write stream, persisting its bytes and returning the write result.",
+        "operationId": "IO.closeWriteStream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close an open write stream, persisting its bytes and returning the write result."
+      }
+    },
+    "/bridge/IO.closeWriteStreamSync": {
+      "post": {
+        "description": "Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.",
+        "operationId": "IO.closeWriteStreamSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoStreamIdRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`."
+      }
+    },
     "/bridge/IO.copy": {
       "post": {
         "description": "Copy a file from one path to another.",
@@ -35515,6 +36129,38 @@
           "IO"
         ],
         "summary": "Copy a file from one path to another."
+      }
+    },
+    "/bridge/IO.copySync": {
+      "post": {
+        "description": "Copy a file from one path to another. Synchronous variant of `IO.copy`.",
+        "operationId": "IO.copySync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was copied"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Copy a file from one path to another. Synchronous variant of `IO.copy`."
       }
     },
     "/bridge/IO.createDirAll": {
@@ -35549,6 +36195,102 @@
         "summary": "Create a directory and any missing parents."
       }
     },
+    "/bridge/IO.createDirAllSync": {
+      "post": {
+        "description": "Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.",
+        "operationId": "IO.createDirAllSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was created"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`."
+      }
+    },
+    "/bridge/IO.createTempDir": {
+      "post": {
+        "description": "Create and return a unique temporary directory inside the temporary directory.",
+        "operationId": "IO.createTempDir",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoCreateTempDirRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The created temporary directory path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create and return a unique temporary directory inside the temporary directory."
+      }
+    },
+    "/bridge/IO.createTempDirSync": {
+      "post": {
+        "description": "Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.",
+        "operationId": "IO.createTempDirSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoCreateTempDirRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The created temporary directory path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`."
+      }
+    },
     "/bridge/IO.environment": {
       "post": {
         "description": "Detect the host environment the filesystem bridge is running in.",
@@ -35569,6 +36311,28 @@
           "IO"
         ],
         "summary": "Detect the host environment the filesystem bridge is running in."
+      }
+    },
+    "/bridge/IO.environmentSync": {
+      "post": {
+        "description": "Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.",
+        "operationId": "IO.environmentSync",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The detected host environment name"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`."
       }
     },
     "/bridge/IO.exists": {
@@ -35601,6 +36365,38 @@
           "IO"
         ],
         "summary": "Whether a path exists."
+      }
+    },
+    "/bridge/IO.existsSync": {
+      "post": {
+        "description": "Whether a path exists. Synchronous variant of `IO.exists`.",
+        "operationId": "IO.existsSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path exists"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path exists. Synchronous variant of `IO.exists`."
       }
     },
     "/bridge/IO.exportOsb": {
@@ -35763,6 +36559,38 @@
         "summary": "Return the size of a file in bytes."
       }
     },
+    "/bridge/IO.fileSizeSync": {
+      "post": {
+        "description": "Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.",
+        "operationId": "IO.fileSizeSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The file size in bytes"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the size of a file in bytes. Synchronous variant of `IO.fileSize`."
+      }
+    },
     "/bridge/IO.importOsb": {
       "post": {
         "description": "Read a .osb storyboard file and parse it into the typed storyboard model.",
@@ -35913,6 +36741,28 @@
         "summary": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment."
       }
     },
+    "/bridge/IO.installGlobalHostSync": {
+      "post": {
+        "description": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.",
+        "operationId": "IO.installGlobalHostSync",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The detected host environment name"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`."
+      }
+    },
     "/bridge/IO.isDir": {
       "post": {
         "description": "Whether a path is a directory.",
@@ -35945,6 +36795,38 @@
         "summary": "Whether a path is a directory."
       }
     },
+    "/bridge/IO.isDirSync": {
+      "post": {
+        "description": "Whether a path is a directory. Synchronous variant of `IO.isDir`.",
+        "operationId": "IO.isDirSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path is a directory"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path is a directory. Synchronous variant of `IO.isDir`."
+      }
+    },
     "/bridge/IO.isFile": {
       "post": {
         "description": "Whether a path is a regular file.",
@@ -35975,6 +36857,38 @@
           "IO"
         ],
         "summary": "Whether a path is a regular file."
+      }
+    },
+    "/bridge/IO.isFileSync": {
+      "post": {
+        "description": "Whether a path is a regular file. Synchronous variant of `IO.isFile`.",
+        "operationId": "IO.isFileSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path is a file"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path is a regular file. Synchronous variant of `IO.isFile`."
       }
     },
     "/bridge/IO.list": {
@@ -36041,6 +36955,70 @@
         "summary": "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it."
       }
     },
+    "/bridge/IO.listEntriesSync": {
+      "post": {
+        "description": "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.",
+        "operationId": "IO.listEntriesSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoListEntriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoListEntriesResult"
+                }
+              }
+            },
+            "description": "The directory entries with their stats"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`."
+      }
+    },
+    "/bridge/IO.listSync": {
+      "post": {
+        "description": "List a directory's entry names, sorted. Synchronous variant of `IO.list`.",
+        "operationId": "IO.listSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoListResult"
+                }
+              }
+            },
+            "description": "The sorted directory entry names"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "List a directory's entry names, sorted. Synchronous variant of `IO.list`."
+      }
+    },
     "/bridge/IO.modifiedTime": {
       "post": {
         "description": "Return when a file or directory was last modified, in milliseconds since the Unix epoch.",
@@ -36071,6 +37049,166 @@
           "IO"
         ],
         "summary": "Return when a file or directory was last modified, in milliseconds since the Unix epoch."
+      }
+    },
+    "/bridge/IO.modifiedTimeSync": {
+      "post": {
+        "description": "Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.",
+        "operationId": "IO.modifiedTimeSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The modification time in milliseconds since the Unix epoch"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`."
+      }
+    },
+    "/bridge/IO.openReadStream": {
+      "post": {
+        "description": "Open a chunked read stream over a file and return its session handle.",
+        "operationId": "IO.openReadStream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamHandle"
+                }
+              }
+            },
+            "description": "The opened stream session handle"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open a chunked read stream over a file and return its session handle."
+      }
+    },
+    "/bridge/IO.openReadStreamSync": {
+      "post": {
+        "description": "Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.",
+        "operationId": "IO.openReadStreamSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamHandle"
+                }
+              }
+            },
+            "description": "The opened stream session handle"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`."
+      }
+    },
+    "/bridge/IO.openWriteStream": {
+      "post": {
+        "description": "Open a chunked write stream targeting a file and return its session handle.",
+        "operationId": "IO.openWriteStream",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamHandle"
+                }
+              }
+            },
+            "description": "The opened stream session handle"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open a chunked write stream targeting a file and return its session handle."
+      }
+    },
+    "/bridge/IO.openWriteStreamSync": {
+      "post": {
+        "description": "Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.",
+        "operationId": "IO.openWriteStreamSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamHandle"
+                }
+              }
+            },
+            "description": "The opened stream session handle"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`."
       }
     },
     "/bridge/IO.read": {
@@ -36105,6 +37243,198 @@
         "summary": "Read a file into a byte array."
       }
     },
+    "/bridge/IO.readBlob": {
+      "post": {
+        "description": "Read a file as a binary payload with a media type inferred from its extension.",
+        "operationId": "IO.readBlob",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoBlob"
+                }
+              }
+            },
+            "description": "The file's bytes and media type"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file as a binary payload with a media type inferred from its extension."
+      }
+    },
+    "/bridge/IO.readBlobSync": {
+      "post": {
+        "description": "Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.",
+        "operationId": "IO.readBlobSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoBlob"
+                }
+              }
+            },
+            "description": "The file's bytes and media type"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`."
+      }
+    },
+    "/bridge/IO.readBuffer": {
+      "post": {
+        "description": "Read a file into an owned byte buffer.",
+        "operationId": "IO.readBuffer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoBuffer"
+                }
+              }
+            },
+            "description": "The file's bytes as a buffer"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into an owned byte buffer."
+      }
+    },
+    "/bridge/IO.readBufferSync": {
+      "post": {
+        "description": "Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.",
+        "operationId": "IO.readBufferSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoBuffer"
+                }
+              }
+            },
+            "description": "The file's bytes as a buffer"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`."
+      }
+    },
+    "/bridge/IO.readStreamChunk": {
+      "post": {
+        "description": "Read the next chunk from an open read stream.",
+        "operationId": "IO.readStreamChunk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoReadStreamChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamChunk"
+                }
+              }
+            },
+            "description": "The next chunk and whether the stream ended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read the next chunk from an open read stream."
+      }
+    },
+    "/bridge/IO.readStreamChunkSync": {
+      "post": {
+        "description": "Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.",
+        "operationId": "IO.readStreamChunkSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoReadStreamChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStreamChunk"
+                }
+              }
+            },
+            "description": "The next chunk and whether the stream ended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`."
+      }
+    },
     "/bridge/IO.readString": {
       "post": {
         "description": "Read a file into a UTF-8 string.",
@@ -36135,6 +37465,70 @@
           "IO"
         ],
         "summary": "Read a file into a UTF-8 string."
+      }
+    },
+    "/bridge/IO.readStringSync": {
+      "post": {
+        "description": "Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.",
+        "operationId": "IO.readStringSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The file's UTF-8 text"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into a UTF-8 string. Synchronous variant of `IO.readString`."
+      }
+    },
+    "/bridge/IO.readSync": {
+      "post": {
+        "description": "Read a file into a byte array. Synchronous variant of `IO.read`.",
+        "operationId": "IO.readSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoReadResult"
+                }
+              }
+            },
+            "description": "The file's bytes"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into a byte array. Synchronous variant of `IO.read`."
       }
     },
     "/bridge/IO.removeDir": {
@@ -36201,6 +37595,70 @@
         "summary": "Remove a directory and everything inside it."
       }
     },
+    "/bridge/IO.removeDirAllSync": {
+      "post": {
+        "description": "Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.",
+        "operationId": "IO.removeDirAllSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`."
+      }
+    },
+    "/bridge/IO.removeDirSync": {
+      "post": {
+        "description": "Remove an empty directory. Synchronous variant of `IO.removeDir`.",
+        "operationId": "IO.removeDirSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove an empty directory. Synchronous variant of `IO.removeDir`."
+      }
+    },
     "/bridge/IO.removeFile": {
       "post": {
         "description": "Remove a file.",
@@ -36231,6 +37689,38 @@
           "IO"
         ],
         "summary": "Remove a file."
+      }
+    },
+    "/bridge/IO.removeFileSync": {
+      "post": {
+        "description": "Remove a file. Synchronous variant of `IO.removeFile`.",
+        "operationId": "IO.removeFileSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove a file. Synchronous variant of `IO.removeFile`."
       }
     },
     "/bridge/IO.rename": {
@@ -36265,6 +37755,38 @@
         "summary": "Rename or move a file from one path to another."
       }
     },
+    "/bridge/IO.renameSync": {
+      "post": {
+        "description": "Rename or move a file from one path to another. Synchronous variant of `IO.rename`.",
+        "operationId": "IO.renameSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was renamed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Rename or move a file from one path to another. Synchronous variant of `IO.rename`."
+      }
+    },
     "/bridge/IO.setModifiedTime": {
       "post": {
         "description": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now).",
@@ -36295,6 +37817,38 @@
           "IO"
         ],
         "summary": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now)."
+      }
+    },
+    "/bridge/IO.setModifiedTimeSync": {
+      "post": {
+        "description": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.",
+        "operationId": "IO.setModifiedTimeSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoSetModifiedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The modification time was set"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`."
       }
     },
     "/bridge/IO.stat": {
@@ -36329,6 +37883,146 @@
         "summary": "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted."
       }
     },
+    "/bridge/IO.statSync": {
+      "post": {
+        "description": "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.",
+        "operationId": "IO.statSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStat"
+                }
+              }
+            },
+            "description": "The path stat"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`."
+      }
+    },
+    "/bridge/IO.tempDir": {
+      "post": {
+        "description": "Return the temporary directory used by the active filesystem context.",
+        "operationId": "IO.tempDir",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The temporary directory path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the temporary directory used by the active filesystem context."
+      }
+    },
+    "/bridge/IO.tempDirSync": {
+      "post": {
+        "description": "Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.",
+        "operationId": "IO.tempDirSync",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The temporary directory path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`."
+      }
+    },
+    "/bridge/IO.tempPath": {
+      "post": {
+        "description": "Return a unique path inside the temporary directory (not created).",
+        "operationId": "IO.tempPath",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTempPathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The unique temporary path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return a unique path inside the temporary directory (not created)."
+      }
+    },
+    "/bridge/IO.tempPathSync": {
+      "post": {
+        "description": "Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.",
+        "operationId": "IO.tempPathSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTempPathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The unique temporary path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`."
+      }
+    },
     "/bridge/IO.touch": {
       "post": {
         "description": "Create a file when it is missing, then set its modification time to now.",
@@ -36359,6 +38053,38 @@
           "IO"
         ],
         "summary": "Create a file when it is missing, then set its modification time to now."
+      }
+    },
+    "/bridge/IO.touchSync": {
+      "post": {
+        "description": "Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.",
+        "operationId": "IO.touchSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was touched"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`."
       }
     },
     "/bridge/IO.write": {
@@ -36393,6 +38119,198 @@
         "summary": "Write bytes to a file and return whether the content was written, the written content and resolved path."
       }
     },
+    "/bridge/IO.writeBlob": {
+      "post": {
+        "description": "Write a binary payload to a file and return the written bytes' write result.",
+        "operationId": "IO.writeBlob",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBlobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a binary payload to a file and return the written bytes' write result."
+      }
+    },
+    "/bridge/IO.writeBlobSync": {
+      "post": {
+        "description": "Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`.",
+        "operationId": "IO.writeBlobSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBlobRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a binary payload to a file and return the written bytes' write result. Synchronous variant of `IO.writeBlob`."
+      }
+    },
+    "/bridge/IO.writeBuffer": {
+      "post": {
+        "description": "Write a byte buffer to a file and return the written buffer's write result.",
+        "operationId": "IO.writeBuffer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBufferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a byte buffer to a file and return the written buffer's write result."
+      }
+    },
+    "/bridge/IO.writeBufferSync": {
+      "post": {
+        "description": "Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`.",
+        "operationId": "IO.writeBufferSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteBufferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a byte buffer to a file and return the written buffer's write result. Synchronous variant of `IO.writeBuffer`."
+      }
+    },
+    "/bridge/IO.writeStreamChunk": {
+      "post": {
+        "description": "Append a chunk of bytes to an open write stream.",
+        "operationId": "IO.writeStreamChunk",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteStreamChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The chunk was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a chunk of bytes to an open write stream."
+      }
+    },
+    "/bridge/IO.writeStreamChunkSync": {
+      "post": {
+        "description": "Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.",
+        "operationId": "IO.writeStreamChunkSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteStreamChunkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The chunk was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`."
+      }
+    },
     "/bridge/IO.writeString": {
       "post": {
         "description": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.",
@@ -36423,6 +38341,70 @@
           "IO"
         ],
         "summary": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path."
+      }
+    },
+    "/bridge/IO.writeStringSync": {
+      "post": {
+        "description": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.",
+        "operationId": "IO.writeStringSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteTextResult"
+                }
+              }
+            },
+            "description": "The written text, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`."
+      }
+    },
+    "/bridge/IO.writeSync": {
+      "post": {
+        "description": "Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.",
+        "operationId": "IO.writeSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes, resolved file path and persisted flag"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`."
       }
     },
     "/bridge/Image.bevel": {

@@ -6,6 +6,7 @@
 //! operations themselves delegate to `osb_core::io` so every class in the SDK
 //! shares the same host.
 
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
@@ -129,9 +130,45 @@ pub fn read(path: impl AsRef<Path>) -> Result<Vec<u8>> {
     crate::io::read(path).map_err(Error::IO)
 }
 
+/// Read a file into an owned byte buffer.
+pub fn read_buffer(path: impl AsRef<Path>) -> Result<crate::io::Buffer> {
+    crate::io::read_buffer(path).map_err(Error::IO)
+}
+
+/// Write a byte buffer to a file, creating or truncating it.
+pub fn write_buffer(
+    path: impl AsRef<Path>,
+    buffer: impl Into<crate::io::Buffer>,
+) -> Result<crate::io::WriteResult> {
+    crate::io::write_buffer(path, buffer).map_err(Error::IO)
+}
+
+/// Append a byte buffer to a file, creating it when missing.
+pub fn append_buffer(path: impl AsRef<Path>, buffer: impl Into<crate::io::Buffer>) -> Result<()> {
+    crate::io::append_buffer(path, buffer).map_err(Error::IO)
+}
+
 /// Read a file into a UTF-8 string.
 pub fn read_string(path: impl AsRef<Path>) -> Result<String> {
     crate::io::read_string(path).map_err(Error::IO)
+}
+
+/// Read a file as a blob, inferring its media type from the file extension.
+pub fn read_blob(path: impl AsRef<Path>) -> Result<crate::io::Blob> {
+    crate::io::read_blob(path).map_err(Error::IO)
+}
+
+/// Write a blob's bytes to a file, creating or truncating it.
+pub fn write_blob(
+    path: impl AsRef<Path>,
+    blob: impl Into<crate::io::Blob>,
+) -> Result<crate::io::WriteResult> {
+    crate::io::write_blob(path, blob).map_err(Error::IO)
+}
+
+/// Append a blob's bytes to a file, creating it when missing.
+pub fn append_blob(path: impl AsRef<Path>, blob: impl Into<crate::io::Blob>) -> Result<()> {
+    crate::io::append_blob(path, blob).map_err(Error::IO)
 }
 
 /// Write bytes to a file, creating or truncating it.
@@ -245,6 +282,61 @@ pub fn remove_dir_all(path: impl AsRef<Path>) -> Result<()> {
 /// The system temporary directory.
 pub fn temp_dir() -> Result<PathBuf> {
     Ok(crate::io::temp_dir())
+}
+
+/// A unique path inside the temporary directory (not created).
+pub fn temp_path(prefix: &str) -> Result<PathBuf> {
+    Ok(crate::io::temp_path(prefix))
+}
+
+/// Create and return a unique temporary directory.
+pub fn temp_dir_create(prefix: &str) -> Result<PathBuf> {
+    crate::io::temp_dir_create(prefix).map_err(Error::IO)
+}
+
+/// Open a chunked read stream over a file.
+pub fn open_read_stream(path: impl AsRef<Path>) -> Result<crate::io::StreamHandle> {
+    crate::io::open_read_stream(path).map_err(Error::IO)
+}
+
+/// Read the next chunk from an open read stream.
+pub fn read_stream_chunk(id: &str, max_bytes: Option<usize>) -> Result<crate::io::StreamChunk> {
+    crate::io::read_stream_chunk(id, max_bytes).map_err(Error::IO)
+}
+
+/// Close an open read stream.
+pub fn close_read_stream(id: &str) -> Result<()> {
+    crate::io::close_read_stream(id).map_err(Error::IO)
+}
+
+/// Open a chunked write stream targeting a file.
+pub fn open_write_stream(path: impl AsRef<Path>) -> Result<crate::io::StreamHandle> {
+    crate::io::open_write_stream(path).map_err(Error::IO)
+}
+
+/// Append a chunk to an open write stream.
+pub fn write_stream_chunk(id: &str, bytes: impl AsRef<[u8]>) -> Result<()> {
+    crate::io::write_stream_chunk(id, bytes).map_err(Error::IO)
+}
+
+/// Close an open write stream, persisting its bytes.
+pub fn close_write_stream(id: &str) -> Result<crate::io::WriteResult> {
+    crate::io::close_write_stream(id).map_err(Error::IO)
+}
+
+/// Discard any open stream session without persisting a write stream's bytes.
+pub fn cancel_stream(id: &str) -> Result<()> {
+    crate::io::cancel_stream(id).map_err(Error::IO)
+}
+
+/// Open a file as a readable stream.
+pub fn read_stream(path: impl AsRef<Path>) -> Result<crate::io::ReadStream> {
+    crate::io::read_stream(path).map_err(Error::IO)
+}
+
+/// Write a readable stream's bytes to a file.
+pub fn write_stream(path: impl AsRef<Path>, reader: impl Read) -> Result<crate::io::WriteResult> {
+    crate::io::write_stream(path, reader).map_err(Error::IO)
 }
 
 /// Resolves the path returned for a written/exported file. In a browser the
@@ -421,6 +513,15 @@ mod js_host {
                 &[JsValue::from_str(path), JsValue::from_f64(ms)],
             )?;
             Ok(())
+        }
+
+        fn temp_dir(&self) -> Option<String> {
+            if !self.has("tempDir") {
+                return None;
+            }
+            self.invoke("tempDir", &[])
+                .ok()
+                .and_then(|value| value.as_string())
         }
     }
 
