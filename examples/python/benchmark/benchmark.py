@@ -8,9 +8,11 @@ to a file) on one storyboard: the
 `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
-OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
-`BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
-scenarios and tabulates them.
+OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing.
+OSBTK_BENCH_PIPELINE=1 builds the export model with the Angelic Layer pipeline
+instead of parsing the fixture, and OSBTK_BENCH_OPTIMIZE=1 also times the
+optimization passes. Prints one `BENCH {json}` line; `yarn bench` runs every
+SDK's benchmark over several scenarios and tabulates them.
 
 Run from the repository root:
     python examples/python/benchmark/benchmark.py
@@ -33,6 +35,8 @@ import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 from osbtk import client
 from osbtk.client.options import StoryboardVideoOptions, TextRequestOptions
 from osbtk.models import OptimizeOptions, VideoPreset
+
+from shared.angelic import build_angelic_layer
 
 
 def setting(name: str, fallback: int) -> int:
@@ -116,6 +120,55 @@ def median(action: Callable[[], object]) -> float:
     return sorted(runs)[RUNS // 2]
 
 
+OPTIMIZE_PROFILES = [
+    ("removeRedundant", OptimizeOptions(remove_redundant=True)),
+    ("deduplicate", OptimizeOptions(deduplicate=True)),
+    ("mergeAdjacent", OptimizeOptions(merge_adjacent=True)),
+    ("deduplicateSprites", OptimizeOptions(deduplicate_sprites=True)),
+    ("removeInvisibleSprites", OptimizeOptions(remove_invisible_sprites=True)),
+    ("flattenLoops", OptimizeOptions(flatten_loops=True)),
+    ("flattenTriggers", OptimizeOptions(flatten_triggers=True)),
+    ("splitThreshold", OptimizeOptions(split_threshold=1000)),
+    ("sortSprites", OptimizeOptions(sort_sprites=True)),
+    (
+        "all",
+        OptimizeOptions(
+            remove_redundant=True,
+            deduplicate=True,
+            merge_adjacent=True,
+            deduplicate_sprites=True,
+            remove_invisible_sprites=True,
+            sort_sprites=True,
+        ),
+    ),
+]
+
+
+def optimization_profiles(osb: str) -> list[dict[str, object]]:
+    bytes_before = len(osb.encode("utf-8"))
+    profiles: list[dict[str, object]] = []
+    for profile_id, options in OPTIMIZE_PROFILES:
+        result: list[object] = [None]
+
+        def optimize() -> None:
+            result[0] = client.optimize.optimize_osb(osb, options)
+
+        ms = median(optimize)
+        exported = result[0]
+        stats = exported.stats  # type: ignore[union-attr]
+        profiles.append(
+            {
+                "id": profile_id,
+                "ms": round(ms, 1),
+                "commandsBefore": stats.commands_before,
+                "commandsAfter": stats.commands_after,
+                "bytesBefore": bytes_before,
+                "bytesAfter": len(exported.osb.encode("utf-8")),  # type: ignore[union-attr]
+            }
+        )
+    return profiles
+
+
 def main() -> None:
     osb = storyboard()
     optimize_options = OptimizeOptions(
@@ -138,9 +191,15 @@ def main() -> None:
     diagnose_ms = median(lambda: client.diagnostics.diagnose_osb(TextRequestOptions(text=osb)))
     optimize_ms = median(lambda: client.optimize.optimize_osb(osb, optimize_options))
 
-    # The export starts from the parsed model, the way a script that builds or
-    # edits a storyboard ends: model -> .osb text -> file.
-    model = client.parsing.parse_storyboard(osb)
+    # The export starts from the storyboard model, the way a script that builds
+    # or edits a storyboard ends: model -> .osb text -> file. The Angelic Layer
+    # scenario can build that model through the pipeline instead of parsing the
+    # fixture text.
+    model = (
+        build_angelic_layer()
+        if os.environ.get("OSBTK_BENCH_PIPELINE") == "1"
+        else client.parsing.parse_storyboard(osb)
+    )
     export_path = os.path.join(tempfile.gettempdir(), f"osbtk-bench-{os.getpid()}.osb")
 
     def export() -> None:
@@ -164,6 +223,8 @@ def main() -> None:
         "videoFrames": max(1, round(video_duration * VIDEO_FPS)),
         "videoSeconds": round(video_duration, 3),
     }
+    if os.environ.get("OSBTK_BENCH_OPTIMIZE") == "1":
+        result["optimization"] = optimization_profiles(osb)
     print("BENCH " + json.dumps(result, separators=(",", ":")))
 
 

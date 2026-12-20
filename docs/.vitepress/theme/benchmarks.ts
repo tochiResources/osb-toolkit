@@ -25,6 +25,24 @@ export interface BenchmarkScenario {
   results: Record<string, BenchmarkTimes>;
 }
 
+export interface OptimizationProfileBenchmark {
+  id: string;
+  label: string;
+  commandsBefore: number;
+  commandsAfter: number;
+  bytesBefore: number;
+  bytesAfter: number;
+  /** Median optimization time in milliseconds, by SDK. */
+  times: Record<string, number>;
+}
+
+export interface BenchmarkOptimization {
+  scenarioId: string;
+  scenarioName: string;
+  scenarioLink?: string;
+  profiles: OptimizationProfileBenchmark[];
+}
+
 export interface BenchmarkData {
   machine: string;
   generatedAt: string;
@@ -32,6 +50,8 @@ export interface BenchmarkData {
   /** `Engine.version` per call, in microseconds, by SDK. */
   transport: Record<string, number>;
   scenarios: BenchmarkScenario[];
+  /** Per-option optimization results for the showcase storyboard. */
+  optimization?: BenchmarkOptimization;
 }
 
 export const benchmarks = data as BenchmarkData;

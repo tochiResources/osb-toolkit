@@ -46,13 +46,22 @@ const GENERATED: Record<string, { sprites: number; commands: number }> = {
   large: { sprites: 20000, commands: 50 },
 };
 
+interface OptimizationProfileResult {
+  id: string;
+  ms: number;
+  commandsBefore: number;
+  commandsAfter: number;
+  bytesBefore: number;
+  bytesAfter: number;
+}
+
 interface Result {
   sdk: string;
   versionUs: number;
   parseOsbMs: number;
   diagnoseOsbMs: number;
   optimizeOsbMs: number;
-  /** `IO.exportStoryboard` of the parsed model plus writing the text to a file. */
+  /** `IO.exportStoryboard` of the model plus writing the text to a file. */
   exportOsbMs?: number;
   /** The video export benchmark (the full scenario storyboard). */
   videoExportMs?: number;
@@ -62,6 +71,8 @@ interface Result {
   videoMsPerFrame?: number;
   /** `videoExportMs` divided by the video duration in seconds. */
   videoMsPerSecond?: number;
+  /** Per-option optimization-shape benchmark results. */
+  optimization?: OptimizationProfileResult[];
 }
 
 interface Bench {
@@ -258,6 +269,23 @@ interface Fixture {
 const FIXTURES = join(root, 'fixtures', 'storyboards');
 const fixtures: Fixture[] = JSON.parse(readFileSync(join(FIXTURES, 'index.json'), 'utf8')).storyboards;
 
+/** Optimization passes benchmarked for the showcase storyboard. */
+const OPTIMIZATION_PROFILES: Record<string, string> = {
+  removeRedundant: 'Remove zero-duration no-op commands',
+  deduplicate: 'Remove duplicate commands',
+  mergeAdjacent: 'Merge continuous commands',
+  deduplicateSprites: 'Remove duplicate sprites',
+  removeInvisibleSprites: 'Remove never-drawn sprites',
+  flattenLoops: 'Expand loop groups',
+  flattenTriggers: 'Expand trigger groups',
+  splitThreshold: 'Split commands longer than 1000 ms',
+  sortSprites: 'Sort sprites by earliest command',
+  all: 'Combine the shrinking passes (except split/flatten)',
+};
+
+/** The showcase storyboard: pipeline-built export model and optimization profiles. */
+const SHOWCASE_ID = 2301567;
+
 /** A beatmap set's storyboard from the fixtures, named by artist and title. */
 function beatmapScenario(fixture: Fixture): Scenario {
   const name = `${fixture.artist} - ${fixture.title}`;
@@ -341,6 +369,9 @@ for (const [index, scenario] of scenarios.entries()) {
     OSBTK_BENCH_WARMUPS: String(warmups),
     // The per-call cost is measured once, in the first scenario.
     OSBTK_BENCH_VERSION_CALLS: String(index === 0 ? versionCalls : 1),
+    ...(scenario.id === `beatmapset-${SHOWCASE_ID}`
+      ? { OSBTK_BENCH_PIPELINE: '1', OSBTK_BENCH_OPTIMIZE: '1' }
+      : {}),
   };
   for (const bench of selected) {
     const child = spawn(bench, env);
@@ -432,6 +463,57 @@ for (const scenario of scenarios) {
     ''
   );
 }
+
+function bytesLabel(bytes: number): string {
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${bytes} B`;
+}
+
+function change(before: number, after: number, format: (value: number) => string): string {
+  const percent = before === 0 ? 0 : ((after - before) / before) * 100;
+  const sign = percent > 0 ? '+' : '';
+  return `${format(before)} → ${format(after)} (${sign}${percent.toFixed(1)}%)`;
+}
+
+const showcaseScenario = scenarios.find(item => item.id === `beatmapset-${SHOWCASE_ID}`);
+const showcaseResults = showcaseScenario ? results.get(showcaseScenario.id) : undefined;
+const optimizationBySdk = new Map<string, OptimizationProfileResult[]>();
+for (const bench of selected) {
+  const profiles = showcaseResults?.get(bench.sdk)?.optimization;
+  if (profiles?.length) optimizationBySdk.set(bench.sdk, profiles);
+}
+const referenceOptimization =
+  optimizationBySdk.get('rust') ?? optimizationBySdk.values().next().value ?? [];
+if (showcaseScenario && referenceOptimization.length) {
+  const sdkHeaders = selected.filter(bench => optimizationBySdk.has(bench.sdk));
+  sections.push(
+    '### Optimization features',
+    '',
+    `Measured on ${showcaseScenario.title} with \`Optimize.optimizeOsb\`; each row enables one option (or the combined \`all\` set). Command counts come from the optimizer stats, sizes are the UTF-8 \`.osb\` bytes before and after.`,
+    '',
+    `| Pass | Commands | Size | ${sdkHeaders.map(bench => bench.title).join(' | ')} |`,
+    `| --- | --- | --- | ${sdkHeaders.map(() => '---').join(' | ')} |`,
+    ...referenceOptimization.map(profile => {
+      const rust = optimizationBySdk.get('rust')?.find(item => item.id === profile.id);
+      const times = sdkHeaders
+        .map(bench => {
+          const value = optimizationBySdk
+            .get(bench.sdk)
+            ?.find(item => item.id === profile.id)?.ms;
+          return ms(value, bench.sdk === 'rust' ? undefined : rust?.ms);
+        })
+        .join(' | ');
+      const label = OPTIMIZATION_PROFILES[profile.id] ?? profile.id;
+      return `| \`${profile.id}\`: ${label} | ${change(profile.commandsBefore, profile.commandsAfter, value => number(value))} | ${change(profile.bytesBefore, profile.bytesAfter, bytesLabel)} | ${times} |`;
+    }),
+    '',
+    `${CHART}<OptimizationChart />`,
+    '',
+    `${CHART}<OptimizationChart mode="time" />`,
+    ''
+  );
+}
 const machine = `${process.platform} ${release()}, ${cpus()[0]?.model.trim() ?? 'unknown CPU'}`;
 const report = sections
   .filter(line => !line.startsWith(CHART))
@@ -477,12 +559,39 @@ if (write) {
         commands: scenario.commands,
         bytes: scenario.bytes,
         results: Object.fromEntries(
-          [...results.get(scenario.id)!].map(([sdk, { sdk: _sdk, versionUs: _version, ...times }]) => [
-            sdk,
-            times,
-          ])
+          [...results.get(scenario.id)!].map(
+            ([sdk, { sdk: _sdk, versionUs: _version, optimization: _optimization, ...times }]) => [
+              sdk,
+              times,
+            ]
+          )
         ),
       })),
+    ...(showcaseScenario && referenceOptimization.length
+      ? {
+          optimization: {
+            scenarioId: showcaseScenario.id,
+            scenarioName: showcaseScenario.name,
+            ...(showcaseScenario.link ? { scenarioLink: showcaseScenario.link } : {}),
+            profiles: referenceOptimization.map(profile => ({
+              id: profile.id,
+              label: OPTIMIZATION_PROFILES[profile.id] ?? profile.id,
+              commandsBefore: profile.commandsBefore,
+              commandsAfter: profile.commandsAfter,
+              bytesBefore: profile.bytesBefore,
+              bytesAfter: profile.bytesAfter,
+              times: Object.fromEntries(
+                [...optimizationBySdk]
+                  .map(([sdk, profiles]) => [
+                    sdk,
+                    profiles.find(item => item.id === profile.id)?.ms,
+                  ])
+                  .filter((entry): entry is [string, number] => entry[1] !== undefined)
+              ),
+            })),
+          },
+        }
+      : {}),
   };
   const dataPath = join(root, 'docs', '.vitepress', 'data', 'benchmarks.json');
   writeFileSync(dataPath, `${JSON.stringify(data, null, 4)}\n`);

@@ -9,9 +9,11 @@
 // to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites
 // (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
-// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
-// `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
-// scenarios and tabulates them.
+// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing.
+// OSBTK_BENCH_PIPELINE=1 builds the export model with the Angelic Layer pipeline
+// instead of parsing the fixture, and OSBTK_BENCH_OPTIMIZE=1 also times the
+// optimization passes. Prints one `BENCH {json}` line; `yarn bench` runs every
+// SDK's benchmark over several scenarios and tabulates them.
 //
 // Run from examples/go:
 //   go run ./benchmark/benchmark.go
@@ -136,6 +138,67 @@ func videoExport(ctx context.Context, client *clientkit.Client, osbText string, 
 	return ms, duration, fps
 }
 
+type optimizeProfile struct {
+	id      string
+	options osb.OptimizeOptions
+}
+
+func buildOptimizeOptions(set func(*osb.OptimizeOptions)) osb.OptimizeOptions {
+	var optimizeOptions osb.OptimizeOptions
+	set(&optimizeOptions)
+	return optimizeOptions
+}
+
+func optimizeProfiles() []optimizeProfile {
+	return []optimizeProfile{
+		{"removeRedundant", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetRemoveRedundant(true) })},
+		{"deduplicate", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetDeduplicate(true) })},
+		{"mergeAdjacent", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetMergeAdjacent(true) })},
+		{"deduplicateSprites", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetDeduplicateSprites(true) })},
+		{"removeInvisibleSprites", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetRemoveInvisibleSprites(true) })},
+		{"flattenLoops", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetFlattenLoops(true) })},
+		{"flattenTriggers", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetFlattenTriggers(true) })},
+		{"splitThreshold", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetSplitThreshold(1000) })},
+		{"sortSprites", buildOptimizeOptions(func(o *osb.OptimizeOptions) { o.SetSortSprites(true) })},
+		{"all", buildOptimizeOptions(func(o *osb.OptimizeOptions) {
+			o.SetRemoveRedundant(true)
+			o.SetDeduplicate(true)
+			o.SetMergeAdjacent(true)
+			o.SetDeduplicateSprites(true)
+			o.SetRemoveInvisibleSprites(true)
+			o.SetSortSprites(true)
+		})},
+	}
+}
+
+func optimizationProfiles(ctx context.Context, client *clientkit.Client, osbText string) string {
+	bytesBefore := len(osbText)
+	var builder strings.Builder
+	builder.WriteByte('[')
+	for index, profile := range optimizeProfiles() {
+		if index > 0 {
+			builder.WriteByte(',')
+		}
+		var result *osb.OptimizeResult
+		ms := median(func() error {
+			var err error
+			result, _, err = client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{
+				Text:    osbText,
+				Options: profile.options,
+			})
+			return err
+		})
+		stats := result.GetStats()
+		fmt.Fprintf(
+			&builder,
+			"{\"id\":\"%s\",\"ms\":%.1f,\"commandsBefore\":%d,\"commandsAfter\":%d,\"bytesBefore\":%d,\"bytesAfter\":%d}",
+			profile.id, ms, stats.CommandsBefore, stats.CommandsAfter, bytesBefore, len(result.GetOsb()),
+		)
+	}
+	builder.WriteByte(']')
+	return builder.String()
+}
+
 func main() {
 	ctx := context.Background()
 	client, err := clientkit.New()
@@ -173,15 +236,26 @@ func main() {
 		return err
 	})
 
-	// The export starts from the parsed model, the way a script that builds or
-	// edits a storyboard ends: model -> .osb text -> file.
-	model, _, err := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
-	if err != nil {
-		panic(err)
+	// The export starts from the storyboard model, the way a script that builds
+	// or edits a storyboard ends: model -> .osb text -> file. The Angelic Layer
+	// scenario can build that model through the pipeline instead of parsing the
+	// fixture text.
+	var model osb.Storyboard
+	if os.Getenv("OSBTK_BENCH_PIPELINE") == "1" {
+		model, err = shared.BuildAngelicLayer(ctx)
+		if err != nil {
+			panic(err)
+		}
+	} else {
+		parsedModel, _, parseErr := client.Parsing.ParseStoryboard(ctx, options.TextRequestOptions{Text: text})
+		if parseErr != nil {
+			panic(parseErr)
+		}
+		model = *parsedModel
 	}
 	exportPath := filepath.Join(os.TempDir(), fmt.Sprintf("osbtk-bench-%d.osb", os.Getpid()))
 	exportMs := median(func() error {
-		exported, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: *model})
+		exported, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: model})
 		if err != nil {
 			return err
 		}
@@ -199,9 +273,13 @@ func main() {
 		",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
 		videoMs, videoFrames, videoDuration,
 	)
+	optimizationJSON := ""
+	if os.Getenv("OSBTK_BENCH_OPTIMIZE") == "1" {
+		optimizationJSON = ",\"optimization\":" + optimizationProfiles(ctx, client, text)
+	}
 
 	fmt.Printf(
-		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
-		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON,
+		"BENCH {\"sdk\":\"go\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
+		versionMs*1000/float64(versionCalls), parseMs, diagnoseMs, optimizeMs, exportMs, videoJSON, optimizationJSON,
 	)
 }

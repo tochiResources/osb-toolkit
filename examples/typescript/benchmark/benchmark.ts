@@ -2,14 +2,17 @@
 //
 // Times `Engine.version` (the smallest call: what crossing into the WASM engine
 // and decoding the result costs) and `Parsing.parseOsb`, `Diagnostics.diagnoseOsb`,
-// `Optimize.optimizeOsb` and the export (the parsed `Storyboard` model back to
-// `.osb` text with `IO.exportStoryboard`, then written to a file) on one
-// storyboard: the `.osb` file at
-// OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default
-// 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS
-// (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS
-// (default 10,000) set the timing. Prints one `BENCH {json}` line; `yarn bench`
-// runs every SDK's benchmark over several scenarios and tabulates them.
+// `Optimize.optimizeOsb` and the export (the `Storyboard` model back to `.osb`
+// text with `IO.exportStoryboard`, then written to a file) on one storyboard:
+// the `.osb` file at OSBTK_BENCH_OSB, or a generated one of
+// OSBTK_BENCH_SPRITES sprites (default 4,000) with OSBTK_BENCH_COMMANDS
+// commands each (default 24). OSBTK_BENCH_RUNS (default 7),
+// OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS (default
+// 10,000) set the timing. `OSBTK_BENCH_PIPELINE=1` builds the export model with
+// the Angelic Layer pipeline instead of parsing the fixture, and
+// `OSBTK_BENCH_OPTIMIZE=1` also times the optimization passes. Prints one
+// `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
+// scenarios and tabulates them.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/benchmark/benchmark.ts
@@ -19,7 +22,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
-import { client } from '@tochii/osb-sdk-js';
+import { client, type OptimizeOptions } from '@tochii/osb-sdk-js';
+
+import { buildAngelicLayer } from '../shared/angelic-layer';
 
 function setting(name: string, fallback: number): number {
   const value = Number.parseInt(process.env[name] ?? '', 10);
@@ -104,6 +109,52 @@ async function median(action: () => unknown): Promise<number> {
   return runs.sort((a, b) => a - b)[Math.floor(RUNS / 2)]!;
 }
 
+const OPTIMIZE_PROFILES: { id: string; options: OptimizeOptions }[] = [
+  { id: 'removeRedundant', options: { removeRedundant: true } },
+  { id: 'deduplicate', options: { deduplicate: true } },
+  { id: 'mergeAdjacent', options: { mergeAdjacent: true } },
+  { id: 'deduplicateSprites', options: { deduplicateSprites: true } },
+  { id: 'removeInvisibleSprites', options: { removeInvisibleSprites: true } },
+  { id: 'flattenLoops', options: { flattenLoops: true } },
+  { id: 'flattenTriggers', options: { flattenTriggers: true } },
+  { id: 'splitThreshold', options: { splitThreshold: 1000 } },
+  { id: 'sortSprites', options: { sortSprites: true } },
+  {
+    id: 'all',
+    options: {
+      removeRedundant: true,
+      deduplicate: true,
+      mergeAdjacent: true,
+      deduplicateSprites: true,
+      removeInvisibleSprites: true,
+      sortSprites: true,
+    },
+  },
+];
+
+const byteLength = (text: string) => new TextEncoder().encode(text).length;
+
+async function optimizationProfiles(osb: string) {
+  const bytesBefore = byteLength(osb);
+  const profiles = [];
+  for (const profile of OPTIMIZE_PROFILES) {
+    let result: Awaited<ReturnType<typeof client.optimize.optimizeOsb>> | undefined;
+    const ms = await median(async () => {
+      result = await client.optimize.optimizeOsb(osb, profile.options);
+    });
+    const stats = result!.stats;
+    profiles.push({
+      id: profile.id,
+      ms: +ms.toFixed(1),
+      commandsBefore: stats.commandsBefore,
+      commandsAfter: stats.commandsAfter,
+      bytesBefore,
+      bytesAfter: byteLength(result!.osb),
+    });
+  }
+  return profiles;
+}
+
 async function main(): Promise<void> {
   const osb = storyboard();
   const optimizeOptions = {
@@ -124,9 +175,14 @@ async function main(): Promise<void> {
   const diagnoseMs = await median(() => client.diagnostics.diagnoseOsb(osb));
   const optimizeMs = await median(() => client.optimize.optimizeOsb(osb, optimizeOptions));
 
-  // The export starts from the parsed model, the way a script that builds or
-  // edits a storyboard ends: model -> .osb text -> file.
-  const model = await client.parsing.parseStoryboard(osb);
+  // The export starts from the storyboard model, the way a script that builds
+  // or edits a storyboard ends: model -> .osb text -> file. The Angelic Layer
+  // scenario can build that model through the pipeline instead of parsing the
+  // fixture text.
+  const model =
+    process.env.OSBTK_BENCH_PIPELINE === '1'
+      ? await buildAngelicLayer()
+      : await client.parsing.parseStoryboard(osb);
   const exportPath = join(tmpdir(), `osbtk-bench-${process.pid}.osb`);
   const exportMs = await median(async () => {
     const text = await client.io.exportStoryboard(model);
@@ -137,6 +193,8 @@ async function main(): Promise<void> {
   const sourcePath = process.env.OSBTK_BENCH_OSB;
   const resourceDir = sourcePath ? dirname(sourcePath) : '.';
   const video = await videoExport(osb, resourceDir);
+  const optimization =
+    process.env.OSBTK_BENCH_OPTIMIZE === '1' ? await optimizationProfiles(osb) : undefined;
   const result = {
     sdk: 'typescript',
     versionUs: +((versionMs * 1000) / VERSION_CALLS).toFixed(2),
@@ -147,6 +205,7 @@ async function main(): Promise<void> {
     videoExportMs: +video.ms.toFixed(1),
     videoFrames: Math.max(1, Math.round(video.duration * VIDEO_FPS)),
     videoSeconds: +video.duration.toFixed(3),
+    ...(optimization ? { optimization } : {}),
   };
   console.log(`BENCH ${JSON.stringify(result)}`);
 }

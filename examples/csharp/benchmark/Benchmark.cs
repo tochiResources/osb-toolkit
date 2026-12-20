@@ -8,9 +8,11 @@
 // `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 // sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
-// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
-// `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
-// scenarios and tabulates them.
+// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing.
+// OSBTK_BENCH_PIPELINE=1 builds the export model with the Angelic Layer pipeline
+// instead of parsing the fixture, and OSBTK_BENCH_OPTIMIZE=1 also times the
+// optimization passes. Prints one `BENCH {json}` line; `yarn bench` runs every
+// SDK's benchmark over several scenarios and tabulates them.
 //
 // Run from the repository root (Release, so the SDK is optimized too):
 //   dotnet run -c Release --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Benchmark.Benchmark
@@ -22,8 +24,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
+using OsbExamples.Shared.Angelic;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
+
+using Optimize = tochiRes.osbTK.Client.Libraries.Optimize;
 
 namespace OsbExamples.Benchmark;
 
@@ -43,6 +48,8 @@ public static class Benchmark
         int.TryParse(Environment.GetEnvironmentVariable(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
             ? value
             : fallback;
+
+    private static bool Flag(string name) => Environment.GetEnvironmentVariable(name) == "1";
 
     private static double PositiveSetting(string name, double fallback) =>
         double.TryParse(
@@ -137,6 +144,60 @@ public static class Benchmark
         return runs.OrderBy(run => run).ElementAt(Runs / 2);
     }
 
+    private sealed record OptimizeProfile(string Id, OptimizeOptions Options);
+
+    private static OptimizeProfile[] OptimizeProfiles() =>
+    [
+        new("removeRedundant", new OptimizeOptions(removeRedundant: true)),
+        new("deduplicate", new OptimizeOptions(deduplicate: true)),
+        new("mergeAdjacent", new OptimizeOptions(mergeAdjacent: true)),
+        new("deduplicateSprites", new OptimizeOptions(deduplicateSprites: true)),
+        new("removeInvisibleSprites", new OptimizeOptions(removeInvisibleSprites: true)),
+        new("flattenLoops", new OptimizeOptions(flattenLoops: true)),
+        new("flattenTriggers", new OptimizeOptions(flattenTriggers: true)),
+        new("splitThreshold", new OptimizeOptions(splitThreshold: 1000)),
+        new("sortSprites", new OptimizeOptions(sortSprites: true)),
+        new(
+            "all",
+            new OptimizeOptions(
+                deduplicate: true,
+                deduplicateSprites: true,
+                mergeAdjacent: true,
+                removeInvisibleSprites: true,
+                removeRedundant: true,
+                sortSprites: true
+            )
+        ),
+    ];
+
+    private static string OptimizationProfiles(string osb)
+    {
+        int bytesBefore = Encoding.UTF8.GetByteCount(osb);
+        StringBuilder json = new("[");
+        bool first = true;
+        foreach (OptimizeProfile profile in OptimizeProfiles())
+        {
+            OptimizeResult result = null!;
+            double ms = Median(() =>
+            {
+                result = Optimize.OptimizeOsb(
+                    new OptimizeRequestOptions { Text = osb, Options = profile.Options }
+                );
+            });
+            if (!first)
+            {
+                json.Append(',');
+            }
+            first = false;
+            json.Append(
+                FormattableString.Invariant(
+                    $"{{\"id\":\"{profile.Id}\",\"ms\":{ms:F1},\"commandsBefore\":{result.Stats.CommandsBefore},\"commandsAfter\":{result.Stats.CommandsAfter},\"bytesBefore\":{bytesBefore},\"bytesAfter\":{Encoding.UTF8.GetByteCount(result.Osb)}}}"
+                )
+            );
+        }
+        return json.Append(']').ToString();
+    }
+
     public static void Main()
     {
         string osb = Storyboard();
@@ -163,9 +224,13 @@ public static class Benchmark
             )
         );
 
-        // The export starts from the parsed model, the way a script that builds
-        // or edits a storyboard ends: model -> .osb text -> file.
-        var model = tochiRes.osbTK.Client.Core.Parsing.ParseStoryboard(osb);
+        // The export starts from the storyboard model, the way a script that
+        // builds or edits a storyboard ends: model -> .osb text -> file. The
+        // Angelic Layer scenario can build that model through the pipeline instead
+        // of parsing the fixture text.
+        var model = Flag("OSBTK_BENCH_PIPELINE")
+            ? AngelicLayer.BuildAngelicLayer()
+            : tochiRes.osbTK.Client.Core.Parsing.ParseStoryboard(osb);
         string exportPath = Path.Combine(Path.GetTempPath(), $"osbtk-bench-{Environment.ProcessId}.osb");
         double exportMs = Median(() =>
         {
@@ -183,10 +248,13 @@ public static class Benchmark
         string videoJson = FormattableString.Invariant(
             $",\"videoExportMs\":{video.Milliseconds:F1},\"videoFrames\":{videoFrames},\"videoSeconds\":{video.Duration:F3}"
         );
+        string optimizationJson = Flag("OSBTK_BENCH_OPTIMIZE")
+            ? $",\"optimization\":{OptimizationProfiles(osb)}"
+            : "";
 
         Console.WriteLine(
             FormattableString.Invariant(
-                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}}}"
+                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}{optimizationJson}}}"
             )
         );
     }
