@@ -12,6 +12,8 @@ mod media_tools;
 pub use self::media_tools::MediaTools;
 mod pixel_format;
 pub use self::pixel_format::PixelFormat;
+mod replay_mode;
+pub use self::replay_mode::ReplayMode;
 mod resolved_media_tools;
 pub use self::resolved_media_tools::ResolvedMediaTools;
 mod video_codec;

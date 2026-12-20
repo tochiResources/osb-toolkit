@@ -784,6 +784,7 @@ from osbtk.models.media.gameplay_options import GameplayOptions
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.media.media_tools import MediaTools
 from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.media.replay_mode import ReplayMode
 from osbtk.models.media.resolved_media_tools import ResolvedMediaTools
 from osbtk.models.media.video_codec import VideoCodec
 from osbtk.models.media.video_preset import VideoPreset

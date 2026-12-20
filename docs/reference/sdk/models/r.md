@@ -61,6 +61,12 @@ A shape-rendering request: a canvas, a background and a shape list.
 | `supersample` (TypeScript, Java, Python, Rust, C++) · `Supersample` (C#, Go) | `integer` \| `null`                                      |          | Render at `n`x and downsample for anti-aliasing (default `1`). |
 | `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)             | `integer`                                                | yes      | The canvas width in pixels.                                    |
 
+## ReplayMode {#ReplayMode}
+
+How the gameplay cursor/input replay is produced for an export.
+
+One of `"none"`, `"auto"`, `"autopilot"`.
+
 ## ResolvedMediaTools {#ResolvedMediaTools}
 
 The executables media operations would run now, as found.

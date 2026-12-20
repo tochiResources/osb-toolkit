@@ -18,6 +18,7 @@ import moe.tochi.osbtk.model.MediaInfoRequest;
 import moe.tochi.osbtk.model.MediaSetToolsRequest;
 import moe.tochi.osbtk.model.MediaTools;
 import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.ReplayMode;
 import moe.tochi.osbtk.model.ResolvedMediaTools;
 import moe.tochi.osbtk.model.StoryboardVideoRequest;
 import moe.tochi.osbtk.model.VideoCodec;
@@ -180,10 +181,12 @@ public abstract class Media {
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
             .pixelFormat(options.pixelFormat)
             .preset(options.preset)
+            .replayMode(options.replayMode)
             .replayPath(options.replayPath)
             .resolutionX(options.resolutionX)
             .resolutionY(options.resolutionY)
@@ -258,10 +261,12 @@ public abstract class Media {
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
             .pixelFormat(options.pixelFormat)
             .preset(options.preset)
+            .replayMode(options.replayMode)
             .replayPath(options.replayPath)
             .resolutionX(options.resolutionX)
             .resolutionY(options.resolutionY)
@@ -336,10 +341,12 @@ public abstract class Media {
             .hitsounds(options.hitsounds)
             .jpegQuality(options.jpegQuality)
             .mapsetPath(options.mapsetPath)
+            .mods(options.mods)
             .output(options.output)
             .outputDir(options.outputDir)
             .pixelFormat(options.pixelFormat)
             .preset(options.preset)
+            .replayMode(options.replayMode)
             .replayPath(options.replayPath)
             .resolutionX(options.resolutionX)
             .resolutionY(options.resolutionY)

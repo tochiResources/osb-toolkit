@@ -132,6 +132,8 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.skin_path) add("skinPath", sdk::detail::quote(*value.skin_path));
     if (value.replay_path) add("replayPath", sdk::detail::quote(*value.replay_path));
+    if (value.replay_mode) add("replayMode", sdk::detail::quote(*value.replay_mode));
+    if (value.mods) add("mods", json(*value.mods));
     if (value.storyboard_dim) add("storyboardDim", sdk::detail::number(*value.storyboard_dim));
     if (value.gameplay) add("gameplay", json(*value.gameplay));
     if (value.thumbnail_path) add("thumbnailPath", sdk::detail::quote(*value.thumbnail_path));

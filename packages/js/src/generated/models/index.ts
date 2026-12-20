@@ -692,6 +692,7 @@ export * from './api/core/RandomResult';
 export * from './api/core/RandomSeedRequest';
 export * from './api/interop/RenderPlanBakesRequest';
 export * from './api/image/RenderShapesRequest';
+export * from './media/ReplayMode';
 export * from './media/ResolvedMediaTools';
 export * from './procedural/ResolvedSpriteOutput';
 export * from './color/RgbaColor';

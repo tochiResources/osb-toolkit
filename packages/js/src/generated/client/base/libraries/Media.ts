@@ -121,7 +121,7 @@ export abstract class Media {
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported frame count, directory and filename pattern
      */
@@ -175,7 +175,7 @@ export abstract class Media {
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported GIF's metadata
      */
@@ -229,7 +229,7 @@ export abstract class Media {
      * @param output The output path: the video/GIF file, or the output directory for exported frames.
      * @param width The output width in pixels.
      * @param height The output height in pixels.
-     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `outputDir`, `pixelFormat`, `preset`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
+     * @param options The remaining options (`audioBitrate`, `audioCodec`, `audioPath`, `beatmap`, `codec`, `crf`, `embedMetadata`, `embedThumbnail`, `end`, `ffmpegPath`, `ffprobePath`, `format`, `fps`, `gameplay`, `hitobjects`, `hitsounds`, `jpegQuality`, `mapsetPath`, `mods`, `outputDir`, `pixelFormat`, `preset`, `replayMode`, `replayPath`, `resolutionX`, `resolutionY`, `skinHitsounds`, `skinPath`, `start`, `storyboardDim`, `thumbnailPath`, `thumbnailTime`, `videoBitrate`).
      *
      * @returns The exported video's metadata
      */

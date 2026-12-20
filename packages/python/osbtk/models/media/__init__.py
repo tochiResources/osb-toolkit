@@ -11,6 +11,7 @@ _EXPORTS = {
     "MediaInfo": "media_info",
     "MediaTools": "media_tools",
     "PixelFormat": "pixel_format",
+    "ReplayMode": "replay_mode",
     "ResolvedMediaTools": "resolved_media_tools",
     "VideoCodec": "video_codec",
     "VideoPreset": "video_preset",

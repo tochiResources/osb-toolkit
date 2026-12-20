@@ -103,6 +103,9 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
 	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
 	if options.OutputDir != nil {
 		body.SetOutputDir(*options.OutputDir)
 	}
@@ -111,6 +114,9 @@ func (c mediaBase) ExportStoryboardFrames(ctx context.Context, options osbClient
 	}
 	if options.Preset != nil {
 		body.SetPreset(*options.Preset)
+	}
+	if options.ReplayMode != nil {
+		body.SetReplayMode(*options.ReplayMode)
 	}
 	if options.ReplayPath != nil {
 		body.SetReplayPath(*options.ReplayPath)
@@ -207,6 +213,9 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
 	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
 	if options.OutputDir != nil {
 		body.SetOutputDir(*options.OutputDir)
 	}
@@ -215,6 +224,9 @@ func (c mediaBase) ExportStoryboardGIF(ctx context.Context, options osbClient.St
 	}
 	if options.Preset != nil {
 		body.SetPreset(*options.Preset)
+	}
+	if options.ReplayMode != nil {
+		body.SetReplayMode(*options.ReplayMode)
 	}
 	if options.ReplayPath != nil {
 		body.SetReplayPath(*options.ReplayPath)
@@ -311,6 +323,9 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
 	}
+	if options.Mods != nil {
+		body.SetMods(options.Mods)
+	}
 	if options.OutputDir != nil {
 		body.SetOutputDir(*options.OutputDir)
 	}
@@ -319,6 +334,9 @@ func (c mediaBase) ExportStoryboardVideo(ctx context.Context, options osbClient.
 	}
 	if options.Preset != nil {
 		body.SetPreset(*options.Preset)
+	}
+	if options.ReplayMode != nil {
+		body.SetReplayMode(*options.ReplayMode)
 	}
 	if options.ReplayPath != nil {
 		body.SetReplayPath(*options.ReplayPath)
