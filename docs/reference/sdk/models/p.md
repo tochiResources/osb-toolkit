@@ -1,0 +1,252 @@
+---
+title: Models · P
+outline: [2]
+---
+
+# Models · P
+
+## ParameterType {#ParameterType}
+
+A sprite parameter command kind (`P` in `.osb`).
+
+One of `"FlipHorizontal"`, `"FlipVertical"`, `"Additive"`.
+
+## ParameterValue {#ParameterValue}
+
+A parameter command's numeric payload.
+
+One of `object`, `object`, `object`.
+
+## ParentRequest {#ParentRequest}
+
+A request for the current object's parent in a tree.
+
+| Name                                                                 | Type                                                   | Required | Description                                             |
+| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------- |
+| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go)     | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The child object.                                       |
+| `child3d` (TypeScript, Java, Python, Rust, C++) · `Child3d` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The child 3D object.                                    |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null`   |          | The root scene, when resolving a scene child parent.    |
+| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null`   |          | The root 3D scene, when resolving a scene child parent. |
+
+## ParseBytesRequest {#ParseBytesRequest}
+
+A binary STL/GLB parsing request.
+
+| Name                                                                                              | Type                                                       | Required | Description               |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]                                                | yes      | The file bytes.           |
+| `parseOptions` (TypeScript, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
+
+## ParseObjRequest {#ParseObjRequest}
+
+A text-based OBJ parsing request.
+
+| Name                                                                                              | Type                                                       | Required | Description               |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
+| `parseOptions` (TypeScript, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
+| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                    | `string`                                                   | yes      | The OBJ text.             |
+
+## ParseOsbResult {#ParseOsbResult}
+
+A summary of a parsed `.osb` storyboard.
+
+| Name                                                                                           | Type      | Required | Description            |
+| ---------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------- |
+| `layerCount` (TypeScript, Java, Python) · `LayerCount` (C#, Go) · `layer_count` (Rust, C++)    | `integer` | yes      | The number of layers.  |
+| `spriteCount` (TypeScript, Java, Python) · `SpriteCount` (C#, Go) · `sprite_count` (Rust, C++) | `integer` | yes      | The number of sprites. |
+
+## PathRequest {#PathRequest}
+
+A request carrying a single file path.
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+## PatternFill {#PatternFill}
+
+A pattern fill.
+
+| Name                                                                 | Type                                                         | Required | Description                         |
+| -------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------- |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)     | [RgbaColor](/reference/sdk/models/r#RgbaColor)               | yes      | The pattern colour.                 |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)       | [ShapePatternKind](/reference/sdk/models/s#ShapePatternKind) | yes      | The pattern kind.                   |
+| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go) | `number`                                                     | yes      | The pattern opacity in `0.0..=1.0`. |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)       | `number`                                                     | yes      | The cell size in pixels.            |
+
+## PixelFormat {#PixelFormat}
+
+A pixel format accepted by the ffmpeg frame/video pipeline.
+
+One of `"yuv420p"`, `"yuv422p"`, `"yuv444p"`, `"yuv420p10le"`, `"yuv422p10le"`, `"yuv444p10le"`, `"nv12"`, `"rgb24"`, `"rgba"`, `"bgra"`, `"gray"`, `"gray16le"`, `"png"`.
+
+## PlacedGlyphOutput {#PlacedGlyphOutput}
+
+One laid-out glyph.
+
+| Name                                                                     | Type       | Required | Description            |
+| ------------------------------------------------------------------------ | ---------- | -------- | ---------------------- |
+| `character` (TypeScript, Java, Python, Rust, C++) · `Character` (C#, Go) | `string`   | yes      | The source character.  |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)   | `number`[] | yes      | The local position.    |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)           | `number`[] | yes      | The draw size.         |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)       | `string`   | yes      | The glyph sprite path. |
+
+## PointListResult {#PointListResult}
+
+A list of points.
+
+| Name                                                               | Type                                         | Required | Description |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ----------- |
+| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The points. |
+
+## ProjectArchive {#ProjectArchive}
+
+An archive's bytes, or the file it was written to.
+
+| Name                                                             | Type               | Required | Description                                       |
+| ---------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------- |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[]        |          | The archive bytes (empty when written to `path`). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)   | `string` \| `null` |          | The file the archive was written to.              |
+
+## ProjectArchiveEntries {#ProjectArchiveEntries}
+
+The files of an archive.
+
+| Name                                                                 | Type                                                   | Required | Description |
+| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ----------- |
+| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] | yes      | The files.  |
+
+## ProjectArchiveListing {#ProjectArchiveListing}
+
+The listing of an archive.
+
+| Name                                                                 | Type                                                           | Required | Description                   |
+| -------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------- |
+| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [ArchiveEntryInfo](/reference/sdk/models/a#ArchiveEntryInfo)[] | yes      | The entries' paths and sizes. |
+
+## ProjectBytesRequest {#ProjectBytesRequest}
+
+An archive's bytes.
+
+| Name                                                             | Type        | Required | Description        |
+| ---------------------------------------------------------------- | ----------- | -------- | ------------------ |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
+
+## ProjectComposition {#ProjectComposition}
+
+A composition listed in the manifest.
+
+| Name                                                           | Type      | Required | Description           |
+| -------------------------------------------------------------- | --------- | -------- | --------------------- |
+| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)     | `integer` |          | The composition id.   |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go) | `string`  |          | The composition name. |
+
+## ProjectFolderRequest {#ProjectFolderRequest}
+
+A project folder.
+
+| Name                                                                                              | Type               | Required | Description                                      |
+| ------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
+| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
+| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                |
+
+## ProjectInfo {#ProjectInfo}
+
+An opened project folder.
+
+| Name                                                                                           | Type                                                       | Required | Description                                            |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `assets` (TypeScript, Java, Python, Rust, C++) · `Assets` (C#, Go)                             | `string`[]                                                 | yes      | The asset files, relative to the project root, sorted. |
+| `hasDatabase` (TypeScript, Java, Python) · `HasDatabase` (C#, Go) · `has_database` (Rust, C++) | `boolean`                                                  | yes      | Whether the project database exists.                   |
+| `manifest` (TypeScript, Java, Python, Rust, C++) · `Manifest` (C#, Go)                         | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest.                                          |
+
+## ProjectionContext {#ProjectionContext}
+
+The projected sprite context used by subdivision and orientation.
+
+| Name                                                                                           | Type                                                   | Required | Description                                                    |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------------------------------------- |
+| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)                             | [Camera3dState](/reference/sdk/models/c#Camera3dState) | yes      | The sampled camera.                                            |
+| `rotationXyz` (TypeScript, Java, Python) · `RotationXyz` (C#, Go) · `rotation_xyz` (Rust, C++) | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The node's Euler rotation in radians.                          |
+| `spriteScale` (TypeScript, Java, Python) · `SpriteScale` (C#, Go) · `sprite_scale` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The sprite's own scale.                                        |
+| `w` (TypeScript, Java, Python, Rust, C++) · `W` (C#, Go)                                       | `number`                                               | yes      | The projected `w` at the sprite origin.                        |
+| `worldScale` (TypeScript, Java, Python) · `WorldScale` (C#, Go) · `world_scale` (Rust, C++)    | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The node's world scale.                                        |
+| `wvp` (TypeScript, Java, Python, Rust, C++) · `Wvp` (C#, Go)                                   | [Matrix4](/reference/sdk/models/m#Matrix4)             | yes      | The world-view-projection matrix for the sprite's local space. |
+
+## ProjectManifest {#ProjectManifest}
+
+A project manifest.
+
+| Name                                                                                 | Type                                                               | Required | Description                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | -------- | --------------------------------------------------------- |
+| `apps` (TypeScript, Java, Python, Rust, C++) · `Apps` (C#, Go)                       | map<string, `string`>                                              |          | The application versions that wrote the project.          |
+| `asset_root` (TypeScript, Java, Python, Rust, C++) · `Asset_root` (C#, Go)           | `string`                                                           |          | The asset folder.                                         |
+| `compositions` (TypeScript, Java, Python, Rust, C++) · `Compositions` (C#, Go)       | [ProjectComposition](/reference/sdk/models/p#ProjectComposition)[] |          | The project's compositions.                               |
+| `db_file` (TypeScript, Java, Python, Rust, C++) · `Db_file` (C#, Go)                 | `string`                                                           |          | The project database file.                                |
+| `export_settings` (TypeScript, Java, Python, Rust, C++) · `Export_settings` (C#, Go) | `object`                                                           |          | The export settings.                                      |
+| `exported_at` (TypeScript, Java, Python, Rust, C++) · `Exported_at` (C#, Go)         | `string` \| `null`                                                 |          | When the project was last exported (ISO 8601).            |
+| `extensions` (TypeScript, Java, Python, Rust, C++) · `Extensions` (C#, Go)           | `object`                                                           |          | Adapter data, keyed by adapter id.                        |
+| `extra` (TypeScript, Java, Python, Rust, C++) · `Extra` (C#, Go)                     | `object`                                                           |          | Top-level fields this model does not know, kept verbatim. |
+| `project_name` (TypeScript, Java, Python, Rust, C++) · `Project_name` (C#, Go)       | `string`                                                           |          | The project name.                                         |
+| `schema_version` (TypeScript, Java, Python, Rust, C++) · `Schema_version` (C#, Go)   | `integer`                                                          |          | The manifest schema version.                              |
+| `slug` (TypeScript, Java, Python, Rust, C++) · `Slug` (C#, Go)                       | `string`                                                           |          | The project slug (also the archive's file name).          |
+| `targets` (TypeScript, Java, Python, Rust, C++) · `Targets` (C#, Go)                 | [ProjectTargets](/reference/sdk/models/p#ProjectTargets)           |          | The export targets.                                       |
+
+## ProjectManifestRequest {#ProjectManifestRequest}
+
+A manifest.
+
+| Name                                                                   | Type                                                       | Required | Description   |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------- |
+| `manifest` (TypeScript, Java, Python, Rust, C++) · `Manifest` (C#, Go) | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest. |
+
+## ProjectPackFolderRequest {#ProjectPackFolderRequest}
+
+`Project.packFolder`.
+
+| Name                                                                                              | Type                                                   | Required | Description                                                                                 |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `extraEntries` (TypeScript, Java, Python) · `ExtraEntries` (C#, Go) · `extra_entries` (Rust, C++) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] |          | Extra files (e.g. the After Effects project), replacing collected files with the same path. |
+| `level` (TypeScript, Java, Python, Rust, C++) · `Level` (C#, Go)                                  | `integer` \| `null`                                    |          | The gzip level (0-9, default 6).                                                            |
+| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null`                                     |          | The manifest file name (`osbp.yaml` by default).                                            |
+| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string` \| `null`                                     |          | Write the archive to this file instead of returning its bytes.                              |
+| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`                                               | yes      | The project root.                                                                           |
+
+## ProjectPackRequest {#ProjectPackRequest}
+
+`Project.pack`: archive entries.
+
+| Name                                                                 | Type                                                   | Required | Description                      |
+| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------- |
+| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] | yes      | The files to archive.            |
+| `level` (TypeScript, Java, Python, Rust, C++) · `Level` (C#, Go)     | `integer` \| `null`                                    |          | The gzip level (0-9, default 6). |
+
+## ProjectSetExtensionRequest {#ProjectSetExtensionRequest}
+
+`Project.setExtension`.
+
+| Name                                                                                     | Type                                                       | Required | Description                             |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------- |
+| `adapterId` (TypeScript, Java, Python) · `AdapterId` (C#, Go) · `adapter_id` (Rust, C++) | `string`                                                   | yes      | The adapter id.                         |
+| `manifest` (TypeScript, Java, Python, Rust, C++) · `Manifest` (C#, Go)                   | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest.                           |
+| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)                         | `object`                                                   | yes      | The adapter's data (`null` removes it). |
+
+## ProjectTargets {#ProjectTargets}
+
+Where the project exports to.
+
+| Name                                                         | Type               | Required | Description      |
+| ------------------------------------------------------------ | ------------------ | -------- | ---------------- |
+| `osb` (TypeScript, Java, Python, Rust, C++) · `Osb` (C#, Go) | `string` \| `null` |          | The `.osb` file. |
+| `osu` (TypeScript, Java, Python, Rust, C++) · `Osu` (C#, Go) | `string` \| `null` |          | The `.osu` file. |
+
+## ProjectUnpackFolderRequest {#ProjectUnpackFolderRequest}
+
+`Project.unpackFolder`.
+
+| Name                                                                                              | Type               | Required | Description                                      |
+| ------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
+| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]        |          | The archive bytes (used when `path` is absent).  |
+| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                    | `string` \| `null` |          | The archive file.                                |
+| `target` (TypeScript, Java, Python, Rust, C++) · `Target` (C#, Go)                                | `string`           | yes      | The folder to extract into.                      |

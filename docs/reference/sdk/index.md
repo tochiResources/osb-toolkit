@@ -1,0 +1,46 @@
+---
+title: SDK reference
+outline: [2, 3]
+---
+
+# SDK reference
+
+Every SDK exposes the same classes and models, generated from one contract
+(`packages/openapi/osbtk.openapi.json`). Each class page shows every method
+as a call in each SDK, with its parameters and its return type; the models
+list each field under its name in each SDK.
+
+## SDKs
+
+| SDK        | Package                                             | Version | Methods | Parameters | Members | Positional overloads |
+| ---------- | --------------------------------------------------- | ------- | ------- | ---------- | ------- | -------------------- |
+| TypeScript | `@tochii/osb-sdk-js`                                | 0.14.1  | camel   | camel      | camel   | yes                  |
+| C#         | `tochiRes.osbTK`                                    | 0.16.2  | pascal  | camel      | pascal  | yes                  |
+| Java       | `moe.tochi:osbtk-sdk`                               | 0.16.2  | camel   | camel      | camel   | yes                  |
+| Python     | `osbtk-sdk`                                         | 0.16.2  | snake   | camel      | camel   | yes                  |
+| Go         | `github.com/tochiResources/osb-toolkit/packages/go` | 0.16.2  | pascal  | camel      | pascal  | no (options structs) |
+| Rust       | `osb-sdk`                                           | 0.16.2  | snake   | snake      | snake   | no (options structs) |
+| C++        | `osbtk`                                             | 0.16.2  | snake   | snake      | snake   | yes                  |
+
+Go calls take a `context.Context` and an options struct; Rust calls take an
+options struct (`::new` takes its required fields) and return a `Result`.
+
+## Libraries
+
+A library class: its methods are called on the class itself.
+
+[Adapter](/reference/sdk/classes/adapter) (4) · [AfterEffects](/reference/sdk/classes/aftereffects) (3) · [Assets](/reference/sdk/classes/assets) (3) · [Box2](/reference/sdk/classes/box2) (4) · [Color](/reference/sdk/classes/color) (39) · [Command](/reference/sdk/classes/command) (30) · [Curve](/reference/sdk/classes/curve) (17) · [Diagnostics](/reference/sdk/classes/diagnostics) (5) · [Easing](/reference/sdk/classes/easing) (17) · [Engine](/reference/sdk/classes/engine) (1) · [Helpers](/reference/sdk/classes/helpers) (3) · [Image](/reference/sdk/classes/image) (23) · [ImageGen](/reference/sdk/classes/imagegen) (2) · [ImportPlan](/reference/sdk/classes/importplan) (4) · [IO](/reference/sdk/classes/io) (24) · [Keyframe](/reference/sdk/classes/keyframe) (18) · [Loop](/reference/sdk/classes/loop) (1) · [Mask](/reference/sdk/classes/mask) (2) · [Math](/reference/sdk/classes/math) (30) · [Matrix4](/reference/sdk/classes/matrix4) (16) · [Media](/reference/sdk/classes/media) (5) · [Optimize](/reference/sdk/classes/optimize) (6) · [Orientation](/reference/sdk/classes/orientation) (1) · [Origin](/reference/sdk/classes/origin) (5) · [OsuPlayfield](/reference/sdk/classes/osuplayfield) (10) · [Parsing](/reference/sdk/classes/parsing) (6) · [Procedural](/reference/sdk/classes/procedural) (1) · [Project](/reference/sdk/classes/project) (10) · [Quaternion](/reference/sdk/classes/quaternion) (11) · [Render](/reference/sdk/classes/render) (1) · [Scriptgen](/reference/sdk/classes/scriptgen) (3) · [StoryboardField](/reference/sdk/classes/storyboardfield) (4) · [Subdivision](/reference/sdk/classes/subdivision) (1) · [Text](/reference/sdk/classes/text) (6) · [Timeline](/reference/sdk/classes/timeline) (17) · [TimelineContext](/reference/sdk/classes/timelinecontext) (8) · [Vector2](/reference/sdk/classes/vector2) (15) · [Vector3](/reference/sdk/classes/vector3) (11) · [Vector4](/reference/sdk/classes/vector4) (6)
+
+## Runtime objects
+
+A runtime object: its methods are called on an instance, which holds its state in the native engine.
+
+[Animation](/reference/sdk/classes/animation) (7) · [Animation2d](/reference/sdk/classes/animation2d) (9) · [Animation3d](/reference/sdk/classes/animation3d) (9) · [Audio](/reference/sdk/classes/audio) (4) · [Beatmap](/reference/sdk/classes/beatmap) (12) · [Camera2d](/reference/sdk/classes/camera2d) (13) · [Camera3d](/reference/sdk/classes/camera3d) (15) · [ControlPoint](/reference/sdk/classes/controlpoint) (3) · [Generator](/reference/sdk/classes/generator) (109) · [Group](/reference/sdk/classes/group) (29) · [Layer](/reference/sdk/classes/layer) (20) · [Layer2d](/reference/sdk/classes/layer2d) (11) · [Layer3d](/reference/sdk/classes/layer3d) (12) · [Line2d](/reference/sdk/classes/line2d) (16) · [Line3d](/reference/sdk/classes/line3d) (16) · [Mesh2d](/reference/sdk/classes/mesh2d) (18) · [Mesh3d](/reference/sdk/classes/mesh3d) (18) · [Node2d](/reference/sdk/classes/node2d) (40) · [Node3d](/reference/sdk/classes/node3d) (48) · [Object2d](/reference/sdk/classes/object2d) (36) · [Object3d](/reference/sdk/classes/object3d) (40) · [Sample](/reference/sdk/classes/sample) (5) · [Scene2d](/reference/sdk/classes/scene2d) (21) · [Scene3d](/reference/sdk/classes/scene3d) (21) · [Sprite](/reference/sdk/classes/sprite) (19) · [Sprite2d](/reference/sdk/classes/sprite2d) (20) · [Sprite3d](/reference/sdk/classes/sprite3d) (20) · [StoryboardObjectGenerator](/reference/sdk/classes/storyboardobjectgenerator) (2) · [StoryboardObjectScene2d](/reference/sdk/classes/storyboardobjectscene2d) (2) · [StoryboardObjectScene3d](/reference/sdk/classes/storyboardobjectscene3d) (2) · [Triangle2d](/reference/sdk/classes/triangle2d) (14) · [Triangle3d](/reference/sdk/classes/triangle3d) (14) · [World](/reference/sdk/classes/world) (11) · [World2d](/reference/sdk/classes/world2d) (1) · [World3d](/reference/sdk/classes/world3d) (1)
+
+## Values
+
+A value type: its methods are called on a value and return a new one.
+
+## Models
+
+906 models: [A](/reference/sdk/models/a) · [B](/reference/sdk/models/b) · [C](/reference/sdk/models/c) · [D](/reference/sdk/models/d) · [E](/reference/sdk/models/e) · [F](/reference/sdk/models/f) · [G](/reference/sdk/models/g) · [H](/reference/sdk/models/h) · [I](/reference/sdk/models/i) · [K](/reference/sdk/models/k) · [L](/reference/sdk/models/l) · [M](/reference/sdk/models/m) · [N](/reference/sdk/models/n) · [O](/reference/sdk/models/o) · [P](/reference/sdk/models/p) · [Q](/reference/sdk/models/q) · [R](/reference/sdk/models/r) · [S](/reference/sdk/models/s) · [T](/reference/sdk/models/t) · [U](/reference/sdk/models/u) · [V](/reference/sdk/models/v) · [W](/reference/sdk/models/w)

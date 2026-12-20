@@ -1,0 +1,80 @@
+---
+title: World3d
+outline: [2]
+---
+
+# World3d
+
+A runtime object: its methods are called on an instance, which holds its state in the native engine.
+
+| Method            | Summary                                                                                                                                                               |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [create](#create) | Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world. |
+
+## create {#create}
+
+Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await world3d.create();
+const result = await world3d.create(children);
+const result = await world3d.create(children, options);
+```
+
+```csharp [C#]
+var result = world3d.Create();
+var result = world3d.Create(children);
+var result = world3d.Create(children, options);
+```
+
+```java [Java]
+var result = world3d.create();
+var result = world3d.create(children);
+var result = world3d.create(children, options);
+```
+
+```python [Python]
+result = world3d.create()
+result = world3d.create(children)
+result = world3d.create(children, options)
+```
+
+```go [Go]
+result, _, err := world3d.Create(ctx, options.WorldCreateOptions{})
+```
+
+```rust [Rust]
+let result = world3d.create(WorldCreateOptions::default())?;
+```
+
+```cpp [C++]
+auto result = world3d.create();
+auto result = world3d.create(children);
+auto result = world3d.create(children, options);
+```
+
+:::
+
+**Parameters** (the fields of `WorldCreateOptions`)
+
+| Name                                                                                     | Type                                                                         | Required | Description                                                                               |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
+| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
+| `orientation` (TypeScript, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `pivot` (TypeScript, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
+| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
+| `rotationX` (TypeScript, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
+| `rotationY` (TypeScript, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
+| `rotationZ` (TypeScript, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
+| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
+| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
+| `zDepth` (TypeScript, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
+
+**Returns** [World](/reference/sdk/models/w#World): Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.

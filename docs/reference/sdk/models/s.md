@@ -1,0 +1,1222 @@
+---
+title: Models · S
+outline: [2]
+---
+
+# Models · S
+
+## SampleConfigureRequest {#SampleConfigureRequest}
+
+Set a sample's static configuration: export flag and in/out points (a
+sample playing outside them is dropped from output).
+
+| Name                                                                                           | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++) | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                           | `boolean` \| `null`                                          |          | Whether the sample is excluded from output.                                                                                                                                                                                                    |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
+| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)                             | `integer`                                                    | yes      | The sample handle.                                                                                                                                                                                                                             |
+
+## SampleExcludeRequest {#SampleExcludeRequest}
+
+Set a sample's excluded flag.
+
+| Name                                                                 | Type      | Required | Description                                 |
+| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sample is excluded from output. |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
+| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)   | `integer` | yes      | The sample handle.                          |
+
+## SampleHandle {#SampleHandle}
+
+A stable handle to a sound sample in a runtime's storyboard.
+
+| Name                                                               | Type      | Required | Description                          |
+| ------------------------------------------------------------------ | --------- | -------- | ------------------------------------ |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer index the sample lives on. |
+| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go) | `integer` | yes      | The sample index within its layer.   |
+
+## SampleHandleRequest {#SampleHandleRequest}
+
+A sound-sample handle pair.
+
+| Name                                                               | Type      | Required | Description        |
+| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go) | `integer` | yes      | The sample handle. |
+
+## SampleInfo {#SampleInfo}
+
+A sound sample's state and identity.
+
+A `object`.
+
+## SampleSet {#SampleSet}
+
+An osu! hit-sample set.
+
+One of `"None"`, `"Normal"`, `"Soft"`, `"Drum"`.
+
+## SamplesResult {#SamplesResult}
+
+A list of sound samples on a layer.
+
+| Name                                                                 | Type                                               | Required | Description                     |
+| -------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------------------- |
+| `samples` (TypeScript, Java, Python, Rust, C++) · `Samples` (C#, Go) | [SampleInfo](/reference/sdk/models/s#SampleInfo)[] | yes      | The samples, in creation order. |
+
+## SampleWriteOsbRequest {#SampleWriteOsbRequest}
+
+Write one sample to its `.osb` text line with writer settings.
+
+| Name                                                                                                    | Type                                                               | Required | Description                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
+| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)                                      | `integer`                                                          | yes      | The sample handle.               |
+
+## SamplingAlgorithm {#SamplingAlgorithm}
+
+How sampled keyframes are reduced to commands.
+
+One of `"Raw"`, `"DouglasPeucker"`, `"Visvalingam"`, `"Optimal"`, `"EasingFit"`.
+
+## SamplingColorRequest {#SamplingColorRequest}
+
+Create or configure the sampling of generated `color` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingFadeRequest {#SamplingFadeRequest}
+
+Create or configure the sampling of generated `fade` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingMoveRequest {#SamplingMoveRequest}
+
+Create or configure the sampling of generated `move` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingMoveXRequest {#SamplingMoveXRequest}
+
+Create or configure the sampling of generated `moveX` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingMoveYRequest {#SamplingMoveYRequest}
+
+Create or configure the sampling of generated `moveY` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingRequest {#SamplingRequest}
+
+Create or configure the sampling of every generated command kind.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                               |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------- |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The default reduction algorithm for every kind.                           |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                        | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | `color` sampling.                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | The default decimal places for every kind.                                |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | The default end threshold (ms before the last keyframe kept as sampled).  |
+| `fade` (TypeScript, Java, Python, Rust, C++) · `Fade` (C#, Go)                                          | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | `fade` sampling.                                                          |
+| `move` (TypeScript, Java, Python, Rust, C++) · `Move` (C#, Go)                                          | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | `move` sampling.                                                          |
+| `moveX` (TypeScript, Java, Python) · `MoveX` (C#, Go) · `move_x` (Rust, C++)                            | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | `moveX` sampling.                                                         |
+| `moveY` (TypeScript, Java, Python) · `MoveY` (C#, Go) · `move_y` (Rust, C++)                            | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | `moveY` sampling.                                                         |
+| `rotate` (TypeScript, Java, Python, Rust, C++) · `Rotate` (C#, Go)                                      | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | `rotate` sampling.                                                        |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null`     |          | A sampling value to start from; the other fields override it.             |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                        | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | `scale` sampling.                                                         |
+| `scaleVec` (TypeScript, Java, Python) · `ScaleVec` (C#, Go) · `scale_vec` (Rust, C++)                   | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | `scaleVec` sampling.                                                      |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | The default jitter smoothing for every kind (off by default).             |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | The default start threshold (ms from the first keyframe kept as sampled). |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | The default start and end threshold (ms kept as sampled) for every kind.  |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The default sample step in milliseconds for every kind.                   |
+
+## SamplingRotateRequest {#SamplingRotateRequest}
+
+Create or configure the sampling of generated `rotate` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingScaleRequest {#SamplingScaleRequest}
+
+Create or configure the sampling of generated `scale` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## SamplingScaleVecRequest {#SamplingScaleVecRequest}
+
+Create or configure the sampling of generated `scaleVec` commands.
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## ScalarResult {#ScalarResult}
+
+A single scalar value.
+
+| Name                                                             | Type     | Required | Description           |
+| ---------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The resulting scalar. |
+
+## ScaleSampling {#ScaleSampling}
+
+Sampling for generated uniform `scale` commands; tolerance in scale units
+(default `0.001`).
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm (inherits the sampling default, `DouglasPeucker`).                                                                       |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to (inherits the sampling default).                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds (inherits the sampling or generate time step, default `16`).                                                     |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## ScaleVecSampling {#ScaleVecSampling}
+
+Sampling for generated per-axis `scaleVec` commands; tolerance in scale
+units (default `0.001`).
+
+| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm (inherits the sampling default, `DouglasPeucker`).                                                                       |
+| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to (inherits the sampling default).                                                                         |
+| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds (inherits the sampling or generate time step, default `16`).                                                     |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+
+## Scene {#Scene}
+
+A 2D-or-3D scene value. Exactly one field is expected.
+
+| Name                                                                 | Type                                                 | Required | Description |
+| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------- |
+| `scene2d` (TypeScript, Java, Python, Rust, C++) · `Scene2d` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | A 2D scene. |
+| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | A 3D scene. |
+
+## Scene2d {#Scene2d}
+
+A plain 2D scene: a node tree, timelines and a time range. Cameras belong to
+worlds, never scenes.
+
+| Name                                                                                     | Type                                                         | Required | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                           |          | The bake end time in milliseconds.                                                                                                 |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                         | `integer` \| `null`                                          |          | The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted). |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                           |          | A label for debugging.                                                                                                             |
+| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                           | [Node2d](/reference/sdk/models/n#Node2d)                     |          | The root node.                                                                                                                     |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number` \| `null`                                           |          | The bake start time in milliseconds.                                                                                               |
+| `timelines` (TypeScript, Java, Python, Rust, C++) · `Timelines` (C#, Go)                 | [TimelineContext](/reference/sdk/models/t#TimelineContext)[] |          | Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).                                            |
+
+## Scene2dAddChildrenRequest {#Scene2dAddChildrenRequest}
+
+A `Scene2d.addChildren` request: append several children to a scene's root.
+
+| Name                                                                   | Type                                                 | Required | Description                                                                 |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go) | [Node2dChild](/reference/sdk/models/n#Node2dChild)[] | yes      | The child nodes, storyboard sprites and storyboard layers/groups to append. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene2d](/reference/sdk/models/s#Scene2d)           | yes      | The scene to update.                                                        |
+
+## Scene2dAddChildRequest {#Scene2dAddChildRequest}
+
+A `Scene2d.addChild` request: append a child node, sprite or group to a
+scene's root.
+
+| Name                                                             | Type                                               | Required | Description                                                            |
+| ---------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go) | [Node2dChild](/reference/sdk/models/n#Node2dChild) | yes      | The child node, storyboard sprite or storyboard layer/group to append. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d)         | yes      | The scene to update.                                                   |
+
+## Scene2dAddTimelineRequest {#Scene2dAddTimelineRequest}
+
+Wire request for `Scene2d.addTimeline` with its payload fields.
+
+| Name                                                                   | Type                                                       | Required | Description          |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene2d](/reference/sdk/models/s#Scene2d)                 | yes      | The scene to update. |
+| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
+
+## Scene2dConfigureRequest {#Scene2dConfigureRequest}
+
+Set a 2D scene's static configuration and return its information.
+
+A `object`.
+
+## Scene2dCreateNodeRequest {#Scene2dCreateNodeRequest}
+
+A `Scene2d.createNode` request: an empty group node.
+
+| Name                                                                                           | Type                                                   | Required | Description                                                              |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+
+## Scene2dGenerateRequest {#Scene2dGenerateRequest}
+
+A `Scene2d.generate` request: a plain 2D scene.
+
+| Name                                                             | Type                                       | Required | Description   |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------- |
+| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene. |
+
+## Scene2dInfo {#Scene2dInfo}
+
+Identity information for a 2D scene.
+
+A `object`.
+
+## Scene2dRequest {#Scene2dRequest}
+
+A 2D scene value request.
+
+| Name                                                             | Type                                       | Required | Description              |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to inspect. |
+
+## Scene2dState {#Scene2dState}
+
+Sampled state of a 2D scene.
+
+A [Object2dState](/reference/sdk/models/o#Object2dState).
+
+## Scene2dStateRequest {#Scene2dStateRequest}
+
+A 2D scene sampling request.
+
+| Name                                                             | Type                                       | Required | Description                      |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+
+## Scene2dTimeRangeRequest {#Scene2dTimeRangeRequest}
+
+A `Scene2d.timeRange` request: read a scene's keyframed span.
+
+| Name                                                             | Type                                       | Required | Description           |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The scene to inspect. |
+
+## Scene2dTimeRangeResult {#Scene2dTimeRangeResult}
+
+A scene's keyframed time span (`None` when the scene has no keys).
+
+| Name                                                             | Type               | Required | Description                 |
+| ---------------------------------------------------------------- | ------------------ | -------- | --------------------------- |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)     | `number` \| `null` |          | The latest keyframe time.   |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go) | `number` \| `null` |          | The earliest keyframe time. |
+
+## Scene3d {#Scene3d}
+
+A plain 3D scene: nodes, timelines and bake options. Cameras and their clip
+planes belong to worlds, never scenes.
+
+| Name                                                                     | Type                                                         | Required | Description                                                                                                                        |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)         | `integer` \| `null`                                          |          | The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted). |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                                           |          | A label for debugging.                                                                                                             |
+| `nodes` (TypeScript, Java, Python, Rust, C++) · `Nodes` (C#, Go)         | [Node3d](/reference/sdk/models/n#Node3d)[]                   | yes      | The root nodes.                                                                                                                    |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)     | [BakeOptions](/reference/sdk/models/b#BakeOptions)           |          | The bake options.                                                                                                                  |
+| `timelines` (TypeScript, Java, Python, Rust, C++) · `Timelines` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext)[] |          | Timelines hosted by this scene.                                                                                                    |
+
+## Scene3dAddChildrenRequest {#Scene3dAddChildrenRequest}
+
+A `Scene3d.addChildren` request: append several children to a scene's root list.
+
+| Name                                                                   | Type                                                 | Required | Description                                                                 |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go) | [Node3dChild](/reference/sdk/models/n#Node3dChild)[] | yes      | The child nodes, storyboard sprites and storyboard layers/groups to append. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene3d](/reference/sdk/models/s#Scene3d)           | yes      | The scene to update.                                                        |
+
+## Scene3dAddChildRequest {#Scene3dAddChildRequest}
+
+A `Scene3d.addChild` request: append a child node, sprite or group to a
+scene's root list.
+
+| Name                                                             | Type                                               | Required | Description                                                            |
+| ---------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go) | [Node3dChild](/reference/sdk/models/n#Node3dChild) | yes      | The child node, storyboard sprite or storyboard layer/group to append. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d)         | yes      | The scene to update.                                                   |
+
+## Scene3dAddTimelineRequest {#Scene3dAddTimelineRequest}
+
+Wire request for `Scene3d.addTimeline` with its payload fields.
+
+| Name                                                                   | Type                                                       | Required | Description          |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene3d](/reference/sdk/models/s#Scene3d)                 | yes      | The scene to update. |
+| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
+
+## Scene3dConfigureRequest {#Scene3dConfigureRequest}
+
+Set a 3D scene's static configuration and return its information.
+
+A `object`.
+
+## Scene3dGenerateRequest {#Scene3dGenerateRequest}
+
+A `Scene3d.generate` request: a plain 3D scene.
+
+| Name                                                             | Type                                       | Required | Description   |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------- |
+| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) | yes      | The 3D scene. |
+
+## Scene3dInfo {#Scene3dInfo}
+
+Identity information for a 3D scene.
+
+A `object`.
+
+## Scene3dRequest {#Scene3dRequest}
+
+A 3D scene value request.
+
+| Name                                                             | Type                                       | Required | Description              |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) | yes      | The 3D scene to inspect. |
+
+## Scene3dState {#Scene3dState}
+
+Sampled state of a 3D scene.
+
+A [Object3dState](/reference/sdk/models/o#Object3dState).
+
+## Scene3dStateRequest {#Scene3dStateRequest}
+
+A 3D scene sampling request.
+
+| Name                                                             | Type                                       | Required | Description                      |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) | yes      | The 3D scene to sample.          |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+
+## Scene3dTimeRangeRequest {#Scene3dTimeRangeRequest}
+
+A `Scene3d.timeRange` request: read a scene's keyframed span.
+
+| Name                                                             | Type                                       | Required | Description           |
+| ---------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) | yes      | The scene to inspect. |
+
+## Scene3dTimeRangeResult {#Scene3dTimeRangeResult}
+
+A scene's keyframed time span (`None` when the scene has no keys).
+
+| Name                                                             | Type               | Required | Description                 |
+| ---------------------------------------------------------------- | ------------------ | -------- | --------------------------- |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)     | `number` \| `null` |          | The latest keyframe time.   |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go) | `number` \| `null` |          | The earliest keyframe time. |
+
+## SceneCamera3dCreateRequest {#SceneCamera3dCreateRequest}
+
+A 3D scene camera factory request.
+
+| Name                                                             | Type                                                           | Required | Description                         |
+| ---------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------------- |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index. |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind.             |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name.            |
+
+## SceneCameraCreateRequest {#SceneCameraCreateRequest}
+
+A 2D scene camera factory request.
+
+| Name                                                             | Type                | Required | Description                         |
+| ---------------------------------------------------------------- | ------------------- | -------- | ----------------------------------- |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index. |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name.            |
+
+## SceneCameraLookupRequest {#SceneCameraLookupRequest}
+
+A scene camera lookup request.
+
+| Name                                                                 | Type                                                 | Required | Description                  |
+| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
+| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
+
+## SceneCameraValue {#SceneCameraValue}
+
+A 2D-or-3D camera value.
+
+| Name                                                                   | Type                                                   | Required | Description  |
+| ---------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------ |
+| `camera2d` (TypeScript, Java, Python, Rust, C++) · `Camera2d` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) \| `null` |          | A 2D camera. |
+| `camera3d` (TypeScript, Java, Python, Rust, C++) · `Camera3d` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) \| `null` |          | A 3D camera. |
+
+## SceneCreateRequest {#SceneCreateRequest}
+
+A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+
+| Name                                                             | Type                | Required | Description                                   |
+| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------- |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
+
+## SceneGenerateRequest {#SceneGenerateRequest}
+
+A `Generator.generateScene` request: the scene to bake.
+
+| Name                                                                 | Type                                                                 | Required | Description                                                                                                                         |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene](/reference/sdk/models/s#Scene)                               | yes      | The 2D or 3D scene.                                                                                                                 |
+
+## SceneListResult {#SceneListResult}
+
+A list of scenes stored in the generator runtime or a world.
+
+| Name                                                               | Type                                     | Required | Description      |
+| ------------------------------------------------------------------ | ---------------------------------------- | -------- | ---------------- |
+| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer`                                | yes      | The scene count. |
+| `scenes` (TypeScript, Java, Python, Rust, C++) · `Scenes` (C#, Go) | [Scene](/reference/sdk/models/s#Scene)[] | yes      | The scenes.      |
+
+## SceneTargetRequest {#SceneTargetRequest}
+
+A scene object factory request with a target scene.
+
+| Name                                                                 | Type                                                   | Required | Description              |
+| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------ |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)     | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | An optional layer.       |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                     |          | An optional object name. |
+| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null`   |          | The target scene.        |
+| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null`   |          | The target 3D scene.     |
+
+## ScriptgenAeBrewRequest {#ScriptgenAeBrewRequest}
+
+`Scriptgen.aebrew`: the objects come from `storyboard` or from baking `project`.
+
+| Name                                                                       | Type                                                                         | Required | Description                                                            |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `bake` (TypeScript, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options for `project`.                                      |
+| `generate` (TypeScript, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to `project`'s keyframes before baking.       |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeBrewScriptOptions](/reference/sdk/models/a#AeBrewScriptOptions) \| `null` |          | The script options.                                                    |
+| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                     |          | The After Effects project to bake (used when `storyboard` is omitted). |
+| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                   |          | The storyboard to mirror.                                              |
+
+## ScriptgenSdkRequest {#ScriptgenSdkRequest}
+
+`Scriptgen.sdk`.
+
+| Name                                                                   | Type                                               | Required | Description                                                |
+| ---------------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| `language` (TypeScript, Java, Python, Rust, C++) · `Language` (C#, Go) | [SdkLanguage](/reference/sdk/models/s#SdkLanguage) |          | The language to emit.                                      |
+| `module` (TypeScript, Java, Python, Rust, C++) · `Module` (C#, Go)     | `string` \| `null`                                 |          | The module (class/constant) name (`AeProject` by default). |
+| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject)     | yes      | The After Effects project.                                 |
+
+## ScriptgenStorybrewRequest {#ScriptgenStorybrewRequest}
+
+`Scriptgen.storybrew`: the objects come from `storyboard` (one `Storyboard`
+composition) or from baking `project` (one source file per composition).
+
+| Name                                                                       | Type                                                                               | Required | Description                                                            |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `bake` (TypeScript, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null`       |          | The baking options for `project`.                                      |
+| `generate` (TypeScript, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`               |          | Generate options applied to `project`'s keyframes before baking.       |
+| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [StorybrewScriptOptions](/reference/sdk/models/s#StorybrewScriptOptions) \| `null` |          | The script options.                                                    |
+| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                           |          | The After Effects project to bake (used when `storyboard` is omitted). |
+| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                         |          | The storyboard to mirror.                                              |
+
+## SdkLanguage {#SdkLanguage}
+
+A language [`sdk_accessors`] can emit.
+
+One of `"typescript"`, `"csharp"`, `"python"`.
+
+## SeedResult {#SeedResult}
+
+A deterministic RNG seed value.
+
+| Name                                                           | Type      | Required | Description   |
+| -------------------------------------------------------------- | --------- | -------- | ------------- |
+| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go) | `integer` | yes      | The RNG seed. |
+
+## Shape {#Shape}
+
+A shape to draw.
+
+| Name                                                                                                          | Type                                                                   | Required | Description                                                   |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `booleanOperation` (TypeScript, Java, Python) · `BooleanOperation` (C#, Go) · `boolean_operation` (Rust, C++) | [BooleanOperation](/reference/sdk/models/b#BooleanOperation) \| `null` |          | The operation used to combine `points` with `clip`.           |
+| `cap` (TypeScript, Java, Python, Rust, C++) · `Cap` (C#, Go)                                                  | [LineCap](/reference/sdk/models/l#LineCap) \| `null`                   |          | The stroke end cap (default `butt`).                          |
+| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go)                                            | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The centre (rect/rounded-rect/ellipse/circle/text).           |
+| `clip` (TypeScript, Java, Python, Rust, C++) · `Clip` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | A polygon to combine with `points` before drawing.            |
+| `cornerRadius` (TypeScript, Java, Python) · `CornerRadius` (C#, Go) · `corner_radius` (Rust, C++)             | `number` \| `null`                                                     |          | The corner radius for a rounded rectangle.                    |
+| `curveKind` (TypeScript, Java, Python) · `CurveKind` (C#, Go) · `curve_kind` (Rust, C++)                      | [CurveKind](/reference/sdk/models/c#CurveKind) \| `null`               |          | How a `Path`'s points are joined (default `catmullRom`).      |
+| `dash` (TypeScript, Java, Python, Rust, C++) · `Dash` (C#, Go)                                                | `number`[] \| `null`                                                   |          | A dash pattern as `[dash, gap]` lengths.                      |
+| `fill` (TypeScript, Java, Python, Rust, C++) · `Fill` (C#, Go)                                                | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The fill colour.                                              |
+| `fillGradient` (TypeScript, Java, Python) · `FillGradient` (C#, Go) · `fill_gradient` (Rust, C++)             | [LinearGradient](/reference/sdk/models/l#LinearGradient) \| `null`     |          | A linear-gradient fill; overrides `fill`.                     |
+| `fillPattern` (TypeScript, Java, Python) · `FillPattern` (C#, Go) · `fill_pattern` (Rust, C++)                | [PatternFill](/reference/sdk/models/p#PatternFill) \| `null`           |          | A pattern fill; overrides `fill`.                             |
+| `join` (TypeScript, Java, Python, Rust, C++) · `Join` (C#, Go)                                                | [LineJoin](/reference/sdk/models/l#LineJoin) \| `null`                 |          | The stroke corner join (default `miter`).                     |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                                                | [ShapeKind](/reference/sdk/models/s#ShapeKind)                         | yes      | The shape kind.                                               |
+| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)                                            | [Vector2](/reference/sdk/models/v#Vector2)[] \| `null`                 |          | Explicit points (line endpoints, polygon/path vertices).      |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                                | [Vector2](/reference/sdk/models/v#Vector2)                             | yes      | The size (width and height; a circle's diameter is `size.x`). |
+| `stroke` (TypeScript, Java, Python, Rust, C++) · `Stroke` (C#, Go)                                            | [RgbaColor](/reference/sdk/models/r#RgbaColor) \| `null`               |          | The stroke colour.                                            |
+| `strokeWidth` (TypeScript, Java, Python) · `StrokeWidth` (C#, Go) · `stroke_width` (Rust, C++)                | `number` \| `null`                                                     |          | The stroke width in pixels (default `1`).                     |
+| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                                | `string` \| `null`                                                     |          | The text payload for a `Text` shape.                          |
+
+## ShapeKind {#ShapeKind}
+
+A primitive shape kind.
+
+One of `"Rect"`, `"RoundedRect"`, `"Ellipse"`, `"Circle"`, `"Line"`, `"Polygon"`, `"Path"`, `"Text"`.
+
+## ShapePatternKind {#ShapePatternKind}
+
+The repeating pattern kinds that can fill a shape.
+
+One of `"Checker"`, `"Grid"`, `"Dots"`, `"Stripes"`.
+
+## SimplifyRequest {#SimplifyRequest}
+
+A Douglas-Peucker simplification request.
+
+| Name                                                                     | Type                                         | Required | Description                     |
+| ------------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------------- |
+| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The polyline to simplify.       |
+| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number`                                     | yes      | The maximum deviation to allow. |
+
+## SliderCurveType {#SliderCurveType}
+
+A slider's curve type in `.osu` beatmap data.
+
+One of `"linear"`, `"bezier"`, `"catmull"`, `"perfect"`.
+
+## SliderData {#SliderData}
+
+The geometry a slider needs to be written back to `.osu`.
+
+| Name                                                                                                    | Type                                                       | Required | Description                                         |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `controlPoints` (TypeScript, Java, Python) · `ControlPoints` (C#, Go) · `control_points` (Rust, C++)    | [Vector2](/reference/sdk/models/v#Vector2)[]               | yes      | The control points.                                 |
+| `curveType` (TypeScript, Java, Python) · `CurveType` (C#, Go) · `curve_type` (Rust, C++)                | [SliderCurveType](/reference/sdk/models/s#SliderCurveType) | yes      | The curve type.                                     |
+| `pixelLength` (TypeScript, Java, Python) · `PixelLength` (C#, Go) · `pixel_length` (Rust, C++)          | `number`                                                   | yes      | The pixel length.                                   |
+| `repeatCount` (TypeScript, Java, Python) · `RepeatCount` (C#, Go) · `repeat_count` (Rust, C++)          | `integer`                                                  | yes      | The number of repeats after the initial slide.      |
+| `repeats` (TypeScript, Java, Python, Rust, C++) · `Repeats` (C#, Go)                                    | `integer`                                                  | yes      | The number of slides (osu! `slides`).               |
+| `tipPosition` (TypeScript, Java, Python) · `TipPosition` (C#, Go) · `tip_position` (Rust, C++)          | [Vector2](/reference/sdk/models/v#Vector2)                 | yes      | The final slider tip position.                      |
+| `travelCount` (TypeScript, Java, Python) · `TravelCount` (C#, Go) · `travel_count` (Rust, C++)          | `integer`                                                  | yes      | The number of slider travel segments.               |
+| `travelDuration` (TypeScript, Java, Python) · `TravelDuration` (C#, Go) · `travel_duration` (Rust, C++) | `number`                                                   | yes      | The duration of one travel segment in milliseconds. |
+
+## SorterType {#SorterType}
+
+How a 3D node's children are sorted during traversal.
+
+One of `"default"`, `"byIndex"`, `"byIndexReversed"`, `"first2dThen3d"`, `"first3dThen2d"`.
+
+## Sprite2d {#Sprite2d}
+
+A sprite leaf inside a 2D scene.
+
+| Name                                                                                           | Type                                                             | Required | Description                                                   |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                         | `boolean` \| `null`                                              |          | Whether the sprite composites additively.                     |
+| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                         | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] |          | The sprite's command list.                                    |
+| `frameDelay` (TypeScript, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number` \| `null`                                               |          | Delay between animation frames in milliseconds.               |
+| `frames` (TypeScript, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer` \| `null`                                              |          | The number of animation frames, when this sprite is animated. |
+| `loopType` (TypeScript, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) \| `null`     |          | How the animation loops.                                      |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)                   | yes      | The sprite anchor origin.                                     |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                                         | yes      | The texture path (relative to the mapset).                    |
+
+## Sprite2dConfigureRequest {#Sprite2dConfigureRequest}
+
+Set a 2D sprite's static configuration (the node configuration plus its texture).
+
+A `object`.
+
+## Sprite2dCreateRequest {#Sprite2dCreateRequest}
+
+Create a 2D sprite node value.
+
+| Name                                                                                           | Type                                                         | Required | Description                                         |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                         | `boolean` \| `null`                                          |          | Whether the sprite composites additively.           |
+| `frameDelay` (TypeScript, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number` \| `null`                                           |          | Optional animation frame delay in milliseconds.     |
+| `frames` (TypeScript, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer` \| `null`                                          |          | Optional animation frame count.                     |
+| `loopType` (TypeScript, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) \| `null` |          | Optional animation loop mode.                       |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                           |          | An optional sprite node name for generator lookups. |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) \| `null`     |          | The 2D anchor origin.                               |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                                     | yes      | The sprite texture path.                            |
+
+## Sprite2dInfo {#Sprite2dInfo}
+
+Identity and sprite information for a 2D sprite.
+
+A `object`.
+
+## Sprite2dState {#Sprite2dState}
+
+Sampled state of a 2D sprite.
+
+A `object`.
+
+## Sprite3dConfigureRequest {#Sprite3dConfigureRequest}
+
+Set a 3D sprite's static configuration (the node configuration plus its texture).
+
+A `object`.
+
+## Sprite3dCreateRequest {#Sprite3dCreateRequest}
+
+Create a 3D sprite node value.
+
+| Name                                                                                           | Type                                                         | Required | Description                                         |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | --------------------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                         | `boolean` \| `null`                                          |          | Whether the sprite composites additively.           |
+| `frameDelay` (TypeScript, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number` \| `null`                                           |          | Optional animation frame delay in milliseconds.     |
+| `frames` (TypeScript, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer` \| `null`                                          |          | Optional animation frame count.                     |
+| `loopType` (TypeScript, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) \| `null` |          | Optional animation loop mode.                       |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                           |          | An optional sprite node name for generator lookups. |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | `integer` \| `null`                                          |          | The 3D anchor origin id (`0..8`).                   |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`                                                     | yes      | The sprite texture path.                            |
+
+## Sprite3dInfo {#Sprite3dInfo}
+
+Identity and sprite information for a 3D sprite.
+
+A `object`.
+
+## Sprite3dState {#Sprite3dState}
+
+Sampled state of a 3D sprite.
+
+A `object`.
+
+## SpriteBoundsRequest {#SpriteBoundsRequest}
+
+An instance screen-bounds query.
+
+| Name                                                                                              | Type                                                 | Required | Description                                                             |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `bounds` (TypeScript, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                            | yes      | The layer handle.                                                       |
+| `originOffset` (TypeScript, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset in texture pixels.                          |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The sprite's bitmap size in pixels.                                     |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                | `integer`                                            | yes      | The sprite handle.                                                      |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
+
+## SpriteClearCommandsRequest {#SpriteClearCommandsRequest}
+
+Clear commands of one kind on a sprite, optionally within a time range.
+
+| Name                                                                                  | Type                                                                   | Required | Description                                                             |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                    |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                     |          | The range start in milliseconds (unbounded when omitted).               |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind to clear.                                              |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The layer handle.                                                       |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`                                                              | yes      | The sprite handle.                                                      |
+| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
+
+## SpriteClearRequest {#SpriteClearRequest}
+
+Clear all commands on a sprite, optionally within a time range.
+
+| Name                                                                                  | Type                | Required | Description                                                             |
+| ------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null` |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`  |          | The range start in milliseconds (unbounded when omitted).               |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The layer handle.                                                       |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`           | yes      | The sprite handle.                                                      |
+| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
+
+## SpriteCommandsResult {#SpriteCommandsResult}
+
+A sprite's command list including loops and triggers.
+
+| Name                                                                   | Type                                                             | Required | Description                      |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | -------------------------------- |
+| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The sprite's top-level commands. |
+| `loops` (TypeScript, Java, Python, Rust, C++) · `Loops` (C#, Go)       | [StoryboardLoop](/reference/sdk/models/s#StoryboardLoop)[]       | yes      | The sprite's loop groups.        |
+| `triggers` (TypeScript, Java, Python, Rust, C++) · `Triggers` (C#, Go) | [StoryboardTrigger](/reference/sdk/models/s#StoryboardTrigger)[] | yes      | The sprite's trigger groups.     |
+
+## SpriteCommandStats {#SpriteCommandStats}
+
+Command counts, costs, bounds and diagnostics for a sprite.
+
+| Name                                                                                                                                | Type                                                           | Required | Description                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | --------------------------------------------------------------- |
+| `byKind` (TypeScript, Java, Python) · `ByKind` (C#, Go) · `by_kind` (Rust, C++)                                                     | [CommandKindStats](/reference/sdk/models/c#CommandKindStats)[] | yes      | Per-kind command counts and costs.                              |
+| `commandCost` (TypeScript, Java, Python) · `CommandCost` (C#, Go) · `command_cost` (Rust, C++)                                      | `number`                                                       | yes      | The total command cost (leaf commands including nested groups). |
+| `commandCount` (TypeScript, Java, Python) · `CommandCount` (C#, Go) · `command_count` (Rust, C++)                                   | `integer`                                                      | yes      | The number of top-level commands plus loop/trigger groups.      |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)                                                  | `number`                                                       | yes      | The latest command/group time.                                  |
+| `hasAnchorCommand` (TypeScript, Java, Python) · `HasAnchorCommand` (C#, Go) · `has_anchor_command` (Rust, C++)                      | `boolean`                                                      | yes      | Whether the sprite has any anchor command.                      |
+| `hasColorCommand` (TypeScript, Java, Python) · `HasColorCommand` (C#, Go) · `has_color_command` (Rust, C++)                         | `boolean`                                                      | yes      | Whether the sprite has any color command.                       |
+| `hasFadeCommand` (TypeScript, Java, Python) · `HasFadeCommand` (C#, Go) · `has_fade_command` (Rust, C++)                            | `boolean`                                                      | yes      | Whether the sprite has any fade command.                        |
+| `hasIncompatibleCommands` (TypeScript, Java, Python) · `HasIncompatibleCommands` (C#, Go) · `has_incompatible_commands` (Rust, C++) | `boolean`                                                      | yes      | Whether move and moveX/moveY (or scale and scaleVec) are mixed. |
+| `hasMoveCommand` (TypeScript, Java, Python) · `HasMoveCommand` (C#, Go) · `has_move_command` (Rust, C++)                            | `boolean`                                                      | yes      | Whether the sprite has any move command.                        |
+| `hasMoveXCommand` (TypeScript, Java, Python) · `HasMoveXCommand` (C#, Go) · `has_move_x_command` (Rust, C++)                        | `boolean`                                                      | yes      | Whether the sprite has any horizontal move command.             |
+| `hasMoveYCommand` (TypeScript, Java, Python) · `HasMoveYCommand` (C#, Go) · `has_move_y_command` (Rust, C++)                        | `boolean`                                                      | yes      | Whether the sprite has any vertical move command.               |
+| `hasOverlappedCommands` (TypeScript, Java, Python) · `HasOverlappedCommands` (C#, Go) · `has_overlapped_commands` (Rust, C++)       | `boolean`                                                      | yes      | Whether per-kind command timelines overlap.                     |
+| `hasParameterCommand` (TypeScript, Java, Python) · `HasParameterCommand` (C#, Go) · `has_parameter_command` (Rust, C++)             | `boolean`                                                      | yes      | Whether the sprite has any parameter command.                   |
+| `hasRotateCommand` (TypeScript, Java, Python) · `HasRotateCommand` (C#, Go) · `has_rotate_command` (Rust, C++)                      | `boolean`                                                      | yes      | Whether the sprite has any rotate command.                      |
+| `hasScaleCommand` (TypeScript, Java, Python) · `HasScaleCommand` (C#, Go) · `has_scale_command` (Rust, C++)                         | `boolean`                                                      | yes      | Whether the sprite has any scale command.                       |
+| `hasScaleVecCommand` (TypeScript, Java, Python) · `HasScaleVecCommand` (C#, Go) · `has_scale_vec_command` (Rust, C++)               | `boolean`                                                      | yes      | Whether the sprite has any per-axis scale command.              |
+| `loopCount` (TypeScript, Java, Python) · `LoopCount` (C#, Go) · `loop_count` (Rust, C++)                                            | `integer`                                                      | yes      | The number of loop groups.                                      |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)                                            | `number`                                                       | yes      | The earliest command/group time.                                |
+| `triggerCount` (TypeScript, Java, Python) · `TriggerCount` (C#, Go) · `trigger_count` (Rust, C++)                                   | `integer`                                                      | yes      | The number of trigger groups.                                   |
+
+## SpriteConfigureRequest {#SpriteConfigureRequest}
+
+Set a sprite's (or animation's) static configuration: name, export flags and
+After Effects-style in/out points. Output clips the commands to the points:
+commands crossing a point are split there and the state at the in point is
+held, like a texture switch, so motion stays continuous.
+
+| Name                                                                                                                          | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
+| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                           |          | The command split threshold for `.osb` export.                                                                                                                                                                                                 |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                          |          | Whether the sprite is excluded from output.                                                                                                                                                                                                    |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                           |          | The sprite's name.                                                                                                                                                                                                                             |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                    | yes      | The sprite handle.                                                                                                                                                                                                                             |
+
+## SpriteCountResult {#SpriteCountResult}
+
+The storyboard sprite count.
+
+| Name                                                                                           | Type      | Required | Description            |
+| ---------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------- |
+| `spriteCount` (TypeScript, Java, Python) · `SpriteCount` (C#, Go) · `sprite_count` (Rust, C++) | `integer` | yes      | The number of sprites. |
+
+## SpriteExcludeRequest {#SpriteExcludeRequest}
+
+Set a sprite's excluded flag.
+
+| Name                                                                 | Type      | Required | Description                                 |
+| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sprite is excluded from output. |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | `integer` | yes      | The sprite handle.                          |
+
+## SpriteGenerateRequest {#SpriteGenerateRequest}
+
+Generate procedural sprite resources and return the manifest of written files.
+
+| Name                                                                                        | Type                                                           | Required | Description                              |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------------------- |
+| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)                          | `number`[]                                                     | yes      | The sprite anchor in local `0..1` space. |
+| `bitmapSize` (TypeScript, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2)                     | yes      | The source bitmap size.                  |
+| `context` (TypeScript, Java, Python, Rust, C++) · `Context` (C#, Go)                        | [ProjectionContext](/reference/sdk/models/p#ProjectionContext) | yes      | The projected sprite context.            |
+| `outDir` (TypeScript, Java, Python) · `OutDir` (C#, Go) · `out_dir` (Rust, C++)             | `string`                                                       | yes      | The output directory.                    |
+| `projection` (TypeScript, Java, Python, Rust, C++) · `Projection` (C#, Go)                  | [SpriteProjection](/reference/sdk/models/s#SpriteProjection)   | yes      | The subdivision strategy.                |
+| `sourcePath` (TypeScript, Java, Python) · `SourcePath` (C#, Go) · `source_path` (Rust, C++) | `string`                                                       | yes      | The source sprite path.                  |
+
+## SpriteInfo {#SpriteInfo}
+
+A sprite's initial state and metadata.
+
+| Name                                                                                                                          | Type                                                             | Required | Description                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[]               | yes      | The effective active timespans: the configured in/out pairs resolved into ordered, merged spans, with open points filled by the start or end of the sprite's command set (one span over it when none are set). |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                                                        | `boolean`                                                        | yes      | Whether the sprite starts additive.                                                                                                                                                                            |
+| `animation` (TypeScript, Java, Python, Rust, C++) · `Animation` (C#, Go)                                                      | [AnimationMeta](/reference/sdk/models/a#AnimationMeta) \| `null` |          | Animation metadata, or `null` for a plain sprite.                                                                                                                                                              |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                                              | [Color4](/reference/sdk/models/c#Color4)                         | yes      | The sprite's initial color.                                                                                                                                                                                    |
+| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number`                                                         | yes      | The command split threshold for `.osb` export (`0` disables splitting).                                                                                                                                        |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)                                            | `number`                                                         | yes      | The latest command/group time, or `0` when the sprite has none.                                                                                                                                                |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean`                                                        | yes      | Whether the sprite is excluded from output.                                                                                                                                                                    |
+| `flipH` (TypeScript, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++)                                                  | `boolean`                                                        | yes      | Whether the sprite starts horizontally flipped.                                                                                                                                                                |
+| `flipV` (TypeScript, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++)                                                  | `boolean`                                                        | yes      | Whether the sprite starts vertically flipped.                                                                                                                                                                  |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                                                              | `integer`                                                        | yes      | The sprite's zero-based index within its layer.                                                                                                                                                                |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                        | yes      | The layer index the sprite lives on.                                                                                                                                                                           |
+| `loopCount` (TypeScript, Java, Python) · `LoopCount` (C#, Go) · `loop_count` (Rust, C++)                                      | `integer`                                                        | yes      | The number of loop groups on the sprite.                                                                                                                                                                       |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string`                                                         | yes      | The sprite's name (authoring metadata; empty by default).                                                                                                                                                      |
+| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                                                          | `number`                                                         | yes      | The sprite's initial opacity.                                                                                                                                                                                  |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)                   | yes      | The sprite anchor origin.                                                                                                                                                                                      |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                                                        | [Vector2](/reference/sdk/models/v#Vector2)                       | yes      | The sprite's initial position.                                                                                                                                                                                 |
+| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                                                        | `number`                                                         | yes      | The sprite's initial rotation in radians.                                                                                                                                                                      |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                                              | [Vector2](/reference/sdk/models/v#Vector2)                       | yes      | The sprite's initial scale.                                                                                                                                                                                    |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                        | yes      | The sprite index within its layer.                                                                                                                                                                             |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)                                      | `number`                                                         | yes      | The earliest command/group time, or `0` when the sprite has none.                                                                                                                                              |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)                                | `string`                                                         | yes      | The sprite's texture path (relative to the mapset).                                                                                                                                                            |
+| `triggerCount` (TypeScript, Java, Python) · `TriggerCount` (C#, Go) · `trigger_count` (Rust, C++)                             | `integer`                                                        | yes      | The number of trigger groups on the sprite.                                                                                                                                                                    |
+
+## SpriteInitialStateRequest {#SpriteInitialStateRequest}
+
+Update a sprite's initial state, name or exclusion flag.
+
+| Name                                                                                                                          | Type                                                     | Required | Description                           |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | ------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                                                        | `boolean` \| `null`                                      |          | The new initial additive flag.        |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                                              | [Color4](/reference/sdk/models/c#Color4) \| `null`       |          | The new initial color.                |
+| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                       |          | The new command split threshold.      |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                      |          | The new excluded flag.                |
+| `flipH` (TypeScript, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial horizontal-flip flag. |
+| `flipV` (TypeScript, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial vertical-flip flag.   |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                | yes      | The layer handle.                     |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                       |          | The new sprite name.                  |
+| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                                                          | `number` \| `null`                                       |          | The new initial opacity in `0..=1`.   |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) \| `null` |          | The new anchor origin.                |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                                                        | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial position.             |
+| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                                                        | `number` \| `null`                                       |          | The new initial rotation in radians.  |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                                              | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial scale.                |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                | yes      | The sprite handle.                    |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)                                | `string` \| `null`                                       |          | The new texture path.                 |
+
+## SpriteManifestResult {#SpriteManifestResult}
+
+The generated sprite manifest.
+
+| Name                                                                                        | Type                                                                     | Required | Description                        |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------- |
+| `cacheKey` (TypeScript, Java, Python) · `CacheKey` (C#, Go) · `cache_key` (Rust, C++)       | `string`                                                                 | yes      | The content-addressed cache key.   |
+| `cells` (TypeScript, Java, Python, Rust, C++) · `Cells` (C#, Go)                            | [GeneratedSpriteOutput](/reference/sdk/models/g#GeneratedSpriteOutput)[] | yes      | The generated cells.               |
+| `sourcePath` (TypeScript, Java, Python) · `SourcePath` (C#, Go) · `source_path` (Rust, C++) | `string`                                                                 | yes      | The source sprite path.            |
+| `subdivided` (TypeScript, Java, Python, Rust, C++) · `Subdivided` (C#, Go)                  | `boolean`                                                                | yes      | Whether the sprite was subdivided. |
+
+## SpriteNameRequest {#SpriteNameRequest}
+
+Set a sprite's name.
+
+| Name                                                               | Type      | Required | Description          |
+| ------------------------------------------------------------------ | --------- | -------- | -------------------- |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.    |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`  | yes      | The new sprite name. |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.   |
+
+## SpriteOrientation {#SpriteOrientation}
+
+A sprite screen-orientation algorithm.
+
+One of `object`, `object`, `object`, `object`, `object`, `object`.
+
+## SpriteProjection {#SpriteProjection}
+
+A sprite subdivision strategy.
+
+One of `object`, `object`, `object`, `object`.
+
+## SpritesResult {#SpritesResult}
+
+A list of sprites on a layer.
+
+| Name                                                                 | Type                                               | Required | Description                     |
+| -------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------------------- |
+| `sprites` (TypeScript, Java, Python, Rust, C++) · `Sprites` (C#, Go) | [SpriteInfo](/reference/sdk/models/s#SpriteInfo)[] | yes      | The sprites, in creation order. |
+
+## SpriteState {#SpriteState}
+
+A sprite's sampled state at a point in time.
+
+| Name                                                                         | Type                                       | Required | Description                                                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)       | `boolean`                                  | yes      | Whether the sprite is composited additively at this time.                                                |
+| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)           | [Vector2](/reference/sdk/models/v#Vector2) | yes      | Sampled origin offset in texture pixels, added to the enum anchor. Zero when the origin is not animated. |
+| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)             | [Color4](/reference/sdk/models/c#Color4)   | yes      | Sampled color.                                                                                           |
+| `flipH` (TypeScript, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++) | `boolean`                                  | yes      | Whether the sprite is horizontally flipped at this time.                                                 |
+| `flipV` (TypeScript, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++) | `boolean`                                  | yes      | Whether the sprite is vertically flipped at this time.                                                   |
+| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)         | `number`                                   | yes      | Sampled opacity in `0.0..=1.0`.                                                                          |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2) | yes      | Sampled position.                                                                                        |
+| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)       | `number`                                   | yes      | Sampled rotation in radians.                                                                             |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)             | [Vector2](/reference/sdk/models/v#Vector2) | yes      | Sampled scale (per axis).                                                                                |
+
+## SpriteSwitchTextureRequest {#SpriteSwitchTextureRequest}
+
+A request to switch a sprite to another texture at a time with a hard cut.
+
+| Name                                                                                           | Type      | Required | Description                                                          |
+| ---------------------------------------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------- |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer` | yes      | The layer index the sprite lives on.                                 |
+| `overlap` (TypeScript, Java, Python, Rust, C++) · `Overlap` (C#, Go)                           | `number`  |          | How long the old sprite keeps drawing after `time`, in milliseconds. |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                             | `integer` | yes      | The sprite index within its layer.                                   |
+| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`  | yes      | The new texture path (relative to the mapset).                       |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`  | yes      | The switch time in milliseconds.                                     |
+
+## SpriteTimeRequest {#SpriteTimeRequest}
+
+A sprite handle pair plus a sample time.
+
+| Name                                                               | Type      | Required | Description                      |
+| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+
+## SpriteWriteOsbRequest {#SpriteWriteOsbRequest}
+
+Write one sprite to its `.osb` text form with writer settings.
+
+| Name                                                                                                    | Type                                                               | Required | Description                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                      | `integer`                                                          | yes      | The sprite handle.               |
+
+## StartLoopGroupRequest {#StartLoopGroupRequest}
+
+Start a loop group.
+
+| Name                                                                                     | Type      | Required | Description                          |
+| ---------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------ |
+| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`  | yes      | The number of iterations.            |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                    |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                   |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The loop start time in milliseconds. |
+
+## StartTriggerGroupRequest {#StartTriggerGroupRequest}
+
+Start a trigger group.
+
+| Name                                                                                     | Type      | Required | Description                              |
+| ---------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------- |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`  | yes      | The trigger end time in milliseconds.    |
+| `group` (TypeScript, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer` | yes      | The trigger group index.                 |
+| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                        |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`  | yes      | The trigger name (matches a hit object). |
+| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                       |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The trigger start time in milliseconds.  |
+
+## Storyboard {#Storyboard}
+
+The whole storyboard, in draw order.
+
+| Name                                                               | Type                                                         | Required | Description                          |
+| ------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ------------------------------------ |
+| `layers` (TypeScript, Java, Python, Rust, C++) · `Layers` (C#, Go) | [StoryboardLayer](/reference/sdk/models/s#StoryboardLayer)[] | yes      | The layers and groups in draw order. |
+
+## StoryboardCommand {#StoryboardCommand}
+
+A single time-based command on a sprite timeline.
+
+| Name                                                                                     | Type                                                                   | Required | Description                                       |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------- |
+| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     | yes      | The easing function or custom cubic-bezier curve. |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue)                   | yes      | The value at the command end time.                |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                               | yes      | The end time in milliseconds.                     |
+| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.                                 |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue)                   | yes      | The value at the command start time.              |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               | yes      | The start time in milliseconds.                   |
+
+## StoryboardCommandKind {#StoryboardCommandKind}
+
+The kind of a storyboard command.
+
+One of `"move"`, `"moveX"`, `"moveY"`, `"scale"`, `"scaleVec"`, `"rotate"`, `"fade"`, `"color"`, `"colorHsb"`, `"parameter"`, `"anchor"`.
+
+## StoryboardLayer {#StoryboardLayer}
+
+A layer or group with its sprites and samples.
+
+| Name                                                                                              | Type                                                           | Required | Description                                                |
+| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| `identifier` (TypeScript, Java, Python, Rust, C++) · `Identifier` (C#, Go)                        | `string`                                                       | yes      | The layer/group identifier (`""` for an anonymous group).  |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                                  | `integer`                                                      | yes      | The layer's zero-based index in the storyboard draw order. |
+| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)             | [OsbLayer](/reference/sdk/models/o#OsbLayer)                   | yes      | The osu! layer this layer or group belongs to.             |
+| `reverseDepth` (TypeScript, Java, Python) · `ReverseDepth` (C#, Go) · `reverse_depth` (Rust, C++) | `boolean`                                                      | yes      | Whether the group's children are emitted in reverse order. |
+| `samples` (TypeScript, Java, Python, Rust, C++) · `Samples` (C#, Go)                              | [StoryboardSample](/reference/sdk/models/s#StoryboardSample)[] | yes      | The layer's sound samples.                                 |
+| `sprites` (TypeScript, Java, Python, Rust, C++) · `Sprites` (C#, Go)                              | [StoryboardSprite](/reference/sdk/models/s#StoryboardSprite)[] | yes      | The layer's sprites, in creation order.                    |
+
+## StoryboardLoop {#StoryboardLoop}
+
+A loop group on a sprite.
+
+| Name                                                                                     | Type                                                             | Required | Description                          |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------------------ |
+| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The commands inside the loop.        |
+| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `integer`                                                        | yes      | The number of iterations.            |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The loop end time in milliseconds.   |
+| `loopType` (TypeScript, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)    | [OsbLoopType](/reference/sdk/models/o#OsbLoopType)               | yes      | How the loop repeats.                |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The loop start time in milliseconds. |
+
+## StoryboardSample {#StoryboardSample}
+
+A sound sample on a layer.
+
+| Name                                                                 | Type      | Required | Description                                 |
+| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sample is excluded from output. |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`  | yes      | The sample path (relative to the mapset).   |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`  | yes      | The sample time in milliseconds.            |
+| `volume` (TypeScript, Java, Python, Rust, C++) · `Volume` (C#, Go)   | `number`  | yes      | The sample volume (`0..=100`).              |
+
+## StoryboardSprite {#StoryboardSprite}
+
+A sprite with its full command surface.
+
+A `object`.
+
+## StoryboardTrigger {#StoryboardTrigger}
+
+A trigger group on a sprite.
+
+| Name                                                                                     | Type                                                             | Required | Description                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------------------- |
+| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The commands inside the trigger.         |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The trigger end time in milliseconds.    |
+| `group` (TypeScript, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer`                                                        | yes      | The trigger group index.                 |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`                                                         | yes      | The trigger name (matches a hit object). |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The trigger start time in milliseconds.  |
+
+## StoryboardVideoRequest {#StoryboardVideoRequest}
+
+A storyboard-to-video export request.
+
+| Name                                                                                           | Type                                                         | Required | Description                                                      |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------- |
+| `audioPath` (TypeScript, Java, Python) · `AudioPath` (C#, Go) · `audio_path` (Rust, C++)       | `string` \| `null`                                           |          | An optional audio track to mux.                                  |
+| `crf` (TypeScript, Java, Python, Rust, C++) · `Crf` (C#, Go)                                   | `integer` \| `null`                                          |          | The constant-rate-factor quality (`0`-`51`; lower is better).    |
+| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                   | `number` \| `null`                                           |          | The end time in seconds (defaults to the storyboard's duration). |
+| `fps` (TypeScript, Java, Python, Rust, C++) · `Fps` (C#, Go)                                   | `number` \| `null`                                           |          | The frame rate (default `60`).                                   |
+| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go)                             | `integer`                                                    | yes      | The output height in pixels.                                     |
+| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                             | `string`                                                     | yes      | The output video path.                                           |
+| `pixelFormat` (TypeScript, Java, Python) · `PixelFormat` (C#, Go) · `pixel_format` (Rust, C++) | [PixelFormat](/reference/sdk/models/p#PixelFormat) \| `null` |          | The output pixel format (default `yuv420p`).                     |
+| `resolutionX` (TypeScript, Java, Python) · `ResolutionX` (C#, Go) · `resolution_x` (Rust, C++) | `number` \| `null`                                           |          | The storyboard playfield width (default `640`).                  |
+| `resolutionY` (TypeScript, Java, Python) · `ResolutionY` (C#, Go) · `resolution_y` (Rust, C++) | `number` \| `null`                                           |          | The storyboard playfield height (default `480`).                 |
+| `resourceDir` (TypeScript, Java, Python) · `ResourceDir` (C#, Go) · `resource_dir` (Rust, C++) | `string`                                                     | yes      | The directory textures are resolved against.                     |
+| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                               | `number` \| `null`                                           |          | The start time in seconds.                                       |
+| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                 | `string`                                                     | yes      | The `.osb` storyboard text.                                      |
+| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                               | `integer`                                                    | yes      | The output width in pixels.                                      |
+
+## StorybrewScriptOptions {#StorybrewScriptOptions}
+
+Options for [`storybrew`].
+
+| Name                                                                                                        | Type                | Required | Description                                                             |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
+| `className` (TypeScript, Java, Python) · `ClassName` (C#, Go) · `class_name` (Rust, C++)                    | `string` \| `null`  |          | The entry class name (`OsbScript`).                                     |
+| `includeSource` (TypeScript, Java, Python) · `IncludeSource` (C#, Go) · `include_source` (Rust, C++)        | `boolean` \| `null` |          | Emit the editable source files into `scriptslibrary/` (default `true`). |
+| `namespace` (TypeScript, Java, Python, Rust, C++) · `Namespace` (C#, Go)                                    | `string` \| `null`  |          | The entry namespace (`StorybrewScripts`).                               |
+| `sourceClassName` (TypeScript, Java, Python) · `SourceClassName` (C#, Go) · `source_class_name` (Rust, C++) | `string` \| `null`  |          | The source class name (`OsbScriptSource`).                              |
+| `sourceNamespace` (TypeScript, Java, Python) · `SourceNamespace` (C#, Go) · `source_namespace` (Rust, C++)  | `string` \| `null`  |          | The source namespace (`OsbScripts.Generated`).                          |
+
+## StringResult {#StringResult}
+
+A single string value.
+
+| Name                                                             | Type     | Required | Description           |
+| ---------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `string` | yes      | The resulting string. |
+
+## StrokeRequest {#StrokeRequest}
+
+A polyline stroking request.
+
+| Name                                                               | Type                                         | Required | Description                                         |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | --------------------------------------------------- |
+| `closed` (TypeScript, Java, Python, Rust, C++) · `Closed` (C#, Go) | `boolean` \| `null`                          |          | Whether the centreline is closed (default `false`). |
+| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The centreline points.                              |
+| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                     | yes      | The total stroke width.                             |
+
+## SubdivisionRequest {#SubdivisionRequest}
+
+Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+
+| Name                                                                                        | Type                                                           | Required | Description                              |
+| ------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------------------- |
+| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)                          | `number`[]                                                     | yes      | The sprite anchor in local `0..1` space. |
+| `bitmapSize` (TypeScript, Java, Python) · `BitmapSize` (C#, Go) · `bitmap_size` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2)                     | yes      | The source bitmap size.                  |
+| `context` (TypeScript, Java, Python, Rust, C++) · `Context` (C#, Go)                        | [ProjectionContext](/reference/sdk/models/p#ProjectionContext) | yes      | The projected sprite context.            |
+| `projection` (TypeScript, Java, Python, Rust, C++) · `Projection` (C#, Go)                  | [SpriteProjection](/reference/sdk/models/s#SpriteProjection)   | yes      | The subdivision strategy.                |
+
+## SubdivisionResult {#SubdivisionResult}
+
+The subdivision result.
+
+| Name                                                                       | Type                                                         | Required | Description                              |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------- |
+| `cells` (TypeScript, Java, Python, Rust, C++) · `Cells` (C#, Go)           | [SubSpriteOutput](/reference/sdk/models/s#SubSpriteOutput)[] | yes      | The cells.                               |
+| `reason` (TypeScript, Java, Python, Rust, C++) · `Reason` (C#, Go)         | `string`                                                     | yes      | A human-readable reason for the result.  |
+| `subdivided` (TypeScript, Java, Python, Rust, C++) · `Subdivided` (C#, Go) | `boolean`                                                    | yes      | Whether more than one cell was produced. |
+
+## SubSpriteOutput {#SubSpriteOutput}
+
+One subdivided cell.
+
+| Name                                                                   | Type                                       | Required | Description                    |
+| ---------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------ |
+| `depth` (TypeScript, Java, Python, Rust, C++) · `Depth` (C#, Go)       | `number`                                   | yes      | The depth.                     |
+| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)       | `integer`[]                                | yes      | The cell index.                |
+| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)     | `integer`                                  | yes      | The osu! origin id.            |
+| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | Screen position.               |
+| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go) | `number`                                   | yes      | Screen rotation in radians.    |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2) | yes      | Screen scale.                  |
+| `uv` (TypeScript, Java, Python, Rust, C++) · `Uv` (C#, Go)             | `number`[][]                               | yes      | The `[min, max]` UV rectangle. |

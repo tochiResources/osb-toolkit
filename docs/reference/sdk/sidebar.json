@@ -1,0 +1,413 @@
+[
+  {
+    "text": "Overview",
+    "link": "/reference/sdk/"
+  },
+  {
+    "text": "Libraries",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Adapter",
+        "link": "/reference/sdk/classes/adapter"
+      },
+      {
+        "text": "AfterEffects",
+        "link": "/reference/sdk/classes/aftereffects"
+      },
+      {
+        "text": "Assets",
+        "link": "/reference/sdk/classes/assets"
+      },
+      {
+        "text": "Box2",
+        "link": "/reference/sdk/classes/box2"
+      },
+      {
+        "text": "Color",
+        "link": "/reference/sdk/classes/color"
+      },
+      {
+        "text": "Command",
+        "link": "/reference/sdk/classes/command"
+      },
+      {
+        "text": "Curve",
+        "link": "/reference/sdk/classes/curve"
+      },
+      {
+        "text": "Diagnostics",
+        "link": "/reference/sdk/classes/diagnostics"
+      },
+      {
+        "text": "Easing",
+        "link": "/reference/sdk/classes/easing"
+      },
+      {
+        "text": "Engine",
+        "link": "/reference/sdk/classes/engine"
+      },
+      {
+        "text": "Helpers",
+        "link": "/reference/sdk/classes/helpers"
+      },
+      {
+        "text": "Image",
+        "link": "/reference/sdk/classes/image"
+      },
+      {
+        "text": "ImageGen",
+        "link": "/reference/sdk/classes/imagegen"
+      },
+      {
+        "text": "ImportPlan",
+        "link": "/reference/sdk/classes/importplan"
+      },
+      {
+        "text": "IO",
+        "link": "/reference/sdk/classes/io"
+      },
+      {
+        "text": "Keyframe",
+        "link": "/reference/sdk/classes/keyframe"
+      },
+      {
+        "text": "Loop",
+        "link": "/reference/sdk/classes/loop"
+      },
+      {
+        "text": "Mask",
+        "link": "/reference/sdk/classes/mask"
+      },
+      {
+        "text": "Math",
+        "link": "/reference/sdk/classes/math"
+      },
+      {
+        "text": "Matrix4",
+        "link": "/reference/sdk/classes/matrix4"
+      },
+      {
+        "text": "Media",
+        "link": "/reference/sdk/classes/media"
+      },
+      {
+        "text": "Optimize",
+        "link": "/reference/sdk/classes/optimize"
+      },
+      {
+        "text": "Orientation",
+        "link": "/reference/sdk/classes/orientation"
+      },
+      {
+        "text": "Origin",
+        "link": "/reference/sdk/classes/origin"
+      },
+      {
+        "text": "OsuPlayfield",
+        "link": "/reference/sdk/classes/osuplayfield"
+      },
+      {
+        "text": "Parsing",
+        "link": "/reference/sdk/classes/parsing"
+      },
+      {
+        "text": "Procedural",
+        "link": "/reference/sdk/classes/procedural"
+      },
+      {
+        "text": "Project",
+        "link": "/reference/sdk/classes/project"
+      },
+      {
+        "text": "Quaternion",
+        "link": "/reference/sdk/classes/quaternion"
+      },
+      {
+        "text": "Render",
+        "link": "/reference/sdk/classes/render"
+      },
+      {
+        "text": "Scriptgen",
+        "link": "/reference/sdk/classes/scriptgen"
+      },
+      {
+        "text": "StoryboardField",
+        "link": "/reference/sdk/classes/storyboardfield"
+      },
+      {
+        "text": "Subdivision",
+        "link": "/reference/sdk/classes/subdivision"
+      },
+      {
+        "text": "Text",
+        "link": "/reference/sdk/classes/text"
+      },
+      {
+        "text": "Timeline",
+        "link": "/reference/sdk/classes/timeline"
+      },
+      {
+        "text": "TimelineContext",
+        "link": "/reference/sdk/classes/timelinecontext"
+      },
+      {
+        "text": "Vector2",
+        "link": "/reference/sdk/classes/vector2"
+      },
+      {
+        "text": "Vector3",
+        "link": "/reference/sdk/classes/vector3"
+      },
+      {
+        "text": "Vector4",
+        "link": "/reference/sdk/classes/vector4"
+      }
+    ]
+  },
+  {
+    "text": "Runtime objects",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "Animation",
+        "link": "/reference/sdk/classes/animation"
+      },
+      {
+        "text": "Animation2d",
+        "link": "/reference/sdk/classes/animation2d"
+      },
+      {
+        "text": "Animation3d",
+        "link": "/reference/sdk/classes/animation3d"
+      },
+      {
+        "text": "Audio",
+        "link": "/reference/sdk/classes/audio"
+      },
+      {
+        "text": "Beatmap",
+        "link": "/reference/sdk/classes/beatmap"
+      },
+      {
+        "text": "Camera2d",
+        "link": "/reference/sdk/classes/camera2d"
+      },
+      {
+        "text": "Camera3d",
+        "link": "/reference/sdk/classes/camera3d"
+      },
+      {
+        "text": "ControlPoint",
+        "link": "/reference/sdk/classes/controlpoint"
+      },
+      {
+        "text": "Generator",
+        "link": "/reference/sdk/classes/generator"
+      },
+      {
+        "text": "Group",
+        "link": "/reference/sdk/classes/group"
+      },
+      {
+        "text": "Layer",
+        "link": "/reference/sdk/classes/layer"
+      },
+      {
+        "text": "Layer2d",
+        "link": "/reference/sdk/classes/layer2d"
+      },
+      {
+        "text": "Layer3d",
+        "link": "/reference/sdk/classes/layer3d"
+      },
+      {
+        "text": "Line2d",
+        "link": "/reference/sdk/classes/line2d"
+      },
+      {
+        "text": "Line3d",
+        "link": "/reference/sdk/classes/line3d"
+      },
+      {
+        "text": "Mesh2d",
+        "link": "/reference/sdk/classes/mesh2d"
+      },
+      {
+        "text": "Mesh3d",
+        "link": "/reference/sdk/classes/mesh3d"
+      },
+      {
+        "text": "Node2d",
+        "link": "/reference/sdk/classes/node2d"
+      },
+      {
+        "text": "Node3d",
+        "link": "/reference/sdk/classes/node3d"
+      },
+      {
+        "text": "Object2d",
+        "link": "/reference/sdk/classes/object2d"
+      },
+      {
+        "text": "Object3d",
+        "link": "/reference/sdk/classes/object3d"
+      },
+      {
+        "text": "Sample",
+        "link": "/reference/sdk/classes/sample"
+      },
+      {
+        "text": "Scene2d",
+        "link": "/reference/sdk/classes/scene2d"
+      },
+      {
+        "text": "Scene3d",
+        "link": "/reference/sdk/classes/scene3d"
+      },
+      {
+        "text": "Sprite",
+        "link": "/reference/sdk/classes/sprite"
+      },
+      {
+        "text": "Sprite2d",
+        "link": "/reference/sdk/classes/sprite2d"
+      },
+      {
+        "text": "Sprite3d",
+        "link": "/reference/sdk/classes/sprite3d"
+      },
+      {
+        "text": "StoryboardObjectGenerator",
+        "link": "/reference/sdk/classes/storyboardobjectgenerator"
+      },
+      {
+        "text": "StoryboardObjectScene2d",
+        "link": "/reference/sdk/classes/storyboardobjectscene2d"
+      },
+      {
+        "text": "StoryboardObjectScene3d",
+        "link": "/reference/sdk/classes/storyboardobjectscene3d"
+      },
+      {
+        "text": "Triangle2d",
+        "link": "/reference/sdk/classes/triangle2d"
+      },
+      {
+        "text": "Triangle3d",
+        "link": "/reference/sdk/classes/triangle3d"
+      },
+      {
+        "text": "World",
+        "link": "/reference/sdk/classes/world"
+      },
+      {
+        "text": "World2d",
+        "link": "/reference/sdk/classes/world2d"
+      },
+      {
+        "text": "World3d",
+        "link": "/reference/sdk/classes/world3d"
+      }
+    ]
+  },
+  {
+    "text": "Values",
+    "collapsed": true,
+    "items": []
+  },
+  {
+    "text": "Models",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "A",
+        "link": "/reference/sdk/models/a"
+      },
+      {
+        "text": "B",
+        "link": "/reference/sdk/models/b"
+      },
+      {
+        "text": "C",
+        "link": "/reference/sdk/models/c"
+      },
+      {
+        "text": "D",
+        "link": "/reference/sdk/models/d"
+      },
+      {
+        "text": "E",
+        "link": "/reference/sdk/models/e"
+      },
+      {
+        "text": "F",
+        "link": "/reference/sdk/models/f"
+      },
+      {
+        "text": "G",
+        "link": "/reference/sdk/models/g"
+      },
+      {
+        "text": "H",
+        "link": "/reference/sdk/models/h"
+      },
+      {
+        "text": "I",
+        "link": "/reference/sdk/models/i"
+      },
+      {
+        "text": "K",
+        "link": "/reference/sdk/models/k"
+      },
+      {
+        "text": "L",
+        "link": "/reference/sdk/models/l"
+      },
+      {
+        "text": "M",
+        "link": "/reference/sdk/models/m"
+      },
+      {
+        "text": "N",
+        "link": "/reference/sdk/models/n"
+      },
+      {
+        "text": "O",
+        "link": "/reference/sdk/models/o"
+      },
+      {
+        "text": "P",
+        "link": "/reference/sdk/models/p"
+      },
+      {
+        "text": "Q",
+        "link": "/reference/sdk/models/q"
+      },
+      {
+        "text": "R",
+        "link": "/reference/sdk/models/r"
+      },
+      {
+        "text": "S",
+        "link": "/reference/sdk/models/s"
+      },
+      {
+        "text": "T",
+        "link": "/reference/sdk/models/t"
+      },
+      {
+        "text": "U",
+        "link": "/reference/sdk/models/u"
+      },
+      {
+        "text": "V",
+        "link": "/reference/sdk/models/v"
+      },
+      {
+        "text": "W",
+        "link": "/reference/sdk/models/w"
+      }
+    ]
+  }
+]

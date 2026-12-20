@@ -1,0 +1,936 @@
+---
+title: Sprite2d
+outline: [2]
+---
+
+# Sprite2d
+
+A runtime object: its methods are called on an instance, which holds its state in the native engine.
+
+| Method                              | Summary                                                                                                                                                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [additive](#additive)               | Apply an additive-blend command to the 2d sprite.                                                                                                                                                                                           |
+| [additiveAt](#additiveAt)           | Return whether the 2d sprite is additive at a time.                                                                                                                                                                                         |
+| [anchorAt](#anchorAt)               | Sample the 2d sprite's local anchor at a time.                                                                                                                                                                                              |
+| [colorAt](#colorAt)                 | Sample the 2d sprite's color at a time.                                                                                                                                                                                                     |
+| [configure](#configure)             | Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations. |
+| [dofAt](#dofAt)                     | Return the 2d sprite's depth-of-field fallback information at a time.                                                                                                                                                                       |
+| [info](#info)                       | Return the 2d sprite's identity, transform, texture and fallback information.                                                                                                                                                               |
+| [lodAt](#lodAt)                     | Return the 2d sprite's level-of-detail fallback information at a time.                                                                                                                                                                      |
+| [opacityAt](#opacityAt)             | Sample the 2d sprite's opacity at a time.                                                                                                                                                                                                   |
+| [positionAt](#positionAt)           | Sample the 2d sprite's local position at a time.                                                                                                                                                                                            |
+| [rotationAt](#rotationAt)           | Sample the 2d sprite's local rotation at a time.                                                                                                                                                                                            |
+| [scaleAt](#scaleAt)                 | Sample the 2d sprite's local scale at a time.                                                                                                                                                                                               |
+| [stateAt](#stateAt)                 | Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.                                                                                                                                             |
+| [texturePathAt](#texturePathAt)     | Return the 2d sprite's active texture path at a time.                                                                                                                                                                                       |
+| [worldColorAt](#worldColorAt)       | Sample the 2d sprite's world color at a time.                                                                                                                                                                                               |
+| [worldOpacityAt](#worldOpacityAt)   | Sample the 2d sprite's world opacity at a time.                                                                                                                                                                                             |
+| [worldPositionAt](#worldPositionAt) | Sample the 2d sprite's world position at a time.                                                                                                                                                                                            |
+| [worldRotationAt](#worldRotationAt) | Sample the 2d sprite's world rotation at a time.                                                                                                                                                                                            |
+| [worldScaleAt](#worldScaleAt)       | Sample the 2d sprite's world scale at a time.                                                                                                                                                                                               |
+| [writeOsb](#writeOsb)               | Write the 2d sprite as .osb text.                                                                                                                                                                                                           |
+
+## additive {#additive}
+
+Apply an additive-blend command to the 2d sprite.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.additive(time);
+const result = await sprite2d.additive(startTime, endTime);
+```
+
+```csharp [C#]
+var result = sprite2d.Additive(time);
+var result = sprite2d.Additive(startTime, endTime);
+```
+
+```java [Java]
+var result = sprite2d.additive(time);
+var result = sprite2d.additive(startTime, endTime);
+```
+
+```python [Python]
+result = sprite2d.additive(time)
+result = sprite2d.additive(startTime, endTime)
+```
+
+```go [Go]
+result, _, err := sprite2d.Additive(ctx, options.Object2dAdditiveOptions{})
+```
+
+```rust [Rust]
+let result = sprite2d.additive(Object2dAdditiveOptions::default())?;
+```
+
+```cpp [C++]
+auto result = sprite2d.additive(time);
+auto result = sprite2d.additive(start_time, end_time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dAdditiveOptions`)
+
+| Name                                                                                     | Type                                                   | Required | Description                             |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                   | `boolean` \| `null`                                    |          | Whether additive blending is enabled.   |
+| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D sprite to update.                |
+| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The command start time in milliseconds. |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply an additive-blend command to the 2d sprite.
+
+## additiveAt {#additiveAt}
+
+Return whether the 2d sprite is additive at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.additiveAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.AdditiveAt(time);
+```
+
+```java [Java]
+var result = sprite2d.additiveAt(time);
+```
+
+```python [Python]
+result = sprite2d.additive_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.AdditiveAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.additive_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.additive_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2d sprite is additive at a time.
+
+## anchorAt {#anchorAt}
+
+Sample the 2d sprite's local anchor at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.anchorAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.AnchorAt(time);
+```
+
+```java [Java]
+var result = sprite2d.anchorAt(time);
+```
+
+```python [Python]
+result = sprite2d.anchor_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.AnchorAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.anchor_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.anchor_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d sprite's local anchor at a time.
+
+## colorAt {#colorAt}
+
+Sample the 2d sprite's color at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.colorAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.ColorAt(time);
+```
+
+```java [Java]
+var result = sprite2d.colorAt(time);
+```
+
+```python [Python]
+result = sprite2d.color_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.ColorAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.color_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.color_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d sprite's color at a time.
+
+## configure {#configure}
+
+Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.configure();
+```
+
+```csharp [C#]
+var result = sprite2d.Configure();
+```
+
+```java [Java]
+var result = sprite2d.configure();
+```
+
+```python [Python]
+result = sprite2d.configure()
+```
+
+```go [Go]
+result, _, err := sprite2d.Configure(ctx)
+```
+
+```rust [Rust]
+let result = sprite2d.configure()?;
+```
+
+```cpp [C++]
+auto result = sprite2d.configure();
+```
+
+:::
+
+**Returns** [Sprite2dInfo](/reference/sdk/models/s#Sprite2dInfo): Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+
+## dofAt {#dofAt}
+
+Return the 2d sprite's depth-of-field fallback information at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.dofAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.DofAt(time);
+```
+
+```java [Java]
+var result = sprite2d.dofAt(time);
+```
+
+```python [Python]
+result = sprite2d.dof_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.DofAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.dof_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.dof_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 2d sprite's depth-of-field fallback information at a time.
+
+## info {#info}
+
+Return the 2d sprite's identity, transform, texture and fallback information.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.info();
+```
+
+```csharp [C#]
+var result = sprite2d.Info();
+```
+
+```java [Java]
+var result = sprite2d.info();
+```
+
+```python [Python]
+result = sprite2d.info()
+```
+
+```go [Go]
+result, _, err := sprite2d.Info(ctx)
+```
+
+```rust [Rust]
+let result = sprite2d.info()?;
+```
+
+```cpp [C++]
+auto result = sprite2d.info();
+```
+
+:::
+
+**Parameters**
+
+| Name                                                               | Type                                         | Required | Description          |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
+
+**Returns** [Sprite2dInfo](/reference/sdk/models/s#Sprite2dInfo): Return the 2d sprite's identity, transform, texture and fallback information.
+
+## lodAt {#lodAt}
+
+Return the 2d sprite's level-of-detail fallback information at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.lodAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.LodAt(time);
+```
+
+```java [Java]
+var result = sprite2d.lodAt(time);
+```
+
+```python [Python]
+result = sprite2d.lod_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.LodAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.lod_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.lod_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 2d sprite's level-of-detail fallback information at a time.
+
+## opacityAt {#opacityAt}
+
+Sample the 2d sprite's opacity at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.opacityAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.OpacityAt(time);
+```
+
+```java [Java]
+var result = sprite2d.opacityAt(time);
+```
+
+```python [Python]
+result = sprite2d.opacity_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.OpacityAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.opacity_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.opacity_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d sprite's opacity at a time.
+
+## positionAt {#positionAt}
+
+Sample the 2d sprite's local position at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.positionAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.PositionAt(time);
+```
+
+```java [Java]
+var result = sprite2d.positionAt(time);
+```
+
+```python [Python]
+result = sprite2d.position_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.PositionAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.position_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.position_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d sprite's local position at a time.
+
+## rotationAt {#rotationAt}
+
+Sample the 2d sprite's local rotation at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.rotationAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.RotationAt(time);
+```
+
+```java [Java]
+var result = sprite2d.rotationAt(time);
+```
+
+```python [Python]
+result = sprite2d.rotation_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.RotationAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.rotation_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.rotation_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d sprite's local rotation at a time.
+
+## scaleAt {#scaleAt}
+
+Sample the 2d sprite's local scale at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.scaleAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.ScaleAt(time);
+```
+
+```java [Java]
+var result = sprite2d.scaleAt(time);
+```
+
+```python [Python]
+result = sprite2d.scale_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.ScaleAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.scale_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.scale_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d sprite's local scale at a time.
+
+## stateAt {#stateAt}
+
+Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.stateAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.StateAt(time);
+```
+
+```java [Java]
+var result = sprite2d.stateAt(time);
+```
+
+```python [Python]
+result = sprite2d.state_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.StateAt(ctx, options.Object2dStateOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.state_at(Object2dStateOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.state_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dStateOptions`)
+
+| Name                                                           | Type                                     | Required | Description                      |
+| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+
+**Returns** [Sprite2dState](/reference/sdk/models/s#Sprite2dState): Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+
+## texturePathAt {#texturePathAt}
+
+Return the 2d sprite's active texture path at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.texturePathAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.TexturePathAt(time);
+```
+
+```java [Java]
+var result = sprite2d.texturePathAt(time);
+```
+
+```python [Python]
+result = sprite2d.texture_path_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.TexturePathAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.texture_path_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.texture_path_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 2d sprite's active texture path at a time.
+
+## worldColorAt {#worldColorAt}
+
+Sample the 2d sprite's world color at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.worldColorAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.WorldColorAt(time);
+```
+
+```java [Java]
+var result = sprite2d.worldColorAt(time);
+```
+
+```python [Python]
+result = sprite2d.world_color_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.WorldColorAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.world_color_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.world_color_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d sprite's world color at a time.
+
+## worldOpacityAt {#worldOpacityAt}
+
+Sample the 2d sprite's world opacity at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.worldOpacityAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.WorldOpacityAt(time);
+```
+
+```java [Java]
+var result = sprite2d.worldOpacityAt(time);
+```
+
+```python [Python]
+result = sprite2d.world_opacity_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.WorldOpacityAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.world_opacity_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.world_opacity_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d sprite's world opacity at a time.
+
+## worldPositionAt {#worldPositionAt}
+
+Sample the 2d sprite's world position at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.worldPositionAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.WorldPositionAt(time);
+```
+
+```java [Java]
+var result = sprite2d.worldPositionAt(time);
+```
+
+```python [Python]
+result = sprite2d.world_position_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.WorldPositionAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.world_position_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.world_position_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d sprite's world position at a time.
+
+## worldRotationAt {#worldRotationAt}
+
+Sample the 2d sprite's world rotation at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.worldRotationAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.WorldRotationAt(time);
+```
+
+```java [Java]
+var result = sprite2d.worldRotationAt(time);
+```
+
+```python [Python]
+result = sprite2d.world_rotation_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.WorldRotationAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.world_rotation_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.world_rotation_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d sprite's world rotation at a time.
+
+## worldScaleAt {#worldScaleAt}
+
+Sample the 2d sprite's world scale at a time.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.worldScaleAt(time);
+```
+
+```csharp [C#]
+var result = sprite2d.WorldScaleAt(time);
+```
+
+```java [Java]
+var result = sprite2d.worldScaleAt(time);
+```
+
+```python [Python]
+result = sprite2d.world_scale_at(time)
+```
+
+```go [Go]
+result, _, err := sprite2d.WorldScaleAt(ctx, options.Object2dTimeOptions{Time: time})
+```
+
+```rust [Rust]
+let result = sprite2d.world_scale_at(Object2dTimeOptions::new(time))?;
+```
+
+```cpp [C++]
+auto result = sprite2d.world_scale_at(time);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dTimeOptions`)
+
+| Name                                                               | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+
+**Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d sprite's world scale at a time.
+
+## writeOsb {#writeOsb}
+
+Write the 2d sprite as .osb text.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await sprite2d.writeOsb();
+const result = await sprite2d.writeOsb(exportSettings);
+```
+
+```csharp [C#]
+var result = sprite2d.WriteOsb();
+var result = sprite2d.WriteOsb(exportSettings);
+```
+
+```java [Java]
+var result = sprite2d.writeOsb();
+var result = sprite2d.writeOsb(exportSettings);
+```
+
+```python [Python]
+result = sprite2d.write_osb()
+result = sprite2d.write_osb(exportSettings)
+```
+
+```go [Go]
+result, _, err := sprite2d.WriteOsb(ctx, options.Object2dWriteOsbOptions{})
+```
+
+```rust [Rust]
+let result = sprite2d.write_osb(Object2dWriteOsbOptions::default())?;
+```
+
+```cpp [C++]
+auto result = sprite2d.write_osb();
+auto result = sprite2d.write_osb(export_settings);
+```
+
+:::
+
+**Parameters** (the fields of `Object2dWriteOsbOptions`)
+
+| Name                                                                                                    | Type                                                               | Required | Description                      |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                                      | [Object2d](/reference/sdk/models/o#Object2d) \| `null`             |          | The 2D object to write.          |
+
+**Returns** [StringResult](/reference/sdk/models/s#StringResult): Write the 2d sprite as .osb text.
