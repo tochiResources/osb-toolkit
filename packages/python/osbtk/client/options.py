@@ -110,6 +110,8 @@ from osbtk.models.image.shape import Shape
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.orientation.sprite_orientation import SpriteOrientation
 from osbtk.models.orientation.sprite_projection import SpriteProjection
+from osbtk.models.io.sqlite_file_columns import SqliteFileColumns
+from osbtk.models.io.sqlite_migration import SqliteMigration
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
@@ -2173,6 +2175,22 @@ class InjectOsuEventsOptions:
     layers: Optional[List[OsbLayer]] = None
     # Optional writer/export settings.
     exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class IoListEntriesOptions:
+    """A request to list a directory's entries with their stats."""
+    # The directory path.
+    path: str
+    # Whether to include everything below the directory (default `false`).
+    recursive: Optional[bool] = None
+
+@dataclass
+class IoSetModifiedOptions:
+    """A request to set when a file was last modified."""
+    # The file path.
+    path: str
+    # The modification time in milliseconds since the Unix epoch (default: now).
+    modifiedMs: Optional[float] = None
 
 @dataclass
 class IoTransferOptions:
@@ -5063,6 +5081,89 @@ class SpriteWriteOsbOptions:
     """Write one sprite to its `.osb` text form with writer settings."""
     # Optional writer/export settings.
     exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class SqliteBatchOptions:
+    """Several `;`-separated statements without parameters."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+    # The SQL statements.
+    sql: str
+
+@dataclass
+class SqliteHandleOptions:
+    """A request naming an open database."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+
+@dataclass
+class SqliteMigrateOptions:
+    """A request to migrate a database's schema."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+    # The migrations, in any order; those above the database's version and
+    # up to the target run in version order.
+    migrations: List[SqliteMigration]
+    # The version to end at (default: the highest migration version).
+    targetVersion: Optional[int] = None
+
+@dataclass
+class SqliteMountOptions:
+    """A request to mount a database as the `IO` file system."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+    # The column names (each defaults to the configured default column).
+    columns: Optional[SqliteFileColumns] = None
+    # The table that holds the files (default: the configured default table,
+    # `osbtk_files` unless changed; created when missing). ASCII letters,
+    # digits and `_`, not starting with a digit or `sqlite_`.
+    table: Optional[str] = None
+
+@dataclass
+class SqliteOpenOptions:
+    """A request to open a SQLite database."""
+    # Create the file when it is missing (default `true`; ignored when read-only).
+    create: Optional[bool] = None
+    # The database file path, or `:memory:` for a database that lives only in
+    # memory (default: the configured default path, `osbtk.db` unless changed
+    # with `Sqlite.setDefaults`).
+    path: Optional[str] = None
+    # Open the database read-only (default `false`).
+    readonly: Optional[bool] = None
+
+@dataclass
+class SqliteSetDefaultsOptions:
+    """A `Sqlite.setDefaults` request: only the given fields change."""
+    # The file table's column names; only the given ones change.
+    columns: Optional[SqliteFileColumns] = None
+    # The database `Sqlite.open` uses when given no path.
+    path: Optional[str] = None
+    # The file table `Sqlite.mount` uses.
+    table: Optional[str] = None
+    # The schema version stamped on databases `Sqlite.open` creates; `0`
+    # stamps nothing.
+    userVersion: Optional[int] = None
+
+@dataclass
+class SqliteStatementOptions:
+    """One SQL statement and its parameters."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+    # The SQL statement.
+    sql: str
+    # The parameters: an array for `?` placeholders, or an object for named
+    # ones (`:name`, `@name` or `$name`, with or without the prefix). Values
+    # are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as
+    # `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+    params: Optional[Any] = None
+
+@dataclass
+class SqliteUserVersionOptions:
+    """A request to set a database's schema version."""
+    # The database handle from `Sqlite.open`.
+    handle: int
+    # The schema version (`PRAGMA user_version`).
+    version: int
 
 @dataclass
 class StartLoopGroupOptions:

@@ -7,32 +7,175 @@ outline: [2]
 
 A library class: its methods are called on the class itself.
 
-| Method                                  | Summary                                                                                                                                                    |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [copy](#copy)                           | Copy a file from one path to another.                                                                                                                      |
-| [createDirAll](#createDirAll)           | Create a directory and any missing parents.                                                                                                                |
-| [environment](#environment)             | Detect the host environment the filesystem bridge is running in.                                                                                           |
-| [exists](#exists)                       | Whether a path exists.                                                                                                                                     |
-| [exportOsb](#exportOsb)                 | Re-export .osb storyboard text using the requested writer settings.                                                                                        |
-| [exportOsu](#exportOsu)                 | Serialize a beatmap model back to .osu text.                                                                                                               |
-| [exportOsz](#exportOsz)                 | Pack the listed files into an .osz archive and return its manifest.                                                                                        |
-| [exportStoryboard](#exportStoryboard)   | Export a storyboard model to .osb text using the requested writer settings.                                                                                |
-| [fileSize](#fileSize)                   | Return the size of a file in bytes.                                                                                                                        |
-| [importOsb](#importOsb)                 | Read a .osb storyboard file and parse it into the typed storyboard model.                                                                                  |
-| [importOsu](#importOsu)                 | Read a .osu beatmap file and parse it into the typed beatmap model.                                                                                        |
-| [importOsz](#importOsz)                 | Extract an .osz archive into a directory and return its manifest.                                                                                          |
-| [injectOsuEvents](#injectOsuEvents)     | Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections. |
-| [installGlobalHost](#installGlobalHost) | Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.                                   |
-| [isDir](#isDir)                         | Whether a path is a directory.                                                                                                                             |
-| [isFile](#isFile)                       | Whether a path is a regular file.                                                                                                                          |
-| [list](#list)                           | List a directory's entry names, sorted.                                                                                                                    |
-| [read](#read)                           | Read a file into a byte array.                                                                                                                             |
-| [readString](#readString)               | Read a file into a UTF-8 string.                                                                                                                           |
-| [removeDirAll](#removeDirAll)           | Remove a directory and everything inside it.                                                                                                               |
-| [removeFile](#removeFile)               | Remove a file.                                                                                                                                             |
-| [rename](#rename)                       | Rename or move a file from one path to another.                                                                                                            |
-| [write](#write)                         | Write bytes to a file and return whether the content was written, the written content and resolved path.                                                   |
-| [writeString](#writeString)             | Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.                                          |
+| Method                                  | Summary                                                                                                                                                                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [absolute](#absolute)                   | Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.                        |
+| [append](#append)                       | Append bytes to a file, creating it when missing.                                                                                                                                                                 |
+| [appendString](#appendString)           | Append UTF-8 text to a file, creating it when missing.                                                                                                                                                            |
+| [copy](#copy)                           | Copy a file from one path to another.                                                                                                                                                                             |
+| [createDirAll](#createDirAll)           | Create a directory and any missing parents.                                                                                                                                                                       |
+| [environment](#environment)             | Detect the host environment the filesystem bridge is running in.                                                                                                                                                  |
+| [exists](#exists)                       | Whether a path exists.                                                                                                                                                                                            |
+| [exportOsb](#exportOsb)                 | Re-export .osb storyboard text using the requested writer settings.                                                                                                                                               |
+| [exportOsu](#exportOsu)                 | Serialize a beatmap model back to .osu text.                                                                                                                                                                      |
+| [exportOsz](#exportOsz)                 | Pack the listed files into an .osz archive and return its manifest.                                                                                                                                               |
+| [exportStoryboard](#exportStoryboard)   | Export a storyboard model to .osb text using the requested writer settings.                                                                                                                                       |
+| [fileSize](#fileSize)                   | Return the size of a file in bytes.                                                                                                                                                                               |
+| [importOsb](#importOsb)                 | Read a .osb storyboard file and parse it into the typed storyboard model.                                                                                                                                         |
+| [importOsu](#importOsu)                 | Read a .osu beatmap file and parse it into the typed beatmap model.                                                                                                                                               |
+| [importOsz](#importOsz)                 | Extract an .osz archive into a directory and return its manifest.                                                                                                                                                 |
+| [injectOsuEvents](#injectOsuEvents)     | Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.                                                        |
+| [installGlobalHost](#installGlobalHost) | Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.                                                                                          |
+| [isDir](#isDir)                         | Whether a path is a directory.                                                                                                                                                                                    |
+| [isFile](#isFile)                       | Whether a path is a regular file.                                                                                                                                                                                 |
+| [list](#list)                           | List a directory's entry names, sorted.                                                                                                                                                                           |
+| [listEntries](#listEntries)             | List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.                                                                                                               |
+| [modifiedTime](#modifiedTime)           | Return when a file or directory was last modified, in milliseconds since the Unix epoch.                                                                                                                          |
+| [read](#read)                           | Read a file into a byte array.                                                                                                                                                                                    |
+| [readString](#readString)               | Read a file into a UTF-8 string.                                                                                                                                                                                  |
+| [removeDir](#removeDir)                 | Remove an empty directory.                                                                                                                                                                                        |
+| [removeDirAll](#removeDirAll)           | Remove a directory and everything inside it.                                                                                                                                                                      |
+| [removeFile](#removeFile)               | Remove a file.                                                                                                                                                                                                    |
+| [rename](#rename)                       | Rename or move a file from one path to another.                                                                                                                                                                   |
+| [setModifiedTime](#setModifiedTime)     | Set when a file was last modified, in milliseconds since the Unix epoch (default: now).                                                                                                                           |
+| [stat](#stat)                           | Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. |
+| [touch](#touch)                         | Create a file when it is missing, then set its modification time to now.                                                                                                                                          |
+| [write](#write)                         | Write bytes to a file and return whether the content was written, the written content and resolved path.                                                                                                          |
+| [writeString](#writeString)             | Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.                                                                                                 |
+
+## absolute {#absolute}
+
+Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.absolute(path);
+```
+
+```csharp [C#]
+var result = IO.Absolute(path);
+```
+
+```java [Java]
+var result = IO.absolute(path);
+```
+
+```python [Python]
+result = IO.absolute(path)
+```
+
+```go [Go]
+result, _, err := client.IO.Absolute(ctx, options.PathOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::absolute(PathOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::absolute(path);
+```
+
+:::
+
+**Parameters** (the fields of `PathOptions`)
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+**Returns** [StringResult](/reference/sdk/models/s#StringResult): The absolute path
+
+## append {#append}
+
+Append bytes to a file, creating it when missing.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.append(path, content);
+```
+
+```csharp [C#]
+var result = IO.Append(path, content);
+```
+
+```java [Java]
+var result = IO.append(path, content);
+```
+
+```python [Python]
+result = IO.append(path, content)
+```
+
+```go [Go]
+result, _, err := client.IO.Append(ctx, options.IoWriteOptions{Content: content, Path: path})
+```
+
+```rust [Rust]
+let result = IO::append(IoWriteOptions::new(content, path))?;
+```
+
+```cpp [C++]
+auto result = IO::append(path, content);
+```
+
+:::
+
+**Parameters** (the fields of `IoWriteOptions`)
+
+| Name                                                                 | Type        | Required | Description                |
+| -------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The bytes were appended
+
+## appendString {#appendString}
+
+Append UTF-8 text to a file, creating it when missing.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.appendString(path, content);
+```
+
+```csharp [C#]
+var result = IO.AppendString(path, content);
+```
+
+```java [Java]
+var result = IO.appendString(path, content);
+```
+
+```python [Python]
+result = IO.append_string(path, content)
+```
+
+```go [Go]
+result, _, err := client.IO.AppendString(ctx, options.IoWriteTextOptions{Content: content, Path: path})
+```
+
+```rust [Rust]
+let result = IO::append_string(IoWriteTextOptions::new(content, path))?;
+```
+
+```cpp [C++]
+auto result = IO::append_string(path, content);
+```
+
+:::
+
+**Parameters** (the fields of `IoWriteTextOptions`)
+
+| Name                                                                 | Type     | Required | Description                |
+| -------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The text was appended
 
 ## copy {#copy}
 
@@ -798,6 +941,100 @@ auto result = IO::list(path);
 
 **Returns** [IoListResult](/reference/sdk/models/i#IoListResult): The sorted directory entry names
 
+## listEntries {#listEntries}
+
+List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.listEntries(path);
+const result = await IO.listEntries(path, options);
+```
+
+```csharp [C#]
+var result = IO.ListEntries(path);
+var result = IO.ListEntries(path, options);
+```
+
+```java [Java]
+var result = IO.listEntries(path);
+var result = IO.listEntries(path, options);
+```
+
+```python [Python]
+result = IO.list_entries(path)
+result = IO.list_entries(path, options)
+```
+
+```go [Go]
+result, _, err := client.IO.ListEntries(ctx, options.IoListEntriesOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::list_entries(IoListEntriesOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::list_entries(path);
+auto result = IO::list_entries(path, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoListEntriesOptions`)
+
+| Name                                                                     | Type                | Required | Description                                                          |
+| ------------------------------------------------------------------------ | ------------------- | -------- | -------------------------------------------------------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
+| `recursive` (TypeScript, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
+
+**Returns** [IoListEntriesResult](/reference/sdk/models/i#IoListEntriesResult): The directory entries with their stats
+
+## modifiedTime {#modifiedTime}
+
+Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.modifiedTime(path);
+```
+
+```csharp [C#]
+var result = IO.ModifiedTime(path);
+```
+
+```java [Java]
+var result = IO.modifiedTime(path);
+```
+
+```python [Python]
+result = IO.modified_time(path)
+```
+
+```go [Go]
+result, _, err := client.IO.ModifiedTime(ctx, options.PathOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::modified_time(PathOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::modified_time(path);
+```
+
+:::
+
+**Parameters** (the fields of `PathOptions`)
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+**Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The modification time in milliseconds since the Unix epoch
+
 ## read {#read}
 
 Read a file into a byte array.
@@ -885,6 +1122,50 @@ auto result = IO::read_string(path);
 | `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The file's UTF-8 text
+
+## removeDir {#removeDir}
+
+Remove an empty directory.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.removeDir(path);
+```
+
+```csharp [C#]
+var result = IO.RemoveDir(path);
+```
+
+```java [Java]
+var result = IO.removeDir(path);
+```
+
+```python [Python]
+result = IO.remove_dir(path)
+```
+
+```go [Go]
+result, _, err := client.IO.RemoveDir(ctx, options.PathOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::remove_dir(PathOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::remove_dir(path);
+```
+
+:::
+
+**Parameters** (the fields of `PathOptions`)
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
 
 ## removeDirAll {#removeDirAll}
 
@@ -1018,6 +1299,144 @@ auto result = IO::rename(from, to);
 | `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
+
+## setModifiedTime {#setModifiedTime}
+
+Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.setModifiedTime(path);
+const result = await IO.setModifiedTime(path, options);
+```
+
+```csharp [C#]
+var result = IO.SetModifiedTime(path);
+var result = IO.SetModifiedTime(path, options);
+```
+
+```java [Java]
+var result = IO.setModifiedTime(path);
+var result = IO.setModifiedTime(path, options);
+```
+
+```python [Python]
+result = IO.set_modified_time(path)
+result = IO.set_modified_time(path, options)
+```
+
+```go [Go]
+result, _, err := client.IO.SetModifiedTime(ctx, options.IoSetModifiedOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::set_modified_time(IoSetModifiedOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::set_modified_time(path);
+auto result = IO::set_modified_time(path, options);
+```
+
+:::
+
+**Parameters** (the fields of `IoSetModifiedOptions`)
+
+| Name                                                                                        | Type               | Required | Description                                                                |
+| ------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `modifiedMs` (TypeScript, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The modification time was set
+
+## stat {#stat}
+
+Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.stat(path);
+```
+
+```csharp [C#]
+var result = IO.Stat(path);
+```
+
+```java [Java]
+var result = IO.stat(path);
+```
+
+```python [Python]
+result = IO.stat(path)
+```
+
+```go [Go]
+result, _, err := client.IO.Stat(ctx, options.PathOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::stat(PathOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::stat(path);
+```
+
+:::
+
+**Parameters** (the fields of `PathOptions`)
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+**Returns** [IoStat](/reference/sdk/models/i#IoStat): The path stat
+
+## touch {#touch}
+
+Create a file when it is missing, then set its modification time to now.
+
+::: code-group
+
+```ts [TypeScript]
+const result = await IO.touch(path);
+```
+
+```csharp [C#]
+var result = IO.Touch(path);
+```
+
+```java [Java]
+var result = IO.touch(path);
+```
+
+```python [Python]
+result = IO.touch(path)
+```
+
+```go [Go]
+result, _, err := client.IO.Touch(ctx, options.PathOptions{Path: path})
+```
+
+```rust [Rust]
+let result = IO::touch(PathOptions::new(path))?;
+```
+
+```cpp [C++]
+auto result = IO::touch(path);
+```
+
+:::
+
+**Parameters** (the fields of `PathOptions`)
+
+| Name                                                           | Type     | Required | Description          |
+| -------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+
+**Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was touched
 
 ## write {#write}
 

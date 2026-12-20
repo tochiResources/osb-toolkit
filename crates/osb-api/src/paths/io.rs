@@ -429,3 +429,111 @@ pub(crate) fn io_remove_file() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn io_remove_dir_all() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.stat",
+    tag = "IO",
+    operation_id = "IO.stat",
+    description = "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The path stat", body = IoStat))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_stat() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.modifiedTime",
+    tag = "IO",
+    operation_id = "IO.modifiedTime",
+    description = "Return when a file or directory was last modified, in milliseconds since the Unix epoch.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The modification time in milliseconds since the Unix epoch", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_modified_time() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.setModifiedTime",
+    tag = "IO",
+    operation_id = "IO.setModifiedTime",
+    description = "Set when a file was last modified, in milliseconds since the Unix epoch (default: now).",
+    request_body = IoSetModifiedRequest,
+    responses((status = 200, description = "The modification time was set", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_set_modified_time() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.touch",
+    tag = "IO",
+    operation_id = "IO.touch",
+    description = "Create a file when it is missing, then set its modification time to now.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The file was touched", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_touch() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.listEntries",
+    tag = "IO",
+    operation_id = "IO.listEntries",
+    description = "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.",
+    request_body = IoListEntriesRequest,
+    responses((status = 200, description = "The directory entries with their stats", body = IoListEntriesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_list_entries() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.append",
+    tag = "IO",
+    operation_id = "IO.append",
+    description = "Append bytes to a file, creating it when missing.",
+    request_body = IoWriteRequest,
+    responses((status = 200, description = "The bytes were appended", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_append() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.appendString",
+    tag = "IO",
+    operation_id = "IO.appendString",
+    description = "Append UTF-8 text to a file, creating it when missing.",
+    request_body = IoWriteTextRequest,
+    responses((status = 200, description = "The text was appended", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_append_string() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.removeDir",
+    tag = "IO",
+    operation_id = "IO.removeDir",
+    description = "Remove an empty directory.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The directory was removed", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_remove_dir() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.absolute",
+    tag = "IO",
+    operation_id = "IO.absolute",
+    description = "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The absolute path", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_absolute() {}

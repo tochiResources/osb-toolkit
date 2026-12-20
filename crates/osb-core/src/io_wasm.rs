@@ -176,6 +176,46 @@ pub fn list(path: impl AsRef<Path>) -> Result<Vec<String>> {
         .collect())
 }
 
+/// The type, size and timestamps of a path.
+pub fn stat(path: impl AsRef<Path>) -> Result<crate::io::Stat> {
+    crate::io::stat(path).map_err(Error::IO)
+}
+
+/// When a path was last modified, in milliseconds since the Unix epoch.
+pub fn modified_ms(path: impl AsRef<Path>) -> Result<f64> {
+    crate::io::modified_ms(path).map_err(Error::IO)
+}
+
+/// Set when a file was last modified, in milliseconds since the Unix epoch.
+pub fn set_modified_ms(path: impl AsRef<Path>, ms: f64) -> Result<()> {
+    crate::io::set_modified_ms(path, ms).map_err(Error::IO)
+}
+
+/// Create a file when it is missing and set its modification time to now.
+pub fn touch(path: impl AsRef<Path>) -> Result<()> {
+    crate::io::touch(path).map_err(Error::IO)
+}
+
+/// A directory's entries with their stats, sorted by path; optionally recursive.
+pub fn list_entries(path: impl AsRef<Path>, recursive: bool) -> Result<Vec<crate::io::StatEntry>> {
+    crate::io::list_entries(path, recursive).map_err(Error::IO)
+}
+
+/// Append bytes to a file, creating it when missing.
+pub fn append(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
+    crate::io::append(path, bytes).map_err(Error::IO)
+}
+
+/// Remove an empty directory.
+pub fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
+    crate::io::remove_dir(path).map_err(Error::IO)
+}
+
+/// An absolute, normalized form of a path.
+pub fn absolute(path: impl AsRef<Path>) -> Result<String> {
+    crate::io::absolute(path).map_err(Error::IO)
+}
+
 /// Create a directory and any missing parents.
 pub fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
     crate::io::create_dir_all(path).map_err(Error::IO)
@@ -236,6 +276,7 @@ pub use js_host::install_from_global;
 #[cfg(target_arch = "wasm32")]
 mod js_host {
     use super::{environment, install, Environment, Host};
+    use crate::io::{basic_stat, Stat};
     use js_sys::{Array, Function, Reflect, Uint8Array};
     use std::rc::Rc;
     use wasm_bindgen::{JsCast, JsValue};
@@ -246,6 +287,12 @@ mod js_host {
     }
 
     impl JsHost {
+        fn has(&self, name: &str) -> bool {
+            Reflect::get(&self.object, &JsValue::from_str(name))
+                .map(|value| value.is_function())
+                .unwrap_or(false)
+        }
+
         fn invoke(&self, name: &str, args: &[JsValue]) -> std::result::Result<JsValue, String> {
             let function = Reflect::get(&self.object, &JsValue::from_str(name))
                 .ok()
@@ -338,6 +385,41 @@ mod js_host {
 
         fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String> {
             self.invoke("rename", &[JsValue::from_str(from), JsValue::from_str(to)])?;
+            Ok(())
+        }
+
+        /// `stat(path)` returns `{ isFile, isDir, isSymlink?, size, mtimeMs?,
+        /// birthtimeMs?, atimeMs?, readonly? }`; a host without it reports no times.
+        fn stat(&self, path: &str) -> std::result::Result<Stat, String> {
+            if !self.has("stat") {
+                return basic_stat(self, path);
+            }
+            let value = self.invoke("stat", &[JsValue::from_str(path)])?;
+            let field = |name: &str| Reflect::get(&value, &JsValue::from_str(name)).ok();
+            let flag = |name: &str| field(name).map(|v| v.is_truthy()).unwrap_or(false);
+            let time = |name: &str| field(name).and_then(|v| v.as_f64());
+            Ok(Stat {
+                is_file: flag("isFile"),
+                is_dir: flag("isDir"),
+                is_symlink: flag("isSymlink"),
+                size: time("size").unwrap_or(0.0) as u64,
+                modified_ms: time("mtimeMs"),
+                created_ms: time("birthtimeMs"),
+                accessed_ms: time("atimeMs"),
+                readonly: flag("readonly"),
+            })
+        }
+
+        fn set_modified(&self, path: &str, ms: f64) -> std::result::Result<(), String> {
+            if !self.has("setModified") {
+                return Err(format!(
+                    "this filesystem host cannot set modification times: {path}"
+                ));
+            }
+            self.invoke(
+                "setModified",
+                &[JsValue::from_str(path), JsValue::from_f64(ms)],
+            )?;
             Ok(())
         }
     }

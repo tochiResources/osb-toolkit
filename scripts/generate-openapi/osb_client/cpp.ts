@@ -39,6 +39,7 @@ const cppOsbClientTags = [
   'Curve',
   'Parsing',
   'IO',
+  'Sqlite',
   'Keyframe',
   'Timeline',
   'Color',

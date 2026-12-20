@@ -52,6 +52,36 @@ function createNodeHost(): IOFileHost {
     rename: (from, to) => {
       fs.renameSync(from, to);
     },
+    stat: path => {
+      const stats = fs.statSync(path);
+      let isSymlink = false;
+      try {
+        isSymlink = fs.lstatSync(path).isSymbolicLink();
+      } catch {
+        // stat succeeded, so only a race removes the link here
+      }
+      let readonly = false;
+      try {
+        fs.accessSync(path, fs.constants.W_OK);
+      } catch {
+        readonly = true;
+      }
+      return {
+        isFile: stats.isFile(),
+        isDir: stats.isDirectory(),
+        isSymlink,
+        size: stats.isDirectory() ? 0 : stats.size,
+        mtimeMs: stats.mtimeMs,
+        // A zero birth time means the file system does not record one.
+        birthtimeMs: stats.birthtimeMs > 0 ? stats.birthtimeMs : undefined,
+        atimeMs: stats.atimeMs,
+        readonly,
+      };
+    },
+    setModified: (path, modifiedMs) => {
+      const stats = fs.statSync(path);
+      fs.utimesSync(path, stats.atime, new Date(modifiedMs));
+    },
   };
   return host;
 }

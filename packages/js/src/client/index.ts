@@ -38,6 +38,7 @@ import {
   Project,
   Render,
   Scriptgen,
+  Sqlite,
   Subdivision,
   Text,
   Timeline,
@@ -53,6 +54,7 @@ import { Helpers } from './helpers';
 // configurable and disposable; the `interceptor` remains the only transport
 // seam.
 export {
+  Sqlite,
   Beatmap,
   Camera2d,
   Camera3d,
@@ -186,6 +188,8 @@ export interface Client {
   text: typeof Text;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
   io: typeof IO;
+  /** SQLite databases: SQL statements, and mounting one as the `io` file system. */
+  sqlite: typeof Sqlite;
   /** After Effects projects: `.aep`/`.aepx` files and live extraction rows. */
   afterEffects: typeof AfterEffects;
   /** Storyboard -> composition import plans and AE project baking. */
@@ -253,6 +257,7 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     procedural: Procedural,
     text: Text,
     io: IO,
+    sqlite: Sqlite,
     afterEffects: AfterEffects,
     importPlan: ImportPlan,
     assets: Assets,

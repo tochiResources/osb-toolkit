@@ -52,8 +52,9 @@ use crate::helper::{
 use crate::image::*;
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::io::{
-    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
-    IoWriteTextRequest, IoWriteTextResult,
+    IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult, IoSetModifiedRequest,
+    IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult, IoWriteTextRequest,
+    IoWriteTextResult,
 };
 use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
@@ -143,6 +144,12 @@ use crate::scene_ops::{
     Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
     TimeRangeResult,
 };
+use crate::sqlite::{
+    SqliteBatchRequest, SqliteDefaults, SqliteExecuteResult, SqliteHandleRequest,
+    SqliteHandleResult, SqliteMigrateRequest, SqliteMigrateResult, SqliteMountRequest,
+    SqliteOpenRequest, SqliteQueryResult, SqliteSetDefaultsRequest, SqliteStatementRequest,
+    SqliteUserVersionRequest,
+};
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard, StoryboardCommand};
 use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
 use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
@@ -172,6 +179,8 @@ mod project;
 pub(crate) use project::*;
 mod io;
 pub(crate) use io::*;
+mod sqlite;
+pub(crate) use sqlite::*;
 mod interop;
 pub(crate) use interop::*;
 mod image;

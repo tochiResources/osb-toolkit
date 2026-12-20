@@ -839,6 +839,7 @@ dependencies = [
  "osb-project",
  "osb-runtime",
  "osb-scriptgen",
+ "osb-sqlite",
  "serde",
  "serde_json",
 ]
@@ -895,6 +896,16 @@ dependencies = [
  "serde_json",
  "serde_with",
  "thiserror",
+]
+
+[[package]]
+name = "osb-sqlite"
+version = "0.16.2"
+dependencies = [
+ "libsqlite3-sys",
+ "osb-core",
+ "rusqlite",
+ "serde_json",
 ]
 
 [[package]]
@@ -1240,7 +1251,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "96a699020b511fe064f00451f05c8730f19da4d06a1c979e601737569e8ab468"
 dependencies = [
  "cc",
+ "js-sys",
  "rsqlite-vfs",
+ "wasm-bindgen",
 ]
 
 [[package]]

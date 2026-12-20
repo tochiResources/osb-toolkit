@@ -44,6 +44,22 @@ struct InjectOsuEventsOptions {
     Storyboard storyboard = {};
 };
 
+/// A request to list a directory's entries with their stats.
+struct IoListEntriesOptions {
+    /// The directory path.
+    std::string path = "";
+    /// Whether to include everything below the directory (default `false`).
+    std::optional<bool> recursive;
+};
+
+/// A request to set when a file was last modified.
+struct IoSetModifiedOptions {
+    /// The modification time in milliseconds since the Unix epoch (default: now).
+    std::optional<double> modified_ms;
+    /// The file path.
+    std::string path = "";
+};
+
 /// A request to copy or rename a path.
 struct IoTransferOptions {
     /// The source path.
@@ -88,6 +104,80 @@ struct OszImportOptions {
 struct PathOptions {
     /// The input file path.
     std::string path = "";
+};
+
+/// Several `;`-separated statements without parameters.
+struct SqliteBatchOptions {
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+    /// The SQL statements.
+    std::string sql = "";
+};
+
+/// A request naming an open database.
+struct SqliteHandleOptions {
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+};
+
+/// A request to migrate a database's schema.
+struct SqliteMigrateOptions {
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+    /// The migrations, in any order; those above the database's version and up to the target run in version order.
+    std::vector<SqliteMigration> migrations = {};
+    /// The version to end at (default: the highest migration version).
+    std::optional<int> target_version;
+};
+
+/// A request to mount a database as the `IO` file system.
+struct SqliteMountOptions {
+    /// The column names (each defaults to the configured default column).
+    std::optional<SqliteFileColumns> columns;
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+    /// The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`.
+    std::optional<std::string> table;
+};
+
+/// A request to open a SQLite database.
+struct SqliteOpenOptions {
+    /// Create the file when it is missing (default `true`; ignored when read-only).
+    std::optional<bool> create;
+    /// The database file path, or `:memory:` for a database that lives only in memory (default: the configured default path, `osbtk.db` unless changed with `Sqlite.setDefaults`).
+    std::optional<std::string> path;
+    /// Open the database read-only (default `false`).
+    std::optional<bool> readonly;
+};
+
+/// A `Sqlite.setDefaults` request: only the given fields change.
+struct SqliteSetDefaultsOptions {
+    /// The file table's column names; only the given ones change.
+    std::optional<SqliteFileColumns> columns;
+    /// The database `Sqlite.open` uses when given no path.
+    std::optional<std::string> path;
+    /// The file table `Sqlite.mount` uses.
+    std::optional<std::string> table;
+    /// The schema version stamped on databases `Sqlite.open` creates; `0` stamps nothing.
+    std::optional<int> user_version;
+};
+
+/// One SQL statement and its parameters.
+struct SqliteStatementOptions {
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+    /// The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+    std::optional<std::string> params;
+    /// The SQL statement.
+    std::string sql = "";
+};
+
+/// A request to set a database's schema version.
+struct SqliteUserVersionOptions {
+    /// The database handle from `Sqlite.open`.
+    int handle = 0;
+    /// The schema version (`PRAGMA user_version`).
+    int version = 0;
 };
 
 } // namespace osbtk::osb_client

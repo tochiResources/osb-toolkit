@@ -53,6 +53,7 @@ from osbtk.client import (
     Project,
     Render,
     Scriptgen,
+    Sqlite,
     StoryboardField,
     Sample,
     Sprite,
@@ -112,6 +113,7 @@ class _Client:
     diagnostics = Diagnostics
     easing = Easing
     io = IO
+    sqlite = Sqlite
     keyframe = Keyframe
     optimize = Optimize
     orientation = Orientation

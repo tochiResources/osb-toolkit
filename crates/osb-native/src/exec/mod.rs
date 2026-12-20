@@ -11,7 +11,8 @@ use osb_api::{
     DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
     ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
     ExtractFramesRequest, FftResult, FitRequest, FitResult, HitObjectsResult, ImageProcessRequest,
-    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoEntry, IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult,
+    IoSetModifiedRequest, IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult,
     IoWriteTextRequest, IoWriteTextResult, LineIntersectRequest, OptimizeOptions,
     OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
     OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult, OszExportRequest,
@@ -231,6 +232,31 @@ pub fn exec(request: &str) -> String {
         "IO.rename" => io_rename_op(&value),
         "IO.removeFile" => io_remove_file_op(&value),
         "IO.removeDirAll" => io_remove_dir_all_op(&value),
+        "IO.stat" => io_stat_op(&value),
+        "IO.modifiedTime" => io_modified_time_op(&value),
+        "IO.setModifiedTime" => io_set_modified_time_op(&value),
+        "IO.touch" => io_touch_op(&value),
+        "IO.listEntries" => io_list_entries_op(&value),
+        "IO.append" => io_append_op(&value),
+        "IO.appendString" => io_append_string_op(&value),
+        "IO.removeDir" => io_remove_dir_op(&value),
+        "IO.absolute" => io_absolute_op(&value),
+        "Sqlite.version" => sqlite_version_op(),
+        "Sqlite.open" => sqlite_open_op(&value),
+        "Sqlite.execute" => sqlite_execute_op(&value),
+        "Sqlite.executeBatch" => sqlite_execute_batch_op(&value),
+        "Sqlite.query" => sqlite_query_op(&value),
+        "Sqlite.save" => sqlite_save_op(&value),
+        "Sqlite.close" => sqlite_close_op(&value),
+        "Sqlite.serialize" => sqlite_serialize_op(&value),
+        "Sqlite.migrate" => sqlite_migrate_op(&value),
+        "Sqlite.mount" => sqlite_mount_op(&value),
+        "Sqlite.unmount" => sqlite_unmount_op(),
+        "Sqlite.defaults" => sqlite_defaults_op(),
+        "Sqlite.setDefaults" => sqlite_set_defaults_op(&value),
+        "Sqlite.resetDefaults" => sqlite_reset_defaults_op(),
+        "Sqlite.userVersion" => sqlite_user_version_op(&value),
+        "Sqlite.setUserVersion" => sqlite_set_user_version_op(&value),
         "Easing.applyEasing" => crate::json::apply_easing(&value),
         "Easing.easingValue" => easing_value(&value),
         op if is_math_op(op) => crate::math_ops::math_op(op, &value),
@@ -527,6 +553,8 @@ mod parsing;
 use parsing::*;
 mod io;
 use io::*;
+mod sqlite;
+use sqlite::*;
 mod curve;
 pub(crate) use curve::*;
 mod diagnostics;

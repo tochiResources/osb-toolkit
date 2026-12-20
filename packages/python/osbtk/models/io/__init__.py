@@ -5,6 +5,11 @@ from importlib import import_module
 
 _EXPORTS = {
     "ExportSettings": "export_settings",
+    "IoEntry": "io_entry",
+    "IoStat": "io_stat",
+    "SqliteDefaults": "sqlite_defaults",
+    "SqliteFileColumns": "sqlite_file_columns",
+    "SqliteMigration": "sqlite_migration",
 }
 
 

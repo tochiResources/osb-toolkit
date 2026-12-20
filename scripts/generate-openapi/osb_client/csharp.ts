@@ -336,7 +336,10 @@ export function csharpParameterName(name: string): string {
 /** The openapi-generator C# constructor parameter name for a wire property. */
 function csharpCtorParameter(name: string): string {
   const camel = name.charAt(0).toLowerCase() + name.slice(1);
-  return ['object', 'version', 'parameter', 'base'].includes(camel) ? `var${pascal(camel)}` : camel;
+  // openapi-generator prefixes C# keywords and a few of its own reserved names.
+  return csharpKeywords.has(camel) || ['version', 'parameter'].includes(camel)
+    ? `var${pascal(camel)}`
+    : camel;
 }
 
 /** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */

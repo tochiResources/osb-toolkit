@@ -2857,6 +2857,32 @@ func NewInjectOsuEventsOptions(osu string, storyboard osb.Storyboard) InjectOsuE
 	return InjectOsuEventsOptions{Osu: osu, Storyboard: storyboard}
 }
 
+// A request to list a directory's entries with their stats.
+type IoListEntriesOptions struct {
+	// The directory path.
+	Path string
+	// Whether to include everything below the directory (default `false`).
+	Recursive *bool
+}
+
+// NewIoListEntriesOptions creates IoListEntriesOptions with its required fields populated.
+func NewIoListEntriesOptions(path string) IoListEntriesOptions {
+	return IoListEntriesOptions{Path: path}
+}
+
+// A request to set when a file was last modified.
+type IoSetModifiedOptions struct {
+	// The modification time in milliseconds since the Unix epoch (default: now).
+	ModifiedMs *float64
+	// The file path.
+	Path string
+}
+
+// NewIoSetModifiedOptions creates IoSetModifiedOptions with its required fields populated.
+func NewIoSetModifiedOptions(path string) IoSetModifiedOptions {
+	return IoSetModifiedOptions{Path: path}
+}
+
 // A request to copy or rename a path.
 type IoTransferOptions struct {
 	// The source path.
@@ -6605,6 +6631,119 @@ func NewSpriteTimeOptions(time float64) SpriteTimeOptions {
 type SpriteWriteOsbOptions struct {
 	// Optional writer/export settings.
 	ExportSettings *osb.ExportSettings
+}
+
+// Several `;`-separated statements without parameters.
+type SqliteBatchOptions struct {
+	// The database handle from `Sqlite.open`.
+	Handle int32
+	// The SQL statements.
+	Sql string
+}
+
+// NewSqliteBatchOptions creates SqliteBatchOptions with its required fields populated.
+func NewSqliteBatchOptions(handle int32, sql string) SqliteBatchOptions {
+	return SqliteBatchOptions{Handle: handle, Sql: sql}
+}
+
+// A request naming an open database.
+type SqliteHandleOptions struct {
+	// The database handle from `Sqlite.open`.
+	Handle int32
+}
+
+// NewSqliteHandleOptions creates SqliteHandleOptions with its required fields populated.
+func NewSqliteHandleOptions(handle int32) SqliteHandleOptions {
+	return SqliteHandleOptions{Handle: handle}
+}
+
+// A request to migrate a database's schema.
+type SqliteMigrateOptions struct {
+	// The database handle from `Sqlite.open`.
+	Handle int32
+	// The migrations, in any order; those above the database's version and
+	// up to the target run in version order.
+	Migrations []osb.SqliteMigration
+	// The version to end at (default: the highest migration version).
+	TargetVersion *int64
+}
+
+// NewSqliteMigrateOptions creates SqliteMigrateOptions with its required fields populated.
+func NewSqliteMigrateOptions(handle int32, migrations []osb.SqliteMigration) SqliteMigrateOptions {
+	return SqliteMigrateOptions{Handle: handle, Migrations: migrations}
+}
+
+// A request to mount a database as the `IO` file system.
+type SqliteMountOptions struct {
+	// The column names (each defaults to the configured default column).
+	Columns *osb.SqliteFileColumns
+	// The database handle from `Sqlite.open`.
+	Handle int32
+	// The table that holds the files (default: the configured default table,
+	// `osbtk_files` unless changed; created when missing). ASCII letters,
+	// digits and `_`, not starting with a digit or `sqlite_`.
+	Table *string
+}
+
+// NewSqliteMountOptions creates SqliteMountOptions with its required fields populated.
+func NewSqliteMountOptions(handle int32) SqliteMountOptions {
+	return SqliteMountOptions{Handle: handle}
+}
+
+// A request to open a SQLite database.
+type SqliteOpenOptions struct {
+	// Create the file when it is missing (default `true`; ignored when read-only).
+	Create *bool
+	// The database file path, or `:memory:` for a database that lives only in
+	// memory (default: the configured default path, `osbtk.db` unless changed
+	// with `Sqlite.setDefaults`).
+	Path *string
+	// Open the database read-only (default `false`).
+	Readonly *bool
+}
+
+// A `Sqlite.setDefaults` request: only the given fields change.
+type SqliteSetDefaultsOptions struct {
+	// The file table's column names; only the given ones change.
+	Columns *osb.SqliteFileColumns
+	// The database `Sqlite.open` uses when given no path.
+	Path *string
+	// The file table `Sqlite.mount` uses.
+	Table *string
+	// The schema version stamped on databases `Sqlite.open` creates; `0`
+	// stamps nothing.
+	UserVersion *int64
+}
+
+// One SQL statement and its parameters.
+type SqliteStatementOptions struct {
+	// The database handle from `Sqlite.open`.
+	Handle int32
+	// The parameters: an array for `?` placeholders, or an object for named
+	// ones (`:name`, `@name` or `$name`, with or without the prefix). Values
+	// are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as
+	// `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+	Params interface{}
+	// The SQL statement.
+	Sql string
+}
+
+// NewSqliteStatementOptions creates SqliteStatementOptions with its required fields populated.
+func NewSqliteStatementOptions(handle int32, sql string) SqliteStatementOptions {
+	return SqliteStatementOptions{Handle: handle, Sql: sql}
+}
+
+// A request to set a database's schema version.
+type SqliteUserVersionOptions struct {
+	// The database handle from `Sqlite.open`.
+	Handle int32
+	// The schema version (`PRAGMA user_version`).
+	Version int64
+}
+
+// NewSqliteUserVersionOptions creates SqliteUserVersionOptions with its required fields populated.
+func NewSqliteUserVersionOptions(handle int32, version int64) SqliteUserVersionOptions {
+	return SqliteUserVersionOptions{Handle: handle, Version: version}
 }
 
 // Start a loop group.

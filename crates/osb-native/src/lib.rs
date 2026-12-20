@@ -29,8 +29,8 @@ mod world_ops;
 
 pub use exec::exec;
 pub use ffi::{
-    osbtk_exec, osbtk_runtime_exec, osbtk_runtime_free, osbtk_runtime_new,
-    osbtk_string_free, osbtk_version,
+    osbtk_exec, osbtk_runtime_exec, osbtk_runtime_free, osbtk_runtime_new, osbtk_string_free,
+    osbtk_version,
 };
 pub use osb_api::{openapi, openapi_json};
 pub use runtime::{runtime_exec, OsbTKRuntime};

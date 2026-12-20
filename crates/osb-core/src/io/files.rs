@@ -147,7 +147,7 @@ pub fn create(path: impl AsRef<Path>) -> Result<File> {
 /// Append bytes to a file, creating it when missing.
 pub fn append(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
     let path = path.as_ref();
-    if host().is_some() {
+    if host().is_some() || use_memory() {
         let mut existing = if exists(path) {
             read(path)?
         } else {

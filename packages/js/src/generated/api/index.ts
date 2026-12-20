@@ -56,6 +56,7 @@ export * from './interop/ScriptgenAPI';
 export * from './storyboard/Sprite2dAPI';
 export * from './storyboard/Sprite3dAPI';
 export * from './storyboard/SpriteAPI';
+export * from './io/SqliteAPI';
 export * from './storyboarding/StoryboardFieldAPI';
 export * from './storyboard/StoryboardObjectGeneratorAPI';
 export * from './scene/StoryboardObjectScene2dAPI';

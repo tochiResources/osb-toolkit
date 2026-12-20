@@ -2352,6 +2352,26 @@ struct StorybrewScriptOptions {
     std::optional<std::string> source_namespace;
 };
 
+/// One schema migration: the SQL that brings a database up to `version`.
+struct SqliteMigration {
+    /// The statements to run (any number, `;`-separated).
+    std::string sql = "";
+    /// The schema version this step produces (at least 1).
+    int version = 0;
+};
+
+/// The column names of a mounted file table. Each is optional in requests.
+struct SqliteFileColumns {
+    /// A file's bytes (default `data`).
+    std::optional<std::string> data;
+    /// `1` for directories, `0` for files (default `is_dir`).
+    std::optional<std::string> is_dir;
+    /// The modification time in milliseconds since the Unix epoch (default `modified`).
+    std::optional<std::string> modified;
+    /// The normalized absolute path, the primary key (default `path`).
+    std::optional<std::string> path;
+};
+
 /// A bitmap glyph atlas keyed by character.
 struct GlyphAtlas {
     /// The glyphs keyed by character.

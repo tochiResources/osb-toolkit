@@ -59,6 +59,7 @@ from osbtk.api.interop.scriptgen_api import ScriptgenAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.api.storyboard.sprite2d_api import Sprite2dAPI
 from osbtk.api.storyboard.sprite3d_api import Sprite3dAPI
+from osbtk.api.io.sqlite_api import SqliteAPI
 from osbtk.api.storyboarding.storyboard_field_api import StoryboardFieldAPI
 from osbtk.api.storyboard.storyboard_object_generator_api import StoryboardObjectGeneratorAPI
 from osbtk.api.scene.storyboard_object_scene2d_api import StoryboardObjectScene2dAPI

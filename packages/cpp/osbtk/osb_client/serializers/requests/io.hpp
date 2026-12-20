@@ -64,6 +64,34 @@ inline std::string request_json(const InjectOsuEventsOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoListEntriesOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    if (value.recursive) add("recursive", (*value.recursive ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoSetModifiedOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.modified_ms) add("modifiedMs", sdk::detail::number(*value.modified_ms));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const IoTransferOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -130,6 +158,123 @@ inline std::string request_json(const OszImportOptions& value) {
     };
     add("path", sdk::detail::quote(value.path));
     add("outputDir", sdk::detail::quote(value.output_dir));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteBatchOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("handle", std::to_string(value.handle));
+    add("sql", sdk::detail::quote(value.sql));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteHandleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("handle", std::to_string(value.handle));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteMigrateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("handle", std::to_string(value.handle));
+    add("migrations", json(value.migrations));
+    if (value.target_version) add("targetVersion", std::to_string(*value.target_version));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteMountOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.columns) add("columns", json(*value.columns));
+    add("handle", std::to_string(value.handle));
+    if (value.table) add("table", sdk::detail::quote(*value.table));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteOpenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.create) add("create", (*value.create ? "true" : "false"));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    if (value.readonly) add("readonly", (*value.readonly ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteSetDefaultsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.columns) add("columns", json(*value.columns));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    if (value.table) add("table", sdk::detail::quote(*value.table));
+    if (value.user_version) add("userVersion", std::to_string(*value.user_version));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteStatementOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("handle", std::to_string(value.handle));
+    if (value.params) add("params", *value.params);
+    add("sql", sdk::detail::quote(value.sql));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SqliteUserVersionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("handle", std::to_string(value.handle));
+    add("version", std::to_string(value.version));
     body += "}";
     return body;
 }

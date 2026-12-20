@@ -1031,6 +1031,152 @@ Write one sprite to its `.osb` text form with writer settings.
 | `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
 | `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                      | `integer`                                                          | yes      | The sprite handle.               |
 
+## SqliteBatchRequest {#SqliteBatchRequest}
+
+Several `;`-separated statements without parameters.
+
+| Name                                                               | Type      | Required | Description                             |
+| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statements.                     |
+
+## SqliteDefaults {#SqliteDefaults}
+
+What the `Sqlite` operations use when a request leaves a setting out. In a
+`Sqlite.setDefaults` request every field is optional and only the given
+ones change.
+
+| Name                                                                                           | Type                                                                     | Required | Description                                                                                                                       |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go)                           | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The file table's column names.                                                                                                    |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                                                       |          | The database `Sqlite.open` uses when given no path (default `osbtk.db`).                                                          |
+| `table` (TypeScript, Java, Python, Rust, C++) · `Table` (C#, Go)                               | `string` \| `null`                                                       |          | The file table `Sqlite.mount` uses (default `osbtk_files`).                                                                       |
+| `userVersion` (TypeScript, Java, Python) · `UserVersion` (C#, Go) · `user_version` (Rust, C++) | `integer` \| `null`                                                      |          | The schema version (`PRAGMA user_version`) stamped on databases `Sqlite.open` creates; `0` (SQLite's own default) stamps nothing. |
+
+## SqliteExecuteResult {#SqliteExecuteResult}
+
+What a statement changed.
+
+| Name                                                                                                        | Type     | Required | Description                                          |
+| ----------------------------------------------------------------------------------------------------------- | -------- | -------- | ---------------------------------------------------- |
+| `changes` (TypeScript, Java, Python, Rust, C++) · `Changes` (C#, Go)                                        | `number` | yes      | The rows the statement inserted, updated or deleted. |
+| `lastInsertRowid` (TypeScript, Java, Python) · `LastInsertRowid` (C#, Go) · `last_insert_rowid` (Rust, C++) | `number` | yes      | The rowid of the last inserted row.                  |
+
+## SqliteFileColumns {#SqliteFileColumns}
+
+The column names of a mounted file table. Each is optional in requests.
+
+| Name                                                                         | Type               | Required | Description                                                                      |
+| ---------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------------- |
+| `data` (TypeScript, Java, Python, Rust, C++) · `Data` (C#, Go)               | `string` \| `null` |          | A file's bytes (default `data`).                                                 |
+| `isDir` (TypeScript, Java, Python) · `IsDir` (C#, Go) · `is_dir` (Rust, C++) | `string` \| `null` |          | `1` for directories, `0` for files (default `is_dir`).                           |
+| `modified` (TypeScript, Java, Python, Rust, C++) · `Modified` (C#, Go)       | `string` \| `null` |          | The modification time in milliseconds since the Unix epoch (default `modified`). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)               | `string` \| `null` |          | The normalized absolute path, the primary key (default `path`).                  |
+
+## SqliteHandleRequest {#SqliteHandleRequest}
+
+A request naming an open database.
+
+| Name                                                               | Type      | Required | Description                             |
+| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+
+## SqliteHandleResult {#SqliteHandleResult}
+
+An open database.
+
+| Name                                                               | Type      | Required | Description                                    |
+| ------------------------------------------------------------------ | --------- | -------- | ---------------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The handle the other `Sqlite` operations take. |
+
+## SqliteMigrateRequest {#SqliteMigrateRequest}
+
+A request to migrate a database's schema.
+
+| Name                                                                                                 | Type                                                         | Required | Description                                                                                                 |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)                                   | `integer`                                                    | yes      | The database handle from `Sqlite.open`.                                                                     |
+| `migrations` (TypeScript, Java, Python, Rust, C++) · `Migrations` (C#, Go)                           | [SqliteMigration](/reference/sdk/models/s#SqliteMigration)[] | yes      | The migrations, in any order; those above the database's version and up to the target run in version order. |
+| `targetVersion` (TypeScript, Java, Python) · `TargetVersion` (C#, Go) · `target_version` (Rust, C++) | `integer` \| `null`                                          |          | The version to end at (default: the highest migration version).                                             |
+
+## SqliteMigrateResult {#SqliteMigrateResult}
+
+What a migration run did.
+
+| Name                                                                                           | Type        | Required | Description                                                     |
+| ---------------------------------------------------------------------------------------------- | ----------- | -------- | --------------------------------------------------------------- |
+| `applied` (TypeScript, Java, Python, Rust, C++) · `Applied` (C#, Go)                           | `integer`[] | yes      | The versions applied, in order (empty when already up to date). |
+| `fromVersion` (TypeScript, Java, Python) · `FromVersion` (C#, Go) · `from_version` (Rust, C++) | `integer`   | yes      | The schema version before the run.                              |
+| `toVersion` (TypeScript, Java, Python) · `ToVersion` (C#, Go) · `to_version` (Rust, C++)       | `integer`   | yes      | The schema version after the run.                               |
+
+## SqliteMigration {#SqliteMigration}
+
+One schema migration: the SQL that brings a database up to `version`.
+
+| Name                                                                 | Type      | Required | Description                                         |
+| -------------------------------------------------------------------- | --------- | -------- | --------------------------------------------------- |
+| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)         | `string`  | yes      | The statements to run (any number, `;`-separated).  |
+| `version` (TypeScript, Java, Python, Rust, C++) · `Version` (C#, Go) | `integer` | yes      | The schema version this step produces (at least 1). |
+
+## SqliteMountRequest {#SqliteMountRequest}
+
+A request to mount a database as the `IO` file system.
+
+| Name                                                                 | Type                                                                     | Required | Description                                                                                                                                                                                        |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go) | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The column names (each defaults to the configured default column).                                                                                                                                 |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer`                                                                | yes      | The database handle from `Sqlite.open`.                                                                                                                                                            |
+| `table` (TypeScript, Java, Python, Rust, C++) · `Table` (C#, Go)     | `string` \| `null`                                                       |          | The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`. |
+
+## SqliteOpenRequest {#SqliteOpenRequest}
+
+A request to open a SQLite database.
+
+| Name                                                                   | Type                | Required | Description                                                                                                                                                                 |
+| ---------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create` (TypeScript, Java, Python, Rust, C++) · `Create` (C#, Go)     | `boolean` \| `null` |          | Create the file when it is missing (default `true`; ignored when read-only).                                                                                                |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)         | `string` \| `null`  |          | The database file path, or `:memory:` for a database that lives only in memory (default: the configured default path, `osbtk.db` unless changed with `Sqlite.setDefaults`). |
+| `readonly` (TypeScript, Java, Python, Rust, C++) · `Readonly` (C#, Go) | `boolean` \| `null` |          | Open the database read-only (default `false`).                                                                                                                              |
+
+## SqliteQueryResult {#SqliteQueryResult}
+
+The rows of a query.
+
+| Name                                                                 | Type         | Required | Description                                                                                                          |
+| -------------------------------------------------------------------- | ------------ | -------- | -------------------------------------------------------------------------------------------------------------------- |
+| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go) | `string`[]   | yes      | The result column names.                                                                                             |
+| `rows` (TypeScript, Java, Python, Rust, C++) · `Rows` (C#, Go)       | `object`[][] | yes      | One array of values per row, in column order. Values are `null`, numbers, strings, or blobs as `{"$blob": [bytes]}`. |
+
+## SqliteSetDefaultsRequest {#SqliteSetDefaultsRequest}
+
+A `Sqlite.setDefaults` request: only the given fields change.
+
+| Name                                                                                           | Type                                                                     | Required | Description                                                                        |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go)                           | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The file table's column names; only the given ones change.                         |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                                                       |          | The database `Sqlite.open` uses when given no path.                                |
+| `table` (TypeScript, Java, Python, Rust, C++) · `Table` (C#, Go)                               | `string` \| `null`                                                       |          | The file table `Sqlite.mount` uses.                                                |
+| `userVersion` (TypeScript, Java, Python) · `UserVersion` (C#, Go) · `user_version` (Rust, C++) | `integer` \| `null`                                                      |          | The schema version stamped on databases `Sqlite.open` creates; `0` stamps nothing. |
+
+## SqliteStatementRequest {#SqliteStatementRequest}
+
+One SQL statement and its parameters.
+
+| Name                                                               | Type      | Required | Description                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------ | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`.                                                                                                                                                                                                                                                      |
+| `params` (TypeScript, Java, Python, Rust, C++) · `Params` (C#, Go) | `object`  |          | The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text. |
+| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statement.                                                                                                                                                                                                                                                                           |
+
+## SqliteUserVersionRequest {#SqliteUserVersionRequest}
+
+A request to set a database's schema version.
+
+| Name                                                                 | Type      | Required | Description                                 |
+| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer` | yes      | The database handle from `Sqlite.open`.     |
+| `version` (TypeScript, Java, Python, Rust, C++) · `Version` (C#, Go) | `integer` | yes      | The schema version (`PRAGMA user_version`). |
+
 ## StartLoopGroupRequest {#StartLoopGroupRequest}
 
 Start a loop group.

@@ -1,5 +1,12 @@
 import { Stateless } from '../runtime/stateless/index.js';
-import type { BytesWriteResult, IO, IOFileHost, TextWriteResult } from '../types/index.js';
+import type {
+  BytesWriteResult,
+  IO,
+  IOEntry,
+  IOFileHost,
+  IOStat,
+  TextWriteResult,
+} from '../types/index.js';
 
 function stringValue(value: unknown): string {
   return (value as { value: string }).value;
@@ -96,6 +103,43 @@ export abstract class StatelessIO implements IO {
 
   removeDirAll(path: string): void {
     Stateless.IO.removeDirAll({ path });
+  }
+
+  stat(path: string): IOStat {
+    return Stateless.IO.stat({ path }) as unknown as IOStat;
+  }
+
+  modifiedTime(path: string): number {
+    return (Stateless.IO.modifiedTime({ path }) as { value: number }).value;
+  }
+
+  setModifiedTime(path: string, modifiedMs?: number): void {
+    Stateless.IO.setModifiedTime(modifiedMs === undefined ? { path } : { path, modifiedMs });
+  }
+
+  touch(path: string): void {
+    Stateless.IO.touch({ path });
+  }
+
+  listEntries(path: string, recursive = false): IOEntry[] {
+    return (Stateless.IO.listEntries({ path, recursive }) as unknown as { entries: IOEntry[] })
+      .entries;
+  }
+
+  append(path: string, bytes: Uint8Array): void {
+    Stateless.IO.append({ path, content: Array.from(bytes) });
+  }
+
+  appendText(path: string, contents: string): void {
+    Stateless.IO.appendString({ path, content: contents });
+  }
+
+  removeDir(path: string): void {
+    Stateless.IO.removeDir({ path });
+  }
+
+  absolute(path: string): string {
+    return stringValue(Stateless.IO.absolute({ path }));
   }
 }
 

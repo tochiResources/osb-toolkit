@@ -8,6 +8,27 @@ import { invoke } from '../wasm.js';
  */
 export class IO {
     /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     */
+    static absolute(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.absolute' });
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing.
+     */
+    static append(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.append' });
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing.
+     */
+    static appendString(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.appendString' });
+    }
+
+    /**
      * Copy a file from one path to another.
      */
     static copy(request: StatelessRequest = {}): Json {
@@ -127,6 +148,20 @@ export class IO {
     }
 
     /**
+     * List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+     */
+    static listEntries(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.listEntries' });
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     */
+    static modifiedTime(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.modifiedTime' });
+    }
+
+    /**
      * Read a file into a byte array.
      */
     static read(request: StatelessRequest = {}): Json {
@@ -138,6 +173,13 @@ export class IO {
      */
     static readString(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.readString' });
+    }
+
+    /**
+     * Remove an empty directory.
+     */
+    static removeDir(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.removeDir' });
     }
 
     /**
@@ -159,6 +201,27 @@ export class IO {
      */
     static rename(request: StatelessRequest = {}): Json {
         return invoke({ ...request, op: 'IO.rename' });
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     */
+    static setModifiedTime(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.setModifiedTime' });
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     */
+    static stat(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.stat' });
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now.
+     */
+    static touch(request: StatelessRequest = {}): Json {
+        return invoke({ ...request, op: 'IO.touch' });
     }
 
     /**

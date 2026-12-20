@@ -28,6 +28,8 @@ pub struct WriteTextResult {
 pub(super) struct MemoryFs {
     pub(super) files: HashMap<String, Vec<u8>>,
     pub(super) dirs: HashSet<String>,
+    /// Modification times in milliseconds since the Unix epoch, by key.
+    pub(super) modified: HashMap<String, f64>,
 }
 
 impl MemoryFs {
@@ -37,6 +39,7 @@ impl MemoryFs {
         Self {
             files: HashMap::new(),
             dirs,
+            modified: HashMap::new(),
         }
     }
 
@@ -66,16 +69,23 @@ impl MemoryFs {
         for part in key.split('/').filter(|part| !part.is_empty()) {
             current.push('/');
             current.push_str(part);
-            self.dirs.insert(if absolute {
+            self.add_dir(if absolute {
                 current.clone()
             } else {
                 current.trim_start_matches('/').to_string()
             });
         }
         if absolute {
-            self.dirs.insert("/".to_string());
+            self.add_dir("/".to_string());
         } else {
-            self.dirs.insert(key.to_string());
+            self.add_dir(key.to_string());
+        }
+    }
+
+    fn add_dir(&mut self, key: String) {
+        if !self.dirs.contains(&key) {
+            self.modified.insert(key.clone(), now_ms());
+            self.dirs.insert(key);
         }
     }
 
@@ -100,7 +110,44 @@ impl MemoryFs {
         if let Some(parent) = Self::parent(&key) {
             self.ensure_dir(&parent);
         }
+        self.modified.insert(key.clone(), now_ms());
         self.files.insert(key, bytes.to_vec());
+        Ok(())
+    }
+
+    pub(super) fn stat(&self, path: &Path) -> Result<Stat> {
+        let key = Self::key(path);
+        let modified_ms = self.modified.get(&key).copied();
+        if let Some(bytes) = self.files.get(&key) {
+            return Ok(Stat {
+                is_file: true,
+                size: bytes.len() as u64,
+                modified_ms,
+                ..Stat::default()
+            });
+        }
+        if self.dirs.contains(&key) {
+            return Ok(Stat {
+                is_dir: true,
+                modified_ms,
+                ..Stat::default()
+            });
+        }
+        Err(Error::new(
+            path,
+            std::io::Error::new(std::io::ErrorKind::NotFound, "path not found"),
+        ))
+    }
+
+    pub(super) fn set_modified(&mut self, path: &Path, ms: f64) -> Result<()> {
+        let key = Self::key(path);
+        if !self.files.contains_key(&key) && !self.dirs.contains(&key) {
+            return Err(Error::new(
+                path,
+                std::io::Error::new(std::io::ErrorKind::NotFound, "path not found"),
+            ));
+        }
+        self.modified.insert(key, ms);
         Ok(())
     }
 
@@ -166,6 +213,7 @@ impl MemoryFs {
     pub(super) fn remove_file(&mut self, path: &Path) -> Result<()> {
         let key = Self::key(path);
         if self.files.remove(&key).is_some() {
+            self.modified.remove(&key);
             Ok(())
         } else {
             Err(Error::new(
@@ -187,8 +235,10 @@ impl MemoryFs {
             .retain(|entry, _| entry != &key && !entry.starts_with(&prefix));
         self.dirs
             .retain(|entry| entry != &key && !entry.starts_with(&prefix));
+        self.modified
+            .retain(|entry, _| entry != &key && !entry.starts_with(&prefix));
         if key == "/" {
-            self.dirs.insert("/".to_string());
+            self.add_dir("/".to_string());
         }
         if before == self.files.len() + self.dirs.len() && key != "/" {
             Err(Error::new(
@@ -212,6 +262,8 @@ impl MemoryFs {
             if let Some(parent) = Self::parent(&target) {
                 self.ensure_dir(&parent);
             }
+            let modified = self.modified.remove(&source).unwrap_or_else(now_ms);
+            self.modified.insert(target.clone(), modified);
             self.files.insert(target, bytes);
             return Ok(());
         }
@@ -233,6 +285,7 @@ impl MemoryFs {
                 .collect();
             self.files.retain(|entry, _| !entry.starts_with(&prefix));
             self.dirs.retain(|entry| !entry.starts_with(&prefix));
+            self.modified.retain(|entry, _| !entry.starts_with(&prefix));
             self.ensure_dir(&target);
             for dir in dirs {
                 self.ensure_dir(&dir);
@@ -241,6 +294,7 @@ impl MemoryFs {
                 if let Some(parent) = Self::parent(&entry) {
                     self.ensure_dir(&parent);
                 }
+                self.modified.insert(entry.clone(), now_ms());
                 self.files.insert(entry, bytes);
             }
             return Ok(());

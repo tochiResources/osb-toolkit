@@ -240,7 +240,9 @@ export function quoteArg(value: string): string {
 
 export function run(command: string, args: string[], options: RunOptions = {}): number {
   const cwd = options.cwd ?? root;
-  const env: NodeJS.ProcessEnv = { ...process.env };
+  // No MSBuild worker nodes outlive a `dotnet` build (the compiler server is
+  // off in `Directory.Build.props`), so builds leave no processes behind.
+  const env: NodeJS.ProcessEnv = { MSBUILDDISABLENODEREUSE: '1', ...process.env };
   for (const [key, value] of Object.entries(options.env ?? {})) {
     if (value === undefined) delete env[key];
     else env[key] = value;
@@ -424,12 +426,34 @@ export function packageVersions(): {
  */
 export type WasmBuild = 'mvp' | 'full';
 
+/**
+ * The C toolchain for the SQLite that `osb-sqlite` compiles into the WASM build
+ * (`sqlite-wasm-rs` builds it with clang, without Emscripten). `cc` looks for
+ * `clang` and `llvm-ar` on `PATH`; on Windows the default LLVM install folder is
+ * used when they are not there. The MVP build also keeps the C code to
+ * WebAssembly 1.0.
+ */
+function wasmCEnv(build: WasmBuild): Record<string, string> {
+  const env: Record<string, string> = {};
+  const llvm = 'C:\\Program Files\\LLVM\\bin';
+  const onPath = (tool: string) =>
+    spawnSync(tool, ['--version'], { stdio: 'ignore', shell: false }).status === 0;
+  if (process.platform === 'win32' && !onPath('clang') && existsSync(join(llvm, 'clang.exe'))) {
+    env.CC_wasm32_unknown_unknown = join(llvm, 'clang.exe');
+    env.AR_wasm32_unknown_unknown = join(llvm, 'llvm-ar.exe');
+  }
+  if (build === 'mvp') env.CFLAGS_wasm32_unknown_unknown = '-mcpu=mvp';
+  return env;
+}
+
 /** Builds `osb-wasm` and returns the path of the raw `.wasm` file. */
 export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
   const target = 'wasm32-unknown-unknown';
   const release = profile === 'release' ? ['--release'] : [];
   if (build === 'full') {
-    run('cargo', ['build', '-p', 'osb-wasm', '--target', target, ...release]);
+    run('cargo', ['build', '-p', 'osb-wasm', '--target', target, ...release], {
+      env: wasmCEnv(build),
+    });
     return join(root, 'target', target, profile, 'osb_wasm.wasm');
   }
   // A separate target directory keeps the nightly MVP artifacts from evicting
@@ -449,7 +473,7 @@ export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
       '--target-dir',
       targetDir,
     ],
-    { env: { RUSTFLAGS: '-C target-cpu=mvp' } }
+    { env: { RUSTFLAGS: '-C target-cpu=mvp', ...wasmCEnv(build) } }
   );
   return join(targetDir, target, profile, 'osb_wasm.wasm');
 }

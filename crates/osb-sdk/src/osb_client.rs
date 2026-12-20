@@ -6654,6 +6654,84 @@ impl From<(String, models::Storyboard)> for InjectOsuEventsOptions {
     }
 }
 
+/// A request to list a directory's entries with their stats.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoListEntriesOptions {
+    /// The directory path.
+    pub path: String,
+    /// Whether to include everything below the directory (default `false`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recursive: Option<bool>,
+}
+
+impl IoListEntriesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String) -> Self {
+        Self {
+            path,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for IoListEntriesOptions {
+    fn from(value: String) -> Self {
+        Self {
+            path: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for IoListEntriesOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request to set when a file was last modified.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct IoSetModifiedOptions {
+    /// The file path.
+    pub path: String,
+    /// The modification time in milliseconds since the Unix epoch (default: now).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub modified_ms: Option<f64>,
+}
+
+impl IoSetModifiedOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(path: String) -> Self {
+        Self {
+            path,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for IoSetModifiedOptions {
+    fn from(value: String) -> Self {
+        Self {
+            path: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for IoSetModifiedOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// A request to copy or rename a path.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -14202,6 +14280,250 @@ impl SpriteWriteOsbOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
+    }
+}
+
+/// Several `;`-separated statements without parameters.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteBatchOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+    /// The SQL statements.
+    pub sql: String,
+}
+
+impl SqliteBatchOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32, sql: String) -> Self {
+        Self { handle, sql }
+    }
+}
+
+impl From<(i32, String)> for SqliteBatchOptions {
+    fn from(value: (i32, String)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            handle: value0,
+            sql: value1,
+        }
+    }
+}
+
+/// A request naming an open database.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteHandleOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+}
+
+impl SqliteHandleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32) -> Self {
+        Self { handle }
+    }
+}
+
+impl From<i32> for SqliteHandleOptions {
+    fn from(value: i32) -> Self {
+        Self { handle: value }
+    }
+}
+
+impl From<(i32,)> for SqliteHandleOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { handle: value.0 }
+    }
+}
+
+/// A request to migrate a database's schema.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteMigrateOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+    /// The migrations, in any order; those above the database's version and up to the target run in version order.
+    pub migrations: Vec<models::SqliteMigration>,
+    /// The version to end at (default: the highest migration version).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target_version: Option<i32>,
+}
+
+impl SqliteMigrateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32, migrations: Vec<models::SqliteMigration>) -> Self {
+        Self {
+            handle,
+            migrations,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(i32, Vec<models::SqliteMigration>)> for SqliteMigrateOptions {
+    fn from(value: (i32, Vec<models::SqliteMigration>)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            handle: value0,
+            migrations: value1,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request to mount a database as the `IO` file system.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteMountOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+    /// The column names (each defaults to the configured default column).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub columns: Option<models::SqliteFileColumns>,
+    /// The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub table: Option<String>,
+}
+
+impl SqliteMountOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32) -> Self {
+        Self {
+            handle,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<i32> for SqliteMountOptions {
+    fn from(value: i32) -> Self {
+        Self {
+            handle: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(i32,)> for SqliteMountOptions {
+    fn from(value: (i32,)) -> Self {
+        Self {
+            handle: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request to open a SQLite database.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteOpenOptions {
+    /// Create the file when it is missing (default `true`; ignored when read-only).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub create: Option<bool>,
+    /// The database file path, or `:memory:` for a database that lives only in memory (default: the configured default path, `osbtk.db` unless changed with `Sqlite.setDefaults`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// Open the database read-only (default `false`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub readonly: Option<bool>,
+}
+
+impl SqliteOpenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A `Sqlite.setDefaults` request: only the given fields change.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteSetDefaultsOptions {
+    /// The file table's column names; only the given ones change.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub columns: Option<models::SqliteFileColumns>,
+    /// The database `Sqlite.open` uses when given no path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// The file table `Sqlite.mount` uses.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub table: Option<String>,
+    /// The schema version stamped on databases `Sqlite.open` creates; `0` stamps nothing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub user_version: Option<i32>,
+}
+
+impl SqliteSetDefaultsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// One SQL statement and its parameters.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteStatementOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+    /// The SQL statement.
+    pub sql: String,
+    /// The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub params: Option<serde_json::Value>,
+}
+
+impl SqliteStatementOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32, sql: String) -> Self {
+        Self {
+            handle,
+            sql,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(i32, String)> for SqliteStatementOptions {
+    fn from(value: (i32, String)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            handle: value0,
+            sql: value1,
+            ..Self::default()
+        }
+    }
+}
+
+/// A request to set a database's schema version.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SqliteUserVersionOptions {
+    /// The database handle from `Sqlite.open`.
+    pub handle: i32,
+    /// The schema version (`PRAGMA user_version`).
+    pub version: i32,
+}
+
+impl SqliteUserVersionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(handle: i32, version: i32) -> Self {
+        Self { handle, version }
+    }
+}
+
+impl From<(i32, i32)> for SqliteUserVersionOptions {
+    fn from(value: (i32, i32)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            handle: value0,
+            version: value1,
+        }
     }
 }
 
@@ -33715,6 +34037,43 @@ impl Helpers {
 pub struct IO;
 
 impl IO {
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+    pub fn absolute(options: impl Into<PathOptions>) -> Result<String, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.absolute"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Append bytes to a file, creating it when missing.
+    pub fn append(options: impl Into<IoWriteOptions>) -> Result<(), Error> {
+        let options: IoWriteOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.append"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append UTF-8 text to a file, creating it when missing.
+    pub fn append_string(options: impl Into<IoWriteTextOptions>) -> Result<(), Error> {
+        let options: IoWriteTextOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.appendString"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Copy a file from one path to another.
     pub fn copy(options: impl Into<IoTransferOptions>) -> Result<(), Error> {
         let options: IoTransferOptions = options.into();
@@ -33914,6 +34273,33 @@ impl IO {
         crate::client::call::<models::IoListResult>(request)
     }
 
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+    pub fn list_entries(
+        options: impl Into<IoListEntriesOptions>,
+    ) -> Result<models::IoListEntriesResult, Error> {
+        let options: IoListEntriesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.listEntries"));
+        }
+        crate::client::call::<models::IoListEntriesResult>(request)
+    }
+
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+    pub fn modified_time(options: impl Into<PathOptions>) -> Result<f64, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.modifiedTime"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Read a file into a byte array.
     pub fn read(options: impl Into<PathOptions>) -> Result<models::IoReadResult, Error> {
         let options: PathOptions = options.into();
@@ -33937,6 +34323,17 @@ impl IO {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Remove an empty directory.
+    pub fn remove_dir(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.removeDir"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
     }
 
     /// Remove a directory and everything inside it.
@@ -33967,6 +34364,38 @@ impl IO {
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
             map.insert("op".to_string(), json!("IO.rename"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+    pub fn set_modified_time(options: impl Into<IoSetModifiedOptions>) -> Result<(), Error> {
+        let options: IoSetModifiedOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.setModifiedTime"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+    pub fn stat(options: impl Into<PathOptions>) -> Result<models::IoStat, Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.stat"));
+        }
+        crate::client::call::<models::IoStat>(request)
+    }
+
+    /// Create a file when it is missing, then set its modification time to now.
+    pub fn touch(options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("IO.touch"));
         }
         let _ = crate::client::call::<serde_json::Value>(request)?;
         Ok(())
@@ -36297,6 +36726,187 @@ impl Scriptgen {
             map.insert("op".to_string(), json!("Scriptgen.storybrew"));
         }
         crate::client::call::<models::GeneratedFiles>(request)
+    }
+}
+
+/// The stateless osb_client `Sqlite` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Sqlite;
+
+impl Sqlite {
+    /// Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+    pub fn close(options: impl Into<SqliteHandleOptions>) -> Result<(), Error> {
+        let options: SqliteHandleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.close"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
+    pub fn defaults() -> Result<models::SqliteDefaults, Error> {
+        let request = json!({ "op": "Sqlite.defaults" });
+        crate::client::call::<models::SqliteDefaults>(request)
+    }
+
+    /// Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    pub fn execute(
+        options: impl Into<SqliteStatementOptions>,
+    ) -> Result<models::SqliteExecuteResult, Error> {
+        let options: SqliteStatementOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.execute"));
+        }
+        crate::client::call::<models::SqliteExecuteResult>(request)
+    }
+
+    /// Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+    pub fn execute_batch(options: impl Into<SqliteBatchOptions>) -> Result<(), Error> {
+        let options: SqliteBatchOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.executeBatch"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+    pub fn migrate(
+        options: impl Into<SqliteMigrateOptions>,
+    ) -> Result<models::SqliteMigrateResult, Error> {
+        let options: SqliteMigrateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.migrate"));
+        }
+        crate::client::call::<models::SqliteMigrateResult>(request)
+    }
+
+    /// Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+    pub fn mount(options: impl Into<SqliteMountOptions>) -> Result<(), Error> {
+        let options: SqliteMountOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.mount"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+    pub fn open(
+        options: impl Into<SqliteOpenOptions>,
+    ) -> Result<models::SqliteHandleResult, Error> {
+        let options: SqliteOpenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.open"));
+        }
+        crate::client::call::<models::SqliteHandleResult>(request)
+    }
+
+    /// Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    pub fn query(
+        options: impl Into<SqliteStatementOptions>,
+    ) -> Result<models::SqliteQueryResult, Error> {
+        let options: SqliteStatementOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.query"));
+        }
+        crate::client::call::<models::SqliteQueryResult>(request)
+    }
+
+    /// Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
+    pub fn reset_defaults() -> Result<models::SqliteDefaults, Error> {
+        let request = json!({ "op": "Sqlite.resetDefaults" });
+        crate::client::call::<models::SqliteDefaults>(request)
+    }
+
+    /// Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+    pub fn save(options: impl Into<SqliteHandleOptions>) -> Result<bool, Error> {
+        let options: SqliteHandleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.save"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Return the serialized bytes of a database (the content of a `.db` file).
+    pub fn serialize(
+        options: impl Into<SqliteHandleOptions>,
+    ) -> Result<models::IoReadResult, Error> {
+        let options: SqliteHandleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.serialize"));
+        }
+        crate::client::call::<models::IoReadResult>(request)
+    }
+
+    /// Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+    pub fn set_defaults(
+        options: impl Into<SqliteSetDefaultsOptions>,
+    ) -> Result<models::SqliteDefaults, Error> {
+        let options: SqliteSetDefaultsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.setDefaults"));
+        }
+        crate::client::call::<models::SqliteDefaults>(request)
+    }
+
+    /// Set a database's schema version (`PRAGMA user_version`).
+    pub fn set_user_version(options: impl Into<SqliteUserVersionOptions>) -> Result<(), Error> {
+        let options: SqliteUserVersionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.setUserVersion"));
+        }
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return the `IO` operations to the file system below the mounted database.
+    pub fn unmount() -> Result<(), Error> {
+        let request = json!({ "op": "Sqlite.unmount" });
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return a database's schema version (`PRAGMA user_version`), for migrations.
+    pub fn user_version(options: impl Into<SqliteHandleOptions>) -> Result<f64, Error> {
+        let options: SqliteHandleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Sqlite.userVersion"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the bundled SQLite library version.
+    pub fn version() -> Result<String, Error> {
+        let request = json!({ "op": "Sqlite.version" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
     }
 }
 
@@ -40319,6 +40929,7 @@ pub struct Client {
     pub quaternion: Quaternion,
     pub render: Render,
     pub scriptgen: Scriptgen,
+    pub sqlite: Sqlite,
     pub storyboard_field: StoryboardField,
     pub subdivision: Subdivision,
     pub text: Text,
@@ -40369,6 +40980,7 @@ impl Client {
             quaternion: Quaternion,
             render: Render,
             scriptgen: Scriptgen,
+            sqlite: Sqlite,
             storyboard_field: StoryboardField,
             subdivision: Subdivision,
             text: Text,

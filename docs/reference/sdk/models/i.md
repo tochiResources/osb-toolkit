@@ -442,6 +442,33 @@ A single 64-bit integer value.
 | ---------------------------------------------------------------- | --------- | -------- | ---------------------- |
 | `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `integer` | yes      | The resulting integer. |
 
+## IoEntry {#IoEntry}
+
+One directory entry with its stat.
+
+| Name                                                           | Type                                     | Required | Description                                                           |
+| -------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go) | `string`                                 | yes      | The entry's file name.                                                |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The entry path relative to the listed directory, with `/` separators. |
+| `stat` (TypeScript, Java, Python, Rust, C++) · `Stat` (C#, Go) | [IoStat](/reference/sdk/models/i#IoStat) | yes      | The entry's type, size and timestamps.                                |
+
+## IoListEntriesRequest {#IoListEntriesRequest}
+
+A request to list a directory's entries with their stats.
+
+| Name                                                                     | Type                | Required | Description                                                          |
+| ------------------------------------------------------------------------ | ------------------- | -------- | -------------------------------------------------------------------- |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
+| `recursive` (TypeScript, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
+
+## IoListEntriesResult {#IoListEntriesResult}
+
+A directory's entries with their stats, sorted by path.
+
+| Name                                                                 | Type                                         | Required | Description                  |
+| -------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
+| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [IoEntry](/reference/sdk/models/i#IoEntry)[] | yes      | The entries, sorted by path. |
+
 ## IoListResult {#IoListResult}
 
 The sorted entry names of a directory.
@@ -457,6 +484,31 @@ The bytes read from a file.
 | Name                                                                 | Type        | Required | Description       |
 | -------------------------------------------------------------------- | ----------- | -------- | ----------------- |
 | `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The file's bytes. |
+
+## IoSetModifiedRequest {#IoSetModifiedRequest}
+
+A request to set when a file was last modified.
+
+| Name                                                                                        | Type               | Required | Description                                                                |
+| ------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `modifiedMs` (TypeScript, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
+| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
+
+## IoStat {#IoStat}
+
+What a path is, its size and its timestamps. Times are milliseconds since
+the Unix epoch; a time the file system or host does not record is omitted.
+
+| Name                                                                                        | Type               | Required | Description                                                                        |
+| ------------------------------------------------------------------------------------------- | ------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `accessedMs` (TypeScript, Java, Python) · `AccessedMs` (C#, Go) · `accessed_ms` (Rust, C++) | `number` \| `null` |          | When the content was last read.                                                    |
+| `createdMs` (TypeScript, Java, Python) · `CreatedMs` (C#, Go) · `created_ms` (Rust, C++)    | `number` \| `null` |          | When the path was created.                                                         |
+| `isDir` (TypeScript, Java, Python) · `IsDir` (C#, Go) · `is_dir` (Rust, C++)                | `boolean`          | yes      | Whether the path is a directory.                                                   |
+| `isFile` (TypeScript, Java, Python) · `IsFile` (C#, Go) · `is_file` (Rust, C++)             | `boolean`          | yes      | Whether the path is a regular file.                                                |
+| `isSymlink` (TypeScript, Java, Python) · `IsSymlink` (C#, Go) · `is_symlink` (Rust, C++)    | `boolean`          | yes      | Whether the path itself is a symbolic link (the other fields describe its target). |
+| `modifiedMs` (TypeScript, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | When the content was last modified.                                                |
+| `readonly` (TypeScript, Java, Python, Rust, C++) · `Readonly` (C#, Go)                      | `boolean`          | yes      | Whether the path is read-only.                                                     |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                              | `number`           | yes      | The size in bytes (`0` for directories).                                           |
 
 ## IoTransferRequest {#IoTransferRequest}
 

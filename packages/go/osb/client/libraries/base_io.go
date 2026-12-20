@@ -15,6 +15,45 @@ func (c iOBase) api() *osb.IOService {
 	return osb.StatelessAPI().IOAPI
 }
 
+// Absolute: Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The absolute path
+func (c iOBase) Absolute(ctx context.Context, options osbClient.PathOptions) (string, *http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	value, resp, err := c.api().Absolute(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return "", resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// Append: Append bytes to a file, creating it when missing.
+//
+// ctx: The request context.
+// options: A request to write raw bytes to a file.
+//
+// returns: The bytes were appended
+func (c iOBase) Append(ctx context.Context, options osbClient.IoWriteOptions) (*http.Response, error) {
+	body := osb.NewIoWriteRequest(options.Content, options.Path)
+	_, resp, err := c.api().Append(ctx).IoWriteRequest(*body).Execute()
+	return resp, err
+}
+
+// AppendString: Append UTF-8 text to a file, creating it when missing.
+//
+// ctx: The request context.
+// options: A request to write UTF-8 text to a file.
+//
+// returns: The text was appended
+func (c iOBase) AppendString(ctx context.Context, options osbClient.IoWriteTextOptions) (*http.Response, error) {
+	body := osb.NewIoWriteTextRequest(options.Content, options.Path)
+	_, resp, err := c.api().AppendString(ctx).IoWriteTextRequest(*body).Execute()
+	return resp, err
+}
+
 // Copy: Copy a file from one path to another.
 //
 // ctx: The request context.
@@ -248,6 +287,35 @@ func (c iOBase) List(ctx context.Context, options osbClient.PathOptions) (*osb.I
 	return c.api().List(ctx).PathRequest(*body).Execute()
 }
 
+// ListEntries: List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+//
+// ctx: The request context.
+// options: A request to list a directory's entries with their stats.
+//
+// returns: The directory entries with their stats
+func (c iOBase) ListEntries(ctx context.Context, options osbClient.IoListEntriesOptions) (*osb.IoListEntriesResult, *http.Response, error) {
+	body := osb.NewIoListEntriesRequest(options.Path)
+	if options.Recursive != nil {
+		body.SetRecursive(*options.Recursive)
+	}
+	return c.api().ListEntries(ctx).IoListEntriesRequest(*body).Execute()
+}
+
+// ModifiedTime: Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The modification time in milliseconds since the Unix epoch
+func (c iOBase) ModifiedTime(ctx context.Context, options osbClient.PathOptions) (float64, *http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	value, resp, err := c.api().ModifiedTime(ctx).PathRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // Read: Read a file into a byte array.
 //
 // ctx: The request context.
@@ -272,6 +340,18 @@ func (c iOBase) ReadString(ctx context.Context, options osbClient.PathOptions) (
 		return "", resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// RemoveDir: Remove an empty directory.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The directory was removed
+func (c iOBase) RemoveDir(ctx context.Context, options osbClient.PathOptions) (*http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	_, resp, err := c.api().RemoveDir(ctx).PathRequest(*body).Execute()
+	return resp, err
 }
 
 // RemoveDirAll: Remove a directory and everything inside it.
@@ -307,6 +387,44 @@ func (c iOBase) RemoveFile(ctx context.Context, options osbClient.PathOptions) (
 func (c iOBase) Rename(ctx context.Context, options osbClient.IoTransferOptions) (*http.Response, error) {
 	body := osb.NewIoTransferRequest(options.From, options.To)
 	_, resp, err := c.api().Rename(ctx).IoTransferRequest(*body).Execute()
+	return resp, err
+}
+
+// SetModifiedTime: Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+//
+// ctx: The request context.
+// options: A request to set when a file was last modified.
+//
+// returns: The modification time was set
+func (c iOBase) SetModifiedTime(ctx context.Context, options osbClient.IoSetModifiedOptions) (*http.Response, error) {
+	body := osb.NewIoSetModifiedRequest(options.Path)
+	if options.ModifiedMs != nil {
+		body.SetModifiedMs(*options.ModifiedMs)
+	}
+	_, resp, err := c.api().SetModifiedTime(ctx).IoSetModifiedRequest(*body).Execute()
+	return resp, err
+}
+
+// Stat: Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The path stat
+func (c iOBase) Stat(ctx context.Context, options osbClient.PathOptions) (*osb.IoStat, *http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	return c.api().Stat(ctx).PathRequest(*body).Execute()
+}
+
+// Touch: Create a file when it is missing, then set its modification time to now.
+//
+// ctx: The request context.
+// options: A request carrying a single file path.
+//
+// returns: The file was touched
+func (c iOBase) Touch(ctx context.Context, options osbClient.PathOptions) (*http.Response, error) {
+	body := osb.NewPathRequest(options.Path)
+	_, resp, err := c.api().Touch(ctx).PathRequest(*body).Execute()
 	return resp, err
 }
 

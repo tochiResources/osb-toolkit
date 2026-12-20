@@ -19,4 +19,15 @@ protected:
 };
 inline IO::~IO() = default;
 
+/// The abstract stateless osb_client `Sqlite` client. Call its static methods directly; it cannot be initialized explicitly.
+class Sqlite : public detail::SqliteBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Sqlite() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Sqlite::~Sqlite() = default;
+
 } // namespace osbtk::osb_client

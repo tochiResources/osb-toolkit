@@ -164,6 +164,8 @@ type ClientAPI struct {
 
 	Sprite3dAPI *Sprite3dService
 
+	SqliteAPI *SqliteService
+
 	StoryboardFieldAPI *StoryboardFieldService
 
 	StoryboardObjectGeneratorAPI *StoryboardObjectGeneratorService
@@ -271,6 +273,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.SpriteAPI = (*SpriteService)(&c.common)
 	c.Sprite2dAPI = (*Sprite2dService)(&c.common)
 	c.Sprite3dAPI = (*Sprite3dService)(&c.common)
+	c.SqliteAPI = (*SqliteService)(&c.common)
 	c.StoryboardFieldAPI = (*StoryboardFieldService)(&c.common)
 	c.StoryboardObjectGeneratorAPI = (*StoryboardObjectGeneratorService)(&c.common)
 	c.StoryboardObjectScene2dAPI = (*StoryboardObjectScene2dService)(&c.common)

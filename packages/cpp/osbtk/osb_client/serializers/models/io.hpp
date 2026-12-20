@@ -24,4 +24,34 @@ inline std::string json(const ExportSettings& value) {
     return body;
 }
 
+inline std::string json(const SqliteMigration& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("sql", sdk::detail::quote(value.sql));
+    add("version", std::to_string(value.version));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const SqliteFileColumns& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.data) add("data", sdk::detail::quote(*value.data));
+    if (value.is_dir) add("isDir", sdk::detail::quote(*value.is_dir));
+    if (value.modified) add("modified", sdk::detail::quote(*value.modified));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

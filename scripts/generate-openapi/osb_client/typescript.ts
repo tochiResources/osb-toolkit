@@ -58,6 +58,13 @@ export function pruneUnusedImports(text: string): string {
   });
 }
 
+
+/** Tags whose operations read or write files, so their stateless client must
+ * first install the platform file host (`ioConfiguration`). */
+function usesFileHost(tag: string): boolean {
+  return tag === 'IO' || tag === 'Sqlite';
+}
+
 function writeFileSync(path: string, text: string, encoding: 'utf8'): void {
   writeFile(path, path.endsWith('.ts') ? pruneUnusedImports(text) : text, encoding);
 }
@@ -1457,7 +1464,7 @@ function emitTypeScript(contract: Contract): void {
           : valueTag
             ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
             : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
-        : tag === 'IO'
+        : usesFileHost(tag)
           ? `import { ioConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
           : `import { statelessConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`,
     ];
@@ -1534,7 +1541,7 @@ function emitTypeScript(contract: Contract): void {
             `${tsDoc(tag, op, optionFor(contract, op), [], '    ')}    static readonly ${op.name}: typeof ${className}Base.${op.name} = ${className}Base.${op.name};`
         )
         .join('\n\n');
-      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return ${tag === 'IO' ? 'ioConfiguration()' : 'statelessConfiguration()'};\n    }\n\n    /** The generated \`${apiTag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${apiTag}API {\n        return new ${apiTag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return ${usesFileHost(tag) ? 'ioConfiguration()' : 'statelessConfiguration()'};\n    }\n\n    /** The generated \`${apiTag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${apiTag}API {\n        return new ${apiTag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
     } else if (tag === 'Generator') {
       const classDoc = jsdoc(
         `The osbClient \`Generator\` client.\n\nThis is the only runtime client initialized explicitly. Remember to call \`dispose()\` after use to release its native runtime.`

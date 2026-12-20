@@ -31,7 +31,7 @@ use std::io::Read;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use std::sync::{LazyLock, Mutex};
+use std::sync::{Arc, LazyLock, Mutex};
 
 use thiserror::Error;
 
@@ -53,6 +53,19 @@ pub trait Host {
     fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String>;
     fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String>;
     fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String>;
+
+    /// The type, size and timestamps of a path. The default builds it from
+    /// [`Host::is_file`], [`Host::is_dir`] and [`Host::file_size`], with no times.
+    fn stat(&self, path: &str) -> std::result::Result<Stat, String> {
+        basic_stat(self, path)
+    }
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch.
+    fn set_modified(&self, path: &str, _ms: f64) -> std::result::Result<(), String> {
+        Err(format!(
+            "this filesystem host cannot set modification times: {path}"
+        ))
+    }
 }
 
 thread_local! {
@@ -61,6 +74,11 @@ thread_local! {
 }
 
 static MEMORY: LazyLock<Mutex<MemoryFs>> = LazyLock::new(|| Mutex::new(MemoryFs::new()));
+
+/// A process-wide host, shared by every thread (a mounted SQLite database, say).
+/// It takes precedence over the thread's own host, so FFI callers that hop
+/// between OS threads (Go goroutines, Java thread pools) all see it.
+static SHARED_HOST: Mutex<Option<Arc<dyn Host + Send + Sync>>> = Mutex::new(None);
 
 /// The filesystem backend selected for `osb_core::io` operations.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -127,7 +145,81 @@ pub fn with_filesystem(context: FilesystemContext) -> FilesystemGuard {
 
 /// Whether an installed filesystem host is available.
 pub fn has_host() -> bool {
-    HOST.with(|slot| slot.borrow().is_some())
+    shared_host().is_some() || HOST.with(|slot| slot.borrow().is_some())
+}
+
+/// Whether operations reach the native file system directly: no host is
+/// installed and the memory context is not selected.
+pub fn uses_native_filesystem() -> bool {
+    !has_host() && filesystem() == FilesystemContext::Native
+}
+
+/// Installs a process-wide host that every thread uses ahead of its own host.
+pub fn install_shared_host(host: Arc<dyn Host + Send + Sync>) {
+    *shared_slot() = Some(host);
+}
+
+/// Removes the process-wide host and returns it.
+pub fn take_shared_host() -> Option<Arc<dyn Host + Send + Sync>> {
+    shared_slot().take()
+}
+
+fn shared_slot() -> std::sync::MutexGuard<'static, Option<Arc<dyn Host + Send + Sync>>> {
+    SHARED_HOST
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+}
+
+fn shared_host() -> Option<Arc<dyn Host + Send + Sync>> {
+    shared_slot().clone()
+}
+
+/// Lends a shared host to code that takes an `Rc<dyn Host>`.
+struct SharedHost(Arc<dyn Host + Send + Sync>);
+
+impl Host for SharedHost {
+    fn read(&self, path: &str) -> std::result::Result<Vec<u8>, String> {
+        self.0.read(path)
+    }
+    fn write(&self, path: &str, bytes: &[u8]) -> std::result::Result<(), String> {
+        self.0.write(path, bytes)
+    }
+    fn exists(&self, path: &str) -> bool {
+        self.0.exists(path)
+    }
+    fn is_file(&self, path: &str) -> bool {
+        self.0.is_file(path)
+    }
+    fn is_dir(&self, path: &str) -> bool {
+        self.0.is_dir(path)
+    }
+    fn file_size(&self, path: &str) -> std::result::Result<u64, String> {
+        self.0.file_size(path)
+    }
+    fn list(&self, path: &str) -> std::result::Result<Vec<String>, String> {
+        self.0.list(path)
+    }
+    fn create_dir_all(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.create_dir_all(path)
+    }
+    fn remove_file(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.remove_file(path)
+    }
+    fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.remove_dir_all(path)
+    }
+    fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String> {
+        self.0.copy(from, to)
+    }
+    fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String> {
+        self.0.rename(from, to)
+    }
+    fn stat(&self, path: &str) -> std::result::Result<Stat, String> {
+        self.0.stat(path)
+    }
+    fn set_modified(&self, path: &str, ms: f64) -> std::result::Result<(), String> {
+        self.0.set_modified(path, ms)
+    }
 }
 
 fn use_memory() -> bool {
@@ -149,7 +241,29 @@ pub fn clear_host() {
     HOST.with(|slot| *slot.borrow_mut() = None);
 }
 
+/// A [`Stat`] built from a host's type and size queries, with no times: the
+/// default [`Host::stat`].
+pub fn basic_stat<H: Host + ?Sized>(host: &H, path: &str) -> std::result::Result<Stat, String> {
+    if host.is_file(path) {
+        Ok(Stat {
+            is_file: true,
+            size: host.file_size(path)?,
+            ..Stat::default()
+        })
+    } else if host.is_dir(path) {
+        Ok(Stat {
+            is_dir: true,
+            ..Stat::default()
+        })
+    } else {
+        Err(format!("path not found: {path}"))
+    }
+}
+
 fn host() -> Option<Rc<dyn Host>> {
+    if let Some(shared) = shared_host() {
+        return Some(Rc::new(SharedHost(shared)));
+    }
     HOST.with(|slot| slot.borrow().clone())
 }
 
@@ -229,3 +343,5 @@ mod files;
 pub use files::*;
 mod dirs;
 pub use dirs::*;
+mod stat;
+pub use stat::*;

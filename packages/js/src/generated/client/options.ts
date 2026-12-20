@@ -100,6 +100,8 @@ import type { Shape } from '../models/image/Shape';
 import type { SorterType } from '../models/storyboard/SorterType';
 import type { SpriteOrientation } from '../models/orientation/SpriteOrientation';
 import type { SpriteProjection } from '../models/orientation/SpriteProjection';
+import type { SqliteFileColumns } from '../models/io/SqliteFileColumns';
+import type { SqliteMigration } from '../models/io/SqliteMigration';
 import type { Storyboard } from '../models/storyboard/Storyboard';
 import type { StoryboardCommand } from '../models/command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/command/StoryboardCommandKind';
@@ -4742,6 +4744,44 @@ export interface InjectOsuEventsOptions {
 /** Type guard for {@link InjectOsuEventsOptions}. */
 export function isInjectOsuEventsOptions(value: unknown): value is InjectOsuEventsOptions {
     return typeof value === 'object' && value !== null && ('osu' in value && 'storyboard' in value);
+}
+
+/**
+ * A request to list a directory's entries with their stats.
+ */
+export interface IoListEntriesOptions {
+    /**
+     * The directory path.
+     */
+    path: string;
+    /**
+     * Whether to include everything below the directory (default `false`).
+     */
+    recursive?: boolean | null;
+}
+
+/** Type guard for {@link IoListEntriesOptions}. */
+export function isIoListEntriesOptions(value: unknown): value is IoListEntriesOptions {
+    return typeof value === 'object' && value !== null && ('path' in value);
+}
+
+/**
+ * A request to set when a file was last modified.
+ */
+export interface IoSetModifiedOptions {
+    /**
+     * The modification time in milliseconds since the Unix epoch (default: now).
+     */
+    modifiedMs?: number | null;
+    /**
+     * The file path.
+     */
+    path: string;
+}
+
+/** Type guard for {@link IoSetModifiedOptions}. */
+export function isIoSetModifiedOptions(value: unknown): value is IoSetModifiedOptions {
+    return typeof value === 'object' && value !== null && ('path' in value);
 }
 
 /**
@@ -11176,6 +11216,187 @@ export interface SpriteWriteOsbOptions {
 /** Type guard for {@link SpriteWriteOsbOptions}. */
 export function isSpriteWriteOsbOptions(value: unknown): value is SpriteWriteOsbOptions {
     return typeof value === 'object' && value !== null && ('exportSettings' in value);
+}
+
+/**
+ * Several `;`-separated statements without parameters.
+ */
+export interface SqliteBatchOptions {
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+    /**
+     * The SQL statements.
+     */
+    sql: string;
+}
+
+/** Type guard for {@link SqliteBatchOptions}. */
+export function isSqliteBatchOptions(value: unknown): value is SqliteBatchOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value && 'sql' in value);
+}
+
+/**
+ * A request naming an open database.
+ */
+export interface SqliteHandleOptions {
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+}
+
+/** Type guard for {@link SqliteHandleOptions}. */
+export function isSqliteHandleOptions(value: unknown): value is SqliteHandleOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value);
+}
+
+/**
+ * A request to migrate a database's schema.
+ */
+export interface SqliteMigrateOptions {
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+    /**
+     * The migrations, in any order; those above the database's version and
+     * up to the target run in version order.
+     */
+    migrations: SqliteMigration[];
+    /**
+     * The version to end at (default: the highest migration version).
+     */
+    targetVersion?: number | null;
+}
+
+/** Type guard for {@link SqliteMigrateOptions}. */
+export function isSqliteMigrateOptions(value: unknown): value is SqliteMigrateOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value && 'migrations' in value);
+}
+
+/**
+ * A request to mount a database as the `IO` file system.
+ */
+export interface SqliteMountOptions {
+    /**
+     * The column names (each defaults to the configured default column).
+     */
+    columns?: SqliteFileColumns | null;
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+    /**
+     * The table that holds the files (default: the configured default table,
+     * `osbtk_files` unless changed; created when missing). ASCII letters,
+     * digits and `_`, not starting with a digit or `sqlite_`.
+     */
+    table?: string | null;
+}
+
+/** Type guard for {@link SqliteMountOptions}. */
+export function isSqliteMountOptions(value: unknown): value is SqliteMountOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value);
+}
+
+/**
+ * A request to open a SQLite database.
+ */
+export interface SqliteOpenOptions {
+    /**
+     * Create the file when it is missing (default `true`; ignored when read-only).
+     */
+    create?: boolean | null;
+    /**
+     * The database file path, or `:memory:` for a database that lives only in
+     * memory (default: the configured default path, `osbtk.db` unless changed
+     * with `Sqlite.setDefaults`).
+     */
+    path?: string | null;
+    /**
+     * Open the database read-only (default `false`).
+     */
+    readonly?: boolean | null;
+}
+
+/** Type guard for {@link SqliteOpenOptions}. */
+export function isSqliteOpenOptions(value: unknown): value is SqliteOpenOptions {
+    return typeof value === 'object' && value !== null && ('create' in value || 'path' in value || 'readonly' in value);
+}
+
+/**
+ * A `Sqlite.setDefaults` request: only the given fields change.
+ */
+export interface SqliteSetDefaultsOptions {
+    /**
+     * The file table's column names; only the given ones change.
+     */
+    columns?: SqliteFileColumns | null;
+    /**
+     * The database `Sqlite.open` uses when given no path.
+     */
+    path?: string | null;
+    /**
+     * The file table `Sqlite.mount` uses.
+     */
+    table?: string | null;
+    /**
+     * The schema version stamped on databases `Sqlite.open` creates; `0`
+     * stamps nothing.
+     */
+    userVersion?: number | null;
+}
+
+/** Type guard for {@link SqliteSetDefaultsOptions}. */
+export function isSqliteSetDefaultsOptions(value: unknown): value is SqliteSetDefaultsOptions {
+    return typeof value === 'object' && value !== null && ('columns' in value || 'path' in value || 'table' in value || 'userVersion' in value);
+}
+
+/**
+ * One SQL statement and its parameters.
+ */
+export interface SqliteStatementOptions {
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+    /**
+     * The parameters: an array for `?` placeholders, or an object for named
+     * ones (`:name`, `@name` or `$name`, with or without the prefix). Values
+     * are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as
+     * `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+     */
+    params?: unknown;
+    /**
+     * The SQL statement.
+     */
+    sql: string;
+}
+
+/** Type guard for {@link SqliteStatementOptions}. */
+export function isSqliteStatementOptions(value: unknown): value is SqliteStatementOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value && 'sql' in value);
+}
+
+/**
+ * A request to set a database's schema version.
+ */
+export interface SqliteUserVersionOptions {
+    /**
+     * The database handle from `Sqlite.open`.
+     */
+    handle: number;
+    /**
+     * The schema version (`PRAGMA user_version`).
+     */
+    version: number;
+}
+
+/** Type guard for {@link SqliteUserVersionOptions}. */
+export function isSqliteUserVersionOptions(value: unknown): value is SqliteUserVersionOptions {
+    return typeof value === 'object' && value !== null && ('handle' in value && 'version' in value);
 }
 
 /**

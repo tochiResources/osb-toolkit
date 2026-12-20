@@ -69,3 +69,70 @@ pub struct IoListResult {
     /// The sorted directory entry names.
     pub entries: Vec<String>,
 }
+
+/// What a path is, its size and its timestamps. Times are milliseconds since
+/// the Unix epoch; a time the file system or host does not record is omitted.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoStat {
+    /// Whether the path is a regular file.
+    pub is_file: bool,
+    /// Whether the path is a directory.
+    pub is_dir: bool,
+    /// Whether the path itself is a symbolic link (the other fields describe its target).
+    pub is_symlink: bool,
+    /// The size in bytes (`0` for directories).
+    pub size: f64,
+    /// When the content was last modified.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modified_ms: Option<f64>,
+    /// When the path was created.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created_ms: Option<f64>,
+    /// When the content was last read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accessed_ms: Option<f64>,
+    /// Whether the path is read-only.
+    pub readonly: bool,
+}
+
+/// A request to set when a file was last modified.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoSetModifiedRequest {
+    /// The file path.
+    pub path: String,
+    /// The modification time in milliseconds since the Unix epoch (default: now).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modified_ms: Option<f64>,
+}
+
+/// A request to list a directory's entries with their stats.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoListEntriesRequest {
+    /// The directory path.
+    pub path: String,
+    /// Whether to include everything below the directory (default `false`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub recursive: Option<bool>,
+}
+
+/// One directory entry with its stat.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct IoEntry {
+    /// The entry path relative to the listed directory, with `/` separators.
+    pub path: String,
+    /// The entry's file name.
+    pub name: String,
+    /// The entry's type, size and timestamps.
+    pub stat: IoStat,
+}
+
+/// A directory's entries with their stats, sorted by path.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct IoListEntriesResult {
+    /// The entries, sorted by path.
+    pub entries: Vec<IoEntry>,
+}

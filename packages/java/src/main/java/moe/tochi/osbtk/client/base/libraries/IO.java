@@ -12,8 +12,12 @@ import moe.tochi.osbtk.model.ExportOsuResult;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.ExportStoryboardRequest;
 import moe.tochi.osbtk.model.InjectOsuEventsRequest;
+import moe.tochi.osbtk.model.IoListEntriesRequest;
+import moe.tochi.osbtk.model.IoListEntriesResult;
 import moe.tochi.osbtk.model.IoListResult;
 import moe.tochi.osbtk.model.IoReadResult;
+import moe.tochi.osbtk.model.IoSetModifiedRequest;
+import moe.tochi.osbtk.model.IoStat;
 import moe.tochi.osbtk.model.IoTransferRequest;
 import moe.tochi.osbtk.model.IoWriteRequest;
 import moe.tochi.osbtk.model.IoWriteResult;
@@ -29,6 +33,8 @@ import moe.tochi.osbtk.client.ExportOsbOptions;
 import moe.tochi.osbtk.client.ExportOsuOptions;
 import moe.tochi.osbtk.client.ExportStoryboardOptions;
 import moe.tochi.osbtk.client.InjectOsuEventsOptions;
+import moe.tochi.osbtk.client.IoListEntriesOptions;
+import moe.tochi.osbtk.client.IoSetModifiedOptions;
 import moe.tochi.osbtk.client.IoTransferOptions;
 import moe.tochi.osbtk.client.IoWriteOptions;
 import moe.tochi.osbtk.client.IoWriteTextOptions;
@@ -49,6 +55,71 @@ public abstract class IO {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
+    }
+
+    /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     *
+     * @param path The input file path.
+     *
+     * @return The absolute path
+     */
+    public static String absolute(String path) throws ApiException {
+        return absolute(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The absolute path
+     */
+    public static String absolute(PathOptions options) throws ApiException {
+        return new IOAPI(configuration()).absolute(new PathRequest()
+            .path(options.path)).getValue();
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing.
+     *
+     * @param path The destination file path.
+     * @param content The bytes to write.
+     */
+    public static void append(String path, List<Integer> content) throws ApiException {
+        append(IoWriteOptions.builder().path(path).content(content).build());
+    }
+
+    /**
+     * Append bytes to a file, creating it when missing.
+     *
+     * @param options A request to write raw bytes to a file.
+     */
+    public static void append(IoWriteOptions options) throws ApiException {
+        new IOAPI(configuration()).append(new IoWriteRequest()
+            .content(options.content)
+            .path(options.path));
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing.
+     *
+     * @param path The destination file path.
+     * @param content The UTF-8 text to write.
+     */
+    public static void appendString(String path, String content) throws ApiException {
+        appendString(IoWriteTextOptions.builder().path(path).content(content).build());
+    }
+
+    /**
+     * Append UTF-8 text to a file, creating it when missing.
+     *
+     * @param options A request to write UTF-8 text to a file.
+     */
+    public static void appendString(IoWriteTextOptions options) throws ApiException {
+        new IOAPI(configuration()).appendString(new IoWriteTextRequest()
+            .content(options.content)
+            .path(options.path));
     }
 
     /**
@@ -470,6 +541,65 @@ public abstract class IO {
     }
 
     /**
+     * List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+     *
+     * @param path The directory path.
+     *
+     * @return The directory entries with their stats
+     */
+    public static moe.tochi.osbtk.model.IoListEntriesResult listEntries(String path) throws ApiException {
+        return listEntries(IoListEntriesOptions.builder().path(path).build());
+    }
+
+    /**
+     * List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+     *
+     * @param path The directory path.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The directory entries with their stats
+     */
+    public static moe.tochi.osbtk.model.IoListEntriesResult listEntries(String path, IoListEntriesOptions.Builder options) throws ApiException {
+        return listEntries(options.path(path).build());
+    }
+
+    /**
+     * List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+     *
+     * @param options A request to list a directory's entries with their stats.
+     *
+     * @return The directory entries with their stats
+     */
+    public static moe.tochi.osbtk.model.IoListEntriesResult listEntries(IoListEntriesOptions options) throws ApiException {
+        return new IOAPI(configuration()).listEntries(new IoListEntriesRequest()
+            .path(options.path)
+            .recursive(options.recursive));
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     *
+     * @param path The input file path.
+     *
+     * @return The modification time in milliseconds since the Unix epoch
+     */
+    public static double modifiedTime(String path) throws ApiException {
+        return modifiedTime(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The modification time in milliseconds since the Unix epoch
+     */
+    public static double modifiedTime(PathOptions options) throws ApiException {
+        return new IOAPI(configuration()).modifiedTime(new PathRequest()
+            .path(options.path)).getValue();
+    }
+
+    /**
      * Read a file into a byte array.
      *
      * @param path The input file path.
@@ -513,6 +643,25 @@ public abstract class IO {
     public static String readString(PathOptions options) throws ApiException {
         return new IOAPI(configuration()).readString(new PathRequest()
             .path(options.path)).getValue();
+    }
+
+    /**
+     * Remove an empty directory.
+     *
+     * @param path The input file path.
+     */
+    public static void removeDir(String path) throws ApiException {
+        removeDir(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * Remove an empty directory.
+     *
+     * @param options A request carrying a single file path.
+     */
+    public static void removeDir(PathOptions options) throws ApiException {
+        new IOAPI(configuration()).removeDir(new PathRequest()
+            .path(options.path));
     }
 
     /**
@@ -572,6 +721,78 @@ public abstract class IO {
         new IOAPI(configuration()).rename(new IoTransferRequest()
             .from(options.from)
             .to(options.to));
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     *
+     * @param path The file path.
+     */
+    public static void setModifiedTime(String path) throws ApiException {
+        setModifiedTime(IoSetModifiedOptions.builder().path(path).build());
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     *
+     * @param path The file path.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     */
+    public static void setModifiedTime(String path, IoSetModifiedOptions.Builder options) throws ApiException {
+        setModifiedTime(options.path(path).build());
+    }
+
+    /**
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     *
+     * @param options A request to set when a file was last modified.
+     */
+    public static void setModifiedTime(IoSetModifiedOptions options) throws ApiException {
+        new IOAPI(configuration()).setModifiedTime(new IoSetModifiedRequest()
+            .modifiedMs(options.modifiedMs)
+            .path(options.path));
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     *
+     * @param path The input file path.
+     *
+     * @return The path stat
+     */
+    public static moe.tochi.osbtk.model.IoStat stat(String path) throws ApiException {
+        return stat(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @return The path stat
+     */
+    public static moe.tochi.osbtk.model.IoStat stat(PathOptions options) throws ApiException {
+        return new IOAPI(configuration()).stat(new PathRequest()
+            .path(options.path));
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now.
+     *
+     * @param path The input file path.
+     */
+    public static void touch(String path) throws ApiException {
+        touch(PathOptions.builder().path(path).build());
+    }
+
+    /**
+     * Create a file when it is missing, then set its modification time to now.
+     *
+     * @param options A request carrying a single file path.
+     */
+    public static void touch(PathOptions options) throws ApiException {
+        new IOAPI(configuration()).touch(new PathRequest()
+            .path(options.path));
     }
 
     /**

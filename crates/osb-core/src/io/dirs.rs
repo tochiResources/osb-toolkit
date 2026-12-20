@@ -276,6 +276,19 @@ pub fn remove_file(path: impl AsRef<Path>) -> Result<()> {
 /// Remove an empty directory.
 pub fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
     let path = path.as_ref();
+    if let Some(host) = host() {
+        let text = display(path);
+        let entries = host.list(&text).map_err(|error| host_error(path, error))?;
+        if !entries.is_empty() {
+            return Err(Error::new(
+                path,
+                std::io::Error::other("directory not empty"),
+            ));
+        }
+        return host
+            .remove_dir_all(&text)
+            .map_err(|error| host_error(path, error));
+    }
     if use_memory() {
         let key = MemoryFs::key(path);
         let mut memory = memory_lock();
@@ -293,6 +306,7 @@ pub fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
             ));
         }
         memory.dirs.remove(&key);
+        memory.modified.remove(&key);
         return Ok(());
     }
     #[cfg(not(target_arch = "wasm32"))]

@@ -31,6 +31,7 @@ import { Project } from './Project.js';
 import { Quaternion } from './Quaternion.js';
 import { Render } from './Render.js';
 import { Scriptgen } from './Scriptgen.js';
+import { Sqlite } from './Sqlite.js';
 import { StoryboardField } from './StoryboardField.js';
 import { Subdivision } from './Subdivision.js';
 import { Text } from './Text.js';
@@ -40,7 +41,7 @@ import { Vector2 } from './Vector2.js';
 import { Vector3 } from './Vector3.js';
 import { Vector4 } from './Vector4.js';
 
-export { Adapter, AfterEffects, Assets, Audio, Box2, Color, Command, Curve, Diagnostics, Easing, Engine, Helpers, Image, ImageGen, ImportPlan, IO, Keyframe, Loop, Mask, Math, Matrix4, Media, Optimize, Orientation, Origin, OsuPlayfield, Parsing, Procedural, Project, Quaternion, Render, Scriptgen, StoryboardField, Subdivision, Text, Timeline, TimelineContext, Vector2, Vector3, Vector4 };
+export { Adapter, AfterEffects, Assets, Audio, Box2, Color, Command, Curve, Diagnostics, Easing, Engine, Helpers, Image, ImageGen, ImportPlan, IO, Keyframe, Loop, Mask, Math, Matrix4, Media, Optimize, Orientation, Origin, OsuPlayfield, Parsing, Procedural, Project, Quaternion, Render, Scriptgen, Sqlite, StoryboardField, Subdivision, Text, Timeline, TimelineContext, Vector2, Vector3, Vector4 };
 
 /**
  * The generated stateless WASM bridge surface, grouped by operation noun.
@@ -78,6 +79,7 @@ export class Stateless {
     static readonly Quaternion = Quaternion;
     static readonly Render = Render;
     static readonly Scriptgen = Scriptgen;
+    static readonly Sqlite = Sqlite;
     static readonly StoryboardField = StoryboardField;
     static readonly Subdivision = Subdivision;
     static readonly Text = Text;

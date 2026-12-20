@@ -72,3 +72,88 @@ fn writes_report_whether_they_persisted_in_memory_context() {
     remove_file(&path).unwrap();
     assert!(!exists(&path));
 }
+
+#[test]
+fn stats_files_and_directories() {
+    let dir = temp_dir_create("osb-io-stat").unwrap();
+    let file = dir.join("a.txt");
+    write_string(&file, "hello").unwrap();
+
+    let file_stat = stat(&file).unwrap();
+    assert!(file_stat.is_file && !file_stat.is_dir && !file_stat.is_symlink);
+    assert_eq!(file_stat.size, 5);
+    assert!(file_stat.modified_ms.unwrap() > 1.6e12);
+
+    let dir_stat = stat(&dir).unwrap();
+    assert!(dir_stat.is_dir && !dir_stat.is_file);
+    assert_eq!(dir_stat.size, 0);
+    assert!(stat(dir.join("missing")).is_err());
+
+    set_modified_ms(&file, 1_000_000_000_000.0).unwrap();
+    assert_eq!(modified_ms(&file).unwrap().round(), 1_000_000_000_000.0);
+    touch(&file).unwrap();
+    assert!(modified_ms(&file).unwrap() > 1.6e12);
+    touch(dir.join("new.txt")).unwrap();
+    assert_eq!(file_size(dir.join("new.txt")).unwrap(), 0);
+
+    append(&file, b" world").unwrap();
+    assert_eq!(read_string(&file).unwrap(), "hello world");
+    assert!(absolute(&file).unwrap().ends_with("a.txt"));
+    assert!(Path::new(&absolute(&file).unwrap()).is_absolute());
+
+    remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn lists_entries_with_stats_recursively() {
+    let dir = temp_dir_create("osb-io-entries").unwrap();
+    write_string(dir.join("b.txt"), "bb").unwrap();
+    create_dir_all(dir.join("sub")).unwrap();
+    write_string(dir.join("sub/c.txt"), "ccc").unwrap();
+
+    let flat: Vec<String> = list_entries(&dir, false)
+        .unwrap()
+        .into_iter()
+        .map(|entry| entry.path)
+        .collect();
+    assert_eq!(flat, vec!["b.txt", "sub"]);
+
+    let deep = list_entries(&dir, true).unwrap();
+    let paths: Vec<&str> = deep.iter().map(|entry| entry.path.as_str()).collect();
+    assert_eq!(paths, vec!["b.txt", "sub", "sub/c.txt"]);
+    assert_eq!(deep[2].name, "c.txt");
+    assert_eq!(deep[2].stat.size, 3);
+    assert!(deep[1].stat.is_dir);
+
+    remove_file(dir.join("sub/c.txt")).unwrap();
+    remove_dir(dir.join("sub")).unwrap();
+    assert!(!exists(dir.join("sub")));
+    remove_dir_all(&dir).unwrap();
+}
+
+#[test]
+fn stats_and_times_in_memory_context() {
+    let _guard = with_filesystem(FilesystemContext::Memory);
+    let file = Path::new("/osb-io-memory-stat/x.bin");
+    write(file, [1, 2, 3]).unwrap();
+    let file_stat = stat(file).unwrap();
+    assert!(file_stat.is_file);
+    assert_eq!(file_stat.size, 3);
+    assert!(file_stat.modified_ms.is_some());
+    assert!(stat("/osb-io-memory-stat").unwrap().is_dir);
+
+    set_modified_ms(file, 42.0).unwrap();
+    assert_eq!(modified_ms(file).unwrap(), 42.0);
+    append(file, [4]).unwrap();
+    assert_eq!(read(file).unwrap(), vec![1, 2, 3, 4]);
+
+    rename(file, "/osb-io-memory-stat/y.bin").unwrap();
+    let entries = list_entries("/osb-io-memory-stat", true).unwrap();
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0].path, "y.bin");
+    assert_eq!(
+        absolute("/osb-io-memory-stat/../osb-io-memory-stat/y.bin").unwrap(),
+        "/osb-io-memory-stat/y.bin"
+    );
+    remove_dir_all("/osb-io-memory-stat").unwrap();
+}

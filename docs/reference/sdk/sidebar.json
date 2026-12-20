@@ -132,6 +132,10 @@
         "link": "/reference/sdk/classes/scriptgen"
       },
       {
+        "text": "Sqlite",
+        "link": "/reference/sdk/classes/sqlite"
+      },
+      {
         "text": "StoryboardField",
         "link": "/reference/sdk/classes/storyboardfield"
       },

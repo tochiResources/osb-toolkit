@@ -32,6 +32,8 @@ function baseName(path: string): string {
 export function createBrowserHost(): IOFileHost {
   const files = new Map<string, Uint8Array>();
   const dirs = new Set<string>(['/']);
+  /** Modification times in milliseconds since the Unix epoch, by path. */
+  const modified = new Map<string, number>([['/', Date.now()]]);
 
   const ensureDir = (path: string): void => {
     const normalized = normalizePath(path);
@@ -42,7 +44,10 @@ export function createBrowserHost(): IOFileHost {
     let current = '';
     for (const part of normalized.split('/').filter(Boolean)) {
       current += `/${part}`;
-      dirs.add(current);
+      if (!dirs.has(current)) {
+        dirs.add(current);
+        modified.set(current, Date.now());
+      }
     }
   };
 
@@ -74,6 +79,9 @@ export function createBrowserHost(): IOFileHost {
     for (const dir of Array.from(dirs)) {
       if (dir === normalized || dir.startsWith(prefix)) dirs.delete(dir);
     }
+    for (const entry of Array.from(modified.keys())) {
+      if (entry === normalized || entry.startsWith(prefix)) modified.delete(entry);
+    }
   };
 
   return {
@@ -85,6 +93,7 @@ export function createBrowserHost(): IOFileHost {
       }
       ensureDir(parentOf(normalized));
       files.set(normalized, Uint8Array.from(bytes));
+      modified.set(normalized, Date.now());
     },
     exists: path => {
       const normalized = normalizePath(path);
@@ -113,13 +122,16 @@ export function createBrowserHost(): IOFileHost {
       if (!files.delete(normalized)) {
         throw new Error(`ENOENT: no such file: ${path}`);
       }
+      modified.delete(normalized);
     },
     removeDirAll: path => {
       const normalized = normalizePath(path);
       if (normalized === '/') {
         files.clear();
         dirs.clear();
+        modified.clear();
         dirs.add('/');
+        modified.set('/', Date.now());
         return;
       }
       if (!dirs.has(normalized)) {
@@ -132,6 +144,7 @@ export function createBrowserHost(): IOFileHost {
       const normalized = normalizePath(to);
       ensureDir(parentOf(normalized));
       files.set(normalized, Uint8Array.from(source));
+      modified.set(normalized, Date.now());
     },
     rename: (from, to) => {
       const source = normalizePath(from);
@@ -140,6 +153,8 @@ export function createBrowserHost(): IOFileHost {
         ensureDir(parentOf(target));
         files.set(target, files.get(source)!);
         files.delete(source);
+        modified.set(target, modified.get(source) ?? Date.now());
+        modified.delete(source);
         return;
       }
       if (dirs.has(source)) {
@@ -155,10 +170,31 @@ export function createBrowserHost(): IOFileHost {
           .map(dir => `${target}${dir.slice(source.length)}`);
         removeEntry(source);
         for (const dir of movedDirs) ensureDir(dir);
-        for (const [file, value] of moved) files.set(file, value);
+        for (const [file, value] of moved) {
+          files.set(file, value);
+          modified.set(file, Date.now());
+        }
         return;
       }
       throw new Error(`ENOENT: no such path: ${from}`);
+    },
+    stat: path => {
+      const normalized = normalizePath(path);
+      const file = files.get(normalized);
+      if (file) {
+        return { isFile: true, isDir: false, size: file.length, mtimeMs: modified.get(normalized) };
+      }
+      if (dirs.has(normalized)) {
+        return { isFile: false, isDir: true, size: 0, mtimeMs: modified.get(normalized) };
+      }
+      throw new Error(`ENOENT: no such path: ${path}`);
+    },
+    setModified: (path, modifiedMs) => {
+      const normalized = normalizePath(path);
+      if (!files.has(normalized) && !dirs.has(normalized)) {
+        throw new Error(`ENOENT: no such path: ${path}`);
+      }
+      modified.set(normalized, modifiedMs);
     },
   };
 }

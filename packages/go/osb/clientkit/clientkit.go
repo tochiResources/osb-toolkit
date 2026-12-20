@@ -95,6 +95,8 @@ type Client struct {
 	Render *libraries.Render
 	// Scriptgen is the Scriptgen OsbClient.
 	Scriptgen *libraries.Scriptgen
+	// Sqlite is the Sqlite OsbClient.
+	Sqlite *libraries.Sqlite
 	// Subdivision is the Subdivision OsbClient.
 	Subdivision *libraries.Subdivision
 	// Text is the Text OsbClient.
@@ -144,6 +146,7 @@ func New() (*Client, error) {
 		Project:         new(libraries.Project),
 		Render:          new(libraries.Render),
 		Scriptgen:       new(libraries.Scriptgen),
+		Sqlite:          new(libraries.Sqlite),
 		Subdivision:     new(libraries.Subdivision),
 		Text:            new(libraries.Text),
 		TimelineContext: new(libraries.TimelineContext),

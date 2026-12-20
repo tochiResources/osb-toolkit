@@ -20,6 +20,24 @@ class IOBase {
 public:
     /// Pure virtual destructor so the stateless base client cannot be instantiated.
     virtual ~IOBase() = 0;
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+    static std::string absolute(const PathOptions& options);
+
+    /// Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string absolute(T&& value);
+
+    /// Append bytes to a file, creating it when missing.
+    static void append(const IoWriteOptions& options);
+
+    /// Append bytes to a file, creating it when missing.
+    static void append(std::string path, std::vector<int> content);
+
+    /// Append UTF-8 text to a file, creating it when missing.
+    static void append_string(const IoWriteTextOptions& options);
+
+    /// Append UTF-8 text to a file, creating it when missing.
+    static void append_string(std::string path, std::string content);
+
     /// Copy a file from one path to another.
     static void copy(const IoTransferOptions& options);
 
@@ -128,6 +146,21 @@ public:
     /// List a directory's entry names, sorted.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json list(T&& value);
 
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+    static Json list_entries(const IoListEntriesOptions& options);
+
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json list_entries(T&& value);
+
+    /// List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.
+    static Json list_entries(std::string path, IoListEntriesOptions positional_options);
+
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+    static double modified_time(const PathOptions& options);
+
+    /// Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static double modified_time(T&& value);
+
     /// Read a file into a byte array.
     static Json read(const PathOptions& options);
 
@@ -139,6 +172,12 @@ public:
 
     /// Read a file into a UTF-8 string.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static std::string read_string(T&& value);
+
+    /// Remove an empty directory.
+    static void remove_dir(const PathOptions& options);
+
+    /// Remove an empty directory.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void remove_dir(T&& value);
 
     /// Remove a directory and everything inside it.
     static void remove_dir_all(const PathOptions& options);
@@ -158,6 +197,27 @@ public:
     /// Rename or move a file from one path to another.
     static void rename(std::string from, std::string to);
 
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+    static void set_modified_time(const IoSetModifiedOptions& options);
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void set_modified_time(T&& value);
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+    static void set_modified_time(std::string path, IoSetModifiedOptions positional_options);
+
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+    static Json stat(const PathOptions& options);
+
+    /// Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json stat(T&& value);
+
+    /// Create a file when it is missing, then set its modification time to now.
+    static void touch(const PathOptions& options);
+
+    /// Create a file when it is missing, then set its modification time to now.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static void touch(T&& value);
+
     /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     static Json write(const IoWriteOptions& options);
 
@@ -175,6 +235,119 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline IOBase::~IOBase() = default;
+
+/// The abstract stateless osb_client `Sqlite` base client.
+class SqliteBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~SqliteBase() = 0;
+    /// Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+    static void close(const SqliteHandleOptions& options);
+
+    /// Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> static void close(T&& value);
+
+    /// Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
+    static Json defaults();
+
+    /// Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json execute(const SqliteStatementOptions& options);
+
+    /// Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json execute(int handle, std::string sql);
+
+    /// Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json execute(int handle, std::string sql, SqliteStatementOptions positional_options);
+
+    /// Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+    static void execute_batch(const SqliteBatchOptions& options);
+
+    /// Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+    static void execute_batch(int handle, std::string sql);
+
+    /// Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+    static Json migrate(const SqliteMigrateOptions& options);
+
+    /// Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+    static Json migrate(int handle, std::vector<SqliteMigration> migrations);
+
+    /// Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+    static Json migrate(int handle, std::vector<SqliteMigration> migrations, SqliteMigrateOptions positional_options);
+
+    /// Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+    static void mount(const SqliteMountOptions& options);
+
+    /// Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> static void mount(T&& value);
+
+    /// Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+    static void mount(int handle, SqliteMountOptions positional_options);
+
+    /// Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+    static Json open(const SqliteOpenOptions& options);
+
+    /// Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> static Json open(T&& value);
+
+    /// Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+    static Json open(std::optional<bool> create, SqliteOpenOptions positional_options);
+
+    /// Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json query(const SqliteStatementOptions& options);
+
+    /// Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json query(int handle, std::string sql);
+
+    /// Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+    static Json query(int handle, std::string sql, SqliteStatementOptions positional_options);
+
+    /// Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
+    static Json reset_defaults();
+
+    /// Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+    static bool save(const SqliteHandleOptions& options);
+
+    /// Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> static bool save(T&& value);
+
+    /// Return the serialized bytes of a database (the content of a `.db` file).
+    static Json serialize(const SqliteHandleOptions& options);
+
+    /// Return the serialized bytes of a database (the content of a `.db` file).
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> static Json serialize(T&& value);
+
+    /// Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+    static Json set_defaults(const SqliteSetDefaultsOptions& options);
+
+    /// Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<SqliteFileColumns>, T>, int> = 0> static Json set_defaults(T&& value);
+
+    /// Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+    static Json set_defaults(std::optional<SqliteFileColumns> columns, SqliteSetDefaultsOptions positional_options);
+
+    /// Set a database's schema version (`PRAGMA user_version`).
+    static void set_user_version(const SqliteUserVersionOptions& options);
+
+    /// Set a database's schema version (`PRAGMA user_version`).
+    static void set_user_version(int handle, int version);
+
+    /// Return the `IO` operations to the file system below the mounted database.
+    static void unmount();
+
+    /// Return a database's schema version (`PRAGMA user_version`), for migrations.
+    static double user_version(const SqliteHandleOptions& options);
+
+    /// Return a database's schema version (`PRAGMA user_version`), for migrations.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> static double user_version(T&& value);
+
+    /// Return the bundled SQLite library version.
+    static std::string version();
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline SqliteBase::~SqliteBase() = default;
 
 } // namespace detail
 

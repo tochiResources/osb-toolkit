@@ -7,6 +7,43 @@ export type { Disposable, Json, StatelessRequest } from './runtime.js';
 export type IOContext = 'node' | 'browser' | 'auto';
 
 /** The result of writing raw bytes to a file. */
+/**
+ * What a path is, its size and its timestamps. Times are milliseconds since the
+ * Unix epoch; a time the file system or host does not record is left out.
+ */
+export interface IOStat {
+  isFile: boolean;
+  isDir: boolean;
+  /** Whether the path itself is a symbolic link (the rest describes its target). */
+  isSymlink: boolean;
+  /** The size in bytes (`0` for directories). */
+  size: number;
+  modifiedMs?: number;
+  createdMs?: number;
+  accessedMs?: number;
+  readonly: boolean;
+}
+
+/** A directory entry with its stat, as `IO.listEntries` returns it. */
+export interface IOEntry {
+  /** The path relative to the listed directory, with `/` separators. */
+  path: string;
+  name: string;
+  stat: IOStat;
+}
+
+/** What an `IOFileHost.stat` returns: `IOStat` with the host's time field names. */
+export interface IOHostStat {
+  isFile: boolean;
+  isDir: boolean;
+  isSymlink?: boolean;
+  size: number;
+  mtimeMs?: number;
+  birthtimeMs?: number;
+  atimeMs?: number;
+  readonly?: boolean;
+}
+
 export interface BytesWriteResult {
   /** The bytes that were written. */
   content: Uint8Array;
@@ -64,6 +101,24 @@ export interface IO {
   removeFile(path: string): void;
   /** Removes a directory and everything inside it. */
   removeDirAll(path: string): void;
+  /** The type, size and timestamps of a path. */
+  stat(path: string): IOStat;
+  /** When a path was last modified, in milliseconds since the Unix epoch. */
+  modifiedTime(path: string): number;
+  /** Sets when a file was last modified (default: now). */
+  setModifiedTime(path: string, modifiedMs?: number): void;
+  /** Creates a file when it is missing and sets its modification time to now. */
+  touch(path: string): void;
+  /** A directory's entries with their stats, sorted by path; optionally recursive. */
+  listEntries(path: string, recursive?: boolean): IOEntry[];
+  /** Appends bytes to a file, creating it when missing. */
+  append(path: string, bytes: Uint8Array): void;
+  /** Appends UTF-8 text to a file, creating it when missing. */
+  appendText(path: string, contents: string): void;
+  /** Removes an empty directory. */
+  removeDir(path: string): void;
+  /** The absolute, normalized form of a path. */
+  absolute(path: string): string;
 }
 
 /** The host bridge a context installs for WASM file operations. */
@@ -80,4 +135,8 @@ export interface IOFileHost {
   removeDirAll(path: string): void;
   copy(from: string, to: string): void;
   rename(from: string, to: string): void;
+  /** Optional: a path's stat with times; without it the bridge reports no times. */
+  stat?(path: string): IOHostStat;
+  /** Optional: sets a file's modification time in milliseconds since the Unix epoch. */
+  setModified?(path: string, modifiedMs: number): void;
 }

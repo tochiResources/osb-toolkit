@@ -20,6 +20,7 @@ osb-ae = { version = "0.16.2", path = "../osb-ae" }
 osb-runtime = { version = "0.16.2", path = "../osb-runtime" }
 osb-project = { version = "0.16.2", path = "../osb-project" }
 osb-scriptgen = { version = "0.16.2", path = "../osb-scriptgen" }
+osb-sqlite = { version = "0.16.2", path = "../osb-sqlite" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

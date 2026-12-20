@@ -36,6 +36,7 @@ pub mod sampling;
 pub mod scene_convert;
 pub mod scene_ops;
 pub mod scriptgen;
+pub mod sqlite;
 pub mod storyboard;
 pub mod storyboarding2d;
 pub mod storyboarding3d;
@@ -68,7 +69,8 @@ pub use image_gen::{
     RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
 };
 pub use io::{
-    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoEntry, IoListEntriesRequest, IoListEntriesResult, IoListResult, IoReadResult,
+    IoSetModifiedRequest, IoStat, IoTransferRequest, IoWriteRequest, IoWriteResult,
     IoWriteTextRequest, IoWriteTextResult,
 };
 pub use layers::*;
@@ -148,6 +150,12 @@ pub use scene_ops::{
     Object3dRotationFlipRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
     Sprite2dCreateRequest, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
     Triangle3dCreateRequest,
+};
+pub use sqlite::{
+    SqliteBatchRequest, SqliteDefaults, SqliteExecuteResult, SqliteFileColumns,
+    SqliteHandleRequest, SqliteHandleResult, SqliteMigrateRequest, SqliteMigrateResult,
+    SqliteMigration, SqliteMountRequest, SqliteOpenRequest, SqliteQueryResult,
+    SqliteSetDefaultsRequest, SqliteStatementRequest, SqliteUserVersionRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,

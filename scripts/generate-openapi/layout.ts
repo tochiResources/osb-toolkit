@@ -90,6 +90,7 @@ const tagCategories: Record<string, Category> = {
   Group: 'storyboard',
   Helpers: 'core',
   IO: 'io',
+  Sqlite: 'io',
   Image: 'image',
   ImageGen: 'image',
   Keyframe: 'keyframe',
@@ -200,6 +201,7 @@ const modelRules: [RegExp, Category][] = [
   [/^OszManifest$/, 'beatmap'],
   [/^Optimize/, 'optimize'],
   [/^Io|^IO/, 'io'],
+  [/^Sqlite/, 'io'],
   [
     /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult|VideoCodec|PixelFormat)/,
     'media',

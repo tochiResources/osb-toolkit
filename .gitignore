@@ -51,3 +51,9 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
+
+# SQLite databases a run or test creates (`Sqlite.open` defaults to osbtk.db).
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

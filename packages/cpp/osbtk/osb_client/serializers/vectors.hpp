@@ -392,4 +392,10 @@ inline std::string json(const std::vector<Shape>& value) {
     });
 }
 
+inline std::string json(const std::vector<SqliteMigration>& value) {
+    return detail::array_json(value, [](const SqliteMigration& item) {
+        return json(item);
+    });
+}
+
 } // namespace osbtk::osb_client

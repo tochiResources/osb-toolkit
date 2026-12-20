@@ -11366,6 +11366,65 @@
         ],
         "type": "object"
       },
+      "IoEntry": {
+        "description": "One directory entry with its stat.",
+        "properties": {
+          "name": {
+            "description": "The entry's file name.",
+            "type": "string"
+          },
+          "path": {
+            "description": "The entry path relative to the listed directory, with `/` separators.",
+            "type": "string"
+          },
+          "stat": {
+            "$ref": "#/components/schemas/IoStat",
+            "description": "The entry's type, size and timestamps."
+          }
+        },
+        "required": [
+          "path",
+          "name",
+          "stat"
+        ],
+        "type": "object"
+      },
+      "IoListEntriesRequest": {
+        "description": "A request to list a directory's entries with their stats.",
+        "properties": {
+          "path": {
+            "description": "The directory path.",
+            "type": "string"
+          },
+          "recursive": {
+            "description": "Whether to include everything below the directory (default `false`).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "IoListEntriesResult": {
+        "description": "A directory's entries with their stats, sorted by path.",
+        "properties": {
+          "entries": {
+            "description": "The entries, sorted by path.",
+            "items": {
+              "$ref": "#/components/schemas/IoEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
       "IoListResult": {
         "description": "The sorted entry names of a directory.",
         "properties": {
@@ -11397,6 +11456,85 @@
         },
         "required": [
           "content"
+        ],
+        "type": "object"
+      },
+      "IoSetModifiedRequest": {
+        "description": "A request to set when a file was last modified.",
+        "properties": {
+          "modifiedMs": {
+            "description": "The modification time in milliseconds since the Unix epoch (default: now).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The file path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      },
+      "IoStat": {
+        "description": "What a path is, its size and its timestamps. Times are milliseconds since\nthe Unix epoch; a time the file system or host does not record is omitted.",
+        "properties": {
+          "accessedMs": {
+            "description": "When the content was last read.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "createdMs": {
+            "description": "When the path was created.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "isDir": {
+            "description": "Whether the path is a directory.",
+            "type": "boolean"
+          },
+          "isFile": {
+            "description": "Whether the path is a regular file.",
+            "type": "boolean"
+          },
+          "isSymlink": {
+            "description": "Whether the path itself is a symbolic link (the other fields describe its target).",
+            "type": "boolean"
+          },
+          "modifiedMs": {
+            "description": "When the content was last modified.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "readonly": {
+            "description": "Whether the path is read-only.",
+            "type": "boolean"
+          },
+          "size": {
+            "description": "The size in bytes (`0` for directories).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "isFile",
+          "isDir",
+          "isSymlink",
+          "size",
+          "readonly"
         ],
         "type": "object"
       },
@@ -25982,6 +26120,399 @@
         ],
         "type": "object"
       },
+      "SqliteBatchRequest": {
+        "description": "Several `;`-separated statements without parameters.",
+        "properties": {
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sql": {
+            "description": "The SQL statements.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "sql"
+        ],
+        "type": "object"
+      },
+      "SqliteDefaults": {
+        "description": "What the `Sqlite` operations use when a request leaves a setting out. In a\n`Sqlite.setDefaults` request every field is optional and only the given\nones change.",
+        "properties": {
+          "columns": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SqliteFileColumns",
+                "description": "The file table's column names."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The file table's column names."
+          },
+          "path": {
+            "description": "The database `Sqlite.open` uses when given no path (default `osbtk.db`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "table": {
+            "description": "The file table `Sqlite.mount` uses (default `osbtk_files`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "userVersion": {
+            "description": "The schema version (`PRAGMA user_version`) stamped on databases\n`Sqlite.open` creates; `0` (SQLite's own default) stamps nothing.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SqliteExecuteResult": {
+        "description": "What a statement changed.",
+        "properties": {
+          "changes": {
+            "description": "The rows the statement inserted, updated or deleted.",
+            "format": "double",
+            "type": "number"
+          },
+          "lastInsertRowid": {
+            "description": "The rowid of the last inserted row.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "changes",
+          "lastInsertRowid"
+        ],
+        "type": "object"
+      },
+      "SqliteFileColumns": {
+        "description": "The column names of a mounted file table. Each is optional in requests.",
+        "properties": {
+          "data": {
+            "description": "A file's bytes (default `data`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isDir": {
+            "description": "`1` for directories, `0` for files (default `is_dir`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modified": {
+            "description": "The modification time in milliseconds since the Unix epoch (default `modified`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The normalized absolute path, the primary key (default `path`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SqliteHandleRequest": {
+        "description": "A request naming an open database.",
+        "properties": {
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "type": "object"
+      },
+      "SqliteHandleResult": {
+        "description": "An open database.",
+        "properties": {
+          "handle": {
+            "description": "The handle the other `Sqlite` operations take.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "type": "object"
+      },
+      "SqliteMigrateRequest": {
+        "description": "A request to migrate a database's schema.",
+        "properties": {
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "migrations": {
+            "description": "The migrations, in any order; those above the database's version and\nup to the target run in version order.",
+            "items": {
+              "$ref": "#/components/schemas/SqliteMigration"
+            },
+            "type": "array"
+          },
+          "targetVersion": {
+            "description": "The version to end at (default: the highest migration version).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "handle",
+          "migrations"
+        ],
+        "type": "object"
+      },
+      "SqliteMigrateResult": {
+        "description": "What a migration run did.",
+        "properties": {
+          "applied": {
+            "description": "The versions applied, in order (empty when already up to date).",
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "fromVersion": {
+            "description": "The schema version before the run.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "toVersion": {
+            "description": "The schema version after the run.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "fromVersion",
+          "toVersion",
+          "applied"
+        ],
+        "type": "object"
+      },
+      "SqliteMigration": {
+        "description": "One schema migration: the SQL that brings a database up to `version`.",
+        "properties": {
+          "sql": {
+            "description": "The statements to run (any number, `;`-separated).",
+            "type": "string"
+          },
+          "version": {
+            "description": "The schema version this step produces (at least 1).",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "sql"
+        ],
+        "type": "object"
+      },
+      "SqliteMountRequest": {
+        "description": "A request to mount a database as the `IO` file system.",
+        "properties": {
+          "columns": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SqliteFileColumns",
+                "description": "The column names (each defaults to the configured default column)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The column names (each defaults to the configured default column)."
+          },
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "table": {
+            "description": "The table that holds the files (default: the configured default table,\n`osbtk_files` unless changed; created when missing). ASCII letters,\ndigits and `_`, not starting with a digit or `sqlite_`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "type": "object"
+      },
+      "SqliteOpenRequest": {
+        "description": "A request to open a SQLite database.",
+        "properties": {
+          "create": {
+            "description": "Create the file when it is missing (default `true`; ignored when read-only).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "path": {
+            "description": "The database file path, or `:memory:` for a database that lives only in\nmemory (default: the configured default path, `osbtk.db` unless changed\nwith `Sqlite.setDefaults`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "readonly": {
+            "description": "Open the database read-only (default `false`).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SqliteQueryResult": {
+        "description": "The rows of a query.",
+        "properties": {
+          "columns": {
+            "description": "The result column names.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rows": {
+            "description": "One array of values per row, in column order. Values are `null`,\nnumbers, strings, or blobs as `{\"$blob\": [bytes]}`.",
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "SqliteSetDefaultsRequest": {
+        "description": "A `Sqlite.setDefaults` request: only the given fields change.",
+        "properties": {
+          "columns": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SqliteFileColumns",
+                "description": "The file table's column names; only the given ones change."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The file table's column names; only the given ones change."
+          },
+          "path": {
+            "description": "The database `Sqlite.open` uses when given no path.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "table": {
+            "description": "The file table `Sqlite.mount` uses.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "userVersion": {
+            "description": "The schema version stamped on databases `Sqlite.open` creates; `0`\nstamps nothing.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SqliteStatementRequest": {
+        "description": "One SQL statement and its parameters.",
+        "properties": {
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "params": {
+            "description": "The parameters: an array for `?` placeholders, or an object for named\nones (`:name`, `@name` or `$name`, with or without the prefix). Values\nare `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as\n`{\"$blob\": [bytes]}`; other arrays and objects are stored as JSON text."
+          },
+          "sql": {
+            "description": "The SQL statement.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "sql"
+        ],
+        "type": "object"
+      },
+      "SqliteUserVersionRequest": {
+        "description": "A request to set a database's schema version.",
+        "properties": {
+          "handle": {
+            "description": "The database handle from `Sqlite.open`.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "version": {
+            "description": "The schema version (`PRAGMA user_version`).",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "handle",
+          "version"
+        ],
+        "type": "object"
+      },
       "StartLoopGroupRequest": {
         "description": "Start a loop group.",
         "properties": {
@@ -40061,6 +40592,171 @@
         }
       }
     },
+    "/bridge/IO.absolute": {
+      "post": {
+        "description": "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.",
+        "operationId": "IO.absolute",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The absolute path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "absolute",
+          "static": true,
+          "runtime": false,
+          "options": "PathOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.append": {
+      "post": {
+        "description": "Append bytes to a file, creating it when missing.",
+        "operationId": "IO.append",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The bytes were appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append bytes to a file, creating it when missing.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "append",
+          "static": true,
+          "runtime": false,
+          "options": "IoWriteOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                },
+                {
+                  "name": "content",
+                  "fields": [
+                    "content"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.appendString": {
+      "post": {
+        "description": "Append UTF-8 text to a file, creating it when missing.",
+        "operationId": "IO.appendString",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The text was appended"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Append UTF-8 text to a file, creating it when missing.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "appendString",
+          "static": true,
+          "runtime": false,
+          "options": "IoWriteTextOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                },
+                {
+                  "name": "content",
+                  "fields": [
+                    "content"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/bridge/IO.copy": {
       "post": {
         "description": "Copy a file from one path to another.",
@@ -40991,6 +41687,125 @@
         }
       }
     },
+    "/bridge/IO.listEntries": {
+      "post": {
+        "description": "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.",
+        "operationId": "IO.listEntries",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoListEntriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoListEntriesResult"
+                }
+              }
+            },
+            "description": "The directory entries with their stats"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "List a directory's entries with their stats, sorted by path; with `recursive`, everything below it.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "listEntries",
+          "static": true,
+          "runtime": false,
+          "options": "IoListEntriesOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "recursive"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.modifiedTime": {
+      "post": {
+        "description": "Return when a file or directory was last modified, in milliseconds since the Unix epoch.",
+        "operationId": "IO.modifiedTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The modification time in milliseconds since the Unix epoch"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return when a file or directory was last modified, in milliseconds since the Unix epoch.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "modifiedTime",
+          "static": true,
+          "runtime": false,
+          "options": "PathOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/bridge/IO.read": {
       "post": {
         "description": "Read a file into a byte array.",
@@ -41075,6 +41890,57 @@
         "x-osbtk-sdk-method": {
           "class": "IO",
           "method": "readString",
+          "static": true,
+          "runtime": false,
+          "options": "PathOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.removeDir": {
+      "post": {
+        "description": "Remove an empty directory.",
+        "operationId": "IO.removeDir",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove an empty directory.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "removeDir",
           "static": true,
           "runtime": false,
           "options": "PathOptions",
@@ -41244,6 +42110,176 @@
                   "name": "to",
                   "fields": [
                     "to"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.setModifiedTime": {
+      "post": {
+        "description": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now).",
+        "operationId": "IO.setModifiedTime",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoSetModifiedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The modification time was set"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Set when a file was last modified, in milliseconds since the Unix epoch (default: now).",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "setModifiedTime",
+          "static": true,
+          "runtime": false,
+          "options": "IoSetModifiedOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "modifiedMs"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.stat": {
+      "post": {
+        "description": "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.",
+        "operationId": "IO.stat",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoStat"
+                }
+              }
+            },
+            "description": "The path stat"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "stat",
+          "static": true,
+          "runtime": false,
+          "options": "PathOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/IO.touch": {
+      "post": {
+        "description": "Create a file when it is missing, then set its modification time to now.",
+        "operationId": "IO.touch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was touched"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create a file when it is missing, then set its modification time to now.",
+        "x-osbtk-sdk-method": {
+          "class": "IO",
+          "method": "touch",
+          "static": true,
+          "runtime": false,
+          "options": "PathOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "path",
+                  "fields": [
+                    "path"
                   ]
                 }
               ]
@@ -51269,6 +52305,890 @@
               }
             }
           ]
+        }
+      }
+    },
+    "/bridge/Sqlite.close": {
+      "post": {
+        "description": "Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.",
+        "operationId": "Sqlite.close",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The database was closed"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "close",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteHandleOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.defaults": {
+      "post": {
+        "description": "Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.",
+        "operationId": "Sqlite.defaults",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteDefaults"
+                }
+              }
+            },
+            "description": "The current defaults"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "defaults",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Sqlite.execute": {
+      "post": {
+        "description": "Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.",
+        "operationId": "Sqlite.execute",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteStatementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteExecuteResult"
+                }
+              }
+            },
+            "description": "What the statement changed"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "execute",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteStatementOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "sql",
+                  "fields": [
+                    "sql"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "sql",
+                  "fields": [
+                    "sql"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "params"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.executeBatch": {
+      "post": {
+        "description": "Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.",
+        "operationId": "Sqlite.executeBatch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The statements ran"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "executeBatch",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteBatchOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "sql",
+                  "fields": [
+                    "sql"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.migrate": {
+      "post": {
+        "description": "Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.",
+        "operationId": "Sqlite.migrate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteMigrateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteMigrateResult"
+                }
+              }
+            },
+            "description": "What the run did"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "migrate",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteMigrateOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "migrations",
+                  "fields": [
+                    "migrations"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "migrations",
+                  "fields": [
+                    "migrations"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "targetVersion"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.mount": {
+      "post": {
+        "description": "Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.",
+        "operationId": "Sqlite.mount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteMountRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The database was mounted"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "mount",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteMountOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "columns",
+                  "table"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.open": {
+      "post": {
+        "description": "Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.",
+        "operationId": "Sqlite.open",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteOpenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteHandleResult"
+                }
+              }
+            },
+            "description": "The database handle"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "open",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteOpenOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "create",
+                  "fields": [
+                    "create"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "create",
+                  "fields": [
+                    "create"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "path",
+                  "readonly"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.query": {
+      "post": {
+        "description": "Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.",
+        "operationId": "Sqlite.query",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteStatementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteQueryResult"
+                }
+              }
+            },
+            "description": "The column names and rows"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "query",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteStatementOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "sql",
+                  "fields": [
+                    "sql"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "sql",
+                  "fields": [
+                    "sql"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "params"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.resetDefaults": {
+      "post": {
+        "description": "Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).",
+        "operationId": "Sqlite.resetDefaults",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteDefaults"
+                }
+              }
+            },
+            "description": "The built-in defaults"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "resetDefaults",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Sqlite.save": {
+      "post": {
+        "description": "Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.",
+        "operationId": "Sqlite.save",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the database was written"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "save",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteHandleOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.serialize": {
+      "post": {
+        "description": "Return the serialized bytes of a database (the content of a `.db` file).",
+        "operationId": "Sqlite.serialize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoReadResult"
+                }
+              }
+            },
+            "description": "The database file bytes"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Return the serialized bytes of a database (the content of a `.db` file).",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "serialize",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteHandleOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.setDefaults": {
+      "post": {
+        "description": "Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.",
+        "operationId": "Sqlite.setDefaults",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteSetDefaultsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SqliteDefaults"
+                }
+              }
+            },
+            "description": "The defaults after the change"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "setDefaults",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteSetDefaultsOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "columns",
+                  "fields": [
+                    "columns"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "columns",
+                  "fields": [
+                    "columns"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "Omit<Options, positional fields>",
+                "fields": [
+                  "path",
+                  "table",
+                  "userVersion"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.setUserVersion": {
+      "post": {
+        "description": "Set a database's schema version (`PRAGMA user_version`).",
+        "operationId": "Sqlite.setUserVersion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteUserVersionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The schema version was set"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Set a database's schema version (`PRAGMA user_version`).",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "setUserVersion",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteUserVersionOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                },
+                {
+                  "name": "version",
+                  "fields": [
+                    "version"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.unmount": {
+      "post": {
+        "description": "Return the `IO` operations to the file system below the mounted database.",
+        "operationId": "Sqlite.unmount",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The database was unmounted"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Return the `IO` operations to the file system below the mounted database.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "unmount",
+          "static": true,
+          "runtime": false
+        }
+      }
+    },
+    "/bridge/Sqlite.userVersion": {
+      "post": {
+        "description": "Return a database's schema version (`PRAGMA user_version`), for migrations.",
+        "operationId": "Sqlite.userVersion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SqliteHandleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The schema version"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Return a database's schema version (`PRAGMA user_version`), for migrations.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "userVersion",
+          "static": true,
+          "runtime": false,
+          "options": "SqliteHandleOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "handle",
+                  "fields": [
+                    "handle"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/bridge/Sqlite.version": {
+      "post": {
+        "description": "Return the bundled SQLite library version.",
+        "operationId": "Sqlite.version",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The SQLite version"
+          }
+        },
+        "tags": [
+          "Sqlite"
+        ],
+        "summary": "Return the bundled SQLite library version.",
+        "x-osbtk-sdk-method": {
+          "class": "Sqlite",
+          "method": "version",
+          "static": true,
+          "runtime": false
         }
       }
     },
@@ -94744,7 +96664,7 @@
     "package": "@tochii/osb-sdk-js",
     "version": "0.14.1",
     "manifest": "packages/js/package.json",
-    "contractVersion": "0.15.0",
+    "contractVersion": "0.16.2",
     "source": "packages/openapi/osbtk.openapi.json",
     "methodCasing": "camel",
     "parameterCasing": "camel",

@@ -364,7 +364,14 @@ fn every_openapi_operation_is_dispatched() {
     for (_path, item) in spec["paths"].as_object().unwrap() {
         let op = item["post"]["operationId"].as_str().unwrap();
         openapi_ops.insert(op.to_string());
-        let request = serde_json::json!({ "op": op }).to_string();
+        // An empty `Sqlite.open` is valid and would create the default database
+        // in the working directory; read-only, it only reports it missing.
+        let request = if op == "Sqlite.open" {
+            serde_json::json!({ "op": op, "readonly": true })
+        } else {
+            serde_json::json!({ "op": op })
+        }
+        .to_string();
         let mut response = exec(&request);
         if response.contains("unknown op") {
             response = crate::runtime::runtime_exec(&mut runtime, &request);
@@ -860,6 +867,46 @@ fn io_write_operations_return_content_and_filepath() {
     .unwrap();
     assert_eq!(listed["entries"], serde_json::json!(["a.txt", "a.txt.bin"]));
 
+    let call =
+        |request: Value| -> Value { serde_json::from_str(&exec(&request.to_string())).unwrap() };
+    let stat = call(serde_json::json!({ "op": "IO.stat", "path": filepath }));
+    assert_eq!(stat["isFile"], true);
+    assert_eq!(stat["isDir"], false);
+    assert_eq!(stat["size"], 5.0);
+    assert!(stat["modifiedMs"].as_f64().unwrap() > 1.6e12);
+
+    let set = call(
+        serde_json::json!({ "op": "IO.setModifiedTime", "path": filepath, "modifiedMs": 1.0e12 }),
+    );
+    assert_eq!(set["ok"], true);
+    let modified = call(serde_json::json!({ "op": "IO.modifiedTime", "path": filepath }));
+    assert_eq!(modified["value"].as_f64().unwrap().round(), 1.0e12);
+
+    call(serde_json::json!({ "op": "IO.appendString", "path": filepath, "content": "!" }));
+    call(serde_json::json!({ "op": "IO.append", "path": filepath, "content": [63] }));
+    let appended = call(serde_json::json!({ "op": "IO.readString", "path": filepath }));
+    assert_eq!(appended["value"], "hello!?");
+
+    let touched =
+        call(serde_json::json!({ "op": "IO.touch", "path": format!("{root_path}/sub-touch") }));
+    assert_eq!(touched["ok"], true);
+    let entries =
+        call(serde_json::json!({ "op": "IO.listEntries", "path": root_path, "recursive": true }));
+    let paths: Vec<&str> = entries["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| e["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(paths, vec!["a.txt", "a.txt.bin", "sub-touch"]);
+    assert_eq!(entries["entries"][0]["stat"]["size"], 7.0);
+
+    let absolute = call(serde_json::json!({ "op": "IO.absolute", "path": filepath }));
+    assert!(absolute["value"].as_str().unwrap().ends_with("a.txt"));
+    let missing =
+        call(serde_json::json!({ "op": "IO.stat", "path": format!("{root_path}/missing") }));
+    assert!(missing.get("error").is_some(), "{missing}");
+
     let _ = exec(&serde_json::json!({ "op": "IO.removeDirAll", "path": root_path }).to_string());
 
     let memory_path = format!("{root_path}-memory.txt");
@@ -934,4 +981,82 @@ fn optimize_reduces_keyframes_and_commands_standalone() {
     .unwrap();
     assert_eq!(result["commandsBefore"], 10, "{result}");
     assert_eq!(result["commandsAfter"], 1, "{result}");
+}
+
+#[test]
+fn sqlite_ops_round_trip_through_exec() {
+    let call =
+        |request: Value| -> Value { serde_json::from_str(&exec(&request.to_string())).unwrap() };
+    assert!(call(serde_json::json!({ "op": "Sqlite.version" }))["value"]
+        .as_str()
+        .unwrap()
+        .starts_with('3'));
+
+    let handle =
+        call(serde_json::json!({ "op": "Sqlite.open", "path": ":memory:" }))["handle"].clone();
+    let batch = call(serde_json::json!({
+        "op": "Sqlite.executeBatch",
+        "handle": handle,
+        "sql": "CREATE TABLE beatmaps (id INTEGER PRIMARY KEY, title TEXT, bpm REAL)"
+    }));
+    assert_eq!(batch["ok"], true);
+
+    let inserted = call(serde_json::json!({
+        "op": "Sqlite.execute",
+        "handle": handle,
+        "sql": "INSERT INTO beatmaps (title, bpm) VALUES (:title, :bpm)",
+        "params": { "title": "Sincuvate", "bpm": 200.5 }
+    }));
+    assert_eq!(inserted["changes"], 1.0);
+    assert_eq!(inserted["lastInsertRowid"], 1.0);
+
+    let rows = call(serde_json::json!({
+        "op": "Sqlite.query",
+        "handle": handle,
+        "sql": "SELECT title, bpm FROM beatmaps WHERE bpm > ?",
+        "params": [100]
+    }));
+    assert_eq!(rows["columns"], serde_json::json!(["title", "bpm"]));
+    assert_eq!(rows["rows"], serde_json::json!([["Sincuvate", 200.5]]));
+
+    let exported = call(serde_json::json!({ "op": "Sqlite.serialize", "handle": handle }));
+    assert_eq!(exported["content"].as_array().unwrap().len() % 512, 0);
+
+    call(serde_json::json!({ "op": "Sqlite.setUserVersion", "handle": handle, "version": 7 }));
+    assert_eq!(
+        call(serde_json::json!({ "op": "Sqlite.userVersion", "handle": handle }))["value"],
+        7.0
+    );
+    let defaults = call(serde_json::json!({ "op": "Sqlite.defaults" }));
+    assert_eq!(defaults["path"], "osbtk.db");
+    assert_eq!(defaults["table"], "osbtk_files");
+    assert_eq!(defaults["columns"]["isDir"], "is_dir");
+    let invalid = call(serde_json::json!({ "op": "Sqlite.setDefaults", "table": "bad name" }));
+    assert!(invalid.get("error").is_some(), "{invalid}");
+
+    let migrations = serde_json::json!([
+        { "version": 9, "sql": "CREATE TABLE notes (body TEXT)" },
+        { "version": 8, "sql": "CREATE TABLE tags (name TEXT)" },
+    ]);
+    let migrated = call(
+        serde_json::json!({ "op": "Sqlite.migrate", "handle": handle, "migrations": migrations }),
+    );
+    assert_eq!(migrated["fromVersion"], 7, "{migrated}");
+    assert_eq!(migrated["applied"], serde_json::json!([8, 9]));
+    let again = call(
+        serde_json::json!({ "op": "Sqlite.migrate", "handle": handle, "migrations": migrations }),
+    );
+    assert_eq!(again["applied"], serde_json::json!([]));
+
+    // Mounting is process-wide and these tests run in parallel; osb-sqlite tests it.
+    assert_eq!(
+        call(serde_json::json!({ "op": "Sqlite.unmount" }))["ok"],
+        true
+    );
+
+    let closed = call(serde_json::json!({ "op": "Sqlite.close", "handle": handle }));
+    assert_eq!(closed["ok"], true);
+    let gone =
+        call(serde_json::json!({ "op": "Sqlite.query", "handle": handle, "sql": "SELECT 1" }));
+    assert!(gone.get("error").is_some(), "{gone}");
 }

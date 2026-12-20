@@ -10493,6 +10493,82 @@ public sealed class InjectOsuEventsOptions
 }
 
 /// <summary>
+/// A request to list a directory's entries with their stats.
+/// </summary>
+public sealed class IoListEntriesOptions
+{
+    /// <summary>
+    /// The directory path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Whether to include everything below the directory (default `false`).
+    /// </summary>
+    public bool? Recursive { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoListEntriesOptions.
+    /// </summary>
+    public IoListEntriesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoListEntriesOptions with positional values.
+    /// </summary>
+    public IoListEntriesOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoListEntriesOptions with positional values.
+    /// </summary>
+    public IoListEntriesOptions(string Path, bool? Recursive)
+    {
+        this.Path = Path;
+        this.Recursive = Recursive;
+    }
+}
+
+/// <summary>
+/// A request to set when a file was last modified.
+/// </summary>
+public sealed class IoSetModifiedOptions
+{
+    /// <summary>
+    /// The modification time in milliseconds since the Unix epoch (default: now).
+    /// </summary>
+    public double? ModifiedMs { get; set; }
+
+    /// <summary>
+    /// The file path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of IoSetModifiedOptions.
+    /// </summary>
+    public IoSetModifiedOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of IoSetModifiedOptions with positional values.
+    /// </summary>
+    public IoSetModifiedOptions(string Path)
+    {
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of IoSetModifiedOptions with positional values.
+    /// </summary>
+    public IoSetModifiedOptions(string Path, double? ModifiedMs)
+    {
+        this.Path = Path;
+        this.ModifiedMs = ModifiedMs;
+    }
+}
+
+/// <summary>
 /// A request to copy or rename a path.
 /// </summary>
 public sealed class IoTransferOptions
@@ -26992,6 +27068,364 @@ public sealed class SpriteWriteOsbOptions
     public SpriteWriteOsbOptions(ExportSettings ExportSettings)
     {
         this.ExportSettings = ExportSettings;
+    }
+}
+
+/// <summary>
+/// Several `;`-separated statements without parameters.
+/// </summary>
+public sealed class SqliteBatchOptions
+{
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// The SQL statements.
+    /// </summary>
+    public string Sql { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteBatchOptions.
+    /// </summary>
+    public SqliteBatchOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteBatchOptions with positional values.
+    /// </summary>
+    public SqliteBatchOptions(int Handle, string Sql)
+    {
+        this.Handle = Handle;
+        this.Sql = Sql;
+    }
+}
+
+/// <summary>
+/// A request naming an open database.
+/// </summary>
+public sealed class SqliteHandleOptions
+{
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteHandleOptions.
+    /// </summary>
+    public SqliteHandleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteHandleOptions with positional values.
+    /// </summary>
+    public SqliteHandleOptions(int Handle)
+    {
+        this.Handle = Handle;
+    }
+}
+
+/// <summary>
+/// A request to migrate a database's schema.
+/// </summary>
+public sealed class SqliteMigrateOptions
+{
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// The migrations, in any order; those above the database's version and
+    /// up to the target run in version order.
+    /// </summary>
+    public List<SqliteMigration> Migrations { get; set; }
+
+    /// <summary>
+    /// The version to end at (default: the highest migration version).
+    /// </summary>
+    public int? TargetVersion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMigrateOptions.
+    /// </summary>
+    public SqliteMigrateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMigrateOptions with positional values.
+    /// </summary>
+    public SqliteMigrateOptions(int Handle, List<SqliteMigration> Migrations)
+    {
+        this.Handle = Handle;
+        this.Migrations = Migrations;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMigrateOptions with positional values.
+    /// </summary>
+    public SqliteMigrateOptions(int Handle, List<SqliteMigration> Migrations, int? TargetVersion)
+    {
+        this.Handle = Handle;
+        this.Migrations = Migrations;
+        this.TargetVersion = TargetVersion;
+    }
+}
+
+/// <summary>
+/// A request to mount a database as the `IO` file system.
+/// </summary>
+public sealed class SqliteMountOptions
+{
+    /// <summary>
+    /// The column names (each defaults to the configured default column).
+    /// </summary>
+    public SqliteFileColumns Columns { get; set; }
+
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// The table that holds the files (default: the configured default table,
+    /// `osbtk_files` unless changed; created when missing). ASCII letters,
+    /// digits and `_`, not starting with a digit or `sqlite_`.
+    /// </summary>
+    public string Table { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMountOptions.
+    /// </summary>
+    public SqliteMountOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMountOptions with positional values.
+    /// </summary>
+    public SqliteMountOptions(int Handle)
+    {
+        this.Handle = Handle;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMountOptions with positional values.
+    /// </summary>
+    public SqliteMountOptions(int Handle, SqliteFileColumns Columns)
+    {
+        this.Handle = Handle;
+        this.Columns = Columns;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteMountOptions with positional values.
+    /// </summary>
+    public SqliteMountOptions(int Handle, SqliteFileColumns Columns, string Table)
+    {
+        this.Handle = Handle;
+        this.Columns = Columns;
+        this.Table = Table;
+    }
+}
+
+/// <summary>
+/// A request to open a SQLite database.
+/// </summary>
+public sealed class SqliteOpenOptions
+{
+    /// <summary>
+    /// Create the file when it is missing (default `true`; ignored when read-only).
+    /// </summary>
+    public bool? Create { get; set; }
+
+    /// <summary>
+    /// The database file path, or `:memory:` for a database that lives only in
+    /// memory (default: the configured default path, `osbtk.db` unless changed
+    /// with `Sqlite.setDefaults`).
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// Open the database read-only (default `false`).
+    /// </summary>
+    public bool? Readonly { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteOpenOptions.
+    /// </summary>
+    public SqliteOpenOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteOpenOptions with positional values.
+    /// </summary>
+    public SqliteOpenOptions(bool? Create)
+    {
+        this.Create = Create;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteOpenOptions with positional values.
+    /// </summary>
+    public SqliteOpenOptions(bool? Create, string Path)
+    {
+        this.Create = Create;
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteOpenOptions with positional values.
+    /// </summary>
+    public SqliteOpenOptions(bool? Create, string Path, bool? Readonly)
+    {
+        this.Create = Create;
+        this.Path = Path;
+        this.Readonly = Readonly;
+    }
+}
+
+/// <summary>
+/// A `Sqlite.setDefaults` request: only the given fields change.
+/// </summary>
+public sealed class SqliteSetDefaultsOptions
+{
+    /// <summary>
+    /// The file table's column names; only the given ones change.
+    /// </summary>
+    public SqliteFileColumns Columns { get; set; }
+
+    /// <summary>
+    /// The database `Sqlite.open` uses when given no path.
+    /// </summary>
+    public string Path { get; set; }
+
+    /// <summary>
+    /// The file table `Sqlite.mount` uses.
+    /// </summary>
+    public string Table { get; set; }
+
+    /// <summary>
+    /// The schema version stamped on databases `Sqlite.open` creates; `0`
+    /// stamps nothing.
+    /// </summary>
+    public int? UserVersion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteSetDefaultsOptions.
+    /// </summary>
+    public SqliteSetDefaultsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteSetDefaultsOptions with positional values.
+    /// </summary>
+    public SqliteSetDefaultsOptions(SqliteFileColumns Columns)
+    {
+        this.Columns = Columns;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteSetDefaultsOptions with positional values.
+    /// </summary>
+    public SqliteSetDefaultsOptions(SqliteFileColumns Columns, string Path)
+    {
+        this.Columns = Columns;
+        this.Path = Path;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteSetDefaultsOptions with positional values.
+    /// </summary>
+    public SqliteSetDefaultsOptions(SqliteFileColumns Columns, string Path, string Table)
+    {
+        this.Columns = Columns;
+        this.Path = Path;
+        this.Table = Table;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteSetDefaultsOptions with positional values.
+    /// </summary>
+    public SqliteSetDefaultsOptions(SqliteFileColumns Columns, string Path, string Table, int? UserVersion)
+    {
+        this.Columns = Columns;
+        this.Path = Path;
+        this.Table = Table;
+        this.UserVersion = UserVersion;
+    }
+}
+
+/// <summary>
+/// One SQL statement and its parameters.
+/// </summary>
+public sealed class SqliteStatementOptions
+{
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// The parameters: an array for `?` placeholders, or an object for named
+    /// ones (`:name`, `@name` or `$name`, with or without the prefix). Values
+    /// are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as
+    /// `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text.
+    /// </summary>
+    public object Params { get; set; }
+
+    /// <summary>
+    /// The SQL statement.
+    /// </summary>
+    public string Sql { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteStatementOptions.
+    /// </summary>
+    public SqliteStatementOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteStatementOptions with positional values.
+    /// </summary>
+    public SqliteStatementOptions(int Handle, string Sql)
+    {
+        this.Handle = Handle;
+        this.Sql = Sql;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteStatementOptions with positional values.
+    /// </summary>
+    public SqliteStatementOptions(int Handle, string Sql, object Params)
+    {
+        this.Handle = Handle;
+        this.Sql = Sql;
+        this.Params = Params;
+    }
+}
+
+/// <summary>
+/// A request to set a database's schema version.
+/// </summary>
+public sealed class SqliteUserVersionOptions
+{
+    /// <summary>
+    /// The database handle from `Sqlite.open`.
+    /// </summary>
+    public int Handle { get; set; }
+
+    /// <summary>
+    /// The schema version (`PRAGMA user_version`).
+    /// </summary>
+    public int Version { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteUserVersionOptions.
+    /// </summary>
+    public SqliteUserVersionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SqliteUserVersionOptions with positional values.
+    /// </summary>
+    public SqliteUserVersionOptions(int Handle, int Version)
+    {
+        this.Handle = Handle;
+        this.Version = Version;
     }
 }
 
