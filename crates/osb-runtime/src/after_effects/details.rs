@@ -1,0 +1,263 @@
+//! Rich After Effects layer details shared by static and live extraction.
+
+use serde::{Deserialize, Serialize};
+use utoipa::ToSchema;
+
+use crate::storyboarding::{OsbLayer, OsbOrigin};
+
+/// A layer or composition marker.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeMarker {
+    /// The composition time in milliseconds.
+    pub time: f64,
+    /// The marker comment.
+    pub comment: String,
+    /// The marker kind, when known (`origin`, `layer`, `group`, `ignore`, `bool`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    /// The classified marker value, when known.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub value: Option<String>,
+}
+
+/// A supported After Effects effect on a layer.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeEffect {
+    /// The 1-based effect index in the effect stack.
+    pub effect_index: u32,
+    /// The After Effects match name (e.g. `ADBE Fill`).
+    pub match_name: String,
+    /// The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).
+    pub effect_type: String,
+    /// The effect parameters, including color keyframes for `fill`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub params: Option<serde_json::Value>,
+}
+
+/// A shape geometry item with its paint details.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeShape {
+    /// The geometry kind (`rect`, `ellipse`, `star`, `path`).
+    pub shape_type: String,
+    pub pos_offset_x: Option<f64>,
+    pub pos_offset_y: Option<f64>,
+    pub skew: Option<f64>,
+    pub skew_axis: Option<f64>,
+    pub vertices_json: Option<String>,
+    pub shape_size_x: Option<f64>,
+    pub shape_size_y: Option<f64>,
+    pub rect_roundness: Option<f64>,
+    pub poly_points: Option<f64>,
+    pub rotation: Option<f64>,
+    pub inner_radius: Option<f64>,
+    pub inner_roundness: Option<f64>,
+    pub outer_radius: Option<f64>,
+    pub outer_roundness: Option<f64>,
+    pub has_stroke: bool,
+    pub stroke_width: Option<f64>,
+    pub line_cap: Option<String>,
+    pub line_join: Option<String>,
+    pub line_miter_limit: Option<f64>,
+    pub has_dash: bool,
+    pub dash_spacing: Option<f64>,
+    pub dash_gap: Option<f64>,
+    pub dash_offset: Option<f64>,
+    pub has_fill: bool,
+    pub fill_composite: Option<String>,
+    /// The fill color (`#rrggbb`), when read from the vector paint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fill_color: Option<String>,
+    /// The stroke color (`#rrggbb`), when read from the vector paint.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stroke_color: Option<String>,
+}
+
+/// A text layer's document details.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeText {
+    pub input: String,
+    pub font_name: Option<String>,
+    pub font_family: Option<String>,
+    pub font_location: Option<String>,
+    pub font_size: Option<f64>,
+    pub tracking: Option<f64>,
+    pub tsume: Option<f64>,
+    pub scale_x: Option<f64>,
+    pub scale_y: Option<f64>,
+    pub baseline_shift: Option<f64>,
+    pub baseline_locs: Option<String>,
+    pub all_caps: bool,
+    pub font_style: Option<String>,
+    pub line_height: Option<f64>,
+    pub horizontal: bool,
+    pub has_color_fill: bool,
+    pub color: Option<String>,
+    pub has_stroke: bool,
+    pub stroke_color: Option<String>,
+    pub stroke_thickness: Option<f64>,
+}
+
+/// A solid layer's source details.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeSolid {
+    pub bitmap_width: u32,
+    pub bitmap_height: u32,
+    /// The solid color (`#rrggbb`).
+    pub color: String,
+    pub hide: bool,
+}
+
+/// The marker hints AeToOsb reads from a layer's marker comments.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub(super) struct MarkerHints {
+    pub(super) layer: Option<OsbLayer>,
+    pub(super) origin: Option<OsbOrigin>,
+    pub(super) group: Option<String>,
+    pub(super) ignore: bool,
+}
+
+/// The canonical osu! layer for a marker alias, or `None`.
+pub(super) fn layer_marker(comment: &str) -> Option<OsbLayer> {
+    match comment.trim().to_ascii_lowercase().as_str() {
+        "bg" | "background" => Some(OsbLayer::Background),
+        "f" | "fail" => Some(OsbLayer::Fail),
+        "p" | "pass" => Some(OsbLayer::Pass),
+        "fg" | "foreground" => Some(OsbLayer::Foreground),
+        "o" | "overlay" => Some(OsbLayer::Overlay),
+        _ => None,
+    }
+}
+
+/// The canonical osu! origin for a marker alias, or `None`.
+pub(super) fn origin_marker(comment: &str) -> Option<OsbOrigin> {
+    match comment.trim().to_ascii_lowercase().as_str() {
+        "tl" | "topleft" => Some(OsbOrigin::TopLeft),
+        "tc" | "topcentre" | "topcenter" => Some(OsbOrigin::TopCentre),
+        "tr" | "topright" => Some(OsbOrigin::TopRight),
+        "cl" | "centreleft" | "centerleft" => Some(OsbOrigin::CentreLeft),
+        "c" | "centre" | "center" => Some(OsbOrigin::Centre),
+        "cr" | "centreright" | "centerright" => Some(OsbOrigin::CentreRight),
+        "bl" | "bottomleft" => Some(OsbOrigin::BottomLeft),
+        "bc" | "bottomcentre" | "bottomcenter" => Some(OsbOrigin::BottomCentre),
+        "br" | "bottomright" => Some(OsbOrigin::BottomRight),
+        _ => None,
+    }
+}
+
+/// Classify a marker comment into `(kind, value)` for the marker details model.
+pub(super) fn classify_marker(comment: &str) -> (String, Option<String>) {
+    let text = comment.trim();
+    if text.eq_ignore_ascii_case("ignore") {
+        return ("ignore".into(), None);
+    }
+    if let Some(origin) = origin_marker(text) {
+        return ("origin".into(), Some(origin.name().into()));
+    }
+    if let Some(layer) = layer_marker(text) {
+        return ("layer".into(), Some(layer.name().into()));
+    }
+    if text.contains(';') {
+        return ("group".into(), None);
+    }
+    ("bool".into(), None)
+}
+
+/// Read the origin/layer/group/ignore hints from marker comments.
+pub(super) fn marker_hints(markers: &[AeMarker]) -> MarkerHints {
+    let mut hints = MarkerHints::default();
+    for marker in markers {
+        let comment = &marker.comment;
+        if comment.contains(';') {
+            let lower = comment.to_ascii_lowercase();
+            if lower.starts_with("group;") || lower.starts_with("g;") {
+                hints.group = Some(comment.clone());
+            }
+            continue;
+        }
+        if comment.trim().eq_ignore_ascii_case("ignore") {
+            hints.ignore = true;
+        }
+        if hints.origin.is_none() {
+            hints.origin = origin_marker(comment);
+        }
+        if hints.layer.is_none() {
+            hints.layer = layer_marker(comment);
+        }
+    }
+    hints
+}
+
+/// A `#rrggbb` hex color from an After Effects color stream (0..1 or 0..255).
+pub(super) fn color_hex(values: &[f64]) -> Option<String> {
+    if values.len() < 3 {
+        return None;
+    }
+    let raw = &values[..3];
+    let scaled = raw.iter().any(|value| *value > 1.000_001);
+    let channel = |value: f64| {
+        let byte = if scaled { value } else { value * 255.0 };
+        byte.round().clamp(0.0, 255.0) as u8
+    };
+    Some(format!(
+        "#{:02x}{:02x}{:02x}",
+        channel(raw[0]),
+        channel(raw[1]),
+        channel(raw[2])
+    ))
+}
+
+/// Normalize an asset path to a project-relative path (AeToOsb's rule: never
+/// persist an absolute path; paths outside the root keep their file name).
+pub fn project_relative_path(root: Option<&str>, path: &str) -> String {
+    let normalize = |value: &str| {
+        value
+            .replace('\\', "/")
+            .trim_start_matches("./")
+            .trim_end_matches('/')
+            .to_string()
+    };
+    let normalize_relative = |value: &str| -> String {
+        let mut out = String::new();
+        let mut previous_slash = false;
+        for ch in value.replace('\\', "/").chars() {
+            if ch == '/' {
+                if !previous_slash && !out.is_empty() {
+                    out.push(ch);
+                }
+                previous_slash = true;
+            } else {
+                out.push(ch);
+                previous_slash = false;
+            }
+        }
+        let out = out.trim_start_matches("./").to_string();
+        out
+    };
+    let absolute = |value: &str| {
+        value.starts_with('/') || value.starts_with('\\') || value.as_bytes().get(1) == Some(&b':')
+    };
+    let abs = normalize(path);
+    if path.is_empty() {
+        return String::new();
+    }
+    if !absolute(path) && !abs.starts_with("..") {
+        return normalize_relative(&abs);
+    }
+    if let Some(root) = root.map(normalize).filter(|root| !root.is_empty()) {
+        if let Some(rest) = abs.strip_prefix(&format!("{root}/")) {
+            return normalize_relative(rest);
+        }
+        let lower_abs = abs.to_ascii_lowercase();
+        let lower_prefix = format!("{}/", root.to_ascii_lowercase());
+        if lower_abs.starts_with(&lower_prefix) {
+            return normalize_relative(&abs[lower_prefix.len()..]);
+        }
+    }
+    abs.rsplit('/').next().unwrap_or(&abs).to_string()
+}

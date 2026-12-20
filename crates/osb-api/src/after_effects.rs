@@ -4,8 +4,10 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_runtime::after_effects::{
-    AeChannel, AeCompositionRow, AeItem, AeItemKind, AeKeyframe, AeKeyframeRow, AeLayer,
-    AeLayerRow, AeLayerType, AeLiveSnapshot, AeParseOptions, AeProject, AE_EASING_INTENSITY,
+    AeChannel, AeCompositionRow, AeEffect, AeEffectRow, AeItem, AeItemKind, AeKeyframe,
+    AeKeyframeRow, AeLayer, AeLayerRow, AeLayerType, AeLiveSnapshot, AeMarker, AeMarkerRow,
+    AeParseOptions, AeProject, AeShape, AeShapeRow, AeSolid, AeSolidRow, AeText, AeTextRow,
+    AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.

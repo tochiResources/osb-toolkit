@@ -44,6 +44,24 @@ impl Interpolation {
     }
 }
 
+/// A layer or composition marker parsed from an `ADBE Marker` property.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Marker {
+    /// The marker time in composition seconds.
+    pub time_seconds: f64,
+    /// The marker comment.
+    pub comment: String,
+}
+
+/// The basic fields of a text layer's `ADBE Text Document` value.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct TextDocument {
+    /// The text content.
+    pub input: String,
+    /// The applied font name, when present.
+    pub font_name: Option<String>,
+}
+
 /// One keyframe of an animated property stream.
 ///
 /// The value and easing layout follows the py-aep `.aep` specification: numeric
@@ -225,6 +243,10 @@ pub struct Property {
     pub select_options: Vec<String>,
     /// The property's value stream, for leaf properties.
     pub stream: Option<Stream>,
+    /// Markers, for an `ADBE Marker` property.
+    pub markers: Vec<Marker>,
+    /// Text document details, for an `ADBE Text Document` property.
+    pub text_document: Option<TextDocument>,
 }
 
 /// Either a list of blocks (`tdgp`) or a loose block sequence (`parT`).
@@ -300,6 +322,14 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
 
     match input {
         PropInput::List(head) => {
+            if head.identifier == "mrst" {
+                prop.markers = parse_markers(head);
+                return Ok(prop);
+            }
+            if head.identifier == "btds" {
+                prop.text_document = parse_text_document(head);
+                return Ok(prop);
+            }
             // A leaf property's value stream, or an orientation wrapper holding one.
             if head.identifier == "tdbs" {
                 return Ok(parse_stream(head, match_name));
@@ -383,6 +413,169 @@ pub(crate) fn parse_property(input: PropInput<'_>, match_name: &str) -> AeResult
     }
 
     Ok(prop)
+}
+
+/// Parse an `mrst` marker list: key times in `tdbs`, comments in `mrky` `Nmrd`s.
+fn parse_markers(mrst: &List) -> Vec<Marker> {
+    let mut times = Vec::new();
+    if let Some(tdbs) = mrst.sublist_find("tdbs") {
+        let time_base = tdbs
+            .find_type("tdb4")
+            .and_then(|block| block.be_u32(0x0C))
+            .unwrap_or(0);
+        if let Some(list) = tdbs.sublist_find("list") {
+            if let (Some(header), Some(data)) = (
+                list.find_type("lhd3"),
+                list.find_type("ldat").and_then(Block::bytes),
+            ) {
+                let count = header.be_u32(0x08).unwrap_or(0) as usize;
+                let item_size = header.be_u32(0x10).unwrap_or(0) as usize;
+                if item_size >= 4 {
+                    for index in 0..count {
+                        let start = index * item_size;
+                        let Some(record) = data.get(start..start + item_size) else {
+                            break;
+                        };
+                        let units =
+                            i32::from_be_bytes([record[0], record[1], record[2], record[3]]);
+                        let seconds = if time_base == 0 {
+                            0.0
+                        } else {
+                            units as f64 / f64::from(time_base)
+                        };
+                        times.push(seconds);
+                    }
+                }
+            }
+        }
+    }
+    let comments: Vec<String> = mrst
+        .sublist_find("mrky")
+        .map(|mrky| {
+            mrky.sublists("Nmrd")
+                .into_iter()
+                .map(|record| {
+                    record
+                        .find_type("Utf8")
+                        .map(Block::text)
+                        .unwrap_or_default()
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let len = times.len().max(comments.len());
+    (0..len)
+        .map(|index| Marker {
+            time_seconds: times.get(index).copied().unwrap_or(0.0),
+            comment: comments.get(index).cloned().unwrap_or_default(),
+        })
+        .collect()
+}
+
+/// Parse a `btds` text document wrapper (`tdbs` stream plus serialized `btdk`).
+fn parse_text_document(btds: &List) -> Option<TextDocument> {
+    let btdk = btds.sublist_find("btdk")?;
+    let bytes = btdk.blocks.iter().find_map(Block::bytes)?;
+    let input = find_postscript_string(bytes, b"/1 [ << /0 << /0 (")
+        .or_else(|| find_postscript_string(bytes, b"/0 << /0 ("))
+        .unwrap_or_default();
+    let font_name =
+        find_postscript_string(bytes, b"/CoolTypeFont /0 << /0 (").filter(|name| !name.is_empty());
+    Some(TextDocument { input, font_name })
+}
+
+fn find_postscript_string(bytes: &[u8], needle: &[u8]) -> Option<String> {
+    let start = bytes
+        .windows(needle.len())
+        .position(|window| window == needle)?;
+    let rest = bytes.get(start + needle.len()..)?;
+    if rest.len() >= 2 && rest[0] == 0xFE && rest[1] == 0xFF {
+        let mut units = Vec::new();
+        let mut index = 2;
+        while index < rest.len() {
+            if rest[index] == b')' {
+                break;
+            }
+            if index + 1 >= rest.len() {
+                break;
+            }
+            let unit = u16::from_be_bytes([rest[index], rest[index + 1]]);
+            index += 2;
+            if unit == u16::from(b'\\') {
+                if index + 1 >= rest.len() {
+                    break;
+                }
+                let escaped = u16::from_be_bytes([rest[index], rest[index + 1]]);
+                index += 2;
+                units.push(match escaped {
+                    x if x == u16::from(b'n') => u16::from(b'\n'),
+                    x if x == u16::from(b'r') => u16::from(b'\r'),
+                    x if x == u16::from(b't') => u16::from(b'\t'),
+                    x if x == u16::from(b'b') => 8,
+                    x if x == u16::from(b'f') => 12,
+                    x => x,
+                });
+            } else {
+                units.push(unit);
+            }
+        }
+        let text = String::from_utf16_lossy(&units);
+        return Some(text.trim_end_matches(['\r', '\n']).to_string());
+    }
+    let mut out = Vec::new();
+    let mut index = 0;
+    while index < rest.len() {
+        let byte = rest[index];
+        if byte == b')' {
+            break;
+        }
+        if byte == b'\\' {
+            index += 1;
+            let escaped = *rest.get(index)?;
+            match escaped {
+                b'n' => out.push(b'\n'),
+                b'r' => out.push(b'\r'),
+                b't' => out.push(b'\t'),
+                b'b' => out.push(8),
+                b'f' => out.push(12),
+                b'(' | b')' | b'\\' => out.push(escaped),
+                b'0'..=b'7' => {
+                    let mut value = u32::from(escaped - b'0');
+                    for _ in 0..2 {
+                        index += 1;
+                        let Some(digit) = rest.get(index).copied() else {
+                            break;
+                        };
+                        if !(b'0'..=b'7').contains(&digit) {
+                            index -= 1;
+                            break;
+                        }
+                        value = value * 8 + u32::from(digit - b'0');
+                    }
+                    out.push(value as u8);
+                }
+                other => out.push(other),
+            }
+        } else {
+            out.push(byte);
+        }
+        index += 1;
+    }
+    let text = decode_text_bytes(&out);
+    Some(text.trim_end_matches(['\r', '\n']).to_string())
+}
+
+fn decode_text_bytes(bytes: &[u8]) -> String {
+    if bytes.len() >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF {
+        let (chunks, _) = bytes[2..].as_chunks::<2>();
+        let units: Vec<u16> = chunks
+            .iter()
+            .map(|pair| u16::from_be_bytes(*pair))
+            .collect();
+        String::from_utf16_lossy(&units)
+    } else {
+        String::from_utf8_lossy(bytes).into_owned()
+    }
 }
 
 /// Parse a `LIST:tdbs` value stream into a leaf property.

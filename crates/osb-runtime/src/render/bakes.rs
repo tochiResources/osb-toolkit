@@ -232,7 +232,11 @@ pub fn plan_bakes(project: &AeProject, options: &BakePlanOptions) -> BakePlan {
             if !options.include_invisible && !layer.visible {
                 continue;
             }
-            let (treatment, reasons) = classify(layer, options);
+            let (treatment, reasons) = if layer.ignore {
+                (LayerTreatment::Skip, vec!["ignored layer".to_string()])
+            } else {
+                classify(layer, options)
+            };
             let mut entry = BakePlanLayer {
                 composition: composition.name.clone(),
                 layer_id: layer.id,

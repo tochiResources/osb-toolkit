@@ -33,7 +33,7 @@ use std::path::Path;
 pub use error::{AeError, AeResult};
 pub use item::{FootageType, Item, ItemType};
 pub use layer::{Layer, LayerFrameBlendMode, LayerQuality, LayerSamplingMode};
-pub use property::{Interpolation, Keyframe, Property, PropertyType, Stream};
+pub use property::{Interpolation, Keyframe, Marker, Property, PropertyType, Stream, TextDocument};
 pub use rifx::{Block, Data, List};
 
 /// Bits per channel.

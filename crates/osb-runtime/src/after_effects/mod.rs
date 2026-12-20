@@ -192,9 +192,39 @@ pub struct AeLayer {
     /// The source frame rate, for sequences.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub frame_rate: Option<f64>,
-    /// The raw After Effects blending-mode code (static projects only).
+    /// The normalized After Effects blending mode (`Normal`, `Add`, ...).
+    #[serde(default = "default_blending_mode")]
+    pub blending_mode: String,
+    /// The layer markers.
     #[serde(default)]
-    pub blending_mode: u8,
+    pub markers: Vec<AeMarker>,
+    /// The layer comment, when set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    /// AeToOsb's `group;<name>;` marker comment, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layer_group: Option<String>,
+    /// Whether an AeToOsb `ignore` marker asks to skip this layer.
+    #[serde(default)]
+    pub ignore: bool,
+    /// The left audio level in decibels (audio layers).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_level_left: Option<f64>,
+    /// The right audio level in decibels (audio layers).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audio_level_right: Option<f64>,
+    /// Supported effects on this layer.
+    #[serde(default)]
+    pub effects: Vec<AeEffect>,
+    /// Shape layer geometries.
+    #[serde(default)]
+    pub shapes: Vec<AeShape>,
+    /// Text layer details.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<AeText>,
+    /// Solid layer details.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub solid: Option<AeSolid>,
     /// The animatable property axes.
     #[serde(default)]
     pub channels: Vec<AeChannel>,
@@ -202,6 +232,10 @@ pub struct AeLayer {
 
 fn default_true() -> bool {
     true
+}
+
+fn default_blending_mode() -> String {
+    "Normal".to_string()
 }
 
 /// A project item: a folder, composition or footage.
@@ -232,6 +266,18 @@ pub struct AeItem {
     /// Whether the footage is a solid.
     #[serde(default)]
     pub solid: bool,
+    /// The footage file path or source item path, when known.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub path: Option<String>,
+    /// The solid fill color (`#rrggbb`), for solid footage.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub solid_color: Option<String>,
+    /// Composition markers.
+    #[serde(default)]
+    pub markers: Vec<AeMarker>,
+    /// Whether a live extraction marked this composition as nested.
+    #[serde(default)]
+    pub within_composition: bool,
     /// The composition's layers, top to bottom.
     #[serde(default)]
     pub layers: Vec<AeLayer>,
@@ -244,7 +290,7 @@ pub struct AeItem {
 pub const AE_EASING_INTENSITY: f64 = 4.6;
 
 /// How After Effects keyframes are turned into toolkit keyframes.
-#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct AeParseOptions {
     /// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by
@@ -255,6 +301,9 @@ pub struct AeParseOptions {
     /// default); `false` uses the named easing instead (linear when none).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_easing: Option<bool>,
+    /// The project root used to turn absolute footage paths into relative ones.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub project_root: Option<String>,
 }
 
 /// An After Effects project in storyboard units.
@@ -287,7 +336,15 @@ impl AeProject {
 #[cfg(test)]
 mod tests;
 
+mod details;
+pub use details::*;
+mod extract;
+mod shapes;
+use extract::*;
+use shapes::*;
 mod live;
-pub use live::*;
+use live::Field;
+mod live_rows;
+pub use live_rows::*;
 mod channels;
 use channels::*;

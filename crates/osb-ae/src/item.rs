@@ -61,6 +61,12 @@ pub struct Item {
     pub footage_type: FootageType,
     /// Background colour for compositions.
     pub background_color: [u8; 3],
+    /// The source file path stored in the footage asset descriptor, when present.
+    pub file_path: Option<String>,
+    /// The solid fill colour for solid footage, when present.
+    pub solid_color: Option<[u8; 3]>,
+    /// Composition markers.
+    pub markers: Vec<crate::property::Marker>,
     /// Layers (compositions only).
     pub composition_layers: Vec<Layer>,
 }
@@ -79,16 +85,27 @@ fn trailing_file_name(data: &[u8]) -> Option<String> {
     name.contains('.').then_some(name)
 }
 
-/// The file name from an `Als2`/`alas` asset descriptor (`"fullpath":"…"`).
-fn asset_file_name(pin: &List) -> Option<String> {
+/// The full path from an `Als2`/`alas` asset descriptor (`"fullpath":"…"`).
+fn asset_full_path(pin: &List) -> Option<String> {
     let text = pin.sublist_find("Als2")?.find_type("alas")?.text();
     let key = "\"fullpath\":\"";
     let start = text.find(key)? + key.len();
     let rest = &text[start..];
     let end = rest.find('"')?;
     let path = rest[..end].replace("\\\\", "\\");
+    (!path.is_empty()).then_some(path)
+}
+
+/// The file name from an `Als2`/`alas` asset descriptor (`"fullpath":"…"`).
+fn asset_file_name(pin: &List) -> Option<String> {
+    let path = asset_full_path(pin)?;
     let name = path.rsplit(['\\', '/']).next()?;
     (!name.is_empty()).then(|| name.to_string())
+}
+
+fn be_f32_at(bytes: &[u8], offset: usize) -> Option<f32> {
+    let slice = bytes.get(offset..offset + 4)?;
+    Some(f32::from_be_bytes([slice[0], slice[1], slice[2], slice[3]]))
 }
 
 fn replace_nul_with_space(data: &[u8]) -> String {
@@ -177,10 +194,20 @@ fn parse_footage(list: &List, item: &mut Item) -> AeResult<()> {
         seconds_dividend as f64 / seconds_divisor as f64
     };
 
+    item.file_path = asset_full_path(pin);
+
     if let Some(opti) = pin.find_type("opti") {
         if let Some(bytes) = opti.bytes() {
             if bytes.len() >= 6 {
                 item.footage_type = FootageType::from_u16(u16::from_be_bytes([bytes[4], bytes[5]]));
+            }
+            if item.footage_type == FootageType::Solid && bytes.len() >= 26 {
+                let channel = |offset: usize| {
+                    be_f32_at(bytes, offset)
+                        .map(|value| (value.clamp(0.0, 1.0) * 255.0).round() as u8)
+                        .unwrap_or(0)
+                };
+                item.solid_color = Some([channel(14), channel(18), channel(22)]);
             }
             match item.footage_type {
                 FootageType::Solid => {

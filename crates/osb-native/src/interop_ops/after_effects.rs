@@ -24,7 +24,15 @@ pub(super) fn parse_aep(value: &Value) -> String {
         return ae_project_json(osb_ae::from_bytes(&request.bytes), &options);
     }
     match request.path {
-        Some(path) => ae_project_json(osb_ae::open(path), &options),
+        Some(path) => {
+            let mut options = options;
+            if options.project_root.is_none() {
+                options.project_root = std::path::Path::new(&path)
+                    .parent()
+                    .map(|parent| parent.to_string_lossy().into_owned());
+            }
+            ae_project_json(osb_ae::open(&path), &options)
+        }
         None => error_json("AfterEffects.parseAep requires `path` or `bytes`"),
     }
 }
@@ -36,7 +44,15 @@ pub(super) fn parse_aepx(value: &Value) -> String {
         return ae_project_json(osb_ae::from_aepx(&text), &options);
     }
     match request.path {
-        Some(path) => ae_project_json(osb_ae::open_aepx(path), &options),
+        Some(path) => {
+            let mut options = options;
+            if options.project_root.is_none() {
+                options.project_root = std::path::Path::new(&path)
+                    .parent()
+                    .map(|parent| parent.to_string_lossy().into_owned());
+            }
+            ae_project_json(osb_ae::open_aepx(&path), &options)
+        }
         None => error_json("AfterEffects.parseAepx requires `path` or `text`"),
     }
 }

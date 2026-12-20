@@ -1,6 +1,18 @@
 #[allow(unused_imports)]
 use super::*;
 
+/// The source item details a static layer draws from.
+#[derive(Debug, Clone, Default)]
+pub(super) struct SourceInfo {
+    pub(super) name: String,
+    pub(super) kind: AeItemKind,
+    pub(super) width: u16,
+    pub(super) height: u16,
+    pub(super) solid: bool,
+    pub(super) solid_color: Option<[u8; 3]>,
+    pub(super) file_path: Option<String>,
+}
+
 pub(super) fn item_kind(item: &osb_ae::Item) -> Option<AeItemKind> {
     match item.item_type {
         osb_ae::ItemType::Folder => Some(AeItemKind::Folder),
@@ -10,13 +22,27 @@ pub(super) fn item_kind(item: &osb_ae::Item) -> Option<AeItemKind> {
     }
 }
 
-pub(super) fn collect_sources(
-    item: &osb_ae::Item,
-    out: &mut HashMap<u32, (String, AeItemKind, bool)>,
-) {
+pub(super) fn collect_sources(item: &osb_ae::Item, out: &mut HashMap<u32, SourceInfo>) {
+    if item.id == 0 {
+        for child in &item.folder_contents {
+            collect_sources(child, out);
+        }
+        return;
+    }
     if let Some(kind) = item_kind(item) {
         let solid = item.footage_type == osb_ae::FootageType::Solid;
-        out.insert(item.id, (item.name.clone(), kind, solid));
+        out.insert(
+            item.id,
+            SourceInfo {
+                name: item.name.clone(),
+                kind,
+                width: item.footage_dimensions[0],
+                height: item.footage_dimensions[1],
+                solid,
+                solid_color: item.solid_color,
+                file_path: item.file_path.clone(),
+            },
+        );
     }
     for child in &item.folder_contents {
         collect_sources(child, out);
@@ -26,7 +52,8 @@ pub(super) fn collect_sources(
 pub(super) fn flatten(
     item: &osb_ae::Item,
     parent: Option<u32>,
-    sources: &HashMap<u32, (String, AeItemKind, bool)>,
+    sources: &HashMap<u32, SourceInfo>,
+    project_root: Option<&str>,
     out: &mut Vec<AeItem>,
 ) {
     let Some(kind) = item_kind(item) else {
@@ -37,6 +64,15 @@ pub(super) fn flatten(
     if !is_root {
         let [width, height] = item.footage_dimensions;
         let field = Field::for_composition(u32::from(width), u32::from(height));
+        let solid = item.footage_type == osb_ae::FootageType::Solid;
+        let path = item
+            .file_path
+            .as_deref()
+            .map(|path| project_relative_path(project_root, path))
+            .filter(|path| !path.is_empty());
+        let solid_color = item
+            .solid_color
+            .map(|color| format!("#{:02x}{:02x}{:02x}", color[0], color[1], color[2]));
         out.push(AeItem {
             id: item.id,
             name: item.name.clone(),
@@ -46,24 +82,29 @@ pub(super) fn flatten(
             height: u32::from(height),
             frame_rate: item.footage_framerate,
             duration: item.footage_seconds * 1000.0,
-            solid: item.footage_type == osb_ae::FootageType::Solid,
+            solid,
+            path,
+            solid_color,
+            markers: Vec::new(),
+            within_composition: false,
             layers: item
                 .composition_layers
                 .iter()
-                .map(|layer| static_layer(layer, field, sources))
+                .map(|layer| static_layer(layer, field, sources, project_root))
                 .collect(),
         });
     }
     let parent = if is_root { None } else { Some(item.id) };
     for child in &item.folder_contents {
-        flatten(child, parent, sources, out);
+        flatten(child, parent, sources, project_root, out);
     }
 }
 
 pub(super) fn static_layer(
     layer: &osb_ae::Layer,
     field: Field,
-    sources: &HashMap<u32, (String, AeItemKind, bool)>,
+    sources: &HashMap<u32, SourceInfo>,
+    project_root: Option<&str>,
 ) -> AeLayer {
     let source = sources.get(&layer.source_id);
     let layer_type = match layer.layer_type {
@@ -75,15 +116,25 @@ pub(super) fn static_layer(
         _ if layer.adjustment_layer_enabled => AeLayerType::Adjustment,
         _ => match source {
             None => AeLayerType::NullLayer,
-            Some((_, AeItemKind::Composition, _)) => AeLayerType::Composition,
-            Some((_, _, true)) => AeLayerType::Solid,
-            Some((name, _, _)) if is_audio(name) => AeLayerType::Audio,
-            Some((name, _, _)) if is_video(name) => AeLayerType::Video,
+            Some(source) if source.kind == AeItemKind::Composition => AeLayerType::Composition,
+            Some(source) if source.solid => AeLayerType::Solid,
+            Some(source) if is_audio(&source.name) => AeLayerType::Audio,
+            Some(source) if is_video(&source.name) => AeLayerType::Video,
             Some(_) => AeLayerType::Image,
         },
     };
     let to_ms =
         |layer_seconds: f64| (layer.start_time + layer_seconds * layer.stretch / 100.0) * 1000.0;
+    let details = extract_static(layer, layer_type, source, &to_ms, project_root);
+    let mut channels = transform_channels(&layer.properties, field, &to_ms);
+    for channel in details.color_channels {
+        if !channels
+            .iter()
+            .any(|existing| existing.property == channel.property)
+        {
+            channels.push(channel);
+        }
+    }
     AeLayer {
         id: layer.id,
         index: layer.index,
@@ -91,19 +142,31 @@ pub(super) fn static_layer(
         layer_type,
         source_id: (layer.source_id != 0).then_some(layer.source_id),
         parent_id: (layer.parent_id != 0).then_some(layer.parent_id),
-        path: source.map(|(name, _, _)| name.clone()),
-        osb_layer: None,
-        origin: OsbOrigin::Centre,
+        path: details
+            .source_path
+            .or_else(|| source.map(|source| source.name.clone())),
+        osb_layer: details.osb_layer,
+        origin: details.origin,
         start_time: layer.composition_in_point() * 1000.0,
         end_time: layer.composition_out_point() * 1000.0,
         visible: layer.video_enabled,
-        additive: false,
+        additive: details.additive,
         audio_enabled: layer.audio_enabled,
         three_d: layer.three_d_enabled,
         auto_gen: false,
         frame_rate: None,
-        blending_mode: layer.blending_mode,
-        channels: transform_channels(&layer.properties, field, &to_ms),
+        blending_mode: details.blending_mode,
+        markers: details.markers,
+        comment: None,
+        layer_group: details.layer_group,
+        ignore: details.ignore,
+        audio_level_left: details.audio_level_left,
+        audio_level_right: details.audio_level_right,
+        effects: details.effects,
+        shapes: details.shapes,
+        text: details.text,
+        solid: details.solid,
+        channels,
     }
 }
 

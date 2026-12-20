@@ -181,3 +181,255 @@ fn estimates_and_formats() {
     assert_eq!(format_duration(120.0), "2m");
     assert_eq!(format_duration(3900.0), "1h 5m");
 }
+
+#[test]
+fn bakes_aetoosb_structured_compositions_without_duplicates() {
+    use crate::after_effects::{
+        AeChannel, AeItem, AeItemKind, AeKeyframe, AeLayer, AeLayerType, AeProject,
+    };
+    let layer = |id: u32, name: &str, layer_type: AeLayerType| AeLayer {
+        id,
+        index: id,
+        name: name.into(),
+        layer_type,
+        visible: true,
+        start_time: 0.0,
+        end_time: 1000.0,
+        ..AeLayer::default()
+    };
+    let comp_layer = |id: u32, target: u32, name: &str| {
+        let mut layer = layer(id, name, AeLayerType::Composition);
+        layer.source_id = Some(target);
+        layer
+    };
+    let main_comp = AeItem {
+        id: 100,
+        name: "(Main) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![
+            comp_layer(10, 2, "(Background) SB"),
+            comp_layer(11, 3, "(Foreground) SB"),
+            comp_layer(12, 4, "(Samples) SB"),
+            {
+                let mut audio = layer(13, "song.mp3", AeLayerType::Audio);
+                audio.path = Some("assets/song.mp3".into());
+                audio.audio_level_left = Some(-6.0);
+                audio.audio_level_right = Some(-6.0);
+                audio
+            },
+        ],
+        ..AeItem::default()
+    };
+    let mut bg = layer(20, "bg.png", AeLayerType::Image);
+    bg.path = Some("assets/bg.png".into());
+    let mut sync_audio = layer(21, "song.mp3", AeLayerType::Audio);
+    sync_audio.path = Some("assets/song.mp3".into());
+    let background_comp = AeItem {
+        id: 2,
+        name: "(Background) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![bg, sync_audio.clone()],
+        ..AeItem::default()
+    };
+    let mut fg = layer(30, "fg.png", AeLayerType::Image);
+    fg.path = Some("assets/fg.png".into());
+    fg.osb_layer = Some(OsbLayer::Background);
+    fg.channels.push(AeChannel {
+        property: "opacity".into(),
+        axis: String::new(),
+        keyframes: vec![
+            AeKeyframe::default(),
+            AeKeyframe {
+                time: 1000.0,
+                value: 1.0,
+                ..AeKeyframe::default()
+            },
+        ],
+    });
+    let mut ignored = layer(31, "skip.png", AeLayerType::Image);
+    ignored.path = Some("assets/skip.png".into());
+    ignored.ignore = true;
+    let foreground_comp = AeItem {
+        id: 3,
+        name: "(Foreground) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![fg, ignored, sync_audio],
+        ..AeItem::default()
+    };
+    let mut hit = layer(40, "hit.wav", AeLayerType::Audio);
+    hit.path = Some("assets/hit.wav".into());
+    hit.start_time = 500.0;
+    let samples_comp = AeItem {
+        id: 4,
+        name: "(Samples) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![hit],
+        ..AeItem::default()
+    };
+    let project = AeProject {
+        items: vec![main_comp, background_comp, foreground_comp, samples_comp],
+        ..AeProject::default()
+    };
+    let baked = bake_ae_layers(
+        &project,
+        &AeStoryboardOptions {
+            asset_strip_prefix: "assets/".into(),
+            asset_prefix: "sb/".into(),
+            ..Default::default()
+        },
+    );
+    let sprites: Vec<(&str, OsbLayer, &str)> = baked
+        .iter()
+        .filter_map(|layer| match &layer.object {
+            super::BakedObject::Sprite(sprite) => Some((
+                layer.name.as_str(),
+                layer.osb_layer,
+                sprite.texture_path.as_str(),
+            )),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        sprites,
+        vec![
+            ("bg.png", OsbLayer::Background, "sb/bg.png"),
+            ("fg.png", OsbLayer::Foreground, "sb/fg.png")
+        ]
+    );
+    let samples: Vec<(&str, f64, f64)> = baked
+        .iter()
+        .filter_map(|layer| match &layer.object {
+            super::BakedObject::Sample(sample) => {
+                Some((sample.path.as_str(), sample.time, sample.volume))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(samples.len(), 2, "{samples:?}");
+    assert!(samples
+        .iter()
+        .any(|(path, time, _)| *path == "sb/hit.wav" && *time == 500.0));
+    assert!(samples
+        .iter()
+        .any(|(path, time, volume)| *path == "sb/song.mp3"
+            && *time == 0.0
+            && (*volume - 50.0).abs() < 1.0));
+}
+
+#[test]
+fn bakes_nested_overflow_comps_and_dedupes_audio() {
+    use crate::after_effects::{AeItem, AeItemKind, AeLayer, AeLayerType, AeProject};
+    let layer = |id: u32, name: &str, layer_type: AeLayerType| AeLayer {
+        id,
+        index: id,
+        name: name.into(),
+        layer_type,
+        visible: true,
+        start_time: 0.0,
+        end_time: 1000.0,
+        ..AeLayer::default()
+    };
+    let comp_layer = |id: u32, target: u32, name: &str| {
+        let mut layer = layer(id, name, AeLayerType::Composition);
+        layer.source_id = Some(target);
+        layer
+    };
+    let mut bg = layer(20, "bg.png", AeLayerType::Image);
+    bg.path = Some("assets/bg.png".into());
+    let mut overflow_bg = layer(21, "overflow.png", AeLayerType::Image);
+    overflow_bg.path = Some("assets/overflow.png".into());
+    let mut sync_audio = layer(22, "song.mp3", AeLayerType::Audio);
+    sync_audio.path = Some("assets/song.mp3".into());
+    let background_comp = AeItem {
+        id: 2,
+        name: "(Background) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![
+            bg,
+            comp_layer(23, 22, "(Background) SB 2"),
+            sync_audio.clone(),
+        ],
+        ..AeItem::default()
+    };
+    let overflow_comp = AeItem {
+        id: 22,
+        name: "(Background) SB 2".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![overflow_bg, sync_audio.clone()],
+        ..AeItem::default()
+    };
+    let mut hit = layer(40, "hit.wav", AeLayerType::Audio);
+    hit.path = Some("assets/hit.wav".into());
+    hit.start_time = 500.0;
+    let samples_comp = AeItem {
+        id: 4,
+        name: "(Samples) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![hit.clone(), hit],
+        ..AeItem::default()
+    };
+    let main_comp = AeItem {
+        id: 100,
+        name: "(Main) SB".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![
+            comp_layer(10, 2, "(Background) SB"),
+            comp_layer(11, 4, "(Samples) SB"),
+            sync_audio,
+        ],
+        ..AeItem::default()
+    };
+    let mut cycle = AeItem {
+        id: 200,
+        name: "(Main) Cyclic".into(),
+        kind: AeItemKind::Composition,
+        layers: vec![comp_layer(50, 200, "(Main) Cyclic")],
+        ..AeItem::default()
+    };
+    cycle.markers.push(crate::after_effects::AeMarker {
+        comment: "AeToOsb.imported".into(),
+        ..Default::default()
+    });
+    let project = AeProject {
+        items: vec![
+            main_comp,
+            background_comp,
+            overflow_comp,
+            samples_comp,
+            cycle,
+        ],
+        ..AeProject::default()
+    };
+    let baked = bake_ae_layers(
+        &project,
+        &AeStoryboardOptions {
+            asset_strip_prefix: "assets/".into(),
+            asset_prefix: "sb/".into(),
+            ..Default::default()
+        },
+    );
+    let sprites: Vec<(&str, OsbLayer)> = baked
+        .iter()
+        .filter_map(|layer| match &layer.object {
+            super::BakedObject::Sprite(sprite) => {
+                Some((sprite.texture_path.as_str(), layer.osb_layer))
+            }
+            _ => None,
+        })
+        .collect();
+    assert_eq!(
+        sprites,
+        vec![
+            ("sb/bg.png", OsbLayer::Background),
+            ("sb/overflow.png", OsbLayer::Background)
+        ]
+    );
+    let samples: Vec<(&str, f64)> = baked
+        .iter()
+        .filter_map(|layer| match &layer.object {
+            super::BakedObject::Sample(sample) => Some((sample.path.as_str(), sample.time)),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(samples, vec![("sb/hit.wav", 500.0), ("sb/song.mp3", 0.0)]);
+}

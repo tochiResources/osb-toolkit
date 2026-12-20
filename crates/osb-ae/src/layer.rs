@@ -132,6 +132,8 @@ pub struct Layer {
     pub effects: Vec<crate::property::Property>,
     /// The text properties (`ADBE Text Properties`), for text layers.
     pub text: Option<crate::property::Property>,
+    /// Layer markers (`ADBE Marker`).
+    pub markers: Vec<crate::property::Marker>,
     /// Every top-level property group (transform, masks, effects, …).
     pub properties: Vec<crate::property::Property>,
 }
@@ -152,6 +154,16 @@ fn ratio(ldta: &crate::rifx::Block, offset: usize) -> f64 {
 }
 
 impl Layer {
+    /// The normalized After Effects blending-mode name.
+    pub fn blending_mode_name(&self) -> &'static str {
+        blending_mode_name(self.blending_mode)
+    }
+
+    /// Whether the layer uses the additive blending mode.
+    pub fn is_additive(&self) -> bool {
+        self.blending_mode == 4
+    }
+
     /// The composition in point in seconds: `start_time + in_point * stretch / 100`.
     pub fn composition_in_point(&self) -> f64 {
         self.start_time + self.in_point * self.stretch / 100.0
@@ -160,6 +172,50 @@ impl Layer {
     /// The composition out point in seconds.
     pub fn composition_out_point(&self) -> f64 {
         self.start_time + self.out_point * self.stretch / 100.0
+    }
+}
+
+/// Map the `ldta` transfer-mode code to its After Effects mode name.
+pub fn blending_mode_name(code: u8) -> &'static str {
+    match code {
+        0 | 2 => "Normal",
+        3 => "Dissolve",
+        4 => "Add",
+        5 => "Multiply",
+        6 => "Screen",
+        7 => "Overlay",
+        8 => "SoftLight",
+        9 => "HardLight",
+        10 => "Darken",
+        11 => "Lighten",
+        12 => "ClassicDifference",
+        13 => "Hue",
+        14 => "Saturation",
+        15 => "Color",
+        16 => "Luminosity",
+        17 => "StencilAlpha",
+        18 => "StencilLuma",
+        19 => "SilhouetteAlpha",
+        20 => "SilhouetteLuma",
+        21 => "LuminescentPremultiply",
+        22 => "AlphaAdd",
+        23 => "ClassicColorDodge",
+        24 => "ClassicColorBurn",
+        25 => "Exclusion",
+        26 => "Difference",
+        27 => "ColorDodge",
+        28 => "ColorBurn",
+        29 => "LinearDodge",
+        30 => "LinearBurn",
+        31 => "LinearLight",
+        32 => "VividLight",
+        33 => "PinLight",
+        34 => "HardMix",
+        35 => "LighterColor",
+        36 => "DarkerColor",
+        37 => "Subtract",
+        38 => "Divide",
+        _ => "Normal",
     }
 }
 
@@ -233,6 +289,13 @@ pub(crate) fn parse_layer(list: &List) -> AeResult<Layer> {
         if let Ok(prop) = parse_property(PropInput::List(text), "ADBE Text Properties") {
             layer.text = Some(prop);
         }
+    }
+    if let Some(marker) = layer
+        .properties
+        .iter()
+        .find(|prop| prop.match_name == "ADBE Marker")
+    {
+        layer.markers = marker.markers.clone();
     }
 
     Ok(layer)

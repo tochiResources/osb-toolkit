@@ -1,141 +1,115 @@
 #[allow(unused_imports)]
 use super::*;
 
-// ---------------------------------------------------------------------------
-// Live extraction rows
-// ---------------------------------------------------------------------------
-
-/// A `compositions` row of a live After Effects extraction.
-#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "snake_case", default)]
-pub struct AeCompositionRow {
-    /// The row id (referenced by `AeLayerRow.comp_id`).
-    pub id: u32,
-    /// The composition name.
-    pub name: String,
-    /// The After Effects item id.
-    pub comp_id: i64,
-    /// The duration in milliseconds.
-    pub duration_ms: f64,
-    /// The frame rate.
-    pub frame_rate: f64,
-    /// The width in pixels.
-    pub width: u32,
-    /// The height in pixels.
-    pub height: u32,
+fn easing_from_name(name: &str) -> OsbEasing {
+    serde_json::from_value(serde_json::Value::String(name.to_string())).unwrap_or(OsbEasing::None)
 }
 
-/// A `layers` row of a live After Effects extraction.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "snake_case", default)]
-pub struct AeLayerRow {
-    /// The row id (referenced by `AeKeyframeRow.layer_id`).
-    pub id: u32,
-    /// The composition row id.
-    pub comp_id: u32,
-    /// The layer index.
-    pub layer_index: f64,
-    /// The source name.
-    pub name: String,
-    /// The layer name.
-    pub layer_name: String,
-    /// The stored asset path.
-    pub path: Option<String>,
-    /// The layer type.
-    pub layer_type: AeLayerType,
-    /// The assigned storyboard layer.
-    pub layer_kind: Option<OsbLayer>,
-    /// The in point in milliseconds.
-    pub start_ms: f64,
-    /// The out point in milliseconds.
-    pub end_ms: f64,
-    /// Whether the layer is visible.
-    pub visible: bool,
-    /// Whether the layer blends additively.
-    pub additive: bool,
-    /// Whether the layer's audio is enabled.
-    pub audio_enabled: bool,
-    /// The parent layer row id.
-    pub parent_layer_id: Option<u32>,
-    /// Whether the frames are auto-generated.
-    pub auto_gen: bool,
-    /// The source frame rate.
-    pub frame_rate: Option<f64>,
-    /// Whether the layer is 3D.
-    pub three_d: bool,
-    /// The sprite origin.
-    pub origin: OsbOrigin,
+fn color_channel_from_effect(effect: &AeEffect) -> Option<AeChannel> {
+    if effect.effect_type != "fill" {
+        return None;
+    }
+    let params = effect.params.as_ref()?;
+    let items = params.get("color")?.as_array()?;
+    let mut keyframes = Vec::new();
+    for item in items {
+        let Some(text) = item.get("value").and_then(serde_json::Value::as_str) else {
+            continue;
+        };
+        let time = item
+            .get("time")
+            .and_then(serde_json::Value::as_f64)
+            .unwrap_or(0.0);
+        let easing = item
+            .get("easing")
+            .and_then(serde_json::Value::as_str)
+            .map(easing_from_name)
+            .unwrap_or_default();
+        keyframes.push(AeKeyframe {
+            time,
+            value: 0.0,
+            text: Some(text.to_string()),
+            easing,
+            ..AeKeyframe::default()
+        });
+    }
+    (!keyframes.is_empty()).then(|| AeChannel {
+        property: "fillColor".to_string(),
+        axis: String::new(),
+        keyframes,
+    })
 }
 
-impl Default for AeLayerRow {
-    fn default() -> Self {
-        Self {
-            id: 0,
-            comp_id: 0,
-            layer_index: 0.0,
-            name: String::new(),
-            layer_name: String::new(),
-            path: None,
-            layer_type: AeLayerType::Image,
-            layer_kind: None,
-            start_ms: 0.0,
-            end_ms: 0.0,
-            visible: true,
-            additive: false,
-            audio_enabled: false,
-            parent_layer_id: None,
-            auto_gen: false,
-            frame_rate: None,
-            three_d: false,
-            origin: OsbOrigin::Centre,
-        }
+fn constant_color(property: &str, color: Option<&str>, time: f64) -> Option<AeChannel> {
+    let text = color?.to_string();
+    Some(AeChannel {
+        property: property.to_string(),
+        axis: String::new(),
+        keyframes: vec![AeKeyframe {
+            time,
+            value: 0.0,
+            text: Some(text),
+            ..AeKeyframe::default()
+        }],
+    })
+}
+
+fn map_shape(row: &AeShapeRow) -> AeShape {
+    AeShape {
+        shape_type: row.shape_type.clone(),
+        pos_offset_x: row.pos_offset_x,
+        pos_offset_y: row.pos_offset_y,
+        skew: row.skew,
+        skew_axis: row.skew_axis,
+        vertices_json: row.vertices_json.clone(),
+        shape_size_x: row.shape_size_x,
+        shape_size_y: row.shape_size_y,
+        rect_roundness: row.rect_roundness,
+        poly_points: row.poly_points,
+        rotation: row.rotation,
+        inner_radius: row.inner_radius,
+        inner_roundness: row.inner_roundness,
+        outer_radius: row.outer_radius,
+        outer_roundness: row.outer_roundness,
+        has_stroke: row.has_stroke,
+        stroke_width: row.stroke_width,
+        line_cap: row.line_cap.clone(),
+        line_join: row.line_join.clone(),
+        line_miter_limit: row.line_miter_limit,
+        has_dash: row.has_dash,
+        dash_spacing: row.dash_spacing,
+        dash_gap: row.dash_gap,
+        dash_offset: row.dash_offset,
+        has_fill: row.has_fill,
+        fill_composite: row.fill_composite.clone(),
+        fill_color: None,
+        stroke_color: None,
     }
 }
 
-/// A `keyframes` row of a live After Effects extraction.
-#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "snake_case", default)]
-pub struct AeKeyframeRow {
-    /// The layer row id.
-    pub layer_id: u32,
-    /// The property name.
-    pub property: String,
-    /// The axis (`""`, `x`, `y`, `z`).
-    pub axis: String,
-    /// The keyframe's index in its channel.
-    pub key_index: u32,
-    /// The time in milliseconds.
-    pub time_ms: f64,
-    /// The keyframe value as AE stores it (`null` when the key has no numeric value).
-    pub value_num: Option<f64>,
-    /// The text value (`#rrggbb` colors).
-    pub value_text: Option<String>,
-    /// The named easing.
-    pub easing: OsbEasing,
-    /// The After Effects cubic-bezier ease, first control point x.
-    pub ae_easing_x1: Option<f64>,
-    /// First control point y.
-    pub ae_easing_y1: Option<f64>,
-    /// Second control point x.
-    pub ae_easing_x2: Option<f64>,
-    /// Second control point y.
-    pub ae_easing_y2: Option<f64>,
-    /// Whether the segment holds.
-    pub hold: bool,
-}
-
-/// The rows of a live After Effects extraction (a project database).
-#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct AeLiveSnapshot {
-    /// The `compositions` rows.
-    #[serde(default)]
-    pub compositions: Vec<AeCompositionRow>,
-    /// The `layers` rows, in extraction order.
-    pub layers: Vec<AeLayerRow>,
-    /// The `keyframes` rows.
-    #[serde(default)]
-    pub keyframes: Vec<AeKeyframeRow>,
+fn map_text(row: &AeTextRow) -> AeText {
+    AeText {
+        input: row.input.clone(),
+        font_name: row.font_name.clone(),
+        font_family: row.font_family.clone(),
+        font_location: row.font_location.clone(),
+        font_size: row.font_size,
+        tracking: row.tracking,
+        tsume: row.tsume,
+        scale_x: row.scale_x,
+        scale_y: row.scale_y,
+        baseline_shift: row.baseline_shift,
+        baseline_locs: row.baseline_locs.clone(),
+        all_caps: row.all_caps,
+        font_style: row.font_style.clone(),
+        line_height: row.line_height,
+        horizontal: row.horizontal,
+        has_color_fill: row.has_color_fill,
+        color: row.color.clone(),
+        has_stroke: row.has_stroke,
+        stroke_color: row.stroke_color.clone(),
+        stroke_thickness: row.stroke_thickness,
+    }
 }
 
 impl AeProject {
@@ -166,6 +140,39 @@ impl AeProject {
     }
 
     pub(super) fn live_rows(snapshot: &AeLiveSnapshot) -> Self {
+        let mut keys: HashMap<u32, Vec<&AeKeyframeRow>> = HashMap::new();
+        for key in &snapshot.keyframes {
+            keys.entry(key.layer_id).or_default().push(key);
+        }
+        let mut layer_markers: HashMap<u32, Vec<AeMarker>> = HashMap::new();
+        let mut comp_markers: HashMap<u32, Vec<AeMarker>> = HashMap::new();
+        for row in &snapshot.markers {
+            let marker = live_marker(row);
+            if let Some(layer_id) = row.layer_id {
+                layer_markers.entry(layer_id).or_default().push(marker);
+            } else if let Some(comp_id) = row.comp_id {
+                comp_markers.entry(comp_id).or_default().push(marker);
+            }
+        }
+        let mut effects_by_layer: HashMap<u32, Vec<&AeEffectRow>> = HashMap::new();
+        for row in &snapshot.effects {
+            effects_by_layer.entry(row.layer_id).or_default().push(row);
+        }
+        let mut shapes_by_layer: HashMap<u32, Vec<&AeShapeRow>> = HashMap::new();
+        for row in &snapshot.shape {
+            shapes_by_layer.entry(row.layer_id).or_default().push(row);
+        }
+        let text_by_layer: HashMap<u32, &AeTextRow> = snapshot
+            .text
+            .iter()
+            .map(|row| (row.layer_id, row))
+            .collect();
+        let solid_by_layer: HashMap<u32, &AeSolidRow> = snapshot
+            .solid
+            .iter()
+            .map(|row| (row.layer_id, row))
+            .collect();
+
         let mut items: Vec<AeItem> = snapshot
             .compositions
             .iter()
@@ -173,22 +180,97 @@ impl AeProject {
                 id: row.id,
                 name: row.name.clone(),
                 kind: AeItemKind::Composition,
-                parent_id: None,
+                parent_id: row.parent_layer_id,
                 width: row.width,
                 height: row.height,
                 frame_rate: row.frame_rate,
                 duration: row.duration_ms,
                 solid: false,
+                path: None,
+                solid_color: None,
+                markers: comp_markers.get(&row.id).cloned().unwrap_or_default(),
+                within_composition: row.within_composition,
                 layers: Vec::new(),
             })
             .collect();
 
-        let mut keys: HashMap<u32, Vec<&AeKeyframeRow>> = HashMap::new();
-        for key in &snapshot.keyframes {
-            keys.entry(key.layer_id).or_default().push(key);
-        }
-
         for row in &snapshot.layers {
+            let markers = layer_markers.get(&row.id).cloned().unwrap_or_default();
+            let hints = marker_hints(&markers);
+            let mut details_effects: Vec<AeEffect> = effects_by_layer
+                .get(&row.id)
+                .map(|rows| {
+                    rows.iter()
+                        .map(|effect| AeEffect {
+                            effect_index: effect.effect_index,
+                            match_name: effect.match_name.clone(),
+                            effect_type: effect.effect_type.clone(),
+                            params: serde_json::from_str(&effect.params_json).ok(),
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            let shapes: Vec<AeShape> = shapes_by_layer
+                .get(&row.id)
+                .map(|rows| rows.iter().map(|shape| map_shape(shape)).collect())
+                .unwrap_or_default();
+            let text = text_by_layer.get(&row.id).map(|text| map_text(text));
+            let solid = solid_by_layer.get(&row.id).map(|solid| AeSolid {
+                bitmap_width: solid.bitmap_width,
+                bitmap_height: solid.bitmap_height,
+                color: solid.color.clone(),
+                hide: solid.hide,
+            });
+            let mut channels = live_channels(keys.get(&row.id).map(Vec::as_slice).unwrap_or(&[]));
+            let mut add_channel = |property: &str, channel: Option<AeChannel>| {
+                if let Some(channel) = channel {
+                    if !channels
+                        .iter()
+                        .any(|existing| existing.property == property)
+                    {
+                        channels.push(channel);
+                    }
+                }
+            };
+            if let Some(effect) = details_effects
+                .iter()
+                .find(|effect| effect.effect_type == "fill")
+            {
+                add_channel("fillColor", color_channel_from_effect(effect));
+            }
+            if let Some(text) = &text {
+                if text.has_color_fill {
+                    add_channel(
+                        "fillColor",
+                        constant_color("fillColor", text.color.as_deref(), row.start_ms),
+                    );
+                }
+                if text.has_stroke {
+                    add_channel(
+                        "strokeColor",
+                        constant_color("strokeColor", text.stroke_color.as_deref(), row.start_ms),
+                    );
+                }
+            }
+            if let Some(solid) = &solid {
+                add_channel(
+                    "fillColor",
+                    constant_color("fillColor", Some(&solid.color), row.start_ms),
+                );
+            }
+            let is_audio = row.layer_type == AeLayerType::Audio;
+            let osb_layer = if is_audio || row.layer_type == AeLayerType::Camera {
+                row.layer_kind
+            } else {
+                row.layer_kind
+                    .or(hints.layer)
+                    .or(Some(OsbLayer::Background))
+            };
+            let origin = if is_audio || row.layer_type == AeLayerType::Camera {
+                row.origin
+            } else {
+                hints.origin.unwrap_or(row.origin)
+            };
             let layer = AeLayer {
                 id: row.id,
                 index: row.layer_index.max(0.0) as u32,
@@ -201,8 +283,8 @@ impl AeProject {
                 source_id: None,
                 parent_id: row.parent_layer_id,
                 path: row.path.clone(),
-                osb_layer: row.layer_kind,
-                origin: row.origin,
+                osb_layer,
+                origin,
                 start_time: row.start_ms,
                 end_time: row.end_ms,
                 visible: row.visible,
@@ -211,8 +293,18 @@ impl AeProject {
                 three_d: row.three_d,
                 auto_gen: row.auto_gen,
                 frame_rate: row.frame_rate,
-                blending_mode: 0,
-                channels: live_channels(keys.get(&row.id).map(Vec::as_slice).unwrap_or(&[])),
+                blending_mode: if row.additive { "Add" } else { "Normal" }.to_string(),
+                markers,
+                comment: row.comment.clone(),
+                layer_group: row.layer_group.clone().or(hints.group),
+                ignore: hints.ignore,
+                audio_level_left: row.audio_level_left,
+                audio_level_right: row.audio_level_right,
+                effects: std::mem::take(&mut details_effects),
+                shapes,
+                text,
+                solid,
+                channels,
             };
             let item = match items.iter().position(|item| item.id == row.comp_id) {
                 Some(index) => &mut items[index],
@@ -310,14 +402,20 @@ impl Field {
 impl AeProject {
     /// Normalize a statically parsed `.aep`/`.aepx` project.
     pub fn from_parsed(project: &osb_ae::Project, options: &AeParseOptions) -> Self {
-        Self::parsed(project).with_options(options)
+        Self::parsed(project, options.project_root.as_deref()).with_options(options)
     }
 
-    pub(super) fn parsed(project: &osb_ae::Project) -> Self {
+    pub(super) fn parsed(project: &osb_ae::Project, project_root: Option<&str>) -> Self {
         let mut items = Vec::new();
-        let mut sources: HashMap<u32, (String, AeItemKind, bool)> = HashMap::new();
+        let mut sources: HashMap<u32, SourceInfo> = HashMap::new();
         collect_sources(&project.root_folder, &mut sources);
-        flatten(&project.root_folder, None, &sources, &mut items);
+        flatten(
+            &project.root_folder,
+            None,
+            &sources,
+            project_root,
+            &mut items,
+        );
         AeProject {
             expression_engine: project.expression_engine.clone(),
             bit_depth: match project.depth {

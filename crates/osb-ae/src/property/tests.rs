@@ -144,3 +144,70 @@ fn parses_a_numeric_keyframe_with_per_dimension_ease() {
     assert_eq!(keyframe.in_speed, vec![1.0]);
     assert_eq!(keyframe.out_influence, vec![0.75]);
 }
+
+#[test]
+fn parses_markers_and_text_documents() {
+    let mut tdb4 = vec![0u8; 124];
+    tdb4[2..4].copy_from_slice(&1u16.to_be_bytes());
+    tdb4[0x0C..0x10].copy_from_slice(&25600u32.to_be_bytes());
+    let lhd3 = {
+        let mut bytes = vec![0u8; 52];
+        bytes[0x08..0x0C].copy_from_slice(&2u32.to_be_bytes());
+        bytes[0x10..0x14].copy_from_slice(&16u32.to_be_bytes());
+        bytes
+    };
+    let mut ldat = vec![0u8; 32];
+    ldat[0..4].copy_from_slice(&(172i32 * 256).to_be_bytes());
+    ldat[5] = 3;
+    ldat[16..20].copy_from_slice(&(364i32 * 256).to_be_bytes());
+    ldat[21] = 3;
+    let nmrd = |comment: &str| {
+        list(
+            "Nmrd",
+            vec![
+                block("NmHd", vec![0u8; 20]),
+                block("Utf8", comment.as_bytes().to_vec()),
+            ],
+        )
+    };
+    let mrst = List {
+        identifier: "mrst".to_string(),
+        blocks: vec![
+            list(
+                "tdbs",
+                vec![
+                    block("tdb4", tdb4),
+                    list("list", vec![block("lhd3", lhd3), block("ldat", ldat)]),
+                ],
+            ),
+            list("mrky", vec![nmrd("c"), nmrd("group;hero;")]),
+        ],
+    };
+    let property = parse_property(PropInput::List(&mrst), "ADBE Marker").unwrap();
+    assert_eq!(property.markers.len(), 2);
+    assert_eq!(property.markers[0].comment, "c");
+    assert!((property.markers[0].time_seconds - 1.72).abs() < 1e-9);
+    assert_eq!(property.markers[1].comment, "group;hero;");
+    assert!((property.markers[1].time_seconds - 3.64).abs() < 1e-9);
+
+    let mut doc = Vec::new();
+    doc.extend_from_slice(b" /98 << /0 << /99 /CoolTypeFont /0 << /0 (");
+    doc.extend_from_slice(&[0xFE, 0xFF]);
+    for unit in "ArialMT".encode_utf16() {
+        doc.extend_from_slice(&unit.to_be_bytes());
+    }
+    doc.extend_from_slice(b") >> >> /1 [ << /0 << /0 (");
+    doc.extend_from_slice(&[0xFE, 0xFF]);
+    for unit in "Hello\\r".encode_utf16() {
+        doc.extend_from_slice(&unit.to_be_bytes());
+    }
+    doc.extend_from_slice(b") /5 << >> >> ] >>");
+    let btds = List {
+        identifier: "btds".to_string(),
+        blocks: vec![list("btdk", vec![block("ANON", doc)])],
+    };
+    let property = parse_property(PropInput::List(&btds), "ADBE Text Document").unwrap();
+    let text = property.text_document.expect("text document");
+    assert_eq!(text.input, "Hello");
+    assert_eq!(text.font_name.as_deref(), Some("ArialMT"));
+}
