@@ -75,7 +75,6 @@ func NewGameplayOptions() *GameplayOptions {
 	this.Cursor = &cursor
 	var cursorTrail bool = true
 	this.CursorTrail = &cursorTrail
-	this.Elements = &elements
 	var hitcircle bool = true
 	this.Hitcircle = &hitcircle
 	var hitcircleOverlay bool = true
@@ -116,7 +115,6 @@ func NewGameplayOptionsWithDefaults() *GameplayOptions {
 	this.Cursor = &cursor
 	var cursorTrail bool = true
 	this.CursorTrail = &cursorTrail
-	this.Elements = &elements
 	var hitcircle bool = true
 	this.Hitcircle = &hitcircle
 	var hitcircleOverlay bool = true

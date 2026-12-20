@@ -162,7 +162,14 @@ export function fixGoObjectDefaults(dir: string): void {
     const path = join(dir, file);
     const text = readFileSync(path, 'utf8');
     if (!text.includes(' = {')) continue;
-    const fixed = text.replace(/^\tvar \w+ [\w.*]+ = \{.*\}$\n/gm, '');
+    const removed = new Set<string>();
+    let fixed = text.replace(/^\tvar (\w+) [\w.*]+ = \{.*\}$\n/gm, (_match, name: string) => {
+      removed.add(name);
+      return '';
+    });
+    for (const name of removed) {
+      fixed = fixed.replace(new RegExp(`^\\tthis\\.\\w+ = &${name}$\\n`, 'gm'), '');
+    }
     if (fixed !== text) writeFileSync(path, fixed, 'utf8');
   }
 }
