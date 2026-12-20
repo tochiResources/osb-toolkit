@@ -1,7 +1,13 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
+import {
+  clientSegments,
+  modelSegments,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../../layout';
 import { targets } from '../../shared';
 import {
   ancestorsOf,
@@ -20,6 +26,7 @@ import {
   parameterDescription,
   parentOf,
   readContract,
+  requestModelGenerated,
   restParamName,
   runtimeTags,
   runtimeValueTags,
@@ -52,6 +59,7 @@ import { createIoTypeScript } from './io';
 import { tsMethod } from './method';
 import { emitTypeScriptOptions } from './options';
 import { buildPublicClass } from './public';
+import { canGenerateSync } from './sync';
 
 const ioTypeScript = createIoTypeScript({
   tsDoc,
@@ -78,6 +86,17 @@ function emitTypeScript(contract: Contract): void {
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const isRuntime = runtimeBound.has(tag);
     const operations = ownOperations(contract, tag);
+    const explicitIoSyncBases =
+      tag === 'IO'
+        ? new Set(
+            operations
+              .filter(op => op.name.endsWith('Sync'))
+              .map(op => op.name.slice(0, -'Sync'.length))
+          )
+        : new Set<string>();
+    const syncOperations = operations.filter(
+      op => canGenerateSync(op) && !op.name.endsWith('Sync') && !explicitIoSyncBases.has(op.name)
+    );
     const className = clientName(tag);
     const parent = parentOf(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
@@ -205,6 +224,18 @@ function emitTypeScript(contract: Contract): void {
       if (collidingNames.has(type)) modelAliases.set(type, `${type}Model`);
     }
     const modelType = tsModelAliasResolver(modelAliases);
+    const modelValueImports = new Map<string, Set<string>>();
+    const addModelValueImport = (model: string, fn: string) => {
+      const entries = modelValueImports.get(model) ?? new Set<string>();
+      entries.add(fn);
+      modelValueImports.set(model, entries);
+    };
+    for (const op of syncOperations) {
+      if (op.result) addModelValueImport(op.result, `${op.result}FromJSON`);
+      if (op.body && requestModelGenerated(contract, op.body)) {
+        addModelValueImport(op.body, `${op.body}ToJSON`);
+      }
+    }
 
     // ---------------------------------------------------------------------
     // Abstract generated base/subset class (not exported from public barrels).
@@ -218,11 +249,16 @@ function emitTypeScript(contract: Contract): void {
         : []),
       ...(isRuntime
         ? [
-            `import { disposeClient, isClientDisposed, type Disposable } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`,
+            `import { disposeClient, isClientDisposed, syncBridgeCall, type Disposable } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`,
           ]
         : operations.length > 0
           ? [
               `import { ${apiTag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(apiTag))}';`,
+              ...(tag !== 'IO' && syncOperations.length > 0
+                ? [
+                    `import { syncBridgeCall } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`,
+                  ]
+                : []),
             ]
           : []),
       ...(isRuntime
@@ -241,6 +277,12 @@ function emitTypeScript(contract: Contract): void {
         const alias = modelAliases.get(type);
         return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '${relativeSpecifier(baseDirSegments, modelImportPath(type))}';`;
       }),
+      ...[...modelValueImports.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(
+          ([model, functions]) =>
+            `import { ${[...functions].sort().join(', ')} } from '${relativeSpecifier(baseDirSegments, modelImportPath(model))}';`
+        ),
       ...[...baseClientRefs]
         .sort()
         .filter(name => !(isAnimation && name === 'Sprite'))
@@ -277,7 +319,7 @@ function emitTypeScript(contract: Contract): void {
     }
     if (tag === 'IO') {
       baseImports.push(
-        `import { syncIOExec } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`
+        `import { syncBridgeCall, syncIOExec } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`
       );
       baseImports.push(
         `import { ioAppend, ioAppendBlob, ioAppendBlobSync, ioAppendBuffer, ioAppendBufferSync, ioAppendStream, ioAppendStreamSync, ioAppendSync, ioCancelStream, ioCancelStreamSync, ioCloseReadStream, ioCloseReadStreamSync, ioCloseWriteStream, ioCloseWriteStreamSync, ioOpenReadStream, ioOpenReadStreamSync, ioOpenWriteStream, ioOpenWriteStreamSync, ioRead, ioReadBlob, ioReadBlobSync, ioReadBuffer, ioReadBufferSync, ioReadStream, ioReadStreamChunk, ioReadStreamChunkSync, ioReadStreamSync, ioReadSync, ioWrite, ioWriteBlob, ioWriteBlobSync, ioWriteBuffer, ioWriteBufferSync, ioWriteStream, ioWriteStreamChunk, ioWriteStreamChunkSync, ioWriteStreamSync, ioWriteSync } from '../../../../../client/io';`
@@ -326,19 +368,41 @@ function emitTypeScript(contract: Contract): void {
           );
         }
       }
+      for (const op of syncOperations) {
+        parts.push(
+          tsMethod(
+            tag,
+            op,
+            optionFor(contract, op),
+            clientType,
+            !isRuntime,
+            modelType,
+            contract,
+            true
+          )
+        );
+      }
       methods = parts.join('\n\n');
     } else {
-      methods = operations
-        .map(op =>
-          tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime, modelType, contract)
-        )
-        .join('\n\n');
+      const parts: string[] = [];
+      for (const op of operations) {
+        const option = optionFor(contract, op);
+        parts.push(tsMethod(tag, op, option, clientType, !isRuntime, modelType, contract));
+        if (syncOperations.includes(op)) {
+          parts.push(tsMethod(tag, op, option, clientType, !isRuntime, modelType, contract, true));
+        }
+      }
+      methods = parts.join('\n\n');
     }
+    const spriteExtras = tsSpriteExtras();
+    const spriteExtrasSync = tsSpriteExtras(true);
     const extras =
       tag === 'Sprite'
-        ? `\n\n${tsSpriteExtras()}`
+        ? `\n\n${spriteExtras}\n\n${spriteExtrasSync}`
         : tag === 'Group'
-          ? `\n\n${tsSpriteExtras().replaceAll('sprite', 'group').replaceAll('Sprite', 'Group')}`
+          ? `\n\n${[spriteExtras, spriteExtrasSync]
+              .map(extras => extras.replaceAll('sprite', 'group').replaceAll('Sprite', 'Group'))
+              .join('\n\n')}`
           : '';
     const valueModelRaw = valueModelName(tag);
     const valueModelTs = modelAliases.get(valueModelRaw) ?? valueModelRaw;
@@ -445,7 +509,6 @@ function emitTypeScript(contract: Contract): void {
     'utf8'
   );
 }
-
 
 export function emitTypeScriptClient(): void {
   emitTypeScript(readContract());

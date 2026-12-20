@@ -1,7 +1,10 @@
 import type { Configuration } from '../../../runtime';
 import { LoopAPI } from '../../../api/loops/LoopAPI';
+import { syncBridgeCall } from '../../../bridge';
 import type { LoopDetectResult } from '../../../models/api/loops/LoopDetectResult';
 import type { LoopSample } from '../../../models/loops/LoopSample';
+import { LoopDetectRequestToJSON } from '../../../models/api/loops/LoopDetectRequest';
+import { LoopDetectResultFromJSON } from '../../../models/api/loops/LoopDetectResult';
 import type { LoopDetectOptions } from '../../options';
 import { isLoopDetectOptions } from '../../options';
 
@@ -55,5 +58,49 @@ export abstract class Loop {
                   throw new TypeError(`detect: unsupported arguments`);
               })();
         return new LoopAPI(this.configuration).detect(options);
+    }
+
+    /**
+     * Detect a repeating loop period in a channel or sample sequence.
+     *
+     * Synchronous variant of `detect`.
+     *
+     * @param samples The sampled signal.
+     * @param minPeriod Minimum candidate period.
+     * @param maxPeriod Maximum candidate period.
+     * @param tolerance Maximum allowed mismatch.
+     *
+     * @returns The detected loop period, if any
+     */
+    static detectSync(samples: LoopSample[], minPeriod: number, maxPeriod: number, tolerance: number): LoopDetectResult;
+    /**
+     * Detect a repeating loop period in a channel or sample sequence.
+     *
+     * Synchronous variant of `detect`.
+     *
+     * @param options Detect a repeating loop period in a channel or sample sequence.
+     *
+     * @returns The detected loop period, if any
+     */
+    static detectSync(options: LoopDetectOptions): LoopDetectResult;
+    /**
+     * Detect a repeating loop period in a channel or sample sequence.
+     *
+     * Synchronous variant of `detect`.
+     *
+     * @param options Detect a repeating loop period in a channel or sample sequence.
+     *
+     * @returns The detected loop period, if any
+     */
+    static detectSync(...args: unknown[]): LoopDetectResult {
+        const options: LoopDetectOptions =
+            args.length === 1 && isLoopDetectOptions(args[0])
+            ? args[0]
+            : args.length === 4
+            ? ({ samples: args[0], minPeriod: args[1], maxPeriod: args[2], tolerance: args[3] } as LoopDetectOptions)
+            : (() => {
+                  throw new TypeError(`detect: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'Loop.detect', LoopDetectRequestToJSON(options), LoopDetectResultFromJSON);
     }
 }

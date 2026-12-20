@@ -1,9 +1,11 @@
 import type { Configuration } from '../../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
+import { disposeClient, isClientDisposed, syncBridgeCall, type Disposable } from '../../../../bridge';
 import { World3dAPI } from '../../../../api/scene/World3dAPI';
 import { World as WorldBase } from './World';
 import type { Node3d } from '../../../../models/storyboard/Node3d';
 import type { World } from '../../../../models/scene/World';
+import { WorldFromJSON } from '../../../../models/scene/World';
+import { WorldCreateRequestToJSON } from '../../../../models/api/scene/WorldCreateRequest';
 import type { World3d as World3dRuntime } from '../../../runtime/scene/World3d';
 import type { WorldCreateOptions } from '../../../options';
 import { isWorldCreateOptions } from '../../../options';
@@ -89,6 +91,71 @@ export abstract class World3d extends WorldBase implements Disposable {
                   throw new TypeError(`create: unsupported arguments`);
               })();
         const value = await new World3dAPI(this.configuration).create(options);
+        return this.createValueClient('World3d', value) as World3dRuntime;
+    }
+
+    /**
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     *
+     * Synchronous variant of `create`.
+     *
+     * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     */
+    createSync(): World3dRuntime;
+    /**
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     *
+     * Synchronous variant of `create`.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     *
+     * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     */
+    createSync(children: Node3d[]): World3dRuntime;
+    /**
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     *
+     * Synchronous variant of `create`.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param options The remaining options (`color`, `name`, `opacity`, `orientation`, `pivot`, `position`, `rotation`, `rotationX`, `rotationY`, `rotationZ`, `scale`, `space`, `timeline`, `zDepth`).
+     *
+     * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     */
+    createSync(children: Node3d[], options?: Omit<WorldCreateOptions, 'children'>): World3dRuntime;
+    /**
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     *
+     * Synchronous variant of `create`.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     */
+    createSync(options: WorldCreateOptions): World3dRuntime;
+    /**
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     *
+     * Synchronous variant of `create`.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     */
+    createSync(...args: unknown[]): World3dRuntime {
+        const options: WorldCreateOptions =
+            args.length === 1 && isWorldCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as WorldCreateOptions)
+            : args.length === 1
+            ? ({ children: args[0] } as WorldCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), children: args[0] } as WorldCreateOptions)
+            : (() => {
+                  throw new TypeError(`create: unsupported arguments`);
+              })();
+        const value = syncBridgeCall(this.configuration, 'World3d.create', WorldCreateRequestToJSON(options), WorldFromJSON);
         return this.createValueClient('World3d', value) as World3dRuntime;
     }
 }

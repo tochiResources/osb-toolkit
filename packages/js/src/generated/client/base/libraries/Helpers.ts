@@ -1,6 +1,10 @@
 import type { Configuration } from '../../../runtime';
 import { HelpersAPI } from '../../../api/core/HelpersAPI';
+import { syncBridgeCall } from '../../../bridge';
 import type { StoryboardCommand } from '../../../models/command/StoryboardCommand';
+import { CommandListResultFromJSON } from '../../../models/api/command/CommandListResult';
+import { HelperRequestToJSON } from '../../../models/api/core/HelperRequest';
+import { HelperResultFromJSON } from '../../../models/api/core/HelperResult';
 import type { HelperOptions } from '../../options';
 import { isHelperOptions } from '../../options';
 
@@ -65,6 +69,60 @@ export abstract class Helpers {
     }
 
     /**
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     *
+     * Synchronous variant of `call`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     *
+     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
+     */
+    static callSync(name: string): unknown;
+    /**
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     *
+     * Synchronous variant of `call`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
+     *
+     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
+     */
+    static callSync(name: string, input: unknown): unknown;
+    /**
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     *
+     * Synchronous variant of `call`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
+     */
+    static callSync(options: HelperOptions): unknown;
+    /**
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     *
+     * Synchronous variant of `call`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
+     */
+    static callSync(...args: unknown[]): unknown {
+        const options: HelperOptions =
+            args.length === 1 && isHelperOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as HelperOptions)
+            : args.length === 2
+            ? ({ name: args[0], input: args[1] } as HelperOptions)
+            : (() => {
+                  throw new TypeError(`call: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Helpers.call', HelperRequestToJSON(options), HelperResultFromJSON)).value;
+    }
+
+    /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -111,6 +169,60 @@ export abstract class Helpers {
     }
 
     /**
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     *
+     * Synchronous variant of `commands`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     *
+     * @returns The transformed command list
+     */
+    static commandsSync(name: string): StoryboardCommand[];
+    /**
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     *
+     * Synchronous variant of `commands`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
+     *
+     * @returns The transformed command list
+     */
+    static commandsSync(name: string, input: unknown): StoryboardCommand[];
+    /**
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     *
+     * Synchronous variant of `commands`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The transformed command list
+     */
+    static commandsSync(options: HelperOptions): StoryboardCommand[];
+    /**
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     *
+     * Synchronous variant of `commands`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The transformed command list
+     */
+    static commandsSync(...args: unknown[]): StoryboardCommand[] {
+        const options: HelperOptions =
+            args.length === 1 && isHelperOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as HelperOptions)
+            : args.length === 2
+            ? ({ name: args[0], input: args[1] } as HelperOptions)
+            : (() => {
+                  throw new TypeError(`commands: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Helpers.commands', HelperRequestToJSON(options), CommandListResultFromJSON)).value;
+    }
+
+    /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -154,5 +266,59 @@ export abstract class Helpers {
                   throw new TypeError(`keyframes: unsupported arguments`);
               })();
         return (await new HelpersAPI(this.configuration).keyframes(options)).value;
+    }
+
+    /**
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     *
+     * Synchronous variant of `keyframes`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     *
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+     */
+    static keyframesSync(name: string): unknown;
+    /**
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     *
+     * Synchronous variant of `keyframes`.
+     *
+     * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+     * @param input The helper's input (a keyframe channel, a command list, or its parameters).
+     *
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+     */
+    static keyframesSync(name: string, input: unknown): unknown;
+    /**
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     *
+     * Synchronous variant of `keyframes`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+     */
+    static keyframesSync(options: HelperOptions): unknown;
+    /**
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     *
+     * Synchronous variant of `keyframes`.
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
+     */
+    static keyframesSync(...args: unknown[]): unknown {
+        const options: HelperOptions =
+            args.length === 1 && isHelperOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ name: args[0] } as HelperOptions)
+            : args.length === 2
+            ? ({ name: args[0], input: args[1] } as HelperOptions)
+            : (() => {
+                  throw new TypeError(`keyframes: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Helpers.keyframes', HelperRequestToJSON(options), HelperResultFromJSON)).value;
     }
 }

@@ -9,9 +9,21 @@ import type { IoWriteTextResult } from '../../../../models/api/io/IoWriteTextRes
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OszManifest } from '../../../../models/beatmap/OszManifest';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
+import { BeatmapFromJSON } from '../../../../models/beatmap/Beatmap';
+import { ExportOsbRequestToJSON } from '../../../../models/api/io/ExportOsbRequest';
+import { ExportOsuRequestToJSON } from '../../../../models/api/io/ExportOsuRequest';
+import { ExportOsuResultFromJSON } from '../../../../models/api/io/ExportOsuResult';
+import { ExportStoryboardRequestToJSON } from '../../../../models/api/io/ExportStoryboardRequest';
+import { InjectOsuEventsRequestToJSON } from '../../../../models/api/io/InjectOsuEventsRequest';
+import { OszExportRequestToJSON } from '../../../../models/api/io/OszExportRequest';
+import { OszImportRequestToJSON } from '../../../../models/api/io/OszImportRequest';
+import { OszManifestFromJSON } from '../../../../models/beatmap/OszManifest';
+import { PathRequestToJSON } from '../../../../models/api/curve/PathRequest';
+import { StoryboardFromJSON } from '../../../../models/storyboard/Storyboard';
+import { StringResultFromJSON } from '../../../../models/api/core/StringResult';
 import type { ExportOsbOptions, ExportOsuOptions, ExportStoryboardOptions, InjectOsuEventsOptions, IoCreateTempDirOptions, IoListEntriesOptions, IoSetModifiedOptions, IoTempPathOptions, IoTransferOptions, IoWriteTextOptions, OszExportOptions, OszImportOptions, PathOptions } from '../../../options';
 import { isExportOsbOptions, isExportOsuOptions, isExportStoryboardOptions, isInjectOsuEventsOptions, isIoCreateTempDirOptions, isIoListEntriesOptions, isIoSetModifiedOptions, isIoTempPathOptions, isIoTransferOptions, isIoWriteTextOptions, isOszExportOptions, isOszImportOptions, isPathOptions } from '../../../options';
-import { syncIOExec } from '../../../../bridge';
+import { syncBridgeCall, syncIOExec } from '../../../../bridge';
 import { ioAppend, ioAppendBlob, ioAppendBlobSync, ioAppendBuffer, ioAppendBufferSync, ioAppendStream, ioAppendStreamSync, ioAppendSync, ioCancelStream, ioCancelStreamSync, ioCloseReadStream, ioCloseReadStreamSync, ioCloseWriteStream, ioCloseWriteStreamSync, ioOpenReadStream, ioOpenReadStreamSync, ioOpenWriteStream, ioOpenWriteStreamSync, ioRead, ioReadBlob, ioReadBlobSync, ioReadBuffer, ioReadBufferSync, ioReadStream, ioReadStreamChunk, ioReadStreamChunkSync, ioReadStreamSync, ioReadSync, ioWrite, ioWriteBlob, ioWriteBlobSync, ioWriteBuffer, ioWriteBufferSync, ioWriteStream, ioWriteStreamChunk, ioWriteStreamChunkSync, ioWriteStreamSync, ioWriteSync } from '../../../../../client/io';
 import type { BytesWriteResult, IOBufferSource, IODataSource, IOStreamChunk, IOStreamSource, IOSyncDataSource } from '@tochii/osb-sdk-wasm/types';
 
@@ -3025,5 +3037,391 @@ export abstract class IO {
                   throw new TypeError(`writeStringSync: unsupported arguments`);
               })();
         return syncIOExec({ ...options, op: 'IO.writeStringSync' }) as IoWriteTextResult;
+    }
+
+    /**
+     * Re-export .osb storyboard text using the requested writer settings.
+     *
+     * Synchronous variant of `exportOsb`.
+     *
+     * @param text The `.osb` storyboard text to re-export.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportOsbSync(text: string): string;
+    /**
+     * Re-export .osb storyboard text using the requested writer settings.
+     *
+     * Synchronous variant of `exportOsb`.
+     *
+     * @param text The `.osb` storyboard text to re-export.
+     * @param options The remaining options (`exportSettings`).
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportOsbSync(text: string, options?: Omit<ExportOsbOptions, 'text'>): string;
+    /**
+     * Re-export .osb storyboard text using the requested writer settings.
+     *
+     * Synchronous variant of `exportOsb`.
+     *
+     * @param options A direct `.osb` export request from raw text.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportOsbSync(options: ExportOsbOptions): string;
+    /**
+     * Re-export .osb storyboard text using the requested writer settings.
+     *
+     * Synchronous variant of `exportOsb`.
+     *
+     * @param options A direct `.osb` export request from raw text.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportOsbSync(...args: unknown[]): string {
+        const options: ExportOsbOptions =
+            args.length === 1 && isExportOsbOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as ExportOsbOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), text: args[0] } as ExportOsbOptions)
+            : (() => {
+                  throw new TypeError(`exportOsb: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'IO.exportOsb', ExportOsbRequestToJSON(options), StringResultFromJSON)).value;
+    }
+
+    /**
+     * Serialize a beatmap model back to .osu text.
+     *
+     * Synchronous variant of `exportOsu`.
+     *
+     * @param beatmap The beatmap to serialize.
+     *
+     * @returns The serialized .osu text
+     */
+    static exportOsuSync(beatmap: Beatmap): ExportOsuResult;
+    /**
+     * Serialize a beatmap model back to .osu text.
+     *
+     * Synchronous variant of `exportOsu`.
+     *
+     * @param options A request to export a beatmap as `.osu` text.
+     *
+     * @returns The serialized .osu text
+     */
+    static exportOsuSync(options: ExportOsuOptions): ExportOsuResult;
+    /**
+     * Serialize a beatmap model back to .osu text.
+     *
+     * Synchronous variant of `exportOsu`.
+     *
+     * @param options A request to export a beatmap as `.osu` text.
+     *
+     * @returns The serialized .osu text
+     */
+    static exportOsuSync(...args: unknown[]): ExportOsuResult {
+        const options: ExportOsuOptions =
+            args.length === 1 && isExportOsuOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ beatmap: args[0] } as ExportOsuOptions)
+            : (() => {
+                  throw new TypeError(`exportOsu: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'IO.exportOsu', ExportOsuRequestToJSON(options), ExportOsuResultFromJSON);
+    }
+
+    /**
+     * Pack the listed files into an .osz archive and return its manifest.
+     *
+     * Synchronous variant of `exportOsz`.
+     *
+     * @param output The output `.osz` path.
+     * @param files The files to pack (they are stored under their base names).
+     *
+     * @returns The written archive manifest
+     */
+    static exportOszSync(output: string, files: string[]): OszManifest;
+    /**
+     * Pack the listed files into an .osz archive and return its manifest.
+     *
+     * Synchronous variant of `exportOsz`.
+     *
+     * @param options An `.osz` export request.
+     *
+     * @returns The written archive manifest
+     */
+    static exportOszSync(options: OszExportOptions): OszManifest;
+    /**
+     * Pack the listed files into an .osz archive and return its manifest.
+     *
+     * Synchronous variant of `exportOsz`.
+     *
+     * @param options An `.osz` export request.
+     *
+     * @returns The written archive manifest
+     */
+    static exportOszSync(...args: unknown[]): OszManifest {
+        const options: OszExportOptions =
+            args.length === 1 && isOszExportOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ output: args[0], files: args[1] } as OszExportOptions)
+            : (() => {
+                  throw new TypeError(`exportOsz: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'IO.exportOsz', OszExportRequestToJSON(options), OszManifestFromJSON);
+    }
+
+    /**
+     * Export a storyboard model to .osb text using the requested writer settings.
+     *
+     * Synchronous variant of `exportStoryboard`.
+     *
+     * @param storyboard The storyboard model to export.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportStoryboardSync(storyboard: Storyboard): string;
+    /**
+     * Export a storyboard model to .osb text using the requested writer settings.
+     *
+     * Synchronous variant of `exportStoryboard`.
+     *
+     * @param storyboard The storyboard model to export.
+     * @param options The remaining options (`exportSettings`).
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportStoryboardSync(storyboard: Storyboard, options?: Omit<ExportStoryboardOptions, 'storyboard'>): string;
+    /**
+     * Export a storyboard model to .osb text using the requested writer settings.
+     *
+     * Synchronous variant of `exportStoryboard`.
+     *
+     * @param options A direct `.osb` export request from a storyboard model.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportStoryboardSync(options: ExportStoryboardOptions): string;
+    /**
+     * Export a storyboard model to .osb text using the requested writer settings.
+     *
+     * Synchronous variant of `exportStoryboard`.
+     *
+     * @param options A direct `.osb` export request from a storyboard model.
+     *
+     * @returns The exported `.osb` text
+     */
+    static exportStoryboardSync(...args: unknown[]): string {
+        const options: ExportStoryboardOptions =
+            args.length === 1 && isExportStoryboardOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ storyboard: args[0] } as ExportStoryboardOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), storyboard: args[0] } as ExportStoryboardOptions)
+            : (() => {
+                  throw new TypeError(`exportStoryboard: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'IO.exportStoryboard', ExportStoryboardRequestToJSON(options), StringResultFromJSON)).value;
+    }
+
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     *
+     * Synchronous variant of `importOsb`.
+     *
+     * @param path The input file path.
+     *
+     * @returns The parsed storyboard
+     */
+    static importOsbSync(path: string): Storyboard;
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     *
+     * Synchronous variant of `importOsb`.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed storyboard
+     */
+    static importOsbSync(options: PathOptions): Storyboard;
+    /**
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     *
+     * Synchronous variant of `importOsb`.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed storyboard
+     */
+    static importOsbSync(...args: unknown[]): Storyboard {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`importOsb: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'IO.importOsb', PathRequestToJSON(options), StoryboardFromJSON);
+    }
+
+    /**
+     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     *
+     * Synchronous variant of `importOsu`.
+     *
+     * @param path The input file path.
+     *
+     * @returns The parsed beatmap
+     */
+    static importOsuSync(path: string): Beatmap;
+    /**
+     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     *
+     * Synchronous variant of `importOsu`.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed beatmap
+     */
+    static importOsuSync(options: PathOptions): Beatmap;
+    /**
+     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     *
+     * Synchronous variant of `importOsu`.
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed beatmap
+     */
+    static importOsuSync(...args: unknown[]): Beatmap {
+        const options: PathOptions =
+            args.length === 1 && isPathOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ path: args[0] } as PathOptions)
+            : (() => {
+                  throw new TypeError(`importOsu: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'IO.importOsu', PathRequestToJSON(options), BeatmapFromJSON);
+    }
+
+    /**
+     * Extract an .osz archive into a directory and return its manifest.
+     *
+     * Synchronous variant of `importOsz`.
+     *
+     * @param path The `.osz` path.
+     * @param outputDir The directory to extract into.
+     *
+     * @returns The extracted archive manifest
+     */
+    static importOszSync(path: string, outputDir: string): OszManifest;
+    /**
+     * Extract an .osz archive into a directory and return its manifest.
+     *
+     * Synchronous variant of `importOsz`.
+     *
+     * @param options An `.osz` import request.
+     *
+     * @returns The extracted archive manifest
+     */
+    static importOszSync(options: OszImportOptions): OszManifest;
+    /**
+     * Extract an .osz archive into a directory and return its manifest.
+     *
+     * Synchronous variant of `importOsz`.
+     *
+     * @param options An `.osz` import request.
+     *
+     * @returns The extracted archive manifest
+     */
+    static importOszSync(...args: unknown[]): OszManifest {
+        const options: OszImportOptions =
+            args.length === 1 && isOszImportOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ path: args[0], outputDir: args[1] } as OszImportOptions)
+            : (() => {
+                  throw new TypeError(`importOsz: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'IO.importOsz', OszImportRequestToJSON(options), OszManifestFromJSON);
+    }
+
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * Synchronous variant of `injectOsuEvents`.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static injectOsuEventsSync(osu: string, storyboard: Storyboard): string;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * Synchronous variant of `injectOsuEvents`.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static injectOsuEventsSync(osu: string, storyboard: Storyboard, layers: OsbLayer[]): string;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * Synchronous variant of `injectOsuEvents`.
+     *
+     * @param osu The `.osu` file text.
+     * @param storyboard The storyboard whose events are written.
+     * @param layers Only the objects on these osu! layers (difficulty-specific layers); every layer when empty.
+     * @param options The remaining options (`exportSettings`).
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static injectOsuEventsSync(osu: string, storyboard: Storyboard, layers: OsbLayer[], options?: Omit<InjectOsuEventsOptions, 'osu' | 'storyboard' | 'layers'>): string;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * Synchronous variant of `injectOsuEvents`.
+     *
+     * @param options `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static injectOsuEventsSync(options: InjectOsuEventsOptions): string;
+    /**
+     * Write a storyboard's events (optionally only the given osu! layers) at the end of a `.osu` file's [Events] section, keeping its other events and sections.
+     *
+     * Synchronous variant of `injectOsuEvents`.
+     *
+     * @param options `IO.injectOsuEvents`: write a storyboard's events into a `.osu` file.
+     *
+     * @returns The `.osu` text with the storyboard events
+     */
+    static injectOsuEventsSync(...args: unknown[]): string {
+        const options: InjectOsuEventsOptions =
+            args.length === 1 && isInjectOsuEventsOptions(args[0])
+            ? args[0]
+            : args.length === 2
+            ? ({ osu: args[0], storyboard: args[1] } as InjectOsuEventsOptions)
+            : args.length === 3
+            ? ({ osu: args[0], storyboard: args[1], layers: args[2] } as InjectOsuEventsOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), osu: args[0], storyboard: args[1], layers: args[2] } as InjectOsuEventsOptions)
+            : (() => {
+                  throw new TypeError(`injectOsuEvents: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'IO.injectOsuEvents', InjectOsuEventsRequestToJSON(options), StringResultFromJSON)).value;
     }
 }

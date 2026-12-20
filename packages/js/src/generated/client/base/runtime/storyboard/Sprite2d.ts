@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
+import { disposeClient, isClientDisposed, syncBridgeCall, type Disposable } from '../../../../bridge';
 import { Sprite2dAPI } from '../../../../api/storyboard/Sprite2dAPI';
 import { Node2d as Node2dBase } from './Node2d';
 import type { DOFSpriteInfo } from '../../../../models/storyboard/DOFSpriteInfo';
@@ -9,6 +9,19 @@ import type { Node2d } from '../../../../models/storyboard/Node2d';
 import type { Object2d } from '../../../../models/storyboard/Object2d';
 import type { Sprite2dInfo } from '../../../../models/storyboard/Sprite2dInfo';
 import type { Sprite2dState } from '../../../../models/storyboard/Sprite2dState';
+import { BoolResultFromJSON } from '../../../../models/api/core/BoolResult';
+import { DOFSpriteInfoFromJSON } from '../../../../models/storyboard/DOFSpriteInfo';
+import { LODSpriteInfoFromJSON } from '../../../../models/storyboard/LODSpriteInfo';
+import { Object2dAdditiveRequestToJSON } from '../../../../models/api/storyboard/Object2dAdditiveRequest';
+import { Object2dRequestToJSON } from '../../../../models/api/storyboard/Object2dRequest';
+import { Object2dStateRequestToJSON } from '../../../../models/api/storyboard/Object2dStateRequest';
+import { Object2dTimeRequestToJSON } from '../../../../models/api/storyboard/Object2dTimeRequest';
+import { Object2dWriteOsbRequestToJSON } from '../../../../models/api/storyboard/Object2dWriteOsbRequest';
+import { OkResultFromJSON } from '../../../../models/api/core/OkResult';
+import { Sprite2dConfigureRequestToJSON } from '../../../../models/api/storyboard/Sprite2dConfigureRequest';
+import { Sprite2dInfoFromJSON } from '../../../../models/storyboard/Sprite2dInfo';
+import { Sprite2dStateFromJSON } from '../../../../models/storyboard/Sprite2dState';
+import { StringResultFromJSON } from '../../../../models/api/core/StringResult';
 import type { Object2dAdditiveOptions, Object2dStateOptions, Object2dTimeOptions, Object2dWriteOsbOptions, Sprite2dConfigureOptions } from '../../../options';
 import { isObject2dAdditiveOptions, isObject2dStateOptions, isObject2dTimeOptions, isObject2dWriteOsbOptions } from '../../../options';
 import { normalizeCommandEasing } from '../../../options';
@@ -89,6 +102,60 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * Synchronous variant of `additive`.
+     *
+     * @param time The command start time in milliseconds.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    additiveSync(time: number): void;
+    /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * Synchronous variant of `additive`.
+     *
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    additiveSync(startTime: number, endTime: number): void;
+    /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * Synchronous variant of `additive`.
+     *
+     * @param options An additive-blend mutation request for a 2D sprite.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    additiveSync(options: Object2dAdditiveOptions): void;
+    /**
+     * Apply an additive-blend command to the 2d sprite.
+     *
+     * Synchronous variant of `additive`.
+     *
+     * @param options An additive-blend mutation request for a 2D sprite.
+     *
+     * @returns Apply an additive-blend command to the 2d sprite.
+     */
+    additiveSync(...args: unknown[]): void {
+        const options: Object2dAdditiveOptions =
+            args.length === 1 && isObject2dAdditiveOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ startTime: args[0], endTime: args[0] } as Object2dAdditiveOptions)
+            : args.length === 2
+            ? ({ startTime: args[0], endTime: args[1] } as Object2dAdditiveOptions)
+            : (() => {
+                  throw new TypeError(`additive: unsupported arguments`);
+              })();
+        syncBridgeCall(this.configuration, 'Sprite2d.additive', Object2dAdditiveRequestToJSON({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite2dAPI['additive']>[0]), object: this.value } as Parameters<Sprite2dAPI['additive']>[0]), OkResultFromJSON);
+    }
+
+    /**
      * Return whether the 2d sprite is additive at a time.
      *
      * @param time The sample time in milliseconds.
@@ -124,12 +191,64 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /**
+     * Return whether the 2d sprite is additive at a time.
+     *
+     * Synchronous variant of `additiveAt`.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Return whether the 2d sprite is additive at a time.
+     */
+    additiveAtSync(time: number): boolean;
+    /**
+     * Return whether the 2d sprite is additive at a time.
+     *
+     * Synchronous variant of `additiveAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return whether the 2d sprite is additive at a time.
+     */
+    additiveAtSync(options: Object2dTimeOptions): boolean;
+    /**
+     * Return whether the 2d sprite is additive at a time.
+     *
+     * Synchronous variant of `additiveAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return whether the 2d sprite is additive at a time.
+     */
+    additiveAtSync(...args: unknown[]): boolean {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`additiveAt: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Sprite2d.additiveAt', Object2dTimeRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['additiveAt']>[0]), BoolResultFromJSON)).value;
+    }
+
+    /**
      * Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
      * @returns Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Sprite2dConfigureOptions): Promise<Sprite2dInfo> {
         return new Sprite2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Sprite2dAPI['configure']>[0]);
+    }
+
+    /**
+     * Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     *
+     * Synchronous variant of `configure`.
+     *
+     * @returns Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     */
+    configureSync(options: Sprite2dConfigureOptions): Sprite2dInfo {
+        return syncBridgeCall(this.configuration, 'Sprite2d.configure', Sprite2dConfigureRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['configure']>[0]), Sprite2dInfoFromJSON);
     }
 
     /**
@@ -168,12 +287,64 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /**
+     * Return the 2d sprite's depth-of-field fallback information at a time.
+     *
+     * Synchronous variant of `dofAt`.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Return the 2d sprite's depth-of-field fallback information at a time.
+     */
+    dofAtSync(time: number): DOFSpriteInfo;
+    /**
+     * Return the 2d sprite's depth-of-field fallback information at a time.
+     *
+     * Synchronous variant of `dofAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's depth-of-field fallback information at a time.
+     */
+    dofAtSync(options: Object2dTimeOptions): DOFSpriteInfo;
+    /**
+     * Return the 2d sprite's depth-of-field fallback information at a time.
+     *
+     * Synchronous variant of `dofAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's depth-of-field fallback information at a time.
+     */
+    dofAtSync(...args: unknown[]): DOFSpriteInfo {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`dofAt: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'Sprite2d.dofAt', Object2dTimeRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['dofAt']>[0]), DOFSpriteInfoFromJSON);
+    }
+
+    /**
      * Return the 2d sprite's identity, transform, texture and fallback information.
      *
      * @returns Return the 2d sprite's identity, transform, texture and fallback information.
      */
     async info(): Promise<Sprite2dInfo> {
         return new Sprite2dAPI(this.configuration).info({ object: this.value } as Parameters<Sprite2dAPI['info']>[0]);
+    }
+
+    /**
+     * Return the 2d sprite's identity, transform, texture and fallback information.
+     *
+     * Synchronous variant of `info`.
+     *
+     * @returns Return the 2d sprite's identity, transform, texture and fallback information.
+     */
+    infoSync(): Sprite2dInfo {
+        return syncBridgeCall(this.configuration, 'Sprite2d.info', Object2dRequestToJSON({ object: this.value } as Parameters<Sprite2dAPI['info']>[0]), Sprite2dInfoFromJSON);
     }
 
     /**
@@ -212,6 +383,47 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /**
+     * Return the 2d sprite's level-of-detail fallback information at a time.
+     *
+     * Synchronous variant of `lodAt`.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Return the 2d sprite's level-of-detail fallback information at a time.
+     */
+    lodAtSync(time: number): LODSpriteInfo;
+    /**
+     * Return the 2d sprite's level-of-detail fallback information at a time.
+     *
+     * Synchronous variant of `lodAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's level-of-detail fallback information at a time.
+     */
+    lodAtSync(options: Object2dTimeOptions): LODSpriteInfo;
+    /**
+     * Return the 2d sprite's level-of-detail fallback information at a time.
+     *
+     * Synchronous variant of `lodAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's level-of-detail fallback information at a time.
+     */
+    lodAtSync(...args: unknown[]): LODSpriteInfo {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`lodAt: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'Sprite2d.lodAt', Object2dTimeRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['lodAt']>[0]), LODSpriteInfoFromJSON);
+    }
+
+    /**
      * Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
      *
      * @param time The sample time in milliseconds.
@@ -247,6 +459,47 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     }
 
     /**
+     * Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     *
+     * Synchronous variant of `stateAt`.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     */
+    stateAtSync(time: number): Sprite2dState;
+    /**
+     * Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     *
+     * Synchronous variant of `stateAt`.
+     *
+     * @param options A request to sample a 2D node.
+     *
+     * @returns Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     */
+    stateAtSync(options: Object2dStateOptions): Sprite2dState;
+    /**
+     * Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     *
+     * Synchronous variant of `stateAt`.
+     *
+     * @param options A request to sample a 2D node.
+     *
+     * @returns Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+     */
+    stateAtSync(...args: unknown[]): Sprite2dState {
+        const options: Object2dStateOptions =
+            args.length === 1 && isObject2dStateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dStateOptions)
+            : (() => {
+                  throw new TypeError(`stateAt: unsupported arguments`);
+              })();
+        return syncBridgeCall(this.configuration, 'Sprite2d.stateAt', Object2dStateRequestToJSON({ ...options, node: this.value } as Parameters<Sprite2dAPI['stateAt']>[0]), Sprite2dStateFromJSON);
+    }
+
+    /**
      * Return the 2d sprite's active texture path at a time.
      *
      * @param time The sample time in milliseconds.
@@ -279,6 +532,47 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
                   throw new TypeError(`texturePathAt: unsupported arguments`);
               })();
         return (await new Sprite2dAPI(this.configuration).texturePathAt({ ...options, object: this.value } as Parameters<Sprite2dAPI['texturePathAt']>[0])).value;
+    }
+
+    /**
+     * Return the 2d sprite's active texture path at a time.
+     *
+     * Synchronous variant of `texturePathAt`.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Return the 2d sprite's active texture path at a time.
+     */
+    texturePathAtSync(time: number): string;
+    /**
+     * Return the 2d sprite's active texture path at a time.
+     *
+     * Synchronous variant of `texturePathAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's active texture path at a time.
+     */
+    texturePathAtSync(options: Object2dTimeOptions): string;
+    /**
+     * Return the 2d sprite's active texture path at a time.
+     *
+     * Synchronous variant of `texturePathAt`.
+     *
+     * @param options An active-state query for a 2D object.
+     *
+     * @returns Return the 2d sprite's active texture path at a time.
+     */
+    texturePathAtSync(...args: unknown[]): string {
+        const options: Object2dTimeOptions =
+            args.length === 1 && isObject2dTimeOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ time: args[0] } as Object2dTimeOptions)
+            : (() => {
+                  throw new TypeError(`texturePathAt: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Sprite2d.texturePathAt', Object2dTimeRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['texturePathAt']>[0]), StringResultFromJSON)).value;
     }
 
     /**
@@ -322,5 +616,56 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
         return (await new Sprite2dAPI(this.configuration).writeOsb({ ...options, object: this.value } as Parameters<Sprite2dAPI['writeOsb']>[0])).value;
+    }
+
+    /**
+     * Write the 2d sprite as .osb text.
+     *
+     * Synchronous variant of `writeOsb`.
+     *
+     * @returns Write the 2d sprite as .osb text.
+     */
+    writeOsbSync(): string;
+    /**
+     * Write the 2d sprite as .osb text.
+     *
+     * Synchronous variant of `writeOsb`.
+     *
+     * @param exportSettings Optional writer/export settings.
+     *
+     * @returns Write the 2d sprite as .osb text.
+     */
+    writeOsbSync(exportSettings: ExportSettings | null): string;
+    /**
+     * Write the 2d sprite as .osb text.
+     *
+     * Synchronous variant of `writeOsb`.
+     *
+     * @param options A `.osb` write request for a 2D object.
+     *
+     * @returns Write the 2d sprite as .osb text.
+     */
+    writeOsbSync(options: Object2dWriteOsbOptions): string;
+    /**
+     * Write the 2d sprite as .osb text.
+     *
+     * Synchronous variant of `writeOsb`.
+     *
+     * @param options A `.osb` write request for a 2D object.
+     *
+     * @returns Write the 2d sprite as .osb text.
+     */
+    writeOsbSync(...args: unknown[]): string {
+        const options: Object2dWriteOsbOptions =
+            args.length === 1 && isObject2dWriteOsbOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as Object2dWriteOsbOptions)
+            : args.length === 1
+            ? ({ exportSettings: args[0] } as Object2dWriteOsbOptions)
+            : (() => {
+                  throw new TypeError(`writeOsb: unsupported arguments`);
+              })();
+        return (syncBridgeCall(this.configuration, 'Sprite2d.writeOsb', Object2dWriteOsbRequestToJSON({ ...options, object: this.value } as Parameters<Sprite2dAPI['writeOsb']>[0]), StringResultFromJSON)).value;
     }
 }
