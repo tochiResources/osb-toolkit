@@ -1,6 +1,6 @@
 {
     "name": "@tochii/osb-toolkit",
-    "version": "0.17.0",
+    "version": "0.17.1",
     "private": true,
     "description": "osu! Storyboarding Toolkit provides useful tools for storyboarding development as SDKs in C#, Java, JavaScript/TypeScript, Go, Rust, Python, and C++.",
     "license": "MIT",

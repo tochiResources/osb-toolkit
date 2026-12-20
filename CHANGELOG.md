@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.17.0 (December 2026)
+## 0.17.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps-dev
+- Sync docs toolchain manifest to 3.3.0 ([#0efcb1b](https://github.com/tochiResources/osb-toolkit/commit/0efcb1b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.17.0 (December 2026)
 
 <details>
 <summary><strong>BREAKING CHANGES</strong></summary>
@@ -352,9 +365,6 @@
 #### Updated
 - `@tochii/osb-toolkit`
   - `@deltabox/toolchain` `^3.1.9` → `^3.3.0`
-
-<!-- release:end -->
-
 
 ## 0.16.2 (December 2026)
 

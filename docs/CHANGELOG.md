@@ -1,8 +1,21 @@
 # Changelog
 
-## 0.16.0 (December 2026)
+## 0.16.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Chores</summary>
+
+#### Deps-dev
+- Sync docs toolchain manifest to 3.3.0 ([#0efcb1b](https://github.com/tochiResources/osb-toolkit/commit/0efcb1b) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.16.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -132,9 +145,6 @@
 - Record `@deltabox/toolchain` 3.2.1 in the docs manifest ([#124c800](https://github.com/tochiResources/osb-toolkit/commit/124c800) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.15.1 (December 2026)
 
