@@ -22,25 +22,25 @@ async function main(): Promise<void> {
       bitmapSize: [100, 100],
     });
 
-    const rootObject = new Object2d(root.value as never);
-    let withChildren = await rootObject.addChild(sprite.value as never);
-    withChildren = await withChildren.addChild(line.value as never);
-    withChildren = await withChildren.addChild(triangle.value as never);
-    withChildren = await withChildren.addChild(mesh.value as never);
+    const rootObject = new Object2d(root.value);
+    let withChildren = await rootObject.addChild(sprite.value);
+    withChildren = await withChildren.addChild(line.value);
+    withChildren = await withChildren.addChild(triangle.value);
+    withChildren = await withChildren.addChild(mesh.value);
     rootObject.dispose();
 
     const scene = { root: withChildren.value };
-    const bound = new Scene2d(scene as never);
+    const bound = new Scene2d(scene);
     const range = await bound.timeRange();
     bound.dispose();
     const baked = await generator.generateScene({
       scene2d: scene,
-    } as never);
+    });
 
     console.log({
       created: {
-        triangle: (triangle.value as never as { triangle?: unknown }).triangle !== undefined,
-        mesh: (mesh.value as never as { mesh?: unknown }).mesh !== undefined,
+        triangle: triangle.value.triangle !== undefined,
+        mesh: mesh.value.mesh !== undefined,
       },
       layers: baked.layers.length,
       range,
