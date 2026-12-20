@@ -1,8 +1,211 @@
 # Changelog
 
-## 0.16.2 (December 2026)
+## 0.17.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary><strong>BREAKING CHANGES</strong></summary>
+
+#### Native
+- Remove `osbtk_bake3d`; bake through `exec` with `Helpers.call` `scene3d.bakeWorld` ([#a1d02f8](https://github.com/tochiResources/osb-toolkit/commit/a1d02f8) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>New features</summary>
+
+#### Runtime
+- Add lossless chunk tree and harden AEPX parsing ([#17c00db](https://github.com/tochiResources/osb-toolkit/commit/17c00db) by [T0chi](https://github.com/T0chi))
+- Evaluate After Effects keyframes exactly ([#23f9819](https://github.com/tochiResources/osb-toolkit/commit/23f9819) by [T0chi](https://github.com/T0chi))
+- Parallelize generation and layer object operations ([#8d491ed](https://github.com/tochiResources/osb-toolkit/commit/8d491ed) by [T0chi](https://github.com/T0chi))
+- Respect command spans, loops, and bake easings ([#d5cb615](https://github.com/tochiResources/osb-toolkit/commit/d5cb615) by [T0chi](https://github.com/T0chi))
+- Add After Effects static extraction parity and structured comp baking ([#9aaa8cf](https://github.com/tochiResources/osb-toolkit/commit/9aaa8cf) by [T0chi](https://github.com/T0chi))
+
+#### Native
+- Add gameplay layer operations ([#2f14f70](https://github.com/tochiResources/osb-toolkit/commit/2f14f70) by [T0chi](https://github.com/T0chi))
+
+#### Sdk
+- Benchmark the Angelic pipeline and optimization passes ([#d908133](https://github.com/tochiResources/osb-toolkit/commit/d908133) by [T0chi](https://github.com/T0chi))
+- Add osu! mods, replay modes and auto replay generation ([#a997679](https://github.com/tochiResources/osb-toolkit/commit/a997679) by [T0chi](https://github.com/T0chi))
+- Render beatmap gameplay, hitsounds and storyboard frames ([#ecf13a8](https://github.com/tochiResources/osb-toolkit/commit/ecf13a8) by [T0chi](https://github.com/T0chi))
+<ul>
+<li>
+<details>
+<summary>Add async and <code>Sync</code> typed IO across every SDK (<a href="https://github.com/tochiResources/osb-toolkit/commit/ba721ac">#ba721ac</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add buffer, blob, chunked stream-session and temp-dir operations to the IO contract, plus a `Sync` variant of every file IO operation, implemented in `osb-core` and dispatched by the native bridge. The WASM and JS hosts convert raw bytes into Uint8Array, ArrayBuffer, Blob and ReadableStream values, expose async-default methods with synchronous `Sync` variants, and split the TypeScript client generator into focused modules.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Benchmark full-length video exports across every SDK (<a href="https://github.com/tochiResources/osb-toolkit/commit/4f298d8">#4f298d8</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Time `Media.exportStoryboardVideo` on each benchmark scenario's own storyboard (including `OSBTK_BENCH_OSB`), full length at 320x180/24 fps by default, with `OSBTK_BENCH_VIDEO_WIDTH/HEIGHT/FPS/SECONDS` overrides for quick local checks. Report per-frame and per-second times in the benchmark table and docs charts; the benchmark stays local-only and is not wired into CI.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Export storyboard videos with ffmpeg or Mediabunny (<a href="https://github.com/tochiResources/osb-toolkit/commit/1e91bd2">#1e91bd2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add native media tool discovery and per-request/process `ffmpegPath` and `ffprobePath` settings (`Media.tools`, `Media.findTools`, `Media.setTools`, `Media.resetTools`) with an error that links FFmpeg's download page when a tool is missing. Extend `Media.exportStoryboardVideo` with container-aware codec, bitrate, preset and audio settings, and offset the soundtrack by the video's start time.
+- In the JavaScript SDK the WASM host renders the frames: Node pipes them into the system ffmpeg and probes with ffprobe; the browser encodes them with WebCodecs through Mediabunny (MPL-2.0, listed in the third-party notices) and writes the bytes through the IO host. Add the Node export and probe tests and rebuild the contract, docs and examples.
+
+</details>
+</li>
+</ul>
+
+- Benchmark exports and real storyboards from `fixtures/storyboards`, charted in the docs ([#e9df09a](https://github.com/tochiResources/osb-toolkit/commit/e9df09a) by [T0chi](https://github.com/T0chi))
+- Add file stat/time IO ops and a hardened `Sqlite` library to every SDK ([#4cb6a94](https://github.com/tochiResources/osb-toolkit/commit/4cb6a94) by [T0chi](https://github.com/T0chi))
+- Show benchmark times in seconds, minutes or hours once they pass each unit ([#c268233](https://github.com/tochiResources/osb-toolkit/commit/c268233) by [T0chi](https://github.com/T0chi))
+- Benchmark every SDK on generated scenarios and real storyboards with `yarn bench` ([#337c63f](https://github.com/tochiResources/osb-toolkit/commit/337c63f) by [T0chi](https://github.com/T0chi))
+- Add `windows-x86`, `linux-x86` and `linux-arm` native targets, cross-built in CI ([#e9f2ba9](https://github.com/tochiResources/osb-toolkit/commit/e9f2ba9) by [T0chi](https://github.com/T0chi))
+
+#### Csharp
+- Port the Angelic Layer storyboard pipeline ([#163b930](https://github.com/tochiResources/osb-toolkit/commit/163b930) by [T0chi](https://github.com/T0chi))
+- Also target `netstandard2.0`, for .NET Framework 4.6.1+, Mono and Unity hosts ([#9252b5c](https://github.com/tochiResources/osb-toolkit/commit/9252b5c) by [T0chi](https://github.com/T0chi))
+- Target `net8.0` instead of `net10.0`, so .NET 8+ hosts such as storybrew can use it ([#c88e86f](https://github.com/tochiResources/osb-toolkit/commit/c88e86f) by [T0chi](https://github.com/T0chi))
+
+#### Js
+- Generate synchronous TypeScript client methods ([#3fb5d5e](https://github.com/tochiResources/osb-toolkit/commit/3fb5d5e) by [T0chi](https://github.com/T0chi))
+
+#### Core
+- Run the project-folder APIs through `osb_core::io` so they work under WASM ([#af9672a](https://github.com/tochiResources/osb-toolkit/commit/af9672a) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Runtime
+<ul>
+<li>
+<details>
+<summary>Bundle the mapping Crystler skin as default (<a href="https://github.com/tochiResources/osb-toolkit/commit/b777e38">#b777e38</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Use the Crystler -reloaded- [mapping] hitcircle textures and skin.ini as the embedded default skin instead of [playing], and assert the mapping variant in the default-skin test.
+
+</details>
+</li>
+</ul>
+
+- Satisfy clippy in the parallel bake paths ([#404cb31](https://github.com/tochiResources/osb-toolkit/commit/404cb31) by [T0chi](https://github.com/T0chi))
+
+#### Codegen
+- Drop broken Go object default assignments ([#2385064](https://github.com/tochiResources/osb-toolkit/commit/2385064) by [T0chi](https://github.com/T0chi))
+
+#### Wasm
+<ul>
+<li>
+<details>
+<summary>Create output parent directories for project packs on WASM (<a href="https://github.com/tochiResources/osb-toolkit/commit/bfa5b16">#bfa5b16</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- `Project.packFolder` computed the output parent with the WASM build's Unix `Path` semantics, so a Windows path (with backslashes) produced an empty parent and failed while creating directories. Derive the parent from either separator instead, and cover pack/open/unpack in the WASM memory and Node hosts.
+
+</details>
+</li>
+</ul>
+
+#### Js
+<ul>
+<li>
+<details>
+<summary>Pass four-argument command spans to the bridge (<a href="https://github.com/tochiResources/osb-toolkit/commit/ff5a832">#ff5a832</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- The `Sprite` and `Group` helper overloads checked the fifth argument for the non-easing four-argument span forms, so `fade(start, end, from, to)` and friends fell through to the instant two-argument form.
+
+</details>
+</li>
+</ul>
+
+#### Sdk
+<ul>
+<li>
+<details>
+<summary>Derive storyboard video range from commands and pad short audio (<a href="https://github.com/tochiResources/osb-toolkit/commit/02e01fe">#02e01fe</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Default `start`/`end` to the first/last storyboard command time span (including loops and triggers), clamping starts before 0 to 0 and keeping the video running past a shorter soundtrack by padding the audio with silence under `-shortest`.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Tests</summary>
+
+#### Sdk
+<ul>
+<li>
+<details>
+<summary>Sync the operation manifests and toolchain catalog expectation (<a href="https://github.com/tochiResources/osb-toolkit/commit/8a30e33">#8a30e33</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add the file IO, Sqlite and Media operations that the manifests were missing (I/O stat/time ops, the SQLite library and the new Media tool ops) to every SDK's operation manifest and regenerate the example docs. Expect the upgraded `@deltabox/toolchain` 3.3.0 catalog entry in the layout test.
+
+</details>
+</li>
+</ul>
+
+#### Native
+- Expect the `scriptslibrary/` prefix in the storybrew conformance test ([#a2b607c](https://github.com/tochiResources/osb-toolkit/commit/a2b607c) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Build system</summary>
+
+- Add umbrella scripts, build native once for `test:bindings`, leave no build processes ([#7cc9ca5](https://github.com/tochiResources/osb-toolkit/commit/7cc9ca5) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Chores</summary>
+
+#### Openapi
+- Regenerate SDKs and docs for After Effects details ([#22533fe](https://github.com/tochiResources/osb-toolkit/commit/22533fe) by [T0chi](https://github.com/T0chi))
+- Regenerate SDKs and docs for gameplay mods ([#279db56](https://github.com/tochiResources/osb-toolkit/commit/279db56) by [T0chi](https://github.com/T0chi))
+- Regenerate SDKs and docs for media gameplay exports ([#745e12c](https://github.com/tochiResources/osb-toolkit/commit/745e12c) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Reverts</summary>
+
+#### Js
+<ul>
+<li>
+<details>
+<summary>Remove generated synchronous client operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/0d58e35">#0d58e35</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- The TypeScript osbClient clients are asynchronous by default again; only the IO client keeps its contract-defined `*Sync` variants.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Other changes</summary>
+
+- Regenerate the SDK sources for the 0.16.2 API version ([#adacbe0](https://github.com/tochiResources/osb-toolkit/commit/adacbe0) by [T0chi](https://github.com/T0chi))
+
+#### Openapi
+- Regenerate the per-SDK OpenAPI documents for 0.16.2 ([#b150706](https://github.com/tochiResources/osb-toolkit/commit/b150706) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.16.2 (December 2026)
 
 <details>
 <summary>Styles</summary>
@@ -11,8 +214,6 @@
 - Reformat `factory_request!` calls with rustfmt 1.11 ([#b4a8b65](https://github.com/tochiResources/osb-toolkit/commit/b4a8b65) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.16.1 (December 2026)

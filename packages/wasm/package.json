@@ -1,6 +1,6 @@
 {
     "name": "@tochii/osb-sdk-wasm",
-    "version": "0.14.1",
+    "version": "0.15.0",
     "description": "wasm-bindgen binding of the osbTK runtime for JavaScript/TypeScript (browser + Node).",
     "type": "module",
     "license": "MIT",
