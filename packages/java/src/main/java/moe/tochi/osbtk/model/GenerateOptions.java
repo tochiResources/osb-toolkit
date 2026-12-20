@@ -85,6 +85,11 @@ public class GenerateOptions {
   @javax.annotation.Nullable
   private List<CommandLoop> loops = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_MULTITHREADED = "multithreaded";
+  @SerializedName(SERIALIZED_NAME_MULTITHREADED)
+  @javax.annotation.Nullable
+  private Boolean multithreaded = true;
+
   public static final String SERIALIZED_NAME_OFFSETS = "offsets";
   @SerializedName(SERIALIZED_NAME_OFFSETS)
   @javax.annotation.Nullable
@@ -214,6 +219,25 @@ public class GenerateOptions {
   }
 
 
+  public GenerateOptions multithreaded(@javax.annotation.Nullable Boolean multithreaded) {
+    this.multithreaded = multithreaded;
+    return this;
+  }
+
+  /**
+   * Generate concurrently with multiple threads (default &#x60;true&#x60;).
+   * @return multithreaded
+   */
+  @javax.annotation.Nullable
+  public Boolean getMultithreaded() {
+    return multithreaded;
+  }
+
+  public void setMultithreaded(@javax.annotation.Nullable Boolean multithreaded) {
+    this.multithreaded = multithreaded;
+  }
+
+
   public GenerateOptions offsets(@javax.annotation.Nullable List<CommandOffset> offsets) {
     this.offsets = offsets;
     return this;
@@ -294,6 +318,7 @@ public class GenerateOptions {
         Objects.equals(this.exclude, generateOptions.exclude) &&
         Objects.equals(this.include, generateOptions.include) &&
         Objects.equals(this.loops, generateOptions.loops) &&
+        Objects.equals(this.multithreaded, generateOptions.multithreaded) &&
         Objects.equals(this.offsets, generateOptions.offsets) &&
         Objects.equals(this.sampling, generateOptions.sampling) &&
         Objects.equals(this.timeStep, generateOptions.timeStep);
@@ -305,7 +330,7 @@ public class GenerateOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(easingBake, easingIntensities, exclude, include, loops, offsets, sampling, timeStep);
+    return Objects.hash(easingBake, easingIntensities, exclude, include, loops, multithreaded, offsets, sampling, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -324,6 +349,7 @@ public class GenerateOptions {
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    include: ").append(toIndentedString(include)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
+    sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
     sb.append("    offsets: ").append(toIndentedString(offsets)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    timeStep: ").append(toIndentedString(timeStep)).append("\n");
@@ -345,7 +371,7 @@ public class GenerateOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("easingBake", "easingIntensities", "exclude", "include", "loops", "multithreaded", "offsets", "sampling", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

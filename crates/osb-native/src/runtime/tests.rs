@@ -1240,6 +1240,153 @@ fn apply_generate_bakes_easings_into_linear_commands() {
 }
 
 #[test]
+fn generate_options_default_to_multithreaded() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let default = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.createGenerateOptions" }),
+    );
+    assert_eq!(default["multithreaded"], true, "{default}");
+    let serial = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.createGenerateOptions", "multithreaded": false }),
+    );
+    assert_eq!(serial["multithreaded"], false, "{serial}");
+    let alias = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.createGenerateOptions", "multithread": false }),
+    );
+    assert_eq!(alias["multithreaded"], false, "{alias}");
+    let info = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.contextInfo" }),
+    );
+    assert_eq!(info["multithreaded"], true, "{info}");
+    let configured = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.configureContext", "multithreaded": false }),
+    );
+    assert_eq!(configured["multithreaded"], false, "{configured}");
+}
+
+fn build_parallel_test_runtime() -> OsbTKRuntime {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+    );
+    for index in 0..4 {
+        let sprite = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createSprite", "layer": layer,
+                "texturePath": format!("sb/p{index}.png")
+            }),
+        );
+        let added = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Node2d.move", "object": sprite, "easing": "OutCubic",
+                "startTime": index as f64 * 100.0, "endTime": 1000.0,
+                "start": { "x": 100.0 + index as f64, "y": 100.0 },
+                "end": { "x": 300.0, "y": 200.0 + index as f64 }
+            }),
+        );
+        assert_eq!(added["ok"], true, "{added}");
+        let faded = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Object2d.fade", "object": sprite,
+                "startTime": 0.0, "endTime": 1000.0, "start": 0.0, "end": 1.0
+            }),
+        );
+        assert_eq!(faded["ok"], true, "{faded}");
+    }
+    let text = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Layer2d.createText", "layer": layer, "text": "ab", "unit": "Letter",
+            "position": { "x": 100, "y": 100 }, "style": { "size": 16 }
+        }),
+    );
+    let moved = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Node2d.move", "object": text, "easing": "OutCubic",
+            "startTime": 0.0, "endTime": 1000.0,
+            "start": { "x": 100, "y": 100 }, "end": { "x": 300, "y": 200 }
+        }),
+    );
+    assert_eq!(moved["ok"], true, "{moved}");
+    let layer3d = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer3d", "name": "Overlay" }),
+    );
+    for index in 0..3 {
+        let sprite = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer3d.createSprite", "layer": layer3d,
+                "texturePath": format!("sb/d{index}.png")
+            }),
+        );
+        let added = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Node3d.move", "object": sprite, "easing": "InOutSine",
+                "startTime": 0.0, "endTime": 1000.0,
+                "start": { "x": 0.0, "y": 0.0, "z": 0.0 },
+                "end": { "x": index as f64, "y": 0.0, "z": 0.0 }
+            }),
+        );
+        assert_eq!(added["ok"], true, "{added}");
+    }
+    runtime
+}
+
+#[test]
+fn parallel_generation_and_apply_generate_match_single_threaded() {
+    let mut serial = build_parallel_test_runtime();
+    let mut parallel = build_parallel_test_runtime();
+    let options = |multithreaded: bool| {
+        serde_json::json!({
+            "multithreaded": multithreaded,
+            "offsets": [{ "offset": 250.0 }],
+            "loops": [{ "count": 2, "kinds": ["fade"] }]
+        })
+    };
+    let serial_storyboard = run(
+        &mut serial,
+        serde_json::json!({ "op": "Generator.generate", "options": options(false) }),
+    );
+    let parallel_storyboard = run(
+        &mut parallel,
+        serde_json::json!({ "op": "Generator.generate", "options": options(true) }),
+    );
+    assert_eq!(parallel_storyboard, serial_storyboard);
+
+    let serial_applied = run(
+        &mut serial,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options(false) }),
+    );
+    let parallel_applied = run(
+        &mut parallel,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options(true) }),
+    );
+    assert_eq!(parallel_applied, serial_applied);
+    assert_eq!(
+        run(
+            &mut parallel,
+            serde_json::json!({ "op": "Generator.storyboard" })
+        ),
+        run(
+            &mut serial,
+            serde_json::json!({ "op": "Generator.storyboard" })
+        )
+    );
+}
+
+#[test]
 fn apply_generate_cuts_commands_crossing_a_loop_start() {
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     let handle = run(

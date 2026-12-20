@@ -93,7 +93,7 @@ public final class GeneratorOptions extends GeneratorContextOptions {
         }
 
         /**
-         * Whether the effect is marked multithreaded.
+         * Whether the effect is marked multithreaded (default `true`).
          */
         @Override
         public Builder multithreaded(Boolean value) {

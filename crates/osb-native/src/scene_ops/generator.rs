@@ -121,6 +121,7 @@ pub(super) fn scene2d_options(sampling: &crate::generate::BakeSampling) -> Scene
     Scene2dOptions {
         time_step: sampling.time_step,
         sampling: sampling.sampling,
+        multithreaded: sampling.multithreaded,
         ..Scene2dOptions::default()
     }
 }
@@ -140,6 +141,7 @@ pub(crate) fn bake_scene3d(
     let (mut root, camera, mut options) = build_scene_with_camera(&input);
     options.time_step = sampling.time_step;
     options.sampling = sampling.sampling;
+    options.multithreaded = sampling.multithreaded;
     crate::scene3d::attach_scene2d(&mut root, &input.nodes)?;
     let world = World3d {
         root,

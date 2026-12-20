@@ -244,8 +244,8 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
         times.iter().map(|&time| sample_all(time)).collect()
     };
 
-    let mut sprites = Vec::with_capacity(meta.len());
-    for (index, leaf) in meta.iter().enumerate() {
+    let reduce_leaf = |(index, leaf): (usize, &LeafMeta)| -> Vec<BakedSprite> {
+        let mut out = Vec::new();
         // One sprite per active span (the whole range when always active).
         let spans: Vec<(f64, f64)> = match leaf.activity.spans() {
             None => vec![(f64::NEG_INFINITY, f64::INFINITY)],
@@ -292,7 +292,7 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
                 &mut opacity,
                 &mut color,
             );
-            sprites.push(BakedSprite {
+            out.push(BakedSprite {
                 sprite_path: leaf.sprite_path.clone(),
                 origin: leaf.origin,
                 osb_layer: leaf.osb_layer,
@@ -308,7 +308,20 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
                 color,
             });
         }
-    }
+        out
+    };
+    let mut sprites: Vec<BakedSprite> = if options.multithreaded && meta.len() > 1 {
+        use rayon::prelude::*;
+        meta.par_iter()
+            .enumerate()
+            .map(reduce_leaf)
+            .collect::<Vec<_>>()
+            .into_iter()
+            .flatten()
+            .collect()
+    } else {
+        meta.iter().enumerate().flat_map(reduce_leaf).collect()
+    };
 
     assign_layers(&mut sprites, options);
     BakedStoryboard { sprites }

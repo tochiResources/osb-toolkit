@@ -1858,7 +1858,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingBake: Optional[EasingBake] = None, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, multithreaded: Optional[bool] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
         """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
 
         Args:

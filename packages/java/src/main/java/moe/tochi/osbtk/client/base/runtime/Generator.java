@@ -1819,6 +1819,7 @@ public abstract class Generator implements AutoCloseable {
             .exclude(options.exclude)
             .include(options.include)
             .loops(options.loops)
+            .multithreaded(options.multithreaded)
             .offsets(options.offsets)
             .sampling(options.sampling)
             .timeStep(options.timeStep));

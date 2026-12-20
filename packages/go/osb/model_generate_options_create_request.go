@@ -29,6 +29,8 @@ type GenerateOptionsCreateRequest struct {
 	Include NullableGenerateFilter `json:"include,omitempty"`
 	// Loop groups, from `Generator.createCommandLoop`.
 	Loops []CommandLoop `json:"loops,omitempty"`
+	// Generate concurrently with multiple threads (default `true`).
+	Multithreaded *bool `json:"multithreaded,omitempty"`
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []CommandOffset `json:"offsets,omitempty"`
 	// The command sampling, from `Generator.createSampling`.
@@ -43,6 +45,8 @@ type GenerateOptionsCreateRequest struct {
 // will change when the set of required properties is changed
 func NewGenerateOptionsCreateRequest() *GenerateOptionsCreateRequest {
 	this := GenerateOptionsCreateRequest{}
+	var multithreaded bool = true
+	this.Multithreaded = &multithreaded
 	return &this
 }
 
@@ -51,6 +55,8 @@ func NewGenerateOptionsCreateRequest() *GenerateOptionsCreateRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewGenerateOptionsCreateRequestWithDefaults() *GenerateOptionsCreateRequest {
 	this := GenerateOptionsCreateRequest{}
+	var multithreaded bool = true
+	this.Multithreaded = &multithreaded
 	return &this
 }
 
@@ -247,6 +253,38 @@ func (o *GenerateOptionsCreateRequest) SetLoops(v []CommandLoop) {
 	o.Loops = v
 }
 
+// GetMultithreaded returns the Multithreaded field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetMultithreaded() bool {
+	if o == nil || IsNil(o.Multithreaded) {
+		var ret bool
+		return ret
+	}
+	return *o.Multithreaded
+}
+
+// GetMultithreadedOk returns a tuple with the Multithreaded field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetMultithreadedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Multithreaded) {
+		return nil, false
+	}
+	return o.Multithreaded, true
+}
+
+// HasMultithreaded returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasMultithreaded() bool {
+	if o != nil && !IsNil(o.Multithreaded) {
+		return true
+	}
+
+	return false
+}
+
+// SetMultithreaded gets a reference to the given bool and assigns it to the Multithreaded field.
+func (o *GenerateOptionsCreateRequest) SetMultithreaded(v bool) {
+	o.Multithreaded = &v
+}
+
 // GetOffsets returns the Offsets field value if set, zero value otherwise.
 func (o *GenerateOptionsCreateRequest) GetOffsets() []CommandOffset {
 	if o == nil || IsNil(o.Offsets) {
@@ -389,6 +427,9 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Loops) {
 		toSerialize["loops"] = o.Loops
+	}
+	if !IsNil(o.Multithreaded) {
+		toSerialize["multithreaded"] = o.Multithreaded
 	}
 	if !IsNil(o.Offsets) {
 		toSerialize["offsets"] = o.Offsets

@@ -44,7 +44,7 @@ export interface GeneratorContextRequest {
      */
     mapsetPath?: string | null;
     /**
-     * Whether the effect is marked multithreaded.
+     * Whether the effect is marked multithreaded (default `true`).
      */
     multithreaded?: boolean | null;
     /**

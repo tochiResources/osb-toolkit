@@ -48,7 +48,7 @@ export interface GeneratorContextInfo {
      */
     mapsetPath: string;
     /**
-     * Whether the effect is marked multithreaded.
+     * Whether the effect is marked multithreaded (default `true`).
      */
     multithreaded: boolean;
     /**

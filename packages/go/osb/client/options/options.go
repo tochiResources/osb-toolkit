@@ -2180,6 +2180,8 @@ type GenerateOptionsCreateOptions struct {
 	Include *osb.GenerateFilter
 	// Loop groups, from `Generator.createCommandLoop`.
 	Loops []osb.CommandLoop
+	// Generate concurrently with multiple threads (default `true`).
+	Multithreaded *bool
 	// Time offsets, from `Generator.createCommandOffset`.
 	Offsets []osb.CommandOffset
 	// The command sampling, from `Generator.createSampling`.
@@ -2248,7 +2250,7 @@ type GeneratorContextOptions struct {
 	Height *float64
 	// The mapset root directory.
 	MapsetPath *string
-	// Whether the effect is marked multithreaded.
+	// Whether the effect is marked multithreaded (default `true`).
 	Multithreaded *bool
 	// The script name.
 	Name *string

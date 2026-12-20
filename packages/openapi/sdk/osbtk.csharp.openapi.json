@@ -11325,6 +11325,12 @@
             "type": "array",
             "x-osbtk-sdk-name": "Loops"
           },
+          "multithreaded": {
+            "default": true,
+            "description": "Generate concurrently with multiple threads (default `true`).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Multithreaded"
+          },
           "offsets": {
             "description": "Time offsets applied to the generated commands.",
             "items": {
@@ -11415,6 +11421,12 @@
             },
             "type": "array",
             "x-osbtk-sdk-name": "Loops"
+          },
+          "multithreaded": {
+            "default": true,
+            "description": "Generate concurrently with multiple threads (default `true`).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "Multithreaded"
           },
           "offsets": {
             "description": "Time offsets, from `Generator.createCommandOffset`.",
@@ -11724,7 +11736,7 @@
             "x-osbtk-sdk-name": "MapsetPath"
           },
           "multithreaded": {
-            "description": "Whether the effect is marked multithreaded.",
+            "description": "Whether the effect is marked multithreaded (default `true`).",
             "type": "boolean",
             "x-osbtk-sdk-name": "Multithreaded"
           },
@@ -11808,7 +11820,7 @@
             "x-osbtk-sdk-name": "MapsetPath"
           },
           "multithreaded": {
-            "description": "Whether the effect is marked multithreaded.",
+            "description": "Whether the effect is marked multithreaded (default `true`).",
             "type": [
               "boolean",
               "null"
@@ -72327,6 +72339,7 @@
                   "exclude",
                   "include",
                   "loops",
+                  "multithreaded",
                   "offsets"
                 ]
               }

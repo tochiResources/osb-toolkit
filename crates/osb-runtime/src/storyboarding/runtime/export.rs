@@ -62,6 +62,16 @@ impl Storyboard {
         }
     }
 
+    /// Visits every layer mutably and concurrently. Layer mutations are
+    /// independent; ordering across layers is irrelevant here.
+    pub fn par_for_each_layer_mut<F>(&mut self, visit: F)
+    where
+        F: Fn(&mut Layer) + Sync + Send,
+    {
+        use rayon::prelude::*;
+        self.layers.par_iter_mut().for_each(visit);
+    }
+
     /// Applies every active span: each sprite's spans are intersected with its
     /// layer's and the layer's ancestors' (see [`Activity`]) and the sprite is
     /// cut to them, one sprite per resolved span drawn in its place (see

@@ -883,6 +883,7 @@ dependencies = [
  "osb-runtime",
  "osb-scriptgen",
  "osb-sqlite",
+ "rayon",
  "serde",
  "serde_json",
 ]

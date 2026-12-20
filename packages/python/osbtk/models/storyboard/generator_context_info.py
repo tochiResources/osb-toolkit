@@ -37,7 +37,7 @@ class GeneratorContextInfo(BaseModel):
     dependencies: List[StrictStr] = Field(description="Registered dependency paths.")
     log: StrictStr = Field(description="The generator log text.")
     mapset_path: StrictStr = Field(description="The mapset root directory.", alias="mapsetPath")
-    multithreaded: StrictBool = Field(description="Whether the effect is marked multithreaded.")
+    multithreaded: StrictBool = Field(description="Whether the effect is marked multithreaded (default `true`).")
     name: StrictStr = Field(description="The script name.")
     project_path: StrictStr = Field(description="The project root directory.", alias="projectPath")
     random_seed: StrictInt = Field(description="The current deterministic RNG seed.", alias="randomSeed")

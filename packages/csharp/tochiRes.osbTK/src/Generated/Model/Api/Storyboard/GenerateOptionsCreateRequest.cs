@@ -42,16 +42,18 @@ namespace tochiRes.osbTK.Model
         /// <param name="exclude">What to drop, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="include">What to keep, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="loops">Loop groups, from &#x60;Generator.createCommandLoop&#x60;..</param>
+        /// <param name="multithreaded">Generate concurrently with multiple threads (default &#x60;true&#x60;). (default to true).</param>
         /// <param name="offsets">Time offsets, from &#x60;Generator.createCommandOffset&#x60;..</param>
         /// <param name="sampling">The command sampling, from &#x60;Generator.createSampling&#x60;..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects..</param>
-        public GenerateOptionsCreateRequest(EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, GenerateFilter include = default, List<CommandLoop> loops = default, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? timeStep = default)
+        public GenerateOptionsCreateRequest(EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, GenerateFilter include = default, List<CommandLoop> loops = default, bool multithreaded = true, List<CommandOffset> offsets = default, CommandSampling sampling = default, double? timeStep = default)
         {
             this.EasingBake = easingBake;
             this.EasingIntensities = easingIntensities;
             this.Exclude = exclude;
             this.Include = include;
             this.Loops = loops;
+            this.Multithreaded = multithreaded;
             this.Offsets = offsets;
             this.Sampling = sampling;
             this.TimeStep = timeStep;
@@ -93,6 +95,13 @@ namespace tochiRes.osbTK.Model
         public List<CommandLoop> Loops { get; set; }
 
         /// <summary>
+        /// Generate concurrently with multiple threads (default &#x60;true&#x60;).
+        /// </summary>
+        /// <value>Generate concurrently with multiple threads (default &#x60;true&#x60;).</value>
+        [DataMember(Name = "multithreaded", EmitDefaultValue = true)]
+        public bool Multithreaded { get; set; }
+
+        /// <summary>
         /// Time offsets, from &#x60;Generator.createCommandOffset&#x60;.
         /// </summary>
         /// <value>Time offsets, from &#x60;Generator.createCommandOffset&#x60;.</value>
@@ -126,6 +135,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Include: ").Append(Include).Append("\n");
             sb.Append("  Loops: ").Append(Loops).Append("\n");
+            sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
             sb.Append("  Offsets: ").Append(Offsets).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  TimeStep: ").Append(TimeStep).Append("\n");

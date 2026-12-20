@@ -526,6 +526,7 @@ inline std::string json(const GenerateOptions& value) {
     if (value.exclude) add("exclude", json(*value.exclude));
     if (value.include) add("include", json(*value.include));
     if (value.loops) add("loops", json(*value.loops));
+    if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
     if (value.offsets) add("offsets", json(*value.offsets));
     if (value.sampling) add("sampling", json(*value.sampling));
     if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));

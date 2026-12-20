@@ -25,7 +25,7 @@ public class GeneratorContextOptions {
      */
     public final String mapsetPath;
     /**
-     * Whether the effect is marked multithreaded.
+     * Whether the effect is marked multithreaded (default `true`).
      */
     public final Boolean multithreaded;
     /**
@@ -300,7 +300,7 @@ public class GeneratorContextOptions {
         }
 
         /**
-         * Whether the effect is marked multithreaded.
+         * Whether the effect is marked multithreaded (default `true`).
          */
         public Builder multithreaded(Boolean value) {
             this.multithreaded = value;

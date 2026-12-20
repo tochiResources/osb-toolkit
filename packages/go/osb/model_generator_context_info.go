@@ -35,7 +35,7 @@ type GeneratorContextInfo struct {
 	Log string `json:"log"`
 	// The mapset root directory.
 	MapsetPath string `json:"mapsetPath"`
-	// Whether the effect is marked multithreaded.
+	// Whether the effect is marked multithreaded (default `true`).
 	Multithreaded bool `json:"multithreaded"`
 	// The script name.
 	Name string `json:"name"`

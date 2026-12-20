@@ -4,6 +4,8 @@
 //! from the typed `osb-api` models; requests accept the string enums from the
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
+use std::collections::HashMap;
+
 use osb_api::scene_ops::{Scene, SceneCameraValue};
 use osb_api::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
@@ -63,6 +65,11 @@ pub struct OsbTKRuntime {
     layer_nodes3d: Vec<LayerObject>,
     /// The last id given to a stored object.
     next_object_id: u64,
+    /// Top-level stored value index by object id.
+    node_index2d: HashMap<u64, usize>,
+    node_index3d: HashMap<u64, usize>,
+    /// Backing storyboard sprite by plain layer-object id.
+    backing_sprites: HashMap<u64, SpriteHandle>,
     /// The command sampling baked layer objects use (`Generator.configureSampling*`).
     sampling: osb_api::CommandSampling,
     generator_cameras: Vec<SceneCameraValue>,
@@ -82,6 +89,9 @@ impl OsbTKRuntime {
             layer_nodes2d: Vec::new(),
             layer_nodes3d: Vec::new(),
             next_object_id: 0,
+            node_index2d: HashMap::new(),
+            node_index3d: HashMap::new(),
+            backing_sprites: HashMap::new(),
             sampling: osb_api::CommandSampling::default(),
             generator_cameras: Vec::new(),
         }

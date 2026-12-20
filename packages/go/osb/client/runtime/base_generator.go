@@ -998,6 +998,9 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	if options.Loops != nil {
 		body.SetLoops(options.Loops)
 	}
+	if options.Multithreaded != nil {
+		body.SetMultithreaded(*options.Multithreaded)
+	}
 	if options.Offsets != nil {
 		body.SetOffsets(options.Offsets)
 	}

@@ -38,6 +38,33 @@ fn sprite_with_position(texture: &str, from: Vec2, to: Vec2, end: f64) -> Box<dy
 }
 
 #[test]
+fn multithreaded_and_single_threaded_scene2d_match() {
+    let mut root = Node2d::new("root");
+    for index in 0..8 {
+        root.add(sprite_with_position(
+            &format!("sb/dot{index}.png"),
+            Vec2::new(index as f64 * 10.0, 0.0),
+            Vec2::new(100.0 + index as f64 * 5.0, 50.0),
+            1000.0,
+        ));
+    }
+    let scene = Scene2d::from_root(root);
+    let parallel = scene.resolve(&Scene2dOptions {
+        start_time: 0.0,
+        end_time: 1000.0,
+        multithreaded: true,
+        ..Scene2dOptions::default()
+    });
+    let serial = scene.resolve(&Scene2dOptions {
+        start_time: 0.0,
+        end_time: 1000.0,
+        multithreaded: false,
+        ..Scene2dOptions::default()
+    });
+    assert_eq!(parallel, serial);
+}
+
+#[test]
 fn bulk_add_children_appends_in_order() {
     let mut root = Node2d::new("root");
     root.add_children(vec![

@@ -49,7 +49,7 @@ impl Context {
             storyboard_folder: "sb".to_string(),
             script_name: String::new(),
             base_name: String::new(),
-            multithreaded: false,
+            multithreaded: true,
             dependencies: Vec::new(),
             log: String::new(),
             rng: Rng::new(seed_value),

@@ -242,7 +242,6 @@ pub(super) fn command2d(
     let command = parse_command(name, value)?;
     if let Some(handle) = backing_sprite(runtime, id) {
         sprite_command(runtime, handle, &command)?;
-        mirror_sprite_commands(runtime, id, handle);
         return Ok(());
     }
     let node = stored2d(runtime, id).ok_or("the stored object no longer exists")?;

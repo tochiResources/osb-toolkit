@@ -20,6 +20,8 @@ pub struct Scene2dOptions {
     /// Per-command-kind sampling; unset kinds use the tolerances above with
     /// Douglas-Peucker.
     pub sampling: SceneSampling,
+    /// Resolve leaves concurrently (default on).
+    pub multithreaded: bool,
 }
 
 impl Scene2dOptions {
@@ -44,6 +46,7 @@ impl Default for Scene2dOptions {
             tolerance_1d: 0.001,
             decimals: 3,
             sampling: SceneSampling::default(),
+            multithreaded: true,
         }
     }
 }
@@ -203,16 +206,20 @@ impl Scene2d {
         for child in &camera.children {
             collect_leaves(child.as_ref(), None, &mut Vec::new(), &mut leaves);
         }
-        leaves
-            .into_iter()
-            .flat_map(|(chain, leaf, layer)| {
-                // One sprite per active span, sampled exactly inside it.
-                span_times(&times, &chain_activity(&chain))
-                    .into_iter()
-                    .flat_map(|times| resolve_leaf(camera, &chain, leaf, layer, &times, options))
-                    .collect::<Vec<_>>()
-            })
-            .collect()
+        let resolve = |(chain, leaf, layer): &Leaf<'_>| {
+            // One sprite per active span, sampled exactly inside it.
+            span_times(&times, &chain_activity(chain))
+                .into_iter()
+                .flat_map(|times| resolve_leaf(camera, chain, *leaf, *layer, &times, options))
+                .collect::<Vec<_>>()
+        };
+        let resolved: Vec<Vec<ResolvedChannels2d>> = if options.multithreaded && leaves.len() > 1 {
+            use rayon::prelude::*;
+            leaves.par_iter().map(resolve).collect()
+        } else {
+            leaves.iter().map(resolve).collect()
+        };
+        resolved.into_iter().flatten().collect()
     }
 
     /// The sample times for `options` (the scene's range when the options are open).

@@ -65,10 +65,18 @@ pub struct EasingIntensity {
     pub kinds: Vec<StoryboardCommandKind>,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// Options for `Generator.generate` and `Generator.generateScene`.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GenerateOptions {
+    /// Generate concurrently with multiple threads (default `true`).
+    #[serde(default = "default_true", alias = "multithread")]
+    #[schema(default = true)]
+    pub multithreaded: bool,
     /// The sample step in milliseconds for baked objects (default `16`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
@@ -101,6 +109,22 @@ pub struct GenerateOptions {
     pub easing_intensities: Vec<EasingIntensity>,
 }
 
+impl Default for GenerateOptions {
+    fn default() -> Self {
+        GenerateOptions {
+            multithreaded: true,
+            time_step: None,
+            sampling: None,
+            easing_bake: None,
+            offsets: Vec::new(),
+            loops: Vec::new(),
+            include: None,
+            exclude: None,
+            easing_intensities: Vec::new(),
+        }
+    }
+}
+
 /// `Generator.generate`: options for the built storyboard.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -119,9 +143,13 @@ impl GeneratorGenerateRequest {
 }
 
 /// `Generator.createGenerateOptions`: build generate options.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct GenerateOptionsCreateRequest {
+    /// Generate concurrently with multiple threads (default `true`).
+    #[serde(default = "default_true", alias = "multithread")]
+    #[schema(default = true)]
+    pub multithreaded: bool,
     /// The sample step in milliseconds for baked objects.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
@@ -154,9 +182,26 @@ pub struct GenerateOptionsCreateRequest {
     pub easing_intensities: Vec<EasingIntensity>,
 }
 
+impl Default for GenerateOptionsCreateRequest {
+    fn default() -> Self {
+        GenerateOptionsCreateRequest {
+            multithreaded: true,
+            time_step: None,
+            sampling: None,
+            easing_bake: None,
+            offsets: Vec::new(),
+            loops: Vec::new(),
+            include: None,
+            exclude: None,
+            easing_intensities: Vec::new(),
+        }
+    }
+}
+
 impl From<GenerateOptionsCreateRequest> for GenerateOptions {
     fn from(request: GenerateOptionsCreateRequest) -> Self {
         GenerateOptions {
+            multithreaded: request.multithreaded,
             time_step: request.time_step,
             sampling: request.sampling,
             easing_bake: request.easing_bake,

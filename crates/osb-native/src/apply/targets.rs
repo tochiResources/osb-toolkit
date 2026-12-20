@@ -116,7 +116,65 @@ pub(super) fn linearized(keys: Vec<Key>, step: f64) -> Vec<Key> {
     out
 }
 
-/// Applies the post-process to a stored 3D object and its children.
+fn apply_ae_layer(
+    layer: &mut osb_runtime::after_effects::AeLayer,
+    context: &ApplyContext,
+    clip: bool,
+) {
+    let ranges = if clip {
+        vec![(Some(layer.start_time), Some(layer.end_time))]
+    } else {
+        vec![(None, None)]
+    };
+    let numeric: Vec<usize> = layer
+        .channels
+        .iter()
+        .enumerate()
+        .filter(|(_, channel)| channel.keyframes.iter().all(|key| key.text.is_none()))
+        .map(|(index, _)| index)
+        .collect();
+    let mut channels = Channels(
+        numeric
+            .iter()
+            .map(|&index| {
+                let channel = &layer.channels[index];
+                let kind = match channel.property.as_str() {
+                    "position" => ChannelKind::Position,
+                    "scale" => ChannelKind::Scale,
+                    "rotation" => ChannelKind::Rotation,
+                    "opacity" => ChannelKind::Opacity,
+                    _ => ChannelKind::Other,
+                };
+                let keys = channel
+                    .keyframes
+                    .iter()
+                    .map(|key| Key {
+                        time: key.time,
+                        value: vec![key.value],
+                        easing: key.easing,
+                        bezier: key.bezier,
+                    })
+                    .collect();
+                (kind, keys)
+            })
+            .collect(),
+    );
+    channels.apply(context, &ranges);
+    for (&index, (_, keys)) in numeric.iter().zip(channels.0) {
+        let channel = &mut layer.channels[index];
+        channel.keyframes = keys
+            .into_iter()
+            .map(|key| osb_runtime::after_effects::AeKeyframe {
+                time: key.time,
+                value: key.value.first().copied().unwrap_or(0.0),
+                easing: key.easing,
+                bezier: key.bezier,
+                ..Default::default()
+            })
+            .collect();
+    }
+}
+
 /// Applies the post-process to every numeric channel of an After Effects
 /// project's layers, before they are baked (`ImportPlan.fromAeProject`). With
 /// `clip`, each layer's in/out points bound its keys.
@@ -125,62 +183,18 @@ pub(crate) fn apply_ae_project(
     context: &ApplyContext,
     clip: bool,
 ) {
-    for layer in project
-        .items
-        .iter_mut()
-        .flat_map(|item| item.layers.iter_mut())
-    {
-        let ranges = if clip {
-            vec![(Some(layer.start_time), Some(layer.end_time))]
-        } else {
-            vec![(None, None)]
-        };
-        let numeric: Vec<usize> = layer
-            .channels
-            .iter()
-            .enumerate()
-            .filter(|(_, channel)| channel.keyframes.iter().all(|key| key.text.is_none()))
-            .map(|(index, _)| index)
-            .collect();
-        let mut channels = Channels(
-            numeric
-                .iter()
-                .map(|&index| {
-                    let channel = &layer.channels[index];
-                    let kind = match channel.property.as_str() {
-                        "position" => ChannelKind::Position,
-                        "scale" => ChannelKind::Scale,
-                        "rotation" => ChannelKind::Rotation,
-                        "opacity" => ChannelKind::Opacity,
-                        _ => ChannelKind::Other,
-                    };
-                    let keys = channel
-                        .keyframes
-                        .iter()
-                        .map(|key| Key {
-                            time: key.time,
-                            value: vec![key.value],
-                            easing: key.easing,
-                            bezier: key.bezier,
-                        })
-                        .collect();
-                    (kind, keys)
-                })
-                .collect(),
-        );
-        channels.apply(context, &ranges);
-        for (&index, (_, keys)) in numeric.iter().zip(channels.0) {
-            let channel = &mut layer.channels[index];
-            channel.keyframes = keys
-                .into_iter()
-                .map(|key| osb_runtime::after_effects::AeKeyframe {
-                    time: key.time,
-                    value: key.value.first().copied().unwrap_or(0.0),
-                    easing: key.easing,
-                    bezier: key.bezier,
-                    ..Default::default()
-                })
-                .collect();
+    if context.options.multithreaded {
+        use rayon::prelude::*;
+        project.items.par_iter_mut().for_each(|item| {
+            item.layers
+                .par_iter_mut()
+                .for_each(|layer| apply_ae_layer(layer, context, clip));
+        });
+    } else {
+        for item in &mut project.items {
+            for layer in &mut item.layers {
+                apply_ae_layer(layer, context, clip);
+            }
         }
     }
 }

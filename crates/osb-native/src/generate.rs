@@ -17,6 +17,7 @@ use serde_json::Value;
 pub(crate) struct BakeSampling {
     pub time_step: f64,
     pub sampling: SceneSampling,
+    pub multithreaded: bool,
 }
 
 impl Default for BakeSampling {
@@ -24,6 +25,7 @@ impl Default for BakeSampling {
         BakeSampling {
             time_step: osb_api::DEFAULT_TIME_STEP,
             sampling: SceneSampling::default(),
+            multithreaded: true,
         }
     }
 }
@@ -44,6 +46,7 @@ pub(crate) fn bake_sampling(
     BakeSampling {
         time_step: sampling.finest_time_step(options.time_step),
         sampling: sampling.to_runtime(options.time_step),
+        multithreaded: options.multithreaded,
     }
 }
 
@@ -108,7 +111,7 @@ fn include_nodes(mut node: Value, filter: &GenerateFilter) -> Option<Value> {
 /// tree before it is baked. `None` drops the object.
 pub(crate) fn filter_node<T>(node: &T, options: &GenerateOptions) -> Result<Option<T>, String>
 where
-    T: serde::Serialize + serde::de::DeserializeOwned,
+    T: Clone + serde::Serialize + serde::de::DeserializeOwned,
 {
     let include = options
         .include
@@ -119,10 +122,7 @@ where
         .as_ref()
         .filter(|filter| has_object_criteria(filter));
     if include.is_none() && exclude.is_none() {
-        return serde_json::to_value(node)
-            .and_then(serde_json::from_value)
-            .map(Some)
-            .map_err(|error| error.to_string());
+        return Ok(Some(node.clone()));
     }
     let mut value = serde_json::to_value(node).map_err(|error| error.to_string())?;
     if let Some(filter) = include {
@@ -338,6 +338,57 @@ fn apply_loop(sprite: &mut OsbSprite, wrap: &CommandLoop) {
     sprite.end_group();
 }
 
+struct SpritePass<'a> {
+    layer_index: usize,
+    identifier: &'a str,
+    include: Option<&'a GenerateFilter>,
+    exclude: Option<&'a GenerateFilter>,
+    include_kinds: Option<&'a HashSet<CommandType>>,
+    exclude_kinds: Option<&'a HashSet<CommandType>>,
+    options: &'a GenerateOptions,
+    identities: &'a HashMap<(usize, usize), (Option<u64>, bool)>,
+}
+
+impl SpritePass<'_> {
+    fn apply(&self, index: usize, sprite: &mut OsbSprite) {
+        let (id, baked) = self
+            .identities
+            .get(&(self.layer_index, index))
+            .copied()
+            .unwrap_or((None, false));
+        let identity = SpriteIdentity {
+            layer: self.identifier,
+            id,
+            baked,
+        };
+        if self
+            .include
+            .is_some_and(|filter| !sprite_matches(filter, sprite, &identity, true))
+            || self
+                .exclude
+                .is_some_and(|filter| sprite_matches(filter, sprite, &identity, false))
+        {
+            sprite.exclude = true;
+            return;
+        }
+        if let Some(kinds) = self.include_kinds.filter(|kinds| !kinds.is_empty()) {
+            retain_kinds(sprite, |kind| kinds.contains(&kind));
+        }
+        if let Some(kinds) = self.exclude_kinds.filter(|kinds| !kinds.is_empty()) {
+            retain_kinds(sprite, |kind| !kinds.contains(&kind));
+        }
+        for intensity in &self.options.easing_intensities {
+            apply_easing_intensity(sprite, intensity);
+        }
+        for offset in &self.options.offsets {
+            apply_offset(sprite, offset);
+        }
+        for wrap in &self.options.loops {
+            apply_loop(sprite, wrap);
+        }
+    }
+}
+
 /// Applies the generate options that act on the output storyboard: the
 /// include/exclude sprite and command-kind filters, easing intensities, time
 /// offsets and loops. `identities` maps `(layer, sprite)` to each sprite's
@@ -368,36 +419,26 @@ pub(crate) fn apply_to_storyboard(
                 sample.exclude = true;
             }
         }
-        for (index, sprite) in layer.sprites_mut().iter_mut().enumerate() {
-            let (id, baked) = identities
-                .get(&(handle.0, index))
-                .copied()
-                .unwrap_or((None, false));
-            let identity = SpriteIdentity {
-                layer: &identifier,
-                id,
-                baked,
-            };
-            if include.is_some_and(|filter| !sprite_matches(filter, sprite, &identity, true))
-                || exclude.is_some_and(|filter| sprite_matches(filter, sprite, &identity, false))
-            {
-                sprite.exclude = true;
-                continue;
-            }
-            if let Some(kinds) = include_kinds.as_ref().filter(|kinds| !kinds.is_empty()) {
-                retain_kinds(sprite, |kind| kinds.contains(&kind));
-            }
-            if let Some(kinds) = exclude_kinds.as_ref().filter(|kinds| !kinds.is_empty()) {
-                retain_kinds(sprite, |kind| !kinds.contains(&kind));
-            }
-            for intensity in &options.easing_intensities {
-                apply_easing_intensity(sprite, intensity);
-            }
-            for offset in &options.offsets {
-                apply_offset(sprite, offset);
-            }
-            for wrap in &options.loops {
-                apply_loop(sprite, wrap);
+        let pass = SpritePass {
+            layer_index: handle.0,
+            identifier: &identifier,
+            include,
+            exclude,
+            include_kinds: include_kinds.as_ref(),
+            exclude_kinds: exclude_kinds.as_ref(),
+            options,
+            identities,
+        };
+        let sprites = layer.sprites_mut();
+        if options.multithreaded && sprites.len() > 1 {
+            use rayon::prelude::*;
+            sprites
+                .par_iter_mut()
+                .enumerate()
+                .for_each(|(index, sprite)| pass.apply(index, sprite));
+        } else {
+            for (index, sprite) in sprites.iter_mut().enumerate() {
+                pass.apply(index, sprite);
             }
         }
     }
@@ -458,13 +499,22 @@ pub(crate) fn apply_easing_bake_to_storyboard(
     }
     let sampling = &sampling;
     let step = sampling.finest_time_step(options.time_step);
+    let parallel = options.multithreaded;
+    let bake = |storyboard: &mut Storyboard,
+                config: &osb_runtime::storyboarding::EasingBakeOptions| {
+        if parallel {
+            osb_runtime::storyboarding::bake_storyboard_easings_parallel(storyboard, config, step)
+        } else {
+            osb_runtime::storyboarding::bake_storyboard_easings(storyboard, config, step)
+        }
+    };
     let mut converted = 0;
     if let Some(global) = sampling
         .easing_bake
         .as_ref()
         .and_then(|config| config.to_runtime())
     {
-        converted += osb_runtime::storyboarding::bake_storyboard_easings(storyboard, &global, step);
+        converted += bake(storyboard, &global);
     }
     for kind in ALL_COMMAND_KINDS {
         let Some(own) = sampling.kind_easing_bake(kind) else {
@@ -483,7 +533,7 @@ pub(crate) fn apply_easing_bake_to_storyboard(
         }
         config.kinds = Some(vec![runtime_kind]);
         config.time_step = config.time_step.or(Some(step));
-        converted += osb_runtime::storyboarding::bake_storyboard_easings(storyboard, &config, step);
+        converted += bake(storyboard, &config);
     }
     converted
 }
@@ -513,9 +563,20 @@ pub(crate) fn apply_sampling_to_storyboard(
             .map(|(handle, _)| handle)
             .collect();
         for handle in handles {
-            for sprite in storyboard.group_mut(handle).sprites_mut() {
-                channels +=
-                    osb_runtime::command_reduce::reduce_sprite_commands(sprite, &runtime, step);
+            let sprites = storyboard.group_mut(handle).sprites_mut();
+            if options.multithreaded && sprites.len() > 1 {
+                use rayon::prelude::*;
+                channels += sprites
+                    .par_iter_mut()
+                    .map(|sprite| {
+                        osb_runtime::command_reduce::reduce_sprite_commands(sprite, &runtime, step)
+                    })
+                    .sum::<usize>();
+            } else {
+                for sprite in sprites {
+                    channels +=
+                        osb_runtime::command_reduce::reduce_sprite_commands(sprite, &runtime, step);
+                }
             }
         }
     }

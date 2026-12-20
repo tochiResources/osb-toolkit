@@ -5061,6 +5061,9 @@ pub struct GenerateOptionsCreateOptions {
     /// Loop groups, from `Generator.createCommandLoop`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub loops: Option<Vec<models::CommandLoop>>,
+    /// Generate concurrently with multiple threads (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub multithreaded: Option<bool>,
     /// Time offsets, from `Generator.createCommandOffset`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
@@ -5217,7 +5220,7 @@ pub struct GeneratorContextOptions {
     /// The mapset root directory.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mapset_path: Option<String>,
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
     /// The script name.

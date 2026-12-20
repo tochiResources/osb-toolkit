@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.storyboard.command_loop import CommandLoop
 from osbtk.models.storyboard.command_offset import CommandOffset
@@ -38,10 +38,11 @@ class GenerateOptions(BaseModel):
     exclude: Optional[GenerateFilter] = Field(default=None, description="What to drop (nothing when absent).")
     include: Optional[GenerateFilter] = Field(default=None, description="What to keep (everything when absent).")
     loops: Optional[List[CommandLoop]] = Field(default=None, description="Loop groups wrapping the generated commands.")
+    multithreaded: Optional[StrictBool] = Field(default=True, description="Generate concurrently with multiple threads (default `true`).")
     offsets: Optional[List[CommandOffset]] = Field(default=None, description="Time offsets applied to the generated commands.")
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, layered over the generator's configured sampling.")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["easingBake", "easingIntensities", "exclude", "include", "loops", "offsets", "sampling", "timeStep"]
+    __properties: ClassVar[List[str]] = ["easingBake", "easingIntensities", "exclude", "include", "loops", "multithreaded", "offsets", "sampling", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -154,6 +155,7 @@ class GenerateOptions(BaseModel):
             "exclude": GenerateFilter.from_dict(obj["exclude"]) if obj.get("exclude") is not None else None,
             "include": GenerateFilter.from_dict(obj["include"]) if obj.get("include") is not None else None,
             "loops": [CommandLoop.from_dict(_item) for _item in obj["loops"]] if obj.get("loops") is not None else None,
+            "multithreaded": obj.get("multithreaded") if obj.get("multithreaded") is not None else True,
             "offsets": [CommandOffset.from_dict(_item) for _item in obj["offsets"]] if obj.get("offsets") is not None else None,
             "sampling": CommandSampling.from_dict(obj["sampling"]) if obj.get("sampling") is not None else None,
             "timeStep": obj.get("timeStep")

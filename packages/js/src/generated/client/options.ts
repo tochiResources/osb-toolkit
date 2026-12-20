@@ -3634,6 +3634,10 @@ export interface GenerateOptionsCreateOptions {
      */
     loops?: CommandLoop[];
     /**
+     * Generate concurrently with multiple threads (default `true`).
+     */
+    multithreaded?: boolean;
+    /**
      * Time offsets, from `Generator.createCommandOffset`.
      */
     offsets?: CommandOffset[];
@@ -3649,7 +3653,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'multithreaded' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
 }
 
 /**
@@ -3765,7 +3769,7 @@ export interface GeneratorContextOptions {
      */
     mapsetPath?: string | null;
     /**
-     * Whether the effect is marked multithreaded.
+     * Whether the effect is marked multithreaded (default `true`).
      */
     multithreaded?: boolean | null;
     /**

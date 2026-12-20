@@ -1188,7 +1188,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">`Generator.createGenerateOptions`: build generate options.</param>
     /// <returns>The generate options</returns>
-    public Model.GenerateOptions CreateGenerateOptions(GenerateOptionsCreateOptions options) => api.CreateGenerateOptions(new Model.GenerateOptionsCreateRequest(easingBake: options.EasingBake, easingIntensities: options.EasingIntensities, exclude: options.Exclude, include: options.Include, loops: options.Loops, offsets: options.Offsets, sampling: options.Sampling, timeStep: options.TimeStep));
+    public Model.GenerateOptions CreateGenerateOptions(GenerateOptionsCreateOptions options) => api.CreateGenerateOptions(new Model.GenerateOptionsCreateRequest(easingBake: options.EasingBake, easingIntensities: options.EasingIntensities, exclude: options.Exclude, include: options.Include, loops: options.Loops, multithreaded: options.Multithreaded, offsets: options.Offsets, sampling: options.Sampling, timeStep: options.TimeStep));
 
     /// <summary>
     /// Create an anonymous nested child group beneath a layer selected like getLayer.

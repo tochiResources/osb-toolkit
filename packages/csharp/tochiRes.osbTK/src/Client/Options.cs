@@ -8320,6 +8320,11 @@ public sealed class GenerateOptionsCreateOptions
     public List<CommandLoop> Loops { get; set; }
 
     /// <summary>
+    /// Generate concurrently with multiple threads (default `true`).
+    /// </summary>
+    public bool Multithreaded { get; set; }
+
+    /// <summary>
     /// Time offsets, from `Generator.createCommandOffset`.
     /// </summary>
     public List<CommandOffset> Offsets { get; set; }
@@ -8419,7 +8424,7 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, List<CommandOffset> Offsets)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, bool Multithreaded)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
@@ -8428,6 +8433,22 @@ public sealed class GenerateOptionsCreateOptions
         this.Exclude = Exclude;
         this.Include = Include;
         this.Loops = Loops;
+        this.Multithreaded = Multithreaded;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, bool Multithreaded, List<CommandOffset> Offsets)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingBake = EasingBake;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.Multithreaded = Multithreaded;
         this.Offsets = Offsets;
     }
 }
@@ -8671,7 +8692,7 @@ public class GeneratorContextOptions
     public string MapsetPath { get; set; }
 
     /// <summary>
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     /// </summary>
     public bool? Multithreaded { get; set; }
 

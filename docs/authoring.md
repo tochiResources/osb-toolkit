@@ -696,7 +696,9 @@ a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,
 texture paths and command kinds), easing intensities
 (`createEasingIntensity`), time offsets (`createCommandOffset`) and loops
 (`createCommandLoop`, like `startLoopGroup`). Each can target every command or
-specific kinds.
+specific kinds. Generation runs layer-object baking, keyframe processing and
+command reduction concurrently when `multithreaded` is enabled; it defaults to
+`true` and produces the same sorted result as the single-threaded path.
 
 ```ts
 const storyboard = await createStoryboard(async generator => {

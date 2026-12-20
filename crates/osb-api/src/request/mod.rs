@@ -143,7 +143,7 @@ pub struct GeneratorContextRequest {
     /// The storyboard folder name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub storyboard_folder: Option<String>,
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multithreaded: Option<bool>,
     /// Optionally reseed the deterministic RNG.

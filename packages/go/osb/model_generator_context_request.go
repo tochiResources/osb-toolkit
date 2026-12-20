@@ -27,7 +27,7 @@ type GeneratorContextRequest struct {
 	Height NullableFloat64 `json:"height,omitempty"`
 	// The mapset root directory.
 	MapsetPath NullableString `json:"mapsetPath,omitempty"`
-	// Whether the effect is marked multithreaded.
+	// Whether the effect is marked multithreaded (default `true`).
 	Multithreaded NullableBool `json:"multithreaded,omitempty"`
 	// The script name.
 	Name NullableString `json:"name,omitempty"`

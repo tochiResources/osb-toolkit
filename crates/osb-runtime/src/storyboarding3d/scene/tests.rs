@@ -73,6 +73,59 @@ fn multithreaded_and_single_threaded_match() {
 }
 
 #[test]
+fn multithreaded_and_single_threaded_many_sprites_match() {
+    let camera = facing_camera();
+    let mut root = Node3d::default();
+    for index in 0..8 {
+        let mut sprite = Sprite3d::new(&format!("sb/dot{index}.png"), OsbOrigin::Centre);
+        sprite
+            .node
+            .position
+            .add(0.0, Vec3::new(index as f64 * 0.1, 0.0, 0.0));
+        sprite
+            .node
+            .position
+            .add(1000.0, Vec3::new(index as f64 * -0.1, 0.2, 0.0));
+        root.add(Box::new(sprite));
+    }
+    let parallel = bake(
+        &root,
+        &camera,
+        &BakeOptions {
+            multithreaded: true,
+            ..Default::default()
+        },
+    );
+    let serial = bake(
+        &root,
+        &camera,
+        &BakeOptions {
+            multithreaded: false,
+            ..Default::default()
+        },
+    );
+    assert_eq!(parallel.sprites.len(), 8);
+    assert_eq!(serial.sprites.len(), 8);
+    for (parallel, serial) in parallel.sprites.iter().zip(&serial.sprites) {
+        assert_eq!(parallel.sprite_path, serial.sprite_path);
+        assert_eq!(
+            parallel.position.keyframes().len(),
+            serial.position.keyframes().len()
+        );
+        for time in [0.0, 250.0, 500.0, 750.0, 1000.0] {
+            assert_eq!(
+                parallel.position.value_at(time),
+                serial.position.value_at(time)
+            );
+            assert_eq!(
+                parallel.opacity.value_at(time),
+                serial.opacity.value_at(time)
+            );
+        }
+    }
+}
+
+#[test]
 fn additive_sprite_emits_a_parameter_span() {
     let camera = facing_camera();
     let mut root = Node3d::default();

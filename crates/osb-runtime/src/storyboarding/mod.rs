@@ -17,8 +17,8 @@ mod types;
 pub use command::{Command, CommandType, CommandValue, ParameterTypeValue};
 pub use easing_bake::{
     bake_command_easing, bake_command_map_easings, bake_keyframe_easings, bake_sprite_easings,
-    bake_storyboard_easings, expand_command_for_export, slice_command, split_command_at,
-    EasingBakeOptions, DEFAULT_EASING_STEP,
+    bake_storyboard_easings, bake_storyboard_easings_parallel, expand_command_for_export,
+    slice_command, split_command_at, EasingBakeOptions, DEFAULT_EASING_STEP,
 };
 pub use group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};
 pub use helpers::{

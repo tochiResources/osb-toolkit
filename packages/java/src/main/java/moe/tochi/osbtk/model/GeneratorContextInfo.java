@@ -294,7 +294,7 @@ public class GeneratorContextInfo {
   }
 
   /**
-   * Whether the effect is marked multithreaded.
+   * Whether the effect is marked multithreaded (default &#x60;true&#x60;).
    * @return multithreaded
    */
   @javax.annotation.Nonnull

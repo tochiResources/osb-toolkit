@@ -1697,6 +1697,8 @@ class GenerateOptionsCreateOptions:
     include: Optional[GenerateFilter] = None
     # Loop groups, from `Generator.createCommandLoop`.
     loops: Optional[List[CommandLoop]] = None
+    # Generate concurrently with multiple threads (default `true`).
+    multithreaded: Optional[bool] = None
     # Time offsets, from `Generator.createCommandOffset`.
     offsets: Optional[List[CommandOffset]] = None
 
@@ -1751,7 +1753,7 @@ class GeneratorContextOptions:
     height: Optional[float] = None
     # The mapset root directory.
     mapsetPath: Optional[str] = None
-    # Whether the effect is marked multithreaded.
+    # Whether the effect is marked multithreaded (default `true`).
     multithreaded: Optional[bool] = None
     # The script name.
     name: Optional[str] = None

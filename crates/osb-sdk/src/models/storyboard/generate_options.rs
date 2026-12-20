@@ -44,6 +44,9 @@ pub struct GenerateOptions {
     /// Loop groups wrapping the generated commands.
     #[serde(rename = "loops", skip_serializing_if = "Option::is_none")]
     pub loops: Option<Vec<models::CommandLoop>>,
+    /// Generate concurrently with multiple threads (default `true`).
+    #[serde(rename = "multithreaded", skip_serializing_if = "Option::is_none")]
+    pub multithreaded: Option<bool>,
     /// Time offsets applied to the generated commands.
     #[serde(rename = "offsets", skip_serializing_if = "Option::is_none")]
     pub offsets: Option<Vec<models::CommandOffset>>,
@@ -74,6 +77,7 @@ impl GenerateOptions {
             exclude: None,
             include: None,
             loops: None,
+            multithreaded: None,
             offsets: None,
             sampling: None,
             time_step: None,

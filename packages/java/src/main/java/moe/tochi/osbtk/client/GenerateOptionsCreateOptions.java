@@ -34,6 +34,10 @@ public final class GenerateOptionsCreateOptions {
      */
     public final List<CommandLoop> loops;
     /**
+     * Generate concurrently with multiple threads (default `true`).
+     */
+    public final Boolean multithreaded;
+    /**
      * Time offsets, from `Generator.createCommandOffset`.
      */
     public final List<CommandOffset> offsets;
@@ -52,6 +56,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = builder.exclude;
         this.include = builder.include;
         this.loops = builder.loops;
+        this.multithreaded = builder.multithreaded;
         this.offsets = builder.offsets;
         this.sampling = builder.sampling;
         this.timeStep = builder.timeStep;
@@ -66,6 +71,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = null;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = null;
         this.timeStep = null;
@@ -80,6 +86,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = null;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = null;
@@ -94,6 +101,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = null;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -108,6 +116,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = null;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -122,6 +131,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = null;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -136,6 +146,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = exclude;
         this.include = null;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -150,6 +161,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = exclude;
         this.include = include;
         this.loops = null;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -164,6 +176,7 @@ public final class GenerateOptionsCreateOptions {
         this.exclude = exclude;
         this.include = include;
         this.loops = loops;
+        this.multithreaded = null;
         this.offsets = null;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -172,12 +185,28 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops, List<CommandOffset> offsets) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops, Boolean multithreaded) {
         this.easingBake = easingBake;
         this.easingIntensities = easingIntensities;
         this.exclude = exclude;
         this.include = include;
         this.loops = loops;
+        this.multithreaded = multithreaded;
+        this.offsets = null;
+        this.sampling = sampling;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, GenerateFilter include, List<CommandLoop> loops, Boolean multithreaded, List<CommandOffset> offsets) {
+        this.easingBake = easingBake;
+        this.easingIntensities = easingIntensities;
+        this.exclude = exclude;
+        this.include = include;
+        this.loops = loops;
+        this.multithreaded = multithreaded;
         this.offsets = offsets;
         this.sampling = sampling;
         this.timeStep = timeStep;
@@ -201,6 +230,7 @@ public final class GenerateOptionsCreateOptions {
         private GenerateFilter exclude;
         private GenerateFilter include;
         private List<CommandLoop> loops;
+        private Boolean multithreaded;
         private List<CommandOffset> offsets;
         private CommandSampling sampling;
         private Double timeStep;
@@ -242,6 +272,14 @@ public final class GenerateOptionsCreateOptions {
          */
         public Builder loops(List<CommandLoop> value) {
             this.loops = value;
+            return this;
+        }
+
+        /**
+         * Generate concurrently with multiple threads (default `true`).
+         */
+        public Builder multithreaded(Boolean value) {
+            this.multithreaded = value;
             return this;
         }
 

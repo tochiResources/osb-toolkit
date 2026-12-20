@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="filesystem">The filesystem context (&#x60;native&#x60; or &#x60;memory&#x60;; default &#x60;native&#x60;)..</param>
         /// <param name="height">The storyboard height in pixels (default &#x60;480&#x60;)..</param>
         /// <param name="mapsetPath">The mapset root directory..</param>
-        /// <param name="multithreaded">Whether the effect is marked multithreaded..</param>
+        /// <param name="multithreaded">Whether the effect is marked multithreaded (default &#x60;true&#x60;)..</param>
         /// <param name="name">The script name..</param>
         /// <param name="projectPath">The project root directory..</param>
         /// <param name="randomSeed">Optionally reseed the deterministic RNG..</param>
@@ -90,9 +90,9 @@ namespace tochiRes.osbTK.Model
         public string MapsetPath { get; set; }
 
         /// <summary>
-        /// Whether the effect is marked multithreaded.
+        /// Whether the effect is marked multithreaded (default &#x60;true&#x60;).
         /// </summary>
-        /// <value>Whether the effect is marked multithreaded.</value>
+        /// <value>Whether the effect is marked multithreaded (default &#x60;true&#x60;).</value>
         [DataMember(Name = "multithreaded", EmitDefaultValue = true)]
         public bool? Multithreaded { get; set; }
 

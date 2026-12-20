@@ -46,7 +46,7 @@ pub struct GeneratorContextRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub mapset_path: Option<Option<String>>,
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     #[serde(
         rename = "multithreaded",
         default,

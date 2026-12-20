@@ -1362,6 +1362,8 @@ struct GenerateOptions {
     std::optional<GenerateFilter> include;
     /// Loop groups wrapping the generated commands.
     std::optional<std::vector<CommandLoop>> loops;
+    /// Generate concurrently with multiple threads (default `true`).
+    std::optional<bool> multithreaded;
     /// Time offsets applied to the generated commands.
     std::optional<std::vector<CommandOffset>> offsets;
     /// The command sampling, layered over the generator's configured sampling.

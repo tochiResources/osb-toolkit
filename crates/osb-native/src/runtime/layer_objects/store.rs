@@ -7,34 +7,58 @@ pub(super) const EASING_STEP: f64 = 16.0;
 
 // -- storing ---------------------------------------------------------------
 
-pub(super) fn assign_ids2d(node: &mut Node2d, next: &mut u64) {
+pub(super) fn assign_ids2d(
+    node: &mut Node2d,
+    next: &mut u64,
+    index: &mut HashMap<u64, usize>,
+    root: usize,
+) {
     *next += 1;
     node.id = Some(*next);
+    index.insert(*next, root);
     for child in &mut node.children {
-        assign_ids2d(child, next);
+        assign_ids2d(child, next, index, root);
     }
 }
 
-pub(super) fn assign_ids3d(node: &mut Node3d, next: &mut u64) {
+pub(super) fn assign_ids3d(
+    node: &mut Node3d,
+    next: &mut u64,
+    index: &mut HashMap<u64, usize>,
+    root: usize,
+) {
     *next += 1;
     node.id = Some(*next);
+    index.insert(*next, root);
     for child in &mut node.children {
-        assign_ids3d(child, next);
+        assign_ids3d(child, next, index, root);
     }
 }
 
 /// Stores a 2D value (not bound to a layer) and returns it with its ids and index.
 pub(crate) fn store_value2d(runtime: &mut OsbTKRuntime, mut node: Node2d) -> Node2d {
-    assign_ids2d(&mut node, &mut runtime.next_object_id);
-    node.reindex(runtime.generator_nodes2d.len());
+    let root = runtime.generator_nodes2d.len();
+    assign_ids2d(
+        &mut node,
+        &mut runtime.next_object_id,
+        &mut runtime.node_index2d,
+        root,
+    );
+    node.reindex(root);
     runtime.generator_nodes2d.push(node.clone());
     node
 }
 
 /// Stores a 3D value (not bound to a layer) and returns it with its ids and index.
 pub(crate) fn store_value3d(runtime: &mut OsbTKRuntime, mut node: Node3d) -> Node3d {
-    assign_ids3d(&mut node, &mut runtime.next_object_id);
-    node.reindex(runtime.generator_nodes3d.len());
+    let root = runtime.generator_nodes3d.len();
+    assign_ids3d(
+        &mut node,
+        &mut runtime.next_object_id,
+        &mut runtime.node_index3d,
+        root,
+    );
+    node.reindex(root);
     runtime.generator_nodes3d.push(node.clone());
     node
 }
@@ -99,6 +123,9 @@ pub(crate) fn store_layer_object2d(
         slot,
         order,
     });
+    if let (Some(id), Some(handle)) = (node.id, sprite) {
+        runtime.backing_sprites.insert(id, handle);
+    }
     node
 }
 
@@ -136,10 +163,11 @@ pub(super) fn find2d(node: &mut Node2d, id: u64) -> Option<&mut Node2d> {
 }
 
 pub(super) fn stored2d(runtime: &mut OsbTKRuntime, id: u64) -> Option<&mut Node2d> {
+    let root = runtime.node_index2d.get(&id).copied()?;
     runtime
         .generator_nodes2d
-        .iter_mut()
-        .find_map(|node| find2d(node, id))
+        .get_mut(root)
+        .and_then(|node| find2d(node, id))
 }
 
 pub(super) fn find3d(node: &mut Node3d, id: u64) -> Option<&mut Node3d> {
@@ -155,18 +183,21 @@ pub(super) fn find3d(node: &mut Node3d, id: u64) -> Option<&mut Node3d> {
 }
 
 pub(super) fn stored3d(runtime: &mut OsbTKRuntime, id: u64) -> Option<&mut Node3d> {
+    let root = runtime.node_index3d.get(&id).copied()?;
     runtime
         .generator_nodes3d
-        .iter_mut()
-        .find_map(|node| find3d(node, id))
+        .get_mut(root)
+        .and_then(|node| find3d(node, id))
 }
 
 /// The storyboard sprite backing the stored 2D object `id`, when it is a plain sprite.
 pub(super) fn backing_sprite(runtime: &OsbTKRuntime, id: u64) -> Option<SpriteHandle> {
-    runtime.layer_nodes2d.iter().find_map(|object| {
-        let node = runtime.generator_nodes2d.get(object.index)?;
-        (node.id == Some(id)).then_some(object.sprite).flatten()
-    })
+    let handle = runtime.backing_sprites.get(&id).copied()?;
+    let layer = runtime
+        .storyboard
+        .layer_by_handle(RuntimeLayerHandle(handle.layer))?;
+    layer.sprites().get(handle.sprite)?;
+    Some(handle)
 }
 
 /// `2` or `3` for the object tags a stored value can be passed to.

@@ -274,6 +274,8 @@ struct GenerateOptionsCreateOptions {
     std::optional<GenerateFilter> include;
     /// Loop groups, from `Generator.createCommandLoop`.
     std::optional<std::vector<CommandLoop>> loops;
+    /// Generate concurrently with multiple threads (default `true`).
+    std::optional<bool> multithreaded;
     /// Time offsets, from `Generator.createCommandOffset`.
     std::optional<std::vector<CommandOffset>> offsets;
     /// The command sampling, from `Generator.createSampling`.
@@ -332,7 +334,7 @@ struct GeneratorContextOptions {
     std::optional<double> height;
     /// The mapset root directory.
     std::optional<std::string> mapset_path;
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     std::optional<bool> multithreaded;
     /// The script name.
     std::optional<std::string> name;

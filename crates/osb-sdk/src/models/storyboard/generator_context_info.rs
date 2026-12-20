@@ -35,7 +35,7 @@ pub struct GeneratorContextInfo {
     /// The mapset root directory.
     #[serde(rename = "mapsetPath")]
     pub mapset_path: String,
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     #[serde(rename = "multithreaded")]
     pub multithreaded: bool,
     /// The script name.

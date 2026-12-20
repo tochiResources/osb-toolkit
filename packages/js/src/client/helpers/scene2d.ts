@@ -44,6 +44,8 @@ export interface Scene2dOptions {
   tolerance2d?: number;
   tolerance1d?: number;
   decimals?: number;
+  /** Resolve leaves concurrently (default `true`). */
+  multithreaded?: boolean;
 }
 
 /** A sprite resolved from a 2D scene. */

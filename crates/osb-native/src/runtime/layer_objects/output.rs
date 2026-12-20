@@ -1,7 +1,70 @@
 #[allow(unused_imports)]
 use super::*;
 
+use osb_runtime::storyboarding::Activity;
+
+enum PreparedLayer<'a, T> {
+    Plain(LayerObject),
+    Drop,
+    Work {
+        object: LayerObject,
+        node: &'a T,
+        activity: Activity,
+    },
+}
+
 // -- output ----------------------------------------------------------------
+
+fn bake_pending_2d(
+    object: LayerObject,
+    node: &Node2d,
+    options: &GenerateOptions,
+    sampling: &crate::generate::BakeSampling,
+) -> Result<Option<PendingObject>, String> {
+    let Some(node) = crate::generate::filter_node(node, options)? else {
+        return Ok(None);
+    };
+    let id = node.id;
+    let scene = ApiScene2d {
+        root: Node2d {
+            children: vec![node],
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let baked = crate::scene_ops::bake_scene2d(&scene, sampling)?;
+    Ok(Some((
+        object.layer,
+        object.slot,
+        object.order,
+        id,
+        baked_sprites(&baked),
+    )))
+}
+
+fn bake_pending_3d(
+    object: LayerObject,
+    node: &Node3d,
+    options: &GenerateOptions,
+    sampling: &crate::generate::BakeSampling,
+) -> Result<Option<PendingObject>, String> {
+    let Some(node) = crate::generate::filter_node(node, options)? else {
+        return Ok(None);
+    };
+    let id = node.id;
+    let scene = ApiScene3d {
+        nodes: vec![node],
+        ..Default::default()
+    };
+    let baked = crate::scene_ops::bake_scene3d(&scene, sampling)?;
+    Ok(Some((
+        object.layer,
+        object.slot,
+        object.order,
+        id,
+        baked_sprites(&baked),
+    )))
+}
 
 /// The runtime storyboard with every keyframed layer object baked onto its layer.
 pub(crate) fn output_storyboard<'a>(
@@ -22,6 +85,14 @@ pub(crate) fn output_storyboard<'a>(
     {
         return Ok(Cow::Borrowed(&runtime.storyboard));
     }
+    let mut effective_options;
+    let options = if options.multithreaded && !runtime.context.is_multithreaded() {
+        effective_options = options.clone();
+        effective_options.multithreaded = false;
+        &effective_options
+    } else {
+        options
+    };
     let sampling = crate::generate::bake_sampling(&runtime.sampling, options);
     let mut storyboard = runtime.storyboard.clone();
     // Object ids of the sprites backing plain layer sprites, for the id filters.
@@ -35,76 +106,96 @@ pub(crate) fn output_storyboard<'a>(
         })
         .collect();
     // Bake every keyframed object, then write its sprites at its slot.
+    let jobs2d: Vec<(LayerObject, &Node2d)> = baked2d
+        .iter()
+        .filter_map(|object| {
+            let node = runtime.generator_nodes2d.get(object.index)?;
+            Some((**object, node))
+        })
+        .collect();
+    let jobs3d: Vec<(LayerObject, &Node3d)> = runtime
+        .layer_nodes3d
+        .iter()
+        .filter_map(|object| {
+            let node = runtime.generator_nodes3d.get(object.index)?;
+            Some((*object, node))
+        })
+        .collect();
+    let bake2d = |(object, node): &(LayerObject, &Node2d)| {
+        bake_pending_2d(*object, node, options, &sampling)
+    };
+    let bake3d = |(object, node): &(LayerObject, &Node3d)| {
+        bake_pending_3d(*object, node, options, &sampling)
+    };
     let mut pending: Vec<PendingObject> = Vec::new();
-    for object in baked2d {
-        let Some(node) = runtime.generator_nodes2d.get(object.index) else {
-            continue;
+    let results2d: Vec<Result<Option<PendingObject>, String>> =
+        if options.multithreaded && jobs2d.len() > 1 {
+            use rayon::prelude::*;
+            jobs2d.par_iter().map(bake2d).collect()
+        } else {
+            jobs2d.iter().map(bake2d).collect()
         };
-        let Some(node) = crate::generate::filter_node(node, options)? else {
-            continue;
-        };
-        let id = node.id;
-        let scene = ApiScene2d {
-            root: Node2d {
-                children: vec![node],
-                ..Default::default()
-            },
-            ..Default::default()
-        };
-        let baked = crate::scene_ops::bake_scene2d(&scene, &sampling)?;
-        pending.push((
-            object.layer,
-            object.slot,
-            object.order,
-            id,
-            baked_sprites(&baked),
-        ));
+    for result in results2d {
+        if let Some(pending_object) = result? {
+            pending.push(pending_object);
+        }
     }
-    for object in &runtime.layer_nodes3d {
-        let Some(node) = runtime.generator_nodes3d.get(object.index) else {
-            continue;
+    let results3d: Vec<Result<Option<PendingObject>, String>> =
+        if options.multithreaded && jobs3d.len() > 1 {
+            use rayon::prelude::*;
+            jobs3d.par_iter().map(bake3d).collect()
+        } else {
+            jobs3d.iter().map(bake3d).collect()
         };
-        let Some(node) = crate::generate::filter_node(node, options)? else {
-            continue;
-        };
-        let id = node.id;
-        let scene = ApiScene3d {
-            nodes: vec![node],
-            ..Default::default()
-        };
-        let baked = crate::scene_ops::bake_scene3d(&scene, &sampling)?;
-        pending.push((
-            object.layer,
-            object.slot,
-            object.order,
-            id,
-            baked_sprites(&baked),
-        ));
+    for result in results3d {
+        if let Some(pending_object) = result? {
+            pending.push(pending_object);
+        }
     }
     // Layer index -> sprite index -> start time: insert from the highest slot
     // down so lower slots keep their positions; objects sharing a slot keep
     // their creation order.
+    let mut insertions: HashMap<usize, Vec<(usize, usize, Option<u64>)>> = HashMap::new();
+    for &(layer, slot, order, id, _) in &pending {
+        insertions.entry(layer).or_default().push((slot, order, id));
+    }
+    for items in insertions.values_mut() {
+        items.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)));
+    }
+    let mut baked_identities: Vec<(usize, usize, Option<u64>)> = Vec::new();
+    for (&layer, items) in &insertions {
+        let mut smaller_slots = 0;
+        let mut start = 0;
+        while start < items.len() {
+            let slot = items[start].0;
+            let mut end = start + 1;
+            while end < items.len() && items[end].0 == slot {
+                end += 1;
+            }
+            for (rank, item) in items[start..end].iter().enumerate() {
+                baked_identities.push((layer, slot + smaller_slots + rank, item.2));
+            }
+            smaller_slots += end - start;
+            start = end;
+        }
+    }
     pending.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then(b.2.cmp(&a.2)));
-    for (layer, slot, _, id, sprites) in pending {
-        let count = sprites.len();
+    for (layer, slot, _, _id, sprites) in pending {
         let group = storyboard.group_mut(RuntimeLayerHandle(layer));
         let at = slot.min(group.sprites().len());
         group.insert_sprites(at, sprites);
-        // Shift the identities of the sprites after the insertion point.
-        identities = identities
-            .into_iter()
-            .map(|((key_layer, index), value)| {
-                let index = if key_layer == layer && index >= at {
-                    index + count
-                } else {
-                    index
-                };
-                ((key_layer, index), value)
-            })
-            .collect();
-        for index in at..at + count {
-            identities.insert((layer, index), (id, true));
-        }
+    }
+    identities = identities
+        .into_iter()
+        .map(|((layer, index), value)| {
+            let shifted = insertions.get(&layer).map_or(index, |items| {
+                index + items.iter().filter(|item| item.0 <= index).count()
+            });
+            ((layer, shifted), value)
+        })
+        .collect();
+    for (layer, index, id) in baked_identities {
+        identities.insert((layer, index), (id, true));
     }
     storyboard.apply_in_out_points();
     crate::generate::apply_to_storyboard(&mut storyboard, options, &identities);
@@ -139,47 +230,144 @@ pub(crate) fn apply_generate(
             .as_ref()
             .is_some_and(|filter| filter.layers.iter().any(|layer| layer == identifier))
     };
+    let mut effective_options;
+    let options = if options.multithreaded && !runtime.context.is_multithreaded() {
+        effective_options = options.clone();
+        effective_options.multithreaded = false;
+        &effective_options
+    } else {
+        options
+    };
     let context = crate::apply::ApplyContext::new(&runtime.sampling, options);
+    let parallel = options.multithreaded;
     // Keyframed 2D objects.
     let objects2d = std::mem::take(&mut runtime.layer_nodes2d);
-    let mut kept2d = Vec::with_capacity(objects2d.len());
+    let mut prepared2d: Vec<PreparedLayer<'_, Node2d>> = Vec::with_capacity(objects2d.len());
     for object in objects2d {
         if object.sprite.is_some() {
-            kept2d.push(object);
+            prepared2d.push(PreparedLayer::Plain(object));
             continue;
         }
-        let (activity, identifier) = layer_range(runtime, object.layer);
         let Some(node) = runtime.generator_nodes2d.get(object.index) else {
+            prepared2d.push(PreparedLayer::Drop);
             continue;
         };
+        let (activity, identifier) = layer_range(runtime, object.layer);
         if layer_dropped(&identifier) {
+            prepared2d.push(PreparedLayer::Drop);
             continue;
         }
-        let Some(mut node) = crate::generate::filter_node(node, options)? else {
-            continue;
+        prepared2d.push(PreparedLayer::Work {
+            object,
+            node,
+            activity,
+        });
+    }
+    let work2d = prepared2d
+        .iter()
+        .filter(|item| matches!(item, PreparedLayer::Work { .. }))
+        .count();
+    let process2d = |item: &PreparedLayer<'_, Node2d>| -> Result<
+        Option<(LayerObject, Option<Node2d>)>,
+        String,
+    > {
+        match item {
+            PreparedLayer::Plain(object) => Ok(Some((*object, None))),
+            PreparedLayer::Drop => Ok(None),
+            PreparedLayer::Work {
+                object,
+                node,
+                activity,
+            } => {
+                let Some(mut node) = crate::generate::filter_node(*node, options)? else {
+                    return Ok(None);
+                };
+                crate::apply::apply_node2d(&mut node, &context, activity);
+                Ok(Some((*object, Some(node))))
+            }
+        }
+    };
+    let results2d: Vec<Result<Option<(LayerObject, Option<Node2d>)>, String>> =
+        if parallel && work2d > 1 {
+            use rayon::prelude::*;
+            prepared2d.par_iter().map(process2d).collect()
+        } else {
+            prepared2d.iter().map(process2d).collect()
         };
-        crate::apply::apply_node2d(&mut node, &context, &activity);
-        runtime.generator_nodes2d[object.index] = node;
-        kept2d.push(object);
+    drop(prepared2d);
+    let mut kept2d = Vec::with_capacity(results2d.len());
+    for result in results2d {
+        match result? {
+            Some((object, Some(node))) => {
+                runtime.generator_nodes2d[object.index] = node;
+                kept2d.push(object);
+            }
+            Some((object, None)) => kept2d.push(object),
+            None => {}
+        }
     }
     runtime.layer_nodes2d = kept2d;
     // Keyframed 3D objects.
     let objects3d = std::mem::take(&mut runtime.layer_nodes3d);
-    let mut kept3d = Vec::with_capacity(objects3d.len());
+    let mut prepared3d: Vec<PreparedLayer<'_, Node3d>> = Vec::with_capacity(objects3d.len());
     for object in objects3d {
-        let (activity, identifier) = layer_range(runtime, object.layer);
         let Some(node) = runtime.generator_nodes3d.get(object.index) else {
+            prepared3d.push(PreparedLayer::Drop);
             continue;
         };
+        let (activity, identifier) = layer_range(runtime, object.layer);
         if layer_dropped(&identifier) {
+            prepared3d.push(PreparedLayer::Drop);
             continue;
         }
-        let Some(mut node) = crate::generate::filter_node(node, options)? else {
-            continue;
+        prepared3d.push(PreparedLayer::Work {
+            object,
+            node,
+            activity,
+        });
+    }
+    let work3d = prepared3d
+        .iter()
+        .filter(|item| matches!(item, PreparedLayer::Work { .. }))
+        .count();
+    let process3d = |item: &PreparedLayer<'_, Node3d>| -> Result<
+        Option<(LayerObject, Option<Node3d>)>,
+        String,
+    > {
+        match item {
+            PreparedLayer::Plain(object) => Ok(Some((*object, None))),
+            PreparedLayer::Drop => Ok(None),
+            PreparedLayer::Work {
+                object,
+                node,
+                activity,
+            } => {
+                let Some(mut node) = crate::generate::filter_node(*node, options)? else {
+                    return Ok(None);
+                };
+                crate::apply::apply_node3d(&mut node, &context, activity);
+                Ok(Some((*object, Some(node))))
+            }
+        }
+    };
+    let results3d: Vec<Result<Option<(LayerObject, Option<Node3d>)>, String>> =
+        if parallel && work3d > 1 {
+            use rayon::prelude::*;
+            prepared3d.par_iter().map(process3d).collect()
+        } else {
+            prepared3d.iter().map(process3d).collect()
         };
-        crate::apply::apply_node3d(&mut node, &context, &activity);
-        runtime.generator_nodes3d[object.index] = node;
-        kept3d.push(object);
+    drop(prepared3d);
+    let mut kept3d = Vec::with_capacity(results3d.len());
+    for result in results3d {
+        match result? {
+            Some((object, Some(node))) => {
+                runtime.generator_nodes3d[object.index] = node;
+                kept3d.push(object);
+            }
+            Some((object, None)) => kept3d.push(object),
+            None => {}
+        }
     }
     runtime.layer_nodes3d = kept3d;
     // Plain sprites, animations and samples: the storyboard pass.
@@ -201,18 +389,25 @@ pub(crate) fn apply_generate(
         .iter()
         .filter_map(|object| Some((object.index, object.sprite?)))
         .collect();
-    for (index, handle) in backed {
-        let Some(id) = runtime
-            .generator_nodes2d
-            .get(index)
-            .and_then(|node| node.id)
-        else {
+    let mirror = |&(index, handle): &(usize, SpriteHandle)| {
+        let commands =
+            osb_api::storyboard::commands_to_wire(runtime.storyboard.sprite(handle).commands());
+        (index, commands)
+    };
+    let mirrored: Vec<(usize, Vec<osb_api::StoryboardCommand>)> = if parallel && backed.len() > 1 {
+        use rayon::prelude::*;
+        backed.par_iter().map(mirror).collect()
+    } else {
+        backed.iter().map(mirror).collect()
+    };
+    for (index, commands) in mirrored {
+        let Some(node) = runtime.generator_nodes2d.get_mut(index) else {
             continue;
         };
-        mirror_sprite_commands(runtime, id, handle);
-        if let Some(node) = stored2d(runtime, id) {
-            node.active_spans.clear();
+        if let Some(sprite) = node.sprite.as_mut() {
+            sprite.commands = commands;
         }
+        node.active_spans.clear();
     }
     Ok(())
 }

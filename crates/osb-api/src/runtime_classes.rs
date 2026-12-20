@@ -232,7 +232,7 @@ pub struct GeneratorContextInfo {
     pub mapset_path: String,
     /// The storyboard folder name.
     pub storyboard_folder: String,
-    /// Whether the effect is marked multithreaded.
+    /// Whether the effect is marked multithreaded (default `true`).
     pub multithreaded: bool,
     /// The current deterministic RNG seed.
     pub random_seed: i64,

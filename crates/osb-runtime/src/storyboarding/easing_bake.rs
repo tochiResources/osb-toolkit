@@ -329,6 +329,37 @@ pub fn bake_storyboard_easings(
     converted
 }
 
+/// Parallel version of [`bake_storyboard_easings`]; sprites are independent.
+pub fn bake_storyboard_easings_parallel(
+    storyboard: &mut Storyboard,
+    options: &EasingBakeOptions,
+    default_step: f64,
+) -> usize {
+    if !options.any() {
+        return 0;
+    }
+    use rayon::prelude::*;
+    let converted = std::sync::atomic::AtomicUsize::new(0);
+    storyboard.par_for_each_layer_mut(|layer| {
+        let sprites = layer.sprites_mut();
+        let count = if sprites.len() > 1 {
+            sprites
+                .par_iter_mut()
+                .map(|sprite| bake_sprite_easings(sprite, options, default_step))
+                .sum()
+        } else {
+            sprites
+                .iter_mut()
+                .map(|sprite| bake_sprite_easings(sprite, options, default_step))
+                .sum()
+        };
+        if count > 0 {
+            converted.fetch_add(count, std::sync::atomic::Ordering::Relaxed);
+        }
+    });
+    converted.into_inner()
+}
+
 /// Bakes named easings in a keyframe list into linear sampled keyframes.
 pub fn bake_keyframe_easings(
     keyframes: Vec<Keyframe<Vec<f64>>>,

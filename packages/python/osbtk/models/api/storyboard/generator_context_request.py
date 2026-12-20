@@ -32,7 +32,7 @@ class GeneratorContextRequest(BaseModel):
     filesystem: Optional[FilesystemContext] = Field(default=None, description="The filesystem context (`native` or `memory`; default `native`).")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard height in pixels (default `480`).")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset root directory.", alias="mapsetPath")
-    multithreaded: Optional[StrictBool] = Field(default=None, description="Whether the effect is marked multithreaded.")
+    multithreaded: Optional[StrictBool] = Field(default=None, description="Whether the effect is marked multithreaded (default `true`).")
     name: Optional[StrictStr] = Field(default=None, description="The script name.")
     project_path: Optional[StrictStr] = Field(default=None, description="The project root directory.", alias="projectPath")
     random_seed: Optional[StrictInt] = Field(default=None, description="Optionally reseed the deterministic RNG.", alias="randomSeed")

@@ -352,6 +352,11 @@ pub(crate) fn scene2d_options_from(options: &Value) -> Scene2dOptions {
         tolerance_1d: number(options, "tolerance1d", 0.001),
         decimals: usize_field(options, "decimals", 3) as u32,
         sampling: Default::default(),
+        multithreaded: options
+            .get("multithreaded")
+            .or_else(|| options.get("multithread"))
+            .and_then(Value::as_bool)
+            .unwrap_or(true),
     }
 }
 

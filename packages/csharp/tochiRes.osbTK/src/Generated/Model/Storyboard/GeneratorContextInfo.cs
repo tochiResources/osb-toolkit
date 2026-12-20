@@ -49,7 +49,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="dependencies">Registered dependency paths. (required).</param>
         /// <param name="log">The generator log text. (required).</param>
         /// <param name="mapsetPath">The mapset root directory. (required).</param>
-        /// <param name="multithreaded">Whether the effect is marked multithreaded. (required).</param>
+        /// <param name="multithreaded">Whether the effect is marked multithreaded (default &#x60;true&#x60;). (required).</param>
         /// <param name="name">The script name. (required).</param>
         /// <param name="projectPath">The project root directory. (required).</param>
         /// <param name="randomSeed">The current deterministic RNG seed. (required).</param>
@@ -160,9 +160,9 @@ namespace tochiRes.osbTK.Model
         public string MapsetPath { get; set; }
 
         /// <summary>
-        /// Whether the effect is marked multithreaded.
+        /// Whether the effect is marked multithreaded (default &#x60;true&#x60;).
         /// </summary>
-        /// <value>Whether the effect is marked multithreaded.</value>
+        /// <value>Whether the effect is marked multithreaded (default &#x60;true&#x60;).</value>
         [DataMember(Name = "multithreaded", IsRequired = true, EmitDefaultValue = true)]
         public bool Multithreaded { get; set; }
 

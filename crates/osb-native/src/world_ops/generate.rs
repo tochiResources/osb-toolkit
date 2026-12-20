@@ -199,6 +199,7 @@ pub(super) fn options2d(options: &BakeOptions) -> Scene2dOptions {
         tolerance_1d: options.tolerance_1d.unwrap_or(0.001),
         decimals: options.decimals.unwrap_or(3),
         sampling: Default::default(),
+        multithreaded: options.multithreaded.unwrap_or(true),
     }
 }
 
@@ -240,7 +241,10 @@ pub(crate) fn bake_scene_input(
         );
     }
     let input: Bake3dInput = parse(&input_value)?;
-    let (root, camera, bake_options) = build_scene_with_camera(&input);
+    let (root, camera, mut bake_options) = build_scene_with_camera(&input);
+    if let Some(multithreaded) = options.multithreaded {
+        bake_options.multithreaded = multithreaded;
+    }
     let root = wrap_world_root_3d(world, root)?;
     let world3d = World3d {
         root,

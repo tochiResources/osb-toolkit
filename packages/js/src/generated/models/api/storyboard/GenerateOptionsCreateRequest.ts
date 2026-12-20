@@ -83,6 +83,10 @@ export interface GenerateOptionsCreateRequest {
      */
     loops?: Array<CommandLoop>;
     /**
+     * Generate concurrently with multiple threads (default `true`).
+     */
+    multithreaded?: boolean;
+    /**
      * Time offsets, from `Generator.createCommandOffset`.
      */
     offsets?: Array<CommandOffset>;
@@ -124,6 +128,7 @@ export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscr
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromJSON(json['exclude']),
         'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromJSON(json['include']),
         'loops': json['loops'] == null ? undefined : ((json['loops'] as Array<any>).map(CommandLoopFromJSON)),
+        'multithreaded': json['multithreaded'] == null ? undefined : json['multithreaded'],
         'offsets': json['offsets'] == null ? undefined : ((json['offsets'] as Array<any>).map(CommandOffsetFromJSON)),
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : CommandSamplingFromJSON(json['sampling']),
         'timeStep': json['timeStep'] === undefined ? undefined : json['timeStep'] === null ? null : json['timeStep'],
@@ -152,6 +157,7 @@ export function GenerateOptionsCreateRequestToJSONTyped(value?: GenerateOptionsC
         'exclude': GenerateFilterToJSON(value['exclude']),
         'include': GenerateFilterToJSON(value['include']),
         'loops': value['loops'] == null ? undefined : ((value['loops'] as Array<any>).map(CommandLoopToJSON)),
+        'multithreaded': value['multithreaded'],
         'offsets': value['offsets'] == null ? undefined : ((value['offsets'] as Array<any>).map(CommandOffsetToJSON)),
         'sampling': CommandSamplingToJSON(value['sampling']),
         'timeStep': value['timeStep'],

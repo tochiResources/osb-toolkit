@@ -116,6 +116,9 @@ pub struct Scene2dOptions {
     pub tolerance_1d: f64,
     /// Decimal places.
     pub decimals: u32,
+    /// Resolve leaves concurrently (default on).
+    #[serde(default = "default_true")]
+    pub multithreaded: bool,
 }
 
 impl Default for Scene2dOptions {
@@ -127,6 +130,7 @@ impl Default for Scene2dOptions {
             tolerance_2d: 0.1,
             tolerance_1d: 0.001,
             decimals: 3,
+            multithreaded: true,
         }
     }
 }
