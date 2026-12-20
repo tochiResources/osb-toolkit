@@ -101,7 +101,7 @@ pub(super) fn project_pack_folder(value: &Value) -> String {
     );
     project_json(packed.and_then(|bytes| match request.output {
         Some(output) => {
-            if let Some(parent) = std::path::Path::new(&output).parent() {
+            if let Some(parent) = output_parent(&output) {
                 osb_core::io::create_dir_all(parent)?;
             }
             osb_core::io::write(&output, &bytes)?;
@@ -112,6 +112,18 @@ pub(super) fn project_pack_folder(value: &Value) -> String {
         }
         None => Ok(ProjectArchive { bytes, path: None }),
     }))
+}
+
+/// The parent directory of an output path using either separator, so Windows
+/// paths keep working when the bridge runs in the WASM build.
+fn output_parent(output: &str) -> Option<&str> {
+    let index = output.rfind(['/', '\\'])?;
+    let parent = &output[..index];
+    if parent.is_empty() || (parent.len() == 2 && parent.ends_with(':')) {
+        None
+    } else {
+        Some(parent)
+    }
 }
 
 pub(super) fn project_unpack_folder(value: &Value) -> String {
