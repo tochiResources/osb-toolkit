@@ -36,7 +36,7 @@ The scenarios:
   [`fixtures/storyboards`](https://github.com/tochiResources/osb-toolkit/tree/dev/fixtures/storyboards)
   so every machine and CI run measures the same files:
 
-    | Beatmap set                                                                                                             | Storyboard by                               | Commands | `.osb` size |
+    | Beatmap set                                                                                                             | Storyboarder                                | Commands | `.osb` size |
     | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------- | ----------- |
     | [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmapsets/2301567)                                       | [tochiii](https://osu.ppy.sh/users/3664366) | 188,875  | 7.7 MB      |
     | [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](https://osu.ppy.sh/beatmapsets/1777727) | [tochiii](https://osu.ppy.sh/users/3664366) | 112,036  | 4.2 MB      |
