@@ -39,6 +39,12 @@ pub enum ProjectError {
     Adapter(String),
 }
 
+impl From<osb_core::io::Error> for ProjectError {
+    fn from(error: osb_core::io::Error) -> Self {
+        ProjectError::Io(error.to_string())
+    }
+}
+
 impl From<std::io::Error> for ProjectError {
     fn from(error: std::io::Error) -> Self {
         ProjectError::Io(error.to_string())

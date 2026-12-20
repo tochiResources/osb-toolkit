@@ -102,9 +102,9 @@ pub(super) fn project_pack_folder(value: &Value) -> String {
     project_json(packed.and_then(|bytes| match request.output {
         Some(output) => {
             if let Some(parent) = std::path::Path::new(&output).parent() {
-                std::fs::create_dir_all(parent)?;
+                osb_core::io::create_dir_all(parent)?;
             }
-            std::fs::write(&output, &bytes)?;
+            osb_core::io::write(&output, &bytes)?;
             Ok(ProjectArchive {
                 bytes: Vec::new(),
                 path: Some(output),
@@ -117,7 +117,7 @@ pub(super) fn project_pack_folder(value: &Value) -> String {
 pub(super) fn project_unpack_folder(value: &Value) -> String {
     let request: osb_api::project::ProjectUnpackFolderRequest = request!(value);
     let bytes = match &request.path {
-        Some(path) => match std::fs::read(path) {
+        Some(path) => match osb_core::io::read(path) {
             Ok(bytes) => bytes,
             Err(error) => return error_json(&error.to_string()),
         },

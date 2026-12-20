@@ -13,8 +13,10 @@ use crate::ProjectResult;
 /// Fold a write-ahead log back into the database, so a copy of the file is
 /// self-contained. Missing or non-database files are left alone.
 pub fn checkpoint(path: &Path) {
+    // Only a database on the real disk has a WAL to fold in; on a host, memory
+    // or SQLite-mounted file system the path is not a native file.
     #[cfg(not(target_arch = "wasm32"))]
-    if path.is_file() {
+    if osb_core::io::uses_native_filesystem() && path.is_file() {
         if let Ok(connection) = rusqlite::Connection::open(path) {
             let _ = connection.execute_batch("PRAGMA wal_checkpoint(TRUNCATE)");
         }

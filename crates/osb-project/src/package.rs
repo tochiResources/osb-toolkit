@@ -1,6 +1,12 @@
 //! Project folders: pack into an archive, unpack from one, open in place.
+//!
+//! Every file access goes through `osb_core::io`, so a project folder can live
+//! on the native file system, behind the WASM SDK's file host (Node or the
+//! browser), in the in-memory file system, or in a mounted SQLite database.
 
 use std::path::{Path, PathBuf};
+
+use osb_core::io;
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -27,7 +33,7 @@ fn manifest_path(root: &Path, manifest_file: Option<&str>) -> PathBuf {
 
 /// Read a project folder's manifest.
 pub fn read_manifest(root: &Path, manifest_file: Option<&str>) -> ProjectResult<ProjectManifest> {
-    let text = std::fs::read_to_string(manifest_path(root, manifest_file))?;
+    let text = io::read_string(manifest_path(root, manifest_file))?;
     ProjectManifest::parse(&text)
 }
 
@@ -37,25 +43,23 @@ pub fn write_manifest(
     manifest_file: Option<&str>,
     manifest: &ProjectManifest,
 ) -> ProjectResult<()> {
-    std::fs::create_dir_all(root)?;
-    std::fs::write(manifest_path(root, manifest_file), manifest.to_yaml()?)?;
+    io::create_dir_all(root)?;
+    io::write(manifest_path(root, manifest_file), manifest.to_yaml()?)?;
     Ok(())
 }
 
+/// The files below `directory`, sorted by path; none when it is missing.
 fn walk(directory: &Path, out: &mut Vec<PathBuf>) -> ProjectResult<()> {
-    let Ok(entries) = std::fs::read_dir(directory) else {
+    if !io::is_dir(directory) {
         return Ok(());
-    };
-    let mut entries: Vec<_> = entries.filter_map(Result::ok).collect();
-    entries.sort_by_key(|entry| entry.file_name());
-    for entry in entries {
-        let path = entry.path();
-        if path.is_dir() {
-            walk(&path, out)?;
-        } else if path.is_file() {
-            out.push(path);
-        }
     }
+    let mut files: Vec<String> = io::list_entries(directory, true)?
+        .into_iter()
+        .filter(|entry| entry.stat.is_file)
+        .map(|entry| entry.path)
+        .collect();
+    files.sort();
+    out.extend(files.iter().map(|path| directory.join(path)));
     Ok(())
 }
 
@@ -72,7 +76,7 @@ pub fn open(root: &Path, manifest_file: Option<&str>) -> ProjectResult<ProjectIn
     let mut files = Vec::new();
     walk(&root.join(&manifest.asset_root), &mut files)?;
     let assets = files.iter().map(|path| relative(root, path)).collect();
-    let has_database = root.join(&manifest.db_file).is_file();
+    let has_database = io::is_file(root.join(&manifest.db_file));
     Ok(ProjectInfo {
         manifest,
         assets,
@@ -95,12 +99,12 @@ pub fn pack(
 
     let mut entries = vec![ArchiveEntry {
         path: manifest_name.to_string(),
-        bytes: std::fs::read(root.join(manifest_name))?,
+        bytes: io::read(root.join(manifest_name))?,
     }];
-    if database.is_file() {
+    if io::is_file(&database) {
         entries.push(ArchiveEntry {
             path: manifest.db_file.clone(),
-            bytes: std::fs::read(&database)?,
+            bytes: io::read(&database)?,
         });
     }
     let mut files = Vec::new();
@@ -108,7 +112,7 @@ pub fn pack(
     for path in files {
         entries.push(ArchiveEntry {
             path: relative(root, &path),
-            bytes: std::fs::read(&path)?,
+            bytes: io::read(&path)?,
         });
     }
     for entry in extra {
@@ -131,9 +135,9 @@ pub fn unpack(
     for entry in container::unpack(bytes)? {
         let path = target.join(&entry.path);
         if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent)?;
+            io::create_dir_all(parent)?;
         }
-        std::fs::write(&path, &entry.bytes)?;
+        io::write(&path, &entry.bytes)?;
     }
     read_manifest(target, manifest_file).map_err(|error| match error {
         ProjectError::Io(message) => {
@@ -192,5 +196,35 @@ mod tests {
             b"a"
         );
         std::fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn works_on_a_project_folder_in_the_memory_file_system() {
+        use osb_core::io::{with_filesystem, FilesystemContext};
+        let _memory = with_filesystem(FilesystemContext::Memory);
+        let root = Path::new("/memory-project");
+        io::write(
+            root.join("aeosb.project.yaml"),
+            "project_name: Memory\nslug: memory\ndb_file: aeosb.project.db\n",
+        )
+        .unwrap();
+        io::write(root.join("assets/sub/a.png"), b"a").unwrap();
+        io::write(root.join("assets/b.wav"), b"b").unwrap();
+        io::write(root.join("aeosb.project.db"), b"db").unwrap();
+
+        let info = open(root, Some("aeosb.project.yaml")).unwrap();
+        assert_eq!(info.assets, ["assets/b.wav", "assets/sub/a.png"]);
+        assert!(info.has_database);
+
+        let bytes = pack(root, Some("aeosb.project.yaml"), None, Vec::new()).unwrap();
+        let target = Path::new("/memory-unpacked");
+        let manifest = unpack(&bytes, target, Some("aeosb.project.yaml")).unwrap();
+        assert_eq!(manifest.project_name, "Memory");
+        assert_eq!(io::read(target.join("assets/sub/a.png")).unwrap(), b"a");
+        assert_eq!(io::read(target.join("aeosb.project.db")).unwrap(), b"db");
+        assert!(
+            !std::path::Path::new("/memory-unpacked").exists(),
+            "nothing reached the real disk"
+        );
     }
 }
