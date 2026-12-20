@@ -1,12 +1,4 @@
 import {
-  clientSegments,
-  modelSegments,
-  relativeSpecifier,
-  tagCategory,
-  tagSection,
-} from '../../layout';
-import { targets } from '../../shared';
-import {
   ancestorsOf,
   clear,
   clientName,
@@ -32,6 +24,8 @@ import {
   valueRequestBinding,
 } from '../shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
+import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
+import { targets } from '../../shared';
 import {
   identityType,
   isLayerCreateOption,
@@ -45,7 +39,6 @@ import {
   type TsTypeMapper,
 } from './common';
 import { tsGeneratorGetterMethod } from './getter';
-import { canGenerateSync, syncCallExpression, syncName } from './sync';
 
 export function tsMethod(
   tag: string,
@@ -54,16 +47,11 @@ export function tsMethod(
   clientType: (name: string) => string = name => name,
   isStatic = false,
   modelType: TsTypeMapper = identityType,
-  contract?: Contract,
-  isSync = false
+  contract?: Contract
 ): string {
-  const getter = tsGeneratorGetterMethod(tag, op, option, clientType, modelType, contract, isSync);
+  const getter = tsGeneratorGetterMethod(tag, op, option, clientType, modelType);
   if (getter) return getter;
-  if (isSync && !canGenerateSync(op)) return '';
   const methodPrefix = isStatic ? 'static ' : '';
-  const asyncPrefix = isSync ? '' : 'async ';
-  const methodName = isSync ? syncName(op.name) : op.name;
-  const returnType = (type: string) => (isSync ? type : `Promise<${type}>`);
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op, clientType, modelType);
   const hasOptions = (option?.properties.length ?? 0) > 0;
@@ -186,40 +174,37 @@ export function tsMethod(
   }
 
   const info = osbClientResultInfo(tag, op);
-  const apiCall = syncCallExpression(tag, op, contract, call);
-  const apiResult = isSync ? apiCall : `${clientApi}.${apiMethod}(${call})`;
-  const awaitedResult = isSync ? apiResult : `await ${apiResult}`;
   if (info.kind === 'sprite') {
-    statement = `        const handle = ${awaitedResult};\n        return this.createSpriteClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'animation') {
-    statement = `        const handle = ${awaitedResult};\n        return this.createAnimationClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createAnimationClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'sample') {
     statement = isSample
-      ? `        const handle = ${awaitedResult};\n        return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);`
-      : `        const handle = ${awaitedResult};\n        return this.createSampleClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sample ?? ${isLayer ? '0' : 'this.sample'});`;
+      ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);`
+      : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sample ?? ${isLayer ? '0' : 'this.sample'});`;
   } else if (info.kind === 'layerObject' || info.kind === 'layerClient') {
-    statement = `        const handle = ${awaitedResult};\n        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
   } else if (info.kind === 'groupObject' || info.kind === 'groupClient') {
-    statement = `        const handle = ${awaitedResult};\n        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
   } else if (info.kind === 'audioClient') {
-    statement = `        ${isSync ? apiResult : `await ${apiResult}`};\n        return this.createAudioClient();`;
+    statement = `        await ${clientApi}.${apiMethod}(${call});\n        return this.createAudioClient();`;
   } else if (info.kind === 'spriteClient') {
-    statement = `        const handle = ${awaitedResult};\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
+    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
   } else if (info.kind === 'valueClient') {
     const resultTag = info.raw ?? tag;
-    statement = `        const value = ${awaitedResult};\n        return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
+    statement = `        const value = await ${clientApi}.${apiMethod}(${call});\n        return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
   } else if (info.kind === 'sceneCameraClient') {
-    statement = `        const value = ${awaitedResult} as { camera2d?: unknown; camera3d?: unknown };
+    statement = `        const value = await ${clientApi}.${apiMethod}(${call}) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as ${clientType('Camera2d')})
             : (this.createValueClient('Camera3d', value.camera3d ?? {}) as ${clientType('Camera3d')});`;
   } else if (info.kind === 'void') {
-    statement = `        ${isSync ? apiResult : `await ${apiResult}`};`;
+    statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
-    const value = `(${awaitedResult}).${info.property}`;
+    const value = `(await ${clientApi}.${apiMethod}(${call})).${info.property}`;
     statement = `        return ${info.kind === 'point' || info.nullable ? `${value} ?? null` : value};`;
   } else {
-    statement = `        return ${apiResult};`;
+    statement = `        return ${clientApi}.${apiMethod}(${call});`;
   }
 
   if (
@@ -230,7 +215,7 @@ export function tsMethod(
   ) {
     const layerType = 'Layer | OsbLayer | string';
     const docFor = (params: { name: string; description: string }[]) =>
-      tsDoc(tag, op, option, params, '    ', isSync);
+      tsDoc(tag, op, option, params);
     const signatures: string[] = [];
     let implementation = '';
     let prelude = '';
@@ -244,7 +229,7 @@ export function tsMethod(
           { name: 'path', description: 'The texture path (relative to the mapset).' },
           { name: 'origin', description: 'The sprite anchor origin.' },
         ]) +
-          `    ${methodPrefix}${asyncPrefix}${methodName}(layer: ${layerType}, path: string, origin: OsbOrigin): ${returnType(result)};`,
+          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin): Promise<${result}>;`,
         docFor([
           {
             name: 'layer',
@@ -257,7 +242,7 @@ export function tsMethod(
             description: 'The initial position; omitted means the sprite default.',
           },
         ]) +
-          `    ${methodPrefix}${asyncPrefix}${methodName}(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): ${returnType(result)};`
+          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): Promise<${result}>;`
       );
       implementation = `optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: ${layerType} | Vector2 | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -283,7 +268,7 @@ export function tsMethod(
           { name: 'origin', description: 'The sprite anchor origin.' },
           { name: 'position', description: 'The initial position.' },
         ]) +
-          `    ${methodPrefix}${asyncPrefix}${methodName}(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): ${returnType(result)};`
+          `    ${methodPrefix}async createAnimation(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<${result}>;`
       );
       implementation = `optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: ${layerType} | Vector2 | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -305,7 +290,7 @@ export function tsMethod(
           { name: 'path', description: 'The sample path (relative to the mapset).' },
           { name: 'time', description: 'The sample time in milliseconds.' },
         ]) +
-          `    ${methodPrefix}${asyncPrefix}${methodName}(layer: ${layerType}, path: string, time: number): ${returnType(result)};`,
+          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number): Promise<${result}>;`,
         docFor([
           {
             name: 'layer',
@@ -315,7 +300,7 @@ export function tsMethod(
           { name: 'time', description: 'The sample time in milliseconds.' },
           { name: 'volume', description: 'The sample volume (0..=100).' },
         ]) +
-          `    ${methodPrefix}${asyncPrefix}${methodName}(layer: ${layerType}, path: string, time: number, volume: number | null): ${returnType(result)};`
+          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number, volume: number | null): Promise<${result}>;`
       );
       implementation = `optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: ${layerType} | number | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -347,26 +332,19 @@ export function tsMethod(
         subset.map(property => ({
           name: tsParamName(property.name),
           description: parameterDescription(property),
-        })),
-        '    ',
-        isSync
+        }))
       );
       genericSignatures.push(
-        `${doc}    ${methodPrefix}${asyncPrefix}${methodName}(${parameters}): ${returnType(result)};`
+        `${doc}    ${methodPrefix}async ${op.name}(${parameters}): Promise<${result}>;`
       );
     }
     genericSignatures.push(
-      `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }], '    ', isSync)}    ${methodPrefix}${asyncPrefix}${methodName}(options: ${option.name}): ${returnType(result)};`
+      `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
     );
-    const implementationDoc = tsDoc(
-      tag,
-      op,
-      option,
-      [{ name: 'options', description: optionsDescription(option) }],
-      '    ',
-      isSync
-    );
-    return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}${asyncPrefix}${methodName}(${implementation}): ${returnType(result)} {\n${prelude}\n${statement}\n    }`;
+    const implementationDoc = tsDoc(tag, op, option, [
+      { name: 'options', description: optionsDescription(option) },
+    ]);
+    return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
   }
 
   const overload =
@@ -378,7 +356,7 @@ export function tsMethod(
       isLayer && op.body === 'HandleRequest'
         ? [{ name: 'sprite', description: 'The sprite handle.' }]
         : [];
-    return `${tsDoc(tag, op, option, params, '    ', isSync)}    ${methodPrefix}${asyncPrefix}${methodName}(${args}): ${returnType(result)} {\n${statement}\n    }`;
+    return `${tsDoc(tag, op, option, params)}    ${methodPrefix}async ${op.name}(${args}): Promise<${result}> {\n${statement}\n    }`;
   }
 
   const sets = overloadSets(op, option);
@@ -391,31 +369,24 @@ export function tsMethod(
           `${restParamName(set)}?: Omit<${option.name}, ${set.map(param => `'${param.property.name}'`).join(' | ') || 'never'}>`,
         ]
       : [];
-    const doc = tsDoc(
-      tag,
-      op,
-      option,
-      [
-        ...set.map(param => ({
-          name: tsParamName(param.name),
-          description: parameterDescription(param.property),
-        })),
-        ...(set.rest
-          ? [
-              {
-                name: restParamName(set),
-                description: `The remaining options (${set.rest.map(property => `\`${property.name}\``).join(', ')}).`,
-              },
-            ]
-          : []),
-      ],
-      '    ',
-      isSync
-    );
-    return `${doc}    ${methodPrefix}${asyncPrefix}${methodName}(${[...positional, ...rest].join(', ')}): ${returnType(result)};`;
+    const doc = tsDoc(tag, op, option, [
+      ...set.map(param => ({
+        name: tsParamName(param.name),
+        description: parameterDescription(param.property),
+      })),
+      ...(set.rest
+        ? [
+            {
+              name: restParamName(set),
+              description: `The remaining options (${set.rest.map(property => `\`${property.name}\``).join(', ')}).`,
+            },
+          ]
+        : []),
+    ]);
+    return `${doc}    ${methodPrefix}async ${op.name}(${[...positional, ...rest].join(', ')}): Promise<${result}>;`;
   });
   signatures.push(
-    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }], '    ', isSync)}    ${methodPrefix}${asyncPrefix}${methodName}(options: ${option.name}): ${returnType(result)};`
+    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
   );
   const cases = sets
     .map(set => {
@@ -427,15 +398,11 @@ export function tsMethod(
     })
     .join('\n            : ');
   const prelude = `        const options: ${option.name} =\n            args.length === 1 && ${tsGuardName(option)}(args[0])\n            ? args[0]\n            : ${cases}\n            : (() => {\n                  throw new TypeError(\`${op.name}: unsupported arguments\`);\n              })();`;
-  const implementationDoc = tsDoc(
-    tag,
-    op,
-    option,
-    [{ name: 'options', description: optionsDescription(option) }],
-    '    ',
-    isSync
-  );
-  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}${asyncPrefix}${methodName}(...args: unknown[]): ${returnType(result)} {\n${prelude}\n${statement}\n    }`;
+  const implementationDoc = tsDoc(tag, op, option, [
+    { name: 'options', description: optionsDescription(option) },
+  ]);
+  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(...args: unknown[]): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
 /** The typed command helpers on the osbClient `Sprite` client (the three shapes). */
+

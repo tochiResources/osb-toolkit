@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../../runtime';
-import { disposeClient, isClientDisposed, syncBridgeCall, type Disposable } from '../../../../bridge';
+import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import { Camera3dAPI } from '../../../../api/scene/Camera3dAPI';
 import { Node3d as Node3dBase } from '../storyboard/Node3d';
 import type { Camera3d as Camera3dModel } from '../../../../models/scene/Camera3d';
@@ -13,21 +13,6 @@ import type { Object3d } from '../../../../models/storyboard/Object3d';
 import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Vector4 } from '../../../../models/core/Vector4';
 import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
-import { Camera3dConfigureRequestToJSON } from '../../../../models/api/scene/Camera3dConfigureRequest';
-import { Camera3dDistanceRequestToJSON } from '../../../../models/api/scene/Camera3dDistanceRequest';
-import { Camera3dInfoFromJSON } from '../../../../models/scene/Camera3dInfo';
-import { Camera3dLinearizeZRequestToJSON } from '../../../../models/api/scene/Camera3dLinearizeZRequest';
-import { Camera3dRequestToJSON } from '../../../../models/api/scene/Camera3dRequest';
-import { Camera3dStateFromJSON } from '../../../../models/scene/Camera3dState';
-import { Camera3dStateRequestToJSON } from '../../../../models/api/scene/Camera3dStateRequest';
-import { Camera3dTimeRequestToJSON } from '../../../../models/api/scene/Camera3dTimeRequest';
-import { Camera3dToScreenSpaceRequestToJSON } from '../../../../models/api/scene/Camera3dToScreenSpaceRequest';
-import { ColorResultFromJSON } from '../../../../models/api/color/ColorResult';
-import { LodSampleResultFromJSON } from '../../../../models/api/media/LodSampleResult';
-import { ScalarResultFromJSON } from '../../../../models/api/core/ScalarResult';
-import { Vector3ResultFromJSON } from '../../../../models/api/core/Vector3Result';
-import { Vector4FromJSON } from '../../../../models/core/Vector4';
-import { WorldDofResultFromJSON } from '../../../../models/api/scene/WorldDofResult';
 import type { Camera3dConfigureOptions, Camera3dDistanceOptions, Camera3dLinearizeZOptions, Camera3dStateOptions, Camera3dTimeOptions, Camera3dToScreenSpaceOptions } from '../../../options';
 import { isCamera3dDistanceOptions, isCamera3dLinearizeZOptions, isCamera3dStateOptions, isCamera3dTimeOptions, isCamera3dToScreenSpaceOptions } from '../../../options';
 
@@ -97,48 +82,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Linearize a normalized device depth value through the camera's clip planes.
-     *
-     * Synchronous variant of `linearizeZ`.
-     *
-     * @param camera The sampled camera state.
-     * @param z The normalized device depth.
-     *
-     * @returns The linearized depth
-     */
-    linearizeZSync(camera: Camera3dState, z: number): number;
-    /**
-     * Linearize a normalized device depth value through the camera's clip planes.
-     *
-     * Synchronous variant of `linearizeZ`.
-     *
-     * @param options Linearize a normalized device depth value through the camera's clip planes.
-     *
-     * @returns The linearized depth
-     */
-    linearizeZSync(options: Camera3dLinearizeZOptions): number;
-    /**
-     * Linearize a normalized device depth value through the camera's clip planes.
-     *
-     * Synchronous variant of `linearizeZ`.
-     *
-     * @param options Linearize a normalized device depth value through the camera's clip planes.
-     *
-     * @returns The linearized depth
-     */
-    linearizeZSync(...args: unknown[]): number {
-        const options: Camera3dLinearizeZOptions =
-            args.length === 1 && isCamera3dLinearizeZOptions(args[0])
-            ? args[0]
-            : args.length === 2
-            ? ({ camera: args[0], z: args[1] } as Camera3dLinearizeZOptions)
-            : (() => {
-                  throw new TypeError(`linearizeZ: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.linearizeZ', Camera3dLinearizeZRequestToJSON(options), ScalarResultFromJSON)).value;
-    }
-
-    /**
      * Sample a 3D camera's projection and view state at a time.
      *
      * @param time The sample time in milliseconds.
@@ -171,47 +114,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
                   throw new TypeError(`stateAt: unsupported arguments`);
               })();
         return new Camera3dAPI(this.configuration).stateAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['stateAt']>[0]);
-    }
-
-    /**
-     * Sample a 3D camera's projection and view state at a time.
-     *
-     * Synchronous variant of `stateAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns The sampled 3D camera
-     */
-    stateAtSync(time: number): Camera3dState;
-    /**
-     * Sample a 3D camera's projection and view state at a time.
-     *
-     * Synchronous variant of `stateAt`.
-     *
-     * @param options A request to sample a 3D camera.
-     *
-     * @returns The sampled 3D camera
-     */
-    stateAtSync(options: Camera3dStateOptions): Camera3dState;
-    /**
-     * Sample a 3D camera's projection and view state at a time.
-     *
-     * Synchronous variant of `stateAt`.
-     *
-     * @param options A request to sample a 3D camera.
-     *
-     * @returns The sampled 3D camera
-     */
-    stateAtSync(...args: unknown[]): Camera3dState {
-        const options: Camera3dStateOptions =
-            args.length === 1 && isCamera3dStateOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dStateOptions)
-            : (() => {
-                  throw new TypeError(`stateAt: unsupported arguments`);
-              })();
-        return syncBridgeCall(this.configuration, 'Camera3d.stateAt', Camera3dStateRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['stateAt']>[0]), Camera3dStateFromJSON);
     }
 
     /**
@@ -252,49 +154,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Project a 3D point through the camera into screen-space x, y, depth and w.
-     *
-     * Synchronous variant of `toScreenSpace`.
-     *
-     * @param camera The sampled camera state.
-     * @param transform The world-view-projection transform.
-     * @param point The world-space point to project.
-     *
-     * @returns The projected screen-space point `(x, y, depth, w)`
-     */
-    toScreenSpaceSync(camera: Camera3dState, transform: Matrix4, point: Vector3): Vector4;
-    /**
-     * Project a 3D point through the camera into screen-space x, y, depth and w.
-     *
-     * Synchronous variant of `toScreenSpace`.
-     *
-     * @param options Project a 3D point through the camera into screen-space x, y, depth and w.
-     *
-     * @returns The projected screen-space point `(x, y, depth, w)`
-     */
-    toScreenSpaceSync(options: Camera3dToScreenSpaceOptions): Vector4;
-    /**
-     * Project a 3D point through the camera into screen-space x, y, depth and w.
-     *
-     * Synchronous variant of `toScreenSpace`.
-     *
-     * @param options Project a 3D point through the camera into screen-space x, y, depth and w.
-     *
-     * @returns The projected screen-space point `(x, y, depth, w)`
-     */
-    toScreenSpaceSync(...args: unknown[]): Vector4 {
-        const options: Camera3dToScreenSpaceOptions =
-            args.length === 1 && isCamera3dToScreenSpaceOptions(args[0])
-            ? args[0]
-            : args.length === 3
-            ? ({ camera: args[0], transform: args[1], point: args[2] } as Camera3dToScreenSpaceOptions)
-            : (() => {
-                  throw new TypeError(`toScreenSpace: unsupported arguments`);
-              })();
-        return syncBridgeCall(this.configuration, 'Camera3d.toScreenSpace', Camera3dToScreenSpaceRequestToJSON(options), Vector4FromJSON);
-    }
-
-    /**
      * Sample the 3d camera's anchor at a time.
      *
      * @param time The sample time in milliseconds.
@@ -327,47 +186,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
         return (await new Camera3dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d camera's anchor at a time.
-     *
-     * Synchronous variant of `anchorAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's anchor at a time.
-     */
-    anchorAtSync(time: number): Vector3;
-    /**
-     * Sample the 3d camera's anchor at a time.
-     *
-     * Synchronous variant of `anchorAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's anchor at a time.
-     */
-    anchorAtSync(options: Camera3dTimeOptions): Vector3;
-    /**
-     * Sample the 3d camera's anchor at a time.
-     *
-     * Synchronous variant of `anchorAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's anchor at a time.
-     */
-    anchorAtSync(...args: unknown[]): Vector3 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`anchorAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.anchorAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0]), Vector3ResultFromJSON)).value;
     }
 
     /**
@@ -406,64 +224,12 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Sample the 3d camera's color at a time.
-     *
-     * Synchronous variant of `colorAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's color at a time.
-     */
-    colorAtSync(time: number): Color4;
-    /**
-     * Sample the 3d camera's color at a time.
-     *
-     * Synchronous variant of `colorAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's color at a time.
-     */
-    colorAtSync(options: Camera3dTimeOptions): Color4;
-    /**
-     * Sample the 3d camera's color at a time.
-     *
-     * Synchronous variant of `colorAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's color at a time.
-     */
-    colorAtSync(...args: unknown[]): Color4 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`colorAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.colorAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['colorAt']>[0]), ColorResultFromJSON)).value;
-    }
-
-    /**
      * Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      *
      * @returns Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
     async configure(options: Camera3dConfigureOptions): Promise<Camera3dInfo> {
         return new Camera3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera3dAPI['configure']>[0]);
-    }
-
-    /**
-     * Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     *
-     * Synchronous variant of `configure`.
-     *
-     * @returns Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    configureSync(options: Camera3dConfigureOptions): Camera3dInfo {
-        return syncBridgeCall(this.configuration, 'Camera3d.configure', Camera3dConfigureRequestToJSON({ ...options, object: this.value } as Parameters<Camera3dAPI['configure']>[0]), Camera3dInfoFromJSON);
     }
 
     /**
@@ -502,64 +268,12 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Sample depth-of-field opacity and blur for a 3d camera distance.
-     *
-     * Synchronous variant of `dofAt`.
-     *
-     * @param distance The distance in world units.
-     *
-     * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
-     */
-    dofAtSync(distance: number): WorldDofResult;
-    /**
-     * Sample depth-of-field opacity and blur for a 3d camera distance.
-     *
-     * Synchronous variant of `dofAt`.
-     *
-     * @param options A 3D camera distance query for DOF/LOD sampling.
-     *
-     * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
-     */
-    dofAtSync(options: Camera3dDistanceOptions): WorldDofResult;
-    /**
-     * Sample depth-of-field opacity and blur for a 3d camera distance.
-     *
-     * Synchronous variant of `dofAt`.
-     *
-     * @param options A 3D camera distance query for DOF/LOD sampling.
-     *
-     * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
-     */
-    dofAtSync(...args: unknown[]): WorldDofResult {
-        const options: Camera3dDistanceOptions =
-            args.length === 1 && isCamera3dDistanceOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ distance: args[0] } as Camera3dDistanceOptions)
-            : (() => {
-                  throw new TypeError(`dofAt: unsupported arguments`);
-              })();
-        return syncBridgeCall(this.configuration, 'Camera3d.dofAt', Camera3dDistanceRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['dofAt']>[0]), WorldDofResultFromJSON);
-    }
-
-    /**
      * Return the 3d camera's identity, transform and projection information.
      *
      * @returns Return the 3d camera's identity, transform and projection information.
      */
     async info(): Promise<Camera3dInfo> {
         return new Camera3dAPI(this.configuration).info({ camera: this.value } as Parameters<Camera3dAPI['info']>[0]);
-    }
-
-    /**
-     * Return the 3d camera's identity, transform and projection information.
-     *
-     * Synchronous variant of `info`.
-     *
-     * @returns Return the 3d camera's identity, transform and projection information.
-     */
-    infoSync(): Camera3dInfo {
-        return syncBridgeCall(this.configuration, 'Camera3d.info', Camera3dRequestToJSON({ camera: this.value } as Parameters<Camera3dAPI['info']>[0]), Camera3dInfoFromJSON);
     }
 
     /**
@@ -598,47 +312,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Select the 3d camera LOD level for a distance.
-     *
-     * Synchronous variant of `lodAt`.
-     *
-     * @param distance The distance in world units.
-     *
-     * @returns Select the 3d camera LOD level for a distance.
-     */
-    lodAtSync(distance: number): LodSampleResult;
-    /**
-     * Select the 3d camera LOD level for a distance.
-     *
-     * Synchronous variant of `lodAt`.
-     *
-     * @param options A 3D camera distance query for DOF/LOD sampling.
-     *
-     * @returns Select the 3d camera LOD level for a distance.
-     */
-    lodAtSync(options: Camera3dDistanceOptions): LodSampleResult;
-    /**
-     * Select the 3d camera LOD level for a distance.
-     *
-     * Synchronous variant of `lodAt`.
-     *
-     * @param options A 3D camera distance query for DOF/LOD sampling.
-     *
-     * @returns Select the 3d camera LOD level for a distance.
-     */
-    lodAtSync(...args: unknown[]): LodSampleResult {
-        const options: Camera3dDistanceOptions =
-            args.length === 1 && isCamera3dDistanceOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ distance: args[0] } as Camera3dDistanceOptions)
-            : (() => {
-                  throw new TypeError(`lodAt: unsupported arguments`);
-              })();
-        return syncBridgeCall(this.configuration, 'Camera3d.lodAt', Camera3dDistanceRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['lodAt']>[0]), LodSampleResultFromJSON);
-    }
-
-    /**
      * Sample the 3d camera's opacity at a time.
      *
      * @param time The sample time in milliseconds.
@@ -671,47 +344,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
         return (await new Camera3dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d camera's opacity at a time.
-     *
-     * Synchronous variant of `opacityAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's opacity at a time.
-     */
-    opacityAtSync(time: number): number;
-    /**
-     * Sample the 3d camera's opacity at a time.
-     *
-     * Synchronous variant of `opacityAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's opacity at a time.
-     */
-    opacityAtSync(options: Camera3dTimeOptions): number;
-    /**
-     * Sample the 3d camera's opacity at a time.
-     *
-     * Synchronous variant of `opacityAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's opacity at a time.
-     */
-    opacityAtSync(...args: unknown[]): number {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`opacityAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.opacityAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0]), ScalarResultFromJSON)).value;
     }
 
     /**
@@ -750,47 +382,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Sample the 3d camera's position at a time.
-     *
-     * Synchronous variant of `positionAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's position at a time.
-     */
-    positionAtSync(time: number): Vector3;
-    /**
-     * Sample the 3d camera's position at a time.
-     *
-     * Synchronous variant of `positionAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's position at a time.
-     */
-    positionAtSync(options: Camera3dTimeOptions): Vector3;
-    /**
-     * Sample the 3d camera's position at a time.
-     *
-     * Synchronous variant of `positionAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's position at a time.
-     */
-    positionAtSync(...args: unknown[]): Vector3 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`positionAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.positionAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['positionAt']>[0]), Vector3ResultFromJSON)).value;
-    }
-
-    /**
      * Sample the 3d camera's rotation at a time.
      *
      * @param time The sample time in milliseconds.
@@ -823,47 +414,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
         return (await new Camera3dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d camera's rotation at a time.
-     *
-     * Synchronous variant of `rotationAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's rotation at a time.
-     */
-    rotationAtSync(time: number): Vector3;
-    /**
-     * Sample the 3d camera's rotation at a time.
-     *
-     * Synchronous variant of `rotationAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's rotation at a time.
-     */
-    rotationAtSync(options: Camera3dTimeOptions): Vector3;
-    /**
-     * Sample the 3d camera's rotation at a time.
-     *
-     * Synchronous variant of `rotationAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's rotation at a time.
-     */
-    rotationAtSync(...args: unknown[]): Vector3 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`rotationAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.rotationAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0]), Vector3ResultFromJSON)).value;
     }
 
     /**
@@ -902,47 +452,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Sample the 3d camera's world position at a time.
-     *
-     * Synchronous variant of `worldPositionAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's world position at a time.
-     */
-    worldPositionAtSync(time: number): Vector3;
-    /**
-     * Sample the 3d camera's world position at a time.
-     *
-     * Synchronous variant of `worldPositionAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's world position at a time.
-     */
-    worldPositionAtSync(options: Camera3dTimeOptions): Vector3;
-    /**
-     * Sample the 3d camera's world position at a time.
-     *
-     * Synchronous variant of `worldPositionAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's world position at a time.
-     */
-    worldPositionAtSync(...args: unknown[]): Vector3 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`worldPositionAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.worldPositionAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldPositionAt']>[0]), Vector3ResultFromJSON)).value;
-    }
-
-    /**
      * Sample the 3d camera's world rotation at a time.
      *
      * @param time The sample time in milliseconds.
@@ -978,47 +487,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
     }
 
     /**
-     * Sample the 3d camera's world rotation at a time.
-     *
-     * Synchronous variant of `worldRotationAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's world rotation at a time.
-     */
-    worldRotationAtSync(time: number): Vector3;
-    /**
-     * Sample the 3d camera's world rotation at a time.
-     *
-     * Synchronous variant of `worldRotationAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's world rotation at a time.
-     */
-    worldRotationAtSync(options: Camera3dTimeOptions): Vector3;
-    /**
-     * Sample the 3d camera's world rotation at a time.
-     *
-     * Synchronous variant of `worldRotationAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's world rotation at a time.
-     */
-    worldRotationAtSync(...args: unknown[]): Vector3 {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`worldRotationAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.worldRotationAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldRotationAt']>[0]), Vector3ResultFromJSON)).value;
-    }
-
-    /**
      * Sample the 3d camera's depth at a time.
      *
      * @param time The sample time in milliseconds.
@@ -1051,46 +519,5 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
                   throw new TypeError(`zDepthAt: unsupported arguments`);
               })();
         return (await new Camera3dAPI(this.configuration).zDepthAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0])).value;
-    }
-
-    /**
-     * Sample the 3d camera's depth at a time.
-     *
-     * Synchronous variant of `zDepthAt`.
-     *
-     * @param time The sample time in milliseconds.
-     *
-     * @returns Sample the 3d camera's depth at a time.
-     */
-    zDepthAtSync(time: number): number;
-    /**
-     * Sample the 3d camera's depth at a time.
-     *
-     * Synchronous variant of `zDepthAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's depth at a time.
-     */
-    zDepthAtSync(options: Camera3dTimeOptions): number;
-    /**
-     * Sample the 3d camera's depth at a time.
-     *
-     * Synchronous variant of `zDepthAt`.
-     *
-     * @param options A 3D camera time request.
-     *
-     * @returns Sample the 3d camera's depth at a time.
-     */
-    zDepthAtSync(...args: unknown[]): number {
-        const options: Camera3dTimeOptions =
-            args.length === 1 && isCamera3dTimeOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ time: args[0] } as Camera3dTimeOptions)
-            : (() => {
-                  throw new TypeError(`zDepthAt: unsupported arguments`);
-              })();
-        return (syncBridgeCall(this.configuration, 'Camera3d.zDepthAt', Camera3dTimeRequestToJSON({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0]), ScalarResultFromJSON)).value;
     }
 }

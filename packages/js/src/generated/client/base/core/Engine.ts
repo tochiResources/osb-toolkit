@@ -1,7 +1,5 @@
 import type { Configuration } from '../../../runtime';
 import { EngineAPI } from '../../../api/core/EngineAPI';
-import { syncBridgeCall } from '../../../bridge';
-import { VersionResultFromJSON } from '../../../models/api/core/VersionResult';
 
 /**
  * The stateless osbClient `Engine` base client.
@@ -24,16 +22,5 @@ export abstract class Engine {
      */
     static async version(): Promise<string> {
         return (await new EngineAPI(this.configuration).version()).version;
-    }
-
-    /**
-     * Return the native osbTK engine version string.
-     *
-     * Synchronous variant of `version`.
-     *
-     * @returns The runtime version
-     */
-    static versionSync(): string {
-        return (syncBridgeCall(this.configuration, 'Engine.version', {}, VersionResultFromJSON)).version;
     }
 }

@@ -1,12 +1,6 @@
 import { writeFileSync as writeFile } from 'node:fs';
 
-import {
-  clientSegments,
-  modelSegments,
-  relativeSpecifier,
-  tagCategory,
-  tagSection,
-} from '../../layout';
+import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
 import { jsdoc, operationSummary, osbClientResultInfo } from '../shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
 
@@ -18,30 +12,20 @@ export function pruneUnusedImports(text: string): string {
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\/\/.*$/gm, '')
     .replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"/g, "''");
-  const used = (name: string) =>
-    new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}(?![\\w$])`).test(body);
-  return text.replace(
-    importPattern,
-    (_whole, typeOnly: string | undefined, list: string, from: string) => {
-      const kept = list
-        .split(',')
-        .map(part => part.trim())
-        .filter(Boolean)
-        .filter(part =>
-          used(
-            part
-              .split(/\s+as\s+/)
-              .pop()!
-              .replace(/^type\s+/, '')
-          )
-        );
-      if (kept.length === 0) return '';
-      const multiline = list.includes('\n');
-      const names = multiline ? `\n    ${kept.join(',\n    ')},\n` : ` ${kept.join(', ')} `;
-      return `import ${typeOnly ?? ''}{${names}} from '${from}';\n`;
-    }
-  );
+  const used = (name: string) => new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}(?![\\w$])`).test(body);
+  return text.replace(importPattern, (_whole, typeOnly: string | undefined, list: string, from: string) => {
+    const kept = list
+      .split(',')
+      .map(part => part.trim())
+      .filter(Boolean)
+      .filter(part => used(part.split(/\s+as\s+/).pop()!.replace(/^type\s+/, '')));
+    if (kept.length === 0) return '';
+    const multiline = list.includes('\n');
+    const names = multiline ? `\n    ${kept.join(',\n    ')},\n` : ` ${kept.join(', ')} `;
+    return `import ${typeOnly ?? ''}{${names}} from '${from}';\n`;
+  });
 }
+
 
 /** Tags whose operations read or write files, so their stateless client must
  * first install the platform file host (`ioConfiguration`). */
@@ -247,14 +231,10 @@ export function tsDoc(
   op: Operation,
   option: OptionModel | undefined,
   params: { name: string; description: string }[],
-  indent = '    ',
-  sync = false
+  indent = '    '
 ): string {
   const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
   const lines = [`${indent}/**`, `${indent} * ${oneLine(operationSummary(tag, op, option))}`];
-  if (sync) {
-    lines.push(`${indent} *`, `${indent} * Synchronous variant of \`${op.name}\`.`);
-  }
   if (params.length > 0) lines.push(`${indent} *`);
   for (const param of params) {
     lines.push(`${indent} * @param ${param.name} ${oneLine(param.description)}`);
@@ -330,3 +310,5 @@ export function tsApiMethodName(name: string): string {
         ? '_exists'
         : name;
 }
+
+

@@ -3,7 +3,7 @@ import type { MediaInfoRequest, StoryboardVideoExportRequest } from '@tochii/osb
 import * as native from '@tochii/osb-sdk-wasm/runtime';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
-import { Configuration, ResponseError, type FetchAPI, type Middleware } from './runtime';
+import { Configuration, type FetchAPI, type Middleware } from './runtime';
 
 /** A filesystem option value accepted by the SDK factories and options. */
 export type FilesystemOption = IOContext | 'native' | 'memory';
@@ -156,28 +156,14 @@ export function runtimeFetch(handle: { exec(request: unknown): unknown }): Fetch
   return bridgeFetch(request => handle.exec(withRequestFilesystem(request)));
 }
 
-type SyncBridgeExec = (op: string, request: Record<string, unknown>) => unknown;
-
-const syncExecutors = new WeakMap<Configuration, SyncBridgeExec>();
-
-function syncStatelessRequest(op: string, request: Record<string, unknown>): unknown {
-  resolveIO();
-  if (op === 'Media.info' || op === 'Media.exportStoryboardVideo') {
-    throw new Error(`The ${op} operation is asynchronous; use the async method instead.`);
-  }
-  return native.invoke(withRequestFilesystem(request));
-}
-
 /** A `Configuration` whose transport is the stateless native bridge. */
 export function nativeConfiguration(
   filesystem: RequestFilesystem = currentRequestFilesystem()
 ): Configuration {
-  const configuration = new Configuration({
+  return new Configuration({
     fetchApi: nativeFetch(),
     middleware: [requestContextMiddleware(filesystem)],
   });
-  syncExecutors.set(configuration, syncStatelessRequest);
-  return configuration;
 }
 
 let sharedStatelessConfiguration: Configuration | undefined;
@@ -302,14 +288,10 @@ export function runtimeConfiguration(
   handle: { exec(request: unknown): unknown },
   filesystem: RequestFilesystem = currentRequestFilesystem()
 ): Configuration {
-  const configuration = new Configuration({
+  return new Configuration({
     fetchApi: runtimeFetch(handle),
     middleware: [requestContextMiddleware(filesystem)],
   });
-  syncExecutors.set(configuration, (_op, request) =>
-    handle.exec(withRequestFilesystem(request))
-  );
-  return configuration;
 }
 
 /** The client configuration and owned bridge lifecycle for a generated client superset. */
@@ -411,54 +393,6 @@ function jsonResponse(value: unknown, status: number): Response {
     status,
     headers: { 'Content-Type': 'application/json' },
   });
-}
-
-function prepareSyncRequest(op: string, body: unknown): Record<string, unknown> {
-  const fields =
-    typeof body === 'object' && body !== null && !Array.isArray(body)
-      ? { ...(body as Record<string, unknown>) }
-      : {};
-  let active = currentRequestFilesystem();
-  if (typeof fields.filesystem === 'string') {
-    if (op === 'Generator.configureContext') {
-      resolveFilesystem(fields.filesystem as FilesystemOption);
-      active = currentRequestFilesystem();
-    } else if (fields.filesystem === 'native' || fields.filesystem === 'memory') {
-      active = fields.filesystem;
-    }
-  }
-  return { ...fields, filesystem: active, op };
-}
-
-/**
- * Calls one operation on a configuration that has a synchronous native bridge,
- * serializes/deserializes with the generated model codecs and raises the same
- * typed bridge error as the async fetch transport.
- */
-export function syncBridgeCall<T>(
-  configuration: Configuration | undefined,
-  op: string,
-  body: unknown,
-  fromJSON: (json: any) => T
-): T {
-  const exec = configuration ? syncExecutors.get(configuration) : undefined;
-  if (!exec) {
-    throw new Error(
-      'Synchronous calls require a native bridge configuration; use the async method for custom or HTTP configurations.'
-    );
-  }
-  const request = prepareSyncRequest(op, body);
-  let response: unknown;
-  try {
-    response = exec(op, request);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new ResponseError(jsonResponse({ error: message }, 500), 'The request failed');
-  }
-  if (isError(response)) {
-    throw new ResponseError(jsonResponse(response, 400), 'Response returned an error code');
-  }
-  return fromJSON(response ?? null);
 }
 
 /**

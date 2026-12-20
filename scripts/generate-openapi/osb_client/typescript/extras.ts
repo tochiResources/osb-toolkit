@@ -1,78 +1,91 @@
-import { commandValueNames } from '../shared';
-
-export function tsSpriteExtras(sync = false): string {
+import {
+  ancestorsOf,
+  clear,
+  clientName,
+  commandValueNames,
+  isValueTag,
+  jsdoc,
+  operationSummary,
+  optionFor,
+  optionsDescription,
+  orderedProperties,
+  osbClientResultInfo,
+  overloadSets,
+  ownOperations,
+  parameterDescription,
+  parentOf,
+  readContract,
+  restParamName,
+  runtimeTags,
+  runtimeValueTags,
+  syntheticClientTags,
+  tagConstants,
+  valueModelName,
+  valueRequestBinding,
+} from '../shared';
+import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
+import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
+import { targets } from '../../shared';
+export function tsSpriteExtras(): string {
   const point = '{ x: number; y: number }';
   const color = '{ r: number; g: number; b: number; a: number }';
-  const suffix = sync ? 'Sync' : '';
-  const asyncPrefix = sync ? '' : 'async ';
-  const waited = sync ? '' : 'await ';
-  const returns = (type: string) => (sync ? type : `Promise<${type}>`);
-  const doc = (text: string) => {
-    const lines = ['    /**', `     * ${text}`];
-    if (sync) lines.push('     *', '     * Synchronous variant.');
-    lines.push('     */');
-    return `${lines.join('\n')}\n`;
-  };
-  const scalar = (name: string, kind: string): string => {
-    const method = `${name}${suffix}`;
-    const names = commandValueNames(name);
+  const doc = (text: string) => `    /**\n     * ${text}\n     */\n`;
+  const scalarRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
-    return `${d}    ${asyncPrefix}${method}(easing: CommandEasing, startTime: number, endTime: number, ${names.start}: number, ${names.end}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(startTime: number, endTime: number, ${names.start}: number, ${names.end}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(time: number, ${names.single}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): ${returns('void')} {
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(time: number, value: number): Promise<void>;
+${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
         if (isCommandEasing(a)) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (e !== undefined) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }`;
   };
-  const vector = (name: string, kind: string): string => {
-    const method = `${name}${suffix}`;
-    const names = commandValueNames(name);
+  const scalar = (name: string, kind: string) => tsRenameCommandParams(scalarRaw(name, kind), name);
+  const vectorRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
-    return `${d}    ${asyncPrefix}${method}(easing: CommandEasing, startTime: number, endTime: number, ${names.start}: ${point}, ${names.end}: ${point}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(startTime: number, endTime: number, ${names.start}: ${point}, ${names.end}: ${point}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(time: number, ${names.single}: ${point}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(a: CommandEasing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): ${returns('void')} {
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+${d}    async ${name}(time: number, value: ${point}): Promise<void>;
+${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
         if (isCommandEasing(a)) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as ${point} }, end: { kind: 'vector2', value: e as ${point} } });
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as ${point} }, end: { kind: 'vector2', value: e as ${point} } });
         } else if (e !== undefined) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
         } else {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
         }
     }`;
   };
-  const rgba = (name: string, kind: string): string => {
-    const method = `${name}${suffix}`;
-    const names = commandValueNames(name);
+  const vector = (name: string, kind: string) => tsRenameCommandParams(vectorRaw(name, kind), name);
+  const rgbaRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
-    return `${d}    ${asyncPrefix}${method}(easing: CommandEasing, startTime: number, endTime: number, ${names.start}: ${color}, ${names.end}: ${color}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(startTime: number, endTime: number, ${names.start}: ${color}, ${names.end}: ${color}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(time: number, ${names.single}: ${color}): ${returns('void')};
-${d}    ${asyncPrefix}${method}(a: CommandEasing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): ${returns('void')} {
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+${d}    async ${name}(time: number, value: ${color}): Promise<void>;
+${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
         if (isCommandEasing(a)) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as ${color} }, end: { kind: 'color', value: e as ${color} } });
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as ${color} }, end: { kind: 'color', value: e as ${color} } });
         } else if (e !== undefined) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
         } else {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
         }
     }`;
   };
-  const parameter = (name: string, parameterKind: string): string => {
-    const method = `${name}${suffix}`;
-    const d = doc(`Adds a \`${parameterKind}\` parameter command.`);
-    return `${d}    ${asyncPrefix}${method}(startTime: number, endTime: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(time: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(a: number, b?: number): ${returns('void')} {
-        ${waited}this.command${suffix}({
+  const rgba = (name: string, kind: string) => tsRenameCommandParams(rgbaRaw(name, kind), name);
+  const parameter = (name: string, parameter: string): string => {
+    const d = doc(`Adds a \`${parameter}\` parameter command.`);
+    return `${d}    async ${name}(startTime: number, endTime: number): Promise<void>;
+${d}    async ${name}(time: number): Promise<void>;
+${d}    async ${name}(a: number, b?: number): Promise<void> {
+        await this.command({
             kind: 'parameter',
-            parameter: '${parameterKind}' as ParameterType,
+            parameter: '${parameter}' as ParameterType,
             easing: 'None' as CommandEasing,
             startTime: a,
             endTime: b ?? a,
@@ -81,35 +94,32 @@ ${d}    ${asyncPrefix}${method}(a: number, b?: number): ${returns('void')} {
         });
     }`;
   };
-  const axisVector = (name: string, kind: string, axis: 'x' | 'y', otherValue: number): string => {
-    const method = `${name}${suffix}`;
-    const names = commandValueNames(name);
+  const axisVectorRaw = (
+    name: string,
+    kind: string,
+    axis: 'x' | 'y',
+    otherValue: number
+  ): string => {
     const d = doc(`Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis.`);
     const pointExpr = `(v: number) => ({ x: ${axis === 'x' ? 'v' : String(otherValue)}, y: ${axis === 'y' ? 'v' : String(otherValue)} })`;
-    return `${d}    ${asyncPrefix}${method}(easing: CommandEasing, startTime: number, endTime: number, ${names.start}: number, ${names.end}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(startTime: number, endTime: number, ${names.start}: number, ${names.end}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(time: number, ${names.single}: number): ${returns('void')};
-${d}    ${asyncPrefix}${method}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): ${returns('void')} {
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(time: number, value: number): Promise<void>;
+${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
         const point = ${pointExpr};
         if (isCommandEasing(a)) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
+            await this.command({ kind: '${kind}', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
         } else if (e !== undefined) {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
         } else {
-            ${waited}this.command${suffix}({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
+            await this.command({ kind: '${kind}', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
         }
     }`;
   };
-  const simple = (
-    name: string,
-    params: string,
-    summary: string,
-    body: string,
-    resultType: string
-  ): string =>
-    `${doc(summary)}    ${asyncPrefix}${name}${suffix}(${params}): ${returns(resultType)} {\n${body}\n    }`;
-  const state = (property: string) =>
-    `        return (${waited}this.stateAt${suffix}(time)).${property};`;
+  const axisVector = (name: string, kind: string, axis: 'x' | 'y', otherValue: number) =>
+    tsRenameCommandParams(axisVectorRaw(name, kind, axis, otherValue), name);
+  const simple = (signature: string, summary: string, body: string): string =>
+    `${doc(summary)}    ${signature} {\n${body}\n    }`;
   return [
     scalar('moveX', 'moveX'),
     scalar('moveY', 'moveY'),
@@ -131,113 +141,116 @@ ${d}    ${asyncPrefix}${method}(a: CommandEasing | number, b: number, c?: number
     parameter('flipH', 'FlipHorizontal'),
     parameter('flipV', 'FlipVertical'),
     simple(
-      'parameter',
-      'easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType',
+      'async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
       'Adds a parameter command with an explicit parameter kind.',
-      `        ${waited}this.command${suffix}({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });`,
-      'void'
+      "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });"
     ),
     simple(
-      'positionXAt',
-      'time: number',
+      'async positionXAt(time: number): Promise<number>',
       'The sprite X position at `time`.',
-      state('position.x'),
-      'number'
+      '        return (await this.stateAt(time)).position.x;'
     ),
     simple(
-      'positionYAt',
-      'time: number',
+      'async positionYAt(time: number): Promise<number>',
       'The sprite Y position at `time`.',
-      state('position.y'),
-      'number'
+      '        return (await this.stateAt(time)).position.y;'
     ),
-    simple('scaleXAt', 'time: number', 'The sprite X scale at `time`.', state('scale.x'), 'number'),
-    simple('scaleYAt', 'time: number', 'The sprite Y scale at `time`.', state('scale.y'), 'number'),
     simple(
-      'rotationXAt',
-      'time: number',
+      'async scaleXAt(time: number): Promise<number>',
+      'The sprite X scale at `time`.',
+      '        return (await this.stateAt(time)).scale.x;'
+    ),
+    simple(
+      'async scaleYAt(time: number): Promise<number>',
+      'The sprite Y scale at `time`.',
+      '        return (await this.stateAt(time)).scale.y;'
+    ),
+    simple(
+      'async rotationXAt(time: number): Promise<number>',
       'The sprite rotation at `time` in radians.',
-      state('rotation'),
-      'number'
+      '        return (await this.stateAt(time)).rotation;'
     ),
     simple(
-      'rotationYAt',
-      'time: number',
+      'async rotationYAt(time: number): Promise<number>',
       'The sprite rotation at `time` in radians.',
-      state('rotation'),
-      'number'
+      '        return (await this.stateAt(time)).rotation;'
     ),
     simple(
-      'anchorXAt',
-      'time: number',
+      'async anchorXAt(time: number): Promise<number>',
       'The sprite X anchor offset at `time`.',
-      state('anchor.x'),
-      'number'
+      '        return (await this.stateAt(time)).anchor.x;'
     ),
     simple(
-      'anchorYAt',
-      'time: number',
+      'async anchorYAt(time: number): Promise<number>',
       'The sprite Y anchor offset at `time`.',
-      state('anchor.y'),
-      'number'
+      '        return (await this.stateAt(time)).anchor.y;'
     ),
     simple(
-      'positionAt',
-      'time: number',
+      `async positionAt(time: number): Promise<${point}>`,
       'The sprite position at `time`.',
-      state('position'),
-      point
+      '        return (await this.stateAt(time)).position;'
     ),
-    simple('scaleAt', 'time: number', 'The sprite scale at `time`.', state('scale'), point),
     simple(
-      'rotationAt',
-      'time: number',
+      `async scaleAt(time: number): Promise<${point}>`,
+      'The sprite scale at `time`.',
+      '        return (await this.stateAt(time)).scale;'
+    ),
+    simple(
+      'async rotationAt(time: number): Promise<number>',
       'The sprite rotation at `time` in radians.',
-      state('rotation'),
-      'number'
+      '        return (await this.stateAt(time)).rotation;'
     ),
     simple(
-      'opacityAt',
-      'time: number',
+      'async opacityAt(time: number): Promise<number>',
       'The sprite opacity at `time`.',
-      state('opacity'),
-      'number'
+      '        return (await this.stateAt(time)).opacity;'
     ),
-    simple('colorAt', 'time: number', 'The sprite color at `time`.', state('color'), color),
     simple(
-      'additiveAt',
-      'time: number',
+      `async colorAt(time: number): Promise<${color}>`,
+      'The sprite color at `time`.',
+      '        return (await this.stateAt(time)).color;'
+    ),
+    simple(
+      'async additiveAt(time: number): Promise<boolean>',
       'Whether the sprite is additive at `time`.',
-      state('additive'),
-      'boolean'
+      '        return (await this.stateAt(time)).additive;'
     ),
     simple(
-      'flipHAt',
-      'time: number',
+      'async flipHAt(time: number): Promise<boolean>',
       'Whether the sprite is horizontally flipped at `time`.',
-      state('flipH'),
-      'boolean'
+      '        return (await this.stateAt(time)).flipH;'
     ),
     simple(
-      'flipVAt',
-      'time: number',
+      'async flipVAt(time: number): Promise<boolean>',
       'Whether the sprite is vertically flipped at `time`.',
-      state('flipV'),
-      'boolean'
+      '        return (await this.stateAt(time)).flipV;'
     ),
     simple(
-      'anchorAt',
-      'time: number',
+      `async anchorAt(time: number): Promise<${point}>`,
       'The sprite origin anchor offset at `time`.',
-      state('anchor'),
-      point
+      '        return (await this.stateAt(time)).anchor;'
     ),
     simple(
-      'setAnchor',
-      `anchor: ${point}`,
+      `async setAnchor(anchor: ${point}): Promise<void>`,
       'Sets the sprite origin anchor offset from time zero.',
-      `        ${waited}this.anchor${suffix}(0, anchor);`,
-      'void'
+      '        await this.anchor(0, anchor);'
     ),
   ].join('\n\n');
 }
+
+/** Renames the value parameters of a sprite command helper's overload signatures. */
+function tsRenameCommandParams(text: string, name: string): string {
+  const names = commandValueNames(name);
+  return text
+    .split('\n')
+    .map(line =>
+      /^\s+async \w+\((?!a: )/.test(line)
+        ? line
+            .replace(/\bstart(?=: )/, names.start)
+            .replace(/\bend(?=: )/, names.end)
+            .replace(/\bvalue(?=: )/, names.single)
+        : line
+    )
+    .join('\n');
+}
+

@@ -1,11 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { OsuPlayfieldAPI } from '../../../../api/storyboarding/OsuPlayfieldAPI';
-import { syncBridgeCall } from '../../../../bridge';
 import type { Box2 } from '../../../../models/core/Box2';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import { Box2FromJSON } from '../../../../models/core/Box2';
-import { ScalarResultFromJSON } from '../../../../models/api/core/ScalarResult';
-import { Vector2FromJSON } from '../../../../models/core/Vector2';
 
 /**
  * The stateless osbClient `OsuPlayfield` base client.
@@ -186,34 +182,12 @@ export abstract class OsuPlayfield {
     }
 
     /**
-     * Return the storyboard centre (320, 240).
-     *
-     * Synchronous variant of `getCentre`.
-     *
-     * @returns The storyboard centre (320, 240)
-     */
-    static getCentreSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getCentre', {}, Vector2FromJSON);
-    }
-
-    /**
      * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
      *
      * @returns The base hit-object stacking offset (6.4)
      */
     static async getHitobjectStackingOffset(): Promise<number> {
         return (await new OsuPlayfieldAPI(this.configuration).getHitobjectStackingOffset()).value;
-    }
-
-    /**
-     * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
-     *
-     * Synchronous variant of `getHitobjectStackingOffset`.
-     *
-     * @returns The base hit-object stacking offset (6.4)
-     */
-    static getHitobjectStackingOffsetSync(): number {
-        return (syncBridgeCall(this.configuration, 'OsuPlayfield.getHitobjectStackingOffset', {}, ScalarResultFromJSON)).value;
     }
 
     /**
@@ -226,34 +200,12 @@ export abstract class OsuPlayfield {
     }
 
     /**
-     * Return the base osu! hit-object radius before circle-size scaling (64).
-     *
-     * Synchronous variant of `getObjectRadius`.
-     *
-     * @returns The base hit-object radius (64)
-     */
-    static getObjectRadiusSync(): number {
-        return (syncBridgeCall(this.configuration, 'OsuPlayfield.getObjectRadius', {}, ScalarResultFromJSON)).value;
-    }
-
-    /**
      * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
      *
      * @returns The osu! playfield centre in playfield coordinates (256, 192)
      */
     static async getPlayfieldCentre(): Promise<Vector2> {
         return new OsuPlayfieldAPI(this.configuration).getPlayfieldCentre();
-    }
-
-    /**
-     * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
-     *
-     * Synchronous variant of `getPlayfieldCentre`.
-     *
-     * @returns The osu! playfield centre in playfield coordinates (256, 192)
-     */
-    static getPlayfieldCentreSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getPlayfieldCentre', {}, Vector2FromJSON);
     }
 
     /**
@@ -266,34 +218,12 @@ export abstract class OsuPlayfield {
     }
 
     /**
-     * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
-     *
-     * Synchronous variant of `getSize`.
-     *
-     * @returns The osu! playfield size (512x384)
-     */
-    static getSizeSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getSize', {}, Vector2FromJSON);
-    }
-
-    /**
      * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
      *
      * @returns The compact storyboard bounds
      */
     static async getStoryboardBounds(): Promise<Box2> {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardBounds();
-    }
-
-    /**
-     * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
-     *
-     * Synchronous variant of `getStoryboardBounds`.
-     *
-     * @returns The compact storyboard bounds
-     */
-    static getStoryboardBoundsSync(): Box2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getStoryboardBounds', {}, Box2FromJSON);
     }
 
     /**
@@ -306,34 +236,12 @@ export abstract class OsuPlayfield {
     }
 
     /**
-     * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
-     *
-     * Synchronous variant of `getStoryboardOffset`.
-     *
-     * @returns The playfield-to-storyboard offset (64, 56)
-     */
-    static getStoryboardOffsetSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getStoryboardOffset', {}, Vector2FromJSON);
-    }
-
-    /**
      * Return the compact storyboard canvas size used for playfield conversion (640x480).
      *
      * @returns The compact storyboard size (640x480)
      */
     static async getStoryboardSize(): Promise<Vector2> {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardSize();
-    }
-
-    /**
-     * Return the compact storyboard canvas size used for playfield conversion (640x480).
-     *
-     * Synchronous variant of `getStoryboardSize`.
-     *
-     * @returns The compact storyboard size (640x480)
-     */
-    static getStoryboardSizeSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getStoryboardSize', {}, Vector2FromJSON);
     }
 
     /**
@@ -346,33 +254,11 @@ export abstract class OsuPlayfield {
     }
 
     /**
-     * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
-     *
-     * Synchronous variant of `getStoryboardWidescreenBounds`.
-     *
-     * @returns The widescreen storyboard bounds
-     */
-    static getStoryboardWidescreenBoundsSync(): Box2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getStoryboardWidescreenBounds', {}, Box2FromJSON);
-    }
-
-    /**
      * Return the widescreen storyboard canvas size (854x480).
      *
      * @returns The widescreen storyboard size (854x480)
      */
     static async getStoryboardWidescreenSize(): Promise<Vector2> {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenSize();
-    }
-
-    /**
-     * Return the widescreen storyboard canvas size (854x480).
-     *
-     * Synchronous variant of `getStoryboardWidescreenSize`.
-     *
-     * @returns The widescreen storyboard size (854x480)
-     */
-    static getStoryboardWidescreenSizeSync(): Vector2 {
-        return syncBridgeCall(this.configuration, 'OsuPlayfield.getStoryboardWidescreenSize', {}, Vector2FromJSON);
     }
 }
