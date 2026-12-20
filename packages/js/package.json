@@ -47,6 +47,39 @@
             },
             "default": "./dist/index.js"
         },
+        "./async": {
+            "import": {
+                "types": "./dist/async.d.ts",
+                "default": "./dist/async.js"
+            },
+            "require": {
+                "types": "./dist/async.d.cts",
+                "default": "./dist/async.cjs"
+            },
+            "default": "./dist/async.js"
+        },
+        "./async/node": {
+            "import": {
+                "types": "./dist/async/node.d.ts",
+                "default": "./dist/async/node.js"
+            },
+            "require": {
+                "types": "./dist/async/node.d.cts",
+                "default": "./dist/async/node.cjs"
+            },
+            "default": "./dist/async/node.js"
+        },
+        "./async/browser": {
+            "import": {
+                "types": "./dist/async/browser.d.ts",
+                "default": "./dist/async/browser.js"
+            },
+            "require": {
+                "types": "./dist/async/browser.d.cts",
+                "default": "./dist/async/browser.cjs"
+            },
+            "default": "./dist/async/browser.js"
+        },
         "./core": {
             "import": {
                 "types": "./dist/core.d.ts",

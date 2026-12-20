@@ -268,6 +268,3 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     adapter: Adapter,
   };
 }
-
-/** The default runtime SDK, bound to the stateless native bridge. */
-export const client: Client = createClient();

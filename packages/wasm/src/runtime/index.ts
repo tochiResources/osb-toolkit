@@ -8,7 +8,7 @@
 import type { Disposable, Json } from '../types/runtime.js';
 import { createNativeRuntime } from './wasm.js';
 
-export { invoke } from './wasm.js';
+export { initializeWasm, invoke } from './wasm.js';
 export * from './stateless/index.js';
 
 /** A live runtime (storyboard + context) - the storyboard API. */

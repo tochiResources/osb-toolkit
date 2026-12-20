@@ -27,4 +27,28 @@ describe('@tochii/osb-sdk-wasm CommonJS build', () => {
       file: expect.stringMatching(/index\.cjs$/),
     });
   });
+
+  it('initializes the async subpath', () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        '-e',
+        `
+          (async () => {
+            const sdk = require('@tochii/osb-sdk-wasm/async');
+            await sdk.initialize();
+            console.log(JSON.stringify({
+              version: sdk.Engine.version(),
+              file: require.resolve('@tochii/osb-sdk-wasm/async'),
+            }));
+          })();
+        `,
+      ],
+      { cwd: packageDir, encoding: 'utf8' }
+    );
+    expect(JSON.parse(output) as unknown).toMatchObject({
+      version: { version: expect.any(String) },
+      file: expect.stringMatching(/async\.cjs$/),
+    });
+  });
 });

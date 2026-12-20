@@ -33,4 +33,27 @@ describe('@tochii/osb-sdk-js CommonJS build', () => {
       });
     });
   }
+
+  for (const entry of [
+    '@tochii/osb-sdk-js/async',
+    '@tochii/osb-sdk-js/async/node',
+    '@tochii/osb-sdk-js/async/browser',
+  ]) {
+    it(`requires ${entry}`, () => {
+      expect(
+        runCjs(`
+          const sdk = require('${entry}');
+          await sdk.initialize();
+          const client = await sdk.createClient(undefined, 'browser');
+          console.log(JSON.stringify({
+            version: client.version(),
+            file: require.resolve('${entry}'),
+          }));
+        `)
+      ).toMatchObject({
+        version: expect.any(String),
+        file: expect.stringMatching(/\.cjs$/),
+      });
+    });
+  }
 });

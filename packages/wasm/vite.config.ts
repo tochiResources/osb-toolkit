@@ -5,6 +5,9 @@ import type { PackUserConfig } from 'vite-plus/pack';
 const pack = {
   entry: {
     index: 'src/index.ts',
+    async: 'src/async/index.ts',
+    'async/node': 'src/async/node.ts',
+    'async/browser': 'src/async/browser.ts',
     runtime: 'src/runtime/index.ts',
     node: 'src/node/index.ts',
     browser: 'src/browser/index.ts',

@@ -487,6 +487,46 @@ export function cargoBuildWasm(build: WasmBuild, profile: Profile): string {
 }
 
 /** Generates the wasm-bindgen Node bindings of a raw `.wasm` file into `outDir`. */
+/**
+ * Writes `osb_wasm_async.js` next to wasm-bindgen's Node loader: the same
+ * module, but initialized lazily through `WebAssembly.compile()` instead of the
+ * synchronous top-level `new WebAssembly.Module()` that hosts like Adobe
+ * CEP/NW.js block on the main thread for binaries over 4 KiB.
+ */
+function writeAsyncWasmLoader(outDir: string): void {
+  const syncPath = join(outDir, 'osb_wasm.js');
+  const source = readFileSync(syncPath, 'utf8');
+  const start = source.lastIndexOf('const wasmPath =');
+  if (start < 0 || !source.includes('new WebAssembly.Module')) {
+    throw new Error('wasm-bindgen output is missing the expected synchronous loader footer');
+  }
+  const asyncLoader = `const wasmPath = \`\${__dirname}/osb_wasm_bg.wasm\`;
+let wasmBytes;
+let wasmInstance;
+let wasm;
+
+async function __osbtk_async_init() {
+    if (wasm) return wasm;
+    if (!wasmBytes) {
+        wasmBytes = require('fs').readFileSync(wasmPath);
+    }
+    const compiled = await WebAssembly.compile(wasmBytes);
+    const instance = await WebAssembly.instantiate(compiled, __wbg_get_imports());
+    wasmInstance = instance;
+    wasm = instance.exports;
+    return wasm;
+}
+exports.__osbtk_async_init = __osbtk_async_init;
+exports.init = __osbtk_async_init;
+exports.initialize = __osbtk_async_init;
+`;
+  const asyncSource = `${source.slice(0, start)}${asyncLoader}`;
+  if (asyncSource.includes('new WebAssembly.Module')) {
+    throw new Error('async wasm loader still contains a synchronous WebAssembly.Module');
+  }
+  writeFileSync(join(outDir, 'osb_wasm_async.js'), asyncSource, 'utf8');
+}
+
 export function bindgenWasm(wasmPath: string, outDir: string): void {
   resetDir(outDir);
   run('wasm-bindgen', [
@@ -499,4 +539,5 @@ export function bindgenWasm(wasmPath: string, outDir: string): void {
     wasmPath,
   ]);
   writeFileSync(join(outDir, 'package.json'), JSON.stringify({ type: 'commonjs' }), 'utf8');
+  writeAsyncWasmLoader(outDir);
 }

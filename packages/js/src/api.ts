@@ -6,7 +6,12 @@
 // non-runtime `Core` subpath is re-exported from `core/api` (and is also
 // available on its own at `@tochii/osb-sdk-js/core`). The generated client lives
 // in `generated/` and the one hand-written transport seam in `interceptor.ts`.
+import { createClient } from './client';
+
 export * from './client';
+
+/** The default runtime SDK, bound to the stateless native bridge. */
+export const client = createClient();
 // Re-export the stateless surface explicitly: `client` already re-exports the
 // generated models/options, and star-exporting `core` as well would make shared
 // names (such as `Beatmap` or `Scene2d`) ambiguous in both JS and `.d.ts` output.

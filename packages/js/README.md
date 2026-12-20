@@ -7,15 +7,36 @@ github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolk
 
 Every entry point exports the same SDK. They differ in the IO hosts they install:
 
-| Import                       | IO hosts                                               |
-| ---------------------------- | ------------------------------------------------------ |
-| `@tochii/osb-sdk-js`         | Node and browser                                       |
-| `@tochii/osb-sdk-js/node`    | Node, plus the in-memory host (`filesystem: 'memory'`) |
-| `@tochii/osb-sdk-js/browser` | browser (in-memory) only                               |
-| `@tochii/osb-sdk-js/core`    | Node and browser (the non-runtime stateless API)       |
+| Import                             | IO hosts                                               |
+| ---------------------------------- | ------------------------------------------------------ |
+| `@tochii/osb-sdk-js`               | Node and browser                                       |
+| `@tochii/osb-sdk-js/async`         | Node and browser, with an async WASM initializer       |
+| `@tochii/osb-sdk-js/async/node`    | Node, plus memory, with an async WASM initializer      |
+| `@tochii/osb-sdk-js/async/browser` | browser (in-memory), with an async WASM initializer    |
+| `@tochii/osb-sdk-js/node`          | Node, plus the in-memory host (`filesystem: 'memory'`) |
+| `@tochii/osb-sdk-js/browser`       | browser (in-memory) only                               |
+| `@tochii/osb-sdk-js/core`          | Node and browser (the non-runtime stateless API)       |
 
 The main entry point imports neither `/node` nor `/browser`, so a bundle ships
 only the hosts of the entry point it imports.
+
+### Asynchronous loading
+
+On hosts that block synchronous WebAssembly compilation on the main thread
+(Adobe CEP/NW.js binaries over 4 KiB), use an `/async` entry point. It loads
+`osb_wasm_async.js`, which compiles through `WebAssembly.compile()`:
+
+```ts
+import { createClient } from '@tochii/osb-sdk-js/async';
+
+const client = await createClient();
+console.log(client.version());
+```
+
+`initialize()` / `init()` await the WASM runtime before an existing client or
+the main `client` singleton is created. The async entries do not eagerly create
+the default client; `createClient` (alias `createClientAsync`) resolves to the
+same client shape as the matching synchronous entry point.
 
 ## Module formats
 
@@ -86,6 +107,8 @@ the other operations are as fast or faster.
 - **Node 22.5 or newer** (`engines`) runs the published ESM and CommonJS builds as is.
 - **Older Node hosts** work when both packages are bundled and transpiled for the
   host (Node 12+, such as Adobe CEP panels with Node enabled). The runtime then loads through the host's
-  CommonJS `require`. See the
+  CommonJS `require`. Use `@tochii/osb-sdk-js/async` when synchronous compilation
+  is blocked by the host. See the
   [`@tochii/osb-sdk-wasm` README](../wasm/README.md#node-version) for the
-  `__osbtk_wasm_path` override a bundle needs when it ships the WASM files elsewhere.
+  `__osbtk_wasm_path` / `__osbtk_wasm_async_path` overrides a bundle needs when
+  it ships the WASM files elsewhere.

@@ -15,7 +15,16 @@ interface WasmScope {
   __osbtk_wasm?: typeof Wasm;
   /** The absolute path of `osb_wasm.js` (for bundles that ship it elsewhere). */
   __osbtk_wasm_path?: string;
+  /** The absolute path of the async `osb_wasm_async.js` loader. */
+  __osbtk_wasm_async_path?: string;
 }
+
+type AsyncWasmModule = typeof Wasm & {
+  /** The async initializer exported by the patched `osb_wasm_async.js`. */
+  __osbtk_async_init?: () => Promise<unknown>;
+  /** Alias for the async initializer. */
+  init?: () => Promise<unknown>;
+};
 
 interface NativeRuntimeHandle {
   exec(request: string): string;
@@ -23,6 +32,55 @@ interface NativeRuntimeHandle {
 }
 
 let loaded: typeof Wasm | undefined;
+let loadingAsync: Promise<void> | undefined;
+
+function describeError(error: unknown): string {
+  if (error instanceof Error) {
+    return error.stack || error.message || String(error);
+  }
+  return String(error);
+}
+
+function candidateList(suffix: 'osb_wasm.js' | 'osb_wasm_async.js'): string[] {
+  const scope = globalThis as WasmScope;
+  const asyncCandidateFromSyncPath =
+    suffix === 'osb_wasm_async.js' && scope.__osbtk_wasm_path
+      ? scope.__osbtk_wasm_path.replace(/osb_wasm\.js$/, 'osb_wasm_async.js')
+      : undefined;
+  const configured =
+    suffix === 'osb_wasm_async.js'
+      ? [scope.__osbtk_wasm_async_path, asyncCandidateFromSyncPath]
+      : [scope.__osbtk_wasm_path];
+  // Source execution (`src/runtime/wasm.ts`) and the bundled output
+  // (`dist/*.js`) sit at different depths relative to the generated `wasm/`
+  // directory, so probe the package-relative locations instead of relying on
+  // the bundler preserving a single source-relative path. A bundle that ships
+  // the loader elsewhere sets `__osbtk_wasm_path` / `__osbtk_wasm_async_path`.
+  return [
+    ...new Set(
+      [
+        ...configured.filter((candidate): candidate is string => Boolean(candidate)),
+        `../../wasm/${suffix}`,
+        `../wasm/${suffix}`,
+        `./wasm/${suffix}`,
+      ].filter(Boolean)
+    ),
+  ];
+}
+
+function loadFailureMessage(
+  candidates: string[],
+  errors: unknown[],
+  asyncLoader: boolean
+): string {
+  const details = candidates
+    .map((candidate, index) => `  - ${candidate}: ${describeError(errors[index])}`)
+    .join('\n');
+  const hint = asyncLoader
+    ? 'Include osb_wasm_async.js next to osb_wasm.js, set globalThis.__osbtk_wasm_async_path, or preload globalThis.__osbtk_wasm with the initialized module.'
+    : 'Include osb_wasm.js next to osb_wasm_bg.wasm, set globalThis.__osbtk_wasm_path, or preload globalThis.__osbtk_wasm.';
+  return `Unable to load the osbTK WASM runtime${asyncLoader ? ' asynchronously' : ''}. Tried:\n${details}\n${hint}`;
+}
 
 function loadWasm(): typeof Wasm {
   const scope = globalThis as WasmScope;
@@ -35,28 +93,90 @@ function loadWasm(): typeof Wasm {
       'The WASM runtime requires a Node host (Node 12+, including an Adobe CEP panel with Node enabled).'
     );
   }
-  // Source execution (`src/runtime/wasm.ts`) and the bundled output
-  // (`dist/*.js`) sit at different depths relative to the generated `wasm/`
-  // directory, so probe the package-relative locations instead of relying on
-  // the bundler preserving a single source-relative path. A bundle that ships
-  // `osb_wasm.js` elsewhere sets `__osbtk_wasm_path`.
-  const candidates = [
-    ...(scope.__osbtk_wasm_path ? [scope.__osbtk_wasm_path] : []),
-    '../../wasm/osb_wasm.js',
-    '../wasm/osb_wasm.js',
-    './wasm/osb_wasm.js',
-  ];
-  let lastError: unknown;
+  const candidates = candidateList('osb_wasm.js');
+  const errors: unknown[] = [];
   for (const candidate of candidates) {
     try {
-      return require(candidate) as typeof Wasm;
+      const module = require(candidate) as typeof Wasm;
+      loaded = module;
+      scope.__osbtk_wasm = module;
+      return module;
     } catch (error) {
-      lastError = error;
+      errors.push(error);
     }
   }
-  throw new Error(
-    `Unable to load the osbTK WASM runtime from ${candidates.join(', ')}: ${String(lastError)}`
-  );
+  throw new Error(loadFailureMessage(candidates, errors, false), {
+    cause: errors[errors.length - 1],
+  });
+}
+
+/**
+ * Loads and initializes the patched async WASM loader (`osb_wasm_async.js`).
+ * It compiles the module with `WebAssembly.compile()` instead of the
+ * synchronous `new WebAssembly.Module()` that blocks hosts such as Adobe CEP.
+ */
+export async function initializeWasm(): Promise<void> {
+  if (loaded) return;
+  const scope = globalThis as WasmScope;
+  if (scope.__osbtk_wasm) {
+    const preloaded = scope.__osbtk_wasm as AsyncWasmModule;
+    const init = preloaded.__osbtk_async_init ?? preloaded.init;
+    if (typeof init === 'function') {
+      try {
+        await init.call(preloaded);
+      } catch (error) {
+        throw new Error(
+          `Failed to initialize the preloaded osbTK WASM runtime: ${describeError(error)}`,
+          { cause: error }
+        );
+      }
+    }
+    loaded = preloaded;
+    return;
+  }
+  if (loadingAsync) return loadingAsync;
+  loadingAsync = (async () => {
+    const require = nodeRequire((import.meta as { url?: string }).url);
+    if (!require) {
+      throw new Error(
+        'The WASM runtime requires a Node host (Node 12+, including an Adobe CEP panel with Node enabled).'
+      );
+    }
+    const candidates = candidateList('osb_wasm_async.js');
+    const errors: unknown[] = [];
+    for (const candidate of candidates) {
+      let module: AsyncWasmModule;
+      try {
+        module = require(candidate) as AsyncWasmModule;
+      } catch (error) {
+        errors.push(error);
+        continue;
+      }
+      try {
+        const init = module.__osbtk_async_init ?? module.init;
+        if (typeof init !== 'function') {
+          throw new Error(
+            `${candidate} does not export an async initializer (expected __osbtk_async_init or init)`
+          );
+        }
+        await init.call(module);
+        loaded = module as typeof Wasm;
+        scope.__osbtk_wasm = module as typeof Wasm;
+        return;
+      } catch (error) {
+        throw new Error(
+          `Failed to initialize the osbTK WASM runtime from ${candidate}: ${describeError(error)}`,
+          { cause: error }
+        );
+      }
+    }
+    throw new Error(loadFailureMessage(candidates, errors, true), {
+      cause: errors[errors.length - 1],
+    });
+  })().finally(() => {
+    loadingAsync = undefined;
+  });
+  return loadingAsync;
 }
 
 function wasm(): typeof Wasm {
