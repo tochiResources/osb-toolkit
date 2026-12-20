@@ -24,6 +24,8 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
 
     out.push_str("[General]\n");
     let _ = writeln!(out, "AudioFilename: {}", beatmap.audio_filename);
+    let _ = writeln!(out, "AudioLeadIn: {}", number(beatmap.audio_lead_in));
+    let _ = writeln!(out, "PreviewTime: {}", number(beatmap.preview_time));
     let _ = writeln!(out, "Mode: {}", beatmap.mode);
     let _ = writeln!(out, "StackLeniency: {}", number(beatmap.stack_leniency));
     out.push('\n');
@@ -32,10 +34,25 @@ pub fn export_osu(beatmap: &Beatmap) -> String {
     if beatmap.id != 0 {
         let _ = writeln!(out, "BeatmapID:{}", beatmap.id);
     }
+    if beatmap.beatmap_set_id != 0 {
+        let _ = writeln!(out, "BeatmapSetID:{}", beatmap.beatmap_set_id);
+    }
     let _ = writeln!(out, "Title:{}", beatmap.title);
+    if !beatmap.title_unicode.is_empty() {
+        let _ = writeln!(out, "TitleUnicode:{}", beatmap.title_unicode);
+    }
     let _ = writeln!(out, "Artist:{}", beatmap.artist);
+    if !beatmap.artist_unicode.is_empty() {
+        let _ = writeln!(out, "ArtistUnicode:{}", beatmap.artist_unicode);
+    }
     let _ = writeln!(out, "Creator:{}", beatmap.creator);
     let _ = writeln!(out, "Version:{}", beatmap.version);
+    if !beatmap.source.is_empty() {
+        let _ = writeln!(out, "Source:{}", beatmap.source);
+    }
+    if !beatmap.tags.is_empty() {
+        let _ = writeln!(out, "Tags:{}", beatmap.tags);
+    }
     out.push('\n');
 
     if !beatmap.bookmarks.is_empty() {
@@ -173,7 +190,7 @@ fn hit_object_line(object: &HitObject) -> String {
         HitObjectKind::Slider(path) => {
             let definition = slider_definition(path);
             format!(
-                "{x},{y},{time},{},{additions},{},{},{},{sample}",
+                "{x},{y},{time},{},{additions},{},{},{},,,{sample}",
                 { 2 | new_combo },
                 definition,
                 object.repeats.max(1),

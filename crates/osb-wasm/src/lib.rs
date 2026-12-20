@@ -49,7 +49,7 @@ impl Runtime {
 #[wasm_bindgen]
 pub struct StoryboardVideo {
     frames: osb_media::StoryboardFrames,
-    request: osb_media::StoryboardVideoRequest,
+    request: osb_api::media::StoryboardVideoRequest,
 }
 
 #[wasm_bindgen]
@@ -58,7 +58,7 @@ impl StoryboardVideo {
     /// through the installed IO host.
     #[wasm_bindgen(constructor)]
     pub fn new(request_json: &str) -> Result<StoryboardVideo, JsError> {
-        let request: osb_media::StoryboardVideoRequest =
+        let request: osb_api::media::StoryboardVideoRequest =
             serde_json::from_str(request_json).map_err(|error| JsError::new(&error.to_string()))?;
         let _filesystem = osb_core::io::with_filesystem(osb_core::io::FilesystemContext::Memory);
         let frames =

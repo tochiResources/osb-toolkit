@@ -36,11 +36,21 @@ pub struct Beatmap {
     pub format_version: u32,
     /// The beatmap id from `[Metadata]` (`BeatmapID`).
     pub id: i64,
+    /// The beatmap set id from `[Metadata]` (`BeatmapSetID`).
+    pub beatmap_set_id: i64,
     pub audio_filename: String,
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    pub audio_lead_in: f64,
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    pub preview_time: f64,
     pub title: String,
+    pub title_unicode: String,
     pub artist: String,
+    pub artist_unicode: String,
     pub creator: String,
     pub version: String,
+    pub source: String,
+    pub tags: String,
     pub mode: u32,
     pub approach_rate: f64,
     pub circle_size: f64,
@@ -71,6 +81,7 @@ impl Beatmap {
             slider_multiplier: 1.4,
             slider_tick_rate: 1.0,
             stack_leniency: 0.7,
+            preview_time: -1.0,
             ..Default::default()
         }
     }

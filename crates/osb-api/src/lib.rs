@@ -23,6 +23,7 @@ pub mod mask;
 pub mod math;
 pub mod math_ops;
 pub mod media;
+pub mod media_options;
 pub mod model;
 pub mod object3d;
 pub mod optimize;
@@ -84,9 +85,11 @@ pub use mapset::{
 pub use math::{Box2, Color4, Matrix4, Quaternion, Vector2, Vector3, Vector4};
 pub use math_ops::*;
 pub use media::{
-    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools, StoryboardVideoRequest,
+    EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameImageFormat, FrameResult,
+    MediaInfo, MediaInfoRequest, MediaSetToolsRequest, MediaTools, ResolvedMediaTools,
+    StoryboardVideoRequest,
 };
+pub use media_options::{GameplayElementToggles, GameplayOptions};
 pub use model::{
     AnimationInfo, AnimationMeta, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo,
     SamplesResult, SpriteInfo, SpriteState, SpritesResult,

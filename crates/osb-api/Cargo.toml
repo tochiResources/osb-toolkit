@@ -16,7 +16,6 @@ path = "src/bin/openapi.rs"
 
 [dependencies]
 osb-image = { version = "0.16.2", path = "../osb-image" }
-osb-media = { version = "0.16.2", path = "../osb-media" }
 osb-runtime = { version = "0.16.2", path = "../osb-runtime" }
 osb-project = { version = "0.16.2", path = "../osb-project" }
 osb-scriptgen = { version = "0.16.2", path = "../osb-scriptgen" }

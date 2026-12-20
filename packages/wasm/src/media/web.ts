@@ -60,7 +60,9 @@ function quality(
 export async function encodeVideo(
   frames: StoryboardVideoFrames,
   settings: WebVideoSettings,
-  audio: Uint8Array | undefined
+  audio: Uint8Array | undefined,
+  thumbnail?: Uint8Array,
+  hitsounds?: Uint8Array
 ): Promise<{ bytes: Uint8Array; info: MediaInfo }> {
   requireWebCodecs();
   const mb = await mediabunny();
@@ -78,11 +80,60 @@ export async function encodeVideo(
     quality: quality(mb, settings.videoBitrate, settings.quantizer),
   });
   output.addVideoTrack(video, { frameRate: frames.fps });
+  const metadata = settings.metadata;
+  const tags: Mediabunny.MetadataTags = {};
+  if (metadata) {
+    const title = metadata.title || metadata.titleUnicode;
+    const artist = metadata.artist || metadata.artistUnicode;
+    if (title) tags.title = title;
+    if (artist) tags.artist = artist;
+    if (artist) tags.albumArtist = artist;
+    if (metadata.creator || metadata.version) {
+      tags.comment = [metadata.creator, metadata.version && `(${metadata.version})`]
+        .filter(Boolean)
+        .join(' ');
+    }
+    if (metadata.source) tags.description = metadata.source;
+    tags.raw = {
+      ...(metadata.creator ? { creator: metadata.creator } : {}),
+      ...(metadata.version ? { version: metadata.version } : {}),
+      ...(metadata.source ? { source: metadata.source } : {}),
+      ...(metadata.tags ? { tags: metadata.tags } : {}),
+      ...(metadata.titleUnicode ? { title_unicode: metadata.titleUnicode } : {}),
+      ...(metadata.artistUnicode ? { artist_unicode: metadata.artistUnicode } : {}),
+      ...(metadata.beatmapId ? { beatmap_id: String(metadata.beatmapId) } : {}),
+      ...(metadata.beatmapSetId ? { beatmap_set_id: String(metadata.beatmapSetId) } : {}),
+    };
+  }
+  if (thumbnail && thumbnail.length > 0) {
+    tags.images = [
+      {
+        data: thumbnail,
+        mimeType: settings.thumbnailMimeType ?? 'image/png',
+        kind: 'coverFront',
+      },
+    ];
+  }
+  if (Object.keys(tags).length > 0) output.setMetadataTags(tags);
 
   let input: Mediabunny.Input | undefined;
   let audioTrack: Mediabunny.InputAudioTrack | null = null;
   let audioSource: Mediabunny.AudioSampleSource | undefined;
-  if (audio) {
+  let audioBufferSource: Mediabunny.AudioBufferSource | undefined;
+  let mixedBuffer: AudioBuffer | undefined;
+  const hasHitsounds = Boolean(hitsounds && hitsounds.length > 0);
+  const frameDuration = 1 / frames.fps;
+  const end = frames.frameCount * frameDuration;
+  if (hasHitsounds) {
+    mixedBuffer = await mixSoundtrack(settings, end, audio, hitsounds);
+    if (mixedBuffer) {
+      audioBufferSource = new mb.AudioBufferSource({
+        codec: settings.audioCodec as Mediabunny.AudioCodec,
+        quality: quality(mb, settings.audioBitrate, undefined),
+      });
+      output.addAudioTrack(audioBufferSource);
+    }
+  } else if (audio) {
     input = new mb.Input({ source: new mb.BufferSource(audio), formats: mb.ALL_FORMATS });
     audioTrack = await input.getPrimaryAudioTrack();
     if (!audioTrack) throw new Error(`The audio file has no audio track: ${settings.audioPath}`);
@@ -92,10 +143,9 @@ export async function encodeVideo(
     });
     output.addAudioTrack(audioSource);
   }
+  const hasAudioTrack = Boolean(audioBufferSource || audioTrack);
 
   await output.start();
-  const frameDuration = 1 / frames.fps;
-  const end = frames.frameCount * frameDuration;
 
   const encodeFrames = async (): Promise<void> => {
     for (let index = 0; index < frames.frameCount; index++) {
@@ -115,17 +165,28 @@ export async function encodeVideo(
     video.close();
   };
 
-  // The audio from `start`, shifted to begin at 0 and cut where the video ends
-  // (ffmpeg's `-shortest`).
+  // The audio starting at `audioStart` (negative delays it for pre-roll),
+  // shifted to video time zero and cut where the video ends (ffmpeg's
+  // `-shortest`).
   const encodeAudio = async (): Promise<void> => {
+    if (audioBufferSource) {
+      if (mixedBuffer) await audioBufferSource.add(mixedBuffer);
+      audioBufferSource.close();
+      return;
+    }
     if (!audioTrack || !audioSource) return;
+    const audioStart = settings.audioStart ?? settings.start;
+    const from = Math.max(0, audioStart);
+    const until = audioStart + end;
     const sink = new mb.AudioSampleSink(audioTrack);
-    for await (const sample of sink.samples(settings.start, settings.start + end)) {
-      try {
-        sample.setTimestamp(sample.timestamp - settings.start);
-        if (sample.timestamp >= 0 && sample.timestamp < end) await audioSource.add(sample);
-      } finally {
-        sample.close();
+    if (until > from) {
+      for await (const sample of sink.samples(from, until)) {
+        try {
+          sample.setTimestamp(sample.timestamp - audioStart);
+          if (sample.timestamp >= 0 && sample.timestamp < end) await audioSource.add(sample);
+        } finally {
+          sample.close();
+        }
       }
     }
     audioSource.close();
@@ -152,9 +213,53 @@ export async function encodeVideo(
       height: frames.height,
       format: settings.container,
       videoCodec: settings.videoCodec,
-      ...(audioTrack ? { audioCodec: settings.audioCodec } : {}),
+      ...(hasAudioTrack ? { audioCodec: settings.audioCodec } : {}),
     },
   };
+}
+
+/** Mixes the soundtrack (trimmed/delayed by `audioStart`) with hitsounds. */
+async function mixSoundtrack(
+  settings: WebVideoSettings,
+  duration: number,
+  audio: Uint8Array | undefined,
+  hitsounds: Uint8Array | undefined
+): Promise<AudioBuffer | undefined> {
+  const Offline = globalThis.OfflineAudioContext;
+  if (typeof Offline !== 'function') {
+    throw new Error('Mixing hitsounds in the browser needs the Web Audio API (OfflineAudioContext).');
+  }
+  const sampleRate = 44_100;
+  const context = new Offline(2, Math.max(1, Math.ceil(duration * sampleRate)), sampleRate);
+  const decode = async (bytes: Uint8Array): Promise<AudioBuffer> => {
+    const copy = new Uint8Array(bytes);
+    return await context.decodeAudioData(copy.buffer);
+  };
+  let mixed = false;
+  if (audio) {
+    const buffer = await decode(audio);
+    const audioStart = settings.audioStart ?? settings.start;
+    const delay = Math.max(0, -audioStart);
+    const offset = Math.max(0, audioStart);
+    const remaining = Math.max(0, duration - delay);
+    if (remaining > 0 && offset < buffer.duration) {
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.start(delay, offset, Math.min(remaining, buffer.duration - offset));
+      mixed = true;
+    }
+  }
+  if (hitsounds && hitsounds.length > 0) {
+    const buffer = await decode(hitsounds);
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.connect(context.destination);
+    source.start(0);
+    mixed = true;
+  }
+  if (!mixed) return undefined;
+  return await context.startRendering();
 }
 
 /** Reads a media file's container, size, duration and codecs (`Media.info`). */

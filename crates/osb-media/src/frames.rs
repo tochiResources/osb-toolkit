@@ -1,0 +1,132 @@
+//! Animated GIF and PNG/JPEG frame-sequence export for storyboards.
+
+use std::io::Cursor;
+use std::path::Path;
+
+use image::codecs::gif::{GifEncoder, Repeat};
+use image::codecs::jpeg::JpegEncoder;
+use image::codecs::png::PngEncoder;
+use image::{Delay, Frame, ImageEncoder, RgbaImage};
+
+use osb_api::media::{FrameImageFormat, FrameResult, MediaInfo, StoryboardVideoRequest};
+
+use crate::video::StoryboardFrames;
+
+/// Renders the storyboard to an animated GIF file and returns its metadata.
+pub fn export_storyboard_gif(request: &StoryboardVideoRequest) -> Result<MediaInfo, String> {
+    let frames = StoryboardFrames::new_without_media(request)?;
+    if let Some(parent) = Path::new(&request.output).parent() {
+        if !parent.as_os_str().is_empty() {
+            osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
+        }
+    }
+    let width = frames.width();
+    let height = frames.height();
+    let fps = frames.fps();
+    let count = frames.frame_count();
+    let mut bytes = Vec::new();
+    {
+        let mut encoder = GifEncoder::new(&mut bytes);
+        encoder
+            .set_repeat(Repeat::Infinite)
+            .map_err(|error| format!("gif: {error}"))?;
+        let delay_ms = (1000.0 / fps).max(1.0).round() as u32;
+        for index in 0..count {
+            let pixels = frames.render(index);
+            let Some(image) = RgbaImage::from_raw(width, height, pixels) else {
+                return Err("gif: rendered frame has the wrong size".to_string());
+            };
+            let frame = Frame::from_parts(image, 0, 0, Delay::from_numer_denom_ms(delay_ms, 1));
+            encoder
+                .encode_frame(frame)
+                .map_err(|error| format!("gif: {error}"))?;
+        }
+    }
+    osb_core::io::write(&request.output, &bytes).map_err(|error| error.to_string())?;
+    Ok(MediaInfo {
+        duration: count as f64 / fps,
+        width,
+        height,
+        format: "gif".to_string(),
+        video_codec: Some("gif".to_string()),
+        audio_codec: None,
+    })
+}
+
+/// Renders the storyboard to a sequence of PNG or JPEG files.
+pub fn export_storyboard_frames(request: &StoryboardVideoRequest) -> Result<FrameResult, String> {
+    let frames = StoryboardFrames::new_without_media(request)?;
+    let format = request.format.unwrap_or(FrameImageFormat::Png);
+    let extension = format.extension();
+    let directory = request
+        .output_dir
+        .as_deref()
+        .map(str::trim)
+        .filter(|directory| !directory.is_empty())
+        .unwrap_or(&request.output)
+        .trim();
+    let directory = if directory.is_empty() { "." } else { directory };
+    osb_core::io::create_dir_all(directory).map_err(|error| error.to_string())?;
+    let width = frames.width();
+    let height = frames.height();
+    let quality = request.jpeg_quality.unwrap_or(90).clamp(1, 100) as u8;
+    let count = frames.frame_count();
+    for index in 0..count {
+        let pixels = frames.render(index);
+        let bytes = encode_frame(&pixels, width, height, format, quality)?;
+        let path = Path::new(directory).join(format!("frame_{index:04}.{extension}"));
+        osb_core::io::write(&path, &bytes).map_err(|error| error.to_string())?;
+    }
+    Ok(FrameResult {
+        count: count.min(u32::MAX as u64) as u32,
+        output_dir: directory.to_string(),
+        pattern: format!("frame_%04d.{extension}"),
+    })
+}
+
+fn encode_frame(
+    pixels: &[u8],
+    width: u32,
+    height: u32,
+    format: FrameImageFormat,
+    quality: u8,
+) -> Result<Vec<u8>, String> {
+    let Some(image) = RgbaImage::from_raw(width, height, pixels.to_vec()) else {
+        return Err("frame has the wrong size".to_string());
+    };
+    let mut bytes = Vec::new();
+    match format {
+        FrameImageFormat::Png => {
+            PngEncoder::new(&mut bytes)
+                .write_image(
+                    image.as_raw(),
+                    width,
+                    height,
+                    image::ExtendedColorType::Rgba8,
+                )
+                .map_err(|error| format!("png: {error}"))?;
+        }
+        FrameImageFormat::Jpeg => {
+            // JPEG has no alpha: composite onto black.
+            let background = image::RgbImage::from_fn(width, height, |x, y| {
+                let [r, g, b, a] = image.get_pixel(x, y).0;
+                let alpha = a as f32 / 255.0;
+                image::Rgb([
+                    (r as f32 * alpha) as u8,
+                    (g as f32 * alpha) as u8,
+                    (b as f32 * alpha) as u8,
+                ])
+            });
+            let mut encoder = JpegEncoder::new_with_quality(Cursor::new(&mut bytes), quality);
+            encoder
+                .encode(
+                    background.as_raw(),
+                    width,
+                    height,
+                    image::ExtendedColorType::Rgb8,
+                )
+                .map_err(|error| format!("jpeg: {error}"))?;
+        }
+    }
+    Ok(bytes)
+}

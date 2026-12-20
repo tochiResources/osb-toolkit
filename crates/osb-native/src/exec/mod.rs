@@ -496,6 +496,8 @@ pub fn exec(request: &str) -> String {
         "Media.encodeVideo" => encode_video_op(&value),
         "Media.extractAudio" => extract_audio_op(&value),
         "Media.exportStoryboardVideo" => export_storyboard_op(&value),
+        "Media.exportStoryboardGIF" => export_storyboard_gif_op(&value),
+        "Media.exportStoryboardFrames" => export_storyboard_frames_op(&value),
         "Media.tools" => media_tools_op(),
         "Media.findTools" => media_find_tools_op(),
         "Media.setTools" => media_set_tools_op(&value),

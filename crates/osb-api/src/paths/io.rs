@@ -233,12 +233,36 @@ pub(crate) fn extract_audio() {}
     path = "/bridge/Media.exportStoryboardVideo",
     tag = "Media",
     operation_id = "Media.exportStoryboardVideo",
-    description = "Render storyboard text into a video file and return its media metadata. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
+    description = "Render storyboard text (and an optional beatmap model's hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output's extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).",
     request_body = StoryboardVideoRequest,
     responses((status = 200, description = "The exported video's metadata", body = MediaInfo))
 )]
 #[allow(dead_code)]
 pub(crate) fn export_storyboard() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.exportStoryboardGIF",
+    tag = "Media",
+    operation_id = "Media.exportStoryboardGIF",
+    description = "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.",
+    request_body = StoryboardVideoRequest,
+    responses((status = 200, description = "The exported GIF's metadata", body = MediaInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_storyboard_gif() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Media.exportStoryboardFrames",
+    tag = "Media",
+    operation_id = "Media.exportStoryboardFrames",
+    description = "Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.",
+    request_body = StoryboardVideoRequest,
+    responses((status = 200, description = "The exported frame count, directory and filename pattern", body = FrameResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn export_storyboard_frames() {}
 
 #[utoipa::path(
     post,

@@ -12,35 +12,10 @@
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
-use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
+pub use osb_api::media::{MediaTools, ResolvedMediaTools};
 
 /// Where FFmpeg can be downloaded.
 pub const FFMPEG_DOWNLOAD: &str = "https://ffmpeg.org/download.html";
-
-/// The `ffmpeg`/`ffprobe` executables media operations use.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct MediaTools {
-    /// The `ffmpeg` executable; unset, `ffmpeg` on `PATH`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ffmpeg: Option<String>,
-    /// The `ffprobe` executable; unset, the one next to `ffmpeg`, then `ffprobe` on `PATH`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ffprobe: Option<String>,
-}
-
-/// The executables media operations would run now, as found.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ResolvedMediaTools {
-    /// The `ffmpeg` executable found; unset when there is none.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ffmpeg: Option<String>,
-    /// The `ffprobe` executable found; unset when there is none.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ffprobe: Option<String>,
-}
 
 static TOOLS: Mutex<MediaTools> = Mutex::new(MediaTools {
     ffmpeg: None,

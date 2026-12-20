@@ -79,6 +79,7 @@ licenses, osbTK uses it under the MIT option where there is one.
 | [`libm`](https://crates.io/crates/libm)                                               | 0.2.16  | MIT                                 |
 | [`libsqlite3-sys`](https://crates.io/crates/libsqlite3-sys)                           | 0.41.0  | MIT                                 |
 | [`log`](https://crates.io/crates/log)                                                 | 0.4.34  | MIT OR Apache-2.0                   |
+| [`lzma-rs`](https://crates.io/crates/lzma-rs)                                         | 0.3.0   | MIT                                 |
 | [`memchr`](https://crates.io/crates/memchr)                                           | 2.8.3   | Unlicense OR MIT                    |
 | [`miniz_oxide`](https://crates.io/crates/miniz_oxide)                                 | 0.8.9   | MIT OR Zlib OR Apache-2.0           |
 | [`moxcms`](https://crates.io/crates/moxcms)                                           | 0.8.1   | BSD-3-Clause OR Apache-2.0          |

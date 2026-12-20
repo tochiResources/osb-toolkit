@@ -40,6 +40,16 @@ public:
         return call("Media.exportStoryboardVideo", request_json);
     }
 
+    /// Renders a storyboard to an animated GIF (the request JSON minus `op`).
+    Json export_storyboard_gif(const std::string& request_json) const {
+        return call("Media.exportStoryboardGIF", request_json);
+    }
+
+    /// Renders storyboard frames as PNG/JPEG images (the request JSON minus `op`).
+    Json export_storyboard_frames(const std::string& request_json) const {
+        return call("Media.exportStoryboardFrames", request_json);
+    }
+
 private:
     const Library* library_;
 

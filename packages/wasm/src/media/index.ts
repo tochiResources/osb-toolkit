@@ -15,10 +15,13 @@ import type {
 import { encodeVideo, probe } from './web.js';
 
 export type {
+  GameplayElementTogglesRequest,
+  GameplayOptionsRequest,
   MediaInfo,
   MediaInfoRequest,
   StoryboardVideoExportRequest,
   StoryboardVideoFrames,
+  WebVideoMetadata,
   WebVideoSettings,
 } from './types.js';
 
@@ -38,7 +41,13 @@ async function exportInBrowser(request: StoryboardVideoExportRequest): Promise<M
     const settings = JSON.parse(frames.webSettings()) as WebVideoSettings;
     const host = mediaHost();
     const audio = settings.audioPath ? host.read(settings.audioPath) : undefined;
-    const { bytes, info } = await encodeVideo(frames, settings, audio);
+    const thumbnail = settings.thumbnailPath
+      ? host.read(settings.thumbnailPath)
+      : undefined;
+    const hitsounds = settings.hitsoundPath
+      ? host.read(settings.hitsoundPath)
+      : undefined;
+    const { bytes, info } = await encodeVideo(frames, settings, audio, thumbnail, hitsounds);
     host.write(settings.output, bytes);
     return info;
   } finally {

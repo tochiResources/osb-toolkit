@@ -82,7 +82,12 @@ pub fn render(
                     if sprite.exclude {
                         continue;
                     }
-                    let Some(texture) = textures.get(&sprite.texture_path) else {
+                    let animation_path = sprite.animation_texture_path_at(options.time);
+                    let texture = animation_path
+                        .as_deref()
+                        .and_then(|path| textures.get(path))
+                        .or_else(|| textures.get(&sprite.texture_path));
+                    let Some(texture) = texture else {
                         continue;
                     };
                     draw_sprite(

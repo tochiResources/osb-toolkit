@@ -10,6 +10,47 @@ export interface MediaInfo {
   audioCodec?: string;
 }
 
+/** Beatmap metadata embedded into an exported video. */
+export interface WebVideoMetadata {
+  title?: string;
+  titleUnicode?: string;
+  artist?: string;
+  artistUnicode?: string;
+  creator?: string;
+  version?: string;
+  source?: string;
+  tags?: string;
+  beatmapId?: number;
+  beatmapSetId?: number;
+}
+
+/** Per-element gameplay visibility toggles. */
+export interface GameplayElementTogglesRequest {
+  hitcircle?: boolean;
+  hitcircleOverlay?: boolean;
+  comboNumbers?: boolean;
+  approachCircle?: boolean;
+  sliderBody?: boolean;
+  sliderBall?: boolean;
+  sliderTicks?: boolean;
+  sliderReverseArrow?: boolean;
+  sliderFollowCircle?: boolean;
+  spinnerBackground?: boolean;
+  spinnerCircle?: boolean;
+  spinnerMetre?: boolean;
+  cursor?: boolean;
+  cursorTrail?: boolean;
+}
+
+/** Gameplay rendering options accepted by `Media.exportStoryboardVideo`. */
+export interface GameplayOptionsRequest extends GameplayElementTogglesRequest {
+  layer?: string | null;
+  scale?: number | null;
+  audioOffset?: number | null;
+  storyboardDim?: number | null;
+  elements?: GameplayElementTogglesRequest | null;
+}
+
 /**
  * A storyboard prepared for export by the native library (`StoryboardVideo` in
  * `osb_wasm.js`): it renders one frame at a time as RGBA bytes.
@@ -43,8 +84,15 @@ export interface WebVideoSettings {
   /** The `crf` value, as the encoder's quantizer. */
   quantizer?: number;
   audioPath?: string;
-  /** Seconds into the storyboard (and audio) the video starts at. */
+  /** Seconds into the shifted storyboard (and audio) the video starts at. */
   start: number;
+  /** Audio-file time in seconds mapping to video time zero (negative = delay). */
+  audioStart?: number;
+  metadata?: WebVideoMetadata;
+  thumbnailPath?: string;
+  thumbnailMimeType?: string;
+  /** A temporary WAV of the beatmap hitsounds aligned to the video. */
+  hitsoundPath?: string;
 }
 
 /** A `Media.info` request (the JS SDK's generated request body). */
@@ -59,6 +107,19 @@ export interface StoryboardVideoExportRequest {
   resourceDir: string;
   output: string;
   audioPath?: string | null;
+  beatmap?: unknown;
+  hitobjects?: boolean | null;
+  skinPath?: string | null;
+  replayPath?: string | null;
+  hitsounds?: boolean | null;
+  skinHitsounds?: boolean | null;
+  mapsetPath?: string | null;
+  storyboardDim?: number | null;
+  gameplay?: GameplayOptionsRequest | null;
+  thumbnailPath?: string | null;
+  thumbnailTime?: number | null;
+  embedThumbnail?: boolean | null;
+  embedMetadata?: boolean | null;
   width: number;
   height: number;
   resolutionX?: number | null;

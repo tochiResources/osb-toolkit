@@ -504,6 +504,20 @@ impl Client {
         call(value)
     }
 
+    /// Renders a storyboard to an animated GIF.
+    pub fn export_storyboard_gif(request: StoryboardVideoRequest) -> Result<MediaInfo, Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("Media.exportStoryboardGIF");
+        call(value)
+    }
+
+    /// Renders storyboard frames as PNG/JPEG images.
+    pub fn export_storyboard_frames(request: StoryboardVideoRequest) -> Result<FrameResult, Error> {
+        let mut value = serde_json::to_value(request)?;
+        value["op"] = json!("Media.exportStoryboardFrames");
+        call(value)
+    }
+
     /// Extracts the audio track of a media file.
     pub fn extract_audio(input: &str, output: &str) -> Result<(), Error> {
         let _ = call::<serde_json::Value>(

@@ -209,16 +209,37 @@ pub struct Beatmap {
     pub format_version: u32,
     /// The beatmap id from `[Metadata]`.
     pub id: i64,
+    /// The beatmap set id from `[Metadata]`.
+    #[serde(default)]
+    pub beatmap_set_id: i64,
     /// The audio filename referenced by the map.
     pub audio_filename: String,
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    #[serde(default)]
+    pub audio_lead_in: f64,
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    #[serde(default = "default_preview_time")]
+    pub preview_time: f64,
     /// The map title.
     pub title: String,
+    /// The map title in its original script.
+    #[serde(default)]
+    pub title_unicode: String,
     /// The map artist.
     pub artist: String,
+    /// The map artist in its original script.
+    #[serde(default)]
+    pub artist_unicode: String,
     /// The map creator.
     pub creator: String,
     /// The difficulty name.
     pub version: String,
+    /// The map's source.
+    #[serde(default)]
+    pub source: String,
+    /// The map's tags.
+    #[serde(default)]
+    pub tags: String,
     /// The ruleset mode (`0` = osu!standard, `1` = taiko, `2` = catch, `3` = mania).
     pub mode: u32,
     /// Approach rate.
@@ -249,16 +270,27 @@ pub struct Beatmap {
     pub hit_objects: Vec<HitObject>,
 }
 
+pub(crate) fn default_preview_time() -> f64 {
+    -1.0
+}
+
 impl From<&RuntimeBeatmap> for Beatmap {
     fn from(beatmap: &RuntimeBeatmap) -> Self {
         Beatmap {
             format_version: beatmap.format_version,
             id: beatmap.id,
+            beatmap_set_id: beatmap.beatmap_set_id,
             audio_filename: beatmap.audio_filename.clone(),
+            audio_lead_in: beatmap.audio_lead_in,
+            preview_time: beatmap.preview_time,
             title: beatmap.title.clone(),
+            title_unicode: beatmap.title_unicode.clone(),
             artist: beatmap.artist.clone(),
+            artist_unicode: beatmap.artist_unicode.clone(),
             creator: beatmap.creator.clone(),
             version: beatmap.version.clone(),
+            source: beatmap.source.clone(),
+            tags: beatmap.tags.clone(),
             mode: beatmap.mode,
             approach_rate: beatmap.approach_rate,
             circle_size: beatmap.circle_size,
@@ -294,11 +326,18 @@ impl Beatmap {
         RuntimeBeatmap {
             format_version: self.format_version,
             id: self.id,
+            beatmap_set_id: self.beatmap_set_id,
             audio_filename: self.audio_filename.clone(),
+            audio_lead_in: self.audio_lead_in,
+            preview_time: self.preview_time,
             title: self.title.clone(),
+            title_unicode: self.title_unicode.clone(),
             artist: self.artist.clone(),
+            artist_unicode: self.artist_unicode.clone(),
             creator: self.creator.clone(),
             version: self.version.clone(),
+            source: self.source.clone(),
+            tags: self.tags.clone(),
             mode: self.mode,
             approach_rate: self.approach_rate,
             circle_size: self.circle_size,

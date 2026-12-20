@@ -6,7 +6,7 @@ use osb_runtime::mapset::HitObjectKind as RuntimeHitObjectKind;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-pub use osb_media::{AudioCodec, PixelFormat, VideoCodec, VideoPreset};
+pub use crate::media::{AudioCodec, FrameImageFormat, PixelFormat, VideoCodec, VideoPreset};
 pub use osb_runtime::animations::{CubicBezierEasing, OsbEasing};
 pub use osb_runtime::storyboarding::{OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 

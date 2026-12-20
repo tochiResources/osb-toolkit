@@ -1,277 +1,464 @@
 //! Storyboard-to-video export.
 //!
-//! Renders an `.osb` storyboard frame-by-frame with the runtime compositor and
-//! pipes raw RGBA frames into `ffmpeg`, optionally muxing an audio track.
+//! Renders an `.osb` storyboard (plus optional osu! hit objects, skin and
+//! replay cursor) frame-by-frame with the runtime compositor and pipes raw RGBA
+//! frames into `ffmpeg`, optionally muxing an audio track and embedding the
+//! beatmap metadata and thumbnail.
 
 use std::collections::BTreeSet;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use serde::{Deserialize, Serialize};
-
+use osb_api::media::{MediaInfo, MediaInfoRequest, StoryboardVideoRequest};
+use osb_gameplay::hitobjects::{append_gameplay, append_replay_sprites};
+use osb_gameplay::hitsounds::collect_hitsounds;
+use osb_gameplay::replay::parse_replay_with_offset;
+use osb_gameplay::skin::Skin;
+use osb_gameplay::types::hitsounds::HitsoundOptions;
+use osb_gameplay::types::options::{ElementToggles, GameplayOptions as CoreGameplayOptions};
+use osb_gameplay::types::replay::Replay;
 use osb_runtime::assets::{Texture, TextureStore};
+use osb_runtime::mapset::Beatmap as RuntimeBeatmap;
 use osb_runtime::math::Vec2;
 use osb_runtime::render::{render, RenderOptions};
-use osb_runtime::storyboarding::{import_osb, Storyboard};
+use osb_runtime::storyboarding::{import_osb, OsbLayer, Storyboard};
 
-use crate::types::{AudioCodec, MediaInfo, MediaInfoRequest, StoryboardVideoRequest, VideoCodec};
+use crate::hitsounds::render_track as render_hitsound_track;
+use crate::thumbnail::prepare as prepare_thumbnail;
+use crate::types::VideoMetadata;
 
 /// A storyboard ready to render frame by frame for a video export. Natively
 /// the frames are piped into `ffmpeg`; in WASM the JavaScript host encodes them.
 pub struct StoryboardFrames {
-    storyboard: Storyboard,
-    textures: TextureStore,
-    resolution: Vec2,
-    width: u32,
-    height: u32,
-    fps: f64,
-    start: f64,
-    count: u64,
+    pub(crate) storyboard: Storyboard,
+    pub(crate) textures: TextureStore,
+    pub(crate) resolution: Vec2,
+    pub(crate) width: u32,
+    pub(crate) height: u32,
+    pub(crate) fps: f64,
+    /// Local start time in seconds in the shifted storyboard timeline.
+    pub(crate) start: f64,
+    pub(crate) count: u64,
+    /// Beatmap/audio timeline time in seconds that maps to video time zero.
+    pub(crate) audio_start: f64,
+    pub(crate) audio_path: Option<String>,
+    pub(crate) metadata: Option<VideoMetadata>,
+    pub(crate) thumbnail_path: Option<String>,
+    pub(crate) thumbnail_mime_type: Option<String>,
+    pub(crate) thumbnail_temp: Option<PathBuf>,
+    pub(crate) hitsound_path: Option<String>,
+    pub(crate) hitsound_temp: Option<PathBuf>,
+}
+
+impl Drop for StoryboardFrames {
+    fn drop(&mut self) {
+        if let Some(temp) = self.thumbnail_temp.take() {
+            let _ = osb_core::io::remove_file(temp);
+        }
+        if let Some(temp) = self.hitsound_temp.take() {
+            let _ = osb_core::io::remove_file(temp);
+        }
+    }
 }
 
 impl StoryboardFrames {
-    /// Parses the storyboard and loads its textures (through `osb_core::io`).
+    /// Parses the storyboard, loads its textures and builds the beatmap
+    /// gameplay/sprites through `osb_core::io`.
     pub fn new(request: &StoryboardVideoRequest) -> Result<Self, String> {
-        let mut storyboard = Storyboard::new();
-        import_osb(&mut storyboard, &request.text);
-        let textures = load_textures(&storyboard, &request.resource_dir);
+        Self::build(request, true)
+    }
+
+    /// Same as [`Self::new`], without preparing metadata/thumbnail media for a
+    /// still image or frame-sequence export.
+    pub(crate) fn new_without_media(request: &StoryboardVideoRequest) -> Result<Self, String> {
+        Self::build(request, false)
+    }
+
+    fn build(request: &StoryboardVideoRequest, prepare_media: bool) -> Result<Self, String> {
         let fps = request.fps.unwrap_or(60.0);
         if !(fps.is_finite() && fps > 0.0) {
             return Err(format!("fps must be above 0, got {fps}"));
         }
-        let range = storyboard_range(&storyboard);
-        let default_start = range
-            .map(|(start, _)| (start / 1000.0).max(0.0))
-            .unwrap_or(0.0);
-        let default_end = range
-            .map(|(_, end)| (end / 1000.0).max(default_start + 1.0 / fps))
-            .unwrap_or(default_start + 1.0 / fps);
-        let start = request.start.unwrap_or(default_start).max(0.0);
-        let end = request
-            .end
-            .map(|end| end.max(start))
-            .unwrap_or_else(|| default_end.max(start + 1.0 / fps));
-        Ok(Self {
-            resolution: Vec2::new(
-                request.resolution_x.unwrap_or(640.0),
-                request.resolution_y.unwrap_or(480.0),
-            ),
-            width: request.width.max(1),
-            height: request.height.max(1),
-            count: (((end - start) * fps).ceil() as u64).max(1),
+        let resolution = Vec2::new(
+            request.resolution_x.unwrap_or(640.0),
+            request.resolution_y.unwrap_or(480.0),
+        );
+        let mut storyboard = Storyboard::new();
+        import_osb(&mut storyboard, &request.text);
+        // Pre-roll is defined by the authored storyboard, not by gameplay
+        // sprites (e.g. an approach circle whose fade starts before the song).
+        let authored_range = storyboard_range(&storyboard);
+        let mut textures = TextureStore::new();
+        let beatmap = request.beatmap.as_ref().map(|model| model.to_runtime());
+        let gameplay_enabled = request.hitobjects.unwrap_or(beatmap.is_some());
+        let hitsounds_enabled = request.hitsounds.unwrap_or(beatmap.is_some());
+        let use_skin_hitsounds = request.skin_hitsounds.unwrap_or(false);
+        let gameplay_options = gameplay_options(request, resolution);
+        let replay = load_replay(request, beatmap.as_ref())?;
+        let has_replay = replay.as_ref().is_some_and(|r| !r.frames.is_empty());
+        let need_skin = (beatmap.is_some()
+            && (gameplay_enabled || has_replay || hitsounds_enabled))
+            || (beatmap.is_none() && has_replay);
+        let mut skin = if need_skin {
+            Some(Skin::load_or_default(request.skin_path.as_deref())?)
+        } else {
+            None
+        };
+        if let Some(beatmap_ref) = beatmap.as_ref() {
+            if let Some(skin) = skin.as_mut() {
+                if gameplay_enabled {
+                    append_gameplay(
+                        &mut storyboard,
+                        &mut textures,
+                        beatmap_ref,
+                        skin,
+                        &gameplay_options,
+                    );
+                }
+                if let Some(replay) = &replay {
+                    append_replay_sprites(
+                        &mut storyboard,
+                        &mut textures,
+                        skin,
+                        &gameplay_options,
+                        replay,
+                    );
+                }
+            }
+        } else if let (Some(replay), Some(skin)) = (&replay, skin.as_mut()) {
+            append_replay_sprites(
+                &mut storyboard,
+                &mut textures,
+                skin,
+                &gameplay_options,
+                replay,
+            );
+        }
+        let texture_dir = resource_dir(request);
+        load_textures(&storyboard, &texture_dir, &mut textures);
+
+        let content_range = storyboard_range(&storyboard);
+        let first_hit_lead_in = beatmap.as_ref().and_then(|map| {
+            map.hit_objects
+                .first()
+                .map(|object| object.start_time - map.audio_lead_in)
+        });
+        let shift_source = [authored_range.map(|(start, _)| start), first_hit_lead_in]
+            .into_iter()
+            .flatten()
+            .fold(f64::INFINITY, f64::min);
+        let shift_ms = if shift_source.is_finite() && shift_source < 0.0 {
+            -shift_source
+        } else {
+            0.0
+        };
+        if shift_ms > 0.0 {
+            storyboard.shift_time(shift_ms);
+        }
+        let shift_seconds = shift_ms / 1000.0;
+        let audio_path = resolve_audio(request, beatmap.as_ref());
+        let has_audio_timeline = beatmap.is_some() || audio_path.is_some();
+        let start_ms = if let Some(start) = request.start {
+            (start * 1000.0 + shift_ms).max(0.0)
+        } else if has_audio_timeline || shift_ms > 0.0 {
+            0.0
+        } else {
+            content_range
+                .map(|(start, _)| start.max(0.0))
+                .unwrap_or(0.0)
+        };
+        let end_ms = if let Some(end) = request.end {
+            end * 1000.0 + shift_ms
+        } else {
+            content_range
+                .map(|(_, end)| end + shift_ms)
+                .unwrap_or(start_ms + 1000.0 / fps)
+        }
+        .max(start_ms + 1000.0 / fps);
+        let audio_start = start_ms / 1000.0 - shift_seconds;
+        let count = (((end_ms - start_ms) / 1000.0 * fps).ceil() as u64).max(1);
+        let metadata = if prepare_media && request.embed_metadata.unwrap_or(beatmap.is_some()) {
+            beatmap.as_ref().map(VideoMetadata::from_beatmap)
+        } else {
+            None
+        };
+        let hitsound_track = if prepare_media && hitsounds_enabled {
+            if let (Some(beatmap_ref), Some(skin_ref)) = (beatmap.as_ref(), skin.as_ref()) {
+                let mix = collect_hitsounds(
+                    beatmap_ref,
+                    skin_ref,
+                    &HitsoundOptions {
+                        mapset_path: request.mapset_path.clone(),
+                        use_skin_hitsounds,
+                        audio_offset: gameplay_options.audio_offset,
+                    },
+                )?;
+                let ffmpeg = request
+                    .ffmpeg_path
+                    .as_deref()
+                    .map(PathBuf::from)
+                    .or_else(|| {
+                        #[cfg(not(target_arch = "wasm32"))]
+                        {
+                            crate::tools::ffmpeg(None).ok()
+                        }
+                        #[cfg(target_arch = "wasm32")]
+                        {
+                            None
+                        }
+                    });
+                render_hitsound_track(
+                    &mix,
+                    shift_ms,
+                    start_ms,
+                    count as f64 / fps,
+                    ffmpeg.as_deref(),
+                )?
+            } else {
+                None
+            }
+        } else {
+            None
+        };
+        let mut frames = StoryboardFrames {
             storyboard,
             textures,
+            resolution,
+            width: request.width.max(1),
+            height: request.height.max(1),
             fps,
-            start,
-        })
+            start: start_ms / 1000.0,
+            count,
+            audio_start,
+            audio_path,
+            metadata,
+            thumbnail_path: None,
+            thumbnail_mime_type: None,
+            thumbnail_temp: None,
+            hitsound_path: hitsound_track.as_ref().map(|track| track.path.clone()),
+            hitsound_temp: hitsound_track.map(|track| track.temp_path),
+        };
+        let want_thumbnail = prepare_media
+            && request
+                .embed_thumbnail
+                .unwrap_or(beatmap.is_some() || request.thumbnail_path.is_some());
+        if want_thumbnail {
+            let start_ms = frames.start * 1000.0;
+            let end_ms = start_ms + frames.count as f64 / frames.fps * 1000.0;
+            let width = frames.width;
+            let height = frames.height;
+            let mut render_at = |time_ms: f64, width: u32, height: u32| -> Vec<u8> {
+                render(
+                    &frames.storyboard,
+                    frames.resolution,
+                    &frames.textures,
+                    RenderOptions::new(width, height, time_ms),
+                )
+            };
+            if let Some(prepared) = prepare_thumbnail(
+                request,
+                beatmap.as_ref(),
+                shift_ms,
+                start_ms,
+                end_ms,
+                &mut render_at,
+                width,
+                height,
+            )? {
+                frames.thumbnail_path = Some(prepared.path);
+                frames.thumbnail_mime_type = Some(prepared.mime_type);
+                frames.thumbnail_temp = prepared.temp_path;
+            }
+        }
+        Ok(frames)
     }
 
-    /// The number of frames in the video.
     pub fn frame_count(&self) -> u64 {
         self.count
     }
 
-    /// Frames per second.
     pub fn fps(&self) -> f64 {
         self.fps
     }
 
-    /// The video's width in pixels.
     pub fn width(&self) -> u32 {
         self.width
     }
 
-    /// The video's height in pixels.
     pub fn height(&self) -> u32 {
         self.height
     }
 
-    /// Seconds into the storyboard the video starts at.
+    /// Seconds into the shifted storyboard the video starts at.
     pub fn start(&self) -> f64 {
         self.start
+    }
+
+    /// The beatmap metadata embedded into the video, when present.
+    pub fn metadata(&self) -> Option<&VideoMetadata> {
+        self.metadata.as_ref()
+    }
+
+    /// The prepared embedded thumbnail path, when present.
+    pub fn thumbnail_path(&self) -> Option<&str> {
+        self.thumbnail_path.as_deref()
     }
 
     /// The `index`th frame as `width * height * 4` RGBA bytes.
     pub fn render(&self, index: u64) -> Vec<u8> {
         let time = (self.start + index as f64 / self.fps) * 1000.0;
-        render(
+        render_at_time(
             &self.storyboard,
-            self.resolution,
             &self.textures,
-            RenderOptions::new(self.width, self.height, time),
+            self.resolution,
+            self.width,
+            self.height,
+            time,
         )
     }
+}
 
-    /// The `ffmpeg` arguments (without the program) that read these frames as
-    /// raw RGBA from stdin and write the request's video.
-    pub fn ffmpeg_args(&self, request: &StoryboardVideoRequest) -> Vec<String> {
-        let container = container(&request.output);
-        let codec = request
-            .codec
-            .unwrap_or(if container.as_deref() == Some("webm") {
-                VideoCodec::LibvpxVp9
-            } else {
-                VideoCodec::Libx264
-            });
-        let mut args: Vec<String> = [
-            "-y",
-            "-v",
-            "error",
-            "-f",
-            "rawvideo",
-            "-pixel_format",
-            "rgba",
-            "-video_size",
-            &format!("{}x{}", self.width, self.height),
-            "-framerate",
-            &format!("{}", self.fps),
-            "-i",
-            "pipe:0",
-        ]
-        .map(str::to_string)
-        .to_vec();
-        let mut push = |values: &[&str]| args.extend(values.iter().map(|value| value.to_string()));
-        if let Some(audio) = &request.audio_path {
-            // The soundtrack from the same moment as the first frame.
-            if self.start > 0.0 {
-                push(&["-ss", &format!("{}", self.start)]);
-            }
-            push(&["-i", audio, "-map", "0:v:0", "-map", "1:a:0"]);
-            // Pad a soundtrack shorter than the storyboard with silence so
-            // `-shortest` ends at the video, not at the end of the beatmap audio.
-            push(&["-af", "apad"]);
-            push(&["-c:a", audio_codec(request, container.as_deref()).ffmpeg()]);
-            if let Some(kbps) = request.audio_bitrate {
-                push(&["-b:a", &format!("{kbps}k")]);
-            }
-        }
-        push(&[
-            "-c:v",
-            codec.as_str(),
-            "-pix_fmt",
-            request
-                .pixel_format
-                .map(crate::types::PixelFormat::as_str)
-                .unwrap_or("yuv420p"),
-        ]);
-        if let Some(crf) = request.crf {
-            push(&["-crf", &crf.to_string()]);
-        }
-        match request.video_bitrate {
-            Some(kbps) => push(&["-b:v", &format!("{kbps}k")]),
-            // libvpx only honours `-crf` as constant quality without a bitrate cap.
-            None if request.crf.is_some()
-                && matches!(codec, VideoCodec::Libvpx | VideoCodec::LibvpxVp9) =>
-            {
-                push(&["-b:v", "0"])
-            }
-            None => {}
-        }
-        if let Some(preset) = request.preset {
-            push(&["-preset", preset.as_str()]);
-        }
-        if request.audio_path.is_some() {
-            push(&["-shortest"]);
-        }
-        push(&[&request.output]);
-        args
-    }
+fn render_at_time(
+    storyboard: &Storyboard,
+    textures: &TextureStore,
+    resolution: Vec2,
+    width: u32,
+    height: u32,
+    time_ms: f64,
+) -> Vec<u8> {
+    render(
+        storyboard,
+        resolution,
+        textures,
+        RenderOptions::new(width, height, time_ms),
+    )
+}
 
-    /// The settings a browser (WebCodecs) encoder needs for the request.
-    pub fn web_settings(
-        &self,
-        request: &StoryboardVideoRequest,
-    ) -> Result<WebVideoSettings, String> {
-        let container = container(&request.output)
-            .filter(|container| ["mp4", "mov", "webm", "mkv"].contains(&container.as_str()))
-            .ok_or_else(|| {
-                format!(
-                    "in the browser a video is written as .mp4, .mov, .webm or .mkv, not {}",
-                    request.output
-                )
-            })?;
-        let codec = request.codec.unwrap_or(if container == "webm" {
-            VideoCodec::LibvpxVp9
-        } else {
-            VideoCodec::Libx264
-        });
-        let video_codec = codec.web().ok_or_else(|| {
-            format!(
-                "the browser cannot encode {}; use H.264, HEVC, VP8, VP9, AV1 or ProRes",
-                codec.as_str()
-            )
-        })?;
-        if container == "webm" && !["vp8", "vp9", "av1"].contains(&video_codec) {
-            return Err(format!(
-                "a .webm video holds VP8, VP9 or AV1, not {}",
-                codec.as_str()
-            ));
-        }
-        Ok(WebVideoSettings {
-            output: request.output.clone(),
-            video_codec: video_codec.to_string(),
-            audio_codec: audio_codec(request, Some(&container)).web().to_string(),
-            container,
-            video_bitrate: request.video_bitrate.map(|kbps| kbps * 1000),
-            audio_bitrate: request.audio_bitrate.map(|kbps| kbps * 1000),
-            quantizer: request.crf,
-            audio_path: request.audio_path.clone(),
-            start: self.start,
-        })
+fn load_replay(
+    request: &StoryboardVideoRequest,
+    beatmap: Option<&RuntimeBeatmap>,
+) -> Result<Option<Replay>, String> {
+    let Some(path) = request
+        .replay_path
+        .as_deref()
+        .map(str::trim)
+        .filter(|path| !path.is_empty())
+    else {
+        return Ok(None);
+    };
+    let bytes = osb_core::io::read(path).map_err(|error| format!("replay: {error}"))?;
+    let offset = beatmap
+        .map(|map| if map.format_version < 5 { 24.0 } else { 0.0 })
+        .unwrap_or(0.0);
+    Ok(Some(parse_replay_with_offset(&bytes, offset)?))
+}
+
+fn gameplay_options(request: &StoryboardVideoRequest, resolution: Vec2) -> CoreGameplayOptions {
+    let wire = request.gameplay.clone().unwrap_or_default();
+    let elements = wire.elements;
+    let toggle = |nested: bool, flat: bool| nested && flat;
+    let toggles = ElementToggles {
+        hitcircle: toggle(elements.hitcircle, wire.hitcircle),
+        hitcircle_overlay: toggle(elements.hitcircle_overlay, wire.hitcircle_overlay),
+        combo_numbers: toggle(elements.combo_numbers, wire.combo_numbers),
+        approach_circle: toggle(elements.approach_circle, wire.approach_circle),
+        slider_body: toggle(elements.slider_body, wire.slider_body),
+        slider_ball: toggle(elements.slider_ball, wire.slider_ball),
+        slider_ticks: toggle(elements.slider_ticks, wire.slider_ticks),
+        slider_reverse_arrow: toggle(elements.slider_reverse_arrow, wire.slider_reverse_arrow),
+        slider_follow_circle: toggle(elements.slider_follow_circle, wire.slider_follow_circle),
+        spinner_background: toggle(elements.spinner_background, wire.spinner_background),
+        spinner_circle: toggle(elements.spinner_circle, wire.spinner_circle),
+        spinner_metre: toggle(elements.spinner_metre, wire.spinner_metre),
+        cursor: toggle(elements.cursor, wire.cursor),
+        cursor_trail: toggle(elements.cursor_trail, wire.cursor_trail),
+    };
+    let dim = request
+        .storyboard_dim
+        .or(wire.storyboard_dim)
+        .map(|value| if value > 1.0 { value / 100.0 } else { value })
+        .unwrap_or(0.0)
+        .clamp(0.0, 1.0);
+    CoreGameplayOptions {
+        layer: wire.layer.unwrap_or(OsbLayer::Overlay),
+        scale: if wire.scale > 0.0 { wire.scale } else { 1.0 },
+        audio_offset: wire.audio_offset,
+        elements: toggles,
+        storyboard_dim: dim,
+        resolution,
     }
 }
 
-/// A video export's settings, resolved for a WebCodecs (Mediabunny) encoder.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct WebVideoSettings {
-    pub output: String,
-    /// `mp4`, `mov`, `webm` or `mkv`.
-    pub container: String,
-    /// `avc`, `hevc`, `vp8`, `vp9`, `av1` or `prores`.
-    pub video_codec: String,
-    /// `aac`, `opus`, `mp3`, `flac` or `pcm-s16`.
-    pub audio_codec: String,
-    /// Bits per second.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub video_bitrate: Option<u32>,
-    /// Bits per second.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub audio_bitrate: Option<u32>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub quantizer: Option<u32>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub audio_path: Option<String>,
-    /// Seconds into the storyboard (and soundtrack) the video starts at.
-    pub start: f64,
+fn resolve_audio(
+    request: &StoryboardVideoRequest,
+    beatmap: Option<&RuntimeBeatmap>,
+) -> Option<String> {
+    if let Some(path) = request
+        .audio_path
+        .as_deref()
+        .map(str::trim)
+        .filter(|path| !path.is_empty())
+    {
+        return Some(path.to_string());
+    }
+    let beatmap = beatmap?;
+    let filename = beatmap.audio_filename.trim();
+    if filename.is_empty() {
+        return None;
+    }
+    let mut candidates = Vec::new();
+    if let Some(mapset) = request
+        .mapset_path
+        .as_deref()
+        .map(str::trim)
+        .filter(|path| !path.is_empty())
+    {
+        candidates.push(mapset_folder(mapset).join(filename));
+    }
+    if !request.resource_dir.trim().is_empty() {
+        candidates.push(Path::new(&request.resource_dir).join(filename));
+    }
+    candidates.push(PathBuf::from(filename));
+    for candidate in candidates {
+        if osb_core::io::is_file(&candidate) {
+            return Some(candidate.to_string_lossy().into_owned());
+        }
+    }
+    None
 }
 
-/// The output's lower-case extension (`mp4`, `webm`, ...).
-fn container(output: &str) -> Option<String> {
-    Path::new(output)
-        .extension()
-        .map(|extension| extension.to_string_lossy().to_ascii_lowercase())
-        .map(|extension| {
-            if extension == "m4v" {
-                "mp4".to_string()
-            } else {
-                extension
-            }
-        })
-}
-
-fn audio_codec(request: &StoryboardVideoRequest, container: Option<&str>) -> AudioCodec {
+/// The directory used to resolve storyboard textures: `resourceDir`, falling
+/// back to the mapset folder when `resourceDir` is empty.
+fn resource_dir(request: &StoryboardVideoRequest) -> String {
+    let resource = request.resource_dir.trim();
+    if !resource.is_empty() {
+        return resource.to_string();
+    }
     request
-        .audio_codec
-        .unwrap_or(if matches!(container, Some("webm" | "mkv")) {
-            AudioCodec::Opus
-        } else {
-            AudioCodec::Aac
-        })
+        .mapset_path
+        .as_deref()
+        .map(str::trim)
+        .filter(|path| !path.is_empty())
+        .map(|path| mapset_folder(path).to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
-/// Renders `request.text` to a video with `ffmpeg` and returns its metadata.
+/// Resolves a mapset path (a folder, `.osu` file or `.osz` archive) to its
+/// parent directory for sibling asset lookup.
+fn mapset_folder(path: &str) -> PathBuf {
+    let path = Path::new(path);
+    if path
+        .extension()
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("osu"))
+    {
+        path.parent().unwrap_or(path).to_path_buf()
+    } else {
+        path.to_path_buf()
+    }
+}
+
+/// Renders `request` to a video with `ffmpeg` and returns its metadata.
 pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<MediaInfo, String> {
     let ffmpeg = crate::tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let frames = StoryboardFrames::new(request)?;
@@ -280,7 +467,6 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-
     let mut child = Command::new(&ffmpeg)
         .args(frames.ffmpeg_args(request))
         .stdin(Stdio::piped())
@@ -295,7 +481,6 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
     let mut written = Ok(());
     for index in 0..frames.frame_count() {
         if let Err(error) = stdin.write_all(&frames.render(index)) {
-            // ffmpeg stopped reading: its stderr says why.
             written = Err(format!("ffmpeg: {error}"));
             break;
         }
@@ -319,41 +504,69 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
     })
 }
 
-fn load_textures(storyboard: &Storyboard, resource_dir: &str) -> TextureStore {
+fn load_textures(storyboard: &Storyboard, resource_dir: &str, textures: &mut TextureStore) {
     let mut paths = BTreeSet::new();
     for layer in storyboard.layers() {
         for sprite in layer.sprites() {
             if !sprite.texture_path.is_empty() {
                 paths.insert(sprite.texture_path.clone());
             }
+            if let Some(animation) = sprite.animation {
+                for frame in 0..animation.frame_count.max(0) {
+                    paths.insert(frame_path(&sprite.texture_path, frame as usize));
+                }
+            }
         }
     }
-    let mut textures = TextureStore::new();
     for path in paths {
+        if textures.get(&path).is_some() {
+            continue;
+        }
         let candidate = Path::new(resource_dir).join(&path);
         let resolved = if osb_core::io::exists(&candidate) {
             candidate
         } else {
             Path::new(&path).to_path_buf()
         };
-        if let Ok(texture) = Texture::from_png_file(&resolved) {
-            textures.insert(path, texture);
+        if let Ok(bytes) = osb_core::io::read(&resolved) {
+            if let Ok(image) = image::load_from_memory(&bytes) {
+                let rgba = image.to_rgba8();
+                textures.insert(
+                    path,
+                    Texture::new(rgba.width(), rgba.height(), rgba.into_raw()),
+                );
+            }
         }
     }
-    textures
 }
 
-/// The first command's start and the last command's end, in milliseconds.
+fn frame_path(path: &str, frame: usize) -> String {
+    match path.rfind('.') {
+        Some(index) => format!("{}{}{}", &path[..index], frame, &path[index..]),
+        None => format!("{path}{frame}"),
+    }
+}
+
+/// The earliest command/sample time and the latest command/sample end time, in
+/// milliseconds.
 fn storyboard_range(storyboard: &Storyboard) -> Option<(f64, f64)> {
     let mut range: Option<(f64, f64)> = None;
+    let mut include = |start: f64, end: f64| {
+        if start.is_finite() && end.is_finite() {
+            range = Some(match range {
+                Some((first, last)) => (first.min(start), last.max(end)),
+                None => (start, end),
+            });
+        }
+    };
     for layer in storyboard.layers() {
         for sprite in layer.sprites() {
             if let Some((start, end)) = sprite.command_time_span() {
-                range = Some(match range {
-                    Some((first, last)) => (first.min(start), last.max(end)),
-                    None => (start, end),
-                });
+                include(start, end);
             }
+        }
+        for sample in layer.samples() {
+            include(sample.time, sample.time);
         }
     }
     range

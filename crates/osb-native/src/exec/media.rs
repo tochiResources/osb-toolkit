@@ -69,7 +69,7 @@ pub(super) fn media_set_tools_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    match osb_media::set_tools(osb_media::MediaTools {
+    match osb_media::set_tools(osb_api::MediaTools {
         ffmpeg: request.ffmpeg,
         ffprobe: request.ffprobe,
     }) {
@@ -123,6 +123,28 @@ pub(super) fn export_storyboard_op(value: &Value) -> String {
     };
     match osb_media::export_storyboard_video(&request) {
         Ok(info) => to_json(&info),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn export_storyboard_gif_op(value: &Value) -> String {
+    let request: StoryboardVideoRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_media::export_storyboard_gif(&request) {
+        Ok(info) => to_json(&info),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn export_storyboard_frames_op(value: &Value) -> String {
+    let request: StoryboardVideoRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_media::export_storyboard_frames(&request) {
+        Ok(result) => to_json(&result),
         Err(error) => error_json(&error),
     }
 }

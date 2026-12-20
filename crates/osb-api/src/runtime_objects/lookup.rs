@@ -37,21 +37,42 @@ pub struct BeatmapCreateRequest {
     /// The beatmap id.
     #[serde(default)]
     pub id: i64,
+    /// The beatmap set id.
+    #[serde(default)]
+    pub beatmap_set_id: i64,
     /// The audio filename.
     #[serde(default)]
     pub audio_filename: String,
+    /// `[General]` `AudioLeadIn` in milliseconds.
+    #[serde(default)]
+    pub audio_lead_in: f64,
+    /// `[General]` `PreviewTime` in milliseconds (`-1` when unset).
+    #[serde(default = "crate::mapset::default_preview_time")]
+    pub preview_time: f64,
     /// The map title.
     #[serde(default)]
     pub title: String,
+    /// The map title in its original script.
+    #[serde(default)]
+    pub title_unicode: String,
     /// The map artist.
     #[serde(default)]
     pub artist: String,
+    /// The map artist in its original script.
+    #[serde(default)]
+    pub artist_unicode: String,
     /// The map creator.
     #[serde(default)]
     pub creator: String,
     /// The difficulty name.
     #[serde(default)]
     pub version: String,
+    /// The map's source.
+    #[serde(default)]
+    pub source: String,
+    /// The map's tags.
+    #[serde(default)]
+    pub tags: String,
     /// The ruleset mode.
     #[serde(default)]
     pub mode: u32,

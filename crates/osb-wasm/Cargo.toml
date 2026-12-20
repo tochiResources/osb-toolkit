@@ -11,6 +11,7 @@ authors = ["T0chi"]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+osb-api = { version = "0.16.2", path = "../osb-api" }
 osb-core = { version = "0.16.2", path = "../osb-core" }
 osb-native = { version = "0.16.2", path = "../osb-native" }
 osb-media = { version = "0.16.2", path = "../osb-media" }

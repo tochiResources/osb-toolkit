@@ -59,6 +59,8 @@ fn parse_general(line: &str, beatmap: &mut Beatmap) {
     if let Some((key, value)) = split_key_value(line) {
         match key {
             "AudioFilename" => beatmap.audio_filename = value.to_string(),
+            "AudioLeadIn" => beatmap.audio_lead_in = value.parse().unwrap_or(0.0),
+            "PreviewTime" => beatmap.preview_time = value.parse().unwrap_or(-1.0),
             "Mode" => beatmap.mode = value.parse().unwrap_or(0),
             "StackLeniency" => beatmap.stack_leniency = value.parse().unwrap_or(0.7),
             _ => {}
@@ -70,10 +72,15 @@ fn parse_metadata(line: &str, beatmap: &mut Beatmap) {
     if let Some((key, value)) = split_key_value(line) {
         match key {
             "Title" => beatmap.title = value.to_string(),
+            "TitleUnicode" => beatmap.title_unicode = value.to_string(),
             "Artist" => beatmap.artist = value.to_string(),
+            "ArtistUnicode" => beatmap.artist_unicode = value.to_string(),
             "Creator" => beatmap.creator = value.to_string(),
             "Version" => beatmap.version = value.to_string(),
+            "Source" => beatmap.source = value.to_string(),
+            "Tags" => beatmap.tags = value.to_string(),
             "BeatmapID" => beatmap.id = value.parse().unwrap_or(0),
+            "BeatmapSetID" => beatmap.beatmap_set_id = value.parse().unwrap_or(0),
             _ => {}
         }
     }
@@ -204,9 +211,9 @@ fn parse_hit_sample(
     fields: &[&str],
     index: usize,
     beatmap: &Beatmap,
-    start_time: f64,
+    control_time: f64,
 ) -> (super::SampleSet, super::SampleSet, i32, f64, String) {
-    let control = beatmap.control_point_at(start_time);
+    let control = beatmap.control_point_at(control_time);
     let mut sample_set = control
         .map(|point| point.sample_set)
         .unwrap_or(super::SampleSet::Normal);
@@ -299,7 +306,7 @@ fn parse_hit_object(line: &str, beatmap: &mut Beatmap) {
         let (path, end_time, repeats) = parse_slider(&fields, time, beatmap);
         let mut object = HitObject::new(time, end_time, position, HitObjectKind::Slider(path));
         object.repeats = repeats;
-        (object, 8)
+        (object, 10)
     } else {
         (
             HitObject::new(time, time, position, HitObjectKind::Circle),
@@ -307,8 +314,10 @@ fn parse_hit_object(line: &str, beatmap: &mut Beatmap) {
         )
     };
 
+    // osu! resolves default sample settings at the object's end time (+1ms
+    // leniency), so a green line placed inside a slider affects its samples.
     let (sample_set, additions_sample_set, custom_sample_set, volume, sample_path) =
-        parse_hit_sample(&fields, sample_index, beatmap, time);
+        parse_hit_sample(&fields, sample_index, beatmap, object.end_time + 1.0);
     object.flags = kind_bits;
     object.additions = additions;
     object.sample_set = sample_set;
