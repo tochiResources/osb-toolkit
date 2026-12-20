@@ -17,7 +17,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 | File                                                        | Run command                                | What it shows                                                                                                                                                                              |
 | ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
-| [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                    |
+| [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end Angelic Layer pipeline recreating the ["Angelic layer (Kurubukko Remix)"](https://osu.ppy.sh/beatmapsets/2301567) storyboard by [tochiii](https://osu.ppy.sh/users/3664366): synthetic beatmap, live 2D effects, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
 
 ## Runtime
 
