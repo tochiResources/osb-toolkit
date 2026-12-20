@@ -10,6 +10,18 @@ const mapset = mkdtempSync(join(tmpdir(), 'osbtk-generate-test-'));
 afterAll(() => rmSync(mapset, { recursive: true, force: true }));
 
 describe('generate options', () => {
+  it('defaults generation and the context to multithreaded', async () => {
+    const result = await createStoryboard(async generator => {
+      const defaults = await generator.createGenerateOptions();
+      const serial = await generator.createGenerateOptions({ multithreaded: false });
+      const context = await generator.contextInfo();
+      return { defaults, serial, context };
+    });
+    expect(result.defaults.multithreaded).toBe(true);
+    expect(result.serial.multithreaded).toBe(false);
+    expect(result.context.multithreaded).toBe(true);
+  });
+
   it('creates sampling and option models through the Generator factories', async () => {
     const result = await createStoryboard(async generator => {
       const move = await generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5);
