@@ -154,7 +154,11 @@ let image = Text::render(TextRenderOptions {
     style: Some(style.clone()),
     ..("Hello osbTK".to_string(), root.join("title.png").to_string_lossy().to_string()).into()
 })?;
-// One PNG per word, named by content so reruns reuse them.
+```
+
+One PNG per word, named by content so reruns reuse them.
+
+```rust
 let words = Text::render_units(TextUnitsOptions {
     unit: Some(TextUnit::Word),
     style: Some(style.clone()),

@@ -15,10 +15,10 @@ its own runnable file. Shared fixtures and host helpers live in
 
 ## Storyboard
 
-| File                                                        | What it shows                                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`simple-storyboard.ts`](./storyboard/simple-storyboard) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
-| [`full-pipeline.ts`](./storyboard/full-pipeline)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                    |
+| File                                                        | What it shows                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`simple-storyboard.ts`](./storyboard/simple-storyboard) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO.                          |
+| [`full-pipeline.ts`](./storyboard/full-pipeline)         | Full Angelic Layer storyboard pipeline (storyboard by [tochiii](https://osu.ppy.sh/users/3664366), [mapset](https://osu.ppy.sh/beatmapsets/2301567)): live 2D effects, baked 3D scenes, diagnostics, export and IO. |
 
 ## Runtime
 

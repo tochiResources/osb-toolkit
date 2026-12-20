@@ -32,7 +32,7 @@ async function main(): Promise<void> {
       rotation: { keys: [{ time: 0, value: [0] }] },
       anchor: { keys: [{ time: 0, value: [0, 0] }] },
     };
-    const camera2d = new Camera2dClient(camera2dInput as never);
+    const camera2d = new Camera2dClient(camera2dInput);
     const camera2dState = await camera2d.stateAt(0);
     camera2d.dispose();
 

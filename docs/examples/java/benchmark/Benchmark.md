@@ -41,7 +41,9 @@ import moe.tochi.osbtk.model.VideoPreset;
  * or a generated one of {@code OSBTK_BENCH_SPRITES} sprites (default 4,000) with {@code
  * OSBTK_BENCH_COMMANDS} commands each (default 24). {@code OSBTK_BENCH_RUNS} (default 7), {@code
  * OSBTK_BENCH_WARMUPS} (default 1) and {@code OSBTK_BENCH_VERSION_CALLS} (default 10,000) set the
- * timing. Prints one {@code BENCH {json}} line; {@code yarn bench} runs every SDK's benchmark over
+ * timing. {@code OSBTK_BENCH_PIPELINE=1} builds the export model with the Angelic Layer pipeline
+ * instead of parsing the fixture, and {@code OSBTK_BENCH_OPTIMIZE=1} also times the optimization
+ * passes. Prints one {@code BENCH {json}} line; {@code yarn bench} runs every SDK's benchmark over
  * several scenarios and tabulates them.
  *
  * <p>Run from the repository root: {@code node examples/java/run.mjs benchmark/Benchmark.java}
@@ -190,10 +192,14 @@ public final class Benchmark {
                                 moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(
                                         osb, optimizeOptions));
 
-        // The export starts from the parsed model, the way a script that builds or
-        // edits a storyboard ends: model -> .osb text -> file.
+        // The export starts from the storyboard model, the way a script that builds
+        // or edits a storyboard ends: model -> .osb text -> file. The Angelic Layer
+        // scenario can build that model through the pipeline instead of parsing the
+        // fixture text.
         moe.tochi.osbtk.model.Storyboard model =
-                moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
+                "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
+                        ? shared.AngelicPipeline.buildAngelicLayer()
+                        : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
         Path exportPath =
                 Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
         double exportMs =
@@ -218,16 +224,92 @@ public final class Benchmark {
                         videoFrames,
                         video[1]);
 
+        String optimizationJson =
+                "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
+                        ? ",\"optimization\":" + optimizationProfiles(osb)
+                        : "";
         System.out.println(
                 String.format(
                         java.util.Locale.ROOT,
-                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}",
+                        "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}",
                         versionMs * 1000 / VERSION_CALLS,
                         parseMs,
                         diagnoseMs,
                         optimizeMs,
                         exportMs,
-                        videoJson));
+                        videoJson,
+                        optimizationJson));
+    }
+
+    private record OptimizeProfile(String id, OptimizeOptions options) {}
+
+    private static java.util.List<OptimizeProfile> optimizeProfiles() {
+        return java.util.List.of(
+                new OptimizeProfile(
+                        "removeRedundant", new OptimizeOptions().removeRedundant(true)),
+                new OptimizeProfile(
+                        "deduplicate", new OptimizeOptions().deduplicate(true)),
+                new OptimizeProfile(
+                        "mergeAdjacent", new OptimizeOptions().mergeAdjacent(true)),
+                new OptimizeProfile(
+                        "deduplicateSprites",
+                        new OptimizeOptions().deduplicateSprites(true)),
+                new OptimizeProfile(
+                        "removeInvisibleSprites",
+                        new OptimizeOptions().removeInvisibleSprites(true)),
+                new OptimizeProfile(
+                        "flattenLoops", new OptimizeOptions().flattenLoops(true)),
+                new OptimizeProfile(
+                        "flattenTriggers", new OptimizeOptions().flattenTriggers(true)),
+                new OptimizeProfile(
+                        "splitThreshold", new OptimizeOptions().splitThreshold(1000.0)),
+                new OptimizeProfile(
+                        "sortSprites", new OptimizeOptions().sortSprites(true)),
+                new OptimizeProfile(
+                        "all",
+                        new OptimizeOptions()
+                                .removeRedundant(true)
+                                .deduplicate(true)
+                                .mergeAdjacent(true)
+                                .deduplicateSprites(true)
+                                .removeInvisibleSprites(true)
+                                .sortSprites(true)));
+    }
+
+    private static int utf8Bytes(String text) {
+        return text.getBytes(StandardCharsets.UTF_8).length;
+    }
+
+    private static String optimizationProfiles(String osb) throws Exception {
+        int bytesBefore = utf8Bytes(osb);
+        StringBuilder json = new StringBuilder("[");
+        boolean first = true;
+        for (OptimizeProfile profile : optimizeProfiles()) {
+            moe.tochi.osbtk.model.OptimizeResult[] result =
+                    new moe.tochi.osbtk.model.OptimizeResult[1];
+            double ms =
+                    median(
+                            () ->
+                                    result[0] =
+                                            moe.tochi.osbtk.client.libraries.Optimize
+                                                    .optimizeOsb(osb, profile.options()));
+            moe.tochi.osbtk.model.OptimizeStats stats = result[0].getStats();
+            if (!first) {
+                json.append(',');
+            }
+            first = false;
+            json.append(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "{\"id\":\"%s\",\"ms\":%.1f,\"commandsBefore\":%d,\"commandsAfter\":%d,\"bytesBefore\":%d,\"bytesAfter\":%d}",
+                            profile.id(),
+                            ms,
+                            stats.getCommandsBefore(),
+                            stats.getCommandsAfter(),
+                            bytesBefore,
+                            utf8Bytes(result[0].getOsb())));
+        }
+        return json.append(']').toString();
     }
 }
 ```
@@ -256,7 +338,9 @@ import moe.tochi.osbtk.model.VideoPreset;
  * or a generated one of {@code OSBTK_BENCH_SPRITES} sprites (default 4,000) with {@code
  * OSBTK_BENCH_COMMANDS} commands each (default 24). {@code OSBTK_BENCH_RUNS} (default 7), {@code
  * OSBTK_BENCH_WARMUPS} (default 1) and {@code OSBTK_BENCH_VERSION_CALLS} (default 10,000) set the
- * timing. Prints one {@code BENCH {json}} line; {@code yarn bench} runs every SDK's benchmark over
+ * timing. {@code OSBTK_BENCH_PIPELINE=1} builds the export model with the Angelic Layer pipeline
+ * instead of parsing the fixture, and {@code OSBTK_BENCH_OPTIMIZE=1} also times the optimization
+ * passes. Prints one {@code BENCH {json}} line; {@code yarn bench} runs every SDK's benchmark over
  * several scenarios and tabulates them.
  *
  * <p>Run from the repository root: {@code node examples/java/run.mjs benchmark/Benchmark.java}
@@ -406,43 +490,122 @@ public final class Benchmark {
                                         osb, optimizeOptions));
 ```
 
-The export starts from the parsed model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file.
+The export starts from the storyboard model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file. The Angelic Layer scenario can build that model through the pipeline instead of parsing the fixture text.
 
 ```java
-moe.tochi.osbtk.model.Storyboard model =
-        moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
-Path exportPath =
-        Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
-double exportMs =
-        median(
-                () ->
-                        moe.tochi.osbtk.client.libraries.IO.writeString(
-                                exportPath.toString(),
-                                moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
-Files.deleteIfExists(exportPath);
-String source = System.getenv("OSBTK_BENCH_OSB");
-String resourceDir =
-        source != null && !source.isEmpty()
-                ? Path.of(source).toAbsolutePath().getParent().toString()
-                : Path.of("").toAbsolutePath().toString();
-double[] video = videoExport(osb, resourceDir);
-int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
-String videoJson =
-        String.format(
-                java.util.Locale.ROOT,
-                ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
-                video[0],
-                videoFrames,
-                video[1]);
+    moe.tochi.osbtk.model.Storyboard model =
+            "1".equals(System.getenv("OSBTK_BENCH_PIPELINE"))
+                    ? shared.AngelicPipeline.buildAngelicLayer()
+                    : moe.tochi.osbtk.client.core.Parsing.parseStoryboard(osb);
+    Path exportPath =
+            Path.of(System.getProperty("java.io.tmpdir"), "osbtk-bench-" + ProcessHandle.current().pid() + ".osb");
+    double exportMs =
+            median(
+                    () ->
+                            moe.tochi.osbtk.client.libraries.IO.writeString(
+                                    exportPath.toString(),
+                                    moe.tochi.osbtk.client.libraries.IO.exportStoryboard(model)));
+    Files.deleteIfExists(exportPath);
+    String source = System.getenv("OSBTK_BENCH_OSB");
+    String resourceDir =
+            source != null && !source.isEmpty()
+                    ? Path.of(source).toAbsolutePath().getParent().toString()
+                    : Path.of("").toAbsolutePath().toString();
+    double[] video = videoExport(osb, resourceDir);
+    int videoFrames = Math.max(1, (int) Math.round(video[1] * VIDEO_FPS));
+    String videoJson =
+            String.format(
+                    java.util.Locale.ROOT,
+                    ",\"videoExportMs\":%.1f,\"videoFrames\":%d,\"videoSeconds\":%.3f",
+                    video[0],
+                    videoFrames,
+                    video[1]);
 
-System.out.println(
-        String.format(
-                java.util.Locale.ROOT,
-                "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}",
-                versionMs * 1000 / VERSION_CALLS,
-                parseMs,
-                diagnoseMs,
-                optimizeMs,
-                exportMs,
-                videoJson));
+    String optimizationJson =
+            "1".equals(System.getenv("OSBTK_BENCH_OPTIMIZE"))
+                    ? ",\"optimization\":" + optimizationProfiles(osb)
+                    : "";
+    System.out.println(
+            String.format(
+                    java.util.Locale.ROOT,
+                    "BENCH {\"sdk\":\"java\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}",
+                    versionMs * 1000 / VERSION_CALLS,
+                    parseMs,
+                    diagnoseMs,
+                    optimizeMs,
+                    exportMs,
+                    videoJson,
+                    optimizationJson));
+}
+
+private record OptimizeProfile(String id, OptimizeOptions options) {}
+
+private static java.util.List<OptimizeProfile> optimizeProfiles() {
+    return java.util.List.of(
+            new OptimizeProfile(
+                    "removeRedundant", new OptimizeOptions().removeRedundant(true)),
+            new OptimizeProfile(
+                    "deduplicate", new OptimizeOptions().deduplicate(true)),
+            new OptimizeProfile(
+                    "mergeAdjacent", new OptimizeOptions().mergeAdjacent(true)),
+            new OptimizeProfile(
+                    "deduplicateSprites",
+                    new OptimizeOptions().deduplicateSprites(true)),
+            new OptimizeProfile(
+                    "removeInvisibleSprites",
+                    new OptimizeOptions().removeInvisibleSprites(true)),
+            new OptimizeProfile(
+                    "flattenLoops", new OptimizeOptions().flattenLoops(true)),
+            new OptimizeProfile(
+                    "flattenTriggers", new OptimizeOptions().flattenTriggers(true)),
+            new OptimizeProfile(
+                    "splitThreshold", new OptimizeOptions().splitThreshold(1000.0)),
+            new OptimizeProfile(
+                    "sortSprites", new OptimizeOptions().sortSprites(true)),
+            new OptimizeProfile(
+                    "all",
+                    new OptimizeOptions()
+                            .removeRedundant(true)
+                            .deduplicate(true)
+                            .mergeAdjacent(true)
+                            .deduplicateSprites(true)
+                            .removeInvisibleSprites(true)
+                            .sortSprites(true)));
+}
+
+private static int utf8Bytes(String text) {
+    return text.getBytes(StandardCharsets.UTF_8).length;
+}
+
+private static String optimizationProfiles(String osb) throws Exception {
+    int bytesBefore = utf8Bytes(osb);
+    StringBuilder json = new StringBuilder("[");
+    boolean first = true;
+    for (OptimizeProfile profile : optimizeProfiles()) {
+        moe.tochi.osbtk.model.OptimizeResult[] result =
+                new moe.tochi.osbtk.model.OptimizeResult[1];
+        double ms =
+                median(
+                        () ->
+                                result[0] =
+                                        moe.tochi.osbtk.client.libraries.Optimize
+                                                .optimizeOsb(osb, profile.options()));
+        moe.tochi.osbtk.model.OptimizeStats stats = result[0].getStats();
+        if (!first) {
+            json.append(',');
+        }
+        first = false;
+        json.append(
+                String.format(
+                        java.util.Locale.ROOT,
+                        "{\"id\":\"%s\",\"ms\":%.1f,\"commandsBefore\":%d,\"commandsAfter\":%d,\"bytesBefore\":%d,\"bytesAfter\":%d}",
+                        profile.id(),
+                        ms,
+                        stats.getCommandsBefore(),
+                        stats.getCommandsAfter(),
+                        bytesBefore,
+                        utf8Bytes(result[0].getOsb())));
+    }
+    return json.append(']').toString();
+}
 ```

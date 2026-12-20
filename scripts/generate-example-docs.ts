@@ -248,7 +248,11 @@ function splitBody(body: string[], language: Language): Block[] {
       continue;
     }
     if (hidden) continue;
-    const startsGroup = previous.trim() === '' || /[{(\[:]\s*$/.test(previous);
+    // Comments become page prose only where a new statement group can start,
+    // never in the middle of an expression or argument list.
+    const statementBoundary =
+      /[{};]\s*$/.test(previous) || (language.dir === 'python' && /:\s*$/.test(previous));
+    const startsGroup = previous.trim() === '' || statementBoundary;
     if (text !== undefined && startsGroup) {
       const run: string[] = [];
       let end = index;

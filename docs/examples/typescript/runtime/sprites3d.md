@@ -50,14 +50,14 @@ async function main(): Promise<void> {
       layer: OsbLayer.Foreground,
     });
 
-    const spriteModel = sprite3d.value as never as { kind?: unknown };
-    const triangleModel = triangle3d.value as never as { kind?: unknown };
-    const lineModel = line3dNode.value as never as { kind?: unknown };
-    const lineExModel = line3dEx.value as never as { kind?: unknown };
-    const meshModel = mesh3d.value as never as { kind?: unknown };
+    const spriteModel = sprite3d.value;
+    const triangleModel = triangle3d.value;
+    const lineModel = line3dNode.value;
+    const lineExModel = line3dEx.value;
+    const meshModel = mesh3d.value;
 
-    const root = new Object3d(node3d.value as never);
-    const object3dWithChild = await root.addChild(sprite3d.value as never);
+    const root = new Object3d(node3d.value);
+    const object3dWithChild = await root.addChild(sprite3d.value);
     const node3dRange = await object3dWithChild.timeRange();
     const object3dState = await object3dWithChild.stateAt(0);
     root.dispose();
@@ -137,14 +137,14 @@ async function main(): Promise<void> {
       layer: OsbLayer.Foreground,
     });
 
-    const spriteModel = sprite3d.value as never as { kind?: unknown };
-    const triangleModel = triangle3d.value as never as { kind?: unknown };
-    const lineModel = line3dNode.value as never as { kind?: unknown };
-    const lineExModel = line3dEx.value as never as { kind?: unknown };
-    const meshModel = mesh3d.value as never as { kind?: unknown };
+    const spriteModel = sprite3d.value;
+    const triangleModel = triangle3d.value;
+    const lineModel = line3dNode.value;
+    const lineExModel = line3dEx.value;
+    const meshModel = mesh3d.value;
 
-    const root = new Object3d(node3d.value as never);
-    const object3dWithChild = await root.addChild(sprite3d.value as never);
+    const root = new Object3d(node3d.value);
+    const object3dWithChild = await root.addChild(sprite3d.value);
     const node3dRange = await object3dWithChild.timeRange();
     const object3dState = await object3dWithChild.stateAt(0);
     root.dispose();

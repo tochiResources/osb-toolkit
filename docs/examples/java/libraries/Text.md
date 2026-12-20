@@ -208,7 +208,11 @@ TextStyle style =
                                         .dropShadow(Image.createDropShadow(2, 2, 2, black))));
 TextMetrics metrics = Texts.measure("Hello osbTK", style);
 TextImage image = Texts.render("Hello osbTK", root.resolve("title.png").toString(), style);
-// One PNG per word, named by content so reruns reuse them.
+```
+
+One PNG per word, named by content so reruns reuse them.
+
+```java
 TextUnitsResult words =
         Texts.renderUnits(
                 "Hello wide world",
@@ -243,14 +247,17 @@ osb.Storyboarding.createStoryboard(
                         letter.moveY(OsbEasing.OUT_BACK, start, start + 300.0, 260.0, 240.0);
                     }
                 }
-                // A hard cut to another texture: the sprite ends and a new one continues.
-                try (Sprite first = text.getSprite(0)) {
-                    first.switchTexture(1000.0, units.get(1).getTexturePath());
-                }
-                placed[0] = units.size();
-            }
-            placed[1] = sb.spriteCount();
-        });
+```
+
+A hard cut to another texture: the sprite ends and a new one continues.
+
+```java
+    try (Sprite first = text.getSprite(0)) {
+        first.switchTexture(1000.0, units.get(1).getTexturePath());
+    }
+    placed[0] = units.size();
+}
+placed[1] = sb.spriteCount();
 ```
 
 Text can also be laid out from a prepared glyph atlas (one sprite per glyph).

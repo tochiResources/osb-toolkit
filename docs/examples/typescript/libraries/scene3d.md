@@ -36,23 +36,24 @@ async function main(): Promise<void> {
     const triangle = await layer.createTriangle('sb/tri3d.png');
     const mesh = await layer.createMesh('mesh3d');
 
-    const rootObject = new Object3d({ children: [node.value] } as never);
-    let withChildren = await rootObject.addChild(sprite.value as never);
-    withChildren = await withChildren.addChild(line.value as never);
-    withChildren = await withChildren.addChild(triangle.value as never);
-    withChildren = await withChildren.addChild(mesh.value as never);
+    const rootObject = new Object3d();
+    let withChildren = await rootObject.addChild(node.value);
+    withChildren = await withChildren.addChild(sprite.value);
+    withChildren = await withChildren.addChild(line.value);
+    withChildren = await withChildren.addChild(triangle.value);
+    withChildren = await withChildren.addChild(mesh.value);
     rootObject.dispose();
-    const nodes = (withChildren.value as never as { children?: unknown[] }).children ?? [];
+    const nodes = withChildren.value.children ?? [];
     const scene = {
       nodes,
       options: { endTime: 100 },
     };
-    const bound = new Scene3d(scene as never);
+    const bound = new Scene3d(scene);
     const range = await bound.timeRange();
     bound.dispose();
     const baked = await generator.generateScene({
       scene3d: scene,
-    } as never);
+    });
 
     console.log({
       sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),

@@ -16,7 +16,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full storyboard pipeline",
             "link": "/examples/typescript/storyboard/full-pipeline"
           },
           {
@@ -216,7 +216,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full storyboard pipeline",
             "link": "/examples/python/storyboard/full_pipeline"
           },
           {
@@ -408,7 +408,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full pipeline",
             "link": "/examples/csharp/storyboard/FullPipeline"
           },
           {
@@ -796,7 +796,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full storyboard pipeline",
             "link": "/examples/go/storyboard/full_pipeline"
           },
           {
@@ -992,7 +992,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full storyboard pipeline",
             "link": "/examples/rust/storyboard/full_pipeline"
           },
           {
@@ -1168,7 +1168,7 @@
         "collapsed": true,
         "items": [
           {
-            "text": "End-to-end storyboard pipeline",
+            "text": "Full storyboard pipeline",
             "link": "/examples/cpp/storyboard/full_pipeline"
           },
           {

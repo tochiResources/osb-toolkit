@@ -43,10 +43,10 @@ async function main(): Promise<void> {
     const sceneClient = new Scene2d();
     const root = await sceneClient.createNode();
     const sprite = await (
-      await sceneClient.getLayer2d()
+      await sceneClient.getLayer2d('main')
     ).createSprite('sb/dot.png', OsbOrigin.Centre);
-    const rootObject = new Object2d(root.value as never);
-    const withChild = await rootObject.addChild(sprite.value as never);
+    const rootObject = new Object2d(root.value);
+    const withChild = await rootObject.addChild(sprite.value);
     rootObject.dispose();
     sceneClient.dispose();
     const scene = { name: 'scene', root: withChild.value };
@@ -62,10 +62,10 @@ async function main(): Promise<void> {
           { time: 100, value: [20, 0] },
         ],
       },
-    } as never);
+    });
     let worldWithCameras = await world.addScene({
       scene: { scene2d: scene },
-    } as never);
+    });
     worldWithCameras = await worldWithCameras.addCamera({
       camera: { camera2d: low.value },
     });

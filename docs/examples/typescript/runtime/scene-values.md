@@ -65,9 +65,9 @@ async function main(): Promise<void> {
     };
   });
 
-  const nodeValue = values.node.value as never as { name?: unknown };
-  const sceneValue = values.scene2d.value as never as { root?: unknown };
-  const worldValue = values.world.value as never as { space?: unknown };
+  const nodeValue = values.node.value;
+  const sceneValue = values.scene2d.value;
+  const worldValue = values.world.value;
   console.log({
     sprite: values.sprite.value !== undefined,
     line: values.line.value !== undefined,

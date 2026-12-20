@@ -53,10 +53,10 @@ async function main(): Promise<void> {
   const sceneClient = new Scene2d();
   const root = await sceneClient.createNode();
   const sprite = await (
-    await sceneClient.getLayer2d()
+    await sceneClient.getLayer2d('main')
   ).createSprite('sb/dot.png', OsbOrigin.Centre, 'dot');
-  const rootObject = new Object2d(root.value as never);
-  const withChild = await rootObject.addChild(sprite.value as never);
+  const rootObject = new Object2d(root.value);
+  const withChild = await rootObject.addChild(sprite.value);
   rootObject.dispose();
   sceneClient.dispose();
   const scene = {
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
   };
   const timelineWithScene = await client.timelineContext.addScene({
     timeline: selected,
-    scene: { scene2d: scene } as never,
+    scene: { scene2d: scene },
   });
 
   const generator = new Generator();

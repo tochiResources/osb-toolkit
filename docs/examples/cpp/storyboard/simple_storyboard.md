@@ -431,32 +431,35 @@ foreground.create_sample(sample_options);
 A nested group with a transform, reversed depth and custom indices.
 
 ```cpp
-        Layer group = layer_for("Group");
-        Group child = group.create_group();
-        osbtk::osb_client::GroupCommandOptions rotate;
-        rotate.kind = osbtk::sdk::CommandRequestKind::Rotate;
-        rotate.start_time = 0.0;
-        rotate.end_time = 1500.0;
-        rotate.easing = osbtk::sdk::OsbEasing::InOutSine;
-        rotate.start = osbtk::sdk::CommandValue::from_scalar(0.0);
-        rotate.end = osbtk::sdk::CommandValue::from_scalar(0.35);
-        child.command(rotate);
-        osbtk::osb_client::GroupReverseDepthOptions reverse;
-        reverse.value = true;
-        child.reverse_depth(reverse);
-        osbtk::osb_client::GroupAddIndexOptions index;
-        index.index = 3.0;
-        child.add_index(index);
-        index.index = -1.0;
-        child.add_index(index);
+Layer group = layer_for("Group");
+Group child = group.create_group();
+osbtk::osb_client::GroupCommandOptions rotate;
+rotate.kind = osbtk::sdk::CommandRequestKind::Rotate;
+rotate.start_time = 0.0;
+rotate.end_time = 1500.0;
+rotate.easing = osbtk::sdk::OsbEasing::InOutSine;
+rotate.start = osbtk::sdk::CommandValue::from_scalar(0.0);
+rotate.end = osbtk::sdk::CommandValue::from_scalar(0.35);
+child.command(rotate);
+osbtk::osb_client::GroupReverseDepthOptions reverse;
+reverse.value = true;
+child.reverse_depth(reverse);
+osbtk::osb_client::GroupAddIndexOptions index;
+index.index = 3.0;
+child.add_index(index);
+index.index = -1.0;
+child.add_index(index);
 
-        CreateSpriteOptions accent_options;
-        accent_options.path = "sb/accent.png";
-        accent_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        accent_options.position = Vector2{320.0, 360.0};
-        Sprite accent = child.create_sprite(accent_options);
-        // `Sprite.command` has no cubic-bezier field; the raw runtime request
-        // adds `cubicBezier` alongside the standard move command fields.
+CreateSpriteOptions accent_options;
+accent_options.path = "sb/accent.png";
+accent_options.origin = osbtk::sdk::OsbOrigin::Centre;
+accent_options.position = Vector2{320.0, 360.0};
+Sprite accent = child.create_sprite(accent_options);
+```
+
+`Sprite.command` has no cubic-bezier field; the raw runtime request adds `cubicBezier` alongside the standard move command fields.
+
+```cpp
         generator.native().exec(
             "Sprite.command",
             "{\"kind\":\"move\",\"layer\":" + std::to_string(accent.layer()) +

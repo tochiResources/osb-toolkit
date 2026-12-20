@@ -43,8 +43,8 @@ async function main(): Promise<void> {
       name: 'root',
     });
 
-    const root = new Object2d(node2d.value as never);
-    const withChild = await root.addChild(sprite2d.value as never);
+    const root = new Object2d(node2d.value);
+    const withChild = await root.addChild(sprite2d.value);
     const range = await withChild.timeRange();
     const state = await withChild.stateAt(0);
     root.dispose();
@@ -85,8 +85,8 @@ Leaves come from a layer; the positional overloads cover the common fields.
       name: 'root',
     });
 
-    const root = new Object2d(node2d.value as never);
-    const withChild = await root.addChild(sprite2d.value as never);
+    const root = new Object2d(node2d.value);
+    const withChild = await root.addChild(sprite2d.value);
     const range = await withChild.timeRange();
     const state = await withChild.stateAt(0);
     root.dispose();

@@ -150,22 +150,26 @@ func main() {
 		if err != nil {
 			return nil, err
 		}
-		// Each effect has its own operation: source, output, then the effect's values.
-		black := osb.ImageColor{A: 255}
-		white := osb.ImageColor{R: 255, G: 255, B: 255, A: 255}
-		out := func(name string) string { return filepath.Join(root, name+".png") }
-		glow, _, err := client.Image.Glow(ctx, options.NewImageGlowOptions(shapeOutput, out("glow"), 6, osb.ImageColor{R: 255, G: 200, B: 80, A: 255}))
-		if err != nil {
-			return nil, err
-		}
-		shadow, _, err := client.Image.DropShadow(ctx, options.NewImageDropShadowOptions(shapeOutput, out("shadow"), 3, 3, 4, black))
-		if err != nil {
-			return nil, err
-		}
-		bevel, _, err := client.Image.Bevel(ctx, options.NewImageBevelOptions(shapeOutput, out("bevel"), 160, white, black))
-		if err != nil {
-			return nil, err
-		}
+```
+
+Each effect has its own operation: source, output, then the effect's values.
+
+```go
+black := osb.ImageColor{A: 255}
+white := osb.ImageColor{R: 255, G: 255, B: 255, A: 255}
+out := func(name string) string { return filepath.Join(root, name+".png") }
+glow, _, err := client.Image.Glow(ctx, options.NewImageGlowOptions(shapeOutput, out("glow"), 6, osb.ImageColor{R: 255, G: 200, B: 80, A: 255}))
+if err != nil {
+	return nil, err
+}
+shadow, _, err := client.Image.DropShadow(ctx, options.NewImageDropShadowOptions(shapeOutput, out("shadow"), 3, 3, 4, black))
+if err != nil {
+	return nil, err
+}
+bevel, _, err := client.Image.Bevel(ctx, options.NewImageBevelOptions(shapeOutput, out("bevel"), 160, white, black))
+if err != nil {
+	return nil, err
+}
 ```
 
 Effect values can also be built once and combined in a single Process call.

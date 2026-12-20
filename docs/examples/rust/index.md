@@ -20,7 +20,7 @@ file. Shared fixtures and host helpers live in
 | File                                                        | What it shows                                                                                                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`simple_storyboard.rs`](./storyboard/simple_storyboard) | A runnable minimal storyboard: `Generate` effect, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
-| [`full_pipeline.rs`](./storyboard/full_pipeline)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.             |
+| [`full_pipeline.rs`](./storyboard/full_pipeline)         | Angelic Layer (Kurubukko Remix) pipeline: recreates the storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [mapset 2301567](https://osu.ppy.sh/beatmapsets/2301567) with live 2D effects, beatmap-driven spotlights, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and file output. |
 
 ## Runtime
 

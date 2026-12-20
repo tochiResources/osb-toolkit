@@ -158,7 +158,11 @@ TextStyle style = TextLib.CreateStyle(
 
 TextMetrics metrics = TextLib.Measure("Hello osbTK", style);
 TextImage image = TextLib.Render("Hello osbTK", Path.Combine(root, "title.png"), style);
-// One PNG per word, named by content so reruns reuse them.
+```
+
+One PNG per word, named by content so reruns reuse them.
+
+```csharp
 TextUnitsResult words = TextLib.RenderUnits(
     "Hello wide world",
     Path.Combine(root, "words"),
@@ -171,28 +175,32 @@ TextUnitsResult words = TextLib.RenderUnits(
 CreateText returns a new group holding one sprite per letter, in reading order.
 
 ```csharp
-    int letters = 0;
-    Storyboarding.CreateStoryboard(sb =>
+int letters = 0;
+Storyboarding.CreateStoryboard(sb =>
+{
+    sb.ConfigureContext(new GeneratorContextOptions { MapsetPath = root });
+    using var text = sb.GetLayer("Foreground")
+        .CreateText(
+            "HELLO",
+            new Vector2(320, 240),
+            TextUnit.Letter,
+            style,
+            new LayerTextCreateOptions { Anchor = OsbOrigin.Centre }
+        );
+    text.Fade(0, 1);
+    var units = text.Sprites().Sprites;
+    for (int index = 0; index < units.Count; index++)
     {
-        sb.ConfigureContext(new GeneratorContextOptions { MapsetPath = root });
-        using var text = sb.GetLayer("Foreground")
-            .CreateText(
-                "HELLO",
-                new Vector2(320, 240),
-                TextUnit.Letter,
-                style,
-                new LayerTextCreateOptions { Anchor = OsbOrigin.Centre }
-            );
-        text.Fade(0, 1);
-        var units = text.Sprites().Sprites;
-        for (int index = 0; index < units.Count; index++)
-        {
-            double start = index * 80;
-            using var letter = text.GetSprite(index);
-            letter.Fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
-            letter.MoveY(OsbEasing.OutBack, start, start + 300, 260, 240);
-        }
-        // A hard cut to another texture: the sprite ends and a new one continues.
+        double start = index * 80;
+        using var letter = text.GetSprite(index);
+        letter.Fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
+        letter.MoveY(OsbEasing.OutBack, start, start + 300, 260, 240);
+    }
+```
+
+A hard cut to another texture: the sprite ends and a new one continues.
+
+```csharp
         using (var first = text.GetSprite(0))
             first.SwitchTexture(1000, units[1].TexturePath);
         letters = units.Count;

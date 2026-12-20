@@ -13,7 +13,7 @@ Per-call transport cost and four storyboard-sized native operations.
 
 Source: [`examples/cpp/benchmark/benchmark.cpp`](https://github.com/tochiResources/osb-toolkit/blob/dev/examples/cpp/benchmark/benchmark.cpp)
 
-Times Engine::version (the smallest call: what crossing into the native library and decoding the result costs) and Parsing::parse_osb, Diagnostics::diagnose_osb, Optimize::optimize_osb and the export (the parsed storyboard model back to `.osb` text with IO.exportStoryboard, then written to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several scenarios and tabulates them.
+Times Engine::version (the smallest call: what crossing into the native library and decoding the result costs) and Parsing::parse_osb, Diagnostics::diagnose_osb, Optimize::optimize_osb and the export (the parsed storyboard model back to `.osb` text with IO.exportStoryboard, then written to a file) on one storyboard: the `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24). OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. `OSBTK_BENCH_PIPELINE=1` builds the export model with the Angelic Layer pipeline instead of parsing the fixture, and `OSBTK_BENCH_OPTIMIZE=1` also times the optimization passes. Prints one `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several scenarios and tabulates them.
 
 Run from the repository root:
 
@@ -38,7 +38,10 @@ Run from the repository root:
 // `.osb` file at OSBTK_BENCH_OSB, or a generated one of OSBTK_BENCH_SPRITES
 // sprites (default 4,000) with OSBTK_BENCH_COMMANDS commands each (default 24).
 // OSBTK_BENCH_RUNS (default 7), OSBTK_BENCH_WARMUPS (default 1) and
-// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing. Prints one
+// OSBTK_BENCH_VERSION_CALLS (default 10,000) set the timing.
+// `OSBTK_BENCH_PIPELINE=1` builds the export model with the Angelic Layer
+// pipeline instead of parsing the fixture, and `OSBTK_BENCH_OPTIMIZE=1` also
+// times the optimization passes. Prints one
 // `BENCH {json}` line; `yarn bench` runs every SDK's benchmark over several
 // scenarios and tabulates them.
 //
@@ -50,6 +53,7 @@ Run from the repository root:
 #include <filesystem>
 #include <functional>
 
+#include "../shared/angelic/angelic.hpp"
 #include "../shared/helpers.hpp"
 
 namespace {
@@ -64,6 +68,11 @@ double positive_setting(const char* name, double fallback) {
     if (value == nullptr || *value == '\0') return fallback;
     const double parsed = std::atof(value);
     return parsed > 0 ? parsed : fallback;
+}
+
+bool flag_enabled(const char* name) {
+    const char* value = std::getenv(name);
+    return value != nullptr && std::string(value) == "1";
 }
 
 const int runs = std::max(1, setting("OSBTK_BENCH_RUNS", 7));
@@ -112,6 +121,57 @@ double median(const std::function<void()>& action) {
     return times[runs / 2];
 }
 
+struct OptimizeProfile {
+    const char* id;
+    const char* options;
+};
+
+const OptimizeProfile OPTIMIZE_PROFILES[] = {
+    {"removeRedundant", "{\"removeRedundant\":true}"},
+    {"deduplicate", "{\"deduplicate\":true}"},
+    {"mergeAdjacent", "{\"mergeAdjacent\":true}"},
+    {"deduplicateSprites", "{\"deduplicateSprites\":true}"},
+    {"removeInvisibleSprites", "{\"removeInvisibleSprites\":true}"},
+    {"flattenLoops", "{\"flattenLoops\":true}"},
+    {"flattenTriggers", "{\"flattenTriggers\":true}"},
+    {"splitThreshold", "{\"splitThreshold\":1000}"},
+    {"sortSprites", "{\"sortSprites\":true}"},
+    {"all",
+     "{\"removeRedundant\":true,\"deduplicate\":true,\"mergeAdjacent\":true,"
+     "\"deduplicateSprites\":true,\"removeInvisibleSprites\":true,"
+     "\"sortSprites\":true}"},
+};
+
+std::string optimization_profiles(const examples::Library& lib, const std::string& osb) {
+    const unsigned long long bytes_before = static_cast<unsigned long long>(osb.size());
+    osbtk::sdk::Optimize optimizer(lib);
+    std::string json = "[";
+    bool first = true;
+    for (const OptimizeProfile& profile : OPTIMIZE_PROFILES) {
+        osbtk::sdk::Json result;
+        const double ms = median([&] {
+            result = optimizer.optimize_osb_with_options(osb, profile.options);
+        });
+        if (!first) json += ',';
+        first = false;
+        const osbtk::sdk::Json& stats = result.at("stats");
+        const long long commands_before =
+            std::llround(stats.at("commandsBefore").number());
+        const long long commands_after = std::llround(stats.at("commandsAfter").number());
+        const unsigned long long bytes_after =
+            static_cast<unsigned long long>(result.at("osb").string().size());
+        char entry[512];
+        std::snprintf(entry, sizeof(entry),
+                      "{\"id\":\"%s\",\"ms\":%.1f,\"commandsBefore\":%lld,"
+                      "\"commandsAfter\":%lld,\"bytesBefore\":%llu,\"bytesAfter\":%llu}",
+                      profile.id, ms, commands_before, commands_after, bytes_before,
+                      bytes_after);
+        json += entry;
+    }
+    json += "]";
+    return json;
+}
+
 }  // namespace
 
 int main() {
@@ -139,11 +199,26 @@ int main() {
         const double diagnose_ms = median([&] { osbtk::osb_client::Diagnostics::diagnose_osb(text_options); });
         const double optimize_ms = median([&] { osbtk::osb_client::Optimize::optimize_osb(optimize_options); });
 
-        // The export starts from the parsed model, the way a script that builds
-        // or edits a storyboard ends: model -> .osb text -> file. The model stays
-        // the JSON the engine returned, since the C++ JSON type has no writer.
-        const std::string model =
-            lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" + osbtk::sdk::detail::quote(osb) + "}");
+        // The export starts from the storyboard model, the way a script that
+        // builds or edits a storyboard ends: model -> .osb text -> file. The
+        // Angelic Layer scenario can build that model through the pipeline instead
+        // of parsing the fixture text.
+        std::string model;
+        if (flag_enabled("OSBTK_BENCH_PIPELINE")) {
+            osbtk::sdk::Json pipeline_model;
+            osbtk::osb_client::create_storyboard(
+                lib,
+                osbtk::sdk::StoryboardOptions{examples::angelic::WIDTH,
+                                              examples::angelic::HEIGHT},
+                [&](osbtk::osb_client::Generator& generator) {
+                    pipeline_model =
+                        examples::angelic::build_angelic_layer(generator, lib);
+                });
+            model = examples::json_text(pipeline_model);
+        } else {
+            model = lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" +
+                             osbtk::sdk::detail::quote(osb) + "}");
+        }
         const std::string export_request = "{\"storyboard\":" + model + "}";
         osbtk::osb_client::IoWriteTextOptions write_options;
         write_options.path = (std::filesystem::temp_directory_path() / "osbtk-bench-cpp.osb").string();
@@ -189,11 +264,17 @@ int main() {
             video_frames, video_duration);
         const std::string video_json = video_buffer;
 
+        std::string optimization_json;
+        if (flag_enabled("OSBTK_BENCH_OPTIMIZE")) {
+            optimization_json =
+                ",\"optimization\":" + optimization_profiles(lib, osb);
+        }
+
         std::printf(
             "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
+            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
             version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms,
-            video_json.c_str());
+            video_json.c_str(), optimization_json.c_str());
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s\n", error.what());
@@ -211,6 +292,7 @@ int main() {
 #include <filesystem>
 #include <functional>
 
+#include "../shared/angelic/angelic.hpp"
 #include "../shared/helpers.hpp"
 
 namespace {
@@ -225,6 +307,11 @@ double positive_setting(const char* name, double fallback) {
     if (value == nullptr || *value == '\0') return fallback;
     const double parsed = std::atof(value);
     return parsed > 0 ? parsed : fallback;
+}
+
+bool flag_enabled(const char* name) {
+    const char* value = std::getenv(name);
+    return value != nullptr && std::string(value) == "1";
 }
 
 const int runs = std::max(1, setting("OSBTK_BENCH_RUNS", 7));
@@ -278,6 +365,57 @@ double median(const std::function<void()>& action) {
     return times[runs / 2];
 }
 
+struct OptimizeProfile {
+    const char* id;
+    const char* options;
+};
+
+const OptimizeProfile OPTIMIZE_PROFILES[] = {
+    {"removeRedundant", "{\"removeRedundant\":true}"},
+    {"deduplicate", "{\"deduplicate\":true}"},
+    {"mergeAdjacent", "{\"mergeAdjacent\":true}"},
+    {"deduplicateSprites", "{\"deduplicateSprites\":true}"},
+    {"removeInvisibleSprites", "{\"removeInvisibleSprites\":true}"},
+    {"flattenLoops", "{\"flattenLoops\":true}"},
+    {"flattenTriggers", "{\"flattenTriggers\":true}"},
+    {"splitThreshold", "{\"splitThreshold\":1000}"},
+    {"sortSprites", "{\"sortSprites\":true}"},
+    {"all",
+     "{\"removeRedundant\":true,\"deduplicate\":true,\"mergeAdjacent\":true,"
+     "\"deduplicateSprites\":true,\"removeInvisibleSprites\":true,"
+     "\"sortSprites\":true}"},
+};
+
+std::string optimization_profiles(const examples::Library& lib, const std::string& osb) {
+    const unsigned long long bytes_before = static_cast<unsigned long long>(osb.size());
+    osbtk::sdk::Optimize optimizer(lib);
+    std::string json = "[";
+    bool first = true;
+    for (const OptimizeProfile& profile : OPTIMIZE_PROFILES) {
+        osbtk::sdk::Json result;
+        const double ms = median([&] {
+            result = optimizer.optimize_osb_with_options(osb, profile.options);
+        });
+        if (!first) json += ',';
+        first = false;
+        const osbtk::sdk::Json& stats = result.at("stats");
+        const long long commands_before =
+            std::llround(stats.at("commandsBefore").number());
+        const long long commands_after = std::llround(stats.at("commandsAfter").number());
+        const unsigned long long bytes_after =
+            static_cast<unsigned long long>(result.at("osb").string().size());
+        char entry[512];
+        std::snprintf(entry, sizeof(entry),
+                      "{\"id\":\"%s\",\"ms\":%.1f,\"commandsBefore\":%lld,"
+                      "\"commandsAfter\":%lld,\"bytesBefore\":%llu,\"bytesAfter\":%llu}",
+                      profile.id, ms, commands_before, commands_after, bytes_before,
+                      bytes_after);
+        json += entry;
+    }
+    json += "]";
+    return json;
+}
+
 }  // namespace
 
 int main() {
@@ -306,11 +444,25 @@ int main() {
         const double optimize_ms = median([&] { osbtk::osb_client::Optimize::optimize_osb(optimize_options); });
 ```
 
-The export starts from the parsed model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file. The model stays the JSON the engine returned, since the C++ JSON type has no writer.
+The export starts from the storyboard model, the way a script that builds or edits a storyboard ends: model -&gt; .osb text -&gt; file. The Angelic Layer scenario can build that model through the pipeline instead of parsing the fixture text.
 
 ```cpp
-    const std::string model =
-        lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" + osbtk::sdk::detail::quote(osb) + "}");
+    std::string model;
+    if (flag_enabled("OSBTK_BENCH_PIPELINE")) {
+        osbtk::sdk::Json pipeline_model;
+        osbtk::osb_client::create_storyboard(
+            lib,
+            osbtk::sdk::StoryboardOptions{examples::angelic::WIDTH,
+                                          examples::angelic::HEIGHT},
+            [&](osbtk::osb_client::Generator& generator) {
+                pipeline_model =
+                    examples::angelic::build_angelic_layer(generator, lib);
+            });
+        model = examples::json_text(pipeline_model);
+    } else {
+        model = lib.exec("{\"op\":\"Parsing.parseStoryboard\",\"text\":" +
+                         osbtk::sdk::detail::quote(osb) + "}");
+    }
     const std::string export_request = "{\"storyboard\":" + model + "}";
     osbtk::osb_client::IoWriteTextOptions write_options;
     write_options.path = (std::filesystem::temp_directory_path() / "osbtk-bench-cpp.osb").string();
@@ -356,11 +508,17 @@ The export starts from the parsed model, the way a script that builds or edits a
         video_frames, video_duration);
     const std::string video_json = video_buffer;
 
+    std::string optimization_json;
+    if (flag_enabled("OSBTK_BENCH_OPTIMIZE")) {
+        optimization_json =
+            ",\"optimization\":" + optimization_profiles(lib, osb);
+    }
+
     std::printf(
         "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-        "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s}\n",
+        "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
         version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms,
-        video_json.c_str());
+        video_json.c_str(), optimization_json.c_str());
     return 0;
 } catch (const std::exception& error) {
     std::fprintf(stderr, "%s\n", error.what());
