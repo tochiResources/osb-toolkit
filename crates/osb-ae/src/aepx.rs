@@ -8,11 +8,14 @@
 //!
 //! The parser is non-recursive, bounded by [`Limits`], refuses document type
 //! declarations and unknown entities, and checks hex digits and numbers before
-//! allocating. The mapping follows craft-libs' `craft-aep` `.aepx` reader
-//! (MIT OR Apache-2.0; see `THIRD_PARTY_NOTICES.md`).
+//! allocating. It records chunks as flat drafts into one decoded buffer (see
+//! [`AepxDrafts`] and [`TreeIndex::from_drafts`]), so both the owned tree and
+//! the low-allocation flat index come from the same pass. The mapping follows
+//! craft-libs' `craft-aep` `.aepx` reader (MIT OR Apache-2.0; see
+//! `THIRD_PARTY_NOTICES.md`).
 
 use crate::error::{AeError, AeResult};
-use crate::tree::{AepFile, Body, Chunk, Limits, LIST_ID, NESTED_IDS};
+use crate::tree::{AepFile, Draft, EntryKind, Limits, TreeIndex, LIST_ID, NESTED_IDS};
 
 const ROOT_NAME: &[u8] = b"AfterEffectsProject";
 
@@ -34,6 +37,38 @@ pub fn is_aepx(data: &[u8]) -> bool {
     rest.starts_with(b"<?xml") || rest.starts_with(b"<AfterEffectsProject")
 }
 
+/// Parse an `.aep` or `.aepx` by content.
+pub fn parse_any(data: &[u8]) -> AeResult<AepFile> {
+    if is_aepx(data) {
+        parse(data)
+    } else {
+        crate::tree::parse(data)
+    }
+}
+
+/// The result of [`index_aepx`]: all decoded chunk bodies in one buffer, plus
+/// the chunks as flat [`Draft`]s in depth-first order.
+pub struct AepxDrafts {
+    /// Decoded bodies (hex, text, alias JSON, numbers) and the XMP trailer.
+    pub buffer: Vec<u8>,
+    /// The chunks in depth-first order, with bodies as ranges of `buffer`.
+    pub nodes: Vec<Draft>,
+    /// The XMP trailer as a range of `buffer` (empty without one).
+    pub trailer: (usize, usize),
+}
+
+impl AepxDrafts {
+    /// Build the borrowed flat index over this buffer.
+    pub fn index(&self) -> TreeIndex<'_> {
+        TreeIndex::from_drafts(&self.buffer, self.nodes.clone(), self.trailer)
+    }
+
+    /// Rebuild the owned tree (the same one [`parse`] returns).
+    pub fn to_file(&self) -> AepFile {
+        self.index().to_file()
+    }
+}
+
 /// Parse `.aepx` bytes into the lossless chunk tree with the default limits.
 pub fn parse(data: &[u8]) -> AeResult<AepFile> {
     parse_with_limits(data, Limits::default())
@@ -41,12 +76,20 @@ pub fn parse(data: &[u8]) -> AeResult<AepFile> {
 
 /// Parse `.aepx` bytes with explicit limits.
 pub fn parse_with_limits(data: &[u8], limits: Limits) -> AeResult<AepFile> {
+    let drafts = index_aepx(data, limits)?;
+    let index = TreeIndex::from_drafts(&drafts.buffer, drafts.nodes, drafts.trailer);
+    Ok(index.to_file())
+}
+
+/// Decode `.aepx` bytes into one buffer of chunk bodies and a flat draft list,
+/// without one allocation per chunk.
+pub fn index_aepx(data: &[u8], limits: Limits) -> AeResult<AepxDrafts> {
     let text = std::str::from_utf8(data)
         .map_err(|error| xml(error.valid_up_to(), "the document is not valid UTF-8"))?;
     Reader::new(text.as_bytes(), limits).run()
 }
 
-/// Parse `.aepx` text into the legacy list tree (for tests and adapters).
+/// Parse `.aepx` text into the legacy list tree (tests and adapters).
 #[cfg(test)]
 pub(crate) fn read_root(text: &str) -> AeResult<crate::rifx::List> {
     parse(text.as_bytes()).map(|file| file.to_legacy_list())
@@ -66,10 +109,10 @@ struct Frame {
     kind: Kind,
     at: usize,
     name: (usize, usize),
-    bdata: Option<Vec<u8>>,
+    entry: Option<usize>,
+    mark: usize,
+    bdata_end: Option<usize>,
     attrs: Vec<(String, String)>,
-    text: Vec<u8>,
-    children: Vec<Chunk>,
 }
 
 struct Reader<'a> {
@@ -78,8 +121,10 @@ struct Reader<'a> {
     limits: Limits,
     count: usize,
     stack: Vec<Frame>,
-    top: Option<Vec<Chunk>>,
-    trailer: Option<Vec<u8>>,
+    top_end: Option<usize>,
+    nodes: Vec<Draft>,
+    buffer: Vec<u8>,
+    trailer: Option<(usize, usize)>,
 }
 
 impl<'a> Reader<'a> {
@@ -94,12 +139,18 @@ impl<'a> Reader<'a> {
             limits,
             count: 0,
             stack: Vec::new(),
-            top: None,
+            top_end: None,
+            nodes: Vec::new(),
+            buffer: Vec::new(),
             trailer: None,
         }
     }
 
-    fn run(mut self) -> AeResult<AepFile> {
+    fn run(mut self) -> AeResult<AepxDrafts> {
+        let _ = self
+            .nodes
+            .try_reserve_exact((self.data.len() / 3).min(self.limits.max_chunks).min(1024));
+        let _ = self.buffer.try_reserve_exact(self.data.len() / 2);
         while self.pos < self.data.len() {
             if self.rest().starts_with(b"<") {
                 self.markup()?;
@@ -110,12 +161,13 @@ impl<'a> Reader<'a> {
         if let Some(open) = self.stack.last() {
             return Err(xml(open.at, "an element is not closed"));
         }
-        let chunks = self
-            .top
-            .ok_or_else(|| xml(self.data.len(), "no AfterEffectsProject root element"))?;
-        Ok(AepFile {
-            chunks,
-            trailer: self.trailer.unwrap_or_default(),
+        if self.top_end.is_none() {
+            return Err(xml(self.data.len(), "no AfterEffectsProject root element"));
+        }
+        Ok(AepxDrafts {
+            buffer: self.buffer,
+            nodes: self.nodes,
+            trailer: self.trailer.unwrap_or((0, 0)),
         })
     }
 
@@ -126,7 +178,7 @@ impl<'a> Reader<'a> {
     fn find_from(&self, from: usize, needle: &[u8]) -> Option<usize> {
         let hay = self.data.get(from..)?;
         hay.windows(needle.len())
-            .position(|w| w == needle)
+            .position(|window| window == needle)
             .map(|at| from + at)
     }
 
@@ -181,12 +233,11 @@ impl<'a> Reader<'a> {
             self.pos = start;
             let end = self.skip_past(b"]]>", "a CDATA section is not closed")?;
             let content = self.data.get(start..end).unwrap_or(&[]);
-            match self.stack.last_mut() {
-                Some(frame) => {
-                    if matches!(frame.kind, Kind::Utf8 | Kind::Xmp) {
-                        frame.text.extend_from_slice(content);
-                    }
+            match self.stack.last() {
+                Some(frame) if matches!(frame.kind, Kind::Utf8 | Kind::Xmp) => {
+                    self.buffer.extend_from_slice(content);
                 }
+                Some(_) => {}
                 None => return Err(xml(start, "CDATA outside the root element")),
             }
         } else if rest.starts_with(b"<!") {
@@ -254,6 +305,7 @@ impl<'a> Reader<'a> {
             attrs.push((key, value));
         };
         let kind = self.kind_of(name, at)?;
+        let depth = self.stack.len() as u16;
         if kind != Kind::Root {
             self.count = self.count.saturating_add(1);
             if self.count > self.limits.max_chunks {
@@ -263,21 +315,86 @@ impl<'a> Reader<'a> {
                 return Err(AeError::TooDeep);
             }
         }
+        let mark = self.buffer.len();
         let mut frame = Frame {
             kind,
             at,
             name,
-            bdata: None,
+            entry: None,
+            mark,
+            bdata_end: None,
             attrs: Vec::new(),
-            text: Vec::new(),
-            children: Vec::new(),
         };
-        if matches!(kind, Kind::Chunk(_)) {
-            if let Some((_, value)) = attrs.iter().find(|(key, _)| key == "bdata") {
-                frame.bdata = Some(decode_hex(value.as_bytes(), at)?);
+        match kind {
+            Kind::Chunk(id) => {
+                let index = self.nodes.len();
+                let bdata = attrs
+                    .iter()
+                    .find(|(key, _)| key == "bdata")
+                    .map(|(_, value)| value);
+                if let Some(value) = bdata {
+                    decode_hex_into(value.as_bytes(), at, &mut self.buffer)?;
+                    let end = self.buffer.len();
+                    frame.bdata_end = Some(end);
+                    let (id, list_type, kind) = if id == *b"btdk" {
+                        (LIST_ID, id, EntryKind::OpaqueList)
+                    } else {
+                        (id, [0; 4], EntryKind::Data)
+                    };
+                    self.nodes.push(Draft {
+                        start: mark,
+                        len: end - mark,
+                        id,
+                        list_type,
+                        end: index as u32 + 1,
+                        kind,
+                        pad: odd_pad(end - mark),
+                        depth,
+                    });
+                } else {
+                    self.nodes.push(Draft {
+                        start: mark,
+                        len: 0,
+                        id,
+                        list_type: [0; 4],
+                        end: 0,
+                        kind: EntryKind::Data,
+                        pad: None,
+                        depth,
+                    });
+                }
+                frame.entry = Some(index);
             }
-        } else if kind == Kind::Alias {
-            frame.attrs = attrs;
+            Kind::Utf8 => {
+                let index = self.nodes.len();
+                self.nodes.push(Draft {
+                    start: mark,
+                    len: 0,
+                    id: *b"Utf8",
+                    list_type: [0; 4],
+                    end: 0,
+                    kind: EntryKind::Data,
+                    pad: None,
+                    depth,
+                });
+                frame.entry = Some(index);
+            }
+            Kind::Alias => {
+                let index = self.nodes.len();
+                self.nodes.push(Draft {
+                    start: mark,
+                    len: 0,
+                    id: *b"alas",
+                    list_type: [0; 4],
+                    end: 0,
+                    kind: EntryKind::Data,
+                    pad: None,
+                    depth,
+                });
+                frame.entry = Some(index);
+                frame.attrs = attrs;
+            }
+            Kind::Root | Kind::Xmp | Kind::Skip => {}
         }
         self.stack.push(frame);
         if self_closing {
@@ -289,7 +406,7 @@ impl<'a> Reader<'a> {
     fn kind_of(&self, name: (usize, usize), at: usize) -> AeResult<Kind> {
         let bytes = self.slice(name);
         let Some(parent) = self.stack.last() else {
-            if self.top.is_some() {
+            if self.top_end.is_some() {
                 return Err(xml(at, "a second root element"));
             }
             if bytes != ROOT_NAME {
@@ -334,28 +451,139 @@ impl<'a> Reader<'a> {
     }
 
     fn close(&mut self) -> AeResult<()> {
-        let mut frame = self
+        let frame = self
             .stack
             .pop()
             .ok_or_else(|| xml(self.pos, "a closing tag has no start tag"))?;
-        let chunk = match frame.kind {
+        match frame.kind {
             Kind::Root => {
-                self.top = Some(frame.children);
+                self.top_end = Some(self.nodes.len());
                 return Ok(());
             }
             Kind::Skip => return Ok(()),
             Kind::Xmp => {
                 if self.trailer.is_none() {
-                    self.trailer = Some(std::mem::take(&mut frame.text));
+                    self.trailer = Some((frame.mark, self.buffer.len()));
                 }
                 return Ok(());
             }
-            Kind::Utf8 => Chunk::data(*b"Utf8", std::mem::take(&mut frame.text)),
-            Kind::Alias => Chunk::data(*b"alas", alias_json(&frame.attrs).into_bytes()),
-            Kind::Chunk(id) => chunk_of(id, frame)?,
-        };
-        if let Some(parent) = self.stack.last_mut() {
-            parent.children.push(chunk);
+            Kind::Utf8 => {
+                let index = frame.entry.ok_or_else(|| xml(frame.at, "lost chunk"))?;
+                let len = self.buffer.len().saturating_sub(frame.mark);
+                let end = u32::try_from(self.nodes.len()).map_err(|_| AeError::TooManyChunks)?;
+                if let Some(draft) = self.nodes.get_mut(index) {
+                    draft.start = frame.mark;
+                    draft.len = len;
+                    draft.pad = odd_pad(len);
+                    draft.end = end;
+                }
+                return Ok(());
+            }
+            Kind::Alias => {
+                let index = frame.entry.ok_or_else(|| xml(frame.at, "lost chunk"))?;
+                self.buffer.truncate(frame.mark);
+                self.buffer
+                    .extend_from_slice(alias_json(&frame.attrs).as_bytes());
+                let len = self.buffer.len().saturating_sub(frame.mark);
+                let end = u32::try_from(self.nodes.len()).map_err(|_| AeError::TooManyChunks)?;
+                if let Some(draft) = self.nodes.get_mut(index) {
+                    draft.start = frame.mark;
+                    draft.len = len;
+                    draft.pad = odd_pad(len);
+                    draft.end = end;
+                }
+                return Ok(());
+            }
+            Kind::Chunk(id) => {
+                let index = frame.entry.ok_or_else(|| xml(frame.at, "lost chunk"))?;
+                if let Some(end) = frame.bdata_end {
+                    self.nodes.truncate(index + 1);
+                    self.buffer.truncate(end);
+                    let end =
+                        u32::try_from(self.nodes.len()).map_err(|_| AeError::TooManyChunks)?;
+                    if let Some(draft) = self.nodes.get_mut(index) {
+                        draft.end = end;
+                    }
+                    return Ok(());
+                }
+                if id == *b"numS" || id == *b"ppSn" {
+                    let child = self.nodes.get(index + 1).copied();
+                    let child = child.filter(|child| {
+                        child.id == *b"Utf8"
+                            && child.kind == EntryKind::Data
+                            && usize::try_from(child.end).ok() == Some(self.nodes.len())
+                            && index + 2 == self.nodes.len()
+                    });
+                    let child = child.ok_or_else(|| {
+                        xml(frame.at, "a numS or ppSn element without its number")
+                    })?;
+                    let raw = self
+                        .buffer
+                        .get(child.start..child.start + child.len)
+                        .unwrap_or(&[]);
+                    let text = std::str::from_utf8(raw)
+                        .map_err(|_| xml(frame.at, "a number is not text"))?
+                        .trim();
+                    let bytes = if id == *b"numS" {
+                        let value = text
+                            .parse::<i64>()
+                            .ok()
+                            .filter(|value| {
+                                (i64::from(i32::MIN)..=i64::from(u32::MAX)).contains(value)
+                            })
+                            .ok_or_else(|| xml(frame.at, "numS is not a 32-bit integer"))?;
+                        (value as u32).to_be_bytes().to_vec()
+                    } else {
+                        let value = text
+                            .parse::<f64>()
+                            .map_err(|_| xml(frame.at, "ppSn is not a number"))?;
+                        if !value.is_finite() {
+                            return Err(xml(frame.at, "ppSn is not a finite number"));
+                        }
+                        value.to_be_bytes().to_vec()
+                    };
+                    self.nodes.truncate(index + 1);
+                    self.buffer.truncate(frame.mark);
+                    self.buffer.extend_from_slice(&bytes);
+                    let end =
+                        u32::try_from(self.nodes.len()).map_err(|_| AeError::TooManyChunks)?;
+                    if let Some(draft) = self.nodes.get_mut(index) {
+                        draft.start = frame.mark;
+                        draft.len = bytes.len();
+                        draft.id = id;
+                        draft.list_type = [0; 4];
+                        draft.kind = EntryKind::Data;
+                        draft.pad = odd_pad(bytes.len());
+                        draft.end = end;
+                    }
+                    return Ok(());
+                }
+                let len = self.nodes.len();
+                let end = u32::try_from(len).map_err(|_| AeError::TooManyChunks)?;
+                if let Some(draft) = self.nodes.get_mut(index) {
+                    draft.start = frame.mark;
+                    draft.len = 0;
+                    draft.end = end;
+                    if NESTED_IDS.contains(&id) {
+                        if len == index + 1 {
+                            draft.id = id;
+                            draft.kind = EntryKind::Data;
+                            draft.list_type = [0; 4];
+                            draft.pad = None;
+                        } else {
+                            draft.id = id;
+                            draft.kind = EntryKind::Nested;
+                            draft.list_type = [0; 4];
+                            draft.pad = None;
+                        }
+                    } else {
+                        draft.id = LIST_ID;
+                        draft.kind = EntryKind::List;
+                        draft.list_type = id;
+                        draft.pad = None;
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -370,10 +598,9 @@ impl<'a> Reader<'a> {
         let end = start + len;
         self.pos = end;
         let raw = self.data.get(start..end).unwrap_or(&[]);
-        match self.stack.last_mut() {
+        match self.stack.last() {
             Some(frame) if matches!(frame.kind, Kind::Utf8 | Kind::Xmp) => {
-                let decoded = decode_entities(raw, start)?;
-                frame.text.extend_from_slice(&decoded);
+                decode_entities_into(raw, start, &mut self.buffer)?;
             }
             Some(_) => {}
             None if raw.iter().all(u8::is_ascii_whitespace) => {}
@@ -383,60 +610,8 @@ impl<'a> Reader<'a> {
     }
 }
 
-fn chunk_of(id: [u8; 4], frame: Frame) -> AeResult<Chunk> {
-    if let Some(bytes) = frame.bdata {
-        if id == *b"btdk" {
-            let pad = (bytes.len() % 2 == 1).then_some(0);
-            return Ok(Chunk {
-                id: LIST_ID,
-                body: Body::OpaqueList {
-                    list_type: id,
-                    data: bytes,
-                },
-                pad,
-            });
-        }
-        return Ok(Chunk::data(id, bytes));
-    }
-    if id == *b"numS" || id == *b"ppSn" {
-        let text = match frame.children.as_slice() {
-            [only] if only.id == *b"Utf8" => only
-                .bytes()
-                .ok_or_else(|| xml(frame.at, "a number is missing"))?,
-            _ => return Err(xml(frame.at, "a numS or ppSn element without its number")),
-        };
-        let text = std::str::from_utf8(text)
-            .map_err(|_| xml(frame.at, "a number is not text"))?
-            .trim();
-        let bytes = if id == *b"numS" {
-            let value = text
-                .parse::<i64>()
-                .ok()
-                .filter(|value| (i64::from(i32::MIN)..=i64::from(u32::MAX)).contains(value))
-                .ok_or_else(|| xml(frame.at, "numS is not a 32-bit integer"))?;
-            (value as u32).to_be_bytes().to_vec()
-        } else {
-            let value = text
-                .parse::<f64>()
-                .map_err(|_| xml(frame.at, "ppSn is not a number"))?;
-            if !value.is_finite() {
-                return Err(xml(frame.at, "ppSn is not a finite number"));
-            }
-            value.to_be_bytes().to_vec()
-        };
-        return Ok(Chunk::data(id, bytes));
-    }
-    if NESTED_IDS.contains(&id) {
-        if frame.children.is_empty() {
-            return Ok(Chunk::data(id, Vec::new()));
-        }
-        return Ok(Chunk {
-            id,
-            body: Body::Chunks(frame.children),
-            pad: None,
-        });
-    }
-    Ok(Chunk::list(id, frame.children))
+fn odd_pad(len: usize) -> Option<u8> {
+    (len % 2 == 1).then_some(0)
 }
 
 fn chunk_id(name: &[u8]) -> Option<[u8; 4]> {
@@ -450,7 +625,7 @@ fn chunk_id(name: &[u8]) -> Option<[u8; 4]> {
     Some(id)
 }
 
-fn decode_hex(raw: &[u8], offset: usize) -> AeResult<Vec<u8>> {
+fn decode_hex_into(raw: &[u8], offset: usize, out: &mut Vec<u8>) -> AeResult<()> {
     let digits: Vec<u8> = raw
         .iter()
         .copied()
@@ -474,20 +649,25 @@ fn decode_hex(raw: &[u8], offset: usize) -> AeResult<Vec<u8>> {
     for &byte in &digits {
         digit(byte)?;
     }
-    let mut out = Vec::new();
-    out.try_reserve_exact(count)
+    out.try_reserve(count)
         .map_err(|_| xml(offset, "bdata is too large to hold in memory"))?;
     for [hi, lo] in digits.as_chunks::<2>().0 {
         out.push((digit(*hi)? << 4) | digit(*lo)?);
     }
-    Ok(out)
+    Ok(())
 }
 
 fn decode_entities(raw: &[u8], offset: usize) -> AeResult<Vec<u8>> {
+    let mut out = Vec::new();
+    decode_entities_into(raw, offset, &mut out)?;
+    Ok(out)
+}
+
+fn decode_entities_into(raw: &[u8], offset: usize, out: &mut Vec<u8>) -> AeResult<()> {
     if !raw.contains(&b'&') {
-        return Ok(raw.to_vec());
+        out.extend_from_slice(raw);
+        return Ok(());
     }
-    let mut out = Vec::with_capacity(raw.len());
     let mut index = 0usize;
     while let Some(rest) = raw.get(index..) {
         let Some(amp) = rest.iter().position(|byte| *byte == b'&') else {
@@ -533,7 +713,7 @@ fn decode_entities(raw: &[u8], offset: usize) -> AeResult<Vec<u8>> {
         out.extend_from_slice(decoded.encode_utf8(&mut buffer).as_bytes());
         index += amp + semi + 2;
     }
-    Ok(out)
+    Ok(())
 }
 
 fn alias_json(attrs: &[(String, String)]) -> String {
@@ -579,140 +759,5 @@ fn json_string(out: &mut String, value: &str) {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn doc(body: &str) -> String {
-        format!(
-            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<AfterEffectsProject xmlns=\"x\">{body}</AfterEffectsProject>\n"
-        )
-    }
-
-    #[test]
-    fn rebuilds_the_chunk_tree() {
-        let xml = r#"<?xml version="1.0"?>
-<AfterEffectsProject xmlns="http://www.adobe.com/products/aftereffects">
-  <!-- comment -->
-  <ExEn><string>javascript-1.0</string></ExEn>
-  <nhed bdata="00 01 0a ff"/>
-  <Fold><string>Root &amp; co</string></Fold>
-</AfterEffectsProject>"#;
-        let root = read_root(xml).unwrap();
-        assert_eq!(root.identifier, "Egg!");
-        assert_eq!(
-            root.sublist_find("ExEn").unwrap().blocks[0].text(),
-            "javascript-1.0"
-        );
-        assert_eq!(
-            root.find_type("nhed").unwrap().bytes().unwrap(),
-            &[0, 1, 10, 255]
-        );
-        assert_eq!(
-            root.sublist_find("Fold").unwrap().blocks[0].text(),
-            "Root & co"
-        );
-    }
-
-    #[test]
-    fn maps_special_elements_and_trailer() {
-        let xml = doc(concat!(
-            "<head bdata=\"00ff\"/><Pin><sspc bdata=\"01\"/></Pin><Pefl>\n</Pefl>",
-            "<tdsn><string>A &amp; B&#x41;</string></tdsn><numS><string>-3</string></numS>",
-            "<ppSn><string>150.000000000</string></ppSn><btdk bdata=\"414243\"/>",
-            "<Comment>x<a bdata=\"00\"/></Comment>",
-            "<ProjectXMPMetadata><![CDATA[<?xpacket begin?>]]></ProjectXMPMetadata>"
-        ));
-        let file = parse(xml.as_bytes()).unwrap();
-        assert_eq!(file.trailer, b"<?xpacket begin?>");
-        assert_eq!(file.chunks[0].id, *b"head");
-        assert_eq!(
-            file.list(b"Pin ").unwrap().children()[0].bytes(),
-            Some(&[1u8][..])
-        );
-        assert_eq!(file.chunks[3].id, *b"tdsn");
-        assert_eq!(file.chunks[3].text(), "A & BA");
-        assert_eq!(file.chunks[4].bytes(), Some(&(-3i32).to_be_bytes()[..]));
-        assert_eq!(file.chunks[5].bytes(), Some(&150f64.to_be_bytes()[..]));
-        assert_eq!(file.list(b"btdk").unwrap().bytes(), Some(&b"ABC"[..]));
-        let bytes = crate::tree::write(&file).unwrap();
-        assert_eq!(crate::tree::parse(&bytes).unwrap(), file);
-    }
-
-    #[test]
-    fn file_reference_becomes_alias_json() {
-        let xml = doc(concat!(
-            "<Als2><fileReference ascendcount_base=\"1\" ascendcount_target=\"1\" fullpath=\"C:\\a\\&quot;b.png\" ",
-            "platform=\"Win\" server_name=\"N\" server_volume_name=\"V\" target_is_folder=\"0\"/></Als2>"
-        ));
-        let file = parse(xml.as_bytes()).unwrap();
-        let alas = file.chunks[0].children()[0].bytes().unwrap();
-        assert_eq!(
-            std::str::from_utf8(alas).unwrap(),
-            r#"{"ascendcount_base":1,"ascendcount_target":1,"fullpath":"C:\\a\\\"b.png","platform":1,"server_name":"N","server_volume_name":"V","target_is_folder":false}"#
-        );
-    }
-
-    #[test]
-    fn rejects_bad_and_hostile_documents() {
-        let bad = [
-            doc("<a bdata=\"0\"/>"),
-            doc("<a bdata=\"zz\"/>"),
-            doc("<string>&nbsp;</string>"),
-            doc("<string>&#0;</string>"),
-            doc("<string>&amp</string>"),
-            doc("<a>"),
-            doc("<a></b>"),
-            doc("<numS><string>x</string></numS>"),
-            doc("<numS></numS>"),
-            doc("<ppSn><string>1e400</string></ppSn>"),
-            doc("<a b></a>"),
-            doc("<a b=c></a>"),
-            "<?xml version=\"1.0\"?><!DOCTYPE x [<!ENTITY a \"b\">]><AfterEffectsProject/>".into(),
-            "<?xml version=\"1.0\"?><Other/>".into(),
-            "<?xml version=\"1.0\"?>".into(),
-            "<AfterEffectsProject/><AfterEffectsProject/>".into(),
-            "<AfterEffectsProject/>junk".into(),
-            "<AfterEffectsProject><!-- x".into(),
-        ];
-        for input in &bad {
-            assert!(
-                matches!(parse(input.as_bytes()), Err(AeError::Xml { .. })),
-                "{input}"
-            );
-        }
-        assert!(parse(b"<AfterEffectsProject>\xff</AfterEffectsProject>").is_err());
-        assert!(matches!(read_root("<svg/>"), Err(AeError::Xml { .. })));
-        assert!(matches!(
-            read_root("<AfterEffectsProject><Fold>"),
-            Err(AeError::Xml { .. })
-        ));
-    }
-
-    #[test]
-    fn enforces_depth_and_chunk_limits() {
-        let mut xml = String::from("<AfterEffectsProject>");
-        for _ in 0..70 {
-            xml.push_str("<a>");
-        }
-        xml.push_str("</a>");
-        for _ in 0..70 {
-            xml.push_str("</a>");
-        }
-        xml.push_str("</AfterEffectsProject>");
-        assert!(matches!(parse(xml.as_bytes()), Err(AeError::TooDeep)));
-        let many = doc("<a/><a/><a/>");
-        assert!(matches!(
-            parse_with_limits(
-                many.as_bytes(),
-                Limits {
-                    max_depth: 64,
-                    max_chunks: 2
-                }
-            ),
-            Err(AeError::TooManyChunks)
-        ));
-        assert!(is_aepx(b"\xef\xbb\xbf  <?xml version=\"1.0\"?>"));
-        assert!(is_aepx(b"<AfterEffectsProject>"));
-        assert!(!is_aepx(b"RIFX\0\0\0\x04Egg!"));
-    }
-}
+#[path = "aepx_tests.rs"]
+mod tests;

@@ -26,17 +26,19 @@ mod layer;
 mod property;
 pub mod rifx;
 pub mod tree;
+pub mod typed;
 
 use std::collections::HashMap;
 use std::io::Read;
 use std::path::Path;
 
+pub use aepx::{index_aepx, is_aepx, parse_any, AepxDrafts};
 pub use error::{AeError, AeResult};
 pub use item::{FootageType, Item, ItemType};
 pub use layer::{Layer, LayerFrameBlendMode, LayerQuality, LayerSamplingMode};
 pub use property::{Interpolation, Keyframe, Marker, Property, PropertyType, Stream, TextDocument};
 pub use rifx::{Block, Data, List};
-pub use tree::{AepFile, Body, Chunk, EntryKind, IndexEntry, Limits, TreeIndex};
+pub use tree::{AepFile, Body, Chunk, Draft, EntryKind, IndexEntry, Limits, TreeIndex};
 
 /// Bits per channel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

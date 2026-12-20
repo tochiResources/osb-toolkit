@@ -16,7 +16,7 @@ mod index;
 mod parse;
 mod write;
 
-pub use index::{EntryKind, IndexEntry, TreeIndex};
+pub use index::{Draft, EntryKind, IndexEntry, TreeIndex};
 pub use parse::{parse, parse_with_limits};
 pub use write::{write, write_to};
 

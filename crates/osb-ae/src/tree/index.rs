@@ -49,6 +49,28 @@ impl IndexEntry<'_> {
     }
 }
 
+/// An index entry before its body bytes are placed in a shared buffer (used by
+/// the `.aepx` reader).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Draft {
+    /// Start of the body in the shared buffer.
+    pub start: usize,
+    /// Length of the body in the shared buffer.
+    pub len: usize,
+    /// The four-byte chunk id.
+    pub id: [u8; 4],
+    /// The list type for lists, zero otherwise.
+    pub list_type: [u8; 4],
+    /// One past the last entry of this chunk's subtree.
+    pub end: u32,
+    /// The kind of body.
+    pub kind: EntryKind,
+    /// The odd-size pad byte.
+    pub pad: Option<u8>,
+    /// Nesting depth (top level is 1).
+    pub depth: u16,
+}
+
 /// A read-only flat array of every chunk in depth-first order.
 #[derive(Debug, Clone)]
 pub struct TreeIndex<'a> {
@@ -72,6 +94,31 @@ impl<'a> TreeIndex<'a> {
             entries,
             trailer: file.trailer,
         })
+    }
+
+    /// Turns decoded drafts (bodies as ranges of `buffer`) into an index that
+    /// borrows the buffer and its trailer range.
+    pub fn from_drafts(buffer: &'a [u8], drafts: Vec<Draft>, trailer: (usize, usize)) -> Self {
+        let slice = |start: usize, len: usize| {
+            start
+                .checked_add(len)
+                .and_then(|end| buffer.get(start..end))
+                .unwrap_or(&[])
+        };
+        let entries = drafts
+            .into_iter()
+            .map(|draft| IndexEntry {
+                id: draft.id,
+                list_type: draft.list_type,
+                data: slice(draft.start, draft.len),
+                kind: draft.kind,
+                pad: draft.pad,
+                end: draft.end,
+                depth: draft.depth,
+            })
+            .collect();
+        let trailer = buffer.get(trailer.0..trailer.1).unwrap_or(&[]);
+        TreeIndex { entries, trailer }
     }
 
     /// Indexes an already parsed tree.
