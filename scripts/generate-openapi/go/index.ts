@@ -1,21 +1,29 @@
-import { execSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { execFormatterWithRetry } from '../fs-retry';
 import { runGenerator, targets } from '../shared';
-import { cleanGoNames, emitGoClient, renameGoTransport } from './post-process';
+import {
+  addGoMathConvenience,
+  fixGoCubicBezierConstructor,
+  fixGoObjectDefaults,
+  makeGoReadOnlyFieldsReadOnly,
+  normalizeGoNames,
+  emitGoClient,
+  renameGoTransport,
+} from './post-process';
 
 /** Generates the Go SDK (models + one service per tag + the client). */
 export function generateGo(): void {
-  const out = mkdtempSync(join(tmpdir(), 'osbtk-ogen-go-'));
+  const out = mkdtempSync(join(tmpdir(), 'osb-ogen-go-'));
   try {
     runGenerator({
       out,
       generator: 'go',
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=osbtk,moduleName=github.com/tochiResources/osb-toolkit/bindings/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/packages/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     // The hand-written `native*.go`/`bridge.go`/`sdk.go`/`library_*.go`/
@@ -28,6 +36,7 @@ export function generateGo(): void {
       'bridge.go',
       'sdk.go',
       'sdk_test.go',
+      'session.go',
     ]);
     const isHandWritten = (file: string) => goKeep.has(file) || file.startsWith('library_');
     for (const file of readdirSync(targets.go)) {
@@ -41,15 +50,15 @@ export function generateGo(): void {
       }
     }
     renameGoTransport(targets.go);
-    cleanGoNames(targets.go);
+    normalizeGoNames(targets.go);
+    makeGoReadOnlyFieldsReadOnly(targets.go);
+    fixGoCubicBezierConstructor(targets.go);
+    fixGoObjectDefaults(targets.go);
+    addGoMathConvenience(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
-    // emitters' clean clients and `clientkit`; `gofmt` recurses directories.
-    execSync('gofmt -w .', {
-      cwd: targets.go,
-      stdio: 'inherit',
-      shell: true,
-    });
+    // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.
+    execFormatterWithRetry('gofmt -w .', targets.go);
     console.log(`openapi: generated Go SDK into ${targets.go}`);
   } finally {
     rmSync(out, { recursive: true, force: true });

@@ -1,6 +1,6 @@
-use crate::math::{Color4, Vec2, Vec3};
+use crate::math::{Color4, Quaternion, Vec2, Vec3};
 
-use super::{Easing, Keyframe};
+use super::{Keyframe, OsbEasing};
 
 /// Linear interpolation between two values.
 pub trait Interpolate: Clone {
@@ -9,6 +9,14 @@ pub trait Interpolate: Clone {
     /// Rounds the value to `decimals` places during simplification; the default
     /// leaves the value untouched.
     fn round_to(&mut self, _decimals: u32) {}
+
+    /// The value's `index`-th linear component, or `None` past the last one (or
+    /// for values that do not interpolate linearly, such as quaternions).
+    /// [`SamplingAlgorithm::Optimal`](super::SamplingAlgorithm::Optimal) uses
+    /// the components to prune infeasible segments.
+    fn component(&self, _index: usize) -> Option<f64> {
+        None
+    }
 }
 
 macro_rules! impl_interpolate_scalar {
@@ -22,11 +30,39 @@ macro_rules! impl_interpolate_scalar {
                 let factor = 10f32.powi(decimals as i32) as $t;
                 *self = (*self * factor).round() / factor;
             }
+
+            fn component(&self, index: usize) -> Option<f64> {
+                (index == 0).then_some(*self as f64)
+            }
         })*
     };
 }
 
 impl_interpolate_scalar!(f32, f64);
+
+/// Component-wise interpolation of a dynamic vector (wire keyframe values such as
+/// `[x, y]`, `[x, y, z]` or `[r, g, b, a]`); missing components count as zero.
+impl Interpolate for Vec<f64> {
+    fn lerp(a: &Self, b: &Self, t: f64) -> Self {
+        (0..a.len().max(b.len()))
+            .map(|index| {
+                let x = a.get(index).copied().unwrap_or(0.0);
+                let y = b.get(index).copied().unwrap_or(0.0);
+                x + (y - x) * t
+            })
+            .collect()
+    }
+
+    fn round_to(&mut self, decimals: u32) {
+        for value in self.iter_mut() {
+            value.round_to(decimals);
+        }
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        self.get(index).copied()
+    }
+}
 
 impl Interpolate for Vec2 {
     fn lerp(a: &Self, b: &Self, t: f64) -> Self {
@@ -36,6 +72,10 @@ impl Interpolate for Vec2 {
     fn round_to(&mut self, decimals: u32) {
         self.x.round_to(decimals);
         self.y.round_to(decimals);
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.x, self.y].get(index).copied()
     }
 }
 
@@ -53,6 +93,23 @@ impl Interpolate for Vec3 {
         self.y.round_to(decimals);
         self.z.round_to(decimals);
     }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.x, self.y, self.z].get(index).copied()
+    }
+}
+
+impl Interpolate for Quaternion {
+    fn lerp(a: &Self, b: &Self, t: f64) -> Self {
+        Quaternion::slerp(*a, *b, t.clamp(0.0, 1.0))
+    }
+
+    fn round_to(&mut self, decimals: u32) {
+        self.x.round_to(decimals);
+        self.y.round_to(decimals);
+        self.z.round_to(decimals);
+        self.w.round_to(decimals);
+    }
 }
 
 impl Interpolate for Color4 {
@@ -63,6 +120,10 @@ impl Interpolate for Color4 {
             a.b + (b.b - a.b) * t,
             a.a + (b.a - a.a) * t,
         )
+    }
+
+    fn component(&self, index: usize) -> Option<f64> {
+        [self.r, self.g, self.b, self.a].get(index).copied()
     }
 }
 
@@ -95,6 +156,11 @@ impl<T: Interpolate> KeyframedValue<T> {
         &self.keyframes
     }
 
+    /// Mutable access to the keyframes (callers keep them time-ordered).
+    pub(crate) fn keyframes_mut(&mut self) -> &mut Vec<Keyframe<T>> {
+        &mut self.keyframes
+    }
+
     pub fn len(&self) -> usize {
         self.keyframes.len()
     }
@@ -116,7 +182,7 @@ impl<T: Interpolate> KeyframedValue<T> {
     }
 
     /// Inserts a keyframe whose outgoing segment uses `easing`.
-    pub fn add_eased(&mut self, time: f64, value: T, easing: Easing) {
+    pub fn add_eased(&mut self, time: f64, value: T, easing: OsbEasing) {
         match self
             .keyframes
             .binary_search_by(|k| k.time.partial_cmp(&time).unwrap())
@@ -132,9 +198,9 @@ impl<T: Interpolate> KeyframedValue<T> {
     }
 
     /// The easing governing the segment that contains `time`.
-    pub fn easing_at(&self, time: f64) -> Easing {
+    pub fn easing_at(&self, time: f64) -> OsbEasing {
         if self.keyframes.is_empty() {
-            return Easing::None;
+            return OsbEasing::None;
         }
         let index = self
             .keyframes
@@ -143,7 +209,7 @@ impl<T: Interpolate> KeyframedValue<T> {
         self.keyframes
             .get(index)
             .map(|keyframe| keyframe.easing)
-            .unwrap_or(Easing::None)
+            .unwrap_or(OsbEasing::None)
     }
 
     /// Alias for [`add`](Self::add), so transpiled `KeyframedValue.Add` maps onto

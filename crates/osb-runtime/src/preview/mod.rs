@@ -134,11 +134,11 @@ pub fn circle_radius(circle_size: f64) -> f64 {
 }
 
 const FADE_OUT: f64 = 150.0;
-const CENTRE: Vec2 = Vec2 { x: 256.0, y: 192.0 };
+const CENTRE: Vec2 = crate::common::StoryboardField::CENTRE;
 
 /// Builds hit-object sprites for the current beatmap into `runtime`'s storyboard.
-pub fn build_preview(runtime: &mut Runtime, options: &OsuPreviewOptions) -> PreviewStats {
-    let Some(beatmap) = runtime.context.beatmap() else {
+pub fn build_preview(sb: &mut Runtime, options: &OsuPreviewOptions) -> PreviewStats {
+    let Some(beatmap) = sb.context.beatmap() else {
         return PreviewStats::default();
     };
     let objects: Vec<HitObject> = beatmap.hit_objects.clone();
@@ -151,7 +151,7 @@ pub fn build_preview(runtime: &mut Runtime, options: &OsuPreviewOptions) -> Prev
     };
     for object in &objects {
         build_object(
-            &mut *runtime.storyboard,
+            &mut *sb.storyboard,
             object,
             options,
             approach,
@@ -173,7 +173,8 @@ fn build_object(
     let offset = options.audio_offset;
     let start = object.start_time + offset;
     let end = object.end_time + offset;
-    let position = object.position + object.stack_offset;
+    let position =
+        crate::common::OsuPlayfield::playfield_to_storyboard(object.position + object.stack_offset);
 
     if matches!(object.kind, HitObjectKind::Spinner) {
         build_spinner(storyboard, object, options, start, end, stats);
@@ -188,28 +189,28 @@ fn build_object(
             start,
             object.color,
             object.color,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             start - approach,
             start,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             start,
             start + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start,
             start,
             radius / 64.0,
             radius / 64.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         stats.sprites_created += 1;
     }
@@ -227,28 +228,36 @@ fn build_object(
             start - approach + 200.0,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start - approach,
             start,
             4.0,
             1.0,
-            crate::animations::Easing::Out,
+            crate::animations::OsbEasing::Out,
         );
         sprite.fade(
             start,
             start + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         stats.sprites_created += 1;
     }
 
     if let HitObjectKind::Slider(path) = &object.kind {
         if options.elements.slider_body {
-            let sampled = path.sampled().to_vec();
+            let sampled: Vec<Vec2> = path
+                .sampled()
+                .iter()
+                .map(|point| {
+                    crate::common::OsuPlayfield::playfield_to_storyboard(
+                        *point + object.stack_offset,
+                    )
+                })
+                .collect();
             let duration = (end - start).max(0.0);
             for pair in sampled.windows(2) {
                 // A body segment per sampled subpath span, so the polyline is
@@ -260,8 +269,8 @@ fn build_object(
                     pair[0],
                 );
                 let sprite = storyboard.sprite_mut(handle);
-                sprite.fade(start, end, 1.0, 1.0, crate::animations::Easing::None);
-                sprite.scale(start, start, 1.0, 1.0, crate::animations::Easing::None);
+                sprite.fade(start, end, 1.0, 1.0, crate::animations::OsbEasing::None);
+                sprite.scale(start, start, 1.0, 1.0, crate::animations::OsbEasing::None);
                 let _ = duration;
                 stats.sprites_created += 1;
             }
@@ -274,8 +283,16 @@ fn build_object(
                 position,
             );
             let sprite = storyboard.sprite_mut(handle);
-            sprite.fade(start, end, 1.0, 1.0, crate::animations::Easing::None);
-            let sampled = path.sampled().to_vec();
+            sprite.fade(start, end, 1.0, 1.0, crate::animations::OsbEasing::None);
+            let sampled: Vec<Vec2> = path
+                .sampled()
+                .iter()
+                .map(|point| {
+                    crate::common::OsuPlayfield::playfield_to_storyboard(
+                        *point + object.stack_offset,
+                    )
+                })
+                .collect();
             let duration = (end - start).max(1.0);
             let total = sampled.len().max(1) as f64;
             let mut time = start;
@@ -286,7 +303,7 @@ fn build_object(
                     next_time,
                     *point,
                     *point,
-                    crate::animations::Easing::None,
+                    crate::animations::OsbEasing::None,
                 );
                 time = next_time;
             }
@@ -316,14 +333,14 @@ fn build_object(
                 start,
                 0.0,
                 1.0,
-                crate::animations::Easing::None,
+                crate::animations::OsbEasing::None,
             );
             sprite.fade(
                 start,
                 start + FADE_OUT,
                 1.0,
                 0.0,
-                crate::animations::Easing::None,
+                crate::animations::OsbEasing::None,
             );
             stats.sprites_created += 1;
         }
@@ -352,23 +369,23 @@ fn build_spinner(
             start + 200.0,
             0.0,
             1.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.fade(
             end,
             end + FADE_OUT,
             1.0,
             0.0,
-            crate::animations::Easing::None,
+            crate::animations::OsbEasing::None,
         );
         sprite.scale(
             start,
             start + (end - start) * 0.5,
             0.6,
             1.0,
-            crate::animations::Easing::Out,
+            crate::animations::OsbEasing::Out,
         );
-        sprite.rotate(start, end, 0.0, 4.0, crate::animations::Easing::None);
+        sprite.rotate(start, end, 0.0, 4.0, crate::animations::OsbEasing::None);
         stats.sprites_created += 1;
     }
 }
@@ -402,8 +419,8 @@ impl crate::storyboarding::Effect for OsuPreviewEffect {
     fn generate(&mut self, context: &mut Context) -> Storyboard {
         let mut storyboard = Storyboard::new();
         {
-            let mut runtime = Runtime::new(&mut storyboard, context);
-            build_preview(&mut runtime, &self.options);
+            let mut sb = Runtime::new(&mut storyboard, context);
+            build_preview(&mut sb, &self.options);
         }
         storyboard
     }
@@ -522,8 +539,8 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Circle,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
-        let stats = build_preview(&mut runtime, &OsuPreviewOptions::default());
+        let mut sb = Runtime::new(&mut storyboard, &mut context);
+        let stats = build_preview(&mut sb, &OsuPreviewOptions::default());
         assert_eq!(stats.hit_objects, 1);
         assert_eq!(stats.sprites_created, 2);
         assert_eq!(storyboard.layer(OsbLayer::Foreground).len(), 2);
@@ -542,7 +559,7 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Circle,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
+        let mut sb = Runtime::new(&mut storyboard, &mut context);
         let options = OsuPreviewOptions {
             elements: ElementToggles {
                 approach_circle: false,
@@ -550,7 +567,7 @@ mod tests {
             },
             ..OsuPreviewOptions::default()
         };
-        let stats = build_preview(&mut runtime, &options);
+        let stats = build_preview(&mut sb, &options);
         assert_eq!(stats.sprites_created, 1);
     }
 
@@ -564,8 +581,8 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Spinner,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
-        let stats = build_preview(&mut runtime, &OsuPreviewOptions::default());
+        let mut sb = Runtime::new(&mut storyboard, &mut context);
+        let stats = build_preview(&mut sb, &OsuPreviewOptions::default());
         assert_eq!(stats.sprites_created, 1);
     }
 }

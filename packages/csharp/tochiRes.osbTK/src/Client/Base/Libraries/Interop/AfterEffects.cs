@@ -1,0 +1,117 @@
+#nullable disable
+using System;
+using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+using Model = tochiRes.osbTK.Model;
+
+
+namespace tochiRes.osbTK.Client.Base.Libraries;
+
+/// <summary>
+/// The abstract stateless OsbClient `AfterEffects` base client.
+/// </summary>
+public abstract class AfterEffects
+{
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;
+
+    /// <summary>The generated `AfterEffects` API client bound to the stateless native bridge.</summary>
+    protected static AfterEffectsAPI Api =>
+        new AfterEffectsAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
+
+    /// <summary>
+    /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+    /// </summary>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAep() =>
+        ParseAep(new AeParseAepOptions {  });
+
+    /// <summary>
+    /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+    /// </summary>
+    /// <param name="bytes">The `.aep` file bytes.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAep(List<int> bytes) =>
+        ParseAep(new AeParseAepOptions { Bytes = bytes });
+
+    /// <summary>
+    /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+    /// </summary>
+    /// <param name="bytes">The `.aep` file bytes.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAep(List<int> bytes, AeParseAepOptions options)
+    {
+        options.Bytes = bytes;
+        return ParseAep(options);
+    }
+
+    /// <summary>
+    /// Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+    /// </summary>
+    /// <param name="options">`AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAep(AeParseAepOptions options) => Api.ParseAep(new Model.AeParseAepRequest(bytes: options.Bytes, options: options.Options, path: options.Path));
+
+    /// <summary>
+    /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+    /// </summary>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAepx() =>
+        ParseAepx(new AeParseAepxOptions {  });
+
+    /// <summary>
+    /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+    /// </summary>
+    /// <param name="options">How keyframes are parsed (custom easing intensity, ...).</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAepx(Model.AeParseOptions options) =>
+        ParseAepx(new AeParseAepxOptions { Options = options });
+
+    /// <summary>
+    /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+    /// </summary>
+    /// <param name="options">How keyframes are parsed (custom easing intensity, ...).</param>
+    /// <param name="moreOptions">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAepx(Model.AeParseOptions options, AeParseAepxOptions moreOptions)
+    {
+        moreOptions.Options = options;
+        return ParseAepx(moreOptions);
+    }
+
+    /// <summary>
+    /// Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+    /// </summary>
+    /// <param name="options">`AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseAepx(AeParseAepxOptions options) => Api.ParseAepx(new Model.AeParseAepxRequest(options: options.Options, path: options.Path, text: options.Text));
+
+    /// <summary>
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+    /// </summary>
+    /// <param name="snapshot">The rows (from `Project.snapshotAe` or a live extraction).</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseLive(Model.AeLiveSnapshot snapshot) =>
+        ParseLive(new AeParseLiveOptions { Snapshot = snapshot });
+
+    /// <summary>
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+    /// </summary>
+    /// <param name="snapshot">The rows (from `Project.snapshotAe` or a live extraction).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseLive(Model.AeLiveSnapshot snapshot, AeParseLiveOptions options)
+    {
+        options.Snapshot = snapshot;
+        return ParseLive(options);
+    }
+
+    /// <summary>
+    /// Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+    /// </summary>
+    /// <param name="options">`AfterEffects.parseLive`: the live-extraction rows of a project database.</param>
+    /// <returns>The project</returns>
+    public static Model.AeProject ParseLive(AeParseLiveOptions options) => Api.ParseLive(new Model.AeParseLiveRequest(options: options.Options, snapshot: options.Snapshot));
+}

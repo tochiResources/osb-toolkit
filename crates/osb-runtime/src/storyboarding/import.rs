@@ -6,12 +6,23 @@
 //! letters) and replays them onto the sprite/command model. Command groups are
 //! recognised by indentation, matching the `.osb` format.
 
-use crate::animations::Easing;
+use crate::animations::OsbEasing;
 use crate::math::{Color4, Vec2};
 
 use super::runtime::Storyboard;
 use super::sprite::OsbSprite;
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
+
+/// Reads a `.osb` storyboard file and parses it into a new storyboard.
+///
+/// This is the shared file importer behind `IO.importOsb` and
+/// `Generator.importOsb`.
+pub fn import_osb_file(path: impl AsRef<std::path::Path>) -> crate::RuntimeResult<Storyboard> {
+    let text = osb_core::io::read_string(path)?;
+    let mut storyboard = Storyboard::new();
+    import_osb(&mut storyboard, &text);
+    Ok(storyboard)
+}
 
 /// Replays `.osb` storyboard `text` into `storyboard`.
 pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
@@ -57,7 +68,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                 }
                 match values[0] {
                     "Sprite" => {
-                        let layer = values.get(1).copied().unwrap_or("").to_string();
+                        let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let position = Vec2::new(
@@ -70,7 +81,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                         current = Some((layer, index));
                     }
                     "Animation" => {
-                        let layer = values.get(1).copied().unwrap_or("").to_string();
+                        let layer = layer_name(values.get(1).copied());
                         let origin = parse_origin(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let position = Vec2::new(
@@ -98,7 +109,7 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
                     }
                     "Sample" => {
                         let time = parse_f64(values.get(1).copied());
-                        let layer = values.get(2).copied().unwrap_or("");
+                        let layer = layer_name(values.get(2).copied());
                         let path = remove_quotes(values.get(3).copied().unwrap_or(""));
                         let volume = parse_f64(values.get(4).copied());
                         storyboard.layer(layer).create_sample(path, time, volume);
@@ -135,6 +146,21 @@ pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
     }
 }
 
+/// The layer name of an object line's layer field: osu! also accepts the layer
+/// index (`0` Background, `1` Fail, `2` Pass, `3` Foreground, `4` Overlay).
+fn layer_name(value: Option<&str>) -> String {
+    let value = value.unwrap_or("");
+    match value {
+        "0" => "Background",
+        "1" => "Fail",
+        "2" => "Pass",
+        "3" => "Foreground",
+        "4" => "Overlay",
+        other => other,
+    }
+    .to_string()
+}
+
 /// Applies a command line (`F/S/V/R/M/MX/MY/C/P`) to the current sprite.
 fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>, values: &[&str]) {
     let Some(sprite) = current_sprite(storyboard, current) else {
@@ -150,8 +176,8 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
     let easing = values
         .get(1)
         .and_then(|v| v.parse::<u8>().ok())
-        .and_then(Easing::from_id)
-        .unwrap_or(Easing::None);
+        .and_then(OsbEasing::from_id)
+        .unwrap_or(OsbEasing::None);
     let start = parse_f64(values.get(2).copied());
     let end = parse_f64(values.get(3).copied());
 
@@ -214,7 +240,7 @@ fn apply_command(storyboard: &mut Storyboard, current: &Option<(String, usize)>,
                 Some("V") => ParameterType::FlipVertical,
                 _ => return,
             };
-            sprite.parameter(start, end, parameter, 0.0, 1.0, Easing::None);
+            sprite.parameter(start, end, parameter, 1.0, 1.0, easing);
         }
         _ => {}
     }

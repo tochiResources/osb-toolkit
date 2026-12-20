@@ -1,0 +1,53 @@
+{
+    "$comment": "Real storyboards for the benchmarks and the end-to-end tests, copied verbatim from each beatmap set (kept byte-identical: see .gitattributes). `mapper` hosts the set; `storyboarder` made the storyboard (from the set's description).",
+    "storyboards": [
+        {
+            "id": 2301567,
+            "file": "2301567.osb",
+            "artist": "SHIKI",
+            "title": "Angelic layer (Kurubukko Remix)",
+            "mapper": "Lince Cosmico",
+            "storyboarder": {
+                "name": "tochiii",
+                "link": "https://osu.ppy.sh/users/3664366"
+            },
+            "link": "https://osu.ppy.sh/beatmapsets/2301567"
+        },
+        {
+            "id": 1777727,
+            "file": "1777727.osb",
+            "artist": "compllege / Diverse System / wavforme",
+            "title": "Taishi.App.Team//songs_compilation::1",
+            "mapper": "-Tochi",
+            "storyboarder": {
+                "name": "tochiii",
+                "link": "https://osu.ppy.sh/users/3664366"
+            },
+            "link": "https://osu.ppy.sh/beatmapsets/1777727"
+        },
+        {
+            "id": 1382661,
+            "file": "1382661.osb",
+            "artist": "Endorfin. & Feryquitous",
+            "title": "Sincuvate",
+            "mapper": "Sagon",
+            "storyboarder": {
+                "name": "LeeGod",
+                "link": "https://osu.ppy.sh/users/15148343"
+            },
+            "link": "https://osu.ppy.sh/beatmapsets/1382661"
+        },
+        {
+            "id": 582089,
+            "file": "582089.osb",
+            "artist": "Camellia vs Akira Complex",
+            "title": "Reality Distortion",
+            "mapper": "rrtyui",
+            "storyboarder": {
+                "name": "rrtyui",
+                "link": "https://osu.ppy.sh/users/352328"
+            },
+            "link": "https://osu.ppy.sh/beatmapsets/582089"
+        }
+    ]
+}

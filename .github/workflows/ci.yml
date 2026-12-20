@@ -2,26 +2,54 @@
 name: CI
 on:
   push:
-    branches: [dev]
+    branches: [main]
   pull_request:
-    branches: [release/**, feat/**, feature/**, fix/**, chore/**]
+    branches:
+      - main
+      - dev
+      - release/**
+      - feat/**
+      - feature/**
+      - fix/**
+      - chore/**
+      - dependabot/**
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: wasm32-unknown-unknown
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - uses: actions/setup-dotnet@v4
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |-
+            8.0.x
+            10.0.x
+      - name: Install wasm-bindgen
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@0.2.129
+      - name: Install clang for the WASM SQLite
+        run: sudo apt-get update && sudo apt-get install -y clang llvm
+      - uses: mozilla-actions/sccache-action@v0.0.9
+      - name: Cache NuGet packages
+        uses: actions/cache@v5
+        with:
+          path: ~/.nuget/packages
+          key: "nuget-${{ runner.os }}-${{ github.run_id }}"
+          restore-keys: "nuget-${{ runner.os }}-"
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@v1.22.0
+        uses: voidzero-dev/setup-vp@v1.23.1
         with:
           node-version: "22"
           cache: true
@@ -35,17 +63,27 @@ jobs:
       - name: Verify generated files are in sync
         run: yarn dbx sync --check --recursive
       - name: Build
-        run: yarn build
+        run: yarn build:packages
       - run: dotnet tool restore
-      - run: yarn typecheck
-      - run: yarn lint
-      - run: yarn test
-      - run: yarn clean:rust:if-large
-      - run: tsx scripts/cargo.ts test --workspace
-      - run: rustup target add wasm32-unknown-unknown
-      - run: cargo install wasm-bindgen-cli --version 0.2.129 --locked
-      - run: yarn build:native
-      - run: yarn test:csharp
-      - run: yarn test:cpp
-      - run: yarn test:python
-      - run: yarn test:wasm
+      - name: Typecheck
+        run: yarn typecheck
+      - name: Lint
+        run: yarn lint
+      - name: Test the TypeScript packages
+        run: yarn test
+      - name: Test the Rust workspace
+        run: yarn test:rust
+      - name: Build the native library
+        run: yarn build:native
+      - name: Test the C# SDK
+        run: yarn test:csharp
+      - name: Test the C++ SDK
+        run: yarn test:cpp
+      - name: Test the Python SDK
+        run: yarn test:python
+      - name: Test the WASM SDK
+        run: yarn test:wasm
+    env:
+      RUSTC_WRAPPER: sccache
+      SCCACHE_GHA_ENABLED: "true"
+      CARGO_INCREMENTAL: "0"

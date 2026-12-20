@@ -1,21 +1,21 @@
 [package]
 name = "osb-media"
 description = "Media library: video/audio probing, frame extraction and image-sequence encoding, over the ffmpeg/ffprobe binaries (M26)."
-version = "0.1.0"
+version = "0.17.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
 
 [dependencies]
-osb-core = { path = "../osb-core" }
-osb-runtime = { path = "../osb-runtime" }
+osb-api = { version = "0.17.0", path = "../osb-api" }
+osb-core = { version = "0.17.0", path = "../osb-core" }
+osb-gameplay = { version = "0.17.0", path = "../osb-gameplay" }
+osb-runtime = { version = "0.17.0", path = "../osb-runtime" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 utoipa = { version = "6" }
-
-[dev-dependencies]
-image = { version = "0.25", default-features = false, features = ["png"] }
 
 [lints]
 workspace = true

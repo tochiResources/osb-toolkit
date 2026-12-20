@@ -19,17 +19,23 @@ pub mod helpers;
 mod libraries;
 mod runtime;
 
-pub mod clean;
+pub mod osb_client;
 
 pub use client::Client;
 pub use error::Error;
-pub use generator::{run, Generate, Generator};
+pub use generator::{run, Generate, Generator, IntoObjectLookup, ObjectLookup};
 pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,
 };
-pub use runtime::{Runtime, Segment, Transaction};
+pub use osb_client::{OsuPlayfield, StoryboardField};
+pub use runtime::{
+    create_storyboard, create_storyboard_with, Disposable, Group, IntoLayerLookup, LayerLookup,
+    Runtime, StoryboardOptions, Transaction,
+};
 
+/// The static After Effects project parser (`osb-ae`): `.aep`/`.aepx` files without After Effects.
+pub use osb_ae as ae;
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks
 /// to the filesystem. Re-exported so SDK consumers use the canonical paths,
 /// reads, writes and temp-file helpers rather than `std::fs`.

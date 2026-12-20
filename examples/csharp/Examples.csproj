@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>OsbExamples</RootNamespace>
+    <AssemblyName>OsbExamples</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <!-- Default example. Override ExampleStartup on the command line, e.g.
+         -p:ExampleStartup=OsbExamples.Libraries.Core (run with dotnet run). -->
+    <ExampleStartup Condition="'$(ExampleStartup)' == ''">OsbExamples.Storyboard.SimpleStoryboard</ExampleStartup>
+    <StartupObject>$(ExampleStartup)</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\packages\csharp\tochiRes.osbTK\tochiRes.osbTK.csproj" />
+    <Compile Include="$(IntermediateOutputPath)ExampleStartup.g.cs" />
+  </ItemGroup>
+
+  <!-- Make incremental builds notice when ExampleStartup changes, so each
+       `dotnet run -p:ExampleStartup=...` picks up the selected entry point. -->
+  <Target Name="StampExampleStartup" BeforeTargets="CoreCompile">
+    <WriteLinesToFile
+      File="$(IntermediateOutputPath)ExampleStartup.g.cs"
+      Lines="// $(ExampleStartup)"
+      Overwrite="true"
+      WriteOnlyWhenDifferent="true"
+    />
+  </Target>
+
+</Project>

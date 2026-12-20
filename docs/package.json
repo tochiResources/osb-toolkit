@@ -1,25 +1,27 @@
 {
     "name": "@tochii/osb-toolkit-docs",
-    "version": "0.7.0",
+    "version": "0.16.1",
     "private": true,
     "type": "module",
-    "description": "osbTK documentation (VitePress).",
+    "description": "osbTK docs.",
     "scripts": {
         "dev": "vitepress dev",
         "preview": "vitepress preview --outDir dist"
     },
     "devDependencies": {
         "@types/node": "catalog:",
+        "chart.js": "^4.6.3",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vitepress": "^1.6.3"
+        "vitepress": "^1.6.4",
+        "vue-chartjs": "^5.3.7"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {
         "node": ">=22.5.0"
     },
     "license": "MIT",
-    "homepage": "https://osb-toolkit.tochi.moe",
+    "homepage": "https://osbtk.tochi.moe",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/tochiResources/osb-toolkit.git",

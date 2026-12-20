@@ -14,6 +14,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- The SDK entry class is intentionally named `osb` (lower-case). -->
     <NoWarn>$(NoWarn);CS8981</NoWarn>
+    <!-- Compile in-process: no VBCSCompiler server is left running after a
+         build, test or benchmark run. -->
+    <UseSharedCompilation>false</UseSharedCompilation>
   </PropertyGroup>
 
 </Project>

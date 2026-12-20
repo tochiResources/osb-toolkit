@@ -1,0 +1,118 @@
+{
+    "name": "@tochii/osb-sdk-js",
+    "version": "0.15.0",
+    "description": "Typed TypeScript SDK over the osbTK native engine (section 5.13, M21): OpenAPI-generated models and clients driven through the WASM bridge.",
+    "type": "module",
+    "license": "MIT",
+    "author": "T0chi",
+    "homepage": "https://osbtk.tochi.moe",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/tochiResources/osb-toolkit.git",
+        "directory": "packages/js"
+    },
+    "dependencies": {
+        "@tochii/errors": "^0.1.14",
+        "@tochii/osb-sdk-wasm": "workspace:*"
+    },
+    "devDependencies": {
+        "@deltabox/toolchain": "catalog:",
+        "@types/node": "catalog:",
+        "tsx": "catalog:",
+        "typescript": "catalog:"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "packageManager": "yarn@4.17.1",
+    "engines": {
+        "node": ">=22.5.0"
+    },
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "files": [
+        "dist",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            },
+            "default": "./dist/index.js"
+        },
+        "./async": {
+            "import": {
+                "types": "./dist/async.d.ts",
+                "default": "./dist/async.js"
+            },
+            "require": {
+                "types": "./dist/async.d.cts",
+                "default": "./dist/async.cjs"
+            },
+            "default": "./dist/async.js"
+        },
+        "./async/node": {
+            "import": {
+                "types": "./dist/async/node.d.ts",
+                "default": "./dist/async/node.js"
+            },
+            "require": {
+                "types": "./dist/async/node.d.cts",
+                "default": "./dist/async/node.cjs"
+            },
+            "default": "./dist/async/node.js"
+        },
+        "./async/browser": {
+            "import": {
+                "types": "./dist/async/browser.d.ts",
+                "default": "./dist/async/browser.js"
+            },
+            "require": {
+                "types": "./dist/async/browser.d.cts",
+                "default": "./dist/async/browser.cjs"
+            },
+            "default": "./dist/async/browser.js"
+        },
+        "./core": {
+            "import": {
+                "types": "./dist/core.d.ts",
+                "default": "./dist/core.js"
+            },
+            "require": {
+                "types": "./dist/core.d.cts",
+                "default": "./dist/core.cjs"
+            },
+            "default": "./dist/core.js"
+        },
+        "./node": {
+            "import": {
+                "types": "./dist/node.d.ts",
+                "default": "./dist/node.js"
+            },
+            "require": {
+                "types": "./dist/node.d.cts",
+                "default": "./dist/node.cjs"
+            },
+            "default": "./dist/node.js"
+        },
+        "./browser": {
+            "import": {
+                "types": "./dist/browser.d.ts",
+                "default": "./dist/browser.js"
+            },
+            "require": {
+                "types": "./dist/browser.d.cts",
+                "default": "./dist/browser.cjs"
+            },
+            "default": "./dist/browser.js"
+        },
+        "./package.json": "./package.json"
+    }
+}

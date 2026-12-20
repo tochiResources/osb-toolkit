@@ -7,14 +7,17 @@
 //! the After Effects, Premiere Pro and DaVinci Resolve adapters supply the pixel
 //! buffer, time, parameter values and asset resolution.
 
+pub mod after_effects;
 pub mod animations;
 pub mod assets;
 pub mod audio;
+pub mod command_reduce;
 pub mod common;
 pub mod context;
 pub mod diagnostics;
 pub mod error;
 pub mod host;
+pub mod import;
 pub mod instance;
 pub mod mapset;
 pub mod optimize;
@@ -24,6 +27,7 @@ pub mod preview;
 pub mod render;
 pub mod storyboarding;
 pub mod storyboarding3d;
+pub mod world;
 
 /// The shared math types (`osb-core::math`), re-exported so `crate::math::*` and
 /// `osb_runtime::math::*` paths stay stable.
@@ -37,7 +41,7 @@ pub use error::{RuntimeError, RuntimeResult};
 
 /// Types generated effect code imports with a single `use osb_runtime::prelude::*;`.
 pub mod prelude {
-    pub use crate::animations::{Easing, Interpolate, Keyframe, KeyframedValue};
+    pub use crate::animations::{Interpolate, Keyframe, KeyframedValue, OsbEasing};
     pub use crate::assets::{Bitmap, Texture, TextureStore};
     pub use crate::audio::AudioBuffer;
     pub use crate::context::Context;
@@ -51,8 +55,9 @@ pub mod prelude {
     };
     pub use crate::render::{render, Concurrency, RenderOptions};
     pub use crate::storyboarding::{
-        AnimationMeta, Command, CommandType, Effect, ExportItem, Layer, LayerHandle, LayerKey,
-        Loop, OsbLayer, OsbLoopType, OsbOrigin, OsbSample, OsbSprite, ParameterType, Runtime,
-        SpriteHandle, SpriteTarget, Storyboard, Trigger,
+        AnimationMeta, Command, CommandType, Effect, ExportItem, ExportItemOwned, Layer,
+        LayerHandle, LayerKey, Loop, OsbLayer, OsbLoopType, OsbOrigin, OsbSample, OsbSprite,
+        ParameterType, ResolvedSpriteState, Runtime, SampleHandle, SpriteHandle, SpriteTarget,
+        Storyboard, Trigger, VectorTransform2d,
     };
 }

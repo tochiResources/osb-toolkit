@@ -1,7 +1,7 @@
 [package]
 name = "osb-api"
 description = "Typed wire contract for the osbTK native bridge and the OpenAPI schema generated from it (M21)."
-version = "0.1.0"
+version = "0.17.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
@@ -15,9 +15,10 @@ name = "osbtk-openapi"
 path = "src/bin/openapi.rs"
 
 [dependencies]
-osb-image = { path = "../osb-image" }
-osb-media = { path = "../osb-media" }
-osb-runtime = { path = "../osb-runtime" }
+osb-image = { version = "0.17.0", path = "../osb-image" }
+osb-runtime = { version = "0.17.0", path = "../osb-runtime" }
+osb-project = { version = "0.17.0", path = "../osb-project" }
+osb-scriptgen = { version = "0.17.0", path = "../osb-scriptgen" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 utoipa = { version = "6" }

@@ -16,8 +16,9 @@ segment.
 `crates/osb-runtime` owns the storyboard model: layers, sprites, animations,
 timelines, loops and triggers, 3D scene baking, and render-time sampling.
 `crates/osb-core` provides math, I/O and curve primitives. The capability crates
-add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`) and
-After Effects script parsing (`osb-parser-ae`).
+add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`),
+After Effects project parsing (`osb-ae`), project archives (`osb-project`) and
+storybrew/AeBrew script generation (`osb-scriptgen`).
 
 ## 3. Native bridge
 
@@ -28,5 +29,15 @@ browser. Both ship as the surfaces the generated SDKs drive.
 ## 4. SDK layer
 
 The generated clients install a small interceptor that routes each call to the
-native JSON bridge. The stateless surface is a single `Core` class; the
-runtime/handle-bound surfaces are `Generator`, `Layer`, `Sprite` and friends.
+native JSON bridge. Stateless tags (any tag without an `x-osbtk-runtime`
+operation) are static clients that cannot be instantiated. `Generator` is the
+only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
+`Animation`, `Sample` and `Audio` are factory-created runtime clients.
+
+Generated packages live under `packages/{js,wasm,cpp,csharp,go,java,python}` (with
+the OpenAPI contract in `packages/openapi`). Models, APIs and clean client
+classes are grouped into category folders; stateless clean classes live under
+`libraries/<category>`, runtime classes under `runtime/<category>`, and core
+classes under `core/<category>`. Namespace-coupled languages keep their public
+namespaces unchanged while folder-based languages use the category tree. See
+[the authoring guide](./authoring.md#generated-package-and-category-layout).

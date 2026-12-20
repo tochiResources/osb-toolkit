@@ -48,6 +48,20 @@ impl Texture {
         })
     }
 
+    /// Encodes this RGBA8 texture as PNG bytes.
+    pub fn to_png_bytes(&self) -> Result<Vec<u8>, String> {
+        let image = image::RgbaImage::from_raw(self.width, self.height, self.pixels.clone())
+            .ok_or_else(|| "texture buffer size mismatch".to_string())?;
+        let mut bytes = Vec::new();
+        image
+            .write_to(
+                &mut std::io::Cursor::new(&mut bytes),
+                image::ImageFormat::Png,
+            )
+            .map_err(|error| error.to_string())?;
+        Ok(bytes)
+    }
+
     /// Nearest-neighbour sample; returns transparent black outside the bounds.
     pub fn sample(&self, x: f64, y: f64) -> [u8; 4] {
         if x < 0.0 || y < 0.0 || x >= self.width as f64 || y >= self.height as f64 {
@@ -87,6 +101,18 @@ impl TextureStore {
 
     pub fn get(&self, path: &str) -> Option<&Texture> {
         self.textures.get(&normalize(path))
+    }
+
+    /// Every stored texture as `(normalized path, texture)` sorted by path for
+    /// deterministic output.
+    pub fn entries(&self) -> Vec<(&str, &Texture)> {
+        let mut entries: Vec<(&str, &Texture)> = self
+            .textures
+            .iter()
+            .map(|(path, texture)| (path.as_str(), texture))
+            .collect();
+        entries.sort_by(|a, b| a.0.cmp(b.0));
+        entries
     }
 
     pub fn len(&self) -> usize {

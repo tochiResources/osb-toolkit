@@ -1,0 +1,193 @@
+use super::*;
+
+#[test]
+fn switch_texture_hard_cuts_commands() {
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.move_x(1500.0, 2000.0, 0.0, 100.0, OsbEasing::None);
+    let mut next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
+    assert_eq!(
+        sprite.active_spans,
+        vec![ActiveSpan::new(None, Some(500.0))]
+    );
+    assert_eq!(next.active_spans, vec![ActiveSpan::new(Some(500.0), None)]);
+    // Output applies the spans.
+    for piece in [&mut sprite, &mut next] {
+        let spans = crate::storyboarding::spans::resolve(&piece.active_spans);
+        assert!(piece.split_to(&spans).is_some_and(|rest| rest.is_empty()));
+    }
+    let ends = |sprite: &OsbSprite| {
+        sprite
+            .commands()
+            .values()
+            .flatten()
+            .map(|command| (command.start_time, command.end_time))
+            .collect::<Vec<_>>()
+    };
+    assert!(
+        ends(&sprite).iter().all(|&(_, end)| end <= 500.0),
+        "{:?}",
+        ends(&sprite)
+    );
+    assert!(
+        ends(&next).iter().all(|&(start, _)| start >= 500.0),
+        "{:?}",
+        ends(&next)
+    );
+    assert_eq!(next.texture_path, "sb/b.png");
+    assert!((next.opacity_at(500.0) - 0.5).abs() < 1e-9);
+    assert!((sprite.opacity_at(500.0) - 0.5).abs() < 1e-9);
+}
+
+fn fades(sprite: &OsbSprite) -> Vec<(f64, f64, f64, f64)> {
+    sprite
+        .commands()
+        .get(&CommandType::Fade)
+        .map(|commands| {
+            commands
+                .iter()
+                .map(|c| {
+                    (
+                        c.start_time,
+                        c.end_time,
+                        c.start_value.as_scalar(),
+                        c.end_value.as_scalar(),
+                    )
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+#[test]
+fn clip_pins_both_edges_with_fades_holding_the_opacity() {
+    // No fade of its own: the span edges are pinned with the initial opacity.
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.move_x(0.0, 2000.0, 0.0, 200.0, OsbEasing::None);
+    assert!(sprite.clip_to(Some(500.0), Some(1500.0)));
+    assert_eq!(
+        fades(&sprite),
+        vec![(500.0, 500.0, 1.0, 1.0), (1500.0, 1500.0, 1.0, 1.0)]
+    );
+
+    // A fade crossing the in point is split there; the out point, after the
+    // last fade, holds the opacity the fade left.
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.move_x(0.0, 2000.0, 0.0, 200.0, OsbEasing::None);
+    assert!(sprite.clip_to(Some(500.0), Some(1500.0)));
+    let pinned = fades(&sprite);
+    assert_eq!(pinned.first().map(|f| (f.0, f.2)), Some((500.0, 0.5)));
+    assert_eq!(pinned.last(), Some(&(1500.0, 1500.0, 1.0, 1.0)));
+    let first = sprite.commands().values().flatten().map(|c| c.start_time);
+    assert_eq!(first.fold(f64::INFINITY, f64::min), 500.0);
+}
+
+#[test]
+fn clip_makes_a_command_less_sprite_visible_over_its_span() {
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.initial_opacity = 0.75;
+    assert!(sprite.clip_to(Some(100.0), Some(900.0)));
+    assert_eq!(
+        fades(&sprite),
+        vec![(100.0, 100.0, 0.75, 0.75), (900.0, 900.0, 0.75, 0.75)]
+    );
+    // An open in point leaves a command-less sprite undrawn.
+    let mut open = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    assert!(!open.clip_to(None, Some(900.0)));
+}
+
+#[test]
+fn samples_move_and_fade() {
+    let mut sprite = OsbSprite::new("sb/bar.png", OsbOrigin::Centre);
+    sprite.move_(
+        0.0,
+        100.0,
+        Vec2::new(0.0, 0.0),
+        Vec2::new(100.0, 0.0),
+        OsbEasing::None,
+    );
+    sprite.fade(0.0, 100.0, 0.0, 1.0, OsbEasing::None);
+    assert_eq!(sprite.position_at(0.0), Vec2::new(0.0, 0.0));
+    assert!((sprite.position_at(50.0).x - 50.0).abs() < 1e-4);
+    assert!((sprite.opacity_at(50.0) - 0.5).abs() < 1e-4);
+    assert_eq!(sprite.opacity_at(500.0), 1.0);
+}
+
+#[test]
+fn loop_repeats_local_time() {
+    let mut sprite = OsbSprite::new("sb/bar.png", OsbOrigin::Centre);
+    {
+        let loop_group = sprite.loop_(0.0, 200.0, 0, OsbLoopType::LoopForever);
+        loop_group.move_(
+            0.0,
+            100.0,
+            Vec2::new(0.0, 0.0),
+            Vec2::new(10.0, 0.0),
+            OsbEasing::None,
+        );
+    }
+    assert!((sprite.position_at(50.0).x - 5.0).abs() < 1e-4);
+    assert!((sprite.position_at(150.0).x - 5.0).abs() < 1e-4);
+}
+
+#[test]
+fn samples_an_animated_anchor() {
+    let mut sprite = OsbSprite::new("sb/bar.png", OsbOrigin::Centre);
+    // The initial anchor offset applies until the first command starts.
+    sprite.set_anchor(Vec2::new(1.0, 2.0));
+    assert_eq!(sprite.anchor_at(0.0), Vec2::new(1.0, 2.0));
+    sprite.anchor(
+        0.0,
+        100.0,
+        Vec2::new(0.0, 0.0),
+        Vec2::new(10.0, 20.0),
+        OsbEasing::None,
+    );
+    assert_eq!(sprite.anchor_at(0.0), Vec2::new(0.0, 0.0));
+    assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);
+    assert!((sprite.anchor_at(50.0).y - 10.0).abs() < 1e-4);
+    assert_eq!(sprite.anchor_at(500.0), Vec2::new(10.0, 20.0));
+}
+
+#[test]
+fn loop_animates_the_anchor() {
+    let mut sprite = OsbSprite::new("sb/bar.png", OsbOrigin::Centre);
+    {
+        let loop_group = sprite.loop_(0.0, 200.0, 0, OsbLoopType::LoopForever);
+        loop_group.anchor(
+            0.0,
+            100.0,
+            Vec2::new(0.0, 0.0),
+            Vec2::new(10.0, 0.0),
+            OsbEasing::None,
+        );
+    }
+    assert!((sprite.anchor_at(50.0).x - 5.0).abs() < 1e-4);
+    assert!((sprite.anchor_at(150.0).x - 5.0).abs() < 1e-4);
+}
+
+#[test]
+fn clipping_cubic_bezier_preserves_its_motion() {
+    use crate::animations::CubicBezierEasing;
+    let curve = CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0);
+    let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+    sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+    sprite.set_last_cubic_bezier(CommandType::Fade, Some(curve));
+    assert!(sprite.clip_to(Some(250.0), Some(750.0)));
+    for t in [250.0, 375.0, 500.0, 625.0, 750.0] {
+        let expected = curve.apply(t / 1000.0);
+        assert!(
+            (sprite.opacity_at(t) - expected).abs() < 1e-3,
+            "at {t}ms expected {expected}, got {}",
+            sprite.opacity_at(t)
+        );
+    }
+    assert_eq!(
+        sprite.commands()[&CommandType::Fade]
+            .iter()
+            .filter(|command| command.cubic_bezier.is_some())
+            .count(),
+        1
+    );
+}

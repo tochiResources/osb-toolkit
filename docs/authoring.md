@@ -12,91 +12,713 @@ built live model is read back with `Generator.storyboard()`.
 
 ## TypeScript authoring
 
+The safe authoring path is `createStoryboard(callback)`,
+`createStoryboard(width, callback)`, `createStoryboard(width, height, callback)`
+or `createStoryboard(options, callback)`. It creates the runtime, passes it to
+the callback as `generator` and disposes it afterwards by default, including
+when the callback throws or rejects. `StoryboardOptions` extends
+`GeneratorContextOptions` (the generator width, height, paths, name, folder,
+RNG seed and the `filesystem` context) and adds `dispose` (default `true`).
+`filesystem` selects `native` (the default persisted filesystem), `memory` (an
+in-memory filesystem), or in TypeScript the resolved `node`/`browser`/`auto`
+host context. Write results report whether content was persisted through their
+`written` flag. Set `dispose: false` to keep the runtime alive after the
+callback for explicit cleanup; the callback's result (for example the built
+storyboard model) is returned. The default client also exposes this as
+`client.create(...)` with the same overloads. Generated methods likewise take
+required fields positionally (for example
+`layer.createSprite('sb/dot.png', OsbOrigin.Centre)`) before the options form.
+
 ```ts
-import { Easing, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
+import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
-const runtime = new Runtime(640, 480);
-const layer = await runtime.layer('Foreground');
-const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
-await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
-await sprite.endGroup();
+const storyboard = await createStoryboard(async generator => {
+  const layer = await generator.getLayer('Foreground');
+  const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+    x: 320,
+    y: 240,
+  });
+  await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+  await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
+  await sprite.endGroup();
+  return generator.storyboard();
+});
 
-const storyboard = await runtime.generator.storyboard();
 console.log(`layers: ${storyboard.layers.length}`);
-runtime.free();
+
+// Resolution can be passed positionally or through the options object:
+const custom = await createStoryboard(800, 600, async generator => {
+  return generator.storyboard();
+});
+const same = await createStoryboard({ width: 800, height: 600 }, async generator => {
+  return generator.storyboard();
+});
 ```
+
+Explicit `new Generator(...)` / `generator.dispose()` remains available for
+hosts that need to manage the runtime lifetime themselves.
+`GeneratorOptions` extends `GeneratorContextOptions` with an optional
+`configuration` fallback used by the generated clients. `Generator` is the only
+runtime client that can be initialized explicitly; remember to dispose it after
+use. The public `Generator` owns the runtime bridge and its factory-created
+clients share it.
+
+## Generated package and category layout
+
+The generated SDK packages live beside the other packages in `packages/`:
+
+- `packages/js` (`@tochii/osb-sdk-js`) with raw generated code under
+  `src/generated/{models,api,client}` and the handwritten transport seam in
+  `src/interceptor.ts`.
+- `packages/wasm` (`@tochii/osb-sdk-wasm`) with the WASM runtime, generated
+  stateless noun classes, node/browser IO hosts and public type subpaths.
+- `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`,
+  `packages/python` for the native bindings and their generated SDKs, and
+  `packages/openapi/osbtk.openapi.json` for the checked-in contract.
+- `crates/osb-sdk/src/models` for the Rust SDK models.
+
+OpenAPI models, API files and clean clients are organized by semantic
+categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
+`diagnostics`, `easing`, `image`, `io`, `keyframe`, `loops`, `media`,
+`optimize`, `orientation`, `parsing`, `procedural`, `scene`, `storyboard`,
+`subdivision`, `text`, `timeline`) as described by
+`scripts/generate-openapi/layout.ts`. API request and result models (names
+ending in `Request` or `Result`) are grouped under an additional
+`models/api/<category>` subfolder in the folder-based SDKs (for example
+`packages/js/src/generated/models/api/scene/WorldCreateRequest.ts`,
+`packages/python/osbtk/models/api/scene/world_create_request.py`,
+`packages/csharp/tochiRes.osbTK/src/Generated/Model/Api/Scene/WorldCreateRequest.cs`
+and `crates/osb-sdk/src/models/api/scene/world_create_request.rs`). Languages
+that support folder-based code splitting (`TypeScript`, `C#`, `Python`,
+`Rust`, `C++`) place raw models/APIs/clients under category folders while
+preserving their public namespaces or package re-exports (for example, C#
+keeps `tochiRes.osbTK.Model` and `tochiRes.osbTK.Api` unchanged regardless of
+the category folder and uses PascalCase `Generated/{Api,Client,Model}`
+folders, Rust re-exports every model from `osb_sdk::models`, and C++ keeps the
+root umbrella headers while splitting implementation under
+`packages/cpp/osbtk/sdk/` and `packages/cpp/osbtk/osb_client/` with
+`options/<category>`, `serializers/<category>`, `base/<category>`,
+`clients/{stateless,runtime}/<category>` and
+`impl/<section>/<category>/<Tag>.hpp`). Namespace-coupled SDK layouts (`Java`
+packages and `Go` packages) keep their section package layout.
+
+The cross-platform build pipeline is driven by `yarn sdk:build` (see
+`scripts/build.ts`) and `yarn sdk:test` (see `scripts/test-sdk.ts`). It stages
+native runtime libraries and built SDK packages for each target under
+`dist/sdk/<target>/` with a manifest, and `yarn sdk:test --target <target>` runs
+the examples in `examples/` against those staged packages (switching imports
+from workspace sources to the built artifacts). The dbx-managed
+`.github/workflows/sdk.yml` matrix runs the same build/test flow on Windows,
+Linux, macOS and WASM runners.
+
+Changelog versioning uses the `individual` target so each workspace only bumps
+when its own source or a dependency changed. The top-level `changelog` config
+defines the shared commitlint scopes (including each SDK) and bump rules, while
+`toolchain.hooks.afterVersion` runs `yarn sdk:changelog` after dbx writes the
+root and Yarn workspace changelogs. `scripts/changelog.ts` reads the new root
+version and latest root changelog entry, matches its commits by scope or by
+SDK/shared source paths, and updates the non-workspace SDK manifests plus
+per-SDK release notes under `packages/csharp/tochiRes.osbTK/`,
+`packages/java/`, `packages/python/`, `packages/go/`, `packages/cpp/` and
+`crates/osb-sdk/`. SDKs with no related commits are skipped. The hook payload
+(`cwd`, `version`, `changelog`) is passed as JSON via `--hook-info`; run
+`yarn sdk:changelog --dry-run` to preview changes without writing.
+`yarn dbx changelog --format-only` reformats the root and Yarn workspace
+changelogs, and `yarn sdk:changelog --format-only` applies the same formatter to
+the C#, Java, Python, Go, Rust and C++ SDK changelogs.
+
+The dbx-managed changelog workflow runs on `dev` and commits changelog/version
+updates back to `dev`; it does not open release PRs automatically. The
+dbx-managed `.github/workflows/release.yml` workflow runs only on pushes to
+`main`: it creates the `v<version>` git tag and GitHub Release with the grouped
+root release notes, builds and tests the staged SDK artifacts across Windows,
+Linux, macOS and WASM, then runs `yarn sdk:publish` (`scripts/publish-sdks.ts`).
+Publishing is gated by per-SDK version tags, so unchanged SDKs are skipped; use
+`yarn sdk:publish --dry-run` to preview the planned publishes locally. The
+publish job uses GitHub OIDC trusted publishing for npm, NuGet, PyPI and
+crates.io (plus the built-in `GITHUB_TOKEN` for Go tags and the GitHub
+Release); Maven Central currently still requires Central Portal and GPG signing
+credentials as repository secrets. Setup details are in `osbTK-PUBLISHING.md`.
+
+The build staging pipeline copies the root `LICENSE` into each SDK distribution
+folder and package output (NuGet, Maven JAR, Python wheel, Go module, staged
+Rust crates, C++ headers, and npm tarballs), with the package metadata pointing
+at the bundled license file.
+
+Clean client classes are split by runtime-ness and category:
+
+- Stateless classes live under `client/libraries/<category>/` (the core
+  section stays `client/core/<category>/`; if a section ever mixes runtime and
+  stateless classes it splits into `<section>/stateless/` and
+  `<section>/runtime/`).
+- Runtime classes live under `client/runtime/<category>/`.
+- Base classes mirror the same paths under `client/base/` (Python:
+  `client/_base/`).
+- Stateless classes are always abstract and define no constructors. Runtime
+  classes are abstract except for the concrete `Generator` superset, and their
+  constructors receive the client configuration and generated API client.
+
+## osu! storyboard and playfield conventions
+
+The shared osu! geometry constants are available in every SDK as
+`StoryboardField` and `OsuPlayfield`, both as static constants and as stateless
+bridge operations (`StoryboardField.getSizeCompact` etc.) described in each SDK's
+OpenAPI document (`packages/openapi/sdk`). The values are defined once
+in Rust and used by the runtime, preview builder, diagnostics and native bridge:
+
+| Constant                                | Value                   | Meaning                                                                                                            |
+| --------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `StoryboardField.SizeCompact`           | `(640, 480)`            | Compact 4:3 storyboard canvas (default generator resolution).                                                      |
+| `StoryboardField.SizeWidescreen`        | `(854, 480)`            | Widescreen 16:9 storyboard canvas.                                                                                 |
+| `StoryboardField.BoundsCompact`         | `(0, 0)..(640, 480)`    | Compact storyboard bounds.                                                                                         |
+| `StoryboardField.BoundsWidescreen`      | `(-107, 0)..(747, 480)` | Widescreen storyboard bounds.                                                                                      |
+| `OsuPlayfield.Size`                     | `(512, 384)`            | Playfield / editor grid size used by hit-object coordinates.                                                       |
+| `OsuPlayfield.Centre`                   | `(320, 240)`            | Storyboard centre.                                                                                                 |
+| `OsuPlayfield.PlayfieldCentre`          | `(256, 192)`            | Playfield centre in playfield coordinates.                                                                         |
+| `OsuPlayfield.StoryboardSize`           | `(640, 480)`            | Compact storyboard size used for playfield conversion.                                                             |
+| `OsuPlayfield.StoryboardWidescreenSize` | `(854, 480)`            | Widescreen storyboard size.                                                                                        |
+| `OsuPlayfield.StoryboardOffset`         | `(64, 56)`              | Add this to playfield coordinates to get storyboard coordinates.                                                   |
+| `OsuPlayfield.HitobjectStackingOffset`  | `6.4`                   | Base stacking offset per stack step at object scale 1 (applied negatively on both axes and scaled by circle size). |
+| `OsuPlayfield.ObjectRadius`             | `64`                    | Base hit-object radius before circle-size scaling.                                                                 |
+
+`OsuPlayfield` also exposes the nine compact storyboard origins (`TopLeft`,
+`TopCentre`, `TopRight`, `CentreLeft`, `Centre`, `CentreRight`, `BottomLeft`,
+`Bottom`/`BottomCentre`, `BottomRight`) and their widescreen equivalents.
+
+```ts
+import { OsuPlayfield, StoryboardField } from '@tochii/osb-sdk-js';
+
+const field = StoryboardField.SizeWidescreen; // { x: 854, y: 480 }
+const offset = OsuPlayfield.StoryboardOffset; // { x: 64, y: 56 }
+```
+
+```csharp
+using tochiRes.osbTK.Client.Core;
+
+Vector2 field = StoryboardField.SizeWidescreen;
+Vector2 offset = OsuPlayfield.StoryboardOffset;
+```
+
+```java
+Vector2 field = moe.tochi.osbtk.client.core.StoryboardField.SizeWidescreen;
+Vector2 offset = moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardOffset;
+```
+
+```python
+from osbtk import OsuPlayfield, StoryboardField
+
+field = StoryboardField.SizeWidescreen
+offset = OsuPlayfield.StoryboardOffset
+```
+
+```go
+client, _ := clientkit.New()
+field := client.StoryboardField.SizeWidescreen()
+offset := client.OsuPlayfield.StoryboardOffset()
+```
+
+```rust
+use osb_sdk::osb_client::{OsuPlayfield, StoryboardField};
+
+let field = StoryboardField::SIZE_WIDESCREEN;
+let offset = OsuPlayfield::STORYBOARD_OFFSET;
+```
+
+```cpp
+auto field = osbtk::osb_client::StoryboardField::SizeWidescreen;
+auto offset = osbtk::osb_client::OsuPlayfield::StoryboardOffset;
+```
+
+## Model collection indexes and sorter keys
+
+Nodes, sprites and storyboard layers returned by runtime operations expose a
+read-only integer `index` field that is populated from collection position:
+
+| Model                            | `index` meaning                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| `Node2d`, `Node3d`               | Zero-based position among its parent's children (`0` for a root or standalone node). |
+| `StoryboardSprite`, `SpriteInfo` | Zero-based index within its layer (`SpriteInfo.index` equals `SpriteInfo.sprite`).   |
+| `StoryboardLayer`                | Zero-based index in the storyboard draw order.                                       |
+
+Read-only indexes do not need to be supplied by callers: generated constructors
+default them to `0`, and SDK request serialization omits read-only fields while
+runtime responses still populate them. In languages that can enforce
+read-only access (such as TypeScript `readonly` and C#/Java private setters),
+attempting to assign the field after construction is rejected.
+
+`Node3d` keeps the index-sorter key separate in `sortIndex` (`sort_index` in
+Rust). The `byIndex` and `byIndexReversed` sorters compare `sortIndex`, while
+`index` always reports the node's position among its siblings.
 
 ## `.osb` parsing and export
 
 ```ts
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
-const text = osb.io.readText('storyboard.osb');
+const text = await client.io.readString({ path: 'storyboard.osb' });
 
 // Parse into the typed model (summary/validation path).
-const parsed = await osb.parsing.parseOsb(text);
+const parsed = await client.parsing.parseOsb(text);
 
 // Losslessly re-serialize, or optimize with the same pass.
-const { osb: exported, stats } = await osb.optimize.optimizeOsb(text, {
+const { osb: exported, stats } = await client.optimize.optimizeOsb(text, {
   options: {
     removeRedundant: false,
     deduplicate: false,
     mergeAdjacent: false,
   },
 });
-osb.io.writeText('storyboard.out.osb', exported);
+const written = await client.io.writeString({ path: 'storyboard.out.osb', content: exported });
 console.log(parsed.spriteCount, stats);
 ```
 
+To export the **live authored model** (the object returned by
+`Generator.storyboard()`) rather than `.osb` text, use
+`Optimize.optimizeStoryboard`:
+
+```ts
+const model = await sb.storyboard();
+const { osb: text, stats } = await client.optimize.optimizeStoryboard({}, model);
+```
+
+With all options off it serializes the model to `.osb`; the same options as
+`optimizeOsb` apply (deduplication, merging, splitting, flattening loops and
+triggers, sprite de-duplication and ordering).
+
+**Sampling, simplification and smoothing on their own.** The reducers that
+generation uses are also `Optimize` operations:
+
+- `reduceKeyframes(keyframes, { sampling })` simplifies a keyframe list (any
+  number of value components) with `DouglasPeucker` (the default),
+  `Visvalingam`, `Optimal`, `EasingFit` or `Raw`, plus optional smoothing,
+  start/end thresholds and rounding. With no sampling it uses a `0.01`
+  tolerance and 3 decimals.
+- `smoothKeyframes(keyframes, { smoothing })` removes jitter with the zero-phase
+  One Euro filter and keeps every keyframe.
+- `reduceCommands(storyboard, { sampling, timeStep })` resamples an existing
+  storyboard's sprite commands per kind and simplifies them. A kind is only
+  replaced when the result has fewer commands. Without a sampling it uses the
+  generate defaults.
+
+```ts
+const { keyframes } = await client.optimize.reduceKeyframes(tracked, {
+  sampling: { algorithm: SamplingAlgorithm.Optimal, tolerance: 0.5, smoothing: {} },
+});
+const reduced = await client.optimize.reduceCommands(model);
+```
+
+Generation needs no sampling setup either. Every sampled kind defaults to
+Douglas-Peucker at a 16 ms step with 3 decimals, with a tolerance of 0.1 px for
+moves, 0.001 for scale, rotation and fade, and 0.002 for color.
+
 The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 `osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
-`osb.parsing.parse_osb` / `osb.optimize.optimize_osb` (Python),
+`client.parsing.parse_osb` / `client.optimize.optimize_osb` (Python),
 `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (Go), and
-`parsing().parse_osb` / `optimize().optimize_osb` (C++).
+`Parsing::parse_osb` / `Optimize::optimize_osb` (C++). Stateless clients are
+static and cannot be instantiated; runtime clients other than `Generator` come
+from factory methods.
 
 ## Rust
 
+`osb_sdk::osb_client::create_storyboard(|sb| ...)` runs a callback with a live
+superset `Generator` and drops its runtime when the callback returns, errors or
+panics; `create_storyboard_with(width, height, callback)` takes the global
+runtime options through `impl Into<StoryboardOptions>` (a `StoryboardOptions`
+value, a width, or a `(width, height)` tuple). Generated `<X>Options` structs
+have `new(required fields)` constructors and `From` conversions so methods accept
+either the options value or its required-field tuple. The callback returns a
+`Result`, so the built model or another derived value can escape the scope:
+
 ```rust
-use osb_sdk::clean::{CreateSpriteOptions, Runtime};
-use osb_sdk::models::{Easing, OsbOrigin, Vector2};
+use osb_sdk::osb_client::{
+    create_storyboard, CommandOptions, CreateSpriteOptions, LayerHandleOptions,
+};
 
-let mut runtime = Runtime::new(640.0, 480.0);
-let mut layer = runtime.layer("Foreground")?;
-let mut sprite = layer.create_sprite(CreateSpriteOptions {
-    path: "sb/dot.png".into(),
-    origin: OsbOrigin::Centre,
-    position: Some(Vector2 { x: 320.0, y: 240.0 }),
-    layer: None,
+let storyboard = create_storyboard(|sb| {
+    let mut layer = sb.get_layer(LayerHandleOptions {
+        name: Some("Foreground".to_string()),
+        index: None,
+        osb_layer: None,
+    })?;
+    let mut sprite = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/dot.png".to_string(),
+        origin: osb_sdk::models::OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+    sprite.command(CommandOptions {
+        kind: "move".to_string(),
+        start_time: 0.0,
+        end_time: 1000.0,
+        easing: osb_sdk::models::Easing::OutQuad,
+        start: Some(serde_json::json!({ "x": 320.0, "y": 240.0 })),
+        end: Some(serde_json::json!({ "x": 320.0, "y": 100.0 })),
+        parameter: None,
+        start_value: None,
+        end_value: None,
+        cubic_bezier: None,
+    })?;
+    drop(sprite);
+    drop(layer);
+    sb.storyboard()
 })?;
-sprite.move_(0.0, 1000.0, Vector2 { x: 320.0, y: 240.0 }, Vector2 { x: 320.0, y: 100.0 }, Easing::OutQuad)?;
-sprite.end_group()?;
-
-let storyboard = runtime.generator().storyboard()?;
 ```
+
+`create_storyboard_with((800.0, 600.0), |sb| ...)` (or
+`create_storyboard_with(osb_sdk::StoryboardOptions { ..Default::default() }, |sb| ...)`)
+passes non-default options; set `dispose: false` to leave the runtime alive.
+`Generator::new` accepts anything convertible into `GeneratorOptions` (including
+`(width, height)`, a width, or a context options value); remember to dispose or
+drop it after use when initialized explicitly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
-is `Scene3d.generate` / `Scene2d.generate`; those return the baked model.
+is `Generator.generateScene` with a `scene2d` or `scene3d` input; it returns the baked model.
 
 ## C# / Java / Python / Go / C++
 
-The same flow uses `Entry.Storyboarding.Runtime` (C#), `osb.Generator` (Java),
-`Generator` (Python), `clientkit.NewRuntime` (Go) and `osbtk::sdk::Runtime`
-(C++). Read the built model with `Storyboard`/`storyboard()`; parse and export
-with each SDK's `Parsing` and `Optimize` clients.
+The safe scoped helper is available in every SDK; it initializes the runtime,
+passes it to the callback and always releases it afterwards (including on
+errors): `osb.Storyboarding.CreateStoryboard` (C#),
+`osb.Storyboarding.createStoryboard` (Java), `create_storyboard` (Python),
+`clientkit.CreateStoryboard` (Go) and `osbtk::osb_client::create_storyboard`
+(C++). Each also has positional resolution overloads (`(width, callback)` and
+`(width, height, callback)`) and an options form/value for the global runtime
+options such as resolution; Go provides the equivalent
+`CreateStoryboardWithWidth` and `CreateStoryboardWithSize`. All of them default
+`dispose` to `true`; pass `Dispose = false` (C#), `.dispose(false)` (Java),
+`StoryboardOptions(dispose=False)` (Python), a false `Dispose` pointer (Go),
+`dispose: false` (Rust) or `dispose = false` (C++) to keep the runtime alive
+after the callback and dispose or close it explicitly later. Generated method
+overloads take required fields positionally, and generated options/models have
+positional constructors for required fields.
+
+```csharp
+Storyboard storyboard = osb.Storyboarding.CreateStoryboard(800, 600, sb =>
+{
+    sb.GetLayer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+    return sb.Storyboard();
+});
+```
+
+```java
+Storyboard storyboard = osb.Storyboarding.createStoryboard(800, 600, sb -> {
+    sb.getLayer("Foreground").createSprite("sb/dot.png", OsbOrigin.CENTRE);
+});
+```
+
+```python
+def author(sb):
+    sb.get_layer("Foreground").create_sprite("sb/dot.png", "Centre")
+    return sb.storyboard()
+
+
+storyboard = create_storyboard(800, 600, author)
+```
+
+```go
+err := clientkit.CreateStoryboardWithSize(800, 600, func(sb *osbClientRuntime.Generator) error {
+    layer, _, err := sb.GetLayer(ctx, osbClientOptions.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+    if err != nil {
+        return err
+    }
+    _, _, err = layer.CreateSprite(
+        ctx,
+        osbClientOptions.NewCreateSpriteOptions("sb/dot.png", osb.OSBORIGIN_CENTRE),
+    )
+    return err
+})
+```
+
+```cpp
+osbtk::osb_client::create_storyboard(library, 800.0, 600.0, [](osbtk::osb_client::Generator& sb) {
+    auto layer = sb.get_layer("Foreground");
+    layer.create_sprite("sb/dot.png", osbtk::sdk::OsbOrigin::Centre);
+});
+```
+
+The public superset `Generator` owns the runtime in every SDK (C#
+`Client.Runtime.Generator`, Java `moe.tochi.osbtk.client.runtime.Generator`,
+Python `osbtk.Generator`, Go `client/runtime.Generator`, Rust
+`osb_client::Generator`, C++ `osbtk::osb_client::Generator`); create it directly
+for hosts that manage the lifetime themselves and dispose/close it afterwards.
+Stateless clients are static and cannot be initialized; only `Generator` is
+explicitly constructible among runtime clients.
+Read the built model with `Storyboard`/`storyboard()`; parse and export with each
+SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
-Scenes are values and bake themselves:
+Scenes are values and bake themselves. Generators create scenes, cameras,
+worlds, groups and timelines; layers and groups create layer-bound storyboard
+sprites, animations and samples; and the 2D/3D scene value clients create their
+node leaves.
 
 ```ts
-const sprite = await osb.scene2d.createSprite({
+const root = await client.scene2d.createNode({ name: 'root' });
+const sprite = await client.scene2d.createSprite({
   texturePath: 'sb/dot.png',
   origin: OsbOrigin.Centre,
 });
-const scene = await osb.scene2d.addChild(sprite, { root: { name: 'root' } });
-const storyboard = await osb.scene2d.generate(scene); // Storyboard model
+const scene = await client.scene2d.addChild(sprite, { root });
+const storyboard = await client.scene2d.generate(scene); // Storyboard model
 ```
 
-`Scene3d` mirrors this with `createNode`, `createSprite`, `addChild`,
-`timeRange` and `generate`.
+`Scene2d` also accepts `Line2d`, `Triangle2d` and `Mesh2d` leaves. `Line2d`
+resolves its animated start/end/thickness to one stretched sprite, `Triangle2d`
+to two filled sprites, and `Mesh2d` to one or two sprites per face (honouring
+material names). Their factories are `Line2d.create`, `Triangle2d.create` and
+`Mesh2d.create` on the same entry point as the scene clients.
+
+`Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
+`createTriangle`, `createMesh`, `addChild`, `timeRange` and `generate`; cameras
+belong to worlds, not scenes:
+
+```ts
+const sprite = await client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
+const node = await client.scene3d.createNode({ name: 'root' });
+const scene3d = await client.scene3d.addChild(sprite, { nodes: [node] });
+const values = await createStoryboard(async generator => {
+  const scene = await generator.generateScene({
+    scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
+  });
+  return { sprite, node, scene };
+});
+```
+
+`Scene3d.generate` bakes through a default camera. Use `World.generate` to bake
+through a camera hosted by a world.
+
+### Scene-object client inheritance
+
+The generated scene-object clients use a real inheritance hierarchy over
+abstract base classes instead of duplicating operations per class:
+
+- `Object2d` (abstract) -> `Node2d`, `Sprite2d` (abstract) ->
+  `Line2d` / `Triangle2d` / `Mesh2d`.
+- `Object3d` (abstract) -> `Node3d`, `Sprite3d` (abstract) ->
+  `Line3d` / `Triangle3d` / `Mesh3d`.
+- Runtime `Animation` inherits `Sprite`, and the abstract effect generator
+  subclasses the abstract generated `Generator` base and adds abstract
+  `generate()`.
+
+Base classes cannot be instantiated directly; the 2D and 3D trees stay
+independent so 2D operations never leak into 3D leaves. Shared operations such
+as `addChild`, `addChildren` and `stateAt` are declared once on
+`Object2d`/`Object3d` and inherited by `Node2d`/`Node3d`, `Sprite2d`/`Sprite3d`
+and the concrete line/triangle/mesh leaves. TypeScript, C#, Java, Python and C++
+use native `abstract` classes/inheritance; Go embeds base structs so methods are
+promoted; Rust expresses the tree with `Object2d`/`Object3d` hierarchy traits,
+`Deref` forwarding on scene leaves and `Object2dOps`/`Object3dOps` trait
+supertraits for the generated `osb_client` classes.
+
+### Generic storyboard sprites and sprite groups as children
+
+Every child operation accepts an existing scene node, a generic
+`StoryboardSprite`, or a `StoryboardLayer` (a layer or sprite group):
+`Node2d`/`Object2d`/`Scene2d` `addChild` and `addChildren`, and
+`Node3d`/`Object3d`/`Scene3d` `addChild` and `addChildren` (union schemas
+`Node2dChild` and `Node3dChild`).
+
+- A `StoryboardSprite` becomes a 2D sprite node (a `Sprite2d` leaf plus
+  `Transform2d` channels) or a 3D sprite node (`kind: "sprite"` with
+  `position`, `spriteScale`, `spriteRotation`, `opacity`, `color` and `pivot`
+  keyframes). Its transform commands are converted into node channels
+  (move/moveX/moveY, scale/scaleVec, rotate, fade, color, anchor), loops and
+  triggers are flattened into the channel timeline, initial horizontal/vertical
+  flips are applied as the scale sign, and remaining parameter/`colorHsb`
+  commands stay on the 2D sprite leaf. Animation metadata expands to 3D sprite
+  frames.
+- A `StoryboardLayer` becomes a group node named after the layer with its
+  `osbLayer`; its sprites are converted recursively and `reverseDepth` reverses
+  their order. 3D groups set `childrenInheritLayer` so leaves inherit the group
+  layer like other 3D parent/child trees.
+- An existing `Node2d`/`Node3d` is appended unchanged.
+
+`addChildren` appends children in array order and reindexes existing and new
+children, so `index` always matches sibling position. 3D operations reject
+camera and scene children: cameras and scenes belong to worlds and timelines.
+The runtime traits also provide bulk `add_children` helpers mirroring the
+reference toolkit's `Add(children)` node API.
+
+```ts
+const scene = await client.scene2d.addChildren([sprite, storyboardLayer], { root });
+const scene3d = await client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
+```
+
+`Parsing.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
+`Procedural.generate` and `Text.layout`/`plane` are generated library classes.
+Generator-level helpers are also generated (`getLayer`, `createGroup`,
+`createScene2d`, `createScene3d`, `createWorld`, `createNode2d`,
+`createNode3d`, `createCamera2d`, `createCamera3d`, `createTimeline`,
+`generateScene`, `beginTransaction`/`commitTransaction`/`rollbackTransaction` and
+`audioDuration`). Generator getters resolve existing objects by index or name:
+`getWorld`, `getGroup`, `getNode`, `getNode2d`, `getScene`, `getCamera` and
+their dimension-specific `getNode2d`/`getNode3d`, `getCamera2d`/`getCamera3d`
+counterparts.
+
+`getLayer` is the only layer get-or-create entry point. It accepts a `name`
+(resolving an existing layer or creating a named custom layer on first use with
+an optional `osbLayer` assignment) or an `index` (searching layers in draw order,
+optionally filtered by `osbLayer`):
+
+```ts
+const lyrics = await sb.getLayer('Lyrics', OsbLayer.Overlay); // resolves or creates
+const hud = await sb.getLayer('Hud', OsbLayer.Pass); // resolves or creates
+const background = await sb.getLayer(0);
+const foreground = await sb.getLayer(0, OsbLayer.Foreground);
+```
+
+Layers and groups can host nested groups. A `Group` exposes the layer container
+operations (sprites, animations, samples, flush/discard, depth ordering) and
+sprite-style transform commands that resolve with vector math into every
+descendant sprite:
+
+```ts
+const group = await foreground.createGroup();
+await group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
+await group.fade(Easing.OutQuad, 0, 1000, 1, 0.8);
+const child = await group.createSprite('sb/child.png', OsbOrigin.Centre);
+```
+
+Group handles are shared with layer handles, so `layer.createGroup()` and
+`group.createGroup()` nest groups, and sprites created inside a transformed
+group export with the group transform baked in.
+
+## Worlds, scenes, cameras and timelines
+
+A generator runtime has **one world** and can create **multiple scenes**.
+`Generator.createWorld` fails if the runtime already has a world; `Generator.createScene2d` / `createScene3d`
+adds another scene. A world's initial space is 20x a scene by default
+(configurable and clamped between 10x and 50x), while an explicit world `size`
+has no upper bound. That world space drives camera clip defaults, depth-of-field
+and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`). A resolved
+world space always covers every hosted camera's clip range: its near clip is
+never larger than a camera's near clip and its far clip is never smaller than a
+camera's far clip, so camera clipping cannot create a world-space black hole.
+
+Cameras extend nodes: they carry a name, selection index, transform timeline,
+opacity/tint, child nodes and their own near/far clip planes. They may only be
+added to worlds; scenes contain nodes and timelines only, never cameras or
+camera clip settings. Timelines may host scenes and mapsets, and scenes may be
+added to worlds and timelines. The active camera and active scene are the
+active-command entries with the largest index:
+
+```ts
+const world = await sb.createWorld({ name: 'main' });
+const scene = await sb.createScene2d();
+const timeline = await sb.createTimeline({ name: 'context' });
+
+const camA = await client.camera2d.create();
+const camB = { ...(await client.camera2d.create()), index: 10 };
+const withCamera = await client.world.addCamera({ world, camera: { camera2d: camB } });
+const active = await client.world.activeCamera({ world: withCamera, time: 0 });
+```
+
+Worlds also inherit node transform fields (`position`, `scale`, `rotation`,
+`rotationX`/`rotationY`/`rotationZ`, `orientation`, `pivot`, `zDepth`,
+`color`, `opacity`, `timeline`) and top-level `children` nodes. Those fields
+transform the elements in the world (scenes, timelines and world children) when
+the world is generated; they do not transform world space or the world's bounds
+themselves.
+
+`World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addTimeline`,
+`Scene3d.addTimeline`, and `TimelineContext.addScene` enforce the ownership
+rules. `World.generate` bakes the active scene and any world children through
+the active world camera (or the default camera when none is hosted) using the
+world space. `World.space` resolves the same clip range including every hosted
+camera's explicit clips.
+
+A timeline context can host scenes and owns switchable mapsets and
+`.osu` difficulties. Generator context queries (`Generator.beatmap`, `bpmAt`,
+`beatDurationAt`, `hitObjects`, `timingPoints`, ...) read the active timeline
+difficulty first:
+
+```ts
+await sb.assignMapset({
+  mapset: { name: 'mapset', beatmaps: [easy, hard] },
+});
+await sb.selectDifficulty({ difficulty: 'Hard' });
+const bpm = await sb.bpmAt({ time: 0 });
+const context = await sb.activeContext({ time: 0 });
+```
+
+The stateless `World.*` and `TimelineContext.*` clients provide the same value
+operations (`assignMapset`, `assignDifficulty`, `selectMapset`,
+`selectDifficulty`, `activeBeatmap`, `contextInfo`) for editor tooling.
+
+## Layer objects, command sampling and generate options
+
+Objects created through `Layer2d`/`Layer3d` are stored by the runtime with an
+`id`. Plain 2D sprites and animations are backed by storyboard sprites; texts,
+groups, lines, triangles, meshes and every 3D object record their commands as
+keyframes and are baked when the storyboard is generated. Baked sprites are
+written where the object was created, so the output stays in layer -> sprite ->
+start-time order.
+
+**Command sampling.** A bake samples keyframes every `timeStep` milliseconds
+(16 by default) and reduces each command kind with its own sampling model:
+`Generator.createSampling` covers every kind, and `createSamplingMove`,
+`createSamplingMoveX`, `createSamplingMoveY`, `createSamplingScale`,
+`createSamplingScaleVec`, `createSamplingRotate`, `createSamplingFade` and
+`createSamplingColor` cover one kind. A sampling chooses the algorithm (`Raw`,
+`DouglasPeucker` (the default), `Visvalingam` or `EasingFit`, which fits named
+`OsbEasing` curves), the tolerance, rounding decimals and the start/end
+thresholds: keyframes within a threshold of a command set's start or end are
+kept as sampled, which preserves imported keyframes (for example from After
+Effects) at a layer's edges. `Generator.configureSampling*` sets the
+generator's own sampling; `Generator.sampling` reads it.
+
+**Active spans (in/out points).** Sprites, animations, samples, layers and
+nodes take any number of `activeSpans`, in/out point pairs set with their
+`configure` operations. Either point of a pair is nullable: an open in point
+starts at the object's first command and an open out point ends at its last; no
+pairs means active for the whole command set. Pairs are resolved into ordered,
+merged timespans and intersected with the parents' (a sprite in a layer is
+active only where both are). Generation writes one sprite per span, keeping the
+commands inside it and cutting them at its edges so motion stays continuous.
+osu! draws a sprite only over its commands' timespan, so each closed in or out
+point is pinned with an instant fade holding the opacity at that point: the
+sprite is visible across the whole span, even without fade commands of its own.
+Texture swaps (`switchTexture`) are spans too: the old texture is active until
+the cut and the new one from it.
+
+**Easing intensity.** Easing intensities default to `1`, which leaves named
+easings and cubic-bezier curves unchanged. `AfterEffects.parseAep`, `parseAepx`
+and `parseLive` keep After Effects' exact speed/influence cubic-bezier curves
+at intensity `1` by default; their `options` take `easingIntensity` to warp the
+timing further and `customEasing: false` to use the named easing (or linear)
+instead of the exact After Effects curve.
+
+**Generate options.** `Generator.createGenerateOptions` combines a time step,
+a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,
+texture paths and command kinds), easing intensities
+(`createEasingIntensity`), time offsets (`createCommandOffset`) and loops
+(`createCommandLoop`, like `startLoopGroup`). Each can target every command or
+specific kinds. Generation runs layer-object baking, keyframe processing and
+command reduction concurrently when `multithreaded` is enabled; it defaults to
+`true` and produces the same sorted result as the single-threaded path.
+
+```ts
+const storyboard = await createStoryboard(async generator => {
+  const layer = await generator.getLayer2d('Foreground');
+  const text = await layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
+  await text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
+  await text.configure({ activeSpans: [{ inPoint: 250 }] });
+
+  const options = await generator.createGenerateOptions({
+    sampling: { move: await generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
+    offsets: [await generator.createCommandOffset(1000)],
+    loops: [await generator.createCommandLoop(4, null, ['fade'])],
+  });
+  return generator.generate(options);
+});
+```
+
+`Generator.generate` and `Generator.generateScene` apply the options to the
+generated storyboard. `Generator.applyGenerate` applies the same post-process to
+the layer objects themselves: keyframed objects get it on their stored
+keyframes (sampled, clipped, intensities baked, offsets applied, loops unrolled),
+and plain sprites on their commands. You can then inspect them with `commands`
+or the object values without generating a storyboard.

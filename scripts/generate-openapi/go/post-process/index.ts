@@ -1,2 +1,9 @@
-export { emitGoClient } from '../../clean';
-export { cleanGoNames, renameGoTransport } from './naming';
+export { emitGoClient } from '../../osb_client';
+export {
+  fixGoCubicBezierConstructor,
+  fixGoObjectDefaults,
+  makeGoReadOnlyFieldsReadOnly,
+  normalizeGoNames,
+  renameGoTransport,
+} from './naming';
+export { addGoMathConvenience } from './math';

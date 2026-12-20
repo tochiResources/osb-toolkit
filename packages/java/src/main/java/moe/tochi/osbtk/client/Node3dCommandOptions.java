@@ -1,0 +1,270 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.CommandValue;
+import moe.tochi.osbtk.model.CubicBezierEasing;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.OsbEasing;
+import moe.tochi.osbtk.model.ParameterType;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * A 3D node command request.
+ */
+public final class Node3dCommandOptions {
+    /**
+     * The easing function.
+     */
+    public final EasingValue easing;
+    /**
+     * The command's end value payload.
+     */
+    public final CommandValue end;
+    /**
+     * The command end time in milliseconds.
+     */
+    public final Double endTime;
+    /**
+     * The command kind.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The parameter kind for a parameter command.
+     */
+    public final ParameterType parameter;
+    /**
+     * The command's start value payload.
+     */
+    public final CommandValue start;
+    /**
+     * The command start time in milliseconds.
+     */
+    public final Double startTime;
+
+    private Node3dCommandOptions(Builder builder) {
+        this.easing = builder.easing;
+        this.end = builder.end;
+        this.endTime = builder.endTime;
+        this.kind = builder.kind;
+        this.parameter = builder.parameter;
+        this.start = builder.start;
+        this.startTime = builder.startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions() {
+        this.easing = null;
+        this.end = null;
+        this.endTime = null;
+        this.kind = null;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = null;
+        this.kind = null;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = null;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = null;
+        this.kind = null;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime, Double endTime) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.kind = null;
+        this.parameter = null;
+        this.start = null;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime, Double endTime, CommandValue start) {
+        this.easing = easing;
+        this.end = null;
+        this.endTime = endTime;
+        this.kind = null;
+        this.parameter = null;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime, Double endTime, CommandValue start, CommandValue end) {
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.kind = null;
+        this.parameter = null;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) {
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.kind = null;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates options for `Node3dCommandOptions` with positional values.
+     */
+    public Node3dCommandOptions(EasingValue easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) {
+        this.easing = easing;
+        this.end = end;
+        this.endTime = endTime;
+        this.kind = kind;
+        this.parameter = parameter;
+        this.start = start;
+        this.startTime = startTime;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link Node3dCommandOptions}.
+     */
+    public static final class Builder {
+        private EasingValue easing;
+        private CommandValue end;
+        private Double endTime;
+        private StoryboardCommandKind kind;
+        private ParameterType parameter;
+        private CommandValue start;
+        private Double startTime;
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(EasingValue value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(OsbEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(CubicBezierEasing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = new EasingValue(value);
+            return this;
+        }
+
+        /**
+         * The command's end value payload.
+         */
+        public Builder end(CommandValue value) {
+            this.end = value;
+            return this;
+        }
+
+        /**
+         * The command end time in milliseconds.
+         */
+        public Builder endTime(Double value) {
+            this.endTime = value;
+            return this;
+        }
+
+        /**
+         * The command kind.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The parameter kind for a parameter command.
+         */
+        public Builder parameter(ParameterType value) {
+            this.parameter = value;
+            return this;
+        }
+
+        /**
+         * The command's start value payload.
+         */
+        public Builder start(CommandValue value) {
+            this.start = value;
+            return this;
+        }
+
+        /**
+         * The command start time in milliseconds.
+         */
+        public Builder startTime(Double value) {
+            this.startTime = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public Node3dCommandOptions build() {
+            return new Node3dCommandOptions(this);
+        }
+    }
+}

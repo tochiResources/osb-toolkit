@@ -1,17 +1,21 @@
 [package]
 name = "osb-image-gen"
 description = "Image generation: draw primitive shapes (rect/rounded-rect/ellipse/circle/line/polygon/path/text) with fill, gradient, pattern and dashed stroke, plus sprite-atlas packing (M25)."
-version = "0.1.0"
+version = "0.17.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
 
 [dependencies]
-osb-core = { path = "../osb-core" }
-osb-api = { path = "../osb-api" }
+osb-core = { version = "0.17.0", path = "../osb-core" }
+osb-api = { version = "0.17.0", path = "../osb-api" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
 font8x8 = "0.3"
+ab_glyph = "0.2"
+ttf-parser = "0.25"
+osb-image = { version = "0.17.0", path = "../osb-image" }
+serde_json = "1"
 
 [lints]
 workspace = true

@@ -1,0 +1,248 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { Parsing, ShapeKind, client } from '../../src/index';
+
+const hasFfmpeg = () =>
+  spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0 &&
+  spawnSync('ffprobe', ['-version'], { stdio: 'ignore' }).status === 0;
+
+const OSB = '[Events]\nSprite,Foreground,Centre,"dot.png",32,24\n F,0,0,400,1,1\n';
+
+async function failureMessage(promise: Promise<unknown>): Promise<string> {
+  try {
+    await promise;
+  } catch (error) {
+    const response = (error as { response?: Response }).response;
+    if (response) {
+      const body = (await response.json()) as { error?: unknown };
+      if (typeof body.error === 'string') return body.error;
+    }
+    return error instanceof Error ? error.message : String(error);
+  }
+  throw new Error('expected the call to fail');
+}
+
+async function renderDot(root: string): Promise<void> {
+  await client.imageGen.renderShapes({
+    width: 8,
+    height: 8,
+    output: join(root, 'dot.png'),
+    shapes: [
+      {
+        kind: ShapeKind.Rect,
+        center: { x: 4, y: 4 },
+        size: { x: 8, y: 8 },
+        fill: { r: 255, g: 64, b: 32, a: 255 },
+      },
+    ],
+  });
+}
+
+const OSU = `osu file format v14
+
+[General]
+AudioFilename: song.wav
+
+[Metadata]
+Title:Gameplay
+Artist:Test
+Creator:Tester
+Version:Hard
+
+[Difficulty]
+ApproachRate: 8
+CircleSize: 4
+OverallDifficulty: 7
+
+[TimingPoints]
+0,500,4,1,0,80,1,0
+
+[HitObjects]
+128,96,300,1,0,0:0:0:0:
+256,192,500,2,0,L|356:192,1,200,0:0:0:0:
+256,192,700,8,0,900,0:0:0:0:
+`;
+
+async function gameplayBeatmap() {
+  return await Parsing.parseOsu({ text: OSU });
+}
+
+function writeSineWav(path: string, seconds: number): void {
+  const rate = 44100;
+  const samples = Math.floor(rate * seconds);
+  const data = Buffer.alloc(samples * 2);
+  for (let i = 0; i < samples; i += 1) {
+    const value = Math.round(Math.sin((i / rate) * Math.PI * 2 * 440) * 8000);
+    data.writeInt16LE(value, i * 2);
+  }
+  const header = Buffer.alloc(44);
+  header.write('RIFF', 0);
+  header.writeUInt32LE(36 + data.length, 4);
+  header.write('WAVE', 8);
+  header.write('fmt ', 12);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(1, 22);
+  header.writeUInt32LE(rate, 24);
+  header.writeUInt32LE(rate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write('data', 36);
+  header.writeUInt32LE(data.length, 40);
+  writeFileSync(path, Buffer.concat([header, data]));
+}
+
+describe('media video export (Node ffmpeg)', () => {
+  it.skipIf(!hasFfmpeg())('exports a storyboard to .mp4 and probes it', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-media-export-')).replaceAll('\\', '/');
+    try {
+      await renderDot(root);
+      const output = join(root, 'out.mp4');
+      const info = await client.media.exportStoryboardVideo(OSB, root, output, 64, 48, {
+        fps: 5,
+        end: 0.4,
+        crf: 45,
+        preset: 'ultrafast',
+      });
+      expect(existsSync(output)).toBe(true);
+      expect(info.width).toBe(64);
+      expect(info.height).toBe(48);
+      expect(info.videoCodec).toBe('h264');
+      expect(info.duration).toBeGreaterThan(0.2);
+      expect(info.duration).toBeLessThan(0.8);
+
+      const probed = await client.media.info(output);
+      expect(probed.width).toBe(64);
+      expect(probed.height).toBe(48);
+      expect(probed.videoCodec).toBe('h264');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(!hasFfmpeg())('exports storyboard GIF and PNG/JPEG frames', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-media-frames-')).replaceAll('\\', '/');
+    try {
+      await renderDot(root);
+      const pngDir = join(root, 'png');
+      const png = await client.media.exportStoryboardFrames(OSB, root, pngDir, 32, 24, {
+        fps: 5,
+        end: 0.4,
+        format: 'png',
+      });
+      expect(png.count).toBe(2);
+      expect(png.pattern).toBe('frame_%04d.png');
+      expect(existsSync(join(pngDir, 'frame_0000.png'))).toBe(true);
+      expect(existsSync(join(pngDir, 'frame_0001.png'))).toBe(true);
+
+      const jpgDir = join(root, 'jpg');
+      const jpg = await client.media.exportStoryboardFrames(OSB, root, pngDir, 32, 24, {
+        outputDir: jpgDir,
+        fps: 5,
+        end: 0.4,
+        format: 'jpeg',
+        jpegQuality: 80,
+      });
+      expect(jpg.pattern).toBe('frame_%04d.jpg');
+      expect(existsSync(join(jpgDir, 'frame_0000.jpg'))).toBe(true);
+
+      const gif = join(root, 'out.gif');
+      const info = await client.media.exportStoryboardGIF(OSB, root, gif, 32, 24, {
+        fps: 5,
+        end: 0.4,
+      });
+      expect(info.format).toBe('gif');
+      expect(info.width).toBe(32);
+      expect(info.height).toBe(24);
+      expect(existsSync(gif)).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it.skipIf(!hasFfmpeg())(
+    'exports gameplay with shared options, mods, replay, hitsounds and spinners',
+    async () => {
+      const root = mkdtempSync(join(tmpdir(), 'osbtk-media-gameplay-')).replaceAll('\\', '/');
+      try {
+        await renderDot(root);
+        const audioPath = join(root, 'song.wav').replaceAll('\\', '/');
+        writeSineWav(audioPath, 1.5);
+        const beatmap = await gameplayBeatmap();
+        const output = join(root, 'gameplay.mp4');
+        const info = await client.media.exportStoryboardVideo(OSB, root, output, 64, 48, {
+          fps: 5,
+          end: 0.7,
+          crf: 45,
+          preset: 'ultrafast',
+          beatmap,
+          audioPath,
+          mapsetPath: root,
+          hitobjects: true,
+          hitsounds: true,
+          skinHitsounds: true,
+          mods: ['HD', 'DT'],
+          replayMode: 'autopilot',
+          gameplay: {
+            scale: 0.75,
+            audioOffset: 0,
+            elements: {
+              approachCircle: false,
+              comboNumbers: false,
+              sliderBody: true,
+              sliderBall: true,
+              cursor: true,
+              cursorTrail: true,
+            },
+          },
+        });
+        expect(existsSync(output)).toBe(true);
+        expect(info.width).toBe(64);
+        expect(info.height).toBe(48);
+        expect(info.videoCodec).toBe('h264');
+        expect(info.audioCodec).toBe('aac');
+        expect(info.duration).toBeGreaterThan(0.2);
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    }
+  );
+
+  it('rejects incompatible mods from the JS SDK', async () => {
+    const beatmap = await gameplayBeatmap();
+    const error = await failureMessage(
+      client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'mods.mp4'), 64, 48, {
+        beatmap,
+        mods: ['RX', 'AP'],
+        end: 0.1,
+      })
+    );
+    expect(error).toMatch(/incompatible/i);
+  });
+
+  it('explains a missing ffmpeg path from the request', async () => {
+    const error = await failureMessage(
+      client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'missing.mp4'), 64, 48, {
+        ffmpegPath: 'Z:/nowhere/ffmpeg.exe',
+      })
+    );
+    expect(error).toMatch(/ffmpegPath.*Z:\/nowhere/);
+  });
+
+  it('uses the Media.setTools process setting for ffmpeg', async () => {
+    try {
+      await client.media.setTools({ ffmpeg: 'Z:/nowhere/ffmpeg.exe' });
+      const error = await failureMessage(
+        client.media.exportStoryboardVideo(OSB, tmpdir(), join(tmpdir(), 'missing.mp4'), 64, 48)
+      );
+      expect(error).toMatch(/Media\.setTools.*Z:\/nowhere/);
+    } finally {
+      await client.media.resetTools();
+    }
+  });
+});

@@ -21,11 +21,280 @@
 
 pub mod path;
 
-use std::fs::{File, Metadata, OpenOptions};
-use std::io::{Read, Write};
+use std::cell::{Cell, RefCell};
+use std::collections::{HashMap, HashSet};
+#[cfg(not(target_arch = "wasm32"))]
+use std::fs::OpenOptions;
+use std::fs::{File, Metadata};
+use std::io::Read;
+#[cfg(not(target_arch = "wasm32"))]
+use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::sync::{Arc, LazyLock, Mutex};
 
 use thiserror::Error;
+
+/// A global filesystem host. When installed, every `osb_core::io` operation
+/// (and therefore every runtime/library class that uses it) routes through the
+/// host instead of the native filesystem. This is how the WASM/JS SDK shares
+/// one host across `IO`, `Parsing`, `Image`, `ImageGen`, `Media`, `Optimize`,
+/// the runtime context and gameplay asset lookups.
+pub trait Host {
+    fn read(&self, path: &str) -> std::result::Result<Vec<u8>, String>;
+    fn write(&self, path: &str, bytes: &[u8]) -> std::result::Result<(), String>;
+    fn exists(&self, path: &str) -> bool;
+    fn is_file(&self, path: &str) -> bool;
+    fn is_dir(&self, path: &str) -> bool;
+    fn file_size(&self, path: &str) -> std::result::Result<u64, String>;
+    fn list(&self, path: &str) -> std::result::Result<Vec<String>, String>;
+    fn create_dir_all(&self, path: &str) -> std::result::Result<(), String>;
+    fn remove_file(&self, path: &str) -> std::result::Result<(), String>;
+    fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String>;
+    fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String>;
+    fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String>;
+
+    /// The type, size and timestamps of a path. The default builds it from
+    /// [`Host::is_file`], [`Host::is_dir`] and [`Host::file_size`], with no times.
+    fn stat(&self, path: &str) -> std::result::Result<Stat, String> {
+        basic_stat(self, path)
+    }
+
+    /// Set when a file was last modified, in milliseconds since the Unix epoch.
+    fn set_modified(&self, path: &str, _ms: f64) -> std::result::Result<(), String> {
+        Err(format!(
+            "this filesystem host cannot set modification times: {path}"
+        ))
+    }
+
+    /// The host's temporary directory, when it has a real one (Node's
+    /// `os.tmpdir()`, for example). Without it, `osb_core::io::temp_dir` falls
+    /// back to the memory filesystem's `/tmp`.
+    fn temp_dir(&self) -> Option<String> {
+        None
+    }
+}
+
+thread_local! {
+    static HOST: RefCell<Option<Rc<dyn Host>>> = const { RefCell::new(None) };
+    static FILESYSTEM: Cell<FilesystemContext> = const { Cell::new(FilesystemContext::Native) };
+}
+
+static MEMORY: LazyLock<Mutex<MemoryFs>> = LazyLock::new(|| Mutex::new(MemoryFs::new()));
+
+/// A process-wide host, shared by every thread (a mounted SQLite database, say).
+/// It takes precedence over the thread's own host, so FFI callers that hop
+/// between OS threads (Go goroutines, Java thread pools) all see it.
+static SHARED_HOST: Mutex<Option<Arc<dyn Host + Send + Sync>>> = Mutex::new(None);
+
+/// The filesystem backend selected for `osb_core::io` operations.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum FilesystemContext {
+    /// The native filesystem (or the installed host on WASM). Writes are persisted.
+    #[default]
+    Native,
+    /// An in-memory filesystem (or the installed JS host on WASM). Writes are not
+    /// reported as persisted to the native filesystem.
+    Memory,
+}
+
+impl FilesystemContext {
+    /// Parses the SDK option value (`native` or `memory`).
+    pub fn from_name(name: &str) -> Option<Self> {
+        match name.to_ascii_lowercase().as_str() {
+            "native" => Some(Self::Native),
+            "memory" => Some(Self::Memory),
+            _ => None,
+        }
+    }
+
+    /// The lowercase wire name of the context.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Native => "native",
+            Self::Memory => "memory",
+        }
+    }
+
+    /// Whether writes in this context are persisted to a native filesystem.
+    pub fn writes_are_written(self) -> bool {
+        matches!(self, Self::Native)
+    }
+}
+
+/// The active filesystem context. Defaults to the native filesystem.
+pub fn filesystem() -> FilesystemContext {
+    FILESYSTEM.with(Cell::get)
+}
+
+/// Selects the active filesystem context.
+pub fn set_filesystem(context: FilesystemContext) {
+    FILESYSTEM.with(|slot| slot.set(context));
+}
+
+/// Restores the active filesystem context when dropped.
+pub struct FilesystemGuard {
+    previous: FilesystemContext,
+}
+
+impl Drop for FilesystemGuard {
+    fn drop(&mut self) {
+        set_filesystem(self.previous);
+    }
+}
+
+/// Selects the filesystem context for the current scope and restores it on drop.
+pub fn with_filesystem(context: FilesystemContext) -> FilesystemGuard {
+    let previous = filesystem();
+    set_filesystem(context);
+    FilesystemGuard { previous }
+}
+
+/// Whether an installed filesystem host is available.
+pub fn has_host() -> bool {
+    shared_host().is_some() || HOST.with(|slot| slot.borrow().is_some())
+}
+
+/// Whether operations reach the native file system directly: no host is
+/// installed and the memory context is not selected.
+pub fn uses_native_filesystem() -> bool {
+    !has_host() && filesystem() == FilesystemContext::Native
+}
+
+/// Installs a process-wide host that every thread uses ahead of its own host.
+pub fn install_shared_host(host: Arc<dyn Host + Send + Sync>) {
+    *shared_slot() = Some(host);
+}
+
+/// Removes the process-wide host and returns it.
+pub fn take_shared_host() -> Option<Arc<dyn Host + Send + Sync>> {
+    shared_slot().take()
+}
+
+fn shared_slot() -> std::sync::MutexGuard<'static, Option<Arc<dyn Host + Send + Sync>>> {
+    SHARED_HOST
+        .lock()
+        .unwrap_or_else(|error| error.into_inner())
+}
+
+fn shared_host() -> Option<Arc<dyn Host + Send + Sync>> {
+    shared_slot().clone()
+}
+
+/// Lends a shared host to code that takes an `Rc<dyn Host>`.
+struct SharedHost(Arc<dyn Host + Send + Sync>);
+
+impl Host for SharedHost {
+    fn read(&self, path: &str) -> std::result::Result<Vec<u8>, String> {
+        self.0.read(path)
+    }
+    fn write(&self, path: &str, bytes: &[u8]) -> std::result::Result<(), String> {
+        self.0.write(path, bytes)
+    }
+    fn exists(&self, path: &str) -> bool {
+        self.0.exists(path)
+    }
+    fn is_file(&self, path: &str) -> bool {
+        self.0.is_file(path)
+    }
+    fn is_dir(&self, path: &str) -> bool {
+        self.0.is_dir(path)
+    }
+    fn file_size(&self, path: &str) -> std::result::Result<u64, String> {
+        self.0.file_size(path)
+    }
+    fn list(&self, path: &str) -> std::result::Result<Vec<String>, String> {
+        self.0.list(path)
+    }
+    fn create_dir_all(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.create_dir_all(path)
+    }
+    fn remove_file(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.remove_file(path)
+    }
+    fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String> {
+        self.0.remove_dir_all(path)
+    }
+    fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String> {
+        self.0.copy(from, to)
+    }
+    fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String> {
+        self.0.rename(from, to)
+    }
+    fn stat(&self, path: &str) -> std::result::Result<Stat, String> {
+        self.0.stat(path)
+    }
+    fn set_modified(&self, path: &str, ms: f64) -> std::result::Result<(), String> {
+        self.0.set_modified(path, ms)
+    }
+    fn temp_dir(&self) -> Option<String> {
+        self.0.temp_dir()
+    }
+}
+
+fn use_memory() -> bool {
+    filesystem() == FilesystemContext::Memory && !has_host()
+}
+
+fn memory_lock() -> std::sync::MutexGuard<'static, MemoryFs> {
+    MEMORY.lock().unwrap_or_else(|error| error.into_inner())
+}
+
+/// Installs the process/thread-global filesystem host used by every
+/// `osb_core::io` operation.
+pub fn install_host(host: Rc<dyn Host>) {
+    HOST.with(|slot| *slot.borrow_mut() = Some(host));
+}
+
+/// Removes the installed global filesystem host, restoring native access.
+pub fn clear_host() {
+    HOST.with(|slot| *slot.borrow_mut() = None);
+}
+
+/// A [`Stat`] built from a host's type and size queries, with no times: the
+/// default [`Host::stat`].
+pub fn basic_stat<H: Host + ?Sized>(host: &H, path: &str) -> std::result::Result<Stat, String> {
+    if host.is_file(path) {
+        Ok(Stat {
+            is_file: true,
+            size: host.file_size(path)?,
+            ..Stat::default()
+        })
+    } else if host.is_dir(path) {
+        Ok(Stat {
+            is_dir: true,
+            ..Stat::default()
+        })
+    } else {
+        Err(format!("path not found: {path}"))
+    }
+}
+
+fn host() -> Option<Rc<dyn Host>> {
+    if let Some(shared) = shared_host() {
+        return Some(Rc::new(SharedHost(shared)));
+    }
+    HOST.with(|slot| slot.borrow().clone())
+}
+
+fn display(path: &Path) -> String {
+    path.to_string_lossy().into_owned()
+}
+
+fn host_error(path: &Path, message: String) -> Error {
+    Error::new(path, std::io::Error::other(message))
+}
+
+#[cfg(target_arch = "wasm32")]
+fn unsupported<T>(path: &Path) -> Result<T> {
+    Err(Error::new(
+        path,
+        std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "file operations are not available in this environment",
+        ),
+    ))
+}
 
 pub use path::{
     extension, file_name, file_stem, is_absolute, join, normalize, normalize_separators, parent,
@@ -75,295 +344,16 @@ impl From<Error> for std::io::Error {
     }
 }
 
-/// One directory entry, resolved to a plain, owned value.
-#[derive(Debug, Clone)]
-pub struct Entry {
-    /// Full path of the entry.
-    pub path: PathBuf,
-    /// The entry's file name.
-    pub name: String,
-    /// Whether the entry is a directory.
-    pub is_dir: bool,
-    /// Whether the entry is a regular file.
-    pub is_file: bool,
-}
-
-// ------------------------------------------------------------------ reading
-
-/// Read a file into a byte vector.
-pub fn read(path: impl AsRef<Path>) -> Result<Vec<u8>> {
-    let path = path.as_ref();
-    std::fs::read(path).map_err(|source| Error::new(path, source))
-}
-
-/// Read a file into a UTF-8 string.
-pub fn read_string(path: impl AsRef<Path>) -> Result<String> {
-    let path = path.as_ref();
-    std::fs::read_to_string(path).map_err(|source| Error::new(path, source))
-}
-
-/// Read a file's lines, without trailing line terminators.
-pub fn read_lines(path: impl AsRef<Path>) -> Result<Vec<String>> {
-    Ok(read_string(path)?
-        .lines()
-        .map(|line| line.trim_end_matches('\r').to_string())
-        .collect())
-}
-
-/// Open a file for reading.
-pub fn open(path: impl AsRef<Path>) -> Result<File> {
-    let path = path.as_ref();
-    File::open(path).map_err(|source| Error::new(path, source))
-}
-
-/// Read from a reader until EOF into a byte vector.
-pub fn read_all<R: Read>(mut reader: R) -> Result<Vec<u8>> {
-    let mut buffer = Vec::new();
-    reader
-        .read_to_end(&mut buffer)
-        .map_err(|source| Error::new(PathBuf::from("<reader>"), source))?;
-    Ok(buffer)
-}
-
-// ------------------------------------------------------------------ writing
-
-/// Write bytes to a file, creating or truncating it.
-pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::write(path, bytes).map_err(|source| Error::new(path, source))
-}
-
-/// Write a string to a file, creating or truncating it.
-pub fn write_string(path: impl AsRef<Path>, contents: impl AsRef<str>) -> Result<()> {
-    write(path, contents.as_ref().as_bytes())
-}
-
-/// Create a file for writing, creating or truncating it.
-pub fn create(path: impl AsRef<Path>) -> Result<File> {
-    let path = path.as_ref();
-    File::create(path).map_err(|source| Error::new(path, source))
-}
-
-/// Append bytes to a file, creating it when missing.
-pub fn append(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
-    let path = path.as_ref();
-    let mut file = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-        .map_err(|source| Error::new(path, source))?;
-    file.write_all(bytes.as_ref())
-        .map_err(|source| Error::new(path, source))
-}
-
-/// Write bytes atomically: to a sibling temp file, then rename over the target.
-pub fn write_atomic(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
-    let path = path.as_ref();
-    let directory = path.parent().filter(|p| !p.as_os_str().is_empty());
-    let name = file_name(path).unwrap_or_else(|| "osb".to_string());
-    let temp = match directory {
-        Some(directory) => directory.join(format!(".{name}.tmp{}", std::process::id())),
-        None => PathBuf::from(format!(".{name}.tmp{}", std::process::id())),
-    };
-    write(&temp, bytes)?;
-    if let Err(error) = rename(&temp, path) {
-        let _ = remove_file(&temp);
-        return Err(error);
-    }
-    Ok(())
-}
-
-// ------------------------------------------------------------------ queries
-
-/// Whether a path exists (file or directory).
-pub fn exists(path: impl AsRef<Path>) -> bool {
-    path.as_ref().exists()
-}
-
-/// Whether a path is an existing regular file.
-pub fn is_file(path: impl AsRef<Path>) -> bool {
-    path.as_ref().is_file()
-}
-
-/// Whether a path is an existing directory.
-pub fn is_dir(path: impl AsRef<Path>) -> bool {
-    path.as_ref().is_dir()
-}
-
-/// Metadata for a path.
-pub fn metadata(path: impl AsRef<Path>) -> Result<Metadata> {
-    let path = path.as_ref();
-    std::fs::metadata(path).map_err(|source| Error::new(path, source))
-}
-
-/// The size of a file in bytes.
-pub fn file_size(path: impl AsRef<Path>) -> Result<u64> {
-    Ok(metadata(path)?.len())
-}
-
-/// Resolve a path to an absolute, canonical form.
-pub fn canonicalize(path: impl AsRef<Path>) -> Result<PathBuf> {
-    let path = path.as_ref();
-    std::fs::canonicalize(path).map_err(|source| Error::new(path, source))
-}
-
-/// List a directory's entries, sorted by name.
-pub fn read_dir(path: impl AsRef<Path>) -> Result<Vec<Entry>> {
-    let path = path.as_ref();
-    let reader = std::fs::read_dir(path).map_err(|source| Error::new(path, source))?;
-    let mut entries = Vec::new();
-    for entry in reader {
-        let entry = entry.map_err(|source| Error::new(path, source))?;
-        let entry_path = entry.path();
-        let file_type = entry
-            .file_type()
-            .map_err(|source| Error::new(path, source))?;
-        entries.push(Entry {
-            name: entry.file_name().to_string_lossy().into_owned(),
-            path: entry_path,
-            is_dir: file_type.is_dir(),
-            is_file: file_type.is_file(),
-        });
-    }
-    entries.sort_by(|a, b| a.name.cmp(&b.name));
-    Ok(entries)
-}
-
-// ---------------------------------------------------------------- mutating
-
-/// Create a directory.
-pub fn create_dir(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::create_dir(path).map_err(|source| Error::new(path, source))
-}
-
-/// Create a directory and any missing parents.
-pub fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::create_dir_all(path).map_err(|source| Error::new(path, source))
-}
-
-/// Copy a file, returning the number of bytes copied.
-pub fn copy(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<u64> {
-    let from = from.as_ref();
-    let to = to.as_ref();
-    std::fs::copy(from, to).map_err(|source| Error::new(from, source))
-}
-
-/// Rename (or move) a file or directory.
-pub fn rename(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<()> {
-    let from = from.as_ref();
-    std::fs::rename(from, to).map_err(|source| Error::new(from, source))
-}
-
-/// Remove a file.
-pub fn remove_file(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::remove_file(path).map_err(|source| Error::new(path, source))
-}
-
-/// Remove an empty directory.
-pub fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::remove_dir(path).map_err(|source| Error::new(path, source))
-}
-
-/// Remove a directory and everything inside it.
-pub fn remove_dir_all(path: impl AsRef<Path>) -> Result<()> {
-    let path = path.as_ref();
-    std::fs::remove_dir_all(path).map_err(|source| Error::new(path, source))
-}
-
-/// Set a file's Unix permission bits (no-op on other platforms).
-#[cfg(unix)]
-pub fn set_mode(path: impl AsRef<Path>, mode: u32) -> Result<()> {
-    use std::os::unix::fs::PermissionsExt;
-    let path = path.as_ref();
-    std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
-        .map_err(|source| Error::new(path, source))
-}
-
-/// Set a file's Unix permission bits (no-op on other platforms).
-#[cfg(not(unix))]
-pub fn set_mode(_path: impl AsRef<Path>, _mode: u32) -> Result<()> {
-    Ok(())
-}
-
-// ------------------------------------------------------------------- temp
-
-/// The system temporary directory.
-pub fn temp_dir() -> PathBuf {
-    std::env::temp_dir()
-}
-
-/// A unique path inside the temp directory, prefixed with `prefix`.
-///
-/// The path is not created; it is only guaranteed to be unique for the process.
-pub fn temp_path(prefix: &str) -> PathBuf {
-    use std::sync::atomic::{AtomicU64, Ordering};
-    static COUNTER: AtomicU64 = AtomicU64::new(0);
-    let seq = COUNTER.fetch_add(1, Ordering::Relaxed);
-    temp_dir().join(format!("{prefix}-{}-{seq}", std::process::id()))
-}
-
-/// Create (and return) a unique temporary directory prefixed with `prefix`.
-pub fn temp_dir_create(prefix: &str) -> Result<PathBuf> {
-    let path = temp_path(prefix);
-    create_dir_all(&path)?;
-    Ok(path)
-}
-
 #[cfg(test)]
-mod tests {
-    use super::*;
+mod tests;
 
-    #[test]
-    fn round_trips_bytes_and_text() {
-        let path = temp_path("osb-io-roundtrip");
-        write(&path, b"hello").unwrap();
-        assert_eq!(read(&path).unwrap(), b"hello");
-        write_string(&path, "line1\nline2\n").unwrap();
-        assert_eq!(read_lines(&path).unwrap(), vec!["line1", "line2"]);
-        assert!(is_file(&path));
-        assert_eq!(file_size(&path).unwrap(), 12);
-        remove_file(&path).unwrap();
-    }
-
-    #[test]
-    fn atomic_write_replaces_contents() {
-        let path = temp_path("osb-io-atomic");
-        write_atomic(&path, b"one").unwrap();
-        write_atomic(&path, b"two").unwrap();
-        assert_eq!(read(&path).unwrap(), b"two");
-        remove_file(&path).unwrap();
-    }
-
-    #[test]
-    fn lists_and_removes_a_tree() {
-        let dir = temp_dir_create("osb-io-tree").unwrap();
-        write(dir.join("a.txt"), b"a").unwrap();
-        create_dir_all(dir.join("nested")).unwrap();
-        write(dir.join("nested").join("b.txt"), b"b").unwrap();
-
-        let names: Vec<_> = read_dir(&dir)
-            .unwrap()
-            .into_iter()
-            .map(|e| e.name)
-            .collect();
-        assert_eq!(names, vec!["a.txt", "nested"]);
-        assert!(read_dir(&dir).unwrap()[1].is_dir);
-
-        remove_dir_all(&dir).unwrap();
-        assert!(!exists(&dir));
-    }
-
-    #[test]
-    fn errors_carry_the_path_and_convert_to_io() {
-        let path = temp_path("osb-io-missing");
-        let error = read(&path).unwrap_err();
-        assert_eq!(error.kind(), std::io::ErrorKind::NotFound);
-        assert_eq!(error.path(), path.as_path());
-        let io: std::io::Error = error.into();
-        assert_eq!(io.kind(), std::io::ErrorKind::NotFound);
-    }
-}
+mod memory;
+pub use memory::*;
+mod files;
+pub use files::*;
+mod dirs;
+pub use dirs::*;
+mod stat;
+pub use stat::*;
+mod streams;
+pub use streams::*;

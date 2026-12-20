@@ -1,0 +1,15 @@
+[package]
+name = "osb-ae"
+description = "After Effects project parser for osb-toolkit: *.aep (RIFX) and *.aepx files: project depth, items, compositions, layers and properties, without a running After Effects."
+version = "0.17.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/tochiResources/osb-toolkit"
+authors = ["T0chi"]
+
+[dependencies]
+osb-core = { version = "0.17.0", path = "../osb-core" }
+thiserror = "2"
+
+[lints]
+workspace = true

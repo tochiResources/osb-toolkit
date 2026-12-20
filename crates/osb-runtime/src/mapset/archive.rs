@@ -5,7 +5,7 @@
 //! against path traversal) and returns the beatmap/storyboard text; export
 //! packs a list of files at their base names.
 
-use std::io::Read;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
@@ -24,8 +24,9 @@ pub struct OszManifest {
 
 /// Extracts `path` into `output_dir` and returns the beatmap/storyboard text.
 pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, String> {
-    let file = std::fs::File::open(path).map_err(|error| error.to_string())?;
-    let mut archive = zip::ZipArchive::new(file).map_err(|error| error.to_string())?;
+    let bytes = osb_core::io::read(path).map_err(|error| error.to_string())?;
+    let mut archive =
+        zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|error| error.to_string())?;
     osb_core::io::create_dir_all(output_dir).map_err(|error| error.to_string())?;
     let root = Path::new(output_dir);
     let mut manifest = OszManifest::default();
@@ -46,7 +47,7 @@ pub fn import_osz(path: &str, output_dir: &str) -> Result<OszManifest, String> {
         entry
             .read_to_end(&mut contents)
             .map_err(|error| error.to_string())?;
-        std::fs::write(&target, &contents).map_err(|error| error.to_string())?;
+        osb_core::io::write(&target, &contents).map_err(|error| error.to_string())?;
         let text = String::from_utf8(contents).ok();
         match relative
             .extension()
@@ -70,8 +71,7 @@ pub fn export_osz(output: &str, files: &[String]) -> Result<OszManifest, String>
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-    let file = std::fs::File::create(output).map_err(|error| error.to_string())?;
-    let mut writer = zip::ZipWriter::new(file);
+    let mut writer = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     let options = zip::write::SimpleFileOptions::default()
         .compression_method(zip::CompressionMethod::Deflated);
     let mut manifest = OszManifest::default();
@@ -80,19 +80,22 @@ pub fn export_osz(output: &str, files: &[String]) -> Result<OszManifest, String>
         let Some(name) = source.file_name().and_then(|name| name.to_str()) else {
             continue;
         };
-        let mut input = std::fs::File::open(source).map_err(|error| error.to_string())?;
+        let contents = osb_core::io::read(source).map_err(|error| error.to_string())?;
         writer
             .start_file(name, options)
             .map_err(|error| error.to_string())?;
-        std::io::copy(&mut input, &mut writer).map_err(|error| error.to_string())?;
+        writer
+            .write_all(&contents)
+            .map_err(|error| error.to_string())?;
         if name.to_ascii_lowercase().ends_with(".osu") {
-            manifest.osu_text = std::fs::read_to_string(source).ok();
+            manifest.osu_text = String::from_utf8(contents.clone()).ok();
         } else if name.to_ascii_lowercase().ends_with(".osb") {
-            manifest.osb_text = std::fs::read_to_string(source).ok();
+            manifest.osb_text = String::from_utf8(contents).ok();
         }
         manifest.files.push(name.to_string());
     }
-    writer.finish().map_err(|error| error.to_string())?;
+    let archive = writer.finish().map_err(|error| error.to_string())?;
+    osb_core::io::write(output, archive.into_inner()).map_err(|error| error.to_string())?;
     Ok(manifest)
 }
 

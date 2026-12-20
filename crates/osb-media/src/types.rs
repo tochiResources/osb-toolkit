@@ -1,142 +1,143 @@
-//! The media library wire types: media metadata, frame extraction/encoding and
-//! audio extraction. Media crosses the bridge by file path and is processed by
-//! the `ffmpeg`/`ffprobe` binaries.
-//!
-//! These live here - the media library is the source of truth - and the wire
-//! contract (`osb-api`) re-exports them.
+//! Internal media types shared with the browser/Node video hosts.
 
+use osb_runtime::mapset::Beatmap;
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
 
-/// Media metadata.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+/// The beatmap metadata embedded into an exported video.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MediaInfo {
-    /// The duration in seconds (`0` when unknown).
-    pub duration: f64,
-    /// The video width in pixels (`0` for audio-only).
-    pub width: u32,
-    /// The video height in pixels (`0` for audio-only).
-    pub height: u32,
-    /// The container/format name.
-    pub format: String,
-    /// The video codec name, when present.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub video_codec: Option<String>,
-    /// The audio codec name, when present.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub audio_codec: Option<String>,
+pub struct VideoMetadata {
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub title: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub title_unicode: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub artist: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub artist_unicode: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub creator: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub version: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub source: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub tags: String,
+    #[serde(skip_serializing_if = "is_zero_i64")]
+    pub beatmap_id: i64,
+    #[serde(skip_serializing_if = "is_zero_i64")]
+    pub beatmap_set_id: i64,
 }
 
-/// A frame-extraction request (video -> image sequence).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct ExtractFramesRequest {
-    /// The input media path.
-    pub input: String,
-    /// The directory to write frames into.
-    pub output_dir: String,
-    /// The sampling rate (frames per second); defaults to the source rate.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub fps: Option<f64>,
-    /// The start time in seconds.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<f64>,
-    /// The end time in seconds (exclusive).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
-    /// The output pixel format (default `png` for frames).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
-    /// The maximum number of frames to extract.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub count: Option<u32>,
-    /// Scale frames to this width.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub width: Option<u32>,
-    /// Scale frames to this height.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub height: Option<u32>,
+fn is_zero_i64(value: &i64) -> bool {
+    *value == 0
 }
 
-/// The result of a frame extraction.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct FrameResult {
-    /// The number of frames written.
-    pub count: u32,
-    /// The directory the frames were written into.
-    pub output_dir: String,
-    /// The frame filename pattern (`frame_%04d.png`).
-    pub pattern: String,
+fn one() -> f64 {
+    1.0
 }
 
-/// An image-sequence encoding request (frames -> video).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+impl VideoMetadata {
+    pub fn from_beatmap(beatmap: &Beatmap) -> Self {
+        VideoMetadata {
+            title: beatmap.title.clone(),
+            title_unicode: beatmap.title_unicode.clone(),
+            artist: beatmap.artist.clone(),
+            artist_unicode: beatmap.artist_unicode.clone(),
+            creator: beatmap.creator.clone(),
+            version: beatmap.version.clone(),
+            source: beatmap.source.clone(),
+            tags: beatmap.tags.clone(),
+            beatmap_id: beatmap.id,
+            beatmap_set_id: beatmap.beatmap_set_id,
+        }
+    }
+
+    /// The `ffmpeg -metadata key=value` pairs.
+    pub fn ffmpeg_tags(&self) -> Vec<(String, String)> {
+        let mut tags = Vec::new();
+        let title = if self.title.is_empty() {
+            &self.title_unicode
+        } else {
+            &self.title
+        };
+        let artist = if self.artist.is_empty() {
+            &self.artist_unicode
+        } else {
+            &self.artist
+        };
+        let mut push = |key: &str, value: &str| {
+            if !value.is_empty() {
+                tags.push((key.to_string(), value.to_string()));
+            }
+        };
+        push("title", title);
+        push("artist", artist);
+        push("album_artist", artist);
+        push("composer", &self.creator);
+        if !self.version.is_empty() {
+            let comment = if self.creator.is_empty() {
+                self.version.clone()
+            } else {
+                format!("{} ({})", self.creator, self.version)
+            };
+            push("comment", &comment);
+        }
+        push("description", &self.source);
+        push("title_unicode", &self.title_unicode);
+        push("artist_unicode", &self.artist_unicode);
+        push("creator", &self.creator);
+        push("version", &self.version);
+        push("source", &self.source);
+        push("tags", &self.tags);
+        if self.beatmap_id != 0 {
+            push("beatmap_id", &self.beatmap_id.to_string());
+        }
+        if self.beatmap_set_id != 0 {
+            push("beatmap_set_id", &self.beatmap_set_id.to_string());
+        }
+        tags
+    }
+}
+
+/// A video export's settings, resolved for a WebCodecs (Mediabunny) encoder.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-pub struct EncodeVideoRequest {
-    /// The input filename pattern (e.g. `frames/frame_%04d.png`).
-    pub input_pattern: String,
-    /// The output video path.
+pub struct WebVideoSettings {
     pub output: String,
-    /// The frame rate.
-    pub fps: f64,
-    /// The video codec (default `libx264`).
+    /// `mp4`, `mov`, `webm` or `mkv`.
+    pub container: String,
+    /// `avc`, `hevc`, `vp8`, `vp9`, `av1` or `prores`.
+    pub video_codec: String,
+    /// `aac`, `opus`, `mp3`, `flac` or `pcm-s16`.
+    pub audio_codec: String,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub codec: Option<String>,
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
+    pub video_bitrate: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub crf: Option<u32>,
-    /// The output pixel format (default `yuv420p`).
+    pub audio_bitrate: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
-}
-
-/// A storyboard-to-video export request.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct StoryboardVideoRequest {
-    /// The `.osb` storyboard text.
-    pub text: String,
-    /// The directory textures are resolved against.
-    pub resource_dir: String,
-    /// The output video path.
-    pub output: String,
-    /// An optional audio track to mux.
+    pub quantizer: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub audio_path: Option<String>,
-    /// The output width in pixels.
-    pub width: u32,
-    /// The output height in pixels.
-    pub height: u32,
-    /// The storyboard playfield width (default `640`).
+    /// Seconds into the shifted timeline the video starts at.
+    pub start: f64,
+    /// Audio-file time in seconds that maps to video time zero. Negative values
+    /// delay the audio (for storyboard/lead-in pre-roll).
+    #[serde(default)]
+    pub audio_start: f64,
+    /// Playback speed applied to the soundtrack by rate mods (DT/HT/NC/DC).
+    #[serde(default = "one")]
+    pub audio_rate: f64,
+    /// Whether the speed change also shifts pitch (Nightcore/Daycore).
+    #[serde(default)]
+    pub audio_pitch_shift: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub resolution_x: Option<f64>,
-    /// The storyboard playfield height (default `480`).
+    pub metadata: Option<VideoMetadata>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub resolution_y: Option<f64>,
-    /// The frame rate (default `60`).
+    pub thumbnail_path: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub fps: Option<f64>,
-    /// The start time in seconds.
+    pub thumbnail_mime_type: Option<String>,
+    /// A temporary WAV of the beatmap hitsounds already aligned to the video.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<f64>,
-    /// The end time in seconds (defaults to the storyboard's duration).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<f64>,
-    /// The output pixel format (default `yuv420p`).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
-    /// The constant-rate-factor quality (`0`-`51`; lower is better).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub crf: Option<u32>,
-}
-
-/// An audio-extraction request (media -> audio file).
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
-pub struct ExtractAudioRequest {
-    /// The input media path.
-    pub input: String,
-    /// The output audio path (its extension selects the format).
-    pub output: String,
+    pub hitsound_path: Option<String>,
 }

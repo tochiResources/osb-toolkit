@@ -1,7 +1,71 @@
+# Every text file is stored and checked out with LF line endings, on every platform.
 * text=auto eol=lf
+
+# Text files git must never guess about.
+*.rs text eol=lf
+*.ts text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.mmd text eol=lf
+*.svg text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
+*.props text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.xml text eol=lf
+*.py text eol=lf
+*.typed text eol=lf
+*.go text eol=lf
+*.mod text eol=lf
+*.sum text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+*.in text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=lf
+*.sh text eol=lf
+*.osb text eol=lf
+*.osu text eol=lf
+*.lock text eol=lf
+.vite-hooks/* text eol=lf
+
+# Binary files.
 *.png binary
 *.jpg binary
+*.jpeg binary
 *.gif binary
+*.webp binary
 *.ico binary
 *.icns binary
-.vite-hooks/* text eol=lf
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+*.wasm binary
+*.zip binary
+*.tgz binary
+*.gz binary
+*.osz binary
+*.nupkg binary
+*.jar binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.node binary
+*.pdf binary
+
+# Real storyboards, kept byte-identical to the beatmap sets they come from
+# (CRLF line endings included) for the benchmarks and the end-to-end tests.
+fixtures/storyboards/*.osb -text
+*.osr binary

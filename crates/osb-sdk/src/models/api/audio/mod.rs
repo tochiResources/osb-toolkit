@@ -1,0 +1,10 @@
+mod audio_duration_result;
+pub use self::audio_duration_result::AudioDurationResult;
+mod fft_frequency_request;
+pub use self::fft_frequency_request::FftFrequencyRequest;
+mod fft_request;
+pub use self::fft_request::FftRequest;
+mod fft_result;
+pub use self::fft_result::FftResult;
+mod get_fft_request;
+pub use self::get_fft_request::GetFftRequest;

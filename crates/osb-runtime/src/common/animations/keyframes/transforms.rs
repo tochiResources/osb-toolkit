@@ -3,7 +3,7 @@
 use super::axis::{Axis, FlattenMode};
 use super::channel::Channel;
 use super::helpers::{offset_1d, scale_1d, time_range_1d};
-use crate::common::animations::{Easing, Keyframe, KeyframedValue};
+use crate::common::animations::{Keyframe, KeyframedValue, OsbEasing};
 use crate::common::Rng;
 use crate::math::{Vec2, Vec3};
 
@@ -209,6 +209,11 @@ impl Channel {
             let radius = window / 2;
             let mut out = KeyframedValue::new();
             for (i, keyframe) in keys.iter().enumerate() {
+                if i == 0 || i + 1 == keys.len() {
+                    // The channel's in/out keyframes stay exact.
+                    out.add_eased(keyframe.time, keyframe.value, keyframe.easing);
+                    continue;
+                }
                 let lo = i.saturating_sub(radius);
                 let hi = (i + radius).min(keys.len() - 1);
                 let slice = &keys[lo..=hi];
@@ -248,8 +253,8 @@ impl Channel {
 
     /// Re-eases each span by inserting `samples` intermediate keyframes so the
     /// resulting linear channel follows `easing` (named or cubic-bezier via
-    /// [`Easing`]).
-    pub fn ease(&self, easing: Easing, samples: usize) -> Channel {
+    /// [`OsbEasing`]).
+    pub fn ease(&self, easing: OsbEasing, samples: usize) -> Channel {
         let samples = samples.max(1);
         self.map_components(|kv| {
             let keys = kv.keyframes();

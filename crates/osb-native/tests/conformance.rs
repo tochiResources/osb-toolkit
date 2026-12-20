@@ -1,0 +1,445 @@
+//! The exporter conformance corpus (`tests/fixtures/conformance`):
+//! the golden `.osb` it wrote parses to the same objects, survives a round-trip
+//! through the osb-toolkit writer, and its events inject into a `.osu`.
+
+use serde_json::{json, Value};
+
+fn fixture(name: &str) -> String {
+    let path = format!(
+        "{}/tests/fixtures/conformance/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    std::fs::read_to_string(path).unwrap().replace("\r\n", "\n")
+}
+
+fn call(request: Value) -> Value {
+    serde_json::from_str(&osb_native::exec(&request.to_string())).unwrap()
+}
+
+fn parse(text: &str) -> Value {
+    call(json!({ "op": "Parsing.parseStoryboard", "text": text }))
+}
+
+/// `(osb layer, texture path, command kinds)` per sprite, and samples, in order.
+type Summary = (Vec<(String, String, Vec<String>)>, Vec<(String, String)>);
+
+fn summary(storyboard: &Value) -> Summary {
+    let mut sprites = Vec::new();
+    let mut samples = Vec::new();
+    for layer in storyboard["layers"].as_array().unwrap() {
+        let osb_layer = layer["osbLayer"].as_str().unwrap().to_string();
+        for sprite in layer["sprites"].as_array().unwrap() {
+            let mut kinds: Vec<String> = sprite["commands"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|command| command["kind"].as_str().unwrap().to_string())
+                .collect();
+            kinds.sort();
+            sprites.push((
+                osb_layer.clone(),
+                sprite["texturePath"].as_str().unwrap().to_string(),
+                kinds,
+            ));
+        }
+        for sample in layer["samples"].as_array().unwrap() {
+            samples.push((
+                osb_layer.clone(),
+                sample["path"].as_str().unwrap().to_string(),
+            ));
+        }
+    }
+    (sprites, samples)
+}
+
+#[test]
+fn parses_the_golden_osb_into_the_golden_objects() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let (sprites, samples) = summary(&storyboard);
+    let kinds = |list: &[&str]| list.iter().map(|kind| kind.to_string()).collect::<Vec<_>>();
+    assert_eq!(
+        sprites,
+        vec![
+            (
+                "Background".to_string(),
+                "sb/bg.png".to_string(),
+                kinds(&["color", "fade", "move", "parameter"])
+            ),
+            (
+                "Foreground".to_string(),
+                "sb/seq/seq_.png".to_string(),
+                kinds(&["scaleVec"])
+            ),
+        ]
+    );
+    assert_eq!(
+        samples,
+        vec![("Background".to_string(), "sb/hit.wav".to_string())]
+    );
+    let animation = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .find(|sprite| sprite["texturePath"] == "sb/seq/seq_.png")
+        .unwrap();
+    assert_eq!(animation["animation"]["frames"], 59);
+    assert_eq!(animation["animation"]["frameDelay"], 17.0);
+}
+
+#[test]
+fn round_trips_the_golden_osb_through_the_writer() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let exported = call(json!({ "op": "IO.exportStoryboard", "storyboard": storyboard }));
+    let text = exported["value"].as_str().unwrap();
+    assert_eq!(summary(&parse(text)), summary(&storyboard), "{text}");
+}
+
+#[test]
+fn injects_difficulty_layers_into_the_osu_events() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let osu = "osu file format v14\n\n[Events]\n//Background and Video events\n0,0,\"bg.jpg\",0,0\n\n[TimingPoints]\n0,500,4,2,0,100,1,0\n";
+    let result = call(json!({
+        "op": "IO.injectOsuEvents",
+        "osu": osu,
+        "storyboard": storyboard,
+        "layers": ["Foreground"]
+    }));
+    let text = result["value"].as_str().unwrap();
+    let events = text.split("[TimingPoints]").next().unwrap();
+    assert!(events.contains("0,0,\"bg.jpg\",0,0"), "{text}");
+    assert!(
+        events.contains("Animation,Foreground,TopLeft,\"sb/seq/seq_.png\""),
+        "{text}"
+    );
+    assert!(!events.contains("sb/bg.png"), "{text}");
+    assert!(
+        text.contains("[TimingPoints]\n0,500,4,2,0,100,1,0"),
+        "{text}"
+    );
+}
+
+fn golden_snapshot() -> Value {
+    serde_json::from_str(&fixture("golden.snapshot.json")).unwrap()
+}
+
+#[test]
+fn reads_the_golden_live_snapshot() {
+    let project = golden_project();
+    let main = &project["items"][0];
+    assert_eq!(main["name"], "Main", "{project}");
+    let layers = main["layers"].as_array().unwrap();
+    let names: Vec<&str> = layers
+        .iter()
+        .map(|layer| layer["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["bg", "seq", "hit"]);
+    assert_eq!(layers[0]["osbLayer"], "Background");
+    assert_eq!(layers[2]["layerType"], "Audio");
+}
+
+#[test]
+fn reports_unparseable_after_effects_projects() {
+    let result = call(json!({ "op": "AfterEffects.parseAep", "bytes": [1, 2, 3, 4] }));
+    assert!(result["error"].is_string(), "{result}");
+    let result = call(json!({ "op": "AfterEffects.parseAepx", "text": "<svg/>" }));
+    assert!(result["error"].is_string(), "{result}");
+}
+
+fn golden_project() -> Value {
+    call(json!({ "op": "AfterEffects.parseLive", "snapshot": golden_snapshot() }))
+}
+
+#[test]
+fn bakes_the_golden_snapshot_into_the_golden_osb() {
+    let storyboard = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "options": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" }
+    }));
+    assert_eq!(
+        summary(&storyboard),
+        summary(&parse(&fixture("golden.osb"))),
+        "{storyboard}"
+    );
+    let exported = call(json!({ "op": "IO.exportStoryboard", "storyboard": storyboard }));
+    let text = exported["value"].as_str().unwrap();
+    for line in [
+        "Sprite,Background,Centre,\"sb/bg.png\",0,0",
+        " M,4,0,1000,0,0,100,50",
+        " F,4,0,1000,0,1",
+        " P,0,0,1000,A",
+        "Animation,Foreground,TopLeft,\"sb/seq/seq_.png\",0,0,59,17,LoopForever",
+        " V,0,0,500,1,1,2,0.5",
+        "Sample,0,Background,\"sb/hit.wav\",100",
+    ] {
+        assert!(text.contains(line), "missing `{line}` in\n{text}");
+    }
+}
+
+#[test]
+fn plans_and_estimates_the_golden_import() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let plan = call(json!({
+        "op": "ImportPlan.create",
+        "storyboard": storyboard,
+        "options": { "composition": "Golden", "prefixLayer": true }
+    }));
+    let names: Vec<&str> = plan["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|layer| layer["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        names,
+        ["[Background] bg", "[Background] hit", "[Foreground] seq_"],
+        "{plan}"
+    );
+    assert_eq!(
+        plan["structure"]["groups"][0]["name"],
+        "(Background) Golden"
+    );
+    assert_eq!(plan["layers"][0]["visibility"]["visible"], true);
+    let estimate = call(json!({ "op": "ImportPlan.estimate", "plan": plan }));
+    assert_eq!(estimate["layers"], 2, "{estimate}");
+    assert_eq!(estimate["samples"], 1);
+    assert_eq!(estimate["commands"], 4);
+    let base = call(json!({ "op": "ImportPlan.baseName", "mapset": "37292 Chata - Remind" }));
+    assert_eq!(base["value"], "37292 Chata - Remind");
+}
+
+#[test]
+fn applies_generate_options_to_after_effects_keyframes() {
+    let storyboard = call(json!({
+        "op": "ImportPlan.fromAeProject",
+        "project": golden_project(),
+        "generate": { "exclude": { "kinds": ["fade"] } }
+    }));
+    let (sprites, _) = summary(&storyboard);
+    assert!(
+        sprites
+            .iter()
+            .all(|(_, _, kinds)| !kinds.contains(&"fade".to_string())),
+        "{storyboard}"
+    );
+    assert!(sprites[0].2.contains(&"move".to_string()), "{storyboard}");
+}
+
+#[test]
+fn plans_the_golden_asset_copy() {
+    let manifest = call(json!({
+        "op": "Assets.manifest",
+        "assets": [
+            { "path": "assets/bg.png", "kind": "image" },
+            { "path": "assets\\seq\\seq_.png", "kind": "sequence" },
+            { "path": "assets/hit.wav", "kind": "audio" }
+        ]
+    }));
+    let targets: Vec<&str> = manifest["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|entry| entry["target"].as_str().unwrap())
+        .collect();
+    assert_eq!(targets, ["sb/bg.png", "sb/hit.wav", "sb/seq/seq_.png"]);
+    let plan = call(json!({
+        "op": "Assets.copyPlan",
+        "entries": manifest["entries"],
+        "projectRoot": "/p",
+        "mapsetRoot": "/m/"
+    }));
+    assert_eq!(plan["entries"][0]["source"], "/p/assets/bg.png");
+    assert_eq!(plan["entries"][0]["target"], "/m/sb/bg.png");
+}
+
+#[test]
+fn packs_project_archives_and_manifests() {
+    let manifest = call(json!({
+        "op": "Project.parseManifest",
+        "text": "project_name: Golden\nslug: golden\ncustom: kept\n"
+    }));
+    assert_eq!(manifest["db_file"], "osbp.db", "{manifest}");
+    let manifest = call(json!({
+        "op": "Project.setExtension",
+        "manifest": manifest,
+        "adapterId": "storybrew",
+        "value": { "project": "golden" }
+    }));
+    let yaml = call(json!({ "op": "Project.writeManifest", "manifest": manifest }));
+    let yaml = yaml["value"].as_str().unwrap();
+    assert!(
+        yaml.contains("custom: kept") && yaml.contains("storybrew:"),
+        "{yaml}"
+    );
+
+    let archive = call(json!({
+        "op": "Project.pack",
+        "entries": [
+            { "path": "osbp.yaml", "bytes": yaml.as_bytes() },
+            { "path": "assets/bg.png", "bytes": [1, 2, 3] }
+        ]
+    }));
+    let listing = call(json!({ "op": "Project.list", "bytes": archive["bytes"] }));
+    assert_eq!(
+        listing["entries"][1],
+        json!({ "path": "assets/bg.png", "size": 3 })
+    );
+    let files = call(json!({ "op": "Project.unpack", "bytes": archive["bytes"] }));
+    assert_eq!(files["entries"][1]["bytes"], json!([1, 2, 3]));
+    let invalid = call(json!({ "op": "Project.unpack", "bytes": [1, 2, 3] }));
+    assert!(invalid["error"].is_string());
+}
+
+/// Split a golden `===== path =====` bundle into `(path, contents)` pairs.
+fn golden_files(name: &str) -> Vec<(String, String)> {
+    fixture(name)
+        .split("===== ")
+        .filter(|part| !part.is_empty())
+        .map(|part| {
+            let (header, contents) = part.split_once('\n').unwrap();
+            (
+                header.trim_end_matches(" =====").to_string(),
+                contents.trim_end().to_string(),
+            )
+        })
+        .collect()
+}
+
+fn generated_files(response: &Value) -> Vec<(String, String)> {
+    response["files"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{response}"))
+        .iter()
+        .map(|file| {
+            (
+                file["path"].as_str().unwrap().to_string(),
+                file["contents"].as_str().unwrap().trim_end().to_string(),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn emits_the_golden_storybrew_script() {
+    let response = call(json!({
+        "op": "Scriptgen.storybrew",
+        "project": golden_project(),
+        "bake": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" }
+    }));
+    assert_eq!(
+        generated_files(&response),
+        golden_files("golden.storybrew.cs")
+    );
+}
+
+#[test]
+fn emits_the_golden_aebrew_script() {
+    let response = call(json!({
+        "op": "Scriptgen.aebrew",
+        "project": golden_project(),
+        "bake": { "assetStripPrefix": "assets/", "assetPrefix": "sb/" },
+        "options": { "includeSelection": true, "compositions": [{ "name": "Main", "id": 1 }] }
+    }));
+    assert_eq!(generated_files(&response), golden_files("golden.aebrew.cs"));
+}
+
+#[test]
+fn emits_scripts_from_a_storyboard_and_sdk_accessors() {
+    let response = call(json!({
+        "op": "Scriptgen.storybrew",
+        "storyboard": parse(&fixture("golden.osb")),
+        "options": { "includeSource": true }
+    }));
+    let files = generated_files(&response);
+    assert_eq!(files[2].0, "scriptslibrary/compositions/Storyboard.cs");
+    assert!(files[2]
+        .1
+        .contains("sprite.Move(OsbEasing.OutQuad, 0, 1000, 0, 0, 100, 50);"));
+    assert!(files[2]
+        .1
+        .contains("layer.CreateSample(options.Path ?? \"sb/hit.wav\""));
+
+    for (language, path, needle) in [
+        ("typescript", "AeProject.ts", "Main: {"),
+        ("csharp", "AeProject.cs", "public static class Main"),
+        ("python", "aeproject.py", "\"Main\": {"),
+    ] {
+        let file = call(
+            json!({ "op": "Scriptgen.sdk", "project": golden_project(), "language": language }),
+        );
+        assert_eq!(file["path"], path);
+        assert!(
+            file["contents"].as_str().unwrap().contains(needle),
+            "{file}"
+        );
+    }
+}
+
+#[test]
+fn masks_layers_and_plans_bakes() {
+    let storyboard = parse(&fixture("golden.osb"));
+    let masked = call(json!({
+        "op": "Mask.layer",
+        "storyboard": storyboard,
+        "layer": "Background",
+        "mask": { "kind": "rect", "x": 50, "y": -1000, "width": 1000, "height": 3000 }
+    }));
+    let reports = masked["reports"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{masked}"));
+    assert_eq!(reports.len(), 1);
+    assert_eq!(reports[0]["changed"], true);
+    let missing = call(json!({
+        "op": "Mask.layer", "storyboard": storyboard, "layer": "Nope", "mask": {}
+    }));
+    assert!(missing["error"].is_string(), "{missing}");
+
+    let plan = call(json!({ "op": "Render.planBakes", "project": golden_project() }));
+    let treatments: Vec<&str> = plan["layers"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{plan}"))
+        .iter()
+        .map(|layer| layer["treatment"].as_str().unwrap())
+        .collect();
+    assert_eq!(treatments, ["native", "native", "native"]);
+    assert_eq!(plan["bakeCount"], 0);
+}
+
+#[test]
+fn lists_and_registers_adapters() {
+    let list = call(json!({ "op": "Adapter.list" }));
+    let ids: Vec<&str> = list["adapters"]
+        .as_array()
+        .unwrap_or_else(|| panic!("{list}"))
+        .iter()
+        .map(|adapter| adapter["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(&ids[..4], ["osb", "ae", "storybrew", "aebrew"]);
+    // Every official capability names an operation the bridge dispatches.
+    for adapter in list["adapters"].as_array().unwrap() {
+        for capability in adapter["capabilities"].as_array().unwrap() {
+            let op = capability["operation"].as_str().unwrap();
+            let response = call(json!({ "op": op }));
+            let error = response["error"].as_str().unwrap_or_default();
+            assert!(!error.contains("unknown"), "{op}: {response}");
+        }
+    }
+    let registered = call(
+        json!({ "op": "Adapter.register", "adapter": { "id": "resolve-test", "name": "DaVinci Resolve", "version": "1.0.0" } }),
+    );
+    assert_eq!(registered["official"], false, "{registered}");
+    assert_eq!(
+        call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["name"],
+        "DaVinci Resolve"
+    );
+    assert!(call(
+        json!({ "op": "Adapter.register", "adapter": { "id": "ae", "name": "x", "version": "1" } })
+    )["error"]
+        .is_string());
+    assert_eq!(
+        call(json!({ "op": "Adapter.unregister", "id": "resolve-test" }))["value"],
+        true
+    );
+    assert!(call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["error"].is_string());
+}
