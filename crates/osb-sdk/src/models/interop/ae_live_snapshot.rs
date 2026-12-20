@@ -17,21 +17,41 @@ pub struct AeLiveSnapshot {
     /// The `compositions` rows.
     #[serde(rename = "compositions", skip_serializing_if = "Option::is_none")]
     pub compositions: Option<Vec<models::AeCompositionRow>>,
+    /// The `effects` rows.
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::AeEffectRow>>,
     /// The `keyframes` rows.
     #[serde(rename = "keyframes", skip_serializing_if = "Option::is_none")]
     pub keyframes: Option<Vec<models::AeKeyframeRow>>,
     /// The `layers` rows, in extraction order.
-    #[serde(rename = "layers")]
-    pub layers: Vec<models::AeLayerRow>,
+    #[serde(rename = "layers", skip_serializing_if = "Option::is_none")]
+    pub layers: Option<Vec<models::AeLayerRow>>,
+    /// The `markers` rows.
+    #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
+    pub markers: Option<Vec<models::AeMarkerRow>>,
+    /// The `shape` rows.
+    #[serde(rename = "shape", skip_serializing_if = "Option::is_none")]
+    pub shape: Option<Vec<models::AeShapeRow>>,
+    /// The `solid` rows.
+    #[serde(rename = "solid", skip_serializing_if = "Option::is_none")]
+    pub solid: Option<Vec<models::AeSolidRow>>,
+    /// The `text` rows.
+    #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
+    pub text: Option<Vec<models::AeTextRow>>,
 }
 
 impl AeLiveSnapshot {
     /// The rows of a live After Effects extraction (a project database).
-    pub fn new(layers: Vec<models::AeLayerRow>) -> AeLiveSnapshot {
+    pub fn new() -> AeLiveSnapshot {
         AeLiveSnapshot {
             compositions: None,
+            effects: None,
             keyframes: None,
-            layers,
+            layers: None,
+            markers: None,
+            shape: None,
+            solid: None,
+            text: None,
         }
     }
 }

@@ -30,6 +30,14 @@ pub struct AeParseOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub easing_intensity: Option<Option<f64>>,
+    /// The project root used to turn absolute footage paths into relative ones.
+    #[serde(
+        rename = "projectRoot",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub project_root: Option<Option<String>>,
 }
 
 impl AeParseOptions {
@@ -38,6 +46,7 @@ impl AeParseOptions {
         AeParseOptions {
             custom_easing: None,
             easing_intensity: None,
+            project_root: None,
         }
     }
 }

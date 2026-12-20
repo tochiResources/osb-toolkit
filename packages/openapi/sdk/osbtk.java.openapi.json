@@ -330,11 +330,28 @@
             "format": "double",
             "type": "number"
           },
+          "end_ms": {
+            "default": 0,
+            "description": "The work-area end in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "frame_duration_ms": {
+            "default": 0,
+            "description": "The frame duration in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
           "frame_rate": {
             "default": 0,
             "description": "The frame rate.",
             "format": "double",
             "type": "number"
+          },
+          "has_camera": {
+            "default": false,
+            "description": "Whether the composition has a camera.",
+            "type": "boolean"
           },
           "height": {
             "default": 0,
@@ -355,12 +372,110 @@
             "description": "The composition name.",
             "type": "string"
           },
+          "parent_layer_id": {
+            "default": null,
+            "description": "The parent layer row id, when nested.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "project": {
+            "default": "",
+            "description": "The project name.",
+            "type": "string"
+          },
+          "start_ms": {
+            "default": 0,
+            "description": "The work-area start in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
           "width": {
             "default": 0,
             "description": "The width in pixels.",
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "within_composition": {
+            "default": false,
+            "description": "Whether the composition is nested inside another composition.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AeEffect": {
+        "description": "A supported After Effects effect on a layer.",
+        "properties": {
+          "effectIndex": {
+            "default": 0,
+            "description": "The 1-based effect index in the effect stack.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "effectType": {
+            "default": "",
+            "description": "The effect family (`fill`, `audioSpectrum`, `audioWaveform`, ...).",
+            "type": "string"
+          },
+          "matchName": {
+            "default": "",
+            "description": "The After Effects match name (e.g. `ADBE Fill`).",
+            "type": "string"
+          },
+          "params": {
+            "description": "The effect parameters, including color keyframes for `fill`.",
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeEffectRow": {
+        "description": "An `effects` row of a live After Effects extraction.",
+        "properties": {
+          "effect_index": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The effect_index field of AeEffectRow."
+          },
+          "effect_type": {
+            "default": "",
+            "type": "string",
+            "description": "The effect_type field of AeEffectRow."
+          },
+          "id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The id field of AeEffectRow."
+          },
+          "layer_id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The layer_id field of AeEffectRow."
+          },
+          "match_name": {
+            "default": "",
+            "type": "string",
+            "description": "The match_name field of AeEffectRow."
+          },
+          "params_json": {
+            "default": "",
+            "type": "string",
+            "description": "The params_json field of AeEffectRow."
           }
         },
         "type": "object"
@@ -401,6 +516,13 @@
             },
             "type": "array"
           },
+          "markers": {
+            "description": "Composition markers.",
+            "items": {
+              "$ref": "#/components/schemas/AeMarker"
+            },
+            "type": "array"
+          },
           "name": {
             "description": "The item name.",
             "type": "string"
@@ -414,15 +536,33 @@
               "null"
             ]
           },
+          "path": {
+            "description": "The footage file path or source item path, when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "solid": {
             "description": "Whether the footage is a solid.",
             "type": "boolean"
+          },
+          "solidColor": {
+            "description": "The solid fill color (`#rrggbb`), for solid footage.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "width": {
             "description": "The width in pixels (compositions and footage).",
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "withinComposition": {
+            "description": "Whether a live extraction marked this composition as nested.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -536,10 +676,27 @@
             "default": "None",
             "description": "The named easing."
           },
+          "effect_id": {
+            "default": null,
+            "description": "The effect row id, for effect keyframes.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "hold": {
             "default": false,
             "description": "Whether the segment holds.",
             "type": "boolean"
+          },
+          "id": {
+            "default": 0,
+            "description": "The row id.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
           },
           "key_index": {
             "default": 0,
@@ -597,20 +754,48 @@
             "description": "Whether the layer's audio is enabled.",
             "type": "boolean"
           },
+          "audioLevelLeft": {
+            "description": "The left audio level in decibels (audio layers).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "audioLevelRight": {
+            "description": "The right audio level in decibels (audio layers).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "autoGen": {
             "description": "Whether the layer's frames are auto-generated (written as an `Animation`).",
             "type": "boolean"
           },
           "blendingMode": {
-            "description": "The raw After Effects blending-mode code (static projects only).",
-            "format": "int32",
-            "minimum": 0,
-            "type": "integer"
+            "description": "The normalized After Effects blending mode (`Normal`, `Add`, ...).",
+            "type": "string"
           },
           "channels": {
             "description": "The animatable property axes.",
             "items": {
               "$ref": "#/components/schemas/AeChannel"
+            },
+            "type": "array"
+          },
+          "comment": {
+            "description": "The layer comment, when set.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effects": {
+            "description": "Supported effects on this layer.",
+            "items": {
+              "$ref": "#/components/schemas/AeEffect"
             },
             "type": "array"
           },
@@ -633,15 +818,33 @@
             "minimum": 0,
             "type": "integer"
           },
+          "ignore": {
+            "description": "Whether an AeToOsb `ignore` marker asks to skip this layer.",
+            "type": "boolean"
+          },
           "index": {
             "description": "The 1-based layer index in its composition.",
             "format": "int32",
             "minimum": 0,
             "type": "integer"
           },
+          "layerGroup": {
+            "description": "AeToOsb's `group;<name>;` marker comment, when present.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "layerType": {
             "$ref": "#/components/schemas/AeLayerType",
             "description": "The layer type."
+          },
+          "markers": {
+            "description": "The layer markers.",
+            "items": {
+              "$ref": "#/components/schemas/AeMarker"
+            },
+            "type": "array"
           },
           "name": {
             "description": "The layer name.",
@@ -679,6 +882,25 @@
               "null"
             ]
           },
+          "shapes": {
+            "description": "Shape layer geometries.",
+            "items": {
+              "$ref": "#/components/schemas/AeShape"
+            },
+            "type": "array"
+          },
+          "solid": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeSolid",
+                "description": "Solid layer details."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Solid layer details."
+          },
           "sourceId": {
             "description": "The source item id, when the layer draws one.",
             "format": "int32",
@@ -692,6 +914,18 @@
             "description": "The composition in point in milliseconds.",
             "format": "double",
             "type": "number"
+          },
+          "text": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeText",
+                "description": "Text layer details."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Text layer details."
           },
           "threeD": {
             "description": "Whether the layer is a 3D layer.",
@@ -725,10 +959,36 @@
             "description": "Whether the layer's audio is enabled.",
             "type": "boolean"
           },
+          "audio_level_left": {
+            "default": null,
+            "description": "The left audio level in decibels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "audio_level_right": {
+            "default": null,
+            "description": "The right audio level in decibels.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "auto_gen": {
             "default": false,
             "description": "Whether the frames are auto-generated.",
             "type": "boolean"
+          },
+          "comment": {
+            "default": null,
+            "description": "The layer comment.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "comp_id": {
             "default": 0,
@@ -736,6 +996,17 @@
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "dimensions_separated": {
+            "default": false,
+            "description": "Whether the position dimensions are separated.",
+            "type": "boolean"
+          },
+          "duration_ms": {
+            "default": 0,
+            "description": "The duration in milliseconds.",
+            "format": "double",
+            "type": "number"
           },
           "end_ms": {
             "default": 0,
@@ -752,12 +1023,50 @@
               "null"
             ]
           },
+          "has_key_at_end": {
+            "default": false,
+            "description": "Whether a transform property has a key at the end.",
+            "type": "boolean"
+          },
+          "has_key_at_start": {
+            "default": false,
+            "description": "Whether a transform property has a key at the start.",
+            "type": "boolean"
+          },
           "id": {
             "default": 0,
             "description": "The row id (referenced by `AeKeyframeRow.layer_id`).",
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "layer_bitmap_height": {
+            "default": null,
+            "description": "The source bitmap height.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "layer_bitmap_width": {
+            "default": null,
+            "description": "The source bitmap width.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "layer_group": {
+            "default": null,
+            "description": "AeToOsb's `group;<name>;` marker comment.",
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "layer_index": {
             "default": 0,
@@ -798,6 +1107,15 @@
             "default": "Centre",
             "description": "The sprite origin."
           },
+          "parent_index": {
+            "default": null,
+            "description": "The parent layer index.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "parent_layer_id": {
             "default": null,
             "description": "The parent layer row id.",
@@ -805,6 +1123,14 @@
             "minimum": 0,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "parent_name": {
+            "default": null,
+            "description": "The parent layer name.",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -827,9 +1153,19 @@
             "description": "Whether the layer is 3D.",
             "type": "boolean"
           },
+          "three_d_per_char": {
+            "default": false,
+            "description": "Whether text is 3D per character.",
+            "type": "boolean"
+          },
           "visible": {
             "default": true,
             "description": "Whether the layer is visible.",
+            "type": "boolean"
+          },
+          "was_three_d": {
+            "default": false,
+            "description": "Whether the layer was 3D (before conversion).",
             "type": "boolean"
           }
         },
@@ -871,6 +1207,13 @@
             },
             "type": "array"
           },
+          "effects": {
+            "description": "The `effects` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeEffectRow"
+            },
+            "type": "array"
+          },
           "keyframes": {
             "description": "The `keyframes` rows.",
             "items": {
@@ -884,11 +1227,126 @@
               "$ref": "#/components/schemas/AeLayerRow"
             },
             "type": "array"
+          },
+          "markers": {
+            "description": "The `markers` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeMarkerRow"
+            },
+            "type": "array"
+          },
+          "shape": {
+            "description": "The `shape` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeShapeRow"
+            },
+            "type": "array"
+          },
+          "solid": {
+            "description": "The `solid` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeSolidRow"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "The `text` rows.",
+            "items": {
+              "$ref": "#/components/schemas/AeTextRow"
+            },
+            "type": "array"
           }
         },
-        "required": [
-          "layers"
-        ],
+        "type": "object"
+      },
+      "AeMarker": {
+        "description": "A layer or composition marker.",
+        "properties": {
+          "comment": {
+            "default": "",
+            "description": "The marker comment.",
+            "type": "string"
+          },
+          "kind": {
+            "default": null,
+            "description": "The marker kind, when known (`origin`, `layer`, `group`, `ignore`, `bool`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time": {
+            "default": 0,
+            "description": "The composition time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "default": null,
+            "description": "The classified marker value, when known.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "AeMarkerRow": {
+        "description": "A `markers` row of a live After Effects extraction.",
+        "properties": {
+          "comment": {
+            "default": "",
+            "type": "string",
+            "description": "The comment field of AeMarkerRow."
+          },
+          "comp_id": {
+            "default": null,
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The comp_id field of AeMarkerRow."
+          },
+          "id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The id field of AeMarkerRow."
+          },
+          "kind": {
+            "default": "",
+            "type": "string",
+            "description": "The kind field of AeMarkerRow."
+          },
+          "layer_id": {
+            "default": null,
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The layer_id field of AeMarkerRow."
+          },
+          "time_ms": {
+            "default": 0,
+            "format": "double",
+            "type": "number",
+            "description": "The time_ms field of AeMarkerRow."
+          },
+          "value": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The value field of AeMarkerRow."
+          }
+        },
         "type": "object"
       },
       "AeParseAepRequest": {
@@ -999,6 +1457,13 @@
               "number",
               "null"
             ]
+          },
+          "projectRoot": {
+            "description": "The project root used to turn absolute footage paths into relative ones.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "type": "object"
@@ -1027,6 +1492,536 @@
         "required": [
           "items"
         ],
+        "type": "object"
+      },
+      "AeShape": {
+        "description": "A shape geometry item with its paint details.",
+        "properties": {
+          "dashGap": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dashGap field of AeShape."
+          },
+          "dashOffset": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dashOffset field of AeShape."
+          },
+          "dashSpacing": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dashSpacing field of AeShape."
+          },
+          "fillColor": {
+            "default": null,
+            "description": "The fill color (`#rrggbb`), when read from the vector paint.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fillComposite": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fillComposite field of AeShape."
+          },
+          "hasDash": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hasDash field of AeShape."
+          },
+          "hasFill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hasFill field of AeShape."
+          },
+          "hasStroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hasStroke field of AeShape."
+          },
+          "innerRadius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The innerRadius field of AeShape."
+          },
+          "innerRoundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The innerRoundness field of AeShape."
+          },
+          "lineCap": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The lineCap field of AeShape."
+          },
+          "lineJoin": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The lineJoin field of AeShape."
+          },
+          "lineMiterLimit": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The lineMiterLimit field of AeShape."
+          },
+          "outerRadius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The outerRadius field of AeShape."
+          },
+          "outerRoundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The outerRoundness field of AeShape."
+          },
+          "polyPoints": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The polyPoints field of AeShape."
+          },
+          "posOffsetX": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The posOffsetX field of AeShape."
+          },
+          "posOffsetY": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The posOffsetY field of AeShape."
+          },
+          "rectRoundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The rectRoundness field of AeShape."
+          },
+          "rotation": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The rotation field of AeShape."
+          },
+          "shapeSizeX": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The shapeSizeX field of AeShape."
+          },
+          "shapeSizeY": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The shapeSizeY field of AeShape."
+          },
+          "shapeType": {
+            "default": "",
+            "description": "The geometry kind (`rect`, `ellipse`, `star`, `path`).",
+            "type": "string"
+          },
+          "skew": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The skew field of AeShape."
+          },
+          "skewAxis": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The skewAxis field of AeShape."
+          },
+          "strokeColor": {
+            "default": null,
+            "description": "The stroke color (`#rrggbb`), when read from the vector paint.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "strokeWidth": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The strokeWidth field of AeShape."
+          },
+          "verticesJson": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The verticesJson field of AeShape."
+          }
+        },
+        "type": "object"
+      },
+      "AeShapeRow": {
+        "description": "A `shape` row of a live After Effects extraction.",
+        "properties": {
+          "dash_gap": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dash_gap field of AeShapeRow."
+          },
+          "dash_offset": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dash_offset field of AeShapeRow."
+          },
+          "dash_spacing": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The dash_spacing field of AeShapeRow."
+          },
+          "fill_composite": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fill_composite field of AeShapeRow."
+          },
+          "has_dash": {
+            "default": false,
+            "type": "boolean",
+            "description": "The has_dash field of AeShapeRow."
+          },
+          "has_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The has_fill field of AeShapeRow."
+          },
+          "has_stroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The has_stroke field of AeShapeRow."
+          },
+          "inner_radius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The inner_radius field of AeShapeRow."
+          },
+          "inner_roundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The inner_roundness field of AeShapeRow."
+          },
+          "layer_id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The layer_id field of AeShapeRow."
+          },
+          "line_cap": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The line_cap field of AeShapeRow."
+          },
+          "line_join": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The line_join field of AeShapeRow."
+          },
+          "line_miter_limit": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The line_miter_limit field of AeShapeRow."
+          },
+          "outer_radius": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The outer_radius field of AeShapeRow."
+          },
+          "outer_roundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The outer_roundness field of AeShapeRow."
+          },
+          "poly_points": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The poly_points field of AeShapeRow."
+          },
+          "pos_offset_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The pos_offset_x field of AeShapeRow."
+          },
+          "pos_offset_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The pos_offset_y field of AeShapeRow."
+          },
+          "rect_roundness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The rect_roundness field of AeShapeRow."
+          },
+          "rotation": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The rotation field of AeShapeRow."
+          },
+          "shape_size_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The shape_size_x field of AeShapeRow."
+          },
+          "shape_size_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The shape_size_y field of AeShapeRow."
+          },
+          "shape_type": {
+            "default": "",
+            "type": "string",
+            "description": "The shape_type field of AeShapeRow."
+          },
+          "skew": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The skew field of AeShapeRow."
+          },
+          "skew_axis": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The skew_axis field of AeShapeRow."
+          },
+          "stroke_width": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The stroke_width field of AeShapeRow."
+          },
+          "vertices_json": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The vertices_json field of AeShapeRow."
+          }
+        },
+        "type": "object"
+      },
+      "AeSolid": {
+        "description": "A solid layer's source details.",
+        "properties": {
+          "bitmapHeight": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The bitmapHeight field of AeSolid."
+          },
+          "bitmapWidth": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The bitmapWidth field of AeSolid."
+          },
+          "color": {
+            "default": "",
+            "description": "The solid color (`#rrggbb`).",
+            "type": "string"
+          },
+          "hide": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hide field of AeSolid."
+          }
+        },
+        "type": "object"
+      },
+      "AeSolidRow": {
+        "description": "A `solid` row of a live After Effects extraction.",
+        "properties": {
+          "bitmap_height": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The bitmap_height field of AeSolidRow."
+          },
+          "bitmap_width": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The bitmap_width field of AeSolidRow."
+          },
+          "color": {
+            "default": "",
+            "type": "string",
+            "description": "The color field of AeSolidRow."
+          },
+          "hide": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hide field of AeSolidRow."
+          },
+          "layer_id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The layer_id field of AeSolidRow."
+          }
+        },
         "type": "object"
       },
       "AeStoryboardOptions": {
@@ -1072,6 +2067,331 @@
             "default": false,
             "description": "Include layers that are not visible.",
             "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "AeText": {
+        "description": "A text layer's document details.",
+        "properties": {
+          "allCaps": {
+            "default": false,
+            "type": "boolean",
+            "description": "The allCaps field of AeText."
+          },
+          "baselineLocs": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The baselineLocs field of AeText."
+          },
+          "baselineShift": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The baselineShift field of AeText."
+          },
+          "color": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color field of AeText."
+          },
+          "fontFamily": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fontFamily field of AeText."
+          },
+          "fontLocation": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fontLocation field of AeText."
+          },
+          "fontName": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fontName field of AeText."
+          },
+          "fontSize": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The fontSize field of AeText."
+          },
+          "fontStyle": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The fontStyle field of AeText."
+          },
+          "hasColorFill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hasColorFill field of AeText."
+          },
+          "hasStroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The hasStroke field of AeText."
+          },
+          "horizontal": {
+            "default": false,
+            "type": "boolean",
+            "description": "The horizontal field of AeText."
+          },
+          "input": {
+            "default": "",
+            "type": "string",
+            "description": "The input field of AeText."
+          },
+          "lineHeight": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The lineHeight field of AeText."
+          },
+          "scaleX": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The scaleX field of AeText."
+          },
+          "scaleY": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The scaleY field of AeText."
+          },
+          "strokeColor": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The strokeColor field of AeText."
+          },
+          "strokeThickness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The strokeThickness field of AeText."
+          },
+          "tracking": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The tracking field of AeText."
+          },
+          "tsume": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The tsume field of AeText."
+          }
+        },
+        "type": "object"
+      },
+      "AeTextRow": {
+        "description": "A `text` row of a live After Effects extraction.",
+        "properties": {
+          "all_caps": {
+            "default": false,
+            "type": "boolean",
+            "description": "The all_caps field of AeTextRow."
+          },
+          "baseline_locs": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The baseline_locs field of AeTextRow."
+          },
+          "baseline_shift": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The baseline_shift field of AeTextRow."
+          },
+          "color": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color field of AeTextRow."
+          },
+          "font_family": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The font_family field of AeTextRow."
+          },
+          "font_location": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The font_location field of AeTextRow."
+          },
+          "font_name": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The font_name field of AeTextRow."
+          },
+          "font_size": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The font_size field of AeTextRow."
+          },
+          "font_style": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The font_style field of AeTextRow."
+          },
+          "has_color_fill": {
+            "default": false,
+            "type": "boolean",
+            "description": "The has_color_fill field of AeTextRow."
+          },
+          "has_stroke": {
+            "default": false,
+            "type": "boolean",
+            "description": "The has_stroke field of AeTextRow."
+          },
+          "horizontal": {
+            "default": false,
+            "type": "boolean",
+            "description": "The horizontal field of AeTextRow."
+          },
+          "input": {
+            "default": "",
+            "type": "string",
+            "description": "The input field of AeTextRow."
+          },
+          "layer_id": {
+            "default": 0,
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer",
+            "description": "The layer_id field of AeTextRow."
+          },
+          "line_height": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The line_height field of AeTextRow."
+          },
+          "scale_x": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The scale_x field of AeTextRow."
+          },
+          "scale_y": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The scale_y field of AeTextRow."
+          },
+          "stroke_color": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The stroke_color field of AeTextRow."
+          },
+          "stroke_thickness": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The stroke_thickness field of AeTextRow."
+          },
+          "tracking": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The tracking field of AeTextRow."
+          },
+          "tsume": {
+            "default": null,
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The tsume field of AeTextRow."
           }
         },
         "type": "object"

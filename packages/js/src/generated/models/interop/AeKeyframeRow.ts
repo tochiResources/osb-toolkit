@@ -52,9 +52,17 @@ export interface AeKeyframeRow {
      */
     easing?: OsbEasing;
     /**
+     * The effect row id, for effect keyframes.
+     */
+    effectId?: number | null;
+    /**
      * Whether the segment holds.
      */
     hold?: boolean;
+    /**
+     * The row id.
+     */
+    id?: number;
     /**
      * The keyframe's index in its channel.
      */
@@ -112,7 +120,9 @@ export function AeKeyframeRowFromJSONTyped(json: any, ignoreDiscriminator: boole
         'aeEasingY2': json['ae_easing_y2'] === undefined ? undefined : json['ae_easing_y2'] === null ? null : json['ae_easing_y2'],
         'axis': json['axis'] == null ? undefined : json['axis'],
         'easing': json['easing'] == null ? undefined : OsbEasingFromJSON(json['easing']),
+        'effectId': json['effect_id'] === undefined ? undefined : json['effect_id'] === null ? null : json['effect_id'],
         'hold': json['hold'] == null ? undefined : json['hold'],
+        'id': json['id'] == null ? undefined : json['id'],
         'keyIndex': json['key_index'] == null ? undefined : json['key_index'],
         'layerId': json['layer_id'] == null ? undefined : json['layer_id'],
         'property': json['property'] == null ? undefined : json['property'],
@@ -145,7 +155,9 @@ export function AeKeyframeRowToJSONTyped(value?: AeKeyframeRow | null, ignoreDis
         'ae_easing_y2': value['aeEasingY2'],
         'axis': value['axis'],
         'easing': OsbEasingToJSON(value['easing']),
+        'effect_id': value['effectId'],
         'hold': value['hold'],
+        'id': value['id'],
         'key_index': value['keyIndex'],
         'layer_id': value['layerId'],
         'property': value['property'],

@@ -20,15 +20,42 @@ pub struct AeLayer {
     /// Whether the layer's audio is enabled.
     #[serde(rename = "audioEnabled", skip_serializing_if = "Option::is_none")]
     pub audio_enabled: Option<bool>,
+    /// The left audio level in decibels (audio layers).
+    #[serde(
+        rename = "audioLevelLeft",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_level_left: Option<Option<f64>>,
+    /// The right audio level in decibels (audio layers).
+    #[serde(
+        rename = "audioLevelRight",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_level_right: Option<Option<f64>>,
     /// Whether the layer's frames are auto-generated (written as an `Animation`).
     #[serde(rename = "autoGen", skip_serializing_if = "Option::is_none")]
     pub auto_gen: Option<bool>,
-    /// The raw After Effects blending-mode code (static projects only).
+    /// The normalized After Effects blending mode (`Normal`, `Add`, ...).
     #[serde(rename = "blendingMode", skip_serializing_if = "Option::is_none")]
-    pub blending_mode: Option<i32>,
+    pub blending_mode: Option<String>,
     /// The animatable property axes.
     #[serde(rename = "channels", skip_serializing_if = "Option::is_none")]
     pub channels: Option<Vec<models::AeChannel>>,
+    /// The layer comment, when set.
+    #[serde(
+        rename = "comment",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub comment: Option<Option<String>>,
+    /// Supported effects on this layer.
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Vec<models::AeEffect>>,
     /// The composition out point in milliseconds.
     #[serde(rename = "endTime")]
     pub end_time: f64,
@@ -43,12 +70,26 @@ pub struct AeLayer {
     /// The layer id (unique within the project).
     #[serde(rename = "id")]
     pub id: i32,
+    /// Whether an AeToOsb `ignore` marker asks to skip this layer.
+    #[serde(rename = "ignore", skip_serializing_if = "Option::is_none")]
+    pub ignore: Option<bool>,
     /// The 1-based layer index in its composition.
     #[serde(rename = "index")]
     pub index: i32,
+    /// AeToOsb's `group;<name>;` marker comment, when present.
+    #[serde(
+        rename = "layerGroup",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub layer_group: Option<Option<String>>,
     /// The layer type.
     #[serde(rename = "layerType")]
     pub layer_type: models::AeLayerType,
+    /// The layer markers.
+    #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
+    pub markers: Option<Vec<models::AeMarker>>,
     /// The layer name.
     #[serde(rename = "name")]
     pub name: String,
@@ -79,6 +120,17 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// Shape layer geometries.
+    #[serde(rename = "shapes", skip_serializing_if = "Option::is_none")]
+    pub shapes: Option<Vec<models::AeShape>>,
+    /// Solid layer details.
+    #[serde(
+        rename = "solid",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub solid: Option<Option<Box<models::AeSolid>>>,
     /// The source item id, when the layer draws one.
     #[serde(
         rename = "sourceId",
@@ -90,6 +142,14 @@ pub struct AeLayer {
     /// The composition in point in milliseconds.
     #[serde(rename = "startTime")]
     pub start_time: f64,
+    /// Text layer details.
+    #[serde(
+        rename = "text",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub text: Option<Option<Box<models::AeText>>>,
     /// Whether the layer is a 3D layer.
     #[serde(rename = "threeD", skip_serializing_if = "Option::is_none")]
     pub three_d: Option<bool>,
@@ -111,21 +171,31 @@ impl AeLayer {
         AeLayer {
             additive: None,
             audio_enabled: None,
+            audio_level_left: None,
+            audio_level_right: None,
             auto_gen: None,
             blending_mode: None,
             channels: None,
+            comment: None,
+            effects: None,
             end_time,
             frame_rate: None,
             id,
+            ignore: None,
             index,
+            layer_group: None,
             layer_type,
+            markers: None,
             name,
             origin: None,
             osb_layer: None,
             parent_id: None,
             path: None,
+            shapes: None,
+            solid: None,
             source_id: None,
             start_time,
+            text: None,
             three_d: None,
             visible: None,
         }

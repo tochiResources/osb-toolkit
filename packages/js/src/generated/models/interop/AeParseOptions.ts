@@ -29,6 +29,10 @@ export interface AeParseOptions {
      * default. `1` keeps the plain bezier curve.
      */
     easingIntensity?: number | null;
+    /**
+     * The project root used to turn absolute footage paths into relative ones.
+     */
+    projectRoot?: string | null;
 }
 
 /**
@@ -56,6 +60,7 @@ export function AeParseOptionsFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'customEasing': json['customEasing'] === undefined ? undefined : json['customEasing'] === null ? null : json['customEasing'],
         'easingIntensity': json['easingIntensity'] === undefined ? undefined : json['easingIntensity'] === null ? null : json['easingIntensity'],
+        'projectRoot': json['projectRoot'] === undefined ? undefined : json['projectRoot'] === null ? null : json['projectRoot'],
     };
 }
 
@@ -78,6 +83,7 @@ export function AeParseOptionsToJSONTyped(value?: AeParseOptions | null, ignoreD
         
         'customEasing': value['customEasing'],
         'easingIntensity': value['easingIntensity'],
+        'projectRoot': value['projectRoot'],
     };
 }
 

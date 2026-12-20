@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AeItemKind;
 import moe.tochi.osbtk.model.AeLayer;
+import moe.tochi.osbtk.model.AeMarker;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -86,6 +87,11 @@ public class AeItem {
   @javax.annotation.Nullable
   private List<AeLayer> layers = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_MARKERS = "markers";
+  @SerializedName(SERIALIZED_NAME_MARKERS)
+  @javax.annotation.Nullable
+  private List<AeMarker> markers = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
@@ -96,15 +102,30 @@ public class AeItem {
   @javax.annotation.Nullable
   private Integer parentId;
 
+  public static final String SERIALIZED_NAME_PATH = "path";
+  @SerializedName(SERIALIZED_NAME_PATH)
+  @javax.annotation.Nullable
+  private String path;
+
   public static final String SERIALIZED_NAME_SOLID = "solid";
   @SerializedName(SERIALIZED_NAME_SOLID)
   @javax.annotation.Nullable
   private Boolean solid;
 
+  public static final String SERIALIZED_NAME_SOLID_COLOR = "solidColor";
+  @SerializedName(SERIALIZED_NAME_SOLID_COLOR)
+  @javax.annotation.Nullable
+  private String solidColor;
+
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
   @javax.annotation.Nullable
   private Integer width;
+
+  public static final String SERIALIZED_NAME_WITHIN_COMPOSITION = "withinComposition";
+  @SerializedName(SERIALIZED_NAME_WITHIN_COMPOSITION)
+  @javax.annotation.Nullable
+  private Boolean withinComposition;
 
   public AeItem() {
   }
@@ -246,6 +267,33 @@ public class AeItem {
   }
 
 
+  public AeItem markers(@javax.annotation.Nullable List<AeMarker> markers) {
+    this.markers = markers;
+    return this;
+  }
+
+  public AeItem addMarkersItem(AeMarker markersItem) {
+    if (this.markers == null) {
+      this.markers = new ArrayList<>();
+    }
+    this.markers.add(markersItem);
+    return this;
+  }
+
+  /**
+   * Composition markers.
+   * @return markers
+   */
+  @javax.annotation.Nullable
+  public List<AeMarker> getMarkers() {
+    return markers;
+  }
+
+  public void setMarkers(@javax.annotation.Nullable List<AeMarker> markers) {
+    this.markers = markers;
+  }
+
+
   public AeItem name(@javax.annotation.Nonnull String name) {
     this.name = name;
     return this;
@@ -285,6 +333,25 @@ public class AeItem {
   }
 
 
+  public AeItem path(@javax.annotation.Nullable String path) {
+    this.path = path;
+    return this;
+  }
+
+  /**
+   * The footage file path or source item path, when known.
+   * @return path
+   */
+  @javax.annotation.Nullable
+  public String getPath() {
+    return path;
+  }
+
+  public void setPath(@javax.annotation.Nullable String path) {
+    this.path = path;
+  }
+
+
   public AeItem solid(@javax.annotation.Nullable Boolean solid) {
     this.solid = solid;
     return this;
@@ -301,6 +368,25 @@ public class AeItem {
 
   public void setSolid(@javax.annotation.Nullable Boolean solid) {
     this.solid = solid;
+  }
+
+
+  public AeItem solidColor(@javax.annotation.Nullable String solidColor) {
+    this.solidColor = solidColor;
+    return this;
+  }
+
+  /**
+   * The solid fill color (&#x60;#rrggbb&#x60;), for solid footage.
+   * @return solidColor
+   */
+  @javax.annotation.Nullable
+  public String getSolidColor() {
+    return solidColor;
+  }
+
+  public void setSolidColor(@javax.annotation.Nullable String solidColor) {
+    this.solidColor = solidColor;
   }
 
 
@@ -324,6 +410,25 @@ public class AeItem {
   }
 
 
+  public AeItem withinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+    return this;
+  }
+
+  /**
+   * Whether a live extraction marked this composition as nested.
+   * @return withinComposition
+   */
+  @javax.annotation.Nullable
+  public Boolean getWithinComposition() {
+    return withinComposition;
+  }
+
+  public void setWithinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -340,10 +445,14 @@ public class AeItem {
         Objects.equals(this.id, aeItem.id) &&
         Objects.equals(this.kind, aeItem.kind) &&
         Objects.equals(this.layers, aeItem.layers) &&
+        Objects.equals(this.markers, aeItem.markers) &&
         Objects.equals(this.name, aeItem.name) &&
         Objects.equals(this.parentId, aeItem.parentId) &&
+        Objects.equals(this.path, aeItem.path) &&
         Objects.equals(this.solid, aeItem.solid) &&
-        Objects.equals(this.width, aeItem.width);
+        Objects.equals(this.solidColor, aeItem.solidColor) &&
+        Objects.equals(this.width, aeItem.width) &&
+        Objects.equals(this.withinComposition, aeItem.withinComposition);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -352,7 +461,7 @@ public class AeItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(duration, frameRate, height, id, kind, layers, name, parentId, solid, width);
+    return Objects.hash(duration, frameRate, height, id, kind, layers, markers, name, parentId, path, solid, solidColor, width, withinComposition);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -372,10 +481,14 @@ public class AeItem {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
+    sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    parentId: ").append(toIndentedString(parentId)).append("\n");
+    sb.append("    path: ").append(toIndentedString(path)).append("\n");
     sb.append("    solid: ").append(toIndentedString(solid)).append("\n");
+    sb.append("    solidColor: ").append(toIndentedString(solidColor)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
+    sb.append("    withinComposition: ").append(toIndentedString(withinComposition)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -394,7 +507,7 @@ public class AeItem {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("duration", "frameRate", "height", "id", "kind", "layers", "name", "parentId", "solid", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("duration", "frameRate", "height", "id", "kind", "layers", "markers", "name", "parentId", "path", "solid", "solidColor", "width", "withinComposition"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("id", "kind", "name"));
@@ -444,8 +557,28 @@ public class AeItem {
           };
         }
       }
+      if (jsonObj.get("markers") != null && !jsonObj.get("markers").isJsonNull()) {
+        JsonArray jsonArraymarkers = jsonObj.getAsJsonArray("markers");
+        if (jsonArraymarkers != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("markers").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `markers` to be an array in the JSON string but got `%s`", jsonObj.get("markers").toString()));
+          }
+
+          // validate the optional field `markers` (array)
+          for (int i = 0; i < jsonArraymarkers.size(); i++) {
+            AeMarker.validateJsonElement(jsonArraymarkers.get(i));
+          };
+        }
+      }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
+      }
+      if ((jsonObj.get("solidColor") != null && !jsonObj.get("solidColor").isJsonNull()) && !jsonObj.get("solidColor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `solidColor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("solidColor").toString()));
       }
   }
 

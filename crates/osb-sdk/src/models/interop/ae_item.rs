@@ -32,6 +32,9 @@ pub struct AeItem {
     /// The composition's layers, top to bottom.
     #[serde(rename = "layers", skip_serializing_if = "Option::is_none")]
     pub layers: Option<Vec<models::AeLayer>>,
+    /// Composition markers.
+    #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
+    pub markers: Option<Vec<models::AeMarker>>,
     /// The item name.
     #[serde(rename = "name")]
     pub name: String,
@@ -43,12 +46,31 @@ pub struct AeItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub parent_id: Option<Option<i32>>,
+    /// The footage file path or source item path, when known.
+    #[serde(
+        rename = "path",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub path: Option<Option<String>>,
     /// Whether the footage is a solid.
     #[serde(rename = "solid", skip_serializing_if = "Option::is_none")]
     pub solid: Option<bool>,
+    /// The solid fill color (`#rrggbb`), for solid footage.
+    #[serde(
+        rename = "solidColor",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub solid_color: Option<Option<String>>,
     /// The width in pixels (compositions and footage).
     #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+    /// Whether a live extraction marked this composition as nested.
+    #[serde(rename = "withinComposition", skip_serializing_if = "Option::is_none")]
+    pub within_composition: Option<bool>,
 }
 
 impl AeItem {
@@ -61,10 +83,14 @@ impl AeItem {
             id,
             kind,
             layers: None,
+            markers: None,
             name,
             parent_id: None,
+            path: None,
             solid: None,
+            solid_color: None,
             width: None,
+            within_composition: None,
         }
     }
 }

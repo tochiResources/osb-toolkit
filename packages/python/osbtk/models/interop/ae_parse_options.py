@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,8 @@ class AeParseOptions(BaseModel):
     """ # noqa: E501
     custom_easing: Optional[StrictBool] = Field(default=None, description="Whether segments keep their exact After Effects curve (`true` by default); `false` uses the named easing instead (linear when none).", alias="customEasing")
     easing_intensity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.", alias="easingIntensity")
-    __properties: ClassVar[List[str]] = ["customEasing", "easingIntensity"]
+    project_root: Optional[StrictStr] = Field(default=None, description="The project root used to turn absolute footage paths into relative ones.", alias="projectRoot")
+    __properties: ClassVar[List[str]] = ["customEasing", "easingIntensity", "projectRoot"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +81,11 @@ class AeParseOptions(BaseModel):
         if self.easing_intensity is None and "easing_intensity" in self.model_fields_set:
             _dict['easingIntensity'] = None
 
+        # set to None if project_root (nullable) is None
+        # and model_fields_set contains the field
+        if self.project_root is None and "project_root" in self.model_fields_set:
+            _dict['projectRoot'] = None
+
         return _dict
 
     @classmethod
@@ -93,7 +99,8 @@ class AeParseOptions(BaseModel):
 
         _obj = cls.model_validate({
             "customEasing": obj.get("customEasing"),
-            "easingIntensity": obj.get("easingIntensity")
+            "easingIntensity": obj.get("easingIntensity"),
+            "projectRoot": obj.get("projectRoot")
         })
         return _obj
 

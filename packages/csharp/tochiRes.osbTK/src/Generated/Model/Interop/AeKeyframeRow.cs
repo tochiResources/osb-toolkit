@@ -50,14 +50,16 @@ namespace tochiRes.osbTK.Model
         /// <param name="aeEasingY2">Second control point y..</param>
         /// <param name="axis">The axis (&#x60;\&quot;\&quot;&#x60;, &#x60;x&#x60;, &#x60;y&#x60;, &#x60;z&#x60;). (default to &quot;&quot;).</param>
         /// <param name="easing">The named easing..</param>
+        /// <param name="effectId">The effect row id, for effect keyframes..</param>
         /// <param name="hold">Whether the segment holds. (default to false).</param>
+        /// <param name="id">The row id. (default to 0).</param>
         /// <param name="keyIndex">The keyframe&#39;s index in its channel. (default to 0).</param>
         /// <param name="layerId">The layer row id. (default to 0).</param>
         /// <param name="property">The property name. (default to &quot;&quot;).</param>
         /// <param name="timeMs">The time in milliseconds. (default to 0D).</param>
         /// <param name="valueNum">The keyframe value as AE stores it (&#x60;null&#x60; when the key has no numeric value)..</param>
         /// <param name="valueText">The text value (&#x60;#rrggbb&#x60; colors)..</param>
-        public AeKeyframeRow(double? aeEasingX1 = default, double? aeEasingX2 = default, double? aeEasingY1 = default, double? aeEasingY2 = default, string axis = @"", OsbEasing? easing = default, bool hold = false, int keyIndex = 0, int layerId = 0, string property = @"", double timeMs = 0D, double? valueNum = default, string valueText = default)
+        public AeKeyframeRow(double? aeEasingX1 = default, double? aeEasingX2 = default, double? aeEasingY1 = default, double? aeEasingY2 = default, string axis = @"", OsbEasing? easing = default, int? effectId = default, bool hold = false, int id = 0, int keyIndex = 0, int layerId = 0, string property = @"", double timeMs = 0D, double? valueNum = default, string valueText = default)
         {
             this.AeEasingX1 = aeEasingX1;
             this.AeEasingX2 = aeEasingX2;
@@ -66,7 +68,9 @@ namespace tochiRes.osbTK.Model
             // use default value if no "axis" provided
             this.Axis = axis ?? @"";
             this.Easing = easing;
+            this.EffectId = effectId;
             this.Hold = hold;
+            this.Id = id;
             this.KeyIndex = keyIndex;
             this.LayerId = layerId;
             // use default value if no "property" provided
@@ -112,11 +116,25 @@ namespace tochiRes.osbTK.Model
         public string Axis { get; set; }
 
         /// <summary>
+        /// The effect row id, for effect keyframes.
+        /// </summary>
+        /// <value>The effect row id, for effect keyframes.</value>
+        [DataMember(Name = "effect_id", EmitDefaultValue = true)]
+        public int? EffectId { get; set; }
+
+        /// <summary>
         /// Whether the segment holds.
         /// </summary>
         /// <value>Whether the segment holds.</value>
         [DataMember(Name = "hold", EmitDefaultValue = true)]
         public bool Hold { get; set; }
+
+        /// <summary>
+        /// The row id.
+        /// </summary>
+        /// <value>The row id.</value>
+        [DataMember(Name = "id", EmitDefaultValue = false)]
+        public int Id { get; set; }
 
         /// <summary>
         /// The keyframe&#39;s index in its channel.
@@ -174,7 +192,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  AeEasingY2: ").Append(AeEasingY2).Append("\n");
             sb.Append("  Axis: ").Append(Axis).Append("\n");
             sb.Append("  Easing: ").Append(Easing).Append("\n");
+            sb.Append("  EffectId: ").Append(EffectId).Append("\n");
             sb.Append("  Hold: ").Append(Hold).Append("\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  KeyIndex: ").Append(KeyIndex).Append("\n");
             sb.Append("  LayerId: ").Append(LayerId).Append("\n");
             sb.Append("  Property: ").Append(Property).Append("\n");
@@ -201,6 +221,18 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // EffectId (int?) minimum
+            if (this.EffectId < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for EffectId, must be a value greater than or equal to 0.", new [] { "EffectId" });
+            }
+
+            // Id (int) minimum
+            if (this.Id < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
+            }
+
             // KeyIndex (int) minimum
             if (this.KeyIndex < (int)0)
             {

@@ -31,8 +31,12 @@ type AeKeyframeRow struct {
 	Axis *string `json:"axis,omitempty"`
 	// The named easing.
 	Easing *OsbEasing `json:"easing,omitempty"`
+	// The effect row id, for effect keyframes.
+	EffectId NullableInt32 `json:"effect_id,omitempty"`
 	// Whether the segment holds.
 	Hold *bool `json:"hold,omitempty"`
+	// The row id.
+	Id *int32 `json:"id,omitempty"`
 	// The keyframe's index in its channel.
 	KeyIndex *int32 `json:"key_index,omitempty"`
 	// The layer row id.
@@ -59,6 +63,8 @@ func NewAeKeyframeRow() *AeKeyframeRow {
 	this.Easing = &easing
 	var hold bool = false
 	this.Hold = &hold
+	var id int32 = 0
+	this.Id = &id
 	var keyIndex int32 = 0
 	this.KeyIndex = &keyIndex
 	var layerId int32 = 0
@@ -81,6 +87,8 @@ func NewAeKeyframeRowWithDefaults() *AeKeyframeRow {
 	this.Easing = &easing
 	var hold bool = false
 	this.Hold = &hold
+	var id int32 = 0
+	this.Id = &id
 	var keyIndex int32 = 0
 	this.KeyIndex = &keyIndex
 	var layerId int32 = 0
@@ -328,6 +336,49 @@ func (o *AeKeyframeRow) SetEasing(v OsbEasing) {
 	o.Easing = &v
 }
 
+// GetEffectId returns the EffectId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeKeyframeRow) GetEffectId() int32 {
+	if o == nil || IsNil(o.EffectId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.EffectId.Get()
+}
+
+// GetEffectIdOk returns a tuple with the EffectId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeKeyframeRow) GetEffectIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EffectId.Get(), o.EffectId.IsSet()
+}
+
+// HasEffectId returns a boolean if a field has been set.
+func (o *AeKeyframeRow) HasEffectId() bool {
+	if o != nil && o.EffectId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectId gets a reference to the given NullableInt32 and assigns it to the EffectId field.
+func (o *AeKeyframeRow) SetEffectId(v int32) {
+	o.EffectId.Set(&v)
+}
+
+// SetEffectIdNil sets the value for EffectId to be an explicit nil
+func (o *AeKeyframeRow) SetEffectIdNil() {
+	o.EffectId.Set(nil)
+}
+
+// UnsetEffectId ensures that no value is present for EffectId, not even an explicit nil
+func (o *AeKeyframeRow) UnsetEffectId() {
+	o.EffectId.Unset()
+}
+
 // GetHold returns the Hold field value if set, zero value otherwise.
 func (o *AeKeyframeRow) GetHold() bool {
 	if o == nil || IsNil(o.Hold) {
@@ -358,6 +409,38 @@ func (o *AeKeyframeRow) HasHold() bool {
 // SetHold gets a reference to the given bool and assigns it to the Hold field.
 func (o *AeKeyframeRow) SetHold(v bool) {
 	o.Hold = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *AeKeyframeRow) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeKeyframeRow) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *AeKeyframeRow) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *AeKeyframeRow) SetId(v int32) {
+	o.Id = &v
 }
 
 // GetKeyIndex returns the KeyIndex field value if set, zero value otherwise.
@@ -602,8 +685,14 @@ func (o AeKeyframeRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Easing) {
 		toSerialize["easing"] = o.Easing
 	}
+	if o.EffectId.IsSet() {
+		toSerialize["effect_id"] = o.EffectId.Get()
+	}
 	if !IsNil(o.Hold) {
 		toSerialize["hold"] = o.Hold
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.KeyIndex) {
 		toSerialize["key_index"] = o.KeyIndex

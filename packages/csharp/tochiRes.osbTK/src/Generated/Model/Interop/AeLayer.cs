@@ -65,24 +65,34 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="additive">Whether the layer blends additively..</param>
         /// <param name="audioEnabled">Whether the layer&#39;s audio is enabled..</param>
+        /// <param name="audioLevelLeft">The left audio level in decibels (audio layers)..</param>
+        /// <param name="audioLevelRight">The right audio level in decibels (audio layers)..</param>
         /// <param name="autoGen">Whether the layer&#39;s frames are auto-generated (written as an &#x60;Animation&#x60;)..</param>
-        /// <param name="blendingMode">The raw After Effects blending-mode code (static projects only)..</param>
+        /// <param name="blendingMode">The normalized After Effects blending mode (&#x60;Normal&#x60;, &#x60;Add&#x60;, ...)..</param>
         /// <param name="channels">The animatable property axes..</param>
+        /// <param name="comment">The layer comment, when set..</param>
+        /// <param name="effects">Supported effects on this layer..</param>
         /// <param name="endTime">The composition out point in milliseconds. (required).</param>
         /// <param name="frameRate">The source frame rate, for sequences..</param>
         /// <param name="id">The layer id (unique within the project). (required).</param>
+        /// <param name="ignore">Whether an AeToOsb &#x60;ignore&#x60; marker asks to skip this layer..</param>
         /// <param name="index">The 1-based layer index in its composition. (required).</param>
+        /// <param name="layerGroup">AeToOsb&#39;s &#x60;group;&lt;name&gt;;&#x60; marker comment, when present..</param>
         /// <param name="layerType">The layer type. (required).</param>
+        /// <param name="markers">The layer markers..</param>
         /// <param name="name">The layer name. (required).</param>
         /// <param name="origin">The sprite origin..</param>
         /// <param name="osbLayer">The storyboard layer assigned to this layer, when one was assigned..</param>
         /// <param name="parentId">The parent layer id..</param>
         /// <param name="path">The source asset path (relative to the project), when known..</param>
+        /// <param name="shapes">Shape layer geometries..</param>
+        /// <param name="solid">Solid layer details..</param>
         /// <param name="sourceId">The source item id, when the layer draws one..</param>
         /// <param name="startTime">The composition in point in milliseconds. (required).</param>
+        /// <param name="text">Text layer details..</param>
         /// <param name="threeD">Whether the layer is a 3D layer..</param>
         /// <param name="visible">Whether the layer is visible (video enabled)..</param>
-        public AeLayer(bool additive = default, bool audioEnabled = default, bool autoGen = default, int blendingMode = default, List<AeChannel> channels = default, double endTime = default, double? frameRate = default, int id = default, int index = default, AeLayerType layerType = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, int? sourceId = default, double startTime = default, bool threeD = default, bool visible = default)
+        public AeLayer(bool additive = default, bool audioEnabled = default, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = default, string blendingMode = default, List<AeChannel> channels = default, string comment = default, List<AeEffect> effects = default, double endTime = default, double? frameRate = default, int id = default, bool ignore = default, int index = default, string layerGroup = default, AeLayerType layerType = default, List<AeMarker> markers = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, List<AeShape> shapes = default, AeSolid solid = default, int? sourceId = default, double startTime = default, AeText text = default, bool threeD = default, bool visible = default)
         {
             this.EndTime = endTime;
             this.Id = id;
@@ -97,15 +107,25 @@ namespace tochiRes.osbTK.Model
             this.StartTime = startTime;
             this.Additive = additive;
             this.AudioEnabled = audioEnabled;
+            this.AudioLevelLeft = audioLevelLeft;
+            this.AudioLevelRight = audioLevelRight;
             this.AutoGen = autoGen;
             this.BlendingMode = blendingMode;
             this.Channels = channels;
+            this.Comment = comment;
+            this.Effects = effects;
             this.FrameRate = frameRate;
+            this.Ignore = ignore;
+            this.LayerGroup = layerGroup;
+            this.Markers = markers;
             this.Origin = origin;
             this.OsbLayer = osbLayer;
             this.ParentId = parentId;
             this.Path = path;
+            this.Shapes = shapes;
+            this.Solid = solid;
             this.SourceId = sourceId;
+            this.Text = text;
             this.ThreeD = threeD;
             this.Visible = visible;
         }
@@ -144,6 +164,20 @@ namespace tochiRes.osbTK.Model
         public bool AudioEnabled { get; set; }
 
         /// <summary>
+        /// The left audio level in decibels (audio layers).
+        /// </summary>
+        /// <value>The left audio level in decibels (audio layers).</value>
+        [DataMember(Name = "audioLevelLeft", EmitDefaultValue = true)]
+        public double? AudioLevelLeft { get; set; }
+
+        /// <summary>
+        /// The right audio level in decibels (audio layers).
+        /// </summary>
+        /// <value>The right audio level in decibels (audio layers).</value>
+        [DataMember(Name = "audioLevelRight", EmitDefaultValue = true)]
+        public double? AudioLevelRight { get; set; }
+
+        /// <summary>
         /// Whether the layer&#39;s frames are auto-generated (written as an &#x60;Animation&#x60;).
         /// </summary>
         /// <value>Whether the layer&#39;s frames are auto-generated (written as an &#x60;Animation&#x60;).</value>
@@ -151,11 +185,11 @@ namespace tochiRes.osbTK.Model
         public bool AutoGen { get; set; }
 
         /// <summary>
-        /// The raw After Effects blending-mode code (static projects only).
+        /// The normalized After Effects blending mode (&#x60;Normal&#x60;, &#x60;Add&#x60;, ...).
         /// </summary>
-        /// <value>The raw After Effects blending-mode code (static projects only).</value>
+        /// <value>The normalized After Effects blending mode (&#x60;Normal&#x60;, &#x60;Add&#x60;, ...).</value>
         [DataMember(Name = "blendingMode", EmitDefaultValue = false)]
-        public int BlendingMode { get; set; }
+        public string BlendingMode { get; set; }
 
         /// <summary>
         /// The animatable property axes.
@@ -163,6 +197,20 @@ namespace tochiRes.osbTK.Model
         /// <value>The animatable property axes.</value>
         [DataMember(Name = "channels", EmitDefaultValue = false)]
         public List<AeChannel> Channels { get; set; }
+
+        /// <summary>
+        /// The layer comment, when set.
+        /// </summary>
+        /// <value>The layer comment, when set.</value>
+        [DataMember(Name = "comment", EmitDefaultValue = true)]
+        public string Comment { get; set; }
+
+        /// <summary>
+        /// Supported effects on this layer.
+        /// </summary>
+        /// <value>Supported effects on this layer.</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<AeEffect> Effects { get; set; }
 
         /// <summary>
         /// The composition out point in milliseconds.
@@ -186,11 +234,32 @@ namespace tochiRes.osbTK.Model
         public int Id { get; set; }
 
         /// <summary>
+        /// Whether an AeToOsb &#x60;ignore&#x60; marker asks to skip this layer.
+        /// </summary>
+        /// <value>Whether an AeToOsb &#x60;ignore&#x60; marker asks to skip this layer.</value>
+        [DataMember(Name = "ignore", EmitDefaultValue = true)]
+        public bool Ignore { get; set; }
+
+        /// <summary>
         /// The 1-based layer index in its composition.
         /// </summary>
         /// <value>The 1-based layer index in its composition.</value>
         [DataMember(Name = "index", IsRequired = true, EmitDefaultValue = true)]
         public int Index { get; set; }
+
+        /// <summary>
+        /// AeToOsb&#39;s &#x60;group;&lt;name&gt;;&#x60; marker comment, when present.
+        /// </summary>
+        /// <value>AeToOsb&#39;s &#x60;group;&lt;name&gt;;&#x60; marker comment, when present.</value>
+        [DataMember(Name = "layerGroup", EmitDefaultValue = true)]
+        public string LayerGroup { get; set; }
+
+        /// <summary>
+        /// The layer markers.
+        /// </summary>
+        /// <value>The layer markers.</value>
+        [DataMember(Name = "markers", EmitDefaultValue = false)]
+        public List<AeMarker> Markers { get; set; }
 
         /// <summary>
         /// The layer name.
@@ -214,6 +283,20 @@ namespace tochiRes.osbTK.Model
         public string Path { get; set; }
 
         /// <summary>
+        /// Shape layer geometries.
+        /// </summary>
+        /// <value>Shape layer geometries.</value>
+        [DataMember(Name = "shapes", EmitDefaultValue = false)]
+        public List<AeShape> Shapes { get; set; }
+
+        /// <summary>
+        /// Solid layer details.
+        /// </summary>
+        /// <value>Solid layer details.</value>
+        [DataMember(Name = "solid", EmitDefaultValue = true)]
+        public AeSolid Solid { get; set; }
+
+        /// <summary>
         /// The source item id, when the layer draws one.
         /// </summary>
         /// <value>The source item id, when the layer draws one.</value>
@@ -226,6 +309,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The composition in point in milliseconds.</value>
         [DataMember(Name = "startTime", IsRequired = true, EmitDefaultValue = true)]
         public double StartTime { get; set; }
+
+        /// <summary>
+        /// Text layer details.
+        /// </summary>
+        /// <value>Text layer details.</value>
+        [DataMember(Name = "text", EmitDefaultValue = true)]
+        public AeText Text { get; set; }
 
         /// <summary>
         /// Whether the layer is a 3D layer.
@@ -251,21 +341,31 @@ namespace tochiRes.osbTK.Model
             sb.Append("class AeLayer {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
             sb.Append("  AudioEnabled: ").Append(AudioEnabled).Append("\n");
+            sb.Append("  AudioLevelLeft: ").Append(AudioLevelLeft).Append("\n");
+            sb.Append("  AudioLevelRight: ").Append(AudioLevelRight).Append("\n");
             sb.Append("  AutoGen: ").Append(AutoGen).Append("\n");
             sb.Append("  BlendingMode: ").Append(BlendingMode).Append("\n");
             sb.Append("  Channels: ").Append(Channels).Append("\n");
+            sb.Append("  Comment: ").Append(Comment).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Ignore: ").Append(Ignore).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  LayerGroup: ").Append(LayerGroup).Append("\n");
             sb.Append("  LayerType: ").Append(LayerType).Append("\n");
+            sb.Append("  Markers: ").Append(Markers).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("  ParentId: ").Append(ParentId).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  Shapes: ").Append(Shapes).Append("\n");
+            sb.Append("  Solid: ").Append(Solid).Append("\n");
             sb.Append("  SourceId: ").Append(SourceId).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  ThreeD: ").Append(ThreeD).Append("\n");
             sb.Append("  Visible: ").Append(Visible).Append("\n");
             sb.Append("}\n");
@@ -288,12 +388,6 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // BlendingMode (int) minimum
-            if (this.BlendingMode < (int)0)
-            {
-                yield return new ValidationResult("Invalid value for BlendingMode, must be a value greater than or equal to 0.", new [] { "BlendingMode" });
-            }
-
             // Id (int) minimum
             if (this.Id < (int)0)
             {

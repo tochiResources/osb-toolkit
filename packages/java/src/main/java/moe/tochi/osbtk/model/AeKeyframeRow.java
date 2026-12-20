@@ -83,10 +83,20 @@ public class AeKeyframeRow {
   @javax.annotation.Nullable
   private OsbEasing easing = OsbEasing.NONE;
 
+  public static final String SERIALIZED_NAME_EFFECT_ID = "effect_id";
+  @SerializedName(SERIALIZED_NAME_EFFECT_ID)
+  @javax.annotation.Nullable
+  private Integer effectId;
+
   public static final String SERIALIZED_NAME_HOLD = "hold";
   @SerializedName(SERIALIZED_NAME_HOLD)
   @javax.annotation.Nullable
   private Boolean hold = false;
+
+  public static final String SERIALIZED_NAME_ID = "id";
+  @SerializedName(SERIALIZED_NAME_ID)
+  @javax.annotation.Nullable
+  private Integer id = 0;
 
   public static final String SERIALIZED_NAME_KEY_INDEX = "key_index";
   @SerializedName(SERIALIZED_NAME_KEY_INDEX)
@@ -235,6 +245,26 @@ public class AeKeyframeRow {
   }
 
 
+  public AeKeyframeRow effectId(@javax.annotation.Nullable Integer effectId) {
+    this.effectId = effectId;
+    return this;
+  }
+
+  /**
+   * The effect row id, for effect keyframes.
+   * minimum: 0
+   * @return effectId
+   */
+  @javax.annotation.Nullable
+  public Integer getEffectId() {
+    return effectId;
+  }
+
+  public void setEffectId(@javax.annotation.Nullable Integer effectId) {
+    this.effectId = effectId;
+  }
+
+
   public AeKeyframeRow hold(@javax.annotation.Nullable Boolean hold) {
     this.hold = hold;
     return this;
@@ -251,6 +281,26 @@ public class AeKeyframeRow {
 
   public void setHold(@javax.annotation.Nullable Boolean hold) {
     this.hold = hold;
+  }
+
+
+  public AeKeyframeRow id(@javax.annotation.Nullable Integer id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * The row id.
+   * minimum: 0
+   * @return id
+   */
+  @javax.annotation.Nullable
+  public Integer getId() {
+    return id;
+  }
+
+  public void setId(@javax.annotation.Nullable Integer id) {
+    this.id = id;
   }
 
 
@@ -386,7 +436,9 @@ public class AeKeyframeRow {
         Objects.equals(this.aeEasingY2, aeKeyframeRow.aeEasingY2) &&
         Objects.equals(this.axis, aeKeyframeRow.axis) &&
         Objects.equals(this.easing, aeKeyframeRow.easing) &&
+        Objects.equals(this.effectId, aeKeyframeRow.effectId) &&
         Objects.equals(this.hold, aeKeyframeRow.hold) &&
+        Objects.equals(this.id, aeKeyframeRow.id) &&
         Objects.equals(this.keyIndex, aeKeyframeRow.keyIndex) &&
         Objects.equals(this.layerId, aeKeyframeRow.layerId) &&
         Objects.equals(this.property, aeKeyframeRow.property) &&
@@ -401,7 +453,7 @@ public class AeKeyframeRow {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aeEasingX1, aeEasingX2, aeEasingY1, aeEasingY2, axis, easing, hold, keyIndex, layerId, property, timeMs, valueNum, valueText);
+    return Objects.hash(aeEasingX1, aeEasingX2, aeEasingY1, aeEasingY2, axis, easing, effectId, hold, id, keyIndex, layerId, property, timeMs, valueNum, valueText);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -421,7 +473,9 @@ public class AeKeyframeRow {
     sb.append("    aeEasingY2: ").append(toIndentedString(aeEasingY2)).append("\n");
     sb.append("    axis: ").append(toIndentedString(axis)).append("\n");
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
+    sb.append("    effectId: ").append(toIndentedString(effectId)).append("\n");
     sb.append("    hold: ").append(toIndentedString(hold)).append("\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    keyIndex: ").append(toIndentedString(keyIndex)).append("\n");
     sb.append("    layerId: ").append(toIndentedString(layerId)).append("\n");
     sb.append("    property: ").append(toIndentedString(property)).append("\n");
@@ -446,7 +500,7 @@ public class AeKeyframeRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("ae_easing_x1", "ae_easing_x2", "ae_easing_y1", "ae_easing_y2", "axis", "easing", "hold", "key_index", "layer_id", "property", "time_ms", "value_num", "value_text"));
+    openapiFields = new HashSet<String>(Arrays.asList("ae_easing_x1", "ae_easing_x2", "ae_easing_y1", "ae_easing_y2", "axis", "easing", "effect_id", "hold", "id", "key_index", "layer_id", "property", "time_ms", "value_num", "value_text"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

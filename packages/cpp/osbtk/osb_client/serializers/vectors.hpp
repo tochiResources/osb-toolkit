@@ -20,6 +20,12 @@ inline std::string json(const std::vector<AeCompositionRow>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeEffectRow>& value) {
+    return detail::array_json(value, [](const AeEffectRow& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeKeyframeRow>& value) {
     return detail::array_json(value, [](const AeKeyframeRow& item) {
         return json(item);
@@ -28,6 +34,30 @@ inline std::string json(const std::vector<AeKeyframeRow>& value) {
 
 inline std::string json(const std::vector<AeLayerRow>& value) {
     return detail::array_json(value, [](const AeLayerRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMarkerRow>& value) {
+    return detail::array_json(value, [](const AeMarkerRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeShapeRow>& value) {
+    return detail::array_json(value, [](const AeShapeRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeSolidRow>& value) {
+    return detail::array_json(value, [](const AeSolidRow& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeTextRow>& value) {
+    return detail::array_json(value, [](const AeTextRow& item) {
         return json(item);
     });
 }
@@ -166,6 +196,24 @@ inline std::string json(const std::vector<AeKeyframe>& value) {
 
 inline std::string json(const std::vector<AeChannel>& value) {
     return detail::array_json(value, [](const AeChannel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeEffect>& value) {
+    return detail::array_json(value, [](const AeEffect& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeMarker>& value) {
+    return detail::array_json(value, [](const AeMarker& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<AeShape>& value) {
+    return detail::array_json(value, [](const AeShape& item) {
         return json(item);
     });
 }

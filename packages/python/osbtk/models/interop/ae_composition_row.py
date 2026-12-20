@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -30,12 +30,19 @@ class AeCompositionRow(BaseModel):
     """ # noqa: E501
     comp_id: Optional[StrictInt] = Field(default=0, description="The After Effects item id.")
     duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The duration in milliseconds.")
+    end_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The work-area end in milliseconds.")
+    frame_duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The frame duration in milliseconds.")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The frame rate.")
+    has_camera: Optional[StrictBool] = Field(default=False, description="Whether the composition has a camera.")
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The height in pixels.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The row id (referenced by `AeLayerRow.comp_id`).")
     name: Optional[StrictStr] = Field(default='', description="The composition name.")
+    parent_layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer row id, when nested.")
+    project: Optional[StrictStr] = Field(default='', description="The project name.")
+    start_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The work-area start in milliseconds.")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The width in pixels.")
-    __properties: ClassVar[List[str]] = ["comp_id", "duration_ms", "frame_rate", "height", "id", "name", "width"]
+    within_composition: Optional[StrictBool] = Field(default=False, description="Whether the composition is nested inside another composition.")
+    __properties: ClassVar[List[str]] = ["comp_id", "duration_ms", "end_ms", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "name", "parent_layer_id", "project", "start_ms", "width", "within_composition"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,6 +83,11 @@ class AeCompositionRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if parent_layer_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_layer_id is None and "parent_layer_id" in self.model_fields_set:
+            _dict['parent_layer_id'] = None
+
         return _dict
 
     @classmethod
@@ -90,11 +102,18 @@ class AeCompositionRow(BaseModel):
         _obj = cls.model_validate({
             "comp_id": obj.get("comp_id") if obj.get("comp_id") is not None else 0,
             "duration_ms": obj.get("duration_ms") if obj.get("duration_ms") is not None else 0,
+            "end_ms": obj.get("end_ms") if obj.get("end_ms") is not None else 0,
+            "frame_duration_ms": obj.get("frame_duration_ms") if obj.get("frame_duration_ms") is not None else 0,
             "frame_rate": obj.get("frame_rate") if obj.get("frame_rate") is not None else 0,
+            "has_camera": obj.get("has_camera") if obj.get("has_camera") is not None else False,
             "height": obj.get("height") if obj.get("height") is not None else 0,
             "id": obj.get("id") if obj.get("id") is not None else 0,
             "name": obj.get("name") if obj.get("name") is not None else '',
-            "width": obj.get("width") if obj.get("width") is not None else 0
+            "parent_layer_id": obj.get("parent_layer_id"),
+            "project": obj.get("project") if obj.get("project") is not None else '',
+            "start_ms": obj.get("start_ms") if obj.get("start_ms") is not None else 0,
+            "width": obj.get("width") if obj.get("width") is not None else 0,
+            "within_composition": obj.get("within_composition") if obj.get("within_composition") is not None else False
         })
         return _obj
 

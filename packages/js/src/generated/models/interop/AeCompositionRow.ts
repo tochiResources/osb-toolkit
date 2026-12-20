@@ -28,9 +28,21 @@ export interface AeCompositionRow {
      */
     durationMs?: number;
     /**
+     * The work-area end in milliseconds.
+     */
+    endMs?: number;
+    /**
+     * The frame duration in milliseconds.
+     */
+    frameDurationMs?: number;
+    /**
      * The frame rate.
      */
     frameRate?: number;
+    /**
+     * Whether the composition has a camera.
+     */
+    hasCamera?: boolean;
     /**
      * The height in pixels.
      */
@@ -44,9 +56,25 @@ export interface AeCompositionRow {
      */
     name?: string;
     /**
+     * The parent layer row id, when nested.
+     */
+    parentLayerId?: number | null;
+    /**
+     * The project name.
+     */
+    project?: string;
+    /**
+     * The work-area start in milliseconds.
+     */
+    startMs?: number;
+    /**
      * The width in pixels.
      */
     width?: number;
+    /**
+     * Whether the composition is nested inside another composition.
+     */
+    withinComposition?: boolean;
 }
 
 /**
@@ -74,11 +102,18 @@ export function AeCompositionRowFromJSONTyped(json: any, ignoreDiscriminator: bo
         
         'compId': json['comp_id'] == null ? undefined : json['comp_id'],
         'durationMs': json['duration_ms'] == null ? undefined : json['duration_ms'],
+        'endMs': json['end_ms'] == null ? undefined : json['end_ms'],
+        'frameDurationMs': json['frame_duration_ms'] == null ? undefined : json['frame_duration_ms'],
         'frameRate': json['frame_rate'] == null ? undefined : json['frame_rate'],
+        'hasCamera': json['has_camera'] == null ? undefined : json['has_camera'],
         'height': json['height'] == null ? undefined : json['height'],
         'id': json['id'] == null ? undefined : json['id'],
         'name': json['name'] == null ? undefined : json['name'],
+        'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
+        'project': json['project'] == null ? undefined : json['project'],
+        'startMs': json['start_ms'] == null ? undefined : json['start_ms'],
         'width': json['width'] == null ? undefined : json['width'],
+        'withinComposition': json['within_composition'] == null ? undefined : json['within_composition'],
     };
 }
 
@@ -101,11 +136,18 @@ export function AeCompositionRowToJSONTyped(value?: AeCompositionRow | null, ign
         
         'comp_id': value['compId'],
         'duration_ms': value['durationMs'],
+        'end_ms': value['endMs'],
+        'frame_duration_ms': value['frameDurationMs'],
         'frame_rate': value['frameRate'],
+        'has_camera': value['hasCamera'],
         'height': value['height'],
         'id': value['id'],
         'name': value['name'],
+        'parent_layer_id': value['parentLayerId'],
+        'project': value['project'],
+        'start_ms': value['startMs'],
         'width': value['width'],
+        'within_composition': value['withinComposition'],
     };
 }
 

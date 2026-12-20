@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,10 +62,25 @@ public class AeCompositionRow {
   @javax.annotation.Nullable
   private Double durationMs = 0d;
 
+  public static final String SERIALIZED_NAME_END_MS = "end_ms";
+  @SerializedName(SERIALIZED_NAME_END_MS)
+  @javax.annotation.Nullable
+  private Double endMs = 0d;
+
+  public static final String SERIALIZED_NAME_FRAME_DURATION_MS = "frame_duration_ms";
+  @SerializedName(SERIALIZED_NAME_FRAME_DURATION_MS)
+  @javax.annotation.Nullable
+  private Double frameDurationMs = 0d;
+
   public static final String SERIALIZED_NAME_FRAME_RATE = "frame_rate";
   @SerializedName(SERIALIZED_NAME_FRAME_RATE)
   @javax.annotation.Nullable
   private Double frameRate = 0d;
+
+  public static final String SERIALIZED_NAME_HAS_CAMERA = "has_camera";
+  @SerializedName(SERIALIZED_NAME_HAS_CAMERA)
+  @javax.annotation.Nullable
+  private Boolean hasCamera = false;
 
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
@@ -81,10 +97,30 @@ public class AeCompositionRow {
   @javax.annotation.Nullable
   private String name = "";
 
+  public static final String SERIALIZED_NAME_PARENT_LAYER_ID = "parent_layer_id";
+  @SerializedName(SERIALIZED_NAME_PARENT_LAYER_ID)
+  @javax.annotation.Nullable
+  private Integer parentLayerId;
+
+  public static final String SERIALIZED_NAME_PROJECT = "project";
+  @SerializedName(SERIALIZED_NAME_PROJECT)
+  @javax.annotation.Nullable
+  private String project = "";
+
+  public static final String SERIALIZED_NAME_START_MS = "start_ms";
+  @SerializedName(SERIALIZED_NAME_START_MS)
+  @javax.annotation.Nullable
+  private Double startMs = 0d;
+
   public static final String SERIALIZED_NAME_WIDTH = "width";
   @SerializedName(SERIALIZED_NAME_WIDTH)
   @javax.annotation.Nullable
   private Integer width = 0;
+
+  public static final String SERIALIZED_NAME_WITHIN_COMPOSITION = "within_composition";
+  @SerializedName(SERIALIZED_NAME_WITHIN_COMPOSITION)
+  @javax.annotation.Nullable
+  private Boolean withinComposition = false;
 
   public AeCompositionRow() {
   }
@@ -127,6 +163,44 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow endMs(@javax.annotation.Nullable Double endMs) {
+    this.endMs = endMs;
+    return this;
+  }
+
+  /**
+   * The work-area end in milliseconds.
+   * @return endMs
+   */
+  @javax.annotation.Nullable
+  public Double getEndMs() {
+    return endMs;
+  }
+
+  public void setEndMs(@javax.annotation.Nullable Double endMs) {
+    this.endMs = endMs;
+  }
+
+
+  public AeCompositionRow frameDurationMs(@javax.annotation.Nullable Double frameDurationMs) {
+    this.frameDurationMs = frameDurationMs;
+    return this;
+  }
+
+  /**
+   * The frame duration in milliseconds.
+   * @return frameDurationMs
+   */
+  @javax.annotation.Nullable
+  public Double getFrameDurationMs() {
+    return frameDurationMs;
+  }
+
+  public void setFrameDurationMs(@javax.annotation.Nullable Double frameDurationMs) {
+    this.frameDurationMs = frameDurationMs;
+  }
+
+
   public AeCompositionRow frameRate(@javax.annotation.Nullable Double frameRate) {
     this.frameRate = frameRate;
     return this;
@@ -143,6 +217,25 @@ public class AeCompositionRow {
 
   public void setFrameRate(@javax.annotation.Nullable Double frameRate) {
     this.frameRate = frameRate;
+  }
+
+
+  public AeCompositionRow hasCamera(@javax.annotation.Nullable Boolean hasCamera) {
+    this.hasCamera = hasCamera;
+    return this;
+  }
+
+  /**
+   * Whether the composition has a camera.
+   * @return hasCamera
+   */
+  @javax.annotation.Nullable
+  public Boolean getHasCamera() {
+    return hasCamera;
+  }
+
+  public void setHasCamera(@javax.annotation.Nullable Boolean hasCamera) {
+    this.hasCamera = hasCamera;
   }
 
 
@@ -205,6 +298,64 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow parentLayerId(@javax.annotation.Nullable Integer parentLayerId) {
+    this.parentLayerId = parentLayerId;
+    return this;
+  }
+
+  /**
+   * The parent layer row id, when nested.
+   * minimum: 0
+   * @return parentLayerId
+   */
+  @javax.annotation.Nullable
+  public Integer getParentLayerId() {
+    return parentLayerId;
+  }
+
+  public void setParentLayerId(@javax.annotation.Nullable Integer parentLayerId) {
+    this.parentLayerId = parentLayerId;
+  }
+
+
+  public AeCompositionRow project(@javax.annotation.Nullable String project) {
+    this.project = project;
+    return this;
+  }
+
+  /**
+   * The project name.
+   * @return project
+   */
+  @javax.annotation.Nullable
+  public String getProject() {
+    return project;
+  }
+
+  public void setProject(@javax.annotation.Nullable String project) {
+    this.project = project;
+  }
+
+
+  public AeCompositionRow startMs(@javax.annotation.Nullable Double startMs) {
+    this.startMs = startMs;
+    return this;
+  }
+
+  /**
+   * The work-area start in milliseconds.
+   * @return startMs
+   */
+  @javax.annotation.Nullable
+  public Double getStartMs() {
+    return startMs;
+  }
+
+  public void setStartMs(@javax.annotation.Nullable Double startMs) {
+    this.startMs = startMs;
+  }
+
+
   public AeCompositionRow width(@javax.annotation.Nullable Integer width) {
     this.width = width;
     return this;
@@ -225,6 +376,25 @@ public class AeCompositionRow {
   }
 
 
+  public AeCompositionRow withinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+    return this;
+  }
+
+  /**
+   * Whether the composition is nested inside another composition.
+   * @return withinComposition
+   */
+  @javax.annotation.Nullable
+  public Boolean getWithinComposition() {
+    return withinComposition;
+  }
+
+  public void setWithinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -237,16 +407,34 @@ public class AeCompositionRow {
     AeCompositionRow aeCompositionRow = (AeCompositionRow) o;
     return Objects.equals(this.compId, aeCompositionRow.compId) &&
         Objects.equals(this.durationMs, aeCompositionRow.durationMs) &&
+        Objects.equals(this.endMs, aeCompositionRow.endMs) &&
+        Objects.equals(this.frameDurationMs, aeCompositionRow.frameDurationMs) &&
         Objects.equals(this.frameRate, aeCompositionRow.frameRate) &&
+        Objects.equals(this.hasCamera, aeCompositionRow.hasCamera) &&
         Objects.equals(this.height, aeCompositionRow.height) &&
         Objects.equals(this.id, aeCompositionRow.id) &&
         Objects.equals(this.name, aeCompositionRow.name) &&
-        Objects.equals(this.width, aeCompositionRow.width);
+        Objects.equals(this.parentLayerId, aeCompositionRow.parentLayerId) &&
+        Objects.equals(this.project, aeCompositionRow.project) &&
+        Objects.equals(this.startMs, aeCompositionRow.startMs) &&
+        Objects.equals(this.width, aeCompositionRow.width) &&
+        Objects.equals(this.withinComposition, aeCompositionRow.withinComposition);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(compId, durationMs, frameRate, height, id, name, width);
+    return Objects.hash(compId, durationMs, endMs, frameDurationMs, frameRate, hasCamera, height, id, name, parentLayerId, project, startMs, width, withinComposition);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -255,11 +443,18 @@ public class AeCompositionRow {
     sb.append("class AeCompositionRow {\n");
     sb.append("    compId: ").append(toIndentedString(compId)).append("\n");
     sb.append("    durationMs: ").append(toIndentedString(durationMs)).append("\n");
+    sb.append("    endMs: ").append(toIndentedString(endMs)).append("\n");
+    sb.append("    frameDurationMs: ").append(toIndentedString(frameDurationMs)).append("\n");
     sb.append("    frameRate: ").append(toIndentedString(frameRate)).append("\n");
+    sb.append("    hasCamera: ").append(toIndentedString(hasCamera)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    parentLayerId: ").append(toIndentedString(parentLayerId)).append("\n");
+    sb.append("    project: ").append(toIndentedString(project)).append("\n");
+    sb.append("    startMs: ").append(toIndentedString(startMs)).append("\n");
     sb.append("    width: ").append(toIndentedString(width)).append("\n");
+    sb.append("    withinComposition: ").append(toIndentedString(withinComposition)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,7 +473,7 @@ public class AeCompositionRow {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("comp_id", "duration_ms", "frame_rate", "height", "id", "name", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("comp_id", "duration_ms", "end_ms", "frame_duration_ms", "frame_rate", "has_camera", "height", "id", "name", "parent_layer_id", "project", "start_ms", "width", "within_composition"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -307,6 +502,9 @@ public class AeCompositionRow {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if ((jsonObj.get("project") != null && !jsonObj.get("project").isJsonNull()) && !jsonObj.get("project").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `project` to be a primitive type in the JSON string but got `%s`", jsonObj.get("project").toString()));
       }
   }
 

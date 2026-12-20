@@ -33,23 +33,37 @@ class AeLayerRow(BaseModel):
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=False, description="Whether the layer blends additively.")
     audio_enabled: Optional[StrictBool] = Field(default=False, description="Whether the layer's audio is enabled.")
+    audio_level_left: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The left audio level in decibels.")
+    audio_level_right: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The right audio level in decibels.")
     auto_gen: Optional[StrictBool] = Field(default=False, description="Whether the frames are auto-generated.")
+    comment: Optional[StrictStr] = Field(default=None, description="The layer comment.")
     comp_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The composition row id.")
+    dimensions_separated: Optional[StrictBool] = Field(default=False, description="Whether the position dimensions are separated.")
+    duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The duration in milliseconds.")
     end_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The out point in milliseconds.")
     frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The source frame rate.")
+    has_key_at_end: Optional[StrictBool] = Field(default=False, description="Whether a transform property has a key at the end.")
+    has_key_at_start: Optional[StrictBool] = Field(default=False, description="Whether a transform property has a key at the start.")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The row id (referenced by `AeKeyframeRow.layer_id`).")
+    layer_bitmap_height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The source bitmap height.")
+    layer_bitmap_width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The source bitmap width.")
+    layer_group: Optional[StrictStr] = Field(default=None, description="AeToOsb's `group;<name>;` marker comment.")
     layer_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The layer index.")
     layer_kind: Optional[OsbLayer] = Field(default=None, description="The assigned storyboard layer.")
     layer_name: Optional[StrictStr] = Field(default='', description="The layer name.")
     layer_type: Optional[AeLayerType] = Field(default=None, description="The layer type.")
     name: Optional[StrictStr] = Field(default='', description="The source name.")
     origin: Optional[OsbOrigin] = Field(default=None, description="The sprite origin.")
+    parent_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The parent layer index.")
     parent_layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer row id.")
+    parent_name: Optional[StrictStr] = Field(default=None, description="The parent layer name.")
     path: Optional[StrictStr] = Field(default=None, description="The stored asset path.")
     start_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The in point in milliseconds.")
     three_d: Optional[StrictBool] = Field(default=False, description="Whether the layer is 3D.")
+    three_d_per_char: Optional[StrictBool] = Field(default=False, description="Whether text is 3D per character.")
     visible: Optional[StrictBool] = Field(default=True, description="Whether the layer is visible.")
-    __properties: ClassVar[List[str]] = ["additive", "audio_enabled", "auto_gen", "comp_id", "end_ms", "frame_rate", "id", "layer_index", "layer_kind", "layer_name", "layer_type", "name", "origin", "parent_layer_id", "path", "start_ms", "three_d", "visible"]
+    was_three_d: Optional[StrictBool] = Field(default=False, description="Whether the layer was 3D (before conversion).")
+    __properties: ClassVar[List[str]] = ["additive", "audio_enabled", "audio_level_left", "audio_level_right", "auto_gen", "comment", "comp_id", "dimensions_separated", "duration_ms", "end_ms", "frame_rate", "has_key_at_end", "has_key_at_start", "id", "layer_bitmap_height", "layer_bitmap_width", "layer_group", "layer_index", "layer_kind", "layer_name", "layer_type", "name", "origin", "parent_index", "parent_layer_id", "parent_name", "path", "start_ms", "three_d", "three_d_per_char", "visible", "was_three_d"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,20 +104,60 @@ class AeLayerRow(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if audio_level_left (nullable) is None
+        # and model_fields_set contains the field
+        if self.audio_level_left is None and "audio_level_left" in self.model_fields_set:
+            _dict['audio_level_left'] = None
+
+        # set to None if audio_level_right (nullable) is None
+        # and model_fields_set contains the field
+        if self.audio_level_right is None and "audio_level_right" in self.model_fields_set:
+            _dict['audio_level_right'] = None
+
+        # set to None if comment (nullable) is None
+        # and model_fields_set contains the field
+        if self.comment is None and "comment" in self.model_fields_set:
+            _dict['comment'] = None
+
         # set to None if frame_rate (nullable) is None
         # and model_fields_set contains the field
         if self.frame_rate is None and "frame_rate" in self.model_fields_set:
             _dict['frame_rate'] = None
+
+        # set to None if layer_bitmap_height (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_bitmap_height is None and "layer_bitmap_height" in self.model_fields_set:
+            _dict['layer_bitmap_height'] = None
+
+        # set to None if layer_bitmap_width (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_bitmap_width is None and "layer_bitmap_width" in self.model_fields_set:
+            _dict['layer_bitmap_width'] = None
+
+        # set to None if layer_group (nullable) is None
+        # and model_fields_set contains the field
+        if self.layer_group is None and "layer_group" in self.model_fields_set:
+            _dict['layer_group'] = None
 
         # set to None if layer_kind (nullable) is None
         # and model_fields_set contains the field
         if self.layer_kind is None and "layer_kind" in self.model_fields_set:
             _dict['layer_kind'] = None
 
+        # set to None if parent_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_index is None and "parent_index" in self.model_fields_set:
+            _dict['parent_index'] = None
+
         # set to None if parent_layer_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_layer_id is None and "parent_layer_id" in self.model_fields_set:
             _dict['parent_layer_id'] = None
+
+        # set to None if parent_name (nullable) is None
+        # and model_fields_set contains the field
+        if self.parent_name is None and "parent_name" in self.model_fields_set:
+            _dict['parent_name'] = None
 
         # set to None if path (nullable) is None
         # and model_fields_set contains the field
@@ -124,22 +178,36 @@ class AeLayerRow(BaseModel):
         _obj = cls.model_validate({
             "additive": obj.get("additive") if obj.get("additive") is not None else False,
             "audio_enabled": obj.get("audio_enabled") if obj.get("audio_enabled") is not None else False,
+            "audio_level_left": obj.get("audio_level_left"),
+            "audio_level_right": obj.get("audio_level_right"),
             "auto_gen": obj.get("auto_gen") if obj.get("auto_gen") is not None else False,
+            "comment": obj.get("comment"),
             "comp_id": obj.get("comp_id") if obj.get("comp_id") is not None else 0,
+            "dimensions_separated": obj.get("dimensions_separated") if obj.get("dimensions_separated") is not None else False,
+            "duration_ms": obj.get("duration_ms") if obj.get("duration_ms") is not None else 0,
             "end_ms": obj.get("end_ms") if obj.get("end_ms") is not None else 0,
             "frame_rate": obj.get("frame_rate"),
+            "has_key_at_end": obj.get("has_key_at_end") if obj.get("has_key_at_end") is not None else False,
+            "has_key_at_start": obj.get("has_key_at_start") if obj.get("has_key_at_start") is not None else False,
             "id": obj.get("id") if obj.get("id") is not None else 0,
+            "layer_bitmap_height": obj.get("layer_bitmap_height"),
+            "layer_bitmap_width": obj.get("layer_bitmap_width"),
+            "layer_group": obj.get("layer_group"),
             "layer_index": obj.get("layer_index") if obj.get("layer_index") is not None else 0,
             "layer_kind": obj.get("layer_kind"),
             "layer_name": obj.get("layer_name") if obj.get("layer_name") is not None else '',
             "layer_type": obj.get("layer_type"),
             "name": obj.get("name") if obj.get("name") is not None else '',
             "origin": obj.get("origin"),
+            "parent_index": obj.get("parent_index"),
             "parent_layer_id": obj.get("parent_layer_id"),
+            "parent_name": obj.get("parent_name"),
             "path": obj.get("path"),
             "start_ms": obj.get("start_ms") if obj.get("start_ms") is not None else 0,
             "three_d": obj.get("three_d") if obj.get("three_d") is not None else False,
-            "visible": obj.get("visible") if obj.get("visible") is not None else True
+            "three_d_per_char": obj.get("three_d_per_char") if obj.get("three_d_per_char") is not None else False,
+            "visible": obj.get("visible") if obj.get("visible") is not None else True,
+            "was_three_d": obj.get("was_three_d") if obj.get("was_three_d") is not None else False
         })
         return _obj
 

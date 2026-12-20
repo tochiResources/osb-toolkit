@@ -11,9 +11,7 @@ API version: 0.16.2
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the AeLiveSnapshot type satisfies the MappedNullable interface at compile time
@@ -23,21 +21,28 @@ var _ MappedNullable = &AeLiveSnapshot{}
 type AeLiveSnapshot struct {
 	// The `compositions` rows.
 	Compositions []AeCompositionRow `json:"compositions,omitempty"`
+	// The `effects` rows.
+	Effects []AeEffectRow `json:"effects,omitempty"`
 	// The `keyframes` rows.
 	Keyframes []AeKeyframeRow `json:"keyframes,omitempty"`
 	// The `layers` rows, in extraction order.
-	Layers []AeLayerRow `json:"layers"`
+	Layers []AeLayerRow `json:"layers,omitempty"`
+	// The `markers` rows.
+	Markers []AeMarkerRow `json:"markers,omitempty"`
+	// The `shape` rows.
+	Shape []AeShapeRow `json:"shape,omitempty"`
+	// The `solid` rows.
+	Solid []AeSolidRow `json:"solid,omitempty"`
+	// The `text` rows.
+	Text []AeTextRow `json:"text,omitempty"`
 }
-
-type _AeLiveSnapshot AeLiveSnapshot
 
 // NewAeLiveSnapshot instantiates a new AeLiveSnapshot object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAeLiveSnapshot(layers []AeLayerRow) *AeLiveSnapshot {
+func NewAeLiveSnapshot() *AeLiveSnapshot {
 	this := AeLiveSnapshot{}
-	this.Layers = layers
 	return &this
 }
 
@@ -81,6 +86,38 @@ func (o *AeLiveSnapshot) SetCompositions(v []AeCompositionRow) {
 	o.Compositions = v
 }
 
+// GetEffects returns the Effects field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetEffects() []AeEffectRow {
+	if o == nil || IsNil(o.Effects) {
+		var ret []AeEffectRow
+		return ret
+	}
+	return o.Effects
+}
+
+// GetEffectsOk returns a tuple with the Effects field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetEffectsOk() ([]AeEffectRow, bool) {
+	if o == nil || IsNil(o.Effects) {
+		return nil, false
+	}
+	return o.Effects, true
+}
+
+// HasEffects returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasEffects() bool {
+	if o != nil && !IsNil(o.Effects) {
+		return true
+	}
+
+	return false
+}
+
+// SetEffects gets a reference to the given []AeEffectRow and assigns it to the Effects field.
+func (o *AeLiveSnapshot) SetEffects(v []AeEffectRow) {
+	o.Effects = v
+}
+
 // GetKeyframes returns the Keyframes field value if set, zero value otherwise.
 func (o *AeLiveSnapshot) GetKeyframes() []AeKeyframeRow {
 	if o == nil || IsNil(o.Keyframes) {
@@ -113,28 +150,164 @@ func (o *AeLiveSnapshot) SetKeyframes(v []AeKeyframeRow) {
 	o.Keyframes = v
 }
 
-// GetLayers returns the Layers field value
+// GetLayers returns the Layers field value if set, zero value otherwise.
 func (o *AeLiveSnapshot) GetLayers() []AeLayerRow {
-	if o == nil {
+	if o == nil || IsNil(o.Layers) {
 		var ret []AeLayerRow
 		return ret
 	}
-
 	return o.Layers
 }
 
-// GetLayersOk returns a tuple with the Layers field value
+// GetLayersOk returns a tuple with the Layers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AeLiveSnapshot) GetLayersOk() ([]AeLayerRow, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Layers) {
 		return nil, false
 	}
 	return o.Layers, true
 }
 
-// SetLayers sets field value
+// HasLayers returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasLayers() bool {
+	if o != nil && !IsNil(o.Layers) {
+		return true
+	}
+
+	return false
+}
+
+// SetLayers gets a reference to the given []AeLayerRow and assigns it to the Layers field.
 func (o *AeLiveSnapshot) SetLayers(v []AeLayerRow) {
 	o.Layers = v
+}
+
+// GetMarkers returns the Markers field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetMarkers() []AeMarkerRow {
+	if o == nil || IsNil(o.Markers) {
+		var ret []AeMarkerRow
+		return ret
+	}
+	return o.Markers
+}
+
+// GetMarkersOk returns a tuple with the Markers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetMarkersOk() ([]AeMarkerRow, bool) {
+	if o == nil || IsNil(o.Markers) {
+		return nil, false
+	}
+	return o.Markers, true
+}
+
+// HasMarkers returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasMarkers() bool {
+	if o != nil && !IsNil(o.Markers) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkers gets a reference to the given []AeMarkerRow and assigns it to the Markers field.
+func (o *AeLiveSnapshot) SetMarkers(v []AeMarkerRow) {
+	o.Markers = v
+}
+
+// GetShape returns the Shape field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetShape() []AeShapeRow {
+	if o == nil || IsNil(o.Shape) {
+		var ret []AeShapeRow
+		return ret
+	}
+	return o.Shape
+}
+
+// GetShapeOk returns a tuple with the Shape field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetShapeOk() ([]AeShapeRow, bool) {
+	if o == nil || IsNil(o.Shape) {
+		return nil, false
+	}
+	return o.Shape, true
+}
+
+// HasShape returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasShape() bool {
+	if o != nil && !IsNil(o.Shape) {
+		return true
+	}
+
+	return false
+}
+
+// SetShape gets a reference to the given []AeShapeRow and assigns it to the Shape field.
+func (o *AeLiveSnapshot) SetShape(v []AeShapeRow) {
+	o.Shape = v
+}
+
+// GetSolid returns the Solid field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetSolid() []AeSolidRow {
+	if o == nil || IsNil(o.Solid) {
+		var ret []AeSolidRow
+		return ret
+	}
+	return o.Solid
+}
+
+// GetSolidOk returns a tuple with the Solid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetSolidOk() ([]AeSolidRow, bool) {
+	if o == nil || IsNil(o.Solid) {
+		return nil, false
+	}
+	return o.Solid, true
+}
+
+// HasSolid returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasSolid() bool {
+	if o != nil && !IsNil(o.Solid) {
+		return true
+	}
+
+	return false
+}
+
+// SetSolid gets a reference to the given []AeSolidRow and assigns it to the Solid field.
+func (o *AeLiveSnapshot) SetSolid(v []AeSolidRow) {
+	o.Solid = v
+}
+
+// GetText returns the Text field value if set, zero value otherwise.
+func (o *AeLiveSnapshot) GetText() []AeTextRow {
+	if o == nil || IsNil(o.Text) {
+		var ret []AeTextRow
+		return ret
+	}
+	return o.Text
+}
+
+// GetTextOk returns a tuple with the Text field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeLiveSnapshot) GetTextOk() ([]AeTextRow, bool) {
+	if o == nil || IsNil(o.Text) {
+		return nil, false
+	}
+	return o.Text, true
+}
+
+// HasText returns a boolean if a field has been set.
+func (o *AeLiveSnapshot) HasText() bool {
+	if o != nil && !IsNil(o.Text) {
+		return true
+	}
+
+	return false
+}
+
+// SetText gets a reference to the given []AeTextRow and assigns it to the Text field.
+func (o *AeLiveSnapshot) SetText(v []AeTextRow) {
+	o.Text = v
 }
 
 func (o AeLiveSnapshot) MarshalJSON() ([]byte, error) {
@@ -150,48 +323,28 @@ func (o AeLiveSnapshot) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Compositions) {
 		toSerialize["compositions"] = o.Compositions
 	}
+	if !IsNil(o.Effects) {
+		toSerialize["effects"] = o.Effects
+	}
 	if !IsNil(o.Keyframes) {
 		toSerialize["keyframes"] = o.Keyframes
 	}
-	toSerialize["layers"] = o.Layers
+	if !IsNil(o.Layers) {
+		toSerialize["layers"] = o.Layers
+	}
+	if !IsNil(o.Markers) {
+		toSerialize["markers"] = o.Markers
+	}
+	if !IsNil(o.Shape) {
+		toSerialize["shape"] = o.Shape
+	}
+	if !IsNil(o.Solid) {
+		toSerialize["solid"] = o.Solid
+	}
+	if !IsNil(o.Text) {
+		toSerialize["text"] = o.Text
+	}
 	return toSerialize, nil
-}
-
-func (o *AeLiveSnapshot) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"layers",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varAeLiveSnapshot := _AeLiveSnapshot{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varAeLiveSnapshot)
-
-	if err != nil {
-		return err
-	}
-
-	*o = AeLiveSnapshot(varAeLiveSnapshot)
-
-	return err
 }
 
 type NullableAeLiveSnapshot struct {

@@ -55,11 +55,15 @@ namespace tochiRes.osbTK.Model
         /// <param name="id">The project-wide item id. (required).</param>
         /// <param name="kind">The item kind. (required).</param>
         /// <param name="layers">The composition&#39;s layers, top to bottom..</param>
+        /// <param name="markers">Composition markers..</param>
         /// <param name="name">The item name. (required).</param>
         /// <param name="parentId">The containing folder&#39;s id..</param>
+        /// <param name="path">The footage file path or source item path, when known..</param>
         /// <param name="solid">Whether the footage is a solid..</param>
+        /// <param name="solidColor">The solid fill color (&#x60;#rrggbb&#x60;), for solid footage..</param>
         /// <param name="width">The width in pixels (compositions and footage)..</param>
-        public AeItem(double duration = default, double frameRate = default, int height = default, int id = default, AeItemKind kind = default, List<AeLayer> layers = default, string name = default, int? parentId = default, bool solid = default, int width = default)
+        /// <param name="withinComposition">Whether a live extraction marked this composition as nested..</param>
+        public AeItem(double duration = default, double frameRate = default, int height = default, int id = default, AeItemKind kind = default, List<AeLayer> layers = default, List<AeMarker> markers = default, string name = default, int? parentId = default, string path = default, bool solid = default, string solidColor = default, int width = default, bool withinComposition = default)
         {
             this.Id = id;
             this.Kind = kind;
@@ -73,9 +77,13 @@ namespace tochiRes.osbTK.Model
             this.FrameRate = frameRate;
             this.Height = height;
             this.Layers = layers;
+            this.Markers = markers;
             this.ParentId = parentId;
+            this.Path = path;
             this.Solid = solid;
+            this.SolidColor = solidColor;
             this.Width = width;
+            this.WithinComposition = withinComposition;
         }
 
         /// <summary>
@@ -127,6 +135,13 @@ namespace tochiRes.osbTK.Model
         public List<AeLayer> Layers { get; set; }
 
         /// <summary>
+        /// Composition markers.
+        /// </summary>
+        /// <value>Composition markers.</value>
+        [DataMember(Name = "markers", EmitDefaultValue = false)]
+        public List<AeMarker> Markers { get; set; }
+
+        /// <summary>
         /// The item name.
         /// </summary>
         /// <value>The item name.</value>
@@ -141,6 +156,13 @@ namespace tochiRes.osbTK.Model
         public int? ParentId { get; set; }
 
         /// <summary>
+        /// The footage file path or source item path, when known.
+        /// </summary>
+        /// <value>The footage file path or source item path, when known.</value>
+        [DataMember(Name = "path", EmitDefaultValue = true)]
+        public string Path { get; set; }
+
+        /// <summary>
         /// Whether the footage is a solid.
         /// </summary>
         /// <value>Whether the footage is a solid.</value>
@@ -148,11 +170,25 @@ namespace tochiRes.osbTK.Model
         public bool Solid { get; set; }
 
         /// <summary>
+        /// The solid fill color (&#x60;#rrggbb&#x60;), for solid footage.
+        /// </summary>
+        /// <value>The solid fill color (&#x60;#rrggbb&#x60;), for solid footage.</value>
+        [DataMember(Name = "solidColor", EmitDefaultValue = true)]
+        public string SolidColor { get; set; }
+
+        /// <summary>
         /// The width in pixels (compositions and footage).
         /// </summary>
         /// <value>The width in pixels (compositions and footage).</value>
         [DataMember(Name = "width", EmitDefaultValue = false)]
         public int Width { get; set; }
+
+        /// <summary>
+        /// Whether a live extraction marked this composition as nested.
+        /// </summary>
+        /// <value>Whether a live extraction marked this composition as nested.</value>
+        [DataMember(Name = "withinComposition", EmitDefaultValue = true)]
+        public bool WithinComposition { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -168,10 +204,14 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  Markers: ").Append(Markers).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ParentId: ").Append(ParentId).Append("\n");
+            sb.Append("  Path: ").Append(Path).Append("\n");
             sb.Append("  Solid: ").Append(Solid).Append("\n");
+            sb.Append("  SolidColor: ").Append(SolidColor).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
+            sb.Append("  WithinComposition: ").Append(WithinComposition).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

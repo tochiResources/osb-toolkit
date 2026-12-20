@@ -62,6 +62,11 @@ public class AeParseOptions {
   @javax.annotation.Nullable
   private Double easingIntensity;
 
+  public static final String SERIALIZED_NAME_PROJECT_ROOT = "projectRoot";
+  @SerializedName(SERIALIZED_NAME_PROJECT_ROOT)
+  @javax.annotation.Nullable
+  private String projectRoot;
+
   public AeParseOptions() {
   }
 
@@ -103,6 +108,25 @@ public class AeParseOptions {
   }
 
 
+  public AeParseOptions projectRoot(@javax.annotation.Nullable String projectRoot) {
+    this.projectRoot = projectRoot;
+    return this;
+  }
+
+  /**
+   * The project root used to turn absolute footage paths into relative ones.
+   * @return projectRoot
+   */
+  @javax.annotation.Nullable
+  public String getProjectRoot() {
+    return projectRoot;
+  }
+
+  public void setProjectRoot(@javax.annotation.Nullable String projectRoot) {
+    this.projectRoot = projectRoot;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -114,7 +138,8 @@ public class AeParseOptions {
     }
     AeParseOptions aeParseOptions = (AeParseOptions) o;
     return Objects.equals(this.customEasing, aeParseOptions.customEasing) &&
-        Objects.equals(this.easingIntensity, aeParseOptions.easingIntensity);
+        Objects.equals(this.easingIntensity, aeParseOptions.easingIntensity) &&
+        Objects.equals(this.projectRoot, aeParseOptions.projectRoot);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -123,7 +148,7 @@ public class AeParseOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(customEasing, easingIntensity);
+    return Objects.hash(customEasing, easingIntensity, projectRoot);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -139,6 +164,7 @@ public class AeParseOptions {
     sb.append("class AeParseOptions {\n");
     sb.append("    customEasing: ").append(toIndentedString(customEasing)).append("\n");
     sb.append("    easingIntensity: ").append(toIndentedString(easingIntensity)).append("\n");
+    sb.append("    projectRoot: ").append(toIndentedString(projectRoot)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -157,7 +183,7 @@ public class AeParseOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("customEasing", "easingIntensity"));
+    openapiFields = new HashSet<String>(Arrays.asList("customEasing", "easingIntensity", "projectRoot"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -184,6 +210,9 @@ public class AeParseOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("projectRoot") != null && !jsonObj.get("projectRoot").isJsonNull()) && !jsonObj.get("projectRoot").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `projectRoot` to be a primitive type in the JSON string but got `%s`", jsonObj.get("projectRoot").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

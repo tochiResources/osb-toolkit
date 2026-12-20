@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.interop.ae_item_kind import AeItemKind
 from osbtk.models.interop.ae_layer import AeLayer
+from osbtk.models.interop.ae_marker import AeMarker
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -39,11 +40,15 @@ class AeItem(BaseModel):
     id: Annotated[int, Field(strict=True, ge=0)] = Field(description="The project-wide item id.")
     kind: AeItemKind = Field(description="The item kind.")
     layers: Optional[List[AeLayer]] = Field(default=None, description="The composition's layers, top to bottom.")
+    markers: Optional[List[AeMarker]] = Field(default=None, description="Composition markers.")
     name: StrictStr = Field(description="The item name.")
     parent_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The containing folder's id.", alias="parentId")
+    path: Optional[StrictStr] = Field(default=None, description="The footage file path or source item path, when known.")
     solid: Optional[StrictBool] = Field(default=None, description="Whether the footage is a solid.")
+    solid_color: Optional[StrictStr] = Field(default=None, description="The solid fill color (`#rrggbb`), for solid footage.", alias="solidColor")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The width in pixels (compositions and footage).")
-    __properties: ClassVar[List[str]] = ["duration", "frameRate", "height", "id", "kind", "layers", "name", "parentId", "solid", "width"]
+    within_composition: Optional[StrictBool] = Field(default=None, description="Whether a live extraction marked this composition as nested.", alias="withinComposition")
+    __properties: ClassVar[List[str]] = ["duration", "frameRate", "height", "id", "kind", "layers", "markers", "name", "parentId", "path", "solid", "solidColor", "width", "withinComposition"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -106,10 +111,26 @@ class AeItem(BaseModel):
             for _item_layers in self.layers:
                 _items.append(_item_layers.to_dict() if _item_layers is not None else None)
             _dict['layers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in markers (list)
+        _items = []
+        if self.markers:
+            for _item_markers in self.markers:
+                _items.append(_item_markers.to_dict() if _item_markers is not None else None)
+            _dict['markers'] = _items
         # set to None if parent_id (nullable) is None
         # and model_fields_set contains the field
         if self.parent_id is None and "parent_id" in self.model_fields_set:
             _dict['parentId'] = None
+
+        # set to None if path (nullable) is None
+        # and model_fields_set contains the field
+        if self.path is None and "path" in self.model_fields_set:
+            _dict['path'] = None
+
+        # set to None if solid_color (nullable) is None
+        # and model_fields_set contains the field
+        if self.solid_color is None and "solid_color" in self.model_fields_set:
+            _dict['solidColor'] = None
 
         return _dict
 
@@ -129,10 +150,14 @@ class AeItem(BaseModel):
             "id": obj.get("id"),
             "kind": obj.get("kind"),
             "layers": [AeLayer.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None,
+            "markers": [AeMarker.from_dict(_item) for _item in obj["markers"]] if obj.get("markers") is not None else None,
             "name": obj.get("name"),
             "parentId": obj.get("parentId"),
+            "path": obj.get("path"),
             "solid": obj.get("solid"),
-            "width": obj.get("width")
+            "solidColor": obj.get("solidColor"),
+            "width": obj.get("width"),
+            "withinComposition": obj.get("withinComposition")
         })
         return _obj
 

@@ -50,13 +50,33 @@ export interface AeLayerRow {
      */
     audioEnabled?: boolean;
     /**
+     * The left audio level in decibels.
+     */
+    audioLevelLeft?: number | null;
+    /**
+     * The right audio level in decibels.
+     */
+    audioLevelRight?: number | null;
+    /**
      * Whether the frames are auto-generated.
      */
     autoGen?: boolean;
     /**
+     * The layer comment.
+     */
+    comment?: string | null;
+    /**
      * The composition row id.
      */
     compId?: number;
+    /**
+     * Whether the position dimensions are separated.
+     */
+    dimensionsSeparated?: boolean;
+    /**
+     * The duration in milliseconds.
+     */
+    durationMs?: number;
     /**
      * The out point in milliseconds.
      */
@@ -66,9 +86,29 @@ export interface AeLayerRow {
      */
     frameRate?: number | null;
     /**
+     * Whether a transform property has a key at the end.
+     */
+    hasKeyAtEnd?: boolean;
+    /**
+     * Whether a transform property has a key at the start.
+     */
+    hasKeyAtStart?: boolean;
+    /**
      * The row id (referenced by `AeKeyframeRow.layer_id`).
      */
     id?: number;
+    /**
+     * The source bitmap height.
+     */
+    layerBitmapHeight?: number | null;
+    /**
+     * The source bitmap width.
+     */
+    layerBitmapWidth?: number | null;
+    /**
+     * AeToOsb's `group;<name>;` marker comment.
+     */
+    layerGroup?: string | null;
     /**
      * The layer index.
      */
@@ -94,9 +134,17 @@ export interface AeLayerRow {
      */
     origin?: OsbOrigin;
     /**
+     * The parent layer index.
+     */
+    parentIndex?: number | null;
+    /**
      * The parent layer row id.
      */
     parentLayerId?: number | null;
+    /**
+     * The parent layer name.
+     */
+    parentName?: string | null;
     /**
      * The stored asset path.
      */
@@ -110,9 +158,17 @@ export interface AeLayerRow {
      */
     threeD?: boolean;
     /**
+     * Whether text is 3D per character.
+     */
+    threeDPerChar?: boolean;
+    /**
      * Whether the layer is visible.
      */
     visible?: boolean;
+    /**
+     * Whether the layer was 3D (before conversion).
+     */
+    wasThreeD?: boolean;
 }
 
 
@@ -142,22 +198,36 @@ export function AeLayerRowFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         
         'additive': json['additive'] == null ? undefined : json['additive'],
         'audioEnabled': json['audio_enabled'] == null ? undefined : json['audio_enabled'],
+        'audioLevelLeft': json['audio_level_left'] === undefined ? undefined : json['audio_level_left'] === null ? null : json['audio_level_left'],
+        'audioLevelRight': json['audio_level_right'] === undefined ? undefined : json['audio_level_right'] === null ? null : json['audio_level_right'],
         'autoGen': json['auto_gen'] == null ? undefined : json['auto_gen'],
+        'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
         'compId': json['comp_id'] == null ? undefined : json['comp_id'],
+        'dimensionsSeparated': json['dimensions_separated'] == null ? undefined : json['dimensions_separated'],
+        'durationMs': json['duration_ms'] == null ? undefined : json['duration_ms'],
         'endMs': json['end_ms'] == null ? undefined : json['end_ms'],
         'frameRate': json['frame_rate'] === undefined ? undefined : json['frame_rate'] === null ? null : json['frame_rate'],
+        'hasKeyAtEnd': json['has_key_at_end'] == null ? undefined : json['has_key_at_end'],
+        'hasKeyAtStart': json['has_key_at_start'] == null ? undefined : json['has_key_at_start'],
         'id': json['id'] == null ? undefined : json['id'],
+        'layerBitmapHeight': json['layer_bitmap_height'] === undefined ? undefined : json['layer_bitmap_height'] === null ? null : json['layer_bitmap_height'],
+        'layerBitmapWidth': json['layer_bitmap_width'] === undefined ? undefined : json['layer_bitmap_width'] === null ? null : json['layer_bitmap_width'],
+        'layerGroup': json['layer_group'] === undefined ? undefined : json['layer_group'] === null ? null : json['layer_group'],
         'layerIndex': json['layer_index'] == null ? undefined : json['layer_index'],
         'layerKind': json['layer_kind'] === undefined ? undefined : json['layer_kind'] === null ? null : OsbLayerFromJSON(json['layer_kind']),
         'layerName': json['layer_name'] == null ? undefined : json['layer_name'],
         'layerType': json['layer_type'] == null ? undefined : AeLayerTypeFromJSON(json['layer_type']),
         'name': json['name'] == null ? undefined : json['name'],
         'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
+        'parentIndex': json['parent_index'] === undefined ? undefined : json['parent_index'] === null ? null : json['parent_index'],
         'parentLayerId': json['parent_layer_id'] === undefined ? undefined : json['parent_layer_id'] === null ? null : json['parent_layer_id'],
+        'parentName': json['parent_name'] === undefined ? undefined : json['parent_name'] === null ? null : json['parent_name'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'startMs': json['start_ms'] == null ? undefined : json['start_ms'],
         'threeD': json['three_d'] == null ? undefined : json['three_d'],
+        'threeDPerChar': json['three_d_per_char'] == null ? undefined : json['three_d_per_char'],
         'visible': json['visible'] == null ? undefined : json['visible'],
+        'wasThreeD': json['was_three_d'] == null ? undefined : json['was_three_d'],
     };
 }
 
@@ -180,22 +250,36 @@ export function AeLayerRowToJSONTyped(value?: AeLayerRow | null, ignoreDiscrimin
         
         'additive': value['additive'],
         'audio_enabled': value['audioEnabled'],
+        'audio_level_left': value['audioLevelLeft'],
+        'audio_level_right': value['audioLevelRight'],
         'auto_gen': value['autoGen'],
+        'comment': value['comment'],
         'comp_id': value['compId'],
+        'dimensions_separated': value['dimensionsSeparated'],
+        'duration_ms': value['durationMs'],
         'end_ms': value['endMs'],
         'frame_rate': value['frameRate'],
+        'has_key_at_end': value['hasKeyAtEnd'],
+        'has_key_at_start': value['hasKeyAtStart'],
         'id': value['id'],
+        'layer_bitmap_height': value['layerBitmapHeight'],
+        'layer_bitmap_width': value['layerBitmapWidth'],
+        'layer_group': value['layerGroup'],
         'layer_index': value['layerIndex'],
         'layer_kind': OsbLayerToJSON(value['layerKind']),
         'layer_name': value['layerName'],
         'layer_type': AeLayerTypeToJSON(value['layerType']),
         'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
+        'parent_index': value['parentIndex'],
         'parent_layer_id': value['parentLayerId'],
+        'parent_name': value['parentName'],
         'path': value['path'],
         'start_ms': value['startMs'],
         'three_d': value['threeD'],
+        'three_d_per_char': value['threeDPerChar'],
         'visible': value['visible'],
+        'was_three_d': value['wasThreeD'],
     };
 }
 

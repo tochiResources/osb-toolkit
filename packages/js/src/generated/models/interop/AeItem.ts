@@ -27,6 +27,13 @@ import {
     AeLayerToJSON,
     AeLayerToJSONTyped,
 } from './AeLayer';
+import type { AeMarker } from './AeMarker';
+import {
+    AeMarkerFromJSON,
+    AeMarkerFromJSONTyped,
+    AeMarkerToJSON,
+    AeMarkerToJSONTyped,
+} from './AeMarker';
 
 /**
  * A project item: a folder, composition or footage.
@@ -59,6 +66,10 @@ export interface AeItem {
      */
     layers?: Array<AeLayer>;
     /**
+     * Composition markers.
+     */
+    markers?: Array<AeMarker>;
+    /**
      * The item name.
      */
     name: string;
@@ -67,13 +78,25 @@ export interface AeItem {
      */
     parentId?: number | null;
     /**
+     * The footage file path or source item path, when known.
+     */
+    path?: string | null;
+    /**
      * Whether the footage is a solid.
      */
     solid?: boolean;
     /**
+     * The solid fill color (`#rrggbb`), for solid footage.
+     */
+    solidColor?: string | null;
+    /**
      * The width in pixels (compositions and footage).
      */
     width?: number;
+    /**
+     * Whether a live extraction marked this composition as nested.
+     */
+    withinComposition?: boolean;
 }
 
 
@@ -110,10 +133,14 @@ export function AeItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ae
         'id': json['id'],
         'kind': AeItemKindFromJSON(json['kind']),
         'layers': json['layers'] == null ? undefined : ((json['layers'] as Array<any>).map(AeLayerFromJSON)),
+        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
         'name': json['name'],
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
+        'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
         'solid': json['solid'] == null ? undefined : json['solid'],
+        'solidColor': json['solidColor'] === undefined ? undefined : json['solidColor'] === null ? null : json['solidColor'],
         'width': json['width'] == null ? undefined : json['width'],
+        'withinComposition': json['withinComposition'] == null ? undefined : json['withinComposition'],
     };
 }
 
@@ -140,10 +167,14 @@ export function AeItemToJSONTyped(value?: AeItem | null, ignoreDiscriminator: bo
         'id': value['id'],
         'kind': AeItemKindToJSON(value['kind']),
         'layers': value['layers'] == null ? undefined : ((value['layers'] as Array<any>).map(AeLayerToJSON)),
+        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
         'name': value['name'],
         'parentId': value['parentId'],
+        'path': value['path'],
         'solid': value['solid'],
+        'solidColor': value['solidColor'],
         'width': value['width'],
+        'withinComposition': value['withinComposition'],
     };
 }
 

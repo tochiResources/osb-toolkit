@@ -20,23 +20,30 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.interop.ae_composition_row import AeCompositionRow
+from osbtk.models.interop.ae_effect_row import AeEffectRow
 from osbtk.models.interop.ae_keyframe_row import AeKeyframeRow
 from osbtk.models.interop.ae_layer_row import AeLayerRow
+from osbtk.models.interop.ae_marker_row import AeMarkerRow
+from osbtk.models.interop.ae_shape_row import AeShapeRow
+from osbtk.models.interop.ae_solid_row import AeSolidRow
+from osbtk.models.interop.ae_text_row import AeTextRow
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
-
-_MODEL_FIELD_UNSET: Any = object()
-
 
 class AeLiveSnapshot(BaseModel):
     """
     The rows of a live After Effects extraction (a project database).
     """ # noqa: E501
     compositions: Optional[List[AeCompositionRow]] = Field(default=None, description="The `compositions` rows.")
+    effects: Optional[List[AeEffectRow]] = Field(default=None, description="The `effects` rows.")
     keyframes: Optional[List[AeKeyframeRow]] = Field(default=None, description="The `keyframes` rows.")
-    layers: List[AeLayerRow] = Field(description="The `layers` rows, in extraction order.")
-    __properties: ClassVar[List[str]] = ["compositions", "keyframes", "layers"]
+    layers: Optional[List[AeLayerRow]] = Field(default=None, description="The `layers` rows, in extraction order.")
+    markers: Optional[List[AeMarkerRow]] = Field(default=None, description="The `markers` rows.")
+    shape: Optional[List[AeShapeRow]] = Field(default=None, description="The `shape` rows.")
+    solid: Optional[List[AeSolidRow]] = Field(default=None, description="The `solid` rows.")
+    text: Optional[List[AeTextRow]] = Field(default=None, description="The `text` rows.")
+    __properties: ClassVar[List[str]] = ["compositions", "effects", "keyframes", "layers", "markers", "shape", "solid", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -45,16 +52,6 @@ class AeLiveSnapshot(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        layers: List[AeLayerRow] = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if layers is not _MODEL_FIELD_UNSET:
-            data["layers"] = layers
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -93,6 +90,12 @@ class AeLiveSnapshot(BaseModel):
             for _item_compositions in self.compositions:
                 _items.append(_item_compositions.to_dict() if _item_compositions is not None else None)
             _dict['compositions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in effects (list)
+        _items = []
+        if self.effects:
+            for _item_effects in self.effects:
+                _items.append(_item_effects.to_dict() if _item_effects is not None else None)
+            _dict['effects'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in keyframes (list)
         _items = []
         if self.keyframes:
@@ -105,6 +108,30 @@ class AeLiveSnapshot(BaseModel):
             for _item_layers in self.layers:
                 _items.append(_item_layers.to_dict() if _item_layers is not None else None)
             _dict['layers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in markers (list)
+        _items = []
+        if self.markers:
+            for _item_markers in self.markers:
+                _items.append(_item_markers.to_dict() if _item_markers is not None else None)
+            _dict['markers'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in shape (list)
+        _items = []
+        if self.shape:
+            for _item_shape in self.shape:
+                _items.append(_item_shape.to_dict() if _item_shape is not None else None)
+            _dict['shape'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in solid (list)
+        _items = []
+        if self.solid:
+            for _item_solid in self.solid:
+                _items.append(_item_solid.to_dict() if _item_solid is not None else None)
+            _dict['solid'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in text (list)
+        _items = []
+        if self.text:
+            for _item_text in self.text:
+                _items.append(_item_text.to_dict() if _item_text is not None else None)
+            _dict['text'] = _items
         return _dict
 
     @classmethod
@@ -118,8 +145,13 @@ class AeLiveSnapshot(BaseModel):
 
         _obj = cls.model_validate({
             "compositions": [AeCompositionRow.from_dict(_item) for _item in obj["compositions"]] if obj.get("compositions") is not None else None,
+            "effects": [AeEffectRow.from_dict(_item) for _item in obj["effects"]] if obj.get("effects") is not None else None,
             "keyframes": [AeKeyframeRow.from_dict(_item) for _item in obj["keyframes"]] if obj.get("keyframes") is not None else None,
-            "layers": [AeLayerRow.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None
+            "layers": [AeLayerRow.from_dict(_item) for _item in obj["layers"]] if obj.get("layers") is not None else None,
+            "markers": [AeMarkerRow.from_dict(_item) for _item in obj["markers"]] if obj.get("markers") is not None else None,
+            "shape": [AeShapeRow.from_dict(_item) for _item in obj["shape"]] if obj.get("shape") is not None else None,
+            "solid": [AeSolidRow.from_dict(_item) for _item in obj["solid"]] if obj.get("solid") is not None else None,
+            "text": [AeTextRow.from_dict(_item) for _item in obj["text"]] if obj.get("text") is not None else None
         })
         return _obj
 

@@ -35,14 +35,16 @@ class AeKeyframeRow(BaseModel):
     ae_easing_y2: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Second control point y.")
     axis: Optional[StrictStr] = Field(default='', description="The axis (`\"\"`, `x`, `y`, `z`).")
     easing: Optional[OsbEasing] = Field(default=None, description="The named easing.")
+    effect_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The effect row id, for effect keyframes.")
     hold: Optional[StrictBool] = Field(default=False, description="Whether the segment holds.")
+    id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The row id.")
     key_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The keyframe's index in its channel.")
     layer_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The layer row id.")
     var_property: Optional[StrictStr] = Field(default='', description="The property name.", alias="property")
     time_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="The time in milliseconds.")
     value_num: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The keyframe value as AE stores it (`null` when the key has no numeric value).")
     value_text: Optional[StrictStr] = Field(default=None, description="The text value (`#rrggbb` colors).")
-    __properties: ClassVar[List[str]] = ["ae_easing_x1", "ae_easing_x2", "ae_easing_y1", "ae_easing_y2", "axis", "easing", "hold", "key_index", "layer_id", "property", "time_ms", "value_num", "value_text"]
+    __properties: ClassVar[List[str]] = ["ae_easing_x1", "ae_easing_x2", "ae_easing_y1", "ae_easing_y2", "axis", "easing", "effect_id", "hold", "id", "key_index", "layer_id", "property", "time_ms", "value_num", "value_text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -103,6 +105,11 @@ class AeKeyframeRow(BaseModel):
         if self.ae_easing_y2 is None and "ae_easing_y2" in self.model_fields_set:
             _dict['ae_easing_y2'] = None
 
+        # set to None if effect_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.effect_id is None and "effect_id" in self.model_fields_set:
+            _dict['effect_id'] = None
+
         # set to None if value_num (nullable) is None
         # and model_fields_set contains the field
         if self.value_num is None and "value_num" in self.model_fields_set:
@@ -131,7 +138,9 @@ class AeKeyframeRow(BaseModel):
             "ae_easing_y2": obj.get("ae_easing_y2"),
             "axis": obj.get("axis") if obj.get("axis") is not None else '',
             "easing": obj.get("easing"),
+            "effect_id": obj.get("effect_id"),
             "hold": obj.get("hold") if obj.get("hold") is not None else False,
+            "id": obj.get("id") if obj.get("id") is not None else 0,
             "key_index": obj.get("key_index") if obj.get("key_index") is not None else 0,
             "layer_id": obj.get("layer_id") if obj.get("layer_id") is not None else 0,
             "property": obj.get("property") if obj.get("property") is not None else '',

@@ -52,9 +52,20 @@ pub struct AeKeyframeRow {
     /// The named easing.
     #[serde(rename = "easing", skip_serializing_if = "Option::is_none")]
     pub easing: Option<models::OsbEasing>,
+    /// The effect row id, for effect keyframes.
+    #[serde(
+        rename = "effect_id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub effect_id: Option<Option<i32>>,
     /// Whether the segment holds.
     #[serde(rename = "hold", skip_serializing_if = "Option::is_none")]
     pub hold: Option<bool>,
+    /// The row id.
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<i32>,
     /// The keyframe's index in its channel.
     #[serde(rename = "key_index", skip_serializing_if = "Option::is_none")]
     pub key_index: Option<i32>,
@@ -95,7 +106,9 @@ impl AeKeyframeRow {
             ae_easing_y2: None,
             axis: None,
             easing: None,
+            effect_id: None,
             hold: None,
+            id: None,
             key_index: None,
             layer_id: None,
             property: None,

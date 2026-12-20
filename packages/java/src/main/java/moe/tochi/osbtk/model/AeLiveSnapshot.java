@@ -24,8 +24,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.AeCompositionRow;
+import moe.tochi.osbtk.model.AeEffectRow;
 import moe.tochi.osbtk.model.AeKeyframeRow;
 import moe.tochi.osbtk.model.AeLayerRow;
+import moe.tochi.osbtk.model.AeMarkerRow;
+import moe.tochi.osbtk.model.AeShapeRow;
+import moe.tochi.osbtk.model.AeSolidRow;
+import moe.tochi.osbtk.model.AeTextRow;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,6 +66,11 @@ public class AeLiveSnapshot {
   @javax.annotation.Nullable
   private List<AeCompositionRow> compositions = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_EFFECTS = "effects";
+  @SerializedName(SERIALIZED_NAME_EFFECTS)
+  @javax.annotation.Nullable
+  private List<AeEffectRow> effects = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_KEYFRAMES = "keyframes";
   @SerializedName(SERIALIZED_NAME_KEYFRAMES)
   @javax.annotation.Nullable
@@ -68,19 +78,30 @@ public class AeLiveSnapshot {
 
   public static final String SERIALIZED_NAME_LAYERS = "layers";
   @SerializedName(SERIALIZED_NAME_LAYERS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private List<AeLayerRow> layers = new ArrayList<>();
 
-  public AeLiveSnapshot() {
-  }
+  public static final String SERIALIZED_NAME_MARKERS = "markers";
+  @SerializedName(SERIALIZED_NAME_MARKERS)
+  @javax.annotation.Nullable
+  private List<AeMarkerRow> markers = new ArrayList<>();
 
-  /**
-   * Creates a new {@code AeLiveSnapshot} with its required fields populated.
-   *
-   * @param layers the layers value
-   */
-  public AeLiveSnapshot(List<AeLayerRow> layers) {
-    this.layers = java.util.Objects.requireNonNull(layers, "layers");
+  public static final String SERIALIZED_NAME_SHAPE = "shape";
+  @SerializedName(SERIALIZED_NAME_SHAPE)
+  @javax.annotation.Nullable
+  private List<AeShapeRow> shape = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SOLID = "solid";
+  @SerializedName(SERIALIZED_NAME_SOLID)
+  @javax.annotation.Nullable
+  private List<AeSolidRow> solid = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TEXT = "text";
+  @SerializedName(SERIALIZED_NAME_TEXT)
+  @javax.annotation.Nullable
+  private List<AeTextRow> text = new ArrayList<>();
+
+  public AeLiveSnapshot() {
   }
 
   public AeLiveSnapshot compositions(@javax.annotation.Nullable List<AeCompositionRow> compositions) {
@@ -107,6 +128,33 @@ public class AeLiveSnapshot {
 
   public void setCompositions(@javax.annotation.Nullable List<AeCompositionRow> compositions) {
     this.compositions = compositions;
+  }
+
+
+  public AeLiveSnapshot effects(@javax.annotation.Nullable List<AeEffectRow> effects) {
+    this.effects = effects;
+    return this;
+  }
+
+  public AeLiveSnapshot addEffectsItem(AeEffectRow effectsItem) {
+    if (this.effects == null) {
+      this.effects = new ArrayList<>();
+    }
+    this.effects.add(effectsItem);
+    return this;
+  }
+
+  /**
+   * The &#x60;effects&#x60; rows.
+   * @return effects
+   */
+  @javax.annotation.Nullable
+  public List<AeEffectRow> getEffects() {
+    return effects;
+  }
+
+  public void setEffects(@javax.annotation.Nullable List<AeEffectRow> effects) {
+    this.effects = effects;
   }
 
 
@@ -137,7 +185,7 @@ public class AeLiveSnapshot {
   }
 
 
-  public AeLiveSnapshot layers(@javax.annotation.Nonnull List<AeLayerRow> layers) {
+  public AeLiveSnapshot layers(@javax.annotation.Nullable List<AeLayerRow> layers) {
     this.layers = layers;
     return this;
   }
@@ -154,13 +202,121 @@ public class AeLiveSnapshot {
    * The &#x60;layers&#x60; rows, in extraction order.
    * @return layers
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public List<AeLayerRow> getLayers() {
     return layers;
   }
 
-  public void setLayers(@javax.annotation.Nonnull List<AeLayerRow> layers) {
+  public void setLayers(@javax.annotation.Nullable List<AeLayerRow> layers) {
     this.layers = layers;
+  }
+
+
+  public AeLiveSnapshot markers(@javax.annotation.Nullable List<AeMarkerRow> markers) {
+    this.markers = markers;
+    return this;
+  }
+
+  public AeLiveSnapshot addMarkersItem(AeMarkerRow markersItem) {
+    if (this.markers == null) {
+      this.markers = new ArrayList<>();
+    }
+    this.markers.add(markersItem);
+    return this;
+  }
+
+  /**
+   * The &#x60;markers&#x60; rows.
+   * @return markers
+   */
+  @javax.annotation.Nullable
+  public List<AeMarkerRow> getMarkers() {
+    return markers;
+  }
+
+  public void setMarkers(@javax.annotation.Nullable List<AeMarkerRow> markers) {
+    this.markers = markers;
+  }
+
+
+  public AeLiveSnapshot shape(@javax.annotation.Nullable List<AeShapeRow> shape) {
+    this.shape = shape;
+    return this;
+  }
+
+  public AeLiveSnapshot addShapeItem(AeShapeRow shapeItem) {
+    if (this.shape == null) {
+      this.shape = new ArrayList<>();
+    }
+    this.shape.add(shapeItem);
+    return this;
+  }
+
+  /**
+   * The &#x60;shape&#x60; rows.
+   * @return shape
+   */
+  @javax.annotation.Nullable
+  public List<AeShapeRow> getShape() {
+    return shape;
+  }
+
+  public void setShape(@javax.annotation.Nullable List<AeShapeRow> shape) {
+    this.shape = shape;
+  }
+
+
+  public AeLiveSnapshot solid(@javax.annotation.Nullable List<AeSolidRow> solid) {
+    this.solid = solid;
+    return this;
+  }
+
+  public AeLiveSnapshot addSolidItem(AeSolidRow solidItem) {
+    if (this.solid == null) {
+      this.solid = new ArrayList<>();
+    }
+    this.solid.add(solidItem);
+    return this;
+  }
+
+  /**
+   * The &#x60;solid&#x60; rows.
+   * @return solid
+   */
+  @javax.annotation.Nullable
+  public List<AeSolidRow> getSolid() {
+    return solid;
+  }
+
+  public void setSolid(@javax.annotation.Nullable List<AeSolidRow> solid) {
+    this.solid = solid;
+  }
+
+
+  public AeLiveSnapshot text(@javax.annotation.Nullable List<AeTextRow> text) {
+    this.text = text;
+    return this;
+  }
+
+  public AeLiveSnapshot addTextItem(AeTextRow textItem) {
+    if (this.text == null) {
+      this.text = new ArrayList<>();
+    }
+    this.text.add(textItem);
+    return this;
+  }
+
+  /**
+   * The &#x60;text&#x60; rows.
+   * @return text
+   */
+  @javax.annotation.Nullable
+  public List<AeTextRow> getText() {
+    return text;
+  }
+
+  public void setText(@javax.annotation.Nullable List<AeTextRow> text) {
+    this.text = text;
   }
 
 
@@ -175,13 +331,18 @@ public class AeLiveSnapshot {
     }
     AeLiveSnapshot aeLiveSnapshot = (AeLiveSnapshot) o;
     return Objects.equals(this.compositions, aeLiveSnapshot.compositions) &&
+        Objects.equals(this.effects, aeLiveSnapshot.effects) &&
         Objects.equals(this.keyframes, aeLiveSnapshot.keyframes) &&
-        Objects.equals(this.layers, aeLiveSnapshot.layers);
+        Objects.equals(this.layers, aeLiveSnapshot.layers) &&
+        Objects.equals(this.markers, aeLiveSnapshot.markers) &&
+        Objects.equals(this.shape, aeLiveSnapshot.shape) &&
+        Objects.equals(this.solid, aeLiveSnapshot.solid) &&
+        Objects.equals(this.text, aeLiveSnapshot.text);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(compositions, keyframes, layers);
+    return Objects.hash(compositions, effects, keyframes, layers, markers, shape, solid, text);
   }
 
   @Override
@@ -189,8 +350,13 @@ public class AeLiveSnapshot {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeLiveSnapshot {\n");
     sb.append("    compositions: ").append(toIndentedString(compositions)).append("\n");
+    sb.append("    effects: ").append(toIndentedString(effects)).append("\n");
     sb.append("    keyframes: ").append(toIndentedString(keyframes)).append("\n");
     sb.append("    layers: ").append(toIndentedString(layers)).append("\n");
+    sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
+    sb.append("    shape: ").append(toIndentedString(shape)).append("\n");
+    sb.append("    solid: ").append(toIndentedString(solid)).append("\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -209,10 +375,10 @@ public class AeLiveSnapshot {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("compositions", "keyframes", "layers"));
+    openapiFields = new HashSet<String>(Arrays.asList("compositions", "effects", "keyframes", "layers", "markers", "shape", "solid", "text"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("layers"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -235,13 +401,6 @@ public class AeLiveSnapshot {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `AeLiveSnapshot` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : AeLiveSnapshot.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (jsonObj.get("compositions") != null && !jsonObj.get("compositions").isJsonNull()) {
         JsonArray jsonArraycompositions = jsonObj.getAsJsonArray("compositions");
@@ -254,6 +413,20 @@ public class AeLiveSnapshot {
           // validate the optional field `compositions` (array)
           for (int i = 0; i < jsonArraycompositions.size(); i++) {
             AeCompositionRow.validateJsonElement(jsonArraycompositions.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("effects") != null && !jsonObj.get("effects").isJsonNull()) {
+        JsonArray jsonArrayeffects = jsonObj.getAsJsonArray("effects");
+        if (jsonArrayeffects != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("effects").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `effects` to be an array in the JSON string but got `%s`", jsonObj.get("effects").toString()));
+          }
+
+          // validate the optional field `effects` (array)
+          for (int i = 0; i < jsonArrayeffects.size(); i++) {
+            AeEffectRow.validateJsonElement(jsonArrayeffects.get(i));
           };
         }
       }
@@ -271,14 +444,74 @@ public class AeLiveSnapshot {
           };
         }
       }
-      if (jsonObj.get("layers") != null) {
-        if (!jsonObj.get("layers").isJsonArray()) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layers` to be an array in the JSON string but got `%s`", jsonObj.get("layers").toString()));
-        }
+      if (jsonObj.get("layers") != null && !jsonObj.get("layers").isJsonNull()) {
         JsonArray jsonArraylayers = jsonObj.getAsJsonArray("layers");
-        // validate the required field `layers` (array)
-        for (int i = 0; i < jsonArraylayers.size(); i++) {
-          AeLayerRow.validateJsonElement(jsonArraylayers.get(i));
+        if (jsonArraylayers != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("layers").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `layers` to be an array in the JSON string but got `%s`", jsonObj.get("layers").toString()));
+          }
+
+          // validate the optional field `layers` (array)
+          for (int i = 0; i < jsonArraylayers.size(); i++) {
+            AeLayerRow.validateJsonElement(jsonArraylayers.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("markers") != null && !jsonObj.get("markers").isJsonNull()) {
+        JsonArray jsonArraymarkers = jsonObj.getAsJsonArray("markers");
+        if (jsonArraymarkers != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("markers").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `markers` to be an array in the JSON string but got `%s`", jsonObj.get("markers").toString()));
+          }
+
+          // validate the optional field `markers` (array)
+          for (int i = 0; i < jsonArraymarkers.size(); i++) {
+            AeMarkerRow.validateJsonElement(jsonArraymarkers.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("shape") != null && !jsonObj.get("shape").isJsonNull()) {
+        JsonArray jsonArrayshape = jsonObj.getAsJsonArray("shape");
+        if (jsonArrayshape != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("shape").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `shape` to be an array in the JSON string but got `%s`", jsonObj.get("shape").toString()));
+          }
+
+          // validate the optional field `shape` (array)
+          for (int i = 0; i < jsonArrayshape.size(); i++) {
+            AeShapeRow.validateJsonElement(jsonArrayshape.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("solid") != null && !jsonObj.get("solid").isJsonNull()) {
+        JsonArray jsonArraysolid = jsonObj.getAsJsonArray("solid");
+        if (jsonArraysolid != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("solid").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `solid` to be an array in the JSON string but got `%s`", jsonObj.get("solid").toString()));
+          }
+
+          // validate the optional field `solid` (array)
+          for (int i = 0; i < jsonArraysolid.size(); i++) {
+            AeSolidRow.validateJsonElement(jsonArraysolid.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("text") != null && !jsonObj.get("text").isJsonNull()) {
+        JsonArray jsonArraytext = jsonObj.getAsJsonArray("text");
+        if (jsonArraytext != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("text").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be an array in the JSON string but got `%s`", jsonObj.get("text").toString()));
+          }
+
+          // validate the optional field `text` (array)
+          for (int i = 0; i < jsonArraytext.size(); i++) {
+            AeTextRow.validateJsonElement(jsonArraytext.get(i));
+          };
         }
       }
   }

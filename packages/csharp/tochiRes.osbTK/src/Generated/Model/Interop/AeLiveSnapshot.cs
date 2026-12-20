@@ -37,33 +37,24 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeLiveSnapshot" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected AeLiveSnapshot() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="AeLiveSnapshot" /> class.
-        /// </summary>
         /// <param name="compositions">The &#x60;compositions&#x60; rows..</param>
+        /// <param name="effects">The &#x60;effects&#x60; rows..</param>
         /// <param name="keyframes">The &#x60;keyframes&#x60; rows..</param>
-        /// <param name="layers">The &#x60;layers&#x60; rows, in extraction order. (required).</param>
-        public AeLiveSnapshot(List<AeCompositionRow> compositions = default, List<AeKeyframeRow> keyframes = default, List<AeLayerRow> layers = default)
+        /// <param name="layers">The &#x60;layers&#x60; rows, in extraction order..</param>
+        /// <param name="markers">The &#x60;markers&#x60; rows..</param>
+        /// <param name="shape">The &#x60;shape&#x60; rows..</param>
+        /// <param name="solid">The &#x60;solid&#x60; rows..</param>
+        /// <param name="text">The &#x60;text&#x60; rows..</param>
+        public AeLiveSnapshot(List<AeCompositionRow> compositions = default, List<AeEffectRow> effects = default, List<AeKeyframeRow> keyframes = default, List<AeLayerRow> layers = default, List<AeMarkerRow> markers = default, List<AeShapeRow> shape = default, List<AeSolidRow> solid = default, List<AeTextRow> text = default)
         {
-            // to ensure "layers" is required (not null)
-            if (layers == null)
-            {
-                throw new ArgumentNullException("layers is a required property for AeLiveSnapshot and cannot be null");
-            }
-            this.Layers = layers;
             this.Compositions = compositions;
+            this.Effects = effects;
             this.Keyframes = keyframes;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of AeLiveSnapshot with its required fields.
-        /// </summary>
-        /// <param name="Layers">The Layers value.</param>
-        public AeLiveSnapshot(List<AeLayerRow> Layers)
-        {
-            this.Layers = Layers;
+            this.Layers = layers;
+            this.Markers = markers;
+            this.Shape = shape;
+            this.Solid = solid;
+            this.Text = text;
         }
 
         /// <summary>
@@ -72,6 +63,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The &#x60;compositions&#x60; rows.</value>
         [DataMember(Name = "compositions", EmitDefaultValue = false)]
         public List<AeCompositionRow> Compositions { get; set; }
+
+        /// <summary>
+        /// The &#x60;effects&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;effects&#x60; rows.</value>
+        [DataMember(Name = "effects", EmitDefaultValue = false)]
+        public List<AeEffectRow> Effects { get; set; }
 
         /// <summary>
         /// The &#x60;keyframes&#x60; rows.
@@ -84,8 +82,36 @@ namespace tochiRes.osbTK.Model
         /// The &#x60;layers&#x60; rows, in extraction order.
         /// </summary>
         /// <value>The &#x60;layers&#x60; rows, in extraction order.</value>
-        [DataMember(Name = "layers", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "layers", EmitDefaultValue = false)]
         public List<AeLayerRow> Layers { get; set; }
+
+        /// <summary>
+        /// The &#x60;markers&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;markers&#x60; rows.</value>
+        [DataMember(Name = "markers", EmitDefaultValue = false)]
+        public List<AeMarkerRow> Markers { get; set; }
+
+        /// <summary>
+        /// The &#x60;shape&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;shape&#x60; rows.</value>
+        [DataMember(Name = "shape", EmitDefaultValue = false)]
+        public List<AeShapeRow> Shape { get; set; }
+
+        /// <summary>
+        /// The &#x60;solid&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;solid&#x60; rows.</value>
+        [DataMember(Name = "solid", EmitDefaultValue = false)]
+        public List<AeSolidRow> Solid { get; set; }
+
+        /// <summary>
+        /// The &#x60;text&#x60; rows.
+        /// </summary>
+        /// <value>The &#x60;text&#x60; rows.</value>
+        [DataMember(Name = "text", EmitDefaultValue = false)]
+        public List<AeTextRow> Text { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -96,8 +122,13 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeLiveSnapshot {\n");
             sb.Append("  Compositions: ").Append(Compositions).Append("\n");
+            sb.Append("  Effects: ").Append(Effects).Append("\n");
             sb.Append("  Keyframes: ").Append(Keyframes).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  Markers: ").Append(Markers).Append("\n");
+            sb.Append("  Shape: ").Append(Shape).Append("\n");
+            sb.Append("  Solid: ").Append(Solid).Append("\n");
+            sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

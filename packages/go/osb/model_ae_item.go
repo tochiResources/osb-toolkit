@@ -33,14 +33,22 @@ type AeItem struct {
 	Kind AeItemKind `json:"kind"`
 	// The composition's layers, top to bottom.
 	Layers []AeLayer `json:"layers,omitempty"`
+	// Composition markers.
+	Markers []AeMarker `json:"markers,omitempty"`
 	// The item name.
 	Name string `json:"name"`
 	// The containing folder's id.
 	ParentId NullableInt32 `json:"parentId,omitempty"`
+	// The footage file path or source item path, when known.
+	Path NullableString `json:"path,omitempty"`
 	// Whether the footage is a solid.
 	Solid *bool `json:"solid,omitempty"`
+	// The solid fill color (`#rrggbb`), for solid footage.
+	SolidColor NullableString `json:"solidColor,omitempty"`
 	// The width in pixels (compositions and footage).
 	Width *int32 `json:"width,omitempty"`
+	// Whether a live extraction marked this composition as nested.
+	WithinComposition *bool `json:"withinComposition,omitempty"`
 }
 
 type _AeItem AeItem
@@ -241,6 +249,38 @@ func (o *AeItem) SetLayers(v []AeLayer) {
 	o.Layers = v
 }
 
+// GetMarkers returns the Markers field value if set, zero value otherwise.
+func (o *AeItem) GetMarkers() []AeMarker {
+	if o == nil || IsNil(o.Markers) {
+		var ret []AeMarker
+		return ret
+	}
+	return o.Markers
+}
+
+// GetMarkersOk returns a tuple with the Markers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeItem) GetMarkersOk() ([]AeMarker, bool) {
+	if o == nil || IsNil(o.Markers) {
+		return nil, false
+	}
+	return o.Markers, true
+}
+
+// HasMarkers returns a boolean if a field has been set.
+func (o *AeItem) HasMarkers() bool {
+	if o != nil && !IsNil(o.Markers) {
+		return true
+	}
+
+	return false
+}
+
+// SetMarkers gets a reference to the given []AeMarker and assigns it to the Markers field.
+func (o *AeItem) SetMarkers(v []AeMarker) {
+	o.Markers = v
+}
+
 // GetName returns the Name field value
 func (o *AeItem) GetName() string {
 	if o == nil {
@@ -308,6 +348,49 @@ func (o *AeItem) UnsetParentId() {
 	o.ParentId.Unset()
 }
 
+// GetPath returns the Path field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetPath() string {
+	if o == nil || IsNil(o.Path.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Path.Get()
+}
+
+// GetPathOk returns a tuple with the Path field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetPathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Path.Get(), o.Path.IsSet()
+}
+
+// HasPath returns a boolean if a field has been set.
+func (o *AeItem) HasPath() bool {
+	if o != nil && o.Path.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPath gets a reference to the given NullableString and assigns it to the Path field.
+func (o *AeItem) SetPath(v string) {
+	o.Path.Set(&v)
+}
+
+// SetPathNil sets the value for Path to be an explicit nil
+func (o *AeItem) SetPathNil() {
+	o.Path.Set(nil)
+}
+
+// UnsetPath ensures that no value is present for Path, not even an explicit nil
+func (o *AeItem) UnsetPath() {
+	o.Path.Unset()
+}
+
 // GetSolid returns the Solid field value if set, zero value otherwise.
 func (o *AeItem) GetSolid() bool {
 	if o == nil || IsNil(o.Solid) {
@@ -338,6 +421,49 @@ func (o *AeItem) HasSolid() bool {
 // SetSolid gets a reference to the given bool and assigns it to the Solid field.
 func (o *AeItem) SetSolid(v bool) {
 	o.Solid = &v
+}
+
+// GetSolidColor returns the SolidColor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeItem) GetSolidColor() string {
+	if o == nil || IsNil(o.SolidColor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SolidColor.Get()
+}
+
+// GetSolidColorOk returns a tuple with the SolidColor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeItem) GetSolidColorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SolidColor.Get(), o.SolidColor.IsSet()
+}
+
+// HasSolidColor returns a boolean if a field has been set.
+func (o *AeItem) HasSolidColor() bool {
+	if o != nil && o.SolidColor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSolidColor gets a reference to the given NullableString and assigns it to the SolidColor field.
+func (o *AeItem) SetSolidColor(v string) {
+	o.SolidColor.Set(&v)
+}
+
+// SetSolidColorNil sets the value for SolidColor to be an explicit nil
+func (o *AeItem) SetSolidColorNil() {
+	o.SolidColor.Set(nil)
+}
+
+// UnsetSolidColor ensures that no value is present for SolidColor, not even an explicit nil
+func (o *AeItem) UnsetSolidColor() {
+	o.SolidColor.Unset()
 }
 
 // GetWidth returns the Width field value if set, zero value otherwise.
@@ -372,6 +498,38 @@ func (o *AeItem) SetWidth(v int32) {
 	o.Width = &v
 }
 
+// GetWithinComposition returns the WithinComposition field value if set, zero value otherwise.
+func (o *AeItem) GetWithinComposition() bool {
+	if o == nil || IsNil(o.WithinComposition) {
+		var ret bool
+		return ret
+	}
+	return *o.WithinComposition
+}
+
+// GetWithinCompositionOk returns a tuple with the WithinComposition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeItem) GetWithinCompositionOk() (*bool, bool) {
+	if o == nil || IsNil(o.WithinComposition) {
+		return nil, false
+	}
+	return o.WithinComposition, true
+}
+
+// HasWithinComposition returns a boolean if a field has been set.
+func (o *AeItem) HasWithinComposition() bool {
+	if o != nil && !IsNil(o.WithinComposition) {
+		return true
+	}
+
+	return false
+}
+
+// SetWithinComposition gets a reference to the given bool and assigns it to the WithinComposition field.
+func (o *AeItem) SetWithinComposition(v bool) {
+	o.WithinComposition = &v
+}
+
 func (o AeItem) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -396,15 +554,27 @@ func (o AeItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Layers) {
 		toSerialize["layers"] = o.Layers
 	}
+	if !IsNil(o.Markers) {
+		toSerialize["markers"] = o.Markers
+	}
 	toSerialize["name"] = o.Name
 	if o.ParentId.IsSet() {
 		toSerialize["parentId"] = o.ParentId.Get()
 	}
+	if o.Path.IsSet() {
+		toSerialize["path"] = o.Path.Get()
+	}
 	if !IsNil(o.Solid) {
 		toSerialize["solid"] = o.Solid
 	}
+	if o.SolidColor.IsSet() {
+		toSerialize["solidColor"] = o.SolidColor.Get()
+	}
 	if !IsNil(o.Width) {
 		toSerialize["width"] = o.Width
+	}
+	if !IsNil(o.WithinComposition) {
+		toSerialize["withinComposition"] = o.WithinComposition
 	}
 	return toSerialize, nil
 }

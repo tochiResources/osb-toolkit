@@ -20,9 +20,18 @@ pub struct AeCompositionRow {
     /// The duration in milliseconds.
     #[serde(rename = "duration_ms", skip_serializing_if = "Option::is_none")]
     pub duration_ms: Option<f64>,
+    /// The work-area end in milliseconds.
+    #[serde(rename = "end_ms", skip_serializing_if = "Option::is_none")]
+    pub end_ms: Option<f64>,
+    /// The frame duration in milliseconds.
+    #[serde(rename = "frame_duration_ms", skip_serializing_if = "Option::is_none")]
+    pub frame_duration_ms: Option<f64>,
     /// The frame rate.
     #[serde(rename = "frame_rate", skip_serializing_if = "Option::is_none")]
     pub frame_rate: Option<f64>,
+    /// Whether the composition has a camera.
+    #[serde(rename = "has_camera", skip_serializing_if = "Option::is_none")]
+    pub has_camera: Option<bool>,
     /// The height in pixels.
     #[serde(rename = "height", skip_serializing_if = "Option::is_none")]
     pub height: Option<i32>,
@@ -32,9 +41,26 @@ pub struct AeCompositionRow {
     /// The composition name.
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The parent layer row id, when nested.
+    #[serde(
+        rename = "parent_layer_id",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub parent_layer_id: Option<Option<i32>>,
+    /// The project name.
+    #[serde(rename = "project", skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+    /// The work-area start in milliseconds.
+    #[serde(rename = "start_ms", skip_serializing_if = "Option::is_none")]
+    pub start_ms: Option<f64>,
     /// The width in pixels.
     #[serde(rename = "width", skip_serializing_if = "Option::is_none")]
     pub width: Option<i32>,
+    /// Whether the composition is nested inside another composition.
+    #[serde(rename = "within_composition", skip_serializing_if = "Option::is_none")]
+    pub within_composition: Option<bool>,
 }
 
 impl AeCompositionRow {
@@ -43,11 +69,18 @@ impl AeCompositionRow {
         AeCompositionRow {
             comp_id: None,
             duration_ms: None,
+            end_ms: None,
+            frame_duration_ms: None,
             frame_rate: None,
+            has_camera: None,
             height: None,
             id: None,
             name: None,
+            parent_layer_id: None,
+            project: None,
+            start_ms: None,
             width: None,
+            within_composition: None,
         }
     }
 }

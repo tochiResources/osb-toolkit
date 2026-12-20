@@ -20,6 +20,13 @@ import {
     AeLayerTypeToJSON,
     AeLayerTypeToJSONTyped,
 } from './AeLayerType';
+import type { AeText } from './AeText';
+import {
+    AeTextFromJSON,
+    AeTextFromJSONTyped,
+    AeTextToJSON,
+    AeTextToJSONTyped,
+} from './AeText';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -27,6 +34,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
+import type { AeSolid } from './AeSolid';
+import {
+    AeSolidFromJSON,
+    AeSolidFromJSONTyped,
+    AeSolidToJSON,
+    AeSolidToJSONTyped,
+} from './AeSolid';
 import type { AeChannel } from './AeChannel';
 import {
     AeChannelFromJSON,
@@ -34,6 +48,13 @@ import {
     AeChannelToJSON,
     AeChannelToJSONTyped,
 } from './AeChannel';
+import type { AeEffect } from './AeEffect';
+import {
+    AeEffectFromJSON,
+    AeEffectFromJSONTyped,
+    AeEffectToJSON,
+    AeEffectToJSONTyped,
+} from './AeEffect';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -41,6 +62,20 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
+import type { AeMarker } from './AeMarker';
+import {
+    AeMarkerFromJSON,
+    AeMarkerFromJSONTyped,
+    AeMarkerToJSON,
+    AeMarkerToJSONTyped,
+} from './AeMarker';
+import type { AeShape } from './AeShape';
+import {
+    AeShapeFromJSON,
+    AeShapeFromJSONTyped,
+    AeShapeToJSON,
+    AeShapeToJSONTyped,
+} from './AeShape';
 
 /**
  * A composition layer.
@@ -57,17 +92,33 @@ export interface AeLayer {
      */
     audioEnabled?: boolean;
     /**
+     * The left audio level in decibels (audio layers).
+     */
+    audioLevelLeft?: number | null;
+    /**
+     * The right audio level in decibels (audio layers).
+     */
+    audioLevelRight?: number | null;
+    /**
      * Whether the layer's frames are auto-generated (written as an `Animation`).
      */
     autoGen?: boolean;
     /**
-     * The raw After Effects blending-mode code (static projects only).
+     * The normalized After Effects blending mode (`Normal`, `Add`, ...).
      */
-    blendingMode?: number;
+    blendingMode?: string;
     /**
      * The animatable property axes.
      */
     channels?: Array<AeChannel>;
+    /**
+     * The layer comment, when set.
+     */
+    comment?: string | null;
+    /**
+     * Supported effects on this layer.
+     */
+    effects?: Array<AeEffect>;
     /**
      * The composition out point in milliseconds.
      */
@@ -81,13 +132,25 @@ export interface AeLayer {
      */
     id: number;
     /**
+     * Whether an AeToOsb `ignore` marker asks to skip this layer.
+     */
+    ignore?: boolean;
+    /**
      * The 1-based layer index in its composition.
      */
     index: number;
     /**
+     * AeToOsb's `group;<name>;` marker comment, when present.
+     */
+    layerGroup?: string | null;
+    /**
      * The layer type.
      */
     layerType: AeLayerType;
+    /**
+     * The layer markers.
+     */
+    markers?: Array<AeMarker>;
     /**
      * The layer name.
      */
@@ -109,6 +172,14 @@ export interface AeLayer {
      */
     path?: string | null;
     /**
+     * Shape layer geometries.
+     */
+    shapes?: Array<AeShape>;
+    /**
+     * Solid layer details.
+     */
+    solid?: AeSolid | null;
+    /**
      * The source item id, when the layer draws one.
      */
     sourceId?: number | null;
@@ -116,6 +187,10 @@ export interface AeLayer {
      * The composition in point in milliseconds.
      */
     startTime: number;
+    /**
+     * Text layer details.
+     */
+    text?: AeText | null;
     /**
      * Whether the layer is a 3D layer.
      */
@@ -159,21 +234,31 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         
         'additive': json['additive'] == null ? undefined : json['additive'],
         'audioEnabled': json['audioEnabled'] == null ? undefined : json['audioEnabled'],
+        'audioLevelLeft': json['audioLevelLeft'] === undefined ? undefined : json['audioLevelLeft'] === null ? null : json['audioLevelLeft'],
+        'audioLevelRight': json['audioLevelRight'] === undefined ? undefined : json['audioLevelRight'] === null ? null : json['audioLevelRight'],
         'autoGen': json['autoGen'] == null ? undefined : json['autoGen'],
         'blendingMode': json['blendingMode'] == null ? undefined : json['blendingMode'],
         'channels': json['channels'] == null ? undefined : ((json['channels'] as Array<any>).map(AeChannelFromJSON)),
+        'comment': json['comment'] === undefined ? undefined : json['comment'] === null ? null : json['comment'],
+        'effects': json['effects'] == null ? undefined : ((json['effects'] as Array<any>).map(AeEffectFromJSON)),
         'endTime': json['endTime'],
         'frameRate': json['frameRate'] === undefined ? undefined : json['frameRate'] === null ? null : json['frameRate'],
         'id': json['id'],
+        'ignore': json['ignore'] == null ? undefined : json['ignore'],
         'index': json['index'],
+        'layerGroup': json['layerGroup'] === undefined ? undefined : json['layerGroup'] === null ? null : json['layerGroup'],
         'layerType': AeLayerTypeFromJSON(json['layerType']),
+        'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(AeMarkerFromJSON)),
         'name': json['name'],
         'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
         'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'shapes': json['shapes'] == null ? undefined : ((json['shapes'] as Array<any>).map(AeShapeFromJSON)),
+        'solid': json['solid'] === undefined ? undefined : json['solid'] === null ? null : AeSolidFromJSON(json['solid']),
         'sourceId': json['sourceId'] === undefined ? undefined : json['sourceId'] === null ? null : json['sourceId'],
         'startTime': json['startTime'],
+        'text': json['text'] === undefined ? undefined : json['text'] === null ? null : AeTextFromJSON(json['text']),
         'threeD': json['threeD'] == null ? undefined : json['threeD'],
         'visible': json['visible'] == null ? undefined : json['visible'],
     };
@@ -198,21 +283,31 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
         
         'additive': value['additive'],
         'audioEnabled': value['audioEnabled'],
+        'audioLevelLeft': value['audioLevelLeft'],
+        'audioLevelRight': value['audioLevelRight'],
         'autoGen': value['autoGen'],
         'blendingMode': value['blendingMode'],
         'channels': value['channels'] == null ? undefined : ((value['channels'] as Array<any>).map(AeChannelToJSON)),
+        'comment': value['comment'],
+        'effects': value['effects'] == null ? undefined : ((value['effects'] as Array<any>).map(AeEffectToJSON)),
         'endTime': value['endTime'],
         'frameRate': value['frameRate'],
         'id': value['id'],
+        'ignore': value['ignore'],
         'index': value['index'],
+        'layerGroup': value['layerGroup'],
         'layerType': AeLayerTypeToJSON(value['layerType']),
+        'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(AeMarkerToJSON)),
         'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
         'parentId': value['parentId'],
         'path': value['path'],
+        'shapes': value['shapes'] == null ? undefined : ((value['shapes'] as Array<any>).map(AeShapeToJSON)),
+        'solid': AeSolidToJSON(value['solid']),
         'sourceId': value['sourceId'],
         'startTime': value['startTime'],
+        'text': AeTextToJSON(value['text']),
         'threeD': value['threeD'],
         'visible': value['visible'],
     };

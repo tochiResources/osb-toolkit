@@ -39,10 +39,12 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="customEasing">Whether segments keep their exact After Effects curve (&#x60;true&#x60; by default); &#x60;false&#x60; uses the named easing instead (linear when none)..</param>
         /// <param name="easingIntensity">The intensity of custom (bezier) easings; [&#x60;AE_EASING_INTENSITY&#x60;] by default. &#x60;1&#x60; keeps the plain bezier curve..</param>
-        public AeParseOptions(bool? customEasing = default, double? easingIntensity = default)
+        /// <param name="projectRoot">The project root used to turn absolute footage paths into relative ones..</param>
+        public AeParseOptions(bool? customEasing = default, double? easingIntensity = default, string projectRoot = default)
         {
             this.CustomEasing = customEasing;
             this.EasingIntensity = easingIntensity;
+            this.ProjectRoot = projectRoot;
         }
 
         /// <summary>
@@ -60,6 +62,13 @@ namespace tochiRes.osbTK.Model
         public double? EasingIntensity { get; set; }
 
         /// <summary>
+        /// The project root used to turn absolute footage paths into relative ones.
+        /// </summary>
+        /// <value>The project root used to turn absolute footage paths into relative ones.</value>
+        [DataMember(Name = "projectRoot", EmitDefaultValue = true)]
+        public string ProjectRoot { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -69,6 +78,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class AeParseOptions {\n");
             sb.Append("  CustomEasing: ").Append(CustomEasing).Append("\n");
             sb.Append("  EasingIntensity: ").Append(EasingIntensity).Append("\n");
+            sb.Append("  ProjectRoot: ").Append(ProjectRoot).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

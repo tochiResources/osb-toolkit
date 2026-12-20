@@ -39,21 +39,36 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="compId">The After Effects item id. (default to 0).</param>
         /// <param name="durationMs">The duration in milliseconds. (default to 0D).</param>
+        /// <param name="endMs">The work-area end in milliseconds. (default to 0D).</param>
+        /// <param name="frameDurationMs">The frame duration in milliseconds. (default to 0D).</param>
         /// <param name="frameRate">The frame rate. (default to 0D).</param>
+        /// <param name="hasCamera">Whether the composition has a camera. (default to false).</param>
         /// <param name="height">The height in pixels. (default to 0).</param>
         /// <param name="id">The row id (referenced by &#x60;AeLayerRow.comp_id&#x60;). (default to 0).</param>
         /// <param name="name">The composition name. (default to &quot;&quot;).</param>
+        /// <param name="parentLayerId">The parent layer row id, when nested..</param>
+        /// <param name="project">The project name. (default to &quot;&quot;).</param>
+        /// <param name="startMs">The work-area start in milliseconds. (default to 0D).</param>
         /// <param name="width">The width in pixels. (default to 0).</param>
-        public AeCompositionRow(long compId = 0, double durationMs = 0D, double frameRate = 0D, int height = 0, int id = 0, string name = @"", int width = 0)
+        /// <param name="withinComposition">Whether the composition is nested inside another composition. (default to false).</param>
+        public AeCompositionRow(long compId = 0, double durationMs = 0D, double endMs = 0D, double frameDurationMs = 0D, double frameRate = 0D, bool hasCamera = false, int height = 0, int id = 0, string name = @"", int? parentLayerId = default, string project = @"", double startMs = 0D, int width = 0, bool withinComposition = false)
         {
             this.CompId = compId;
             this.DurationMs = durationMs;
+            this.EndMs = endMs;
+            this.FrameDurationMs = frameDurationMs;
             this.FrameRate = frameRate;
+            this.HasCamera = hasCamera;
             this.Height = height;
             this.Id = id;
             // use default value if no "name" provided
             this.Name = name ?? @"";
+            this.ParentLayerId = parentLayerId;
+            // use default value if no "project" provided
+            this.Project = project ?? @"";
+            this.StartMs = startMs;
             this.Width = width;
+            this.WithinComposition = withinComposition;
         }
 
         /// <summary>
@@ -71,11 +86,32 @@ namespace tochiRes.osbTK.Model
         public double DurationMs { get; set; }
 
         /// <summary>
+        /// The work-area end in milliseconds.
+        /// </summary>
+        /// <value>The work-area end in milliseconds.</value>
+        [DataMember(Name = "end_ms", EmitDefaultValue = false)]
+        public double EndMs { get; set; }
+
+        /// <summary>
+        /// The frame duration in milliseconds.
+        /// </summary>
+        /// <value>The frame duration in milliseconds.</value>
+        [DataMember(Name = "frame_duration_ms", EmitDefaultValue = false)]
+        public double FrameDurationMs { get; set; }
+
+        /// <summary>
         /// The frame rate.
         /// </summary>
         /// <value>The frame rate.</value>
         [DataMember(Name = "frame_rate", EmitDefaultValue = false)]
         public double FrameRate { get; set; }
+
+        /// <summary>
+        /// Whether the composition has a camera.
+        /// </summary>
+        /// <value>Whether the composition has a camera.</value>
+        [DataMember(Name = "has_camera", EmitDefaultValue = true)]
+        public bool HasCamera { get; set; }
 
         /// <summary>
         /// The height in pixels.
@@ -99,11 +135,39 @@ namespace tochiRes.osbTK.Model
         public string Name { get; set; }
 
         /// <summary>
+        /// The parent layer row id, when nested.
+        /// </summary>
+        /// <value>The parent layer row id, when nested.</value>
+        [DataMember(Name = "parent_layer_id", EmitDefaultValue = true)]
+        public int? ParentLayerId { get; set; }
+
+        /// <summary>
+        /// The project name.
+        /// </summary>
+        /// <value>The project name.</value>
+        [DataMember(Name = "project", EmitDefaultValue = false)]
+        public string Project { get; set; }
+
+        /// <summary>
+        /// The work-area start in milliseconds.
+        /// </summary>
+        /// <value>The work-area start in milliseconds.</value>
+        [DataMember(Name = "start_ms", EmitDefaultValue = false)]
+        public double StartMs { get; set; }
+
+        /// <summary>
         /// The width in pixels.
         /// </summary>
         /// <value>The width in pixels.</value>
         [DataMember(Name = "width", EmitDefaultValue = false)]
         public int Width { get; set; }
+
+        /// <summary>
+        /// Whether the composition is nested inside another composition.
+        /// </summary>
+        /// <value>Whether the composition is nested inside another composition.</value>
+        [DataMember(Name = "within_composition", EmitDefaultValue = true)]
+        public bool WithinComposition { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -115,11 +179,18 @@ namespace tochiRes.osbTK.Model
             sb.Append("class AeCompositionRow {\n");
             sb.Append("  CompId: ").Append(CompId).Append("\n");
             sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
+            sb.Append("  EndMs: ").Append(EndMs).Append("\n");
+            sb.Append("  FrameDurationMs: ").Append(FrameDurationMs).Append("\n");
             sb.Append("  FrameRate: ").Append(FrameRate).Append("\n");
+            sb.Append("  HasCamera: ").Append(HasCamera).Append("\n");
             sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  ParentLayerId: ").Append(ParentLayerId).Append("\n");
+            sb.Append("  Project: ").Append(Project).Append("\n");
+            sb.Append("  StartMs: ").Append(StartMs).Append("\n");
             sb.Append("  Width: ").Append(Width).Append("\n");
+            sb.Append("  WithinComposition: ").Append(WithinComposition).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -150,6 +221,12 @@ namespace tochiRes.osbTK.Model
             if (this.Id < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Id, must be a value greater than or equal to 0.", new [] { "Id" });
+            }
+
+            // ParentLayerId (int?) minimum
+            if (this.ParentLayerId < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for ParentLayerId, must be a value greater than or equal to 0.", new [] { "ParentLayerId" });
             }
 
             // Width (int) minimum

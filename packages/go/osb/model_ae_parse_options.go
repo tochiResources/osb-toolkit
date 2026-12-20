@@ -23,6 +23,8 @@ type AeParseOptions struct {
 	CustomEasing NullableBool `json:"customEasing,omitempty"`
 	// The intensity of custom (bezier) easings; [`AE_EASING_INTENSITY`] by default. `1` keeps the plain bezier curve.
 	EasingIntensity NullableFloat64 `json:"easingIntensity,omitempty"`
+	// The project root used to turn absolute footage paths into relative ones.
+	ProjectRoot NullableString `json:"projectRoot,omitempty"`
 }
 
 // NewAeParseOptions instantiates a new AeParseOptions object
@@ -128,6 +130,49 @@ func (o *AeParseOptions) UnsetEasingIntensity() {
 	o.EasingIntensity.Unset()
 }
 
+// GetProjectRoot returns the ProjectRoot field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeParseOptions) GetProjectRoot() string {
+	if o == nil || IsNil(o.ProjectRoot.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ProjectRoot.Get()
+}
+
+// GetProjectRootOk returns a tuple with the ProjectRoot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeParseOptions) GetProjectRootOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProjectRoot.Get(), o.ProjectRoot.IsSet()
+}
+
+// HasProjectRoot returns a boolean if a field has been set.
+func (o *AeParseOptions) HasProjectRoot() bool {
+	if o != nil && o.ProjectRoot.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProjectRoot gets a reference to the given NullableString and assigns it to the ProjectRoot field.
+func (o *AeParseOptions) SetProjectRoot(v string) {
+	o.ProjectRoot.Set(&v)
+}
+
+// SetProjectRootNil sets the value for ProjectRoot to be an explicit nil
+func (o *AeParseOptions) SetProjectRootNil() {
+	o.ProjectRoot.Set(nil)
+}
+
+// UnsetProjectRoot ensures that no value is present for ProjectRoot, not even an explicit nil
+func (o *AeParseOptions) UnsetProjectRoot() {
+	o.ProjectRoot.Unset()
+}
+
 func (o AeParseOptions) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -143,6 +188,9 @@ func (o AeParseOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.EasingIntensity.IsSet() {
 		toSerialize["easingIntensity"] = o.EasingIntensity.Get()
+	}
+	if o.ProjectRoot.IsSet() {
+		toSerialize["projectRoot"] = o.ProjectRoot.Get()
 	}
 	return toSerialize, nil
 }

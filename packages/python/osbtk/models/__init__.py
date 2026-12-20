@@ -725,6 +725,8 @@ from osbtk.models.interop.ae_brew_composition import AeBrewComposition
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
 from osbtk.models.interop.ae_channel import AeChannel
 from osbtk.models.interop.ae_composition_row import AeCompositionRow
+from osbtk.models.interop.ae_effect import AeEffect
+from osbtk.models.interop.ae_effect_row import AeEffectRow
 from osbtk.models.interop.ae_item import AeItem
 from osbtk.models.interop.ae_item_kind import AeItemKind
 from osbtk.models.interop.ae_keyframe import AeKeyframe
@@ -733,9 +735,17 @@ from osbtk.models.interop.ae_layer import AeLayer
 from osbtk.models.interop.ae_layer_row import AeLayerRow
 from osbtk.models.interop.ae_layer_type import AeLayerType
 from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
+from osbtk.models.interop.ae_marker import AeMarker
+from osbtk.models.interop.ae_marker_row import AeMarkerRow
 from osbtk.models.interop.ae_parse_options import AeParseOptions
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_shape import AeShape
+from osbtk.models.interop.ae_shape_row import AeShapeRow
+from osbtk.models.interop.ae_solid import AeSolid
+from osbtk.models.interop.ae_solid_row import AeSolidRow
 from osbtk.models.interop.ae_storyboard_options import AeStoryboardOptions
+from osbtk.models.interop.ae_text import AeText
+from osbtk.models.interop.ae_text_row import AeTextRow
 from osbtk.models.interop.bake_format import BakeFormat
 from osbtk.models.interop.bake_output import BakeOutput
 from osbtk.models.interop.bake_plan import BakePlan

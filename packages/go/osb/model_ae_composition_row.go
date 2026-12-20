@@ -23,16 +23,30 @@ type AeCompositionRow struct {
 	CompId *int64 `json:"comp_id,omitempty"`
 	// The duration in milliseconds.
 	DurationMs *float64 `json:"duration_ms,omitempty"`
+	// The work-area end in milliseconds.
+	EndMs *float64 `json:"end_ms,omitempty"`
+	// The frame duration in milliseconds.
+	FrameDurationMs *float64 `json:"frame_duration_ms,omitempty"`
 	// The frame rate.
 	FrameRate *float64 `json:"frame_rate,omitempty"`
+	// Whether the composition has a camera.
+	HasCamera *bool `json:"has_camera,omitempty"`
 	// The height in pixels.
 	Height *int32 `json:"height,omitempty"`
 	// The row id (referenced by `AeLayerRow.comp_id`).
 	Id *int32 `json:"id,omitempty"`
 	// The composition name.
 	Name *string `json:"name,omitempty"`
+	// The parent layer row id, when nested.
+	ParentLayerId NullableInt32 `json:"parent_layer_id,omitempty"`
+	// The project name.
+	Project *string `json:"project,omitempty"`
+	// The work-area start in milliseconds.
+	StartMs *float64 `json:"start_ms,omitempty"`
 	// The width in pixels.
 	Width *int32 `json:"width,omitempty"`
+	// Whether the composition is nested inside another composition.
+	WithinComposition *bool `json:"within_composition,omitempty"`
 }
 
 // NewAeCompositionRow instantiates a new AeCompositionRow object
@@ -45,16 +59,28 @@ func NewAeCompositionRow() *AeCompositionRow {
 	this.CompId = &compId
 	var durationMs float64 = 0
 	this.DurationMs = &durationMs
+	var endMs float64 = 0
+	this.EndMs = &endMs
+	var frameDurationMs float64 = 0
+	this.FrameDurationMs = &frameDurationMs
 	var frameRate float64 = 0
 	this.FrameRate = &frameRate
+	var hasCamera bool = false
+	this.HasCamera = &hasCamera
 	var height int32 = 0
 	this.Height = &height
 	var id int32 = 0
 	this.Id = &id
 	var name string = ""
 	this.Name = &name
+	var project string = ""
+	this.Project = &project
+	var startMs float64 = 0
+	this.StartMs = &startMs
 	var width int32 = 0
 	this.Width = &width
+	var withinComposition bool = false
+	this.WithinComposition = &withinComposition
 	return &this
 }
 
@@ -67,16 +93,28 @@ func NewAeCompositionRowWithDefaults() *AeCompositionRow {
 	this.CompId = &compId
 	var durationMs float64 = 0
 	this.DurationMs = &durationMs
+	var endMs float64 = 0
+	this.EndMs = &endMs
+	var frameDurationMs float64 = 0
+	this.FrameDurationMs = &frameDurationMs
 	var frameRate float64 = 0
 	this.FrameRate = &frameRate
+	var hasCamera bool = false
+	this.HasCamera = &hasCamera
 	var height int32 = 0
 	this.Height = &height
 	var id int32 = 0
 	this.Id = &id
 	var name string = ""
 	this.Name = &name
+	var project string = ""
+	this.Project = &project
+	var startMs float64 = 0
+	this.StartMs = &startMs
 	var width int32 = 0
 	this.Width = &width
+	var withinComposition bool = false
+	this.WithinComposition = &withinComposition
 	return &this
 }
 
@@ -144,6 +182,70 @@ func (o *AeCompositionRow) SetDurationMs(v float64) {
 	o.DurationMs = &v
 }
 
+// GetEndMs returns the EndMs field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetEndMs() float64 {
+	if o == nil || IsNil(o.EndMs) {
+		var ret float64
+		return ret
+	}
+	return *o.EndMs
+}
+
+// GetEndMsOk returns a tuple with the EndMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetEndMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.EndMs) {
+		return nil, false
+	}
+	return o.EndMs, true
+}
+
+// HasEndMs returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasEndMs() bool {
+	if o != nil && !IsNil(o.EndMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndMs gets a reference to the given float64 and assigns it to the EndMs field.
+func (o *AeCompositionRow) SetEndMs(v float64) {
+	o.EndMs = &v
+}
+
+// GetFrameDurationMs returns the FrameDurationMs field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetFrameDurationMs() float64 {
+	if o == nil || IsNil(o.FrameDurationMs) {
+		var ret float64
+		return ret
+	}
+	return *o.FrameDurationMs
+}
+
+// GetFrameDurationMsOk returns a tuple with the FrameDurationMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetFrameDurationMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.FrameDurationMs) {
+		return nil, false
+	}
+	return o.FrameDurationMs, true
+}
+
+// HasFrameDurationMs returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasFrameDurationMs() bool {
+	if o != nil && !IsNil(o.FrameDurationMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetFrameDurationMs gets a reference to the given float64 and assigns it to the FrameDurationMs field.
+func (o *AeCompositionRow) SetFrameDurationMs(v float64) {
+	o.FrameDurationMs = &v
+}
+
 // GetFrameRate returns the FrameRate field value if set, zero value otherwise.
 func (o *AeCompositionRow) GetFrameRate() float64 {
 	if o == nil || IsNil(o.FrameRate) {
@@ -174,6 +276,38 @@ func (o *AeCompositionRow) HasFrameRate() bool {
 // SetFrameRate gets a reference to the given float64 and assigns it to the FrameRate field.
 func (o *AeCompositionRow) SetFrameRate(v float64) {
 	o.FrameRate = &v
+}
+
+// GetHasCamera returns the HasCamera field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetHasCamera() bool {
+	if o == nil || IsNil(o.HasCamera) {
+		var ret bool
+		return ret
+	}
+	return *o.HasCamera
+}
+
+// GetHasCameraOk returns a tuple with the HasCamera field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetHasCameraOk() (*bool, bool) {
+	if o == nil || IsNil(o.HasCamera) {
+		return nil, false
+	}
+	return o.HasCamera, true
+}
+
+// HasHasCamera returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasHasCamera() bool {
+	if o != nil && !IsNil(o.HasCamera) {
+		return true
+	}
+
+	return false
+}
+
+// SetHasCamera gets a reference to the given bool and assigns it to the HasCamera field.
+func (o *AeCompositionRow) SetHasCamera(v bool) {
+	o.HasCamera = &v
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise.
@@ -272,6 +406,113 @@ func (o *AeCompositionRow) SetName(v string) {
 	o.Name = &v
 }
 
+// GetParentLayerId returns the ParentLayerId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeCompositionRow) GetParentLayerId() int32 {
+	if o == nil || IsNil(o.ParentLayerId.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ParentLayerId.Get()
+}
+
+// GetParentLayerIdOk returns a tuple with the ParentLayerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeCompositionRow) GetParentLayerIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ParentLayerId.Get(), o.ParentLayerId.IsSet()
+}
+
+// HasParentLayerId returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasParentLayerId() bool {
+	if o != nil && o.ParentLayerId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetParentLayerId gets a reference to the given NullableInt32 and assigns it to the ParentLayerId field.
+func (o *AeCompositionRow) SetParentLayerId(v int32) {
+	o.ParentLayerId.Set(&v)
+}
+
+// SetParentLayerIdNil sets the value for ParentLayerId to be an explicit nil
+func (o *AeCompositionRow) SetParentLayerIdNil() {
+	o.ParentLayerId.Set(nil)
+}
+
+// UnsetParentLayerId ensures that no value is present for ParentLayerId, not even an explicit nil
+func (o *AeCompositionRow) UnsetParentLayerId() {
+	o.ParentLayerId.Unset()
+}
+
+// GetProject returns the Project field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetProject() string {
+	if o == nil || IsNil(o.Project) {
+		var ret string
+		return ret
+	}
+	return *o.Project
+}
+
+// GetProjectOk returns a tuple with the Project field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetProjectOk() (*string, bool) {
+	if o == nil || IsNil(o.Project) {
+		return nil, false
+	}
+	return o.Project, true
+}
+
+// HasProject returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasProject() bool {
+	if o != nil && !IsNil(o.Project) {
+		return true
+	}
+
+	return false
+}
+
+// SetProject gets a reference to the given string and assigns it to the Project field.
+func (o *AeCompositionRow) SetProject(v string) {
+	o.Project = &v
+}
+
+// GetStartMs returns the StartMs field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetStartMs() float64 {
+	if o == nil || IsNil(o.StartMs) {
+		var ret float64
+		return ret
+	}
+	return *o.StartMs
+}
+
+// GetStartMsOk returns a tuple with the StartMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetStartMsOk() (*float64, bool) {
+	if o == nil || IsNil(o.StartMs) {
+		return nil, false
+	}
+	return o.StartMs, true
+}
+
+// HasStartMs returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasStartMs() bool {
+	if o != nil && !IsNil(o.StartMs) {
+		return true
+	}
+
+	return false
+}
+
+// SetStartMs gets a reference to the given float64 and assigns it to the StartMs field.
+func (o *AeCompositionRow) SetStartMs(v float64) {
+	o.StartMs = &v
+}
+
 // GetWidth returns the Width field value if set, zero value otherwise.
 func (o *AeCompositionRow) GetWidth() int32 {
 	if o == nil || IsNil(o.Width) {
@@ -304,6 +545,38 @@ func (o *AeCompositionRow) SetWidth(v int32) {
 	o.Width = &v
 }
 
+// GetWithinComposition returns the WithinComposition field value if set, zero value otherwise.
+func (o *AeCompositionRow) GetWithinComposition() bool {
+	if o == nil || IsNil(o.WithinComposition) {
+		var ret bool
+		return ret
+	}
+	return *o.WithinComposition
+}
+
+// GetWithinCompositionOk returns a tuple with the WithinComposition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeCompositionRow) GetWithinCompositionOk() (*bool, bool) {
+	if o == nil || IsNil(o.WithinComposition) {
+		return nil, false
+	}
+	return o.WithinComposition, true
+}
+
+// HasWithinComposition returns a boolean if a field has been set.
+func (o *AeCompositionRow) HasWithinComposition() bool {
+	if o != nil && !IsNil(o.WithinComposition) {
+		return true
+	}
+
+	return false
+}
+
+// SetWithinComposition gets a reference to the given bool and assigns it to the WithinComposition field.
+func (o *AeCompositionRow) SetWithinComposition(v bool) {
+	o.WithinComposition = &v
+}
+
 func (o AeCompositionRow) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -320,8 +593,17 @@ func (o AeCompositionRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DurationMs) {
 		toSerialize["duration_ms"] = o.DurationMs
 	}
+	if !IsNil(o.EndMs) {
+		toSerialize["end_ms"] = o.EndMs
+	}
+	if !IsNil(o.FrameDurationMs) {
+		toSerialize["frame_duration_ms"] = o.FrameDurationMs
+	}
 	if !IsNil(o.FrameRate) {
 		toSerialize["frame_rate"] = o.FrameRate
+	}
+	if !IsNil(o.HasCamera) {
+		toSerialize["has_camera"] = o.HasCamera
 	}
 	if !IsNil(o.Height) {
 		toSerialize["height"] = o.Height
@@ -332,8 +614,20 @@ func (o AeCompositionRow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+	if o.ParentLayerId.IsSet() {
+		toSerialize["parent_layer_id"] = o.ParentLayerId.Get()
+	}
+	if !IsNil(o.Project) {
+		toSerialize["project"] = o.Project
+	}
+	if !IsNil(o.StartMs) {
+		toSerialize["start_ms"] = o.StartMs
+	}
 	if !IsNil(o.Width) {
 		toSerialize["width"] = o.Width
+	}
+	if !IsNil(o.WithinComposition) {
+		toSerialize["within_composition"] = o.WithinComposition
 	}
 	return toSerialize, nil
 }
